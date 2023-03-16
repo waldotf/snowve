@@ -338753,12 +338753,12 @@
 	<Policy_FreeUnitClasses>
 		<Row> 
 			<PolicyType>POLICY_HONOR</PolicyType> 
-			<UnitClassType>UNITCLASS_HONOR_GENERAL</UnitClassType> 
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
-			<UnitClassType>UNITCLASS_HONOR_GENERAL</UnitClassType> 
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
 		<Update>
@@ -345500,9 +345500,13 @@
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row> 
-            <UnitType>UNIT_HONOR_GENERAL</UnitType> 
-            <PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
-        </Row>
+				<UnitType>UNIT_HONOR_GENERAL</UnitType> 
+				<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
+		</Row>
+		<Row> 
+				<UnitType>UNIT_GREAT_GENERAL</UnitType> 
+				<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
+		</Row>
 	</Unit_FreePromotions>
 	<Units>
 		<Update>
@@ -345614,7 +345618,7 @@
 	<Building_FreeUnits>
 		<Row>
 			<BuildingType>BUILDING_HONOR_GENERAL</BuildingType>
-			<UnitType>UNIT_HONOR_GENERAL</UnitType>
+			<UnitType>UNIT_GREAT_GENERAL</UnitType>
 			<NumUnits>1</NumUnits>
 		</Row>
 		<Row>
@@ -346099,21 +346103,21 @@
 			<InstanceCostModifier>0</InstanceCostModifier> 
 			<DefaultUnit>UNIT_PATRON</DefaultUnit> 
 		</Row>
-		 <Row> 
-            <Type>UNITCLASS_HONOR_GENERAL</Type> 
-            <Description>TXT_KEY_UNIT_GREAT_GENERAL</Description> 
-            <MaxGlobalInstances>-1</MaxGlobalInstances> 
-            <MaxTeamInstances>-1</MaxTeamInstances> 
-            <MaxPlayerInstances>-1</MaxPlayerInstances> 
-            <InstanceCostModifier>0</InstanceCostModifier> 
-            <DefaultUnit>UNIT_HONOR_GENERAL</DefaultUnit> 
-        </Row>
+		<Row> 
+			<Type>UNITCLASS_HONOR_GENERAL</Type> 
+			<Description>TXT_KEY_UNIT_GREAT_GENERAL</Description> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<InstanceCostModifier>0</InstanceCostModifier> 
+			<DefaultUnit>UNIT_HONOR_GENERAL</DefaultUnit> 
+		</Row>
 	</UnitClasses>
 	<Unit_Builds>
 		 <Row>
-            <UnitType>UNIT_HONOR_GENERAL</UnitType>
-            <BuildType>BUILD_CITADEL</BuildType>
-        </Row>
+				<UnitType>UNIT_HONOR_GENERAL</UnitType>
+				<BuildType>BUILD_CITADEL</BuildType>
+		</Row>
 		<Row> 
 			<UnitType>UNIT_PATRON</UnitType> 
 			<BuildType>BUILD_FARMERS_MARKET</BuildType> 
