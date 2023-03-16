@@ -141823,7 +141823,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+75% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_DISCIPLINE_HELP" />
