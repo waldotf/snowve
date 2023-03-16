@@ -346838,7 +346838,7 @@
 	</Policies>
 	<Policy_FreeUnitClasses>
 		<Row> 
-			<PolicyType>POLICY_TRADITION</PolicyType> 
+			<PolicyType>POLICY_LANDED_ELITE</PolicyType> 
 			<UnitClassType>UNITCLASS_WORKER</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
