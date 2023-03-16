@@ -339612,7 +339612,7 @@
 	<Building_YieldChanges>
 		<Update>
 			<Where BuildingType="BUILDING_MOSQUE" YieldType="YIELD_CULTURE" />
-			<Set Yield="1" />
+			<Set Yield="2" />
 		</Update>
 		<Update>
 			<Where BuildingType="BUILDING_MOSQUE" YieldType="YIELD_FAITH" />

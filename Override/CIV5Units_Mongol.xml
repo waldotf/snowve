@@ -16359,7 +16359,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			<Text>
 				A monument is a structure built to commemorate an important person, event, deity, or concept. The more important monuments are usually constructed near the center of the city, by the ruler's palace, or near the city's main gates. Monuments come in all shapes and sizes, from the Great Sphinx of Giza, Egypt, to the Statue of Liberty in New York City, USA, to Nelson's Column in London, England. The best of them imbue the city's inhabitants with a great feeling of civic and national pride.
 			</Text>
-		</Replace>
+		</Replace>BUILDING_MOSQUE
 		<Replace Tag="TXT_KEY_BUILDING_MONUMENT_STRATEGY"> 
 			<Text>
 				The Monument increases the [ICON_CULTURE] Culture of a city, speeding the growth of the city's territory and the civilization's acquisition of Social Policies.
@@ -141461,7 +141461,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MOSQUES"/>
 		<Row Tag="TXT_KEY_BELIEF_MOSQUES">
-			<Text>Use 100 [ICON_PEACE] Faith to purchase Mosques (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith)</Text>
+			<Text>Use 100 [ICON_PEACE] Faith to purchase Mosques (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH">
 			<Text>Use 130 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
