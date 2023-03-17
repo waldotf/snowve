@@ -347263,6 +347263,12 @@
 			<Set Cost="51" />
 		</Update>
 	</Buildings>
+	<Units>
+		<Update>
+			<Where Type="UNIT_FAST_WORKER" />
+			<Set Cost="48" />
+		</Update>
+	</Units>
 	<Building_YieldChanges>
 		<Row> 
 			<BuildingType>BUILDING_TIMMYS</BuildingType> 
