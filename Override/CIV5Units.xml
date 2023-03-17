@@ -345846,7 +345846,7 @@ Fruitstrike
 			<Where Type="BUILD_ROAD" />
 		</Update>
 		<Update>
-			<Set Time="400" />
+			<Set Time="200" />
 			<Where Type="BUILD_RAILROAD" />
 		</Update>
 		<Update>
