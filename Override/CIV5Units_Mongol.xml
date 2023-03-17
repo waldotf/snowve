@@ -17543,7 +17543,7 @@ just saves a lot of time.
 		<Replace
 			Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.1.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace
@@ -93906,7 +93906,7 @@ just saves a lot of time.
 		<Replace
 			Tag="TXT_KEY_GAME_SELECTION_SCREEN">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.1.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace
@@ -135288,7 +135288,7 @@ just saves a lot of time.
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.1.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace
