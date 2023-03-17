@@ -338604,6 +338604,12 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_WARRIOR_CODE</PolicyType> 
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -347307,15 +347313,4 @@
 		</Update>
 	</Leader_Traits> 
 
-		
 </GameData>
-
-
-
-
-
-
-
-
-
-
