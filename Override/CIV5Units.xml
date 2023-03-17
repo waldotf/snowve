@@ -344339,6 +344339,10 @@
 			<Set Combat="48"/>
 		</Update>
 		<Update>
+			<Where Type="UNIT_PHILIPINO_MARINE"/>
+			<Set Combat="50"/>
+		</Update>
+		<Update>
 			<Where Type="UNIT_DALAILAMA"/>
 			<Set GoldenAgeTurns="8" ReligionSpreads="4" ReligiousStrength="1000"/>
 		</Update>
@@ -347268,6 +347272,11 @@
 			<Where Type="UNIT_FAST_WORKER" />
 			<Set Cost="48" />
 		</Update>
+		<Update>
+			<Where Type="UNIT_PHILIPINO_MARINE" />
+			<Set Cost="460" />
+		</Update>
+
 	</Units>
 	<Building_YieldChanges>
 		<Row> 
