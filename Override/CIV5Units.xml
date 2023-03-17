@@ -343995,7 +343995,7 @@ Fruitstrike
 		</Update>
 		<Update>
 			<Where BuildingClass="BUILDINGCLASS_PENTAGON" />
-			<Set PrereqTech="TECH_COMBUSTION" />
+			<Set PrereqTech="TECH_BALLISTICS" />
 		</Update>
 		<Update>
 			<Where BuildingClass="BUILDINGCLASS_NEUSCHWANSTEIN" />
