@@ -1293,6 +1293,30 @@ if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
 
+-- khmer dummy policy
+
+local iCiv = GameInfoTypes["CIVILIZATION_KHMER"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+print("dummy policy loaded - Khmer")
+function DummyPolicy(player)
+	print("working - Khmer")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_KHMER"] then
+			if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_KHMER"]) then
+				
+				player:SetNumFreePolicies(1)
+				player:SetNumFreePolicies(0)
+				player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_KHMER"], true)	
+			end
+		end
+	end 
+end
+if bIsActive then
+Events.SequenceGameInitComplete.Add(DummyPolicy)
+end
+
 -- Mysore dummy Policy
 local iCiv = GameInfoTypes["CIVILIZATION_MYSORE"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)

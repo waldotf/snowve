@@ -133300,7 +133300,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANGKOR"> 
 			<Text>
-				Receive a free Baray in the capital. Barays provide +2 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food at Drama and Poetry.
+				Aqueducts are built 50% faster. Barays provide +2 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food at Drama and Poetry.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANGKOR_SHORT"> 
