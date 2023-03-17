@@ -342691,7 +342691,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_KABBALAH</Description>
 			<ShortDescription>TXT_KEY_BELIEF_KABBALAH_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
-			<MinPopulation>6</MinPopulation>
+			<MinPopulation>1</MinPopulation>
 		</Row>
 	</Beliefs>
 	<Belief_BuildingClassYieldChanges>
@@ -342775,7 +342775,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_KABBALAH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>4</Yield>
+			<Yield>5</Yield>
 		</Row>
 	</Belief_CityYieldChanges>
 	<Belief_ImprovementYieldChanges>
