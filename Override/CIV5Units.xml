@@ -342114,12 +342114,6 @@ Fruitstrike
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -342305,11 +342299,6 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>

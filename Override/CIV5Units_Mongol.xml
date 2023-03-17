@@ -190608,7 +190608,7 @@ just saves a lot of time.
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1
 				[ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production from Forges. +1
-				[ICON_HAPPINESS_1] Happiness and +3 [ICON_PRODUCTION] Production from Oil Refineries.</Text>
+				[ICON_HAPPINESS_1]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
