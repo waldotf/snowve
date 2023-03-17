@@ -233430,7 +233430,7 @@
 		<Row> 
 			<ID>128</ID> 
 			<Type>POLICY_DUMMY_KHMER</Type> 
-			<Description>Dummy</Description> 
+			<Description>HaWkES :)</Description> 
 			<Civilopedia>Dummy</Civilopedia> 
 			<Help>NotVisible</Help> 
 			<NumExtraBranches>0</NumExtraBranches> 
@@ -347004,7 +347004,7 @@
 	</Policies>
 	<Policy_FreeUnitClasses>
 		<Row> 
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType> 
+			<PolicyType>POLICY_TRADITION</PolicyType> 
 			<UnitClassType>UNITCLASS_WORKER</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
