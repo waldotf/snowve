@@ -119715,18 +119715,18 @@ Fruitstrike
 		<Row>
 			<ID>351</ID>
 			<Type>COLOR_PLAYER_MC_MAURYA_ICON</Type>
-			<Red>0.573</Red>
-			<Green>0.506</Green>
-			<Blue>0.216</Blue>
+			<Red>0.9</Red>
+			<Green>0.4</Green>
+			<Blue>0.9</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<ID>352</ID>
 			<Type>COLOR_PLAYER_MC_MAURYA_BACKGROUND</Type>
-			<Red>0.165</Red>
-			<Green>0.137</Green>
-			<Blue>0.000</Blue>
-			<Alpha>1</Alpha>
+			<Red>0.001</Red> 
+			<Green>0.001</Green> 
+			<Blue>0.5</Blue> 
+			<Alpha>1</Alpha> 
 		</Row>
 		<Row>
 			<ID>353</ID>
