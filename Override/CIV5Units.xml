@@ -253037,7 +253037,7 @@ Fruitstrike
 			<MaxTeamBuildingProductionModifier>0</MaxTeamBuildingProductionModifier>
 			<MaxPlayerBuildingProductionModifier>0</MaxPlayerBuildingProductionModifier>
 			<CityUnhappinessModifier>100</CityUnhappinessModifier>
-			<PopulationUnhappinessModifier>-50</PopulationUnhappinessModifier>
+			<PopulationUnhappinessModifier>-25</PopulationUnhappinessModifier>
 			<CityStateBonusModifier>0</CityStateBonusModifier>
 			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
 			<CityStateCombatModifier>0</CityStateCombatModifier>
