@@ -190103,7 +190103,7 @@ just saves a lot of time.
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+5 [ICON_CULTURE] Culture in Cities.</Text>
+			<Text>+5 [ICON_CULTURE] Culture in Cities with at least 5 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
