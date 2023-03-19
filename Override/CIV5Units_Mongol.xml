@@ -93892,15 +93892,13 @@ just saves a lot of time.
 		<Replace
 			Tag="TXT_KEY_GAME_OPTION_TWEAKED_SCORING">
 			<Text>
-				Alternate Score Calculations
+				(Experimental) Hide Score Information
 			</Text>
 		</Replace>
 		<Replace
 			Tag="TXT_KEY_GAME_OPTION_TWEAKED_SCORING_HELP">
 			<Text>
-				Alters the parameters used to calculate score to emphasize population, tech level, and
-		policy count more, and emphasize city count, wonder count, religion belief count, and great work
-		count less.
+				Alters the parameters used to calculate score to hide information based on city count, population and religion.
 			</Text>
 		</Replace>
 		<Replace

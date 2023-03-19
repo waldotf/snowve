@@ -338698,27 +338698,27 @@ Fruitstrike
 		</Update>
 		<Update>
 			<Set Value="0" />
-			<Where Name="SCORE_POPULATION_MULTIPLIER" />
+			<Where Name="NEW_SCORE_POPULATION_MULTIPLIER" />
 		</Update>
 		<Update>
 			<Set Value="0" />
-			<Where Name="SCORE_LAND_MULTIPLIER" />
+			<Where Name="NEW_SCORE_LAND_MULTIPLIER" />
 		</Update>
 		<Update>
 			<Set Value="0" />
-			<Where Name="SCORE_CITY_MULTIPLIER" />
+			<Where Name="NEW_SCORE_CITY_MULTIPLIER" />
 		</Update>
 		<Update>
 			<Set Value="0" />
-			<Where Name="SCORE_WONDER_MULTIPLIER" />
+			<Where Name="NEW_SCORE_WONDER_MULTIPLIER" />
 		</Update>
 		<Update>
 			<Set Value="0" />
-			<Where Name="SCORE_BELIEF_MULTIPLIER" />
+			<Where Name="NEW_SCORE_BELIEF_MULTIPLIER" />
 		</Update>
 		<Update>
 			<Set Value="0" />
-			<Where Name="SCORE_RELIGION_CITIES_MULTIPLIER" />
+			<Where Name="NEW_SCORE_RELIGION_CITIES_MULTIPLIER" />
 		</Update>
 	</Defines>
 
