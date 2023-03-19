@@ -342488,6 +342488,12 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_SACRED_PATHS</BeliefType>
+			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_EARTH_MOTHER</BeliefType>
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>

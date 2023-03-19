@@ -13876,7 +13876,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Lumbermills
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
