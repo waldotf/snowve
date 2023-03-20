@@ -142179,7 +142179,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+33% [ICON_PRODUCTION] Production towards Libraries, Universities, Observatories, Public Schools, and Research Labs.
+				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Libraries, Universities, Observatories, Public Schools, and Research Labs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 

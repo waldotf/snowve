@@ -339507,26 +339507,28 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
+		<!--
 		<Update>
 			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_LIBRARY" />
-			<Set ProductionModifier="33" />
+			<Set ProductionModifier="50" />
 		</Update>
 		<Update>
 			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_UNIVERSITY" />
-			<Set ProductionModifier="33" />
+			<Set ProductionModifier="50" />
 		</Update>
 		<Update>
 			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_OBSERVATORY" />
-			<Set ProductionModifier="33" />
+			<Set ProductionModifier="50" />
 		</Update>
 		<Update>
 			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_PUBLIC_SCHOOL" />
-			<Set ProductionModifier="33" />
+			<Set ProductionModifier="50" />
 		</Update>
 		<Update>
 			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_LABORATORY" />
-			<Set ProductionModifier="33" />
+			<Set ProductionModifier="50" />
 		</Update>
+		-->
 		<Row>
 			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
