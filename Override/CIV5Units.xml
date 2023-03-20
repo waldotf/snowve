@@ -234402,32 +234402,57 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
-			<Happiness>0</Happiness>
+			<Happiness>1</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
-			<Happiness>0</Happiness>
+			<Happiness>1</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
-			<Happiness>0</Happiness>
+			<Happiness>1</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
-			<Happiness>0</Happiness>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
+			<Happiness>1</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<Happiness>1</Happiness>
+			<Happiness>0</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<Happiness>1</Happiness>
+			<Happiness>0</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_URBANIZATION</PolicyType>

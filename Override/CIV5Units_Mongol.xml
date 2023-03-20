@@ -111827,7 +111827,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]Provides +1 [ICON_HAPPINESS_1] Happiness from Markets, Banks and Stock Exchanges
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]Provides +1 [ICON_HAPPINESS_1] Happiness from Markets, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
