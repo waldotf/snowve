@@ -236885,11 +236885,6 @@ Fruitstrike
 			<CultureChange>4</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
-			<CultureChange>5</CultureChange>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_ETHICS</PolicyType>
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
 			<CultureChange>1</CultureChange>

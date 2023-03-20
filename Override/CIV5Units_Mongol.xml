@@ -112807,7 +112807,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]Landmarks and Great Person improvements produce +5 of the appropriate yield. Sacred Groves produce +1 of the appropriate yields.
+				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science. and +1 [ICON_PEACE] Faith from Great Person tile improvements, except Citadels and Farmer's Markets.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_TEXT"> 
