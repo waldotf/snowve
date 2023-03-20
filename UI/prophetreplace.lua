@@ -2370,6 +2370,23 @@ if bIsActive then
 GameEvents.PlayerAdoptPolicy.Add(Italy_OnPolicyAdopted);
 end
 
+-- Arsenal of Democracy Updates
+-- Author: Glossen
+--DateCreated: 3/19/2023 11:38:ish PM
+--------------------------------------------------------------
+function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+	local hasArsenal_Democracy = (policyID==GameInfo.Policies["POLICY_ARSENAL_DEMOCRACY"].ID)
+
+	if	(hasArsenal_Democracy) then
+
+		for pCity in player:Cities() do
+			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ARSENAL_DEMOCRACY"], 1)
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
 
 
 -- PietyChanges

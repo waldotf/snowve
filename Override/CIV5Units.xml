@@ -223690,9 +223690,9 @@ Fruitstrike
 			<GoldFromKills>0</GoldFromKills>
 			<EmbarkedExtraMoves>0</EmbarkedExtraMoves>
 			<AttackBonusTurns>0</AttackBonusTurns>
-			<GoldenAgeTurns>5</GoldenAgeTurns>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
 			<GoldenAgeMeterMod>0</GoldenAgeMeterMod>
-			<GoldenAgeDurationMod>50</GoldenAgeDurationMod>
+			<GoldenAgeDurationMod>0</GoldenAgeDurationMod>
 			<NumFreeTechs>0</NumFreeTechs>
 			<NumFreePolicies>0</NumFreePolicies>
 			<NumFreeGreatPeople>0</NumFreeGreatPeople>
@@ -224819,7 +224819,7 @@ Fruitstrike
 			<AttackBonusTurns>0</AttackBonusTurns>
 			<GoldenAgeTurns>0</GoldenAgeTurns>
 			<GoldenAgeMeterMod>0</GoldenAgeMeterMod>
-			<GoldenAgeDurationMod>0</GoldenAgeDurationMod>
+			<GoldenAgeDurationMod>50</GoldenAgeDurationMod>
 			<NumFreeTechs>0</NumFreeTechs>
 			<NumFreePolicies>0</NumFreePolicies>
 			<NumFreeGreatPeople>0</NumFreeGreatPeople>
@@ -224896,7 +224896,7 @@ Fruitstrike
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
 			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
 			<HalfSpecialistUnhappiness>true</HalfSpecialistUnhappiness>
-			<HalfSpecialistFood>true</HalfSpecialistFood>
+			<HalfSpecialistFood>false</HalfSpecialistFood>
 			<MaxConscript>0</MaxConscript>
 			<UnitSightRangeChange>0</UnitSightRangeChange>
 			<WoundedUnitDamageMod>0</WoundedUnitDamageMod>
@@ -225204,7 +225204,7 @@ Fruitstrike
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod>
 			<UnitSupplyMod>0</UnitSupplyMod>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<CityStrengthMod>25</CityStrengthMod>
+			<CityStrengthMod>0</CityStrengthMod>
 			<CityGrowthMod>0</CityGrowthMod>
 			<CapitalGrowthMod>0</CapitalGrowthMod>
 			<SettlerProductionModifier>0</SettlerProductionModifier>
@@ -237704,7 +237704,27 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields>
 
@@ -237760,22 +237780,22 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
-			<ProductionModifier>20</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-			<ProductionModifier>20</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-			<ProductionModifier>20</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<ProductionModifier>20</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 	</Policy_UnitCombatProductionModifiers>
 
@@ -339173,11 +339193,19 @@ Fruitstrike
 			<Set Level="2" />
 		</Update>
 		<Update>
+			<Where Type="POLICY_UNIVERSAL_SUFFRAGE" />
+			<Set Level="1" />
+		</Update>
+		<Update>
+			<Where Type="POLICY_CIVIL_SOCIETY" />
+			<Set Level="2" />
+		</Update>
+		<Update>
 			<Where Type="POLICY_ECONOMIC_UNION" />
 			<Set Level="2" />
 		</Update>
 		<Update>
-			<Where Type="POLICY_UNIVERSAL_HEALTHCARE" />
+			<Where Type="POLICY_ARSENAL_DEMOCRACY" />
 			<Set Level="2" />
 		</Update>
 		<Update>
@@ -339289,6 +339317,16 @@ Fruitstrike
 	<Policy_SpecialistExtraYields>
 		<Row>
 			<PolicyType>POLICY_OLIGARCHY</PolicyType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -340296,6 +340334,11 @@ Fruitstrike
 			<DefaultBuilding>BUILDING_SIAM_TRAIT</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
 		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_ARSENAL_DEMOCRACY</Type>
+			<DefaultBuilding>BUILDING_ARSENAL_DEMOCRACY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
+		</Row>
 	</BuildingClasses>
 	<Buildings>
 		<Delete Type="BUILDING_SYNAGOGUE" />
@@ -340485,6 +340528,25 @@ Fruitstrike
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_SIAM_TRAIT</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<PortraitIndex>2</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_ARSENAL_DEMOCRACY</Type>
+			<Description>AD_Policy</Description>
+			<Civilopedia>AD_Policy</Civilopedia>
+			<Strategy>AD_Policy</Strategy>
+			<Help>AD_POLICY</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_ARSENAL_DEMOCRACY</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<PortraitIndex>2</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
@@ -344185,6 +344247,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<DomainType>DOMAIN_AIR</DomainType>
+			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
 			<DomainType>DOMAIN_AIR</DomainType>
 			<Experience>15</Experience>
 		</Row>
