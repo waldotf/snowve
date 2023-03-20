@@ -224669,9 +224669,9 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier>
-			<GreatWriterRateModifier>33</GreatWriterRateModifier>
-			<GreatArtistRateModifier>33</GreatArtistRateModifier>
-			<GreatMusicianRateModifier>33</GreatMusicianRateModifier>
+			<GreatWriterRateModifier>0</GreatWriterRateModifier>
+			<GreatArtistRateModifier>0</GreatArtistRateModifier>
+			<GreatMusicianRateModifier>0</GreatMusicianRateModifier>
 			<GreatMerchantRateModifier>0</GreatMerchantRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier>
@@ -234400,6 +234400,21 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_FREE_MIND</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
+			<Happiness>0</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FREE_MIND</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
+			<Happiness>0</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FREE_MIND</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
+			<Happiness>0</Happiness>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
 			<Happiness>0</Happiness>
@@ -235587,30 +235602,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldMod>25</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_FREE_MIND</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_FREE_MIND</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_FREE_MIND</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_FREE_MIND</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
 
@@ -339155,6 +339146,18 @@ Fruitstrike
 		<Update>
 			<Where Type="POLICY_COVERT_ACTION" />
 			<Set Level="2" />
+		</Update>
+		<Update>
+			<Where Type="POLICY_ECONOMIC_UNION" />
+			<Set Level="2" />
+		</Update>
+		<Update>
+			<Where Type="POLICY_UNIVERSAL_HEALTHCARE" />
+			<Set Level="2" />
+		</Update>
+		<Update>
+			<Where Type="POLICY_FREE_MIND" />
+			<Set Level="1" />
 		</Update>
 		<Update>
 			<Where Type="POLICY_NEW_DEAL" />
