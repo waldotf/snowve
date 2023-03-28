@@ -41882,6 +41882,32 @@ Fruitstrike
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_CARAVANSARY</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MC_KOKH</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_OUTREMER</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_JARLIQ</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SERAI</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
 	</Building_ResourceQuantity>
 
 	<Table name="Building_ResourceQuantityRequirements">
