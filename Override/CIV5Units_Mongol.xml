@@ -111687,7 +111687,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] abundantly improves your coastal cities.[NEWLINE][NEWLINE]Adopting Exploration allows newly created work boats to claim adjacent tiles when creating fishing boats. Unlocks building Great Lighthouse.[NEWLINE][NEWLINE]Adopting all policies provides +1 [ICON_HAPPINESS_1] Happiness from each Luxury resource and causes a Great Admiral to appear. Great Admirals may be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] abundantly improves your coastal cities.[NEWLINE][NEWLINE]Adopting Exploration causes a free Great Admiral to appear and allows newly created work boats and Admirals to claim adjacent tiles when creating fishing boats and Drydocks. Unlocks building Great Lighthouse.[NEWLINE][NEWLINE]Adopting all policies starts a Golden Age and causes a Great Admiral to appear. Great Admirals may be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -111892,7 +111892,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CIVIL_SOCIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE] Specialists yield +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE] Specialists yield +1 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE"> 
@@ -112597,7 +112597,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, [ICON_GOLD] Gold and [ICON_CULTURE] Culture from fishing boats.
+				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food and [ICON_CULTURE] Culture from fishing boats and Drydocks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -112792,7 +112792,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]2 free Great Admirals appear. +4 [ICON_CULTURE] Culture from Drydocks.
+				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]1 free Great Admiral appears. +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] from Fishing Boats and Drydocks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -113442,7 +113442,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Treasure Fleets[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Coast and Ocean tiles without sea resources or improvements.
+				[COLOR_POSITIVE_TEXT]Treasure Fleets[ENDCOLOR][NEWLINE] +2 [ICON_PRODUCTION] Production from Fishing Boats and Drydocks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_TEXT"> 
@@ -113457,7 +113457,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_RESEARCH] Science, +1 [ICON_GOLD], and +1 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_RESEARCH] Science, and +1 [ICON_GOLD].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT"> 
@@ -113522,7 +113522,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE]Specialists in Cities produce half the normal amount of [ICON_HAPPINESS_4] Unhappiness. [ICON_GOLDEN_AGE] Golden ages last 50% longer.
+				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. Start a [ICON_GOLDEN_AGE] Golden Age lasting 5 turns. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION"> 
@@ -141849,7 +141849,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital. Provides a free Worker.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
@@ -141928,7 +141928,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of border expansion in cities and also grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital, as well as a free worker. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of border expansion in cities and also grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
@@ -142336,7 +142336,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_RESEARCH] Science. Great Works provide +5 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
+				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_RESEARCH] Science. Great Works provide +3 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH">
