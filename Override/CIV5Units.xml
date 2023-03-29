@@ -132971,11 +132971,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>EXPERIENCE_DEFENDING_UNIT_AIR</Name>
-			<Value>2</Value>
+			<Value>4</Value>
 		</Row>
 		<Row>
 			<Name>EXPERIENCE_ATTACKING_UNIT_RANGED</Name>
-			<Value>2</Value>
+			<Value>4</Value>
 		</Row>
 		<Row>
 			<Name>EXPERIENCE_DEFENDING_UNIT_RANGED</Name>
