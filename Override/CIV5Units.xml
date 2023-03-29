@@ -276844,7 +276844,7 @@ Fruitstrike
 			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod>
 			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange>
 			<UpgradeDiscount>0</UpgradeDiscount>
-			<ExperiencePercent>0</ExperiencePercent>
+			<ExperiencePercent>100</ExperiencePercent>
 			<AdjacentMod>0</AdjacentMod>
 			<AttackMod>0</AttackMod>
 			<DefenseMod>0</DefenseMod>
@@ -276854,7 +276854,7 @@ Fruitstrike
 			<GreatGeneralModifier>0</GreatGeneralModifier>
 			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement>
 			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier>
-			<FriendlyLandsModifier>15</FriendlyLandsModifier>
+			<FriendlyLandsModifier>0</FriendlyLandsModifier>
 			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier>
 			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier>
 			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy>
@@ -306019,6 +306019,14 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType>
