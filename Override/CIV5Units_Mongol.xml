@@ -141655,7 +141655,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture from Shrines and +1 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture from Temples</Text>
+			<Text>+1 [ICON_CULTURE] Culture from Shrines and +1 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Temples</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -142184,7 +142184,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_GOLD] Gold and +2 [ICON_PRODUCTION] Production
+				Temples provide +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold and +2 [ICON_PRODUCTION] Production
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
