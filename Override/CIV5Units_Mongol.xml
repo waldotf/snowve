@@ -117431,7 +117431,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				+15% [ICON_STRENGTH] Combat Strength in friendly territory.
+				Gain experience 100% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HOMELAND_GUARDIAN"> 
@@ -139607,7 +139607,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				+15% [ICON_STRENGTH] combat strength for units fighting in friendly territory. Provides a free Castle in the city in which it is built.
+				All units gain experience 100% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
