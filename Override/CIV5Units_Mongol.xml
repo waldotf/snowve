@@ -142276,7 +142276,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Unlocked by opening the Patronage social policy tree.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SUPERMARKET_STRATEGY">
-			<Text>A building that provides food and Farmer Specialists.</Text>
+			<Text>A building that provides +20% [ICON_FOOD] Food in a city and 2 [ICON_CITIZEN] Farmer Specialist slots.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP">
 			<Text>
@@ -142311,7 +142311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP">
 			<Text>
-				Requires Patronage. Grants a free caravan and an extra specialist slot.
+				Requires Patronage. Grants a free caravan and an extra [ICON_CITIZEN] Farmer specialist slot.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP">
