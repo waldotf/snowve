@@ -14101,7 +14101,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VISION_QUESTS"> 
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Shrines
+				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Shrines from cities of 4 population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VISION_QUESTS_SHORT"> 
