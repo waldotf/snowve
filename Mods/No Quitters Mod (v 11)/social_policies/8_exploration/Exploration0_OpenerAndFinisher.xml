@@ -41,11 +41,10 @@
 	</Units>
 	
 	<!-- Finisher now gives +1 Happiness per luxury, free Great Admiral and doubles points earned towards them -->
-	<!-- (Glossen) I killed this for Snowve-->
 	<!-- Hidden Antiquity Sites now revealed by Aesthetics -->
 	<Policies>
 		<Update>
-			<Set ExtraHappinessPerLuxury="0" IncludesOneShotFreeUnits="true" GreatAdmiralRateModifier="100" />
+			<Set ExtraHappinessPerLuxury="1" IncludesOneShotFreeUnits="true" GreatAdmiralRateModifier="100" />
 			<Where Type="POLICY_EXPLORATION_FINISHER" />
 		</Update>
 	</Policies>

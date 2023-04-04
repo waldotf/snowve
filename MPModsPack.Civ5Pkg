@@ -18,7 +18,8 @@
 	<GameplaySkin>
 		<Directory>UI</Directory>
 		<Directory>Mods</Directory>
+		<Directory>LUA</Directory>
 		<Directory>CultureOverview</Directory>
 	</GameplaySkin>
-  </UISkin>	
+  </UISkin>
 </Civ5Package>
