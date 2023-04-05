@@ -133595,7 +133595,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>PERCENT_HIDDEN_SITES_WRITING</Name>
-			<Value>30</Value>
+			<Value>0</Value>
 		</Row>
 		<Row>
 			<Name>SAPPED_CITY_ATTACK_MODIFIER</Name>
