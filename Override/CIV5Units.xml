@@ -313805,10 +313805,10 @@ Fruitstrike
 			<UnitType>UNIT_BERBER_CAVALRY</UnitType>
 			<PromotionType>PROMOTION_DESERT_WARRIOR</PromotionType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_BERBER_CAVALRY</UnitType>
 			<PromotionType>PROMOTION_HOMELAND_GUARDIAN</PromotionType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_SHOSHONE_COMANCHE_RIDERS</UnitType>
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
