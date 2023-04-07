@@ -131947,7 +131947,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>DEFICIT_UNIT_DISBANDING_THRESHOLD</Name>
-			<Value>-5</Value>
+			<Value>-1000</Value>
 		</Row>
 		<Row>
 			<Name>BUILDING_SALE_DIVISOR</Name>
