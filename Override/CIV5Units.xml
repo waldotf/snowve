@@ -339367,10 +339367,6 @@ Fruitstrike
 			<Where Type="POLICY_LEGALISM" />
 			<Set CulturePerWonder="0" />
 		</Update>
-		<Update>
-			<Where Type="POLICY_LIBERTY_FINISHER" />
-			<Set NumFreeGreatPeople="2" />
-		</Update>
 		<Row>
 			<Type>POLICY_DUMMY_AUSTRIA</Type>
 			<Description>TXT_KEY_POLICY_BRANCH_LIBERTY</Description>
