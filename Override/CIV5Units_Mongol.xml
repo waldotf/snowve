@@ -112755,6 +112755,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Monarchy is a form of government where power is vested in an individual. Often, but not always, power passes to the monarch's heir upon the current ruler's death. (There are some elected monarchies, but not many.) Monarchy is similar to despotism, but with one important difference: the monarch rules within the state's laws, while a despot is above all law. It is of course quite possible for a monarch to be a despot - but it is also possible for a monarch to be part of a political process which allows the people a good deal of freedom. Great Britain would be an example of the latter.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_IRON_FIST"> 
+			<Text>
+				Iron Fist
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills and 50% more Experience from Combat.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
 			<Text>
 				Nationalism
