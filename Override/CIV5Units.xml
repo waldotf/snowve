@@ -119957,6 +119957,7 @@ Fruitstrike
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>1</OrderPriority>
+			<HotKey>KB_J</HotKey>
 			<AltDown>false</AltDown>
 			<AltDownAlt>false</AltDownAlt>
 			<ShiftDown>false</ShiftDown>
