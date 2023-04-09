@@ -112937,7 +112937,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]+15% attack bonus when fighting in friendly territory.
+				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]+15% attack bonus when fighting in friendly territory. Units gain 50% more experience from combat
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_TEXT"> 

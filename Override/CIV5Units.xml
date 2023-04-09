@@ -226369,7 +226369,7 @@ Fruitstrike
 			<AlwaysSeeBarbCamps>false</AlwaysSeeBarbCamps>
 			<RevealAllCapitals>false</RevealAllCapitals>
 			<FreeSpecialist>0</FreeSpecialist>
-			<ExpModifier>0</ExpModifier>
+			<ExpModifier>50</ExpModifier>
 			<ExpInBorderModifier>0</ExpInBorderModifier>
 			<MinorQuestFriendshipMod>0</MinorQuestFriendshipMod>
 			<MinorGoldFriendshipMod>0</MinorGoldFriendshipMod>
@@ -313840,6 +313840,84 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_KRIS_SWORDSMAN</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MUSKETMAN</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RIFLEMAN</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_GREAT_WAR_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_DANISH_SKI_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FORCE_PUBLIQUE</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_VOORTREKKER</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_VIETCONG</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RCE</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SKINFANTRY</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TURKISH_GWI</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_LANDWHER</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_SCOTTISH_GALLOWGLASS</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_IRISH_RIFLEMAN</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_IRISH_RIFLEMAN</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AMERICAN_MINUTEMAN</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>		<Row>
+			<UnitType>UNIT_FRENCH_MUSKETEER</UnitType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>		<Row>
+			<UnitType>UNIT_OTTOMAN_JANISSARY</UnitType>
 			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
 		</Row>
 		<Row>
