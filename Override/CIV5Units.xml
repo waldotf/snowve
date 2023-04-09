@@ -68581,7 +68581,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_BUILDING_IRONWORKS</ArtDefineTag>
 			<EnhancedYieldTech>TECH_FLIGHT</EnhancedYieldTech>
 			<TechEnhancedTourism>6</TechEnhancedTourism>
-			<PrereqTech>TECH_MACHINERY</PrereqTech>
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
