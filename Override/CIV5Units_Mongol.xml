@@ -11401,7 +11401,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -65989,7 +65989,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100639,7 +100639,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -142056,7 +142056,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fukujin</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN">
-			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness from Caravansaries</Text>
+			<Text>+2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] and +1 [ICON_HAPPINESS_1] Happiness from Caravansaries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN_SHORT">
 			<Text>Xian</Text>

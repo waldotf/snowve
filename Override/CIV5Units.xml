@@ -342843,6 +342843,12 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_FUKUJIN</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
 	</Belief_BuildingClassYieldChanges>
 	<Belief_BuildingClassHappiness>
 		<Delete BeliefType="BELIEF_PEACE_GARDENS" />
