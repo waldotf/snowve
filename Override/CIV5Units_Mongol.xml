@@ -30,7 +30,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_GOLD] Gold and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 10 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_GOLD] Gold and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 7 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
