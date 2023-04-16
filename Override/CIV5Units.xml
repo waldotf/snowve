@@ -328520,7 +328520,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_WWI_TANK_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WWI_TANK_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_WWI_TANK</Help>
-			<Combat>60</Combat>
+			<Combat>55</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>780</FaithCost>
