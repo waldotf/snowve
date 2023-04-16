@@ -139617,7 +139617,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				All units gain experience 100% faster.
+				All units gain experience 75% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 

@@ -276794,7 +276794,7 @@ Fruitstrike
 			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod>
 			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange>
 			<UpgradeDiscount>0</UpgradeDiscount>
-			<ExperiencePercent>100</ExperiencePercent>
+			<ExperiencePercent>75</ExperiencePercent>
 			<AdjacentMod>0</AdjacentMod>
 			<AttackMod>0</AttackMod>
 			<DefenseMod>0</DefenseMod>
