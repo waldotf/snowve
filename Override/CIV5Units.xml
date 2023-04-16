@@ -90615,7 +90615,38 @@ Fruitstrike
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>
-
+		<Row>
+			<ID>56</ID>
+			<Type>BUILD_ROAD_OIL</Type>
+			<Description>TXT_KEY_BUILD_ROAD</Description>
+			<Help>TXT_KEY_BUILD_ROAD_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_ROAD_REC</Recommendation>
+			<HotKey>KB_R</HotKey>
+			<HotKeyPriority>1</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>95</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>true</CtrlDownAlt>
+			<Time>200</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_BIOLOGY</PrereqTech>
+			<RouteType>ROUTE_ROAD</RouteType>
+			<EntityEvent>ENTITY_EVENT_SHOVEL</EntityEvent>
+			<IconIndex>24</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
 	</Builds>
 
 	<Table name="Calendars">
@@ -308784,6 +308815,10 @@ Fruitstrike
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_ROAD</BuildType>
 		</Row>
+				<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_ROAD_OIL</BuildType>
+		</Row>
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_RAILROAD</BuildType>
@@ -309035,6 +309070,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
+			<BuildType>BUILD_ROAD_OIL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
 			<BuildType>BUILD_RAILROAD</BuildType>
 		</Row>
 		<Row>
@@ -309111,6 +309150,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
+			<BuildType>BUILD_ROAD_OIL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
 			<BuildType>BUILD_PRUSSIAN_RAILROAD</BuildType>
 		</Row>
 		<Row>
@@ -309184,6 +309227,10 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_NGANGKARI</UnitType>
 			<BuildType>BUILD_ROAD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_NGANGKARI</UnitType>
+			<BuildType>BUILD_ROAD_OIL</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_NGANGKARI</UnitType>
@@ -309264,6 +309311,10 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_FAST_WORKER</UnitType>
 			<BuildType>BUILD_ROAD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FAST_WORKER</UnitType>
+			<BuildType>BUILD_ROAD_OIL</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_FAST_WORKER</UnitType>
@@ -346430,6 +346481,10 @@ Fruitstrike
 		<Update>
 			<Set Time="400" />
 			<Where Type="BUILD_ROAD" />
+		</Update>
+		<Update>
+			<Set Time="200" />
+			<Where Type="BUILD_ROAD_OIL" />
 		</Update>
 		<Update>
 			<Set Time="200" />
