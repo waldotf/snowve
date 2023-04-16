@@ -1765,7 +1765,7 @@
 		</Row>
 		<!-- Help tags -->
 		<Row Tag="TXT_KEY_WONDER_PANAMA_HELP1">
-			<Text>+8 [ICON_GOLD] Gold from External Sea [ICON_INTERNATIONAL_TRADE] Trade Routes and +2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production From Canals in the City where it is built. Receive a Free [ICON_GREAT_MERCHANT] Great Merchant.[NEWLINE][NEWLINE]City must be built on the coast. </Text>
+			<Text>Recieve 2 free cargos. +2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production From Canals in the City where it is built. Receive a Free [ICON_GREAT_MERCHANT] Great Merchant.[NEWLINE][NEWLINE]City must be built on the coast. </Text>
 		</Row>
 		<!-- Quote tags -->
 		<Row Tag="TXT_KEY_WONDER_PANAMA_QUOTE1">

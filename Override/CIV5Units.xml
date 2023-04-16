@@ -41296,6 +41296,11 @@ Fruitstrike
 			<NumUnits>1</NumUnits>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_PANAMA</BuildingType>
+			<UnitType>UNIT_CARGO_SHIP</UnitType>
+			<NumUnits>2</NumUnits>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_UFFIZI</BuildingType>
 			<UnitType>UNIT_ARTIST</UnitType>
 			<NumUnits>1</NumUnits>
@@ -46074,7 +46079,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>4</Yield>
+			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_DOJO</BuildingType>
@@ -86674,7 +86679,7 @@ Fruitstrike
 			<InstantSpyRankChange>0</InstantSpyRankChange>
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<NumTradeRouteBonus>2</NumTradeRouteBonus>
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
@@ -86688,7 +86693,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_PANAMA</BuildingClass>
 			<MaxStartEra>ERA_MODERN</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<PrereqTech>TECH_RAILROAD</PrereqTech>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
