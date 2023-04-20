@@ -10,6 +10,23 @@
 	
 	
 	<Language_en_US>
+	
+		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR">
+			<Text>[COLOR_CYAN]Scaled Spoils of War[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Instead of stealing a Technology from a sucessful City capture, you now instead gain a certain amount of [ICON_RESEARCH] Science towards the tech you normally would steal.[NEWLINE]This amount is based on the Era the Technology is in and is calculated using the base cost (includes game speed, but not other modifiers such as Known Tech Discounts).[NEWLINE]If the amount of [ICON_RESEARCH] Science added exceeds the base cost of the Technology, you simply gain the Technology like normal instead of [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]% amount of the Technology stolen for each era given in [ICON_RESEARCH] Science are (100% simply steals the entire tech like normal):[NEWLINE][COLOR_POSITIVE_TEXT]Ancient[ENDCOLOR] - [COLOR_POSITIVE_TEXT]Industrial[ENDCOLOR] era: 100%[NEWLINE][COLOR_POSITIVE_TEXT]Modern[ENDCOLOR] era: 75%[NEWLINE][COLOR_POSITIVE_TEXT]Atomic[ENDCOLOR] era: 50%[NEWLINE][COLOR_POSITIVE_TEXT]Information[ENDCOLOR] era: 25%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX">
+			<Text>[COLOR_CYAN]Combat Halt[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX_HELP">
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Given the Turn Timer is enabled, this option will disable Players at war with other Civilizations from queueing up unit actions during turn transitions. This does not include automated units.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_RESET_TURN_TIMER">
+			<Text>Reset the Turn Timer</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN">
 			<Text>Open Streamer Panel</Text>
 		</Row>
@@ -1202,7 +1219,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+2 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+2 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, 1 Writer Slot) and a Vocal Chamber (+2 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, 1 Musician Slot) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_TOURISM] Tourism), Writing Auditorium (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_TOURISM] Tourism) and a Vocal Chamber (+2 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_TOURISM] Tourism) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -3266,7 +3283,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Revolución Nacional</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BELZU">
-			<Text>Starting from the Medieval Era, expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
+			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT">
 			<Text>You nationalized the Mines! They now yield +1 [ICON_FOOD] Food</Text>
@@ -5119,16 +5136,16 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v31.4[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
 		</Row>
 	<!-- v26 -->
-		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR">
+		<Row Tag="TXT_KEY_GAME_OPTION_FAST_HAND">
 			<Text>Fast Hand</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
+		<Row Tag="TXT_KEY_GAME_OPTION_FAST_HAND_HELP">
 			<Text>With this option enabled, given the turns are simultaneous and the turn timer is active, Units may no longer paradrop and Airplanes may no longer be set to intercept during the second half of the Turn Timer (planes still intercept enemy aircraft if set before).</Text>
 		</Row>
 	<!-- --> 
@@ -12574,7 +12591,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14119,7 +14136,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD"> 
 			<Text>
-				Holy Sites provide +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold
+				Holy Sites provide +3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science and +3 [ICON_PEACE] Faith
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT"> 
@@ -67155,7 +67172,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101805,7 +101822,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112885,7 +112902,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives a +33% combat bonus VS Barbarians. Gain [ICON_CULTURE] Culture for the empire for each enemy unit killed. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [ICON_RESEARCH] Science for each enemy unit killed. The Heroic Epic is built twice as fast and provides +4 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture, [ICON_PRODUCTION] production and [ICON_GOLD] Gold. All cities receive +10% [ICON_FOOD] Food. [ICON_GREAT_GENERAL] Great Generals can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives a +33% combat bonus VS Barbarians. Gain [ICON_CULTURE] Culture for the empire for each enemy unit killed. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [ICON_RESEARCH] Science for each enemy unit killed. All cities receive +10% [ICON_FOOD] Food. [ICON_GREAT_GENERAL] Great Generals can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -113300,7 +113317,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+10% [ICON_STRENGTH] combat strength for all non-air Units and military units gain 50% more Experience from combat.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [ICON_HAPPINESS_1] Happiness, +4 [ICON_PRODUCTION] Production, +4 [ICON_GOLD] Gold and +4 [ICON_CULTURE] Culture. Military units gain 50% more Experience from combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -135290,7 +135307,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RINASCIMENTO"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Specialists. Upon completing a policy tree, receive a burst of [ICON_GOLDEN_AGE] Golden Age Points (250).
+				+1 [ICON_CULTURE] Culture from Specialists. Upon completing a policy tree, receive a burst of [ICON_GOLDEN_AGE] Golden Age Points. If already in a [ICON_GOLDEN_AGE] Golden Age, extend it instead.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RINASCIMENTO_SHORT"> 
@@ -139183,6 +139200,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Viet Cong
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_VIETCONG"> 
+			<Text>
+				Unique unit for Vietnam. Replaces the Infantry. Has a higher base [ICON_STRENGTH] Strength, more movement and performs a ranged attack before it performes a melee on. Also has a [ICON_STRENGTH] Combat bonus against Gunpowder Units.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VOORTREKKER"> 
 			<Text>
 				Unique unit for the Boers Republic. Replaces the Great War Infantry. Marginally cheaper and can build farms fast. Has a combat bonus when defending and heals completely upon killing a unit.
@@ -142655,4 +142677,3 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Language_ZH_Hant_HK>
 	</Language_ZH_Hant_HK>
 </GameData>
-

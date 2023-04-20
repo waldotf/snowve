@@ -28212,31 +28212,19 @@
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_STONE_CIRCLES</BeliefType> 
@@ -29136,6 +29124,7 @@
 		<Column name="SpreadModifierOwnedCities" type="INTEGER"  default="0"/>
 		<Column name="SpreadModifierUnownedCities" type="INTEGER"  default="0"/>
 		<Column name="GoldenAgeTurns" type="INTEGER"  default="0"/>
+		<Column name="NumFreeSettlers" type="INTEGER"  default="0"/>
 	</Table> 
 	<Beliefs>
 		<Delete />
@@ -32958,7 +32947,8 @@
 			<ExtraTradeRoutes>0</ExtraTradeRoutes> 
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute> 
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities> 
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities> 
+			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
+			<NumFreeSettlers>1</NumFreeSettlers> <!-- now free prophet, remind me to change it up later -->
 		</Row>
 		<Row> 
 			<ID>95</ID> 
@@ -38377,7 +38367,7 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_BASIL</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_ZIGGGURAT</BuildingType> 
@@ -85974,7 +85964,7 @@
 			<NukeModifier>0</NukeModifier> 
 			<NukeExplosionRand>0</NukeExplosionRand> 
 			<HealRateChange>0</HealRateChange> 
-			<Happiness>1</Happiness> 
+			<Happiness>0</Happiness> 
 			<UnmoddedHappiness>0</UnmoddedHappiness> 
 			<UnhappinessModifier>0</UnhappinessModifier> 
 			<HappinessPerCity>0</HappinessPerCity> 
@@ -89831,7 +89821,8 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_ARTIST_HOUSE</BuildingClass> 
 			<ArtDefineTag>TEMPLE</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech>			
+			<TechEnhancedTourism>1</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
@@ -89963,7 +89954,8 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_WRITER_HOUSE</BuildingClass> 
 			<ArtDefineTag>TEMPLE</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech>			
+			<TechEnhancedTourism>1</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
@@ -90095,7 +90087,8 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_MUSIC_HOUSE</BuildingClass> 
 			<ArtDefineTag>TEMPLE</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech>			
+			<TechEnhancedTourism>1</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
@@ -91930,8 +91923,7 @@
 			<ShiftDown>false</ShiftDown> 
 			<ShiftDownAlt>false</ShiftDownAlt> 
 			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Time>400</Time> 
+			<CtrlDownAlt>false</CtrlDownAlt>
 			<Cost>0</Cost> 
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>false</Kill> 
@@ -92452,7 +92444,7 @@
 			<Repair>true</Repair> 
 			<RemoveRoute>false</RemoveRoute> 
 			<Water>false</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
+			<CanBeEmbarked>true</CanBeEmbarked> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>36</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
@@ -93176,10 +93168,11 @@
 			<ShiftDown>false</ShiftDown> 
 			<ShiftDownAlt>false</ShiftDownAlt> 
 			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
 			<Cost>0</Cost> 
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
-			<Kill>true</Kill> 
+			<Kill>false</Kill> 
 			<Repair>false</Repair> 
 			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
@@ -93360,10 +93353,11 @@
 			<ShiftDown>false</ShiftDown> 
 			<ShiftDownAlt>false</ShiftDownAlt> 
 			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
 			<Cost>0</Cost> 
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>true</Kill> 
+			<Kill>false</Kill> 
 			<Repair>false</Repair> 
 			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
@@ -118572,7 +118566,7 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_PHILIPPINES</CivilizationType>
-			<UnitClassType>UNITCLASS_MARINE</UnitClassType>
+			<UnitClassType>UNITCLASS_EXPEDITIONARY_FORCE</UnitClassType>
 			<UnitType>UNIT_PHILIPINO_MARINE</UnitType>
 		</Row>
 		<Row>
@@ -150942,6 +150936,26 @@
 		<Row>
 			<ID>43</ID> 
 			<Type>GAMEOPTION_FAST_HAND</Type>
+			<Description>TXT_KEY_GAME_OPTION_FAST_HAND</Description>
+			<Help>TXT_KEY_GAME_OPTION_FAST_HAND_HELP</Help>
+			<Default>false</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>44</ID> 
+			<Type>GAMEOPTION_FIRSTMOVE_FIX</Type>
+			<Description>TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX</Description>
+			<Help>TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX_HELP</Help>
+			<Default>false</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>45</ID> 
+			<Type>GAMEOPTION_SPOILS_OF_WAR</Type>
 			<Description>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR</Description>
 			<Help>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP</Help>
 			<Default>false</Default> 
@@ -223592,7 +223606,7 @@
 			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
-			<GridX>4</GridX> 
+			<GridX>5</GridX> 
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
@@ -242168,7 +242182,7 @@
 		</Row>
 <!-- Honor change 19.3 -->
 		<Row> 
-			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
 			<CultureChange>4</CultureChange> 
 		</Row>
@@ -242209,7 +242223,7 @@
 	<Policy_BuildingClassHappiness>
 		<Delete />
 		<Row>
-			<PolicyType>POLICY_HONOR_FINISHER</PolicyType>
+			<PolicyType>POLICY_DISCIPLINE</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<Happiness>4</Happiness>
 		</Row>
@@ -242681,7 +242695,7 @@
 			<ProductionModifier>50</ProductionModifier> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
@@ -243047,13 +243061,13 @@
 			<YieldChange>4</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>4</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<YieldChange>4</YieldChange> 
@@ -244473,11 +244487,12 @@
 	</Table> 
 	<Policy_FreePromotions>
 		<Delete />
-
+<!--
 		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 		</Row>
+-->
 		<Row> 
 			<PolicyType>POLICY_EXPLORATION</PolicyType> 
 			<PromotionType>PROMOTION_NAVAL_TRADITION</PromotionType> 
@@ -245019,10 +245034,6 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
-			<PrereqPolicy>POLICY_PROFESSIONAL_ARMY</PrereqPolicy> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<PrereqPolicy>POLICY_PROFESSIONAL_ARMY</PrereqPolicy> 
 		</Row>
 		<Row> 
@@ -272044,16 +272055,6 @@
 			<DefaultUnit>UNIT_BYZANTINE_DROMON</DefaultUnit> 
 		</Row>
 		<Row> 
-			<ID>107</ID> 
-			<Type>UNITCLASS_WORKER_ENGINEER</Type> 
-			<Description>TXT_KEY_UNIT_ENGINEER</Description> 
-			<MaxGlobalInstances>-1</MaxGlobalInstances> 
-			<MaxTeamInstances>-1</MaxTeamInstances> 
-			<MaxPlayerInstances>-1</MaxPlayerInstances> 
-			<InstanceCostModifier>0</InstanceCostModifier> 
-			<DefaultUnit>UNIT_WORKER_ENGINEER</DefaultUnit> 
-		</Row>
-		<Row> 
 			<ID>108</ID> 
 			<Type>UNITCLASS_SWISS_REISLAUFER</Type> 
 			<Description>TXT_KEY_UNIT_SWISS_REISLAUFER</Description> 
@@ -272685,11 +272686,6 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_FAST_WORKER</UnitType> 
-			<SelectionSound>AS2D_SELECT_WORKER</SelectionSound> 
-			<FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 			<SelectionSound>AS2D_SELECT_WORKER</SelectionSound> 
 			<FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound> 
 		</Row>
@@ -312939,10 +312935,6 @@
 			<UnitType>UNIT_FAST_WORKER</UnitType> 
 		</Row>
 		<Row> 
-			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-		</Row>
-		<Row> 
 			<PromotionType>PROMOTION_FAST_ADMIRAL</PromotionType> 
 			<UnitType>UNIT_GREAT_ADMIRAL</UnitType> 
 		</Row>
@@ -312953,10 +312945,6 @@
 		<Row> 
 			<PromotionType>PROMOTION_MAORI_CIVILIAN</PromotionType> 
 			<UnitType>UNIT_WORKER</UnitType> 
-		</Row>
-			<Row> 
-			<PromotionType>PROMOTION_MAORI_CIVILIAN</PromotionType> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_MAORI_CIVILIAN</PromotionType> 
@@ -313001,10 +312989,6 @@
 		<Row> 
 			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType> 
 			<UnitType>UNIT_WORKER</UnitType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType> 
@@ -316092,10 +316076,6 @@
 			<UnitAIType>UNITAI_WORKER_SEA</UnitAIType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<UnitAIType>UNITAI_WORKER_SEA</UnitAIType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_AUSTRALIA_WORKER</UnitType> 
 			<UnitAIType>UNITAI_WORKER_SEA</UnitAIType> 
 		</Row>
@@ -317304,10 +317284,6 @@
 			<UnitType>UNIT_WORKER</UnitType> 
 			<UnitAIType>UNITAI_WORKER</UnitAIType> 
 		</Row>
-			<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<UnitAIType>UNITAI_WORKER</UnitAIType> 
-		</Row>
 		<Row> 
 			<UnitType>UNIT_TACHANKA</UnitType> 
 			<UnitAIType>UNITAI_DEFENSE</UnitAIType> 
@@ -317591,19 +317567,11 @@
 		</Row>
 		-->
 		<Row>
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType>
-			<BuildType>BUILD_ROCK_HEWN</BuildType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_ROCK_HEWN</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
-			<BuildType>BUILD_MC_SCOTTISH_CLAN_CASTLE</BuildType>
-		</Row>
-			<Row>
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType>
 			<BuildType>BUILD_MC_SCOTTISH_CLAN_CASTLE</BuildType>
 		</Row>
 		<Row> 
@@ -317710,23 +317678,6 @@
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_OFFSHORE_PLATFORM_WORKER</BuildType> 
 		</Row>
-		
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_FISHING_BOATS_WORKER</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_OFFSHORE_PLATFORM_WORKER</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_ARGENTINA_FARM</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_ARGENTINA_PASTURE</BuildType> 
-		</Row>
 		<Row> 
 			<UnitType>UNIT_FAST_WORKER</UnitType> 
 			<BuildType>BUILD_FISHING_BOATS_WORKER</BuildType> 
@@ -317754,10 +317705,6 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
-			<BuildType>BUILD_CHILE_FISHING_BOATS</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 			<BuildType>BUILD_CHILE_FISHING_BOATS</BuildType> 
 		</Row>
 		<Row> 
@@ -317801,25 +317748,14 @@
 			<BuildType>BUILD_TERRACE_FARM</BuildType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_TERRACE_FARM</BuildType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
-			<BuildType>BUILD_MOAI</BuildType> 
-		</Row>
-			<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 			<BuildType>BUILD_MOAI</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_POLDER</BuildType> 
 		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_POLDER</BuildType> 
-		</Row>
+
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_WATER_POLDER</BuildType> 
@@ -317845,23 +317781,11 @@
 			<BuildType>BUILD_BRAZILWOOD_CAMP</BuildType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_BRAZILWOOD_CAMP</BuildType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_KASBAH</BuildType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_KASBAH</BuildType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
-			<BuildType>BUILD_FEITORIA</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 			<BuildType>BUILD_FEITORIA</BuildType> 
 		</Row>
 		<Row> 
@@ -317877,14 +317801,6 @@
 			<BuildType>BUILD_MOTTE</BuildType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_CHATEAU</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_MOTTE</BuildType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_PEDITE</UnitType> 
 			<BuildType>BUILD_MOTTE</BuildType> 
 		</Row>
@@ -317894,10 +317810,6 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
-			<BuildType>BUILD_TEPE</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 			<BuildType>BUILD_TEPE</BuildType> 
 		</Row>
 		<Row> 
@@ -318084,93 +317996,10 @@
 			<UnitType>UNIT_FAST_WORKER</UnitType> 
 			<BuildType>BUILD_REMOVE_ROUTE</BuildType> 
 		</Row>
-		
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_ROAD</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_RAILROAD</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_FARM</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_MINE</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_TRADING_POST</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_LUMBERMILL</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_PASTURE</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_CAMP</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_PLANTATION</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_RUBBER_PLANTATION</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_QUARRY</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_WELL</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_FORT</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_REMOVE_JUNGLE</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_REMOVE_MARSH</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_REMOVE_FOREST</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_SCRUB_FALLOUT</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_REPAIR</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_REMOVE_ROUTE</BuildType> 
-		</Row>
-		
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_GOTH</BuildType> 
 		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_GOTH</BuildType> 
-		</Row>
-		
 		<Row> 
 			<UnitType>UNIT_DALAILAMA</UnitType> 
 			<BuildType>BUILD_HOLY_SITE</BuildType> 
@@ -318178,10 +318007,6 @@
 		
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
-			<BuildType>BUILD_TIBET</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
 			<BuildType>BUILD_TIBET</BuildType> 
 		</Row>
 		<Row> 
@@ -318217,10 +318042,6 @@
 			<BuildType>BUILD_CITADEL</BuildType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<BuildType>BUILD_PONTOON_BRIDGE</BuildType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_PONTOON_BRIDGE</BuildType> 
 		</Row>
@@ -318243,10 +318064,6 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
-			<BuildType>BUILD_MC_MAORI_PA</BuildType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType>
 			<BuildType>BUILD_MC_MAORI_PA</BuildType>
 		</Row>
 		
@@ -318468,20 +318285,6 @@
 	</Table> 
 	<Unit_ClassUpgrades>
 		<Delete />
-
-		<Row> 
-			<UnitType>UNIT_WORKER</UnitType> 
-			<UnitClassType>UNITCLASS_WORKER_ENGINEER</UnitClassType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_AUSTRALIA_WORKER</UnitType> 
-			<UnitClassType>UNITCLASS_WORKER_ENGINEER</UnitClassType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_FAST_WORKER</UnitType> 
-			<UnitClassType>UNITCLASS_WORKER_ENGINEER</UnitClassType> 
-		</Row>
-
 		<Row> 
 			<UnitType>UNIT_ENGLISH_SHIPOFTHELINE</UnitType> 
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType> 
@@ -321272,11 +321075,6 @@
 			<Flavor>30</Flavor> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_WORKER_ENGINEER</UnitType> 
-			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType> 
-			<Flavor>30</Flavor> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType> 
 			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType> 
 			<Flavor>30</Flavor> 
@@ -323013,6 +322811,10 @@
 			<PromotionType>PROMOTION_ANTI_GUNPOWDER</PromotionType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_VIETCONG</UnitType> 
+			<PromotionType>PROMOTION_ANTI_GUNPOWDER</PromotionType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_KONNITSA</UnitType> 
 			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
 		</Row>
@@ -323047,14 +322849,6 @@
 		<Row> 
 			<UnitType>UNIT_PHALANXX</UnitType> 
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_VIETCONG</UnitType> 
-			<PromotionType>PROMOTION_INVISIBLE_SUBMARINE</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_VIETCONG</UnitType> 
-			<PromotionType>PROMOTION_HOVERING_UNIT</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_HITTITE_CHARIOT</UnitType> 
@@ -327335,7 +327129,6 @@
 			<Mechanized>false</Mechanized> 
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<ObsoleteTech>TECH_RAILROAD</ObsoleteTech>
 			<HurryCostModifier>0</HurryCostModifier> 
 			<AdvancedStartCost>20</AdvancedStartCost> 
 			<MinAreaSize>-1</MinAreaSize> 
@@ -327373,7 +327166,7 @@
 			<Unhappiness>0</Unhappiness> 
 			<UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo> 
 			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation> 
-			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
 			<ShowInPedia>true</ShowInPedia> 
@@ -327469,7 +327262,8 @@
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
-			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas> 
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<PrereqTech>TECH_SAILING</PrereqTech>
 		</Row>
 		
 		<Row> 
@@ -340774,15 +340568,15 @@
 			<Description>TXT_KEY_UNIT_VIETCONG</Description> 
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_INFANTRY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy> 
-			<Help>TXT_KEY_UNIT_HELP_INFANTRY</Help> 
-			<Combat>70</Combat> 
+			<Help>TXT_KEY_UNIT_HELP_VIETCONG</Help> 
+			<Combat>75</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>350</Cost> 
 			<FaithCost>750</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
-			<Moves>2</Moves> 
+			<Moves>3</Moves> 
 			<Immobile>false</Immobile> 
 			<Range>0</Range> 
 			<BaseSightRange>2</BaseSightRange> 
@@ -347466,95 +347260,6 @@
 			<UnitFlagAtlas>PG_GRANCOLOMBIA_LLANERO_FLAG_ATLAS</UnitFlagAtlas> 
 		</Row>
 		<Row> 
-			<ID>249</ID> 
-			<Type>UNIT_WORKER_ENGINEER</Type> 
-			<Description>TXT_KEY_UNIT_ENGINEER</Description> 
-			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_WORKER_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_UNIT_WORKER_STRATEGY</Strategy> 
-			<Help>TXT_KEY_UNIT_HELP_WORKER</Help> 
-			<Combat>0</Combat> 
-			<RangedCombat>0</RangedCombat> 
-			<Cost>120</Cost> 
-			<FaithCost>0</FaithCost> 
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
-			<PurchaseOnly>false</PurchaseOnly> 
-			<MoveAfterPurchase>false</MoveAfterPurchase> 
-			<Moves>2</Moves> 
-			<Immobile>false</Immobile> 
-			<Range>0</Range> 
-			<BaseSightRange>2</BaseSightRange> 
-			<Class>UNITCLASS_WORKER_ENGINEER</Class> 
-			<Capture>UNITCLASS_WORKER_ENGINEER</Capture> 
-			<Domain>DOMAIN_LAND</Domain> 
-			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority> 
-			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI> 
-			<Food>false</Food> 
-			<NoBadGoodies>false</NoBadGoodies> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MilitarySupport>false</MilitarySupport> 
-			<MilitaryProduction>false</MilitaryProduction> 
-			<Pillage>false</Pillage> 
-			<Found>false</Found> 
-			<FoundAbroad>false</FoundAbroad> 
-			<CultureBombRadius>0</CultureBombRadius> 
-			<GoldenAgeTurns>0</GoldenAgeTurns> 
-			<FreePolicies>0</FreePolicies> 
-			<OneShotTourism>0</OneShotTourism> 
-			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers> 
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense> 
-			<PrereqResources>false</PrereqResources> 
-			<Mechanized>false</Mechanized> 
-			<Suicide>false</Suicide> 
-			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_RAILROAD</PrereqTech> 
-			<HurryCostModifier>0</HurryCostModifier> 
-			<AdvancedStartCost>20</AdvancedStartCost> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<AirInterceptRange>0</AirInterceptRange> 
-			<AirUnitCap>0</AirUnitCap> 
-			<NukeDamageLevel>-1</NukeDamageLevel> 
-			<WorkRate>150</WorkRate> 
-			<NumFreeTechs>0</NumFreeTechs> 
-			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount> 
-			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount> 
-			<RushBuilding>false</RushBuilding> 
-			<BaseHurry>0</BaseHurry> 
-			<HurryMultiplier>0</HurryMultiplier> 
-			<BaseGold>0</BaseGold> 
-			<NumGoldPerEra>0</NumGoldPerEra> 
-			<SpreadReligion>false</SpreadReligion> 
-			<RemoveHeresy>false</RemoveHeresy> 
-			<ReligionSpreads>0</ReligionSpreads> 
-			<ReligiousStrength>0</ReligiousStrength> 
-			<FoundReligion>false</FoundReligion> 
-			<RequiresEnhancedReligion>false</RequiresEnhancedReligion> 
-			<ProhibitsSpread>false</ProhibitsSpread> 
-			<CanBuyCityState>false</CanBuyCityState> 
-			<CombatLimit>0</CombatLimit> 
-			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<Trade>false</Trade> 
-			<NumExoticGoods>0</NumExoticGoods> 
-			<RangedCombatLimit>0</RangedCombatLimit> 
-			<XPValueAttack>0</XPValueAttack> 
-			<XPValueDefense>0</XPValueDefense> 
-			<Conscription>0</Conscription> 
-			<ExtraMaintenanceCost>0</ExtraMaintenanceCost> 
-			<NoMaintenance>false</NoMaintenance> 
-			<Unhappiness>0</Unhappiness> 
-			<UnitArtInfo>ART_DEF_UNIT__WORKER_LATE</UnitArtInfo> 
-			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation> 
-			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
-			<LeaderExperience>0</LeaderExperience> 
-			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>false</ShowInPedia> 
-			<MoveRate>BIPED</MoveRate> 
-			<UnitFlagIconOffset>4</UnitFlagIconOffset> 
-			<PortraitIndex>43</PortraitIndex> 
-			<IconAtlas>UNIT_ATLAS_2</IconAtlas> 
-			<UnitFlagAtlas>DLC02_UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Row> 
 			<ID>251</ID> 
 			<Type>UNIT_GEORGIA_KHEVSUR</Type> 
 			<Description>TXT_KEY_UNIT_GEORGIA_KHEVSUR</Description> 
@@ -348645,8 +348350,3 @@
 	</Yields> 
 <!-- CS STEALING -->
 </GameData>
-
-
-
-
-
