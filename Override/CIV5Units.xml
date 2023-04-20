@@ -167350,12 +167350,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
-			<TechType>TECH_THEOLOGY</TechType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<TechType>TECH_MACHINERY</TechType>
 			<YieldType>YIELD_GOLD</YieldType>
@@ -167647,6 +167641,12 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
 			<TechType>TECH_FERTILIZER</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
+			<TechType>TECH_THEOLOGY</TechType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Improvement_TechYieldChanges>
@@ -347703,12 +347703,6 @@ Fruitstrike
 			<TechType>TECH_FERTILIZER</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
-			<TechType>TECH_THEOLOGY</TechType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>0</Yield>
 		</Row>
 	</Improvement_TechYieldChanges>
 	<Specialists>
