@@ -347459,7 +347459,7 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
