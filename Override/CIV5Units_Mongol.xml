@@ -142062,7 +142062,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Xian</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN">
-			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Strategic Resources.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Strategic Resources.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED_SHORT">
 			<Text>Greed</Text>
