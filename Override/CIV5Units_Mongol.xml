@@ -2087,7 +2087,7 @@
 			<Text>Revolución Nacional</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BELZU">
-			<Text>Upon the discovery of Banking, expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
+			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT">
 			<Text>You nationalized the Mines! They now yield +1 [ICON_FOOD] Food</Text>
