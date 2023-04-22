@@ -1986,16 +1986,18 @@ function Italy_OnPolicyAdopted(playerID, policyID)
 					--amount made for quick speed, but scales with other speeds.
 					local iGoldenageturns = 5 * (GameInfo.GameSpeeds[Game.GetGameSpeedType()].GoldenAgePercent / 100);
 					local iGoldenagepoints = 312.5 * (GameInfo.GameSpeeds[Game.GetGameSpeedType()].GoldenAgePercent / 100)
-					if player:IsGoldenAge() then
-						player:ChangeGoldenAgeTurns(iGoldenageturns)
-						if iGoldenageturns == 1 then
-							Events.GameplayAlertMessage("Your people become inspired by your political prowess! " .. iGoldenageturns .. " turn has been added to your [ICON_GOLDEN_AGE] Golden Age!")
+					if Game.GetActivePlayer() == playerID then
+						if player:IsGoldenAge() then
+							player:ChangeGoldenAgeTurns(iGoldenageturns)
+							if iGoldenageturns == 1 then
+								Events.GameplayAlertMessage("Your people become inspired by your political prowess! " .. iGoldenageturns .. " turn has been added to your [ICON_GOLDEN_AGE] Golden Age!")
+							else
+								Events.GameplayAlertMessage("Your people become inspired by your political prowess! " .. iGoldenageturns .. " turns have been added to your [ICON_GOLDEN_AGE] Golden Age!")
+							end
 						else
-							Events.GameplayAlertMessage("Your people become inspired by your political prowess! " .. iGoldenageturns .. " turns have been added to your [ICON_GOLDEN_AGE] Golden Age!")
+							player:ChangeGoldenAgeProgressMeter(iGoldenagepoints)
+							Events.GameplayAlertMessage("Your people become inspired by your political prowess! " .. iGoldenagepoints .. " [ICON_GOLDEN_AGE] Golden Age points have been added to your [ICON_GOLDEN_AGE] Golden Age progress!")
 						end
-					else
-						player:ChangeGoldenAgeProgressMeter(iGoldenagepoints)
-						Events.GameplayAlertMessage("Your people become inspired by your political prowess! " .. iGoldenagepoints .. " [ICON_GOLDEN_AGE] Golden Age points have been added to your [ICON_GOLDEN_AGE] Golden Age progress!")
 					end
 				end
 			end
@@ -2448,7 +2450,6 @@ if (bIsActive and iCiv) then
 		if (pPlayer:GetCivilizationType() == iCiv) then
 			local iGoldenagepointsColombia = 125 * GameInfo.GameSpeeds[Game.GetGameSpeedType()].GoldenAgePercent / 100
 			pPlayer:ChangeGoldenAgeProgressMeter(iGoldenagepointsColombia)
-			Events.GameplayAlertMessage("Your recent battle has inspired your people!" .. iGoldenagepointsColombia .. " [ICON_GOLDEN_AGE] Golden Age points have been added to your [ICON_GOLDEN_AGE] Golden Age progress!")
 		end
 	end
     function ColombiaTrait(iPlayer)

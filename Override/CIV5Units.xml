@@ -13434,7 +13434,7 @@
 		<Row> 
 			<StrategicViewType>ART_DEF_UNIT__WORKER_LATE</StrategicViewType> 
 			<TileType>Unit</TileType> 
-			<Asset>SV_Treasure.dds</Asset> 
+			<Asset>SV_Worker.dds</Asset> 
 		</Row>
 	</ArtDefine_StrategicView> 
 
@@ -28212,19 +28212,19 @@
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>3</Yield> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_STONE_CIRCLES</BeliefType> 
@@ -47076,22 +47076,22 @@
 		<Row> 
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_ARTIST_HOUSE</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_ARTIST_HOUSE</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType> 
@@ -89822,9 +89822,7 @@
 			<BuildingClass>BUILDINGCLASS_ARTIST_HOUSE</BuildingClass> 
 			<ArtDefineTag>TEMPLE</ArtDefineTag> 
 			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech>			
-			<TechEnhancedTourism>1</TechEnhancedTourism>
-			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<SpecialistCount>1</SpecialistCount>
+			<TechEnhancedTourism>3</TechEnhancedTourism>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
@@ -89954,10 +89952,6 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_WRITER_HOUSE</BuildingClass> 
 			<ArtDefineTag>TEMPLE</ArtDefineTag> 
-			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech>			
-			<TechEnhancedTourism>1</TechEnhancedTourism>
-			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<SpecialistCount>1</SpecialistCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
@@ -90086,11 +90080,9 @@
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_MUSIC_HOUSE</BuildingClass> 
-			<ArtDefineTag>TEMPLE</ArtDefineTag> 
-			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech>			
-			<TechEnhancedTourism>1</TechEnhancedTourism>
-			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<SpecialistCount>1</SpecialistCount>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<SpecialistCount>1</SpecialistCount>			
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
@@ -135507,12 +135499,13 @@
 			<ID>21</ID> 
 			<Type>CONTROL_SCORES</Type> 
 			<Description>TXT_KEY_ACTION_SCORES</Description> 
-			<Help>TXT_KEY_ACTION_SCORES_HELP</Help> 
+			<Help>TXT_KEY_ACTION_SCORES_HELP</Help>
+			<HotKey>KB_U</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>false</AltDown> 
 			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
+			<ShiftDown>true</ShiftDown> 
 			<ShiftDownAlt>false</ShiftDownAlt> 
 			<CtrlDown>false</CtrlDown> 
 			<CtrlDownAlt>false</CtrlDownAlt> 
@@ -347764,8 +347757,8 @@
 			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>65</UnitFlagIconOffset> 
-			<PortraitIndex>0</PortraitIndex> 
-			<IconAtlas>CIVIL_WAR_RESOURCE_ATLAS_EXP2</IconAtlas> 
+			<PortraitIndex>10</PortraitIndex> 
+			<IconAtlas>LEKMOD_UNIT_ATLAS</IconAtlas> 
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas> 
 		</Row>
 	</Units> 

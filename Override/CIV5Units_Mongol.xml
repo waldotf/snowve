@@ -15,7 +15,7 @@
 			<Text>[COLOR_CYAN]Scaled Spoils of War[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Instead of stealing a Technology from a sucessful City capture, you now instead gain a certain amount of [ICON_RESEARCH] Science towards the tech you normally would steal.[NEWLINE]This amount is based on the Era the Technology is in and is calculated using the base cost (includes game speed, but not other modifiers such as Known Tech Discounts).[NEWLINE]If the amount of [ICON_RESEARCH] Science added exceeds the base cost of the Technology, you simply gain the Technology like normal instead of [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]% amount of the Technology stolen for each era given in [ICON_RESEARCH] Science are (100% simply steals the entire tech like normal):[NEWLINE][COLOR_POSITIVE_TEXT]Ancient[ENDCOLOR] - [COLOR_POSITIVE_TEXT]Industrial[ENDCOLOR] era: 100%[NEWLINE][COLOR_POSITIVE_TEXT]Modern[ENDCOLOR] era: 75%[NEWLINE][COLOR_POSITIVE_TEXT]Atomic[ENDCOLOR] era: 50%[NEWLINE][COLOR_POSITIVE_TEXT]Information[ENDCOLOR] era: 25%</Text>
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Instead of stealing a Technology from a successful City capture, you now instead gain a certain amount of [ICON_RESEARCH] Science towards the tech you normally would steal.[NEWLINE]This amount is based on the Era the Technology is in and is calculated using the base cost (includes game speed, but not other modifiers such as Known Tech Discounts).[NEWLINE]If the amount of [ICON_RESEARCH] Science added exceeds the base cost of the Technology, you simply gain the Technology like normal instead of [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]% amount of the Technology stolen for each era given in [ICON_RESEARCH] Science are (100% simply steals the entire tech like normal):[NEWLINE][COLOR_POSITIVE_TEXT]Ancient[ENDCOLOR] - [COLOR_POSITIVE_TEXT]Industrial[ENDCOLOR] era: 100%[NEWLINE][COLOR_POSITIVE_TEXT]Modern[ENDCOLOR] era: 75%[NEWLINE][COLOR_POSITIVE_TEXT]Atomic[ENDCOLOR] era: 50%[NEWLINE][COLOR_POSITIVE_TEXT]Information[ENDCOLOR] era: 25%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX">
 			<Text>[COLOR_CYAN]Combat Halt[ENDCOLOR]</Text>
@@ -98,6 +98,17 @@
 		<Row Tag="TXT_KEY_MISC_TURN_TIMER_RESET"> 
             <Text>
              The Turn Timer has been reset by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR].
+            </Text>
+        </Row>
+		
+		<Row Tag="TXT_KEY_MISC_TURN_TIMER_PAUSE"> 
+            <Text>
+             The Turn Timer has been paused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR].
+            </Text>
+        </Row>
+		<Row Tag="TXT_KEY_MISC_TURN_TIMER_UNPAUSE"> 
+            <Text>
+             The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR].
             </Text>
         </Row>
 		
@@ -1219,7 +1230,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_TOURISM] Tourism), Writing Auditorium (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_TOURISM] Tourism) and a Vocal Chamber (+2 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_TOURISM] Tourism) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +3 [ICON_TOURISM] Tourism), Writing Auditorium (+3 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith) and a Vocal Chamber (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, 1 [ICON_GREAT_MUSICIAN] Great Musician Slot) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -5136,7 +5147,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Lekmod v31.7[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -12591,7 +12602,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14136,7 +14147,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD"> 
 			<Text>
-				Holy Sites provide +3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science and +3 [ICON_PEACE] Faith
+				Holy Sites provide +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science. Spawn a free Great Prophet.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT"> 
@@ -67172,7 +67183,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101822,7 +101833,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
