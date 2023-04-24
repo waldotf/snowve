@@ -276825,7 +276825,7 @@ Fruitstrike
 			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod>
 			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange>
 			<UpgradeDiscount>0</UpgradeDiscount>
-			<ExperiencePercent>75</ExperiencePercent>
+			<ExperiencePercent>50</ExperiencePercent>
 			<AdjacentMod>0</AdjacentMod>
 			<AttackMod>0</AttackMod>
 			<DefenseMod>0</DefenseMod>
@@ -335168,7 +335168,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_RIFLE</Help>
-			<Combat>34</Combat>
+			<Combat>32</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>400</Cost>
 			<FaithCost>600</FaithCost>
