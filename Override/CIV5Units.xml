@@ -328576,7 +328576,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_WWI_TANK_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WWI_TANK_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_WWI_TANK</Help>
-			<Combat>55</Combat>
+			<Combat>58</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>780</FaithCost>
@@ -347459,7 +347459,7 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
