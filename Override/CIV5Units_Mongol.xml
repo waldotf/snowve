@@ -11401,7 +11401,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13191,7 +13191,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_CRAFTS"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production in every city with [ICON_CITIZEN] population 2+.
+				+1 [ICON_PRODUCTION] Production in every city with [ICON_CITIZEN] population 3+.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_CRAFTSMEN"> 
@@ -13756,7 +13756,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold and +1 [ICON_PRODUCTION] Production
+				Temples provide +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER_SHORT"> 
@@ -13836,7 +13836,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET"> 
 			<Text>
-				+1 [ICON_FOOD] Food from cities and +25% border expansion rate
+				+1 [ICON_FOOD] Food from cities and +25% border expansion rate in cities with at least 3 population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET_SHORT"> 
@@ -65989,7 +65989,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100639,7 +100639,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -142194,7 +142194,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold and +2 [ICON_PRODUCTION] Production
+				Temples provide +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
