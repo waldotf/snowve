@@ -342879,7 +342879,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELF_FAITH</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
