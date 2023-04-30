@@ -342710,12 +342710,14 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<!--
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		-->
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
@@ -342776,7 +342778,7 @@ Fruitstrike
 		</Update>
 		<Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
