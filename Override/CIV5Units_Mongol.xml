@@ -141645,7 +141645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold from Water Mills and Lighthouses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production from Gardens and Lighthouses, +1 [ICON_GOLD] Gold from Water Mills and Lighthouses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
@@ -142050,7 +142050,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
