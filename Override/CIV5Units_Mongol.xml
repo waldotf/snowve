@@ -14184,6 +14184,21 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from buildings unlocked by Religious Beliefs
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_KEKW1_SHORT"> 
+			<Text>
+				KEKW1
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_KEKW2_SHORT"> 
+			<Text>
+				KEKW2
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_KEKW1"> 
+			<Text>
+				[ICON_DENOUNCE] double piety...
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT"> 
 			<Text>
 				Sacred Sites
