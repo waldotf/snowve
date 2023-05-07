@@ -342522,13 +342522,13 @@ Fruitstrike
 			<BeliefType>BELIEF_XIAN</BeliefType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_XIAN</BeliefType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_XIAN</BeliefType>
