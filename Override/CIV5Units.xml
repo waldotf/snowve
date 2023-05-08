@@ -34323,6 +34323,7 @@ Fruitstrike
 		<Column name="PrereqTech" type="text" />
 		<Column name="Time" type="integer" />
 		<Column name="Production" type="integer" default="0" />
+		<Column name="Food" type="integer" default="0" />
 		<Column name="Cost" type="integer" default="0" />
 		<Column name="Remove" type="boolean" default="0" />
 	</Table>
@@ -34571,6 +34572,36 @@ Fruitstrike
 			<Production>20</Production>
 			<Cost>0</Cost>
 			<Remove>true</Remove>
+		</Row>
+		<Row> 
+			<BuildType>BUILD_REMOVE_JUNGLE_FOOD</BuildType> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
+			<Time>550</Time> 
+			<Production>30</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove>
+			<Food>30</Food>
+		</Row>
+		<Row> 
+			<BuildType>BUILD_REMOVE_FOREST_FOOD</BuildType> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<PrereqTech>TECH_MINING</PrereqTech> 
+			<Time>400</Time> 
+			<Production>30</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove>
+			<Food>30</Food>
+		</Row>
+		<Row> 
+			<BuildType>BUILD_REMOVE_MARSH_FOOD</BuildType> 
+			<FeatureType>FEATURE_MARSH</FeatureType> 
+			<PrereqTech>TECH_MASONRY</PrereqTech> 
+			<Time>550</Time> 
+			<Production>30</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove>
+			<Food>30</Food>
 		</Row>
 		<Row>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
@@ -90755,6 +90786,96 @@ Fruitstrike
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
+		<Row> 
+			<ID>58</ID> 
+			<Type>BUILD_REMOVE_JUNGLE_FOOD</Type> 
+			<Description>TXT_KEY_BUILD_REMOVE_JUNGLE</Description> 
+			<Help>TXT_KEY_BUILD_REMOVE_FEATURE_HELP</Help> 
+			<Recommendation>TXT_KEY_BUILD_REMOVE_FEATURE_HELP</Recommendation> 
+			<HotKey>KB_C</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>50</OrderPriority> 
+			<AltDown>true</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Cost>0</Cost> 
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
+			<Kill>false</Kill> 
+			<Repair>false</Repair> 
+			<RemoveRoute>false</RemoveRoute> 
+			<Water>false</Water> 
+			<CanBeEmbarked>false</CanBeEmbarked> 
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
+			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent> 
+			<IconIndex>31</IconIndex> 
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
+			<ShowInPedia>false</ShowInPedia> 
+			<ShowInTechTree>false</ShowInTechTree> 
+		</Row>
+		<Row> 
+			<ID>59</ID> 
+			<Type>BUILD_REMOVE_FOREST_FOOD</Type> 
+			<Description>TXT_KEY_BUILD_REMOVE_FOREST</Description> 
+			<Help>TXT_KEY_BUILD_REMOVE_FEATURE_HELP</Help> 
+			<Recommendation>TXT_KEY_BUILD_REMOVE_FEATURE_HELP</Recommendation> 
+			<HotKey>KB_C</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>50</OrderPriority> 
+			<AltDown>true</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Cost>0</Cost> 
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
+			<Kill>false</Kill> 
+			<Repair>false</Repair> 
+			<RemoveRoute>false</RemoveRoute> 
+			<Water>false</Water> 
+			<CanBeEmbarked>false</CanBeEmbarked> 
+			<PrereqTech>TECH_MINING</PrereqTech> 
+			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent> 
+			<IconIndex>31</IconIndex> 
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
+			<ShowInPedia>false</ShowInPedia> 
+			<ShowInTechTree>false</ShowInTechTree> 
+		</Row>
+		<Row> 
+			<ID>60</ID> 
+			<Type>BUILD_REMOVE_MARSH_FOOD</Type> 
+			<Description>TXT_KEY_BUILD_REMOVE_MARSH</Description> 
+			<Help>TXT_KEY_BUILD_REMOVE_FEATURE_HELP</Help> 
+			<Recommendation>TXT_KEY_BUILD_REMOVE_FEATURE_HELP</Recommendation> 
+			<HotKey>KB_C</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>50</OrderPriority> 
+			<AltDown>true</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Cost>0</Cost> 
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
+			<Kill>false</Kill> 
+			<Repair>false</Repair> 
+			<RemoveRoute>false</RemoveRoute> 
+			<Water>false</Water> 
+			<CanBeEmbarked>false</CanBeEmbarked> 
+			<PrereqTech>TECH_MASONRY</PrereqTech> 
+			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent> 
+			<IconIndex>38</IconIndex> 
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
+			<ShowInPedia>false</ShowInPedia> 
+			<ShowInTechTree>false</ShowInTechTree> 
 		</Row>
 	</Builds>
 
@@ -265129,6 +265250,11 @@ Fruitstrike
 			<FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound>
 		</Row>
 		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<SelectionSound>AS2D_SELECT_WORKER</SelectionSound>
+			<FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound>
+		</Row>
+		<Row>
 			<UnitType>UNIT_SS_BOOSTER</UnitType>
 			<SelectionSound>AS2D_BUILD_UNIT</SelectionSound>
 			<FirstSelectionSound>AS2D_BUILD_UNIT</FirstSelectionSound>
@@ -304432,6 +304558,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
 		</Row>
 		<Row>
@@ -308916,6 +309046,10 @@ Fruitstrike
 			<BuildType>BUILD_CANAL</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_CANAL</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_NGANGKARI</UnitType>
 			<BuildType>BUILD_CANAL</BuildType>
 		</Row>
@@ -309137,6 +309271,10 @@ Fruitstrike
 			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_VOORTREKKER</UnitType>
 			<BuildType>BUILD_FARM</BuildType>
 		</Row>
@@ -309264,6 +309402,88 @@ Fruitstrike
 			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_ROUTE</BuildType>
 		</Row>
+
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_ROAD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_ROAD_OIL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_RAILROAD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_FARM</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_MINE</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_TRADING_POST</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_LUMBERMILL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_PASTURE</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_CAMP</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_PLANTATION</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_RUBBER_PLANTATION</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_QUARRY</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_WELL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_FORT</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_REMOVE_JUNGLE_FOOD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_REMOVE_MARSH_FOOD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_REMOVE_FOREST_FOOD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_REPAIR</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_REMOVE_ROUTE</BuildType>
+		</Row>
+
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
 			<BuildType>BUILD_ROAD</BuildType>
@@ -309278,7 +309498,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
-			<BuildType>BUILD_ARGENTINA_FARM</BuildType>
+			<BuildType>BUILD_FARM</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
@@ -309294,7 +309514,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
-			<BuildType>BUILD_ARGENTINA_PASTURE</BuildType>
+			<BuildType>BUILD_PASTURE</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
@@ -312343,6 +312563,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_WORKER</UnitType>
 			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
 			<Flavor>30</Flavor>
 		</Row>
@@ -337164,6 +337389,94 @@ Fruitstrike
 		</Row>
 		-->
 		<Row>
+			<ID>229</ID>
+			<Type>UNIT_AKKAD_WORKER</Type>
+			<Description>TXT_KEY_UNIT_WORKER</Description>
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_WORKER_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WORKER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_WORKER</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>48</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_WORKER</Class>
+			<Capture>UNITCLASS_WORKER</Capture>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>100</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>false</ShowInPedia>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>1</UnitFlagIconOffset>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
 			<ID>230</ID>
 			<Type>UNIT_MC_RAPA_NUI_MATATOA</Type>
 			<Description>TXT_KEY_UNIT_MC_RAPA_NUI_MATATOA</Description>
@@ -346739,6 +347052,18 @@ Fruitstrike
 		<Update>
 			<Set Time="400" />
 			<Where BuildType="BUILD_REMOVE_MARSH" FeatureType="FEATURE_MARSH" />
+		</Update>
+		<Update>
+			<Set Time="550" />
+			<Where BuildType="BUILD_REMOVE_JUNGLE_FOOD" FeatureType="FEATURE_JUNGLE" />
+		</Update>
+		<Update>
+			<Set Time="400" />
+			<Where BuildType="BUILD_REMOVE_FOREST_FOOD" FeatureType="FEATURE_FOREST" />
+		</Update>
+		<Update>
+			<Set Time="400" />
+			<Where BuildType="BUILD_REMOVE_MARSH_FOOD" FeatureType="FEATURE_MARSH" />
 		</Update>
 		<Update>
 			<Set Time="300" />

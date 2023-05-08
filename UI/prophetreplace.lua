@@ -1985,6 +1985,57 @@ end
 Events.SerialEventUnitCreated.Add(ArgentinaWorkerROverride)
 
 ----////--------------------------------------------------
+--- AKKAD WORKER ---
+----////--------------------------------------------------
+
+local OldUnitType = "UNIT_WORKER"
+local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_AKKAD_WORKER.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_LITE_AKKAD"].ID
+
+function AkkadWorkerOverride(iPlayer, iUnit)
+    local pPlayer = Players[iPlayer];
+    if (pPlayer:IsEverAlive()) then
+        if (pPlayer:GetCivilizationType() == iCivType) then
+       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
+		pUnit = pPlayer:GetUnitByID(iUnit);
+                if (pUnit:GetUnitType() == oldUnitID) then
+                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
+                    newUnit:Convert(pUnit);
+                end
+            end
+        end
+    end
+end
+
+Events.SerialEventUnitCreated.Add(AkkadWorkerOverride)
+
+
+-- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
+
+local OldUnitType = "UNIT_AKKAD_WORKER"
+local oldUnitID = GameInfo.Units.UNIT_AKKAD_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_WORKER.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_LITE_AKKAD"].ID
+
+function AkkadWorkerROverride(iPlayer, iUnit)
+    local pPlayer = Players[iPlayer];
+    if (pPlayer:IsEverAlive()) then
+        if (not pPlayer:GetCivilizationType() == iCivType) then
+       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
+		pUnit = pPlayer:GetUnitByID(iUnit);
+                if (pUnit:GetUnitType() == oldUnitID) then
+                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
+                    newUnit:Convert(pUnit);
+                end
+            end
+        end
+    end
+end
+
+Events.SerialEventUnitCreated.Add(AkkadWorkerROverride)
+
+----////--------------------------------------------------
 				--- EXPLO WORKBOAT ---
 --- This replaces your newly created workboats with Chile workboats if you have exploration opened. ---
 ----////--------------------------------------------------
