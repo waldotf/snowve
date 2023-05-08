@@ -34578,30 +34578,30 @@ Fruitstrike
 			<FeatureType>FEATURE_JUNGLE</FeatureType> 
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
 			<Time>550</Time> 
-			<Production>30</Production> 
+			<Production>15</Production> 
 			<Cost>0</Cost> 
 			<Remove>true</Remove>
-			<Food>30</Food>
+			<Food>15</Food>
 		</Row>
 		<Row> 
 			<BuildType>BUILD_REMOVE_FOREST_FOOD</BuildType> 
 			<FeatureType>FEATURE_FOREST</FeatureType> 
 			<PrereqTech>TECH_MINING</PrereqTech> 
 			<Time>400</Time> 
-			<Production>30</Production> 
+			<Production>15</Production> 
 			<Cost>0</Cost> 
 			<Remove>true</Remove>
-			<Food>30</Food>
+			<Food>15</Food>
 		</Row>
 		<Row> 
 			<BuildType>BUILD_REMOVE_MARSH_FOOD</BuildType> 
 			<FeatureType>FEATURE_MARSH</FeatureType> 
 			<PrereqTech>TECH_MASONRY</PrereqTech> 
 			<Time>550</Time> 
-			<Production>30</Production> 
+			<Production>15</Production> 
 			<Cost>0</Cost> 
 			<Remove>true</Remove>
-			<Food>30</Food>
+			<Food>15</Food>
 		</Row>
 		<Row>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
@@ -114509,7 +114509,7 @@ Fruitstrike
 		-->
 		<Row>
 			<CivilizationType>CIVILIZATION_LITE_AKKAD</CivilizationType>
-			<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
 			<UnitType>UNIT_LITE_AKKAD_LAPUTTU</UnitType>
 		</Row>
 		<Row>
@@ -335708,7 +335708,7 @@ Fruitstrike
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_SPEARMAN</Class>
+			<Class>UNITCLASS_WARRIOR</Class>
 			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
@@ -335730,7 +335730,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
 			<ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_PIKEMAN</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
