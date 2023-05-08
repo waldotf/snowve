@@ -348423,6 +348423,18 @@ Fruitstrike
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
+			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
+			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Trait_SpecialistYieldChanges>
 	<Policy_PrereqPolicies>
 		<Row>
