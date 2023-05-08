@@ -343329,7 +343329,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<YieldType>YIELF_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
