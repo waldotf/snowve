@@ -8113,7 +8113,7 @@
 			<Text>The Great Unfication</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE">
-			<Text>+3 [ICON_CULTURE] Culture, +2 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from conquered cities. [ICON_GREAT_GENERAL] Great Generals grant nearby units +15% combat strength against Cities.</Text>
+			<Text>Chops with workers are more effective and yield food.</Text>
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_LITE_AKKAD_DESC">
@@ -17986,6 +17986,15 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				, providing {1_Num} [ICON_PRODUCTION] Production to the nearest City.
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_MISC_CLEARING_FEATURE_FOOD">
+			<Text>Clearing {TXT_KEY_GRAMMAR_A_AN &lt;&lt; {@1_FeatName}} has created {2_Num} [ICON_FOOD] for {@3_CityName}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_FEATURE_PRODUCTION_AND_FOOD">
+			<Text>, providing {1_Num} [ICON_PRODUCTION] Production and {2_Num} [ICON_FOOD] Food to the nearest City.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_FEATURE_FOOD">
+			<Text>, providing {1_Num} [ICON_FOOD] Food to the nearest City.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA"> 
 			<Text>
 				Construct a [LINK=IMPROVEMENT_FEITORIA]Feitoria[\LINK]
