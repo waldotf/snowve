@@ -13191,7 +13191,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_CRAFTS"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production in every city with [ICON_CITIZEN] population 3+.
+				+1 [ICON_PRODUCTION] Production in every city with [ICON_CITIZEN] population 2+.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_CRAFTSMEN"> 
@@ -13836,7 +13836,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET"> 
 			<Text>
-				+1 [ICON_FOOD] Food from cities and +25% border expansion rate in cities with at least 3 population.
+				+1 [ICON_FOOD] Food from cities and +25% border expansion rate in citie.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET_SHORT"> 
