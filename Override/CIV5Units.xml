@@ -133128,7 +133128,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>INSTA_HEAL_RATE</Name>
-			<Value>50</Value>
+			<Value>25</Value>
 		</Row>
 		<Row>
 			<Name>CITY_HEAL_RATE</Name>
