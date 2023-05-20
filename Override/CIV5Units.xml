@@ -133128,7 +133128,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>INSTA_HEAL_RATE</Name>
-			<Value>25</Value>
+			<Value>10</Value>
 		</Row>
 		<Row>
 			<Name>CITY_HEAL_RATE</Name>
@@ -265792,7 +265792,6 @@ Fruitstrike
 			<Help>TXT_KEY_PROMOTION_HEAL_INSTANTLY_HELP</Help>
 			<PortraitIndex>26</PortraitIndex>
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<HotKey>KB_D</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>99</OrderPriority>
@@ -265940,7 +265939,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266074,7 +266073,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266209,7 +266208,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266344,7 +266343,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266478,7 +266477,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266613,7 +266612,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266748,7 +266747,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -266882,7 +266881,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267017,7 +267016,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267152,7 +267151,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267286,7 +267285,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267421,7 +267420,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267556,7 +267555,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267690,7 +267689,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267825,7 +267824,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -267959,7 +267958,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -268101,7 +268100,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -268239,7 +268238,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -268374,7 +268373,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -268511,7 +268510,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -268645,7 +268644,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>true</Amphib>
@@ -268781,7 +268780,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -268919,7 +268918,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269053,7 +269052,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269191,7 +269190,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269326,7 +269325,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269466,7 +269465,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269603,7 +269602,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269738,7 +269737,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -269873,7 +269872,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270014,7 +270013,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270151,7 +270150,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270294,7 +270293,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270428,7 +270427,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270563,7 +270562,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270698,7 +270697,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270832,7 +270831,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -270967,7 +270966,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271102,7 +271101,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271236,7 +271235,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271371,7 +271370,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271506,7 +271505,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271640,7 +271639,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271775,7 +271774,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -271910,7 +271909,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272044,7 +272043,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272178,7 +272177,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272315,7 +272314,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272450,7 +272449,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272589,7 +272588,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272724,7 +272723,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272859,7 +272858,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -272997,7 +272996,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273135,7 +273134,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273271,7 +273270,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273404,7 +273403,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273538,7 +273537,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273672,7 +273671,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273805,7 +273804,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -273939,7 +273938,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274073,7 +274072,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274205,7 +274204,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274338,7 +274337,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274471,7 +274470,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274605,7 +274604,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274740,7 +274739,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -274874,7 +274873,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275009,7 +275008,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275144,7 +275143,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275278,7 +275277,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275413,7 +275412,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275548,7 +275547,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275682,7 +275681,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275817,7 +275816,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -275951,7 +275950,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276084,7 +276083,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276218,7 +276217,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276352,7 +276351,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276485,7 +276484,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276619,7 +276618,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276753,7 +276752,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -276886,7 +276885,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277019,7 +277018,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277152,7 +277151,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277285,7 +277284,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277418,7 +277417,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277551,7 +277550,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277684,7 +277683,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277817,7 +277816,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -277951,7 +277950,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278085,7 +278084,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278218,7 +278217,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278351,7 +278350,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278484,7 +278483,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278617,7 +278616,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278750,7 +278749,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -278883,7 +278882,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279016,7 +279015,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279149,7 +279148,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279283,7 +279282,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279416,7 +279415,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279549,7 +279548,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279682,7 +279681,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279815,7 +279814,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -279948,7 +279947,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280081,7 +280080,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280214,7 +280213,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280347,7 +280346,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280480,7 +280479,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280613,7 +280612,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280746,7 +280745,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -280879,7 +280878,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281012,7 +281011,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281145,7 +281144,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281278,7 +281277,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281411,7 +281410,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281544,7 +281543,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281677,7 +281676,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281810,7 +281809,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -281943,7 +281942,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282076,7 +282075,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282209,7 +282208,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282342,7 +282341,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282475,7 +282474,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282608,7 +282607,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282741,7 +282740,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -282874,7 +282873,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283007,7 +283006,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283140,7 +283139,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283273,7 +283272,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283406,7 +283405,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283539,7 +283538,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283672,7 +283671,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283805,7 +283804,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -283938,7 +283937,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284071,7 +284070,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284205,7 +284204,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284339,7 +284338,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284472,7 +284471,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284605,7 +284604,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284738,7 +284737,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -284871,7 +284870,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285004,7 +285003,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285137,7 +285136,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285270,7 +285269,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285403,7 +285402,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285536,7 +285535,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285669,7 +285668,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285802,7 +285801,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -285935,7 +285934,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286068,7 +286067,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286201,7 +286200,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286334,7 +286333,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286467,7 +286466,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286600,7 +286599,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286733,7 +286732,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286866,7 +286865,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -286999,7 +286998,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287132,7 +287131,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287265,7 +287264,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287398,7 +287397,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287531,7 +287530,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287664,7 +287663,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287797,7 +287796,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -287930,7 +287929,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288063,7 +288062,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288197,7 +288196,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288330,7 +288329,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288463,7 +288462,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288596,7 +288595,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288730,7 +288729,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288863,7 +288862,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -288996,7 +288995,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289129,7 +289128,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289262,7 +289261,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289395,7 +289394,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289528,7 +289527,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289661,7 +289660,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289794,7 +289793,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -289927,7 +289926,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290060,7 +290059,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290193,7 +290192,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290327,7 +290326,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290461,7 +290460,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290594,7 +290593,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290727,7 +290726,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290860,7 +290859,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -290993,7 +290992,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291126,7 +291125,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291259,7 +291258,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291392,7 +291391,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291525,7 +291524,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291658,7 +291657,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291791,7 +291790,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -291924,7 +291923,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292057,7 +292056,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292190,7 +292189,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292323,7 +292322,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292456,7 +292455,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292589,7 +292588,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292722,7 +292721,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292855,7 +292854,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -292988,7 +292987,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293121,7 +293120,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293254,7 +293253,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293387,7 +293386,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293520,7 +293519,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293653,7 +293652,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293786,7 +293785,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -293919,7 +293918,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294052,7 +294051,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294184,7 +294183,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294317,7 +294316,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294450,7 +294449,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294583,7 +294582,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294715,7 +294714,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294848,7 +294847,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -294981,7 +294980,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295114,7 +295113,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295248,7 +295247,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295384,7 +295383,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295518,7 +295517,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295651,7 +295650,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295784,7 +295783,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -295917,7 +295916,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296050,7 +296049,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296183,7 +296182,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296316,7 +296315,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296449,7 +296448,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296582,7 +296581,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296715,7 +296714,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296848,7 +296847,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -296981,7 +296980,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297114,7 +297113,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297247,7 +297246,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297380,7 +297379,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297513,7 +297512,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297646,7 +297645,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297779,7 +297778,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -297912,7 +297911,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298045,7 +298044,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298178,7 +298177,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298311,7 +298310,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298444,7 +298443,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298578,7 +298577,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298712,7 +298711,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298846,7 +298845,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -298980,7 +298979,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299114,7 +299113,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299249,7 +299248,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299383,7 +299382,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299517,7 +299516,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299652,7 +299651,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299786,7 +299785,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -299919,7 +299918,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300053,7 +300052,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300188,7 +300187,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300321,7 +300320,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300454,7 +300453,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300585,7 +300584,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300718,7 +300717,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300851,7 +300850,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -300984,7 +300983,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301117,7 +301116,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301250,7 +301249,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301383,7 +301382,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301516,7 +301515,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301649,7 +301648,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301782,7 +301781,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -301915,7 +301914,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302048,7 +302047,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302181,7 +302180,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302314,7 +302313,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302447,7 +302446,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302580,7 +302579,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302715,7 +302714,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302848,7 +302847,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -302982,7 +302981,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303116,7 +303115,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303249,7 +303248,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303382,7 +303381,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303515,7 +303514,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303649,7 +303648,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303782,7 +303781,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -303915,7 +303914,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -304048,7 +304047,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -304181,7 +304180,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -304314,7 +304313,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -304447,7 +304446,7 @@ Fruitstrike
 			<CannotBeChosen>false</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -305479,62 +305478,6 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_ALLWATER_EMBARKATION</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_SHOCK_1</PromotionType>
@@ -344657,7 +344600,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
@@ -344791,7 +344734,7 @@ Fruitstrike
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>false</InstaHeal>
+			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
 			<Blitz>false</Blitz>
 			<Amphib>false</Amphib>
