@@ -13836,7 +13836,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET"> 
 			<Text>
-				+1 [ICON_FOOD] Food from cities and +25% border expansion rate in citie.
+				+1 [ICON_FOOD] Food from cities and +25% border expansion rate in cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET_SHORT"> 
