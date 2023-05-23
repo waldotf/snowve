@@ -45439,8 +45439,8 @@ Fruitstrike
 		<!-- Akakd Building Library -->
 		<Row>
 			<BuildingType>BUILDING_AKKAD_LIBRARY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<!-- Finland Sauna Yield -->
 		<Row>

@@ -16074,7 +16074,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AKKAD_LIBRARY_HELP"> 
 			<Text>
-				+1 [ICON_RESEARCH] Science and +1 additional [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.
+				+2 [ICON_FAITH] Faith and +1 additional [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_LIBRARY_STRATEGY"> 
