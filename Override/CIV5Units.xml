@@ -114337,8 +114337,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_TIMUR</CivilizationType>
-			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
-			<UnitType>UNIT_MARATHI</UnitType>
+			<UnitClassType>UNITCLASS_MACHINE_GUN</UnitClassType>
+			<UnitType>UNIT_ANACHRONISM</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_NORM</CivilizationType>
@@ -310279,8 +310279,8 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_MARATHI</UnitType>
-			<UnitClassType>UNITCLASS_WWI_BOMBER</UnitClassType>
+			<UnitType>UNIT_ANACHRONISM</UnitType>
+			<UnitClassType>UNITCLASS_BAZOOKA</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_PEDITE</UnitType>
@@ -313249,6 +313249,14 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_ANACHRONISM</UnitType>
+			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANACHRONISM</UnitType>
+			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_PARATROOPER</UnitType>
 			<PromotionType>PROMOTION_PARADROP</PromotionType>
 		</Row>
@@ -315259,11 +315267,6 @@ Fruitstrike
 			<UnitType>UNIT_SPARAPET</UnitType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Cost>2</Cost>
-		</Row>
-		<Row>
-			<UnitType>UNIT_MARATHI</UnitType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
-			<Cost>1</Cost>
 		</Row>
 		<Row>
 			<UnitType>UNIT_PEDITE</UnitType>
@@ -331730,33 +331733,32 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>168</ID>
-			<Type>UNIT_MARATHI</Type>
-			<Description>TXT_KEY_UNIT_MARATHI</Description>
-			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_KNIGHT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_KNIGHT_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_MARATHI</Help>
-			<Combat>0</Combat>
-			<RangedCombat>21</RangedCombat>
-			<Cost>120</Cost>
-			<FaithCost>240</FaithCost>
+			<Type>UNIT_ANACHRONISM</Type>
+			<Description>TXT_KEY_UNIT_ANACHRONISM</Description>
+			<Civilopedia>TXT_KEY_CIV5_MACHINE_GUN_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_MACHINE_GUN</Help>
+			<Combat>40</Combat>
+			<RangedCombat>50</RangedCombat>
+			<Cost>525</Cost>
+			<FaithCost>780</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>4</Moves>
-			<Immobile>true</Immobile>
-			<Range>4</Range>
+			<Moves>2</Moves>
+			<Immobile>false</Immobile>
+			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_HORSEMAN</Class>
-			<Special>SPECIALUNIT_FIGHTER</Special>
-			<CombatClass>UNITCOMBAT_BOMBER</CombatClass>
-			<Domain>DOMAIN_AIR</Domain>
-			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
+			<Class>UNITCLASS_MACHINE_GUN</Class>
+			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
 			<Food>false</Food>
 			<NoBadGoodies>false</NoBadGoodies>
 			<RivalTerritory>false</RivalTerritory>
 			<MilitarySupport>true</MilitarySupport>
 			<MilitaryProduction>true</MilitaryProduction>
-			<Pillage>false</Pillage>
+			<Pillage>true</Pillage>
 			<Found>false</Found>
 			<FoundAbroad>false</FoundAbroad>
 			<CultureBombRadius>0</CultureBombRadius>
@@ -331766,16 +331768,17 @@ Fruitstrike
 			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
 			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
 			<PrereqResources>false</PrereqResources>
-			<Mechanized>true</Mechanized>
+			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_CHIVALRY</PrereqTech>
-			<ObsoleteTech>TECH_FLIGHT</ObsoleteTech>
+			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<ObsoleteTech>TECH_NUCLEAR_FISSION</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_BAZOOKA</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>50</AdvancedStartCost>
+			<AdvancedStartCost>30</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
-			<AirInterceptRange>0</AirInterceptRange>
-			<AirUnitCap>1</AirUnitCap>
+			<AirInterceptRange>2</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
 			<NukeDamageLevel>-1</NukeDamageLevel>
 			<WorkRate>0</WorkRate>
 			<NumFreeTechs>0</NumFreeTechs>
@@ -331794,14 +331797,14 @@ Fruitstrike
 			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
 			<ProhibitsSpread>false</ProhibitsSpread>
 			<CanBuyCityState>false</CanBuyCityState>
-			<CombatLimit>0</CombatLimit>
+			<CombatLimit>100</CombatLimit>
 			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
 			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
 			<Trade>false</Trade>
 			<NumExoticGoods>0</NumExoticGoods>
-			<RangedCombatLimit>100</RangedCombatLimit>
+			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
-			<XPValueDefense>2</XPValueDefense>
+			<XPValueDefense>3</XPValueDefense>
 			<Conscription>0</Conscription>
 			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
 			<NoMaintenance>false</NoMaintenance>
@@ -331812,7 +331815,7 @@ Fruitstrike
 			<LeaderExperience>0</LeaderExperience>
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
-			<MoveRate>AIR_REBASE</MoveRate>
+			<MoveRate>BIPED</MoveRate>
 			<UnitFlagIconOffset>46</UnitFlagIconOffset>
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>TIMURIDS_ATLAS</IconAtlas>

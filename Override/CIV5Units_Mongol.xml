@@ -137151,14 +137151,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique units that replaces the Knight. Has a major combat bonus against Melee (50) and Gunpowder (25) units, but slightly more expensive.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_MARATHI"> 
+		<Replace Tag="TXT_KEY_UNIT_ANACHRONISM"> 
 			<Text>
-				Marathi Rider
+				Timurid Anachronism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_HELP_MARATHI"> 
+		<Replace Tag="TXT_KEY_UNIT_HELP_ANACHRONISM"> 
 			<Text>
-				Timurids unique medieval air unit. Replaces the Horsemen and available at Chivalry. Uses air mechanics and promotions. 
+				Machine Gun with Antiaircraft promo. Does it work? Good Question.  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MARINE"> 
