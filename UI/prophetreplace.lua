@@ -256,8 +256,6 @@ function JFD_TombProduction(playerID)
 	end
 end
 
-
-
 if bIsActive then
 
 GameEvents.TeamSetHasTech.Add(function(iPlayer)
@@ -281,6 +279,27 @@ end);
 
 GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
 GameEvents.UnitSetXY.Add(ZabonahDiscovery)
+end
+
+
+---- Portogual UB
+
+function PortoIndiaGold(playerID)
+	local player = Players[playerID]
+	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_PORTUGAL"] and player:IsAlive() then
+		for city in player:Cities() do
+			if city:IsHasBuilding(GameInfoTypes["BUILDING_PORTO_INDIA"]) then
+				local numDomesticRoutes = JFD_GetNumDomesticRoutesFromThisCity(player, city)
+				if city and city:IsHasBuilding(GameInfoTypes["BUILDING_PORTO_INDIA"]) then
+					city:SetNumRealBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"], numDomesticRoutes) 
+				end
+			end
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.PlayerDoTurn.Add(PortoIndiaGold)
 end
 
 --- Moors ua

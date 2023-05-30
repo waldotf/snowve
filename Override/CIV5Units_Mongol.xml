@@ -15456,6 +15456,16 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Gain 2 additional trade route slots and +25% [ICON_GOLD] Gold in the city in which it is built. Trade routes other players make to a city with the Grand Canal will generate an extra 4 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 2 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PORTO_INDIA"> 
+			<Text>
+				Mercado do Bolhão[COLOR_CULTURE_STORED]*[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PORTO_INDIA_HELP"> 
+			<Text>
+				[COLOR_CULTURE_STORED]* Unique National Wonder.[ENDCOLOR][NEWLINE][NEWLINE]Does not require markets. Gain 1 additional trade route slots and +25% [ICON_GOLD] Gold in the city in which it is built. The Mercado do Bolhão will generate an additional 1 [ICON_GOLD] gold in the city each turn after being constructed.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDSTAND"> 
 			<Text>
 				Grandstand
