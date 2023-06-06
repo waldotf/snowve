@@ -313943,6 +313943,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
+			<PromotionType>PROMOTION_HAKA_WAR_DANCE</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_TRIPLANE</UnitType>
 			<PromotionType>PROMOTION_INTERCEPTION_III</PromotionType>
 		</Row>
@@ -321641,7 +321645,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_FIGHTER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>45</RangedCombat>
+			<RangedCombat>60</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -328712,7 +328716,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_TRIPLANE_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_TRIPLANE</Help>
 			<Combat>0</Combat>
-			<RangedCombat>40</RangedCombat>
+			<RangedCombat>45</RangedCombat>
 			<Cost>415</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -347728,7 +347732,7 @@ Fruitstrike
 		</Row>
 		<Update>
 			<Where Type="UNIT_WWI_BOMBER" />
-			<Set Range="8" RangedCombat="47" />
+			<Set Range="8" RangedCombat="50" />
 		</Update>
 		<Update>
 			<Where Type="UNIT_TRIPLANE" />
