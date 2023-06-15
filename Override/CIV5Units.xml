@@ -28667,8 +28667,8 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
 			<ResourceType>RESOURCE_JADE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
 		</Row>
 				<Row>
 			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
@@ -28692,6 +28692,12 @@ Fruitstrike
 			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
 			<ResourceType>RESOURCE_JADE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SACRED_PATH</BeliefType>
+			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -46343,6 +46349,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_KNYAZ</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_KNYAZ</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
@@ -73010,7 +73021,7 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>20</GreatPersonExpendGold>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<Experience>0</Experience>
