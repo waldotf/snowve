@@ -321739,7 +321739,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_JAPANESE_ZERO_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ZERO</Help>
 			<Combat>0</Combat>
-			<RangedCombat>45</RangedCombat>
+			<RangedCombat>55</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
