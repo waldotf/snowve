@@ -2422,7 +2422,7 @@
 	<!-- v28 Chile -->
 	
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON">
-			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workboats at the Optics technology and a free Great Admiral at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%.
+			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Admiral at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%.
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON_SHORT">
@@ -11401,7 +11401,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.5.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66013,7 +66013,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.5.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100663,7 +100663,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.5.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -134025,7 +134025,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT"> 
 			<Text>
-				Receive +3 [ICON_RESEARCH] Science from Writer Specialists and +1 [ICON_CULTURE] Culture from [ICON_RESEARCH] Science buildings.
+				Receive +3 [ICON_RESEARCH] Science from Writer Specialists. Recieve +1 [ICON_CULTURE] Culture from Libraries, +2 [ICON_CULTURE] Culture from Universities, +3 [ICON_CULTURE] Culture from Public Schools, and +4 [ICON_CULTURE] Culture from Laboratories.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT_SHORT"> 

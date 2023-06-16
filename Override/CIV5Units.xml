@@ -37735,25 +37735,19 @@ Fruitstrike
 			<BuildingType>BUILDING_LIT_SCHOOL</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_LIT_SCHOOL</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_LIT_SCHOOL</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_LIT_SCHOOL</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_VERSZ</BuildingType>
@@ -41566,7 +41560,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CHILE_TRAIT</BuildingType>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
+			<UnitType>UNIT_WORKER</UnitType>
 			<NumUnits>2</NumUnits>
 		</Row>
 		<Row>
@@ -321656,7 +321650,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_FIGHTER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>60</RangedCombat>
+			<RangedCombat>55</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -328727,7 +328721,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_TRIPLANE_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_TRIPLANE</Help>
 			<Combat>0</Combat>
-			<RangedCombat>45</RangedCombat>
+			<RangedCombat>40</RangedCombat>
 			<Cost>415</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
