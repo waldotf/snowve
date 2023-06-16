@@ -27463,10 +27463,10 @@ Fruitstrike
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_DAWAHH</BeliefType>
+			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZAKATT</BeliefType>
@@ -30050,7 +30050,7 @@ Fruitstrike
 			<WonderProductionModifier>0</WonderProductionModifier>
 			<PlayerHappiness>0</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>3</GoldPerFollowingCity>
+			<GoldPerFollowingCity>0</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
 			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
 			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
@@ -343446,12 +343446,12 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
+		-->
 		<Row> 
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>0</Yield> 
+			<Yield>3</Yield> 
 		</Row>
-	-->
 		<Row>
 			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
