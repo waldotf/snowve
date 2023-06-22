@@ -23,7 +23,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1]) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -11401,7 +11401,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.5.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13996,7 +13996,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +20% [ICON_FOOD] Growth (excess Food) in all cities
+				+1 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in all cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
@@ -66013,7 +66013,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.5.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100663,7 +100663,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.5.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -141608,7 +141608,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<!-- Reformation -->
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ">
-			<Text>+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
+			<Text>+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -141616,7 +141616,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from buildings unlocked by Religious Beliefs.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from buildings unlocked by Religious Beliefs.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -141632,22 +141632,22 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES" />
 		<Row Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
-			<Text>+1 [ICON_FOOD] Food and +25% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
+			<Text>+1 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PEACE] Faith from Monuments and +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture from Shrines.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH_SHORT">
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+5 [ICON_CULTURE] Culture in Cities with at least 6 [ICON_CITIZEN] Citizens.</Text>
+			<Text>+4 [ICON_CULTURE] Culture in Cities with at least 4 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production Universities.</Text>
+			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +1 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -141795,7 +141795,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
-			<Text>+6 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
+			<Text>+6 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT" />
 		<Row Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT">
@@ -142104,7 +142104,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Covenant</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT">
-			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources</Text>
+			<Text>+1 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith from Luxury Resources</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
 			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
@@ -142188,7 +142188,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_SISTINE_CHAPEL_HELP"> 
 			<Text>
-				+15% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
+				+20% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
@@ -142360,7 +142360,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT">
 			<Text>
-				+5 [ICON_PRODUCTION] Production from the Palace
+				+5 [ICON_PRODUCTION] Production from the Palace, Grand Temple and Ironworks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
@@ -142385,7 +142385,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%; +1 [ICON_PRODUCTION] Production at 6 [ICON_CITIZEN] Population.
+				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 7%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
