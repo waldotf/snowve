@@ -309767,7 +309767,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_CHILE_GREAT_ADMIRAL</UnitType>
-			<BuildType>BUILD_CHILE_DOCK</BuildType>
+			<BuildType>BUILD_DOCK</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_GAUCHO</UnitType>
