@@ -27950,12 +27950,12 @@ Fruitstrike
 			<BeliefType>BELIEF_STONE_CIRCLES</BeliefType>
 			<ImprovementType>IMPROVEMENT_ROCK_HEWN</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_STONE_CIRCLES</BeliefType>
 			<ImprovementType>IMPROVEMENT_ROCK_HEWN</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -28161,7 +28161,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_STONE_CIRCLES</BeliefType>
 			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -342563,19 +342563,6 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>5</YieldChange>
 		</Row>
-		<Row>
-			<BeliefType>BELIEF_SALATT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SALATT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-
 	</Belief_BuildingClassYieldChanges>
 	<Belief_YieldChangeWorldWonder>
 		<Row>

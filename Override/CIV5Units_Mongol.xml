@@ -13976,7 +13976,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith from Quarries
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Quarries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES_SHORT"> 
@@ -141820,7 +141820,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Divine Inspiration</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES"> 
-			<Text>+1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith from Quarries.</Text>
+			<Text>+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Quarries.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
 			<Text>
@@ -142360,7 +142360,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT">
 			<Text>
-				+5 [ICON_PRODUCTION] Production from the Palace, Grand Temple and Ironworks.
+				+5 [ICON_PRODUCTION] Production from the Palace
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
