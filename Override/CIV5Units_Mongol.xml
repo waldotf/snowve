@@ -13386,7 +13386,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in cities following this religion.
+				+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -14081,7 +14081,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS"> 
 			<Text>
-				+6 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Holy Sites, and Inquisitors and Prophets reduce this religion's presence by half (instead of eliminating it)
+				+6 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites, and Inquisitors and Prophets reduce this religion's presence by half (instead of eliminating it)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS_SHORT"> 
@@ -142360,7 +142360,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT">
 			<Text>
-				+5 [ICON_PRODUCTION] Production from the Palace
+				+5 [ICON_PRODUCTION] Production from the Palace, Grand Temple and Ironworks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
