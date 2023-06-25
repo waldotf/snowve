@@ -27463,12 +27463,6 @@ Fruitstrike
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_ZAKATT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
@@ -28924,7 +28918,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<ForeignFollowers>4</ForeignFollowers>
+			<ForeignFollowers>5</ForeignFollowers>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
@@ -342994,7 +342988,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -343168,7 +343162,7 @@ Fruitstrike
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
@@ -343427,7 +343421,7 @@ Fruitstrike
 			<BeliefType>BELIEF_TITHE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>5</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 	</Belief_BuildingClassYieldChanges>
 	<Belief_YieldChangePerForeignCity>
@@ -343683,7 +343677,7 @@ Fruitstrike
 
 	<Beliefs>
 		<Update>
-			<Set Follower="false" Reformation="true" CityGrowthModifier="15" RequiresPeace="false" />
+			<Set Follower="false" Reformation="true" CityGrowthModifier="20" RequiresPeace="false" />
 			<Where Type="BELIEF_SWORD_PLOWSHARES" />
 		</Update>
 		<Update>
@@ -345158,6 +345152,10 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Update>
+			<Where BuildingType="BUILDING_OXFORD_UNIVERSITY" YieldType="YIELD_SCIENCE" />
+			<Set Yield="10" />
+		</Update>
 	</Building_YieldChanges>
 
 	<Building_YieldModifiers>

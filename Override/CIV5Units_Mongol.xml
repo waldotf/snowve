@@ -12936,7 +12936,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+3 [ICON_GOLD] Gold from each city following this religion. 5 [ICON_CULTURE] Culture from the Palace. 
+				+3 [ICON_GOLD] Gold from each city following this religion. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -13016,7 +13016,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
 			<Text>
-				+2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills
+				+2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DAWAHH"> 
@@ -141791,7 +141791,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_WORLD_CHURCH"/>
 		<Row Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
-			<Text>+1 [ICON_CULTURE] Culture for every 4 followers of this religion in foreign cities.</Text>
+			<Text>+1 [ICON_CULTURE] Culture for every 5 followers of this religion in foreign cities.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
@@ -141824,7 +141824,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE] +20% [ICON_RESEARCH] Science. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each team may build one)[ENDCOLOR][NEWLINE][NEWLINE] +20% [ICON_RESEARCH] Science and +10 [ICON_RESEARCH] Science. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GREAT_LIBRARY_HELP"> 
@@ -142074,7 +142074,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
@@ -142098,7 +142098,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Zodiac</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
-			<Text>+1 [ICON_PRODUCTION] Production +1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Buildings enabled with Luxuries and Circus.</Text>
+			<Text>+2 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith from Stoneworks, Circuses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
@@ -142415,7 +142415,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
 			<Text>
-				+5 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
+				+4 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY"> 
