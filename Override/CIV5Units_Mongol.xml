@@ -10,6 +10,38 @@
 	
 	
 	<Language_en_US>
+
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_RESET"> 
+		<Text>
+			The Turn Timer has been reset by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_PAUSE"> 
+		<Text>
+			The Turn Timer has been paused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_UNPAUSE"> 
+		<Text>
+			The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
+		<Text>
+			Reset/Pause Turn Timer
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
+		<Text>
+			Reset Turn Timer
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CONTROL_PAUSE_TURN_TIMER"> 
+		<Text>
+			Pause Turn Timer
+		</Text>
+	</Row>
+
 	<Row Tag="TXT_KEY_BUILDING_MUSIC_HOUSE">
 			<Text>Vocal Chamber</Text>
 	</Row>
