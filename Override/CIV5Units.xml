@@ -26645,7 +26645,7 @@ Fruitstrike
 			<Type>AUTOMATE_BUILD</Type>
 			<Description>TXT_KEY_ACTION_AUTOMATE_BUILD</Description>
 			<Help>TXT_KEY_ACTION_AUTOMATE_BUILD_HELP</Help>
-			<HotKey>KB_E</HotKey>
+			<HotKey>KB_A</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>1</OrderPriority>
@@ -89152,7 +89152,7 @@ Fruitstrike
 			<ID>2</ID>
 			<Type>BUILD_FARM</Type>
 			<Description>TXT_KEY_BUILD_FARM</Description>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_I</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>97</OrderPriority>
@@ -89273,7 +89273,7 @@ Fruitstrike
 			<ID>6</ID>
 			<Type>BUILD_PASTURE</Type>
 			<Description>TXT_KEY_BUILD_PASTURE</Description>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_P</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>98</OrderPriority>
@@ -89303,7 +89303,7 @@ Fruitstrike
 			<ID>7</ID>
 			<Type>BUILD_CAMP</Type>
 			<Description>TXT_KEY_BUILD_CAMP</Description>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_H</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>98</OrderPriority>
@@ -89333,7 +89333,7 @@ Fruitstrike
 			<ID>8</ID>
 			<Type>BUILD_PLANTATION</Type>
 			<Description>TXT_KEY_BUILD_PLANTATION</Description>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_P</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>98</OrderPriority>
@@ -89841,7 +89841,7 @@ Fruitstrike
 			<Type>BUILD_TERRACE_FARM</Type>
 			<Description>TXT_KEY_BUILD_TERRACE_FARM</Description>
 			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation>
-			<HotKey>KB_A</HotKey>
+			<HotKey>KB_E</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>97</OrderPriority>
@@ -89933,7 +89933,7 @@ Fruitstrike
 			<Type>BUILD_POLDER</Type>
 			<Description>TXT_KEY_BUILD_POLDER</Description>
 			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation>
-			<HotKey>KB_A</HotKey>
+			<HotKey>KB_E</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>97</OrderPriority>
@@ -90456,7 +90456,7 @@ Fruitstrike
 			<ID>45</ID>
 			<Type>BUILD_ARGENTINA_PASTURE</Type>
 			<Description>TXT_KEY_BUILD_PASTURE</Description>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_P</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>98</OrderPriority>
@@ -90486,7 +90486,7 @@ Fruitstrike
 			<ID>46</ID>
 			<Type>BUILD_ARGENTINA_FARM</Type>
 			<Description>TXT_KEY_BUILD_FARM</Description>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_I</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>97</OrderPriority>
@@ -171423,7 +171423,7 @@ Fruitstrike
 			<Help>TXT_KEY_INTERFACEMODE_PARADROP_HELP</Help>
 			<CursorType>CURSOR_PARADROP</CursorType>
 			<Mission>MISSION_PARADROP</Mission>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_P</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>198</OrderPriority>
@@ -204774,7 +204774,7 @@ Fruitstrike
 			<Type>MISSION_PILLAGE</Type>
 			<Description>TXT_KEY_MISSION_PILLAGE</Description>
 			<Help>TXT_KEY_MISSION_PILLAGE_HELP</Help>
-			<HotKey>KB_Q</HotKey>
+			<HotKey>KB_P</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>150</OrderPriority>
