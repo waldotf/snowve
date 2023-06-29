@@ -49,12 +49,12 @@ end
 GameEvents.PlayerAdoptPolicy.Add(NQMP_Patronage_OnPolicyAdopted)
 
 --
-function CityCaptureBuff(iX, iY)
-    local plot = Map.GetPlot(iX, iY);
-	local cCity = plot:GetPlotCity();
-	local kNewOwner = cCity:GetOwner();
-	if cCity:GetOriginalOwner() ~= kNewOwner then
-	    cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1)
-	end
-end
-GameEvents.CityCaptureComplete.Add(CityCaptureBuff)
+--function CityCaptureBuff(iX, iY)
+   -- local plot = Map.GetPlot(iX, iY);
+	--local cCity = plot:GetPlotCity();
+	--local kNewOwner = cCity:GetOwner();
+	--if cCity:GetOriginalOwner() ~= kNewOwner then
+	    --cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1)
+	--end
+--end
+--GameEvents.CityCaptureComplete.Add(CityCaptureBuff)

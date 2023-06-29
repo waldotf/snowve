@@ -131071,7 +131071,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD">
 			<Text>
-				Holy Sites provide +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR]
+				Holy Sites provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT">
@@ -131507,16 +131507,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
 			<Text>
 				Indulgences
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
-			<Text>
-				+100 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] when each city first converts to this religion.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES_SHORT">
-			<Text>
-				Initiation Rites
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ECCLES">
@@ -132077,16 +132067,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_SPRING_SHORT">
 			<Text>
 				Rite of Spring
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES">
-			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_STONE] Stone and [ICON_RES_MARBLE] Marble. +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Quarries
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES_SHORT">
-			<Text>
-				Stone Circles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD">
