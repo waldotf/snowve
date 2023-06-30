@@ -55,6 +55,12 @@
 	<Row Tag="TXT_KEY_UNIT_FAST_WORKER_HELP">
 			<Text>Unique Unit for the Mauryans. Unlike the worker that it replaces, it ignores terrain cost and is 25% cheaper</Text>
 	</Row>
+	<Row Tag="TXT_KEY_UNIT_FUNNY_WORKER_DESC">
+			<Text>Funny Worker</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_FUNNY_WORKER_HELP">
+			<Text>Unique Unit for the Kiwis. Unlike the worker that it replaces, it can paradrop xD.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_INSCRIPTIONS">
 			<Text>Inscriptions of Dharma</Text>
 	</Row>
