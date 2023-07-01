@@ -89636,7 +89636,7 @@ Fruitstrike
 			<Description>TXT_KEY_REPAIR_IMPROVEMENT</Description>
 			<Help>TXT_KEY_REPAIR_IMPROVEMENT_HELP</Help>
 			<Recommendation>TXT_KEY_REPAIR_IMPROVEMENT_REC</Recommendation>
-			<HotKey>KB_P</HotKey>
+			<HotKey>KB_Q</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>99</OrderPriority>
@@ -90609,7 +90609,7 @@ Fruitstrike
 			<ID>50</ID>
 			<Type>BUILD_RUBBER_PLANTATION</Type>
 			<Description>TXT_KEY_BUILD_PLANTATION</Description>
-			<HotKey>KB_P</HotKey>
+			<HotKey>KB_Q</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>98</OrderPriority>
