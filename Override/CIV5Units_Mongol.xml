@@ -139709,7 +139709,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_HELP"> 
 			<Text>
-				Requires Order. +50% [ICON_PRODUCTION] Production when building Armor Units. 1 Free Social Policy.
+				Requires Order. Yields 3 [ICON_PRODUCTION] and 1 [ICON_HAPPINESS_1] Happiness to every Monument. +50% [ICON_PRODUCTION] Production when building Armor Units in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_QUOTE"> 

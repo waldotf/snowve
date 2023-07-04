@@ -58140,7 +58140,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_KREMLIN</BuildingClass>
 			<ArtDefineTag>KREMLIN</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<PrereqTech>TECH_BALLISTICS</PrereqTech>
 			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -58980,7 +58980,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_STATUE_OF_LIBERTY</BuildingClass>
 			<ArtDefineTag>STATUE OF LIBERTY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_RAILROAD</PrereqTech>
+			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -322022,7 +322022,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_TANK_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_TANK</Help>
-			<Combat>70</Combat>
+			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>610</Cost>
 			<FaithCost>900</FaithCost>
@@ -329006,7 +329006,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_WWI_TANK_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WWI_TANK_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_WWI_TANK</Help>
-			<Combat>58</Combat>
+			<Combat>60</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>780</FaithCost>
@@ -335603,7 +335603,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_RIFLE</Help>
-			<Combat>33</Combat>
+			<Combat>31</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>400</Cost>
 			<FaithCost>600</FaithCost>
