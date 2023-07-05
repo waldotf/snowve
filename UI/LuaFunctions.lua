@@ -48,13 +48,16 @@ function NQMP_Patronage_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(NQMP_Patronage_OnPolicyAdopted)
 
---
---function CityCaptureBuff(iX, iY)
-   -- local plot = Map.GetPlot(iX, iY);
-	--local cCity = plot:GetPlotCity();
-	--local kNewOwner = cCity:GetOwner();
-	--if cCity:GetOriginalOwner() ~= kNewOwner then
-	    --cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1)
-	--end
---end
---GameEvents.CityCaptureComplete.Add(CityCaptureBuff)
+function NQMP_Exploration_Colonialism_OnFoundCity(iPlayer, iCityX, iCityY)
+	local player = Players[iPlayer]
+	if (player:HasPolicy(GameInfo.Policies["POLICY_MERCHANT_NAVY"].ID)) then
+		for loopCity in player:Cities() do
+			if (loopCity:GetX() == iCityX) then
+				if (loopCity:GetY() == iCityY) then
+					loopCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GOVERNORS_MANSION"], 1)
+				end
+			end
+		end
+	end
+end
+GameEvents.PlayerCityFounded.Add(NQMP_Exploration_Colonialism_OnFoundCity)

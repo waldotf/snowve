@@ -102209,7 +102209,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_NAVY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Colonialism[ENDCOLOR][NEWLINE](MAINTENANCE)Newly founded cities start with 2 extra [ICON_CITIZEN] Population, a free Worker, 4 additional tiles claimed, and a Governor's Mansion which provides 2 [ICON_HAPPINESS_1] Happiness.
+				[COLOR_POSITIVE_TEXT]Colonialism[ENDCOLOR][NEWLINE]Newly founded cities start with 2 extra [ICON_CITIZEN] Population, a free Worker, 4 additional tiles claimed, and a Governor's Mansion which provides 2 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY"> 
@@ -131001,7 +131001,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_AGRI">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Farms and +1 [ICON_FOOD] from [ICON_RES_WHEAT] Wheat.
+				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Farms and +1 [ICON_FOOD] from [ICON_RES_WHEAT] Wheat and Maize.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_AGRI_SHORT">
@@ -131731,7 +131731,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWAMP">
 			<Text>
-				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Marshes, Oases and Floodplains. +3 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from Lakes. +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Marshes
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Marshes, Oases and Floodplains. +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Marshes
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWAMP_SHORT">
@@ -132101,7 +132101,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Synagogues (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings)
+				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Synagogues (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -132701,7 +132701,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jinja</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA">
-			<Text>Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Jinjas (+1 [ICON_PRODUCTION] Production, +15 XP to units trained in this city. +5% [ICON_PRODUCTION] Production towards military units)</Text>
+			<Text>Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Jinjas (+1 [ICON_PRODUCTION] Production, +15 XP to units trained in this city. +5% [ICON_PRODUCTION] Production towards military units)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
 			<Text>Jinjas</Text>
@@ -132725,7 +132725,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hofs</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KIVAS">
-			<Text>Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Kivas (+1 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Kivas (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_KIVAS_SHORT">
 			<Text>Kivas</Text>
