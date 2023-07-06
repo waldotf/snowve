@@ -113529,7 +113529,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT"> 
@@ -113594,7 +113594,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. Start a [ICON_GOLDEN_AGE] Golden Age lasting 5 turns. 
+				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION"> 
