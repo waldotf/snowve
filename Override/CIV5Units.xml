@@ -58140,7 +58140,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_KREMLIN</BuildingClass>
 			<ArtDefineTag>KREMLIN</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<PrereqTech>TECH_BALLISTICS</PrereqTech>
 			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -58980,7 +58980,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_STATUE_OF_LIBERTY</BuildingClass>
 			<ArtDefineTag>STATUE OF LIBERTY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_RAILROAD</PrereqTech>
+			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -225128,7 +225128,7 @@ Fruitstrike
 			<GoldFromKills>0</GoldFromKills>
 			<EmbarkedExtraMoves>0</EmbarkedExtraMoves>
 			<AttackBonusTurns>0</AttackBonusTurns>
-			<GoldenAgeTurns>5</GoldenAgeTurns>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
 			<GoldenAgeMeterMod>0</GoldenAgeMeterMod>
 			<GoldenAgeDurationMod>50</GoldenAgeDurationMod>
 			<NumFreeTechs>0</NumFreeTechs>
@@ -237164,7 +237164,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_CREATIVE_EXPRESSION</PolicyType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>5</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType>
@@ -238128,11 +238128,6 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
-			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -322022,7 +322017,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_TANK_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_TANK</Help>
-			<Combat>70</Combat>
+			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>610</Cost>
 			<FaithCost>900</FaithCost>
@@ -328827,7 +328822,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_TRIPLANE_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_TRIPLANE</Help>
 			<Combat>0</Combat>
-			<RangedCombat>40</RangedCombat>
+			<RangedCombat>35</RangedCombat>
 			<Cost>415</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -329006,7 +329001,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_WWI_TANK_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WWI_TANK_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_WWI_TANK</Help>
-			<Combat>58</Combat>
+			<Combat>60</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>780</FaithCost>
@@ -329449,7 +329444,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_GATLINGGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_GATLINGGUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_GATLINGGUN</Help>
-			<Combat>22</Combat>
+			<Combat>30</Combat>
 			<RangedCombat>30</RangedCombat>
 			<Cost>290</Cost>
 			<FaithCost>450</FaithCost>
@@ -329458,7 +329453,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>2</Range>
+			<Range>1</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_GATLINGGUN</Class>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
@@ -335603,7 +335598,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_RIFLE</Help>
-			<Combat>33</Combat>
+			<Combat>30</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>400</Cost>
 			<FaithCost>600</FaithCost>
@@ -342747,12 +342742,6 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_SALATT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SALATT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>5</YieldChange>
 		</Row>

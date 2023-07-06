@@ -11439,7 +11439,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
+<<<<<<< HEAD
 				[COLOR_POSITIVE_TEXT]Snowve 6.6.1[ENDCOLOR]
+=======
+				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
+>>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66051,7 +66055,11 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
+<<<<<<< HEAD
 				[COLOR_POSITIVE_TEXT]Snowve 6.6.1[ENDCOLOR]
+=======
+				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
+>>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100701,7 +100709,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
+<<<<<<< HEAD
 				[COLOR_POSITIVE_TEXT]Snowve 6.6.1[ENDCOLOR]
+=======
+				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
+>>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113529,7 +113541,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT"> 
@@ -113594,7 +113606,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. Start a [ICON_GOLDEN_AGE] Golden Age lasting 5 turns. 
+				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION"> 
@@ -139709,7 +139721,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_HELP"> 
 			<Text>
-				Requires Order. +50% [ICON_PRODUCTION] Production when building Armor Units. 1 Free Social Policy.
+				Requires Order. Yields 3 [ICON_PRODUCTION] and 1 [ICON_HAPPINESS_1] Happiness to every Monument. +50% [ICON_PRODUCTION] Production when building Armor Units in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_QUOTE"> 
@@ -142398,7 +142410,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT">
 			<Text>
-				+5 [ICON_PRODUCTION] Production from the Palace, Grand Temple and Ironworks.
+				+5 [ICON_PRODUCTION] Production from the Palace, and Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
