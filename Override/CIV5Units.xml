@@ -347098,80 +347098,12 @@ Fruitstrike
 	</Resource_YieldChanges>
 	<Builds>
 		<Update>
-			<Set Time="400" />
-			<Where Type="BUILD_ROAD" />
-		</Update>
-		<Update>
 			<Set Time="200" />
 			<Where Type="BUILD_ROAD_OIL" />
 		</Update>
 		<Update>
 			<Set Time="200" />
 			<Where Type="BUILD_RAILROAD" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_FARM" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_MINE" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_TRADING_POST" />
-		</Update>
-		<Update>
-			<Set Time="800" />
-			<Where Type="BUILD_PASTURE" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_CAMP" />
-		</Update>
-		<Update>
-			<Set Time="600" />
-			<Where Type="BUILD_PLANTATION" />
-		</Update>
-		<Update>
-			<Set Time="800" />
-			<Where Type="BUILD_QUARRY" />
-		</Update>
-		<Update>
-			<Set Time="900" />
-			<Where Type="BUILD_WELL" />
-		</Update>
-		<Update>
-			<Set Time="800" />
-			<Where Type="BUILD_FORT" />
-		</Update>
-		<Update>
-			<Set Time="300" />
-			<Where Type="BUILD_REPAIR" />
-		</Update>
-		<Update>
-			<Set Time="200" />
-			<Where Type="BUILD_REMOVE_ROUTE" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_TERRACE_FARM" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_MOAI" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_POLDER" />
-		</Update>
-		<Update>
-			<Set Time="600" />
-			<Where Type="BUILD_ARCHAEOLOGY_DIG" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_BRAZILWOOD_CAMP" />
 		</Update>
 		<Update>
 			<Set Time="800" />
@@ -347186,12 +347118,8 @@ Fruitstrike
 			<Where Type="BUILD_CHATEAU" />
 		</Update>
 		<Update>
-			<Set Time="600" PrereqTech="TECH_CONSTRUCTION" />
+			<Set PrereqTech="TECH_CONSTRUCTION" />
 			<Where Type="BUILD_MOTTE" />
-		</Update>
-		<Update>
-			<Set Time="600" />
-			<Where Type="BUILD_TEPE" />
 		</Update>
 		<Update>
 			<Set Time="700" />
@@ -347212,10 +347140,6 @@ Fruitstrike
 		<Update>
 			<Set Time="400" />
 			<Where Type="BUILD_ARGENTINA_PASTURE" />
-		</Update>
-		<Update>
-			<Set Time="400" />
-			<Where Type="BUILD_ARGENTINA_FARM" />
 		</Update>
 	</Builds>
 	<BuildFeatures>
