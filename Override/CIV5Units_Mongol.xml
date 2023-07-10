@@ -13619,7 +13619,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS"> 
 			<Text>
-				+1 [ICON_CULTURE] and +2 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
+				+2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT"> 
