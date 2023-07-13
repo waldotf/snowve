@@ -345968,7 +345968,7 @@ Fruitstrike
 		</Update>
 		<Update>
 			<Where Type="UNIT_ETHIOPIAN_MEHAL_SEFARI" />
-			<Set Combat="50" />
+			<Set Combat="35" />
 		</Update>
 		<Update>
 			<Where Type="UNIT_FRENCH_FOREIGNLEGION" />
