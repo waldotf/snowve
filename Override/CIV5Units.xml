@@ -343479,7 +343479,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -343491,7 +343491,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -343503,7 +343503,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>

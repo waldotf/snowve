@@ -142130,7 +142130,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Greed</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED">
-			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold from Markets, Banks, and Stock Exchanges.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from Markets, Banks, and Stock Exchanges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
 			<Text>Zodiac</Text>
