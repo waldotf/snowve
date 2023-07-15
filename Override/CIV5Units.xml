@@ -309257,6 +309257,18 @@ Fruitstrike
 			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_FAST_WORKER</UnitType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FUNNY_WORKER</UnitType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_NGANGKARI</UnitType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_VOORTREKKER</UnitType>
 			<BuildType>BUILD_FARM</BuildType>
 		</Row>
