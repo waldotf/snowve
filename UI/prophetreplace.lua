@@ -1018,7 +1018,7 @@ function ByzantiumTrait(playerID)
 	local player = Players[playerID]
     if player:IsEverAlive() and player:GetCivilizationType() == "CIVILIZATION_BYZANTIUM" then 
 		for city in player:Cities() do
-			city:SetNumRealBuilding("BUILDING_BYZANTIUM_TRAIT", 1)
+			city:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], 1)
 		end
 	end
 end
