@@ -198578,7 +198578,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<LeaderType>LEADER_THEODORA</LeaderType>
-			<TraitType>TRAIT_EXTRA_BELIEF</TraitType>
+			<TraitType>TRAIT_BYZANTIUM</TraitType>
 		</Row>
 		<Row>
 			<LeaderType>LEADER_WILLIAM</LeaderType>
@@ -256217,7 +256217,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>31</ID>
-			<Type>TRAIT_EXTRA_BELIEF</Type>
+			<Type>TRAIT_BYZANTIUM</Type>
 			<Description>TXT_KEY_TRAIT_EXTRA_BELIEF</Description>
 			<ShortDescription>TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT</ShortDescription>
 			<LevelExperienceModifier>0</LevelExperienceModifier>
