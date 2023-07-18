@@ -137275,6 +137275,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion. Once adjacent to a city they can spread their religion to it (expending the Missionary after the second use). If a Missionary enters another civilization without Open Borders, their Religious Strength is reduced each turn. Once their Religious Strength reaches zero, they are destroyed.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY"> 
+			<Text>
+				Cheap Missionary
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY_STRATEGY"> 
+			<Text>
+				Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion. Once adjacent to a city they can spread their religion to it (expending the Missionary after the second use). If a Missionary enters another civilization without Open Borders, their Religious Strength is reduced each turn. Once their Religious Strength reaches zero, they are destroyed.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MOBILE_SAM"> 
 			<Text>
 				Mobile SAM

@@ -1010,6 +1010,23 @@ if bIsActive then
 	GameEvents.PlayerDoTurn.Add(AksumTrait)
 end
 
+-- Byz UA 
+local iCiv = GameInfoTypes["CIVILIZATION_BYZANTIUM"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function ByzantiumTrait(playerID)
+	local player = Players[playerID]
+    if player:IsEverAlive() and player:GetCivilizationType() == "CIVILIZATION_BYZANTIUM" then 
+		for city in player:Cities() do
+			city:SetNumRealBuilding("BUILDING_BYZANTIUM_TRAIT", 1)
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.PlayerDoTurn.Add(ByzantiumTrait)
+end
+
 -- Kilwa UA 
 -- Ah, Optimization! Thanks JFD!
 local iCiv = GameInfoTypes["CIVILIZATION_MC_KILWA"]
