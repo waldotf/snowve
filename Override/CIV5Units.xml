@@ -114355,8 +114355,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BYZANTIUM</CivilizationType>
-			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
-			<UnitType>UNIT_BYZANTINE_CATAPHRACT</UnitType>
+			<UnitClassType>UNITCLASS_MISSIONARY</UnitClassType>
+			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType>
