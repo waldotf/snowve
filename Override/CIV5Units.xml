@@ -198578,7 +198578,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<LeaderType>LEADER_THEODORA</LeaderType>
-			<TraitType>TRAIT_BYZANTIUM</TraitType>
+			<TraitType>TRAIT_EXTRA_BELIEF</TraitType>
 		</Row>
 		<Row>
 			<LeaderType>LEADER_WILLIAM</LeaderType>
@@ -256217,7 +256217,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>31</ID>
-			<Type>TRAIT_BYZANTIUM</Type>
+			<Type>TRAIT_EXTRA_BELIEF</Type>
 			<Description>TXT_KEY_TRAIT_EXTRA_BELIEF</Description>
 			<ShortDescription>TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT</ShortDescription>
 			<LevelExperienceModifier>0</LevelExperienceModifier>
@@ -256294,7 +256294,7 @@ Fruitstrike
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
 			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
-			<BonusReligiousBelief>true</BonusReligiousBelief>
+			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
 			<MayaCalendarBonuses>false</MayaCalendarBonuses>
