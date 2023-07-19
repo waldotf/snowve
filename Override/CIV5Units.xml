@@ -4996,6 +4996,7 @@ Fruitstrike
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Terrace Farm</FriendlyName>
 		</Row>
+
 		<Row>
 			<Type>ART_DEF_IMPROVEMENT_MOAI_STATUES</Type>
 			<LandmarkType>Improvement</LandmarkType>
@@ -34820,6 +34821,33 @@ Fruitstrike
 			<FeatureType>FEATURE_FOREST</FeatureType>
 			<PrereqTech>TECH_MINING</PrereqTech>
 			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>550</Time>
 			<Production>20</Production>
 			<Cost>0</Cost>
 			<Remove>true</Remove>
@@ -90907,6 +90935,38 @@ Fruitstrike
 			<ShowInPedia>false</ShowInPedia> 
 			<ShowInTechTree>false</ShowInTechTree> 
 		</Row>
+		
+		<Row>
+			<ID>61</ID>
+			<Type>BUILD_BOER_FARM</Type>
+			<Description>TXT_KEY_BUILD_BOER_FARM</Description>
+			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation>
+			<HotKey>KB_I</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>97</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>UNIT_ACTION_DLC02_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
 	</Builds>
 
 	<Table name="Calendars">
@@ -107483,7 +107543,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_LEKBOERS</CivilizationType>
-			<TechType>TECH_BOER</TechType>
+			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_FRANKS</CivilizationType>
@@ -165785,7 +165845,6 @@ Fruitstrike
 	</Table>
 	<Improvement_FreshWaterYields>
 		<Delete />
-
 	</Improvement_FreshWaterYields>
 
 	<Table name="Improvement_HillsYields">
@@ -166354,6 +166413,24 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<ResourceType>RESOURCE_WHEAT</ResourceType>
+			<ResourceMakesValid>true</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
+		</Row>
+		
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<ResourceType>RESOURCE_WHEAT</ResourceType>
+			<ResourceMakesValid>true</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
+		</Row>
+		
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
 			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
@@ -167398,6 +167475,12 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_CIVIL_SERVICE</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Improvement_TechFreshWaterYieldChanges>
 
 	<Table name="Improvement_TechNoFreshWaterYieldChanges">
@@ -167421,9 +167504,22 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
+		<!--<Row>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<TechType>TECH_BOER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>-->
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- want to make nonfreswhater boer farms 2 yield, hopefully this works -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_AGRICULTURE</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -167914,6 +168010,13 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Improvement_TechYieldChanges>
 
 	<Table name="Improvement_ValidFeatures">
@@ -168201,6 +168304,26 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
 			<TerrainType>TERRAIN_HILL</TerrainType>
 		</Row>
+				<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_SNOW</TerrainType>
+		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
 			<TerrainType>TERRAIN_GRASS</TerrainType>
@@ -168459,6 +168582,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -171177,6 +171305,63 @@ Fruitstrike
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
 			<PortraitIndex>24</PortraitIndex>
 			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+		</Row>
+		
+		<Row>
+			<ID>46</ID>
+			<Type>IMPROVEMENT_BOER_FARM</Type>
+			<Description>TXT_KEY_IMPROVEMENT_BOER_FARM</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_TERRACE_FARM</ArtDefineTag>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_LEKBOERS</CivilizationType>
+			<HillsMakesValid>false</HillsMakesValid>
+			<FreshWaterMakesValid>false</FreshWaterMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<NoFreshWater>false</NoFreshWater>
+			<RequiresFlatlands>false</RequiresFlatlands>
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
+			<RequiresFeature>false</RequiresFeature>
+			<RequiresImprovement>false</RequiresImprovement>
+			<RemovesResource>false</RemovesResource>
+			<PromptWhenComplete>false</PromptWhenComplete>
+			<Coastal>false</Coastal>
+			<Water>false</Water>
+			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
+			<DisplacePillager>false</DisplacePillager>
+			<BuildableOnResources>false</BuildableOnResources>
+			<BarbarianCamp>false</BarbarianCamp>
+			<Goody>false</Goody>
+			<Permanent>false</Permanent>
+			<OutsideBorders>false</OutsideBorders>
+			<InAdjacentFriendly>false</InAdjacentFriendly>
+			<IgnoreOwnership>false</IgnoreOwnership>
+			<OnlyCityStateTerritory>false</OnlyCityStateTerritory>
+			<GraphicalOnly>false</GraphicalOnly>
+			<CreatedByGreatPerson>false</CreatedByGreatPerson>
+			<NoTwoAdjacent>false</NoTwoAdjacent>
+			<AdjacentLuxury>false</AdjacentLuxury>
+			<AllowsWalkWater>false</AllowsWalkWater>
+			<CultureAdjacentSameType>0</CultureAdjacentSameType>
+			<TilesPerGoody>0</TilesPerGoody>
+			<GoodyRange>0</GoodyRange>
+			<FeatureGrowth>0</FeatureGrowth>
+			<UpgradeTime>0</UpgradeTime>
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
+			<HillsUpgradeMod>0</HillsUpgradeMod>
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
+			<DefenseModifier>0</DefenseModifier>
+			<NearbyEnemyDamage>0</NearbyEnemyDamage>
+			<PillageGold>18</PillageGold>
+			<ResourceExtractionMod>0</ResourceExtractionMod>
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
+			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBombRadius>0</CultureBombRadius>
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>DLC02_TERRAIN_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
 
@@ -249191,7 +249376,7 @@ Fruitstrike
 			<AudioIntroHeader>AS2D_HEADING_TECH_FUTURE_TECH</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>81</ID>
 			<Type>TECH_BOER</Type>
 			<Description>TXT_KEY_TECH_BOER</Description>
@@ -249245,7 +249430,7 @@ Fruitstrike
 			<AudioIntro>AS2D_TECH_AGRICULTURE</AudioIntro>
 			<AudioIntroHeader>AS2D_HEADING_TECH_AGRICULTURE</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>82</ID>
 			<Type>TECH_FRANKS</Type>
@@ -309199,6 +309384,10 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_TERRACE_FARM</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_BOER_FARM</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>

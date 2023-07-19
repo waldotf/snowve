@@ -18338,6 +18338,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Construct a [LINK=IMPROVEMENT_TERRACE_FARM]Terrace Farm[\LINK]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_BOER_FARM">
+			<Text>
+				Construct a [LINK=IMPROVEMENT_BOER_FARM]Boer Farm[\LINK]
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_TIPI"> 
 			<Text>
 				Construct a [LINK=IMPROVEMENT_TIPI]Tipi[\LINK]
@@ -41468,6 +41473,16 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
 			<Text>
 				Terrace Farming developed in mountainous areas simultaneously around the world, including Bali, the Philippines, China and Peru.  These skinny, stepped fields are cut into hill and mountain sides, preventing the run off of irrigation water and providing space for arable land, usually where none previously was possible. The Incas in particular were masters of terrace farming, and erected large, drystone walls to hold their terraces in place.  After building the terrace's shape, the Incas then constructed systems of canals and aqueducts to provide the terraces with constant water, increasing the land's fertility.  The ancient Incan's terracing techniques were so successful that modern Peruvian farmers still employ them in their farms today.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_HELP"> 
+			<Text>
+				The Boer farm can be built anywhere, at any time, for any reason, unless the game says you can't. It provides +2 [ICON_FOOD] Food on non-freshwater tiles, and +1 [ICON_FOOD] Food on freshwater tiles, then recieves the yield improvements of a farm. +1 [ICON_CULTURE] Culture at Fertilizer.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_TEXT"> 
+			<Text>
+				The word "Boer" actually means "Farmer"! I don't know anything else about the Boers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_HELP"> 
@@ -73541,6 +73556,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_IMPROVEMENT_TERRACE_FARM"> 
 			<Text>
 				Terrace Farm
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_BOER_FARM">
+			<Text>
+				Boer Farm
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_TIBET"> 
@@ -133743,7 +133763,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
 			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Farms. +1 [ICON_CULTURE] Culture from Farms upon the discovery of Fertilizer.
+				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from Boer Farms upon the discovery of Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
