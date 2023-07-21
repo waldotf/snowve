@@ -318,15 +318,15 @@ function MoorsEraUA2(playerID)
 			if pCity ~= nil then
 				if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"] and player:GetCurrentEra() == GameInfoTypes["ERA_RENAISSANCE"]) then
 					
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 1);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					for pCity in player:Cities() do
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 1);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					end
 				else
 					
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 0);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 0);
 					for pCity in player:Cities() do
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 0);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 0);
 					end
 				end
 			end

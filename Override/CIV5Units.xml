@@ -4996,6 +4996,7 @@ Fruitstrike
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Terrace Farm</FriendlyName>
 		</Row>
+
 		<Row>
 			<Type>ART_DEF_IMPROVEMENT_MOAI_STATUES</Type>
 			<LandmarkType>Improvement</LandmarkType>
@@ -27099,20 +27100,17 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
+		<!--
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
 			<Happiness>2</Happiness>
 		</Row>
+		-->
 		<Row>
 			<BeliefType>BELIEF_STARLIGHT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>6</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
@@ -27544,7 +27542,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27568,7 +27566,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27592,7 +27590,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27616,7 +27614,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27640,7 +27638,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27664,7 +27662,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27684,15 +27682,23 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
+		<!--
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
+		-->
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
@@ -27740,11 +27746,6 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -28554,7 +28555,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_SILK</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -28566,7 +28567,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_DYE</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -28578,7 +28579,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_PERFUME</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -28590,7 +28591,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_TOBACCO</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -34820,6 +34821,33 @@ Fruitstrike
 			<FeatureType>FEATURE_FOREST</FeatureType>
 			<PrereqTech>TECH_MINING</PrereqTech>
 			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>550</Time>
 			<Production>20</Production>
 			<Cost>0</Cost>
 			<Remove>true</Remove>
@@ -77230,7 +77258,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_BREWERY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -90906,6 +90934,38 @@ Fruitstrike
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
 			<ShowInPedia>false</ShowInPedia> 
 			<ShowInTechTree>false</ShowInTechTree> 
+		</Row>
+		
+		<Row>
+			<ID>61</ID>
+			<Type>BUILD_BOER_FARM</Type>
+			<Description>TXT_KEY_BUILD_BOER_FARM</Description>
+			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation>
+			<HotKey>KB_I</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>97</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>UNIT_ACTION_DLC02_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
 		</Row>
 	</Builds>
 
@@ -107483,7 +107543,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_LEKBOERS</CivilizationType>
-			<TechType>TECH_BOER</TechType>
+			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_FRANKS</CivilizationType>
@@ -165785,7 +165845,6 @@ Fruitstrike
 	</Table>
 	<Improvement_FreshWaterYields>
 		<Delete />
-
 	</Improvement_FreshWaterYields>
 
 	<Table name="Improvement_HillsYields">
@@ -166354,6 +166413,24 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<ResourceType>RESOURCE_WHEAT</ResourceType>
+			<ResourceMakesValid>true</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
+		</Row>
+		
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<ResourceType>RESOURCE_WHEAT</ResourceType>
+			<ResourceMakesValid>true</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
+		</Row>
+		
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
 			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
@@ -167398,6 +167475,12 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_CIVIL_SERVICE</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Improvement_TechFreshWaterYieldChanges>
 
 	<Table name="Improvement_TechNoFreshWaterYieldChanges">
@@ -167421,9 +167504,22 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
+		<!--<Row>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<TechType>TECH_BOER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>-->
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- want to make nonfreswhater boer farms 2 yield, hopefully this works -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_AGRICULTURE</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -167914,6 +168010,13 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Improvement_TechYieldChanges>
 
 	<Table name="Improvement_ValidFeatures">
@@ -168201,6 +168304,26 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
 			<TerrainType>TERRAIN_HILL</TerrainType>
 		</Row>
+				<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TerrainType>TERRAIN_SNOW</TerrainType>
+		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
 			<TerrainType>TERRAIN_GRASS</TerrainType>
@@ -168459,6 +168582,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -171177,6 +171305,63 @@ Fruitstrike
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
 			<PortraitIndex>24</PortraitIndex>
 			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+		</Row>
+		
+		<Row>
+			<ID>46</ID>
+			<Type>IMPROVEMENT_BOER_FARM</Type>
+			<Description>TXT_KEY_IMPROVEMENT_BOER_FARM</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_TERRACE_FARM</ArtDefineTag>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_LEKBOERS</CivilizationType>
+			<HillsMakesValid>false</HillsMakesValid>
+			<FreshWaterMakesValid>false</FreshWaterMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<NoFreshWater>false</NoFreshWater>
+			<RequiresFlatlands>false</RequiresFlatlands>
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
+			<RequiresFeature>false</RequiresFeature>
+			<RequiresImprovement>false</RequiresImprovement>
+			<RemovesResource>false</RemovesResource>
+			<PromptWhenComplete>false</PromptWhenComplete>
+			<Coastal>false</Coastal>
+			<Water>false</Water>
+			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
+			<DisplacePillager>false</DisplacePillager>
+			<BuildableOnResources>false</BuildableOnResources>
+			<BarbarianCamp>false</BarbarianCamp>
+			<Goody>false</Goody>
+			<Permanent>false</Permanent>
+			<OutsideBorders>false</OutsideBorders>
+			<InAdjacentFriendly>false</InAdjacentFriendly>
+			<IgnoreOwnership>false</IgnoreOwnership>
+			<OnlyCityStateTerritory>false</OnlyCityStateTerritory>
+			<GraphicalOnly>false</GraphicalOnly>
+			<CreatedByGreatPerson>false</CreatedByGreatPerson>
+			<NoTwoAdjacent>false</NoTwoAdjacent>
+			<AdjacentLuxury>false</AdjacentLuxury>
+			<AllowsWalkWater>false</AllowsWalkWater>
+			<CultureAdjacentSameType>0</CultureAdjacentSameType>
+			<TilesPerGoody>0</TilesPerGoody>
+			<GoodyRange>0</GoodyRange>
+			<FeatureGrowth>0</FeatureGrowth>
+			<UpgradeTime>0</UpgradeTime>
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
+			<HillsUpgradeMod>0</HillsUpgradeMod>
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
+			<DefenseModifier>0</DefenseModifier>
+			<NearbyEnemyDamage>0</NearbyEnemyDamage>
+			<PillageGold>18</PillageGold>
+			<ResourceExtractionMod>0</ResourceExtractionMod>
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
+			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBombRadius>0</CultureBombRadius>
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>DLC02_TERRAIN_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
 
@@ -249191,7 +249376,7 @@ Fruitstrike
 			<AudioIntroHeader>AS2D_HEADING_TECH_FUTURE_TECH</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>81</ID>
 			<Type>TECH_BOER</Type>
 			<Description>TXT_KEY_TECH_BOER</Description>
@@ -249245,7 +249430,7 @@ Fruitstrike
 			<AudioIntro>AS2D_TECH_AGRICULTURE</AudioIntro>
 			<AudioIntroHeader>AS2D_HEADING_TECH_AGRICULTURE</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>82</ID>
 			<Type>TECH_FRANKS</Type>
@@ -309202,6 +309387,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_BOER_FARM</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_MOAI</BuildType>
 		</Row>
 		<Row>
@@ -309254,6 +309443,14 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_AKKAD_WORKER</UnitType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FAST_WORKER</UnitType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FUNNY_WORKER</UnitType>
 			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
@@ -342530,7 +342727,73 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_KOTEL</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>5</Happiness>
+			<Happiness>2</Happiness>
+		</Row>
+		<!-- Circus Maximus -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- East India Company -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Grand Temple -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Hermitage -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Heroic Epic -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Ironworks -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National College -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National Epic -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National Intelligence Agency -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National Visitor Center -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Oxford University -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<Happiness>1</Happiness>
 		</Row>
 	</Belief_BuildingClassHappiness>
 	<Belief_BuildingClassYieldChanges>
@@ -342538,25 +342801,25 @@ Fruitstrike
 			<BeliefType>BELIEF_HAJJ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>8</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HAJJ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>8</YieldChange>
+			<YieldChange>10</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DHARMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>10</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DHARMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>18</YieldChange>
+			<YieldChange>20</YieldChange>
 		</Row>
 
 		<!-- Circus Maximus -->
@@ -342737,7 +343000,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ALAMR</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>5</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SALATT</BeliefType>
@@ -343467,7 +343730,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -343479,7 +343742,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -343491,7 +343754,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -343567,12 +343830,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 	</Belief_YieldChangeAnySpecialist>
 
@@ -343985,7 +344243,7 @@ Fruitstrike
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 	</Belief_BuildingClassYieldChanges>
 	<Belief_MaxYieldModifierPerFollower>
@@ -344562,187 +344820,187 @@ Fruitstrike
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_AMBER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CITRUS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_COCOA</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_COPPER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_COTTON</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_DYE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_FUR</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_GEMS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_INCENSE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_IVORY</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_JADE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_LAPIS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_MARBLE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_OLIVE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_PEARLS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_PERFUME</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SALT</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SILK</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SILVER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_TOBACCO</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WHALE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WINE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SPICES</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Update>
 			<Where BeliefType="BELIEF_EARTH_MOTHER" ResourceType="RESOURCE_GOLD" />
@@ -345968,7 +346226,7 @@ Fruitstrike
 		</Update>
 		<Update>
 			<Where Type="UNIT_ETHIOPIAN_MEHAL_SEFARI" />
-			<Set Combat="50" />
+			<Set Combat="35" />
 		</Update>
 		<Update>
 			<Where Type="UNIT_FRENCH_FOREIGNLEGION" />
@@ -347098,80 +347356,12 @@ Fruitstrike
 	</Resource_YieldChanges>
 	<Builds>
 		<Update>
-			<Set Time="400" />
-			<Where Type="BUILD_ROAD" />
-		</Update>
-		<Update>
 			<Set Time="200" />
 			<Where Type="BUILD_ROAD_OIL" />
 		</Update>
 		<Update>
 			<Set Time="200" />
 			<Where Type="BUILD_RAILROAD" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_FARM" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_MINE" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_TRADING_POST" />
-		</Update>
-		<Update>
-			<Set Time="800" />
-			<Where Type="BUILD_PASTURE" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_CAMP" />
-		</Update>
-		<Update>
-			<Set Time="600" />
-			<Where Type="BUILD_PLANTATION" />
-		</Update>
-		<Update>
-			<Set Time="800" />
-			<Where Type="BUILD_QUARRY" />
-		</Update>
-		<Update>
-			<Set Time="900" />
-			<Where Type="BUILD_WELL" />
-		</Update>
-		<Update>
-			<Set Time="800" />
-			<Where Type="BUILD_FORT" />
-		</Update>
-		<Update>
-			<Set Time="300" />
-			<Where Type="BUILD_REPAIR" />
-		</Update>
-		<Update>
-			<Set Time="200" />
-			<Where Type="BUILD_REMOVE_ROUTE" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_TERRACE_FARM" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_MOAI" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_POLDER" />
-		</Update>
-		<Update>
-			<Set Time="600" />
-			<Where Type="BUILD_ARCHAEOLOGY_DIG" />
-		</Update>
-		<Update>
-			<Set Time="700" />
-			<Where Type="BUILD_BRAZILWOOD_CAMP" />
 		</Update>
 		<Update>
 			<Set Time="800" />
@@ -347186,12 +347376,8 @@ Fruitstrike
 			<Where Type="BUILD_CHATEAU" />
 		</Update>
 		<Update>
-			<Set Time="600" PrereqTech="TECH_CONSTRUCTION" />
+			<Set PrereqTech="TECH_CONSTRUCTION" />
 			<Where Type="BUILD_MOTTE" />
-		</Update>
-		<Update>
-			<Set Time="600" />
-			<Where Type="BUILD_TEPE" />
 		</Update>
 		<Update>
 			<Set Time="700" />
@@ -347212,10 +347398,6 @@ Fruitstrike
 		<Update>
 			<Set Time="400" />
 			<Where Type="BUILD_ARGENTINA_PASTURE" />
-		</Update>
-		<Update>
-			<Set Time="400" />
-			<Where Type="BUILD_ARGENTINA_FARM" />
 		</Update>
 	</Builds>
 	<BuildFeatures>
