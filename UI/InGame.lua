@@ -1267,4 +1267,11 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
-ContextPtr:LoadNewContext("LuaFunctions")
+ContextPtr:LoadNewContext("prophetreplace")
+ContextPtr:LoadNewContext("Exploration1_Colonialism")
+ContextPtr:LoadNewContext("Exploration5_TreasureFleets")
+ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
+ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
+ContextPtr:LoadNewContext("mountain")
+ContextPtr:LoadNewContext("expansion")
+ContextPtr:LoadNewContext("expansion2")

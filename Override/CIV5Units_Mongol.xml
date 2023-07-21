@@ -5316,7 +5316,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP"> 
 			<Text>
-				+25 XP for all Units. +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in the City. Units trained here gain the Way of the Warrior promotion, granting them +15% [ICON_STRENGTH] when attacking.
+				+15 XP for all Units. +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in the City. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_STRATEGY"> 
@@ -5395,9 +5395,10 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FALU_GRUVA_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Workshop in all Cities. The cost goes up the more cities there are in the empire. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] for all hill tiles worked by this City. +6 [ICON_TOURISM] Tourism once Flight is discovered.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Does not require to have built a Workshop in all Cities. The cost does not goes up the more cities there are in the empire. +1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Mines worked by this City.
 			</Text>
 		</Replace>
+		
 		<Replace Tag="TXT_KEY_BUILDING_FALU_GRUVA_PEDIA"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Falun_Mine)[ENDCOLOR][NEWLINE][NEWLINE]Falun Mine (Swedish: Falu Gruva) was a mine in Falun, Sweden, that operated for a millennium from the 10th century to 1992. It produced as much as two thirds of Europe's copper needs and helped fund many of Sweden's wars in the 17th century. Technological developments at the mine had a profound influence on mining globally for two centuries. Since 2001 it has been designated a UNESCO world heritage site as well as a museum.
@@ -43904,7 +43905,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_LITHUANIA_SHORT_DESC"> 
 			<Text>
-				zzLithuania
+				Lithuania
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_MACEDON_ADJECTIVE"> 
@@ -44312,7 +44313,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_TIBET_SHORT_DESC"> 
 			<Text>
-				zzTibet
+				Tibet
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_TIMUR_ADJECTIVE"> 
@@ -62310,52 +62311,52 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_CHIEFTAIN"> 
 			<Text>
-				Virgin
+				blessku
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_CHIEFTAIN_HELP"> 
 			<Text>
-				Beginner
+				0!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_DEITY"> 
 			<Text>
-				Cuck
+				Perfect Dark
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_DEITY_HELP"> 
 			<Text>
-				Only the best players in the world will beat this level.
+				P... fucking... D
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_EMPEROR"> 
 			<Text>
-				Basement Dweller
+				Korea'sCommunist
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_EMPEROR_HELP"> 
 			<Text>
-				Very Hard. The AI players receive advantages to improve their play.
+				Meow
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_IMMORTAL"> 
 			<Text>
-				Milk Drinker
+				https://rb.gy/1dqd3
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_IMMORTAL_HELP"> 
 			<Text>
-				Extremely Difficult. The AI players receive large advantages to improve their play.
+				Link to the changelog.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_KING"> 
 			<Text>
-				Depressed
+				Garbaggio
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_KING_HELP"> 
 			<Text>
-				Hard. The AI players receive small advantages to improve their play.
+				Bri*ish
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_MAINTENANCE_MOD"> 
@@ -62370,12 +62371,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_PRINCE_HELP"> 
 			<Text>
-				Normal Difficulty
+				It is generally agreed that I am a better Civ 5 player than you...
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_SETTLER"> 
 			<Text>
-				Settler
+				TwoNi
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_SETTLER_HELP"> 
@@ -62395,12 +62396,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_WARLORD"> 
 			<Text>
-				Irrelevant
+				[ICON_RES_HORSE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_WARLORD_HELP"> 
 			<Text>
-				Easy
+				Horse.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_ADV_QUEST"> 
@@ -90131,7 +90132,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v1.99[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v2.0000001[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -101119,7 +101120,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Aesthetics allows you to construct Amphitheaters, Opera Houses, Museums and Broadcast Towers 100% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era. Additionally, Hermitage receives +20% [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR]. (MAINTENANCE)Grants 1 free Social Policy upon completing the tree.
+				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Aesthetics allows you to construct Amphitheaters, Opera Houses, Museums and Broadcast Towers 100% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era. Additionally, Hermitage receives +20% [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR]. Grants 1 free Social Policy upon completing the tree.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -101179,7 +101180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Commerce allows you to build Markets, Banks, Caravansaries, Mints and Stock Exchanges with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from every Customs House. Additionally, East India receives +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +4 [ICON_HAPPINESS_1] Happiness. It also allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Commerce allows you to build Markets, Banks, Caravansaries, Mints and Stock Exchanges with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from every Customs House. Additionally, East India receives +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +4 [ICON_HAPPINESS_1] Happiness. It also allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.[NEWLINE][NEWLINE]Maintenance paid on Buildings reduced by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EUROPEAN"> 
@@ -101199,7 +101200,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives +1 Sight for Siege units. Receive a free Conquistador and allows you to train Conquistadors. Unlocks building the Louvre.[NEWLINE][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from each Luxury resource and [ICON_GOLDEN_AGE] Golden Age last 50% longer upon completing the Expansion tree. Receive a [ICON_GREAT_ARTIST] Great Artist. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives +1 [ICON_CULTURE] Culture from Mines. Receive a free Conquistador and allows you to train Conquistadors. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, [ICON_GOLDEN_AGE] Golden Ages last 50% longer. Receive a [ICON_GREAT_ARTIST] Great Artist. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -101229,7 +101230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives 1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. +10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives 1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101244,7 +101245,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE]Adopting Liberty will provide 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] per city. Unlocks building the Pyramids.[NEWLINE][NEWLINE]Adopting all policies in the Liberty tree will grant a free Great Person of your choice near the [ICON_CAPITAL] Capital. All cities gain +35% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders and +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
+				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE]Adopting Liberty will provide 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] per city. Unlocks building the Pyramids.[NEWLINE][NEWLINE]Adopting all policies in the Liberty tree will grant a free Great Person of your choice near the [ICON_CAPITAL] Capital. All cities gain +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_ORDER"> 
@@ -101289,7 +101290,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with 2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and 1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Cities with a majority religion also get the Pantheon belief bonus of that city's second most popular religion. Unlocks building the Grand Temple and Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear and provides +6 [ICON_PRODUCTION] from the Grand Temple. Holy Sites provide +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and 1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Cities with a majority religion also get the Pantheon belief bonus of that city's second most popular religion. Unlocks building the Grand Temple and Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear. Holy Sites provide +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -101304,7 +101305,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Rationalism allows you to Build Libraries, Universities, Observatories, Public Schools, and Research Labs with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Trading Post or Brazilwood Camp and +6 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Customs House and Academy. Additionally, National College and Oxford University receive +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Rationalism allows you to Build Universities, Observatories, Public Schools, and Research Labs with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. +20% [ICON_GREAT_SCIENTIST] Great Scientist Generation. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Farm and Mine.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION"> 
@@ -101354,7 +101355,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes. +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +2 [ICON_HAPPINESS_1] Happiness from Mints, Markets and Caravansaries.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1 [ICON_CULTURE] Culture from Markets, Caravansaries, Breweries, and Mints.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_TEXT"> 
@@ -101414,7 +101415,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Collective Rule[ENDCOLOR][NEWLINE]Speeds the training of [COLOR_POSITIVE_TEXT]Settlers[ENDCOLOR] by 50% in the [ICON_CAPITAL] Capital and a free Settler appears near the [ICON_CAPITAL] Capital. (Venice receives a Merchant of Venice instead of a Settler.)
+				[COLOR_POSITIVE_TEXT]Collective Rule[ENDCOLOR][NEWLINE]Speeds the training of [COLOR_POSITIVE_TEXT]Settlers[ENDCOLOR] by 50% in the [ICON_CAPITAL] Capital and a free Settler appears near the [ICON_CAPITAL] Capital. +33% [ICON_PRODUCTION] Production towards National Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE_NWS_HELP"> 
@@ -101734,7 +101735,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE]Maintenance paid on Roads and Railroads reduced by 50%. Maintenance paid on Buildings reduced by 50%. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes.
+				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE]Maintenance paid on Roads and Railroads reduced by 50%. +1 [ICON_GOLD] Gold from Luxury Resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_NWS_HELP"> 
@@ -101889,7 +101890,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE]+2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Temples. +15% [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple. Build Grand Temple at half the usual time.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE]+2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Temples. +15% [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple. +4 [ICON_PRODUCTION] Production from the Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -101909,7 +101910,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Libraries, Universities, Observatories, Public Schools, Research Labs and Caravansaries. +10% [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] while the empire is [ICON_HAPPINESS_1] Happy.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Universities, Observatories, Public Schools, Research Labs and Caravansaries. +1 [ICON_RESEARCH] Science from Trading Posts, Brazilwood Camps, and Caers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
@@ -101994,7 +101995,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Libraries, Universities, Observatories, Public Schools, and Research Labs.
+				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+25% [ICON_RESEARCH] Science from National College and Oxford University. +4 [ICON_CULTURE] Culture from National college and Oxford University. Build Oxford University in half the usual time. A building with 2 [ICON_CITIZEN] Scientists slots appears in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_TEXT"> 
@@ -102169,7 +102170,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]+3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Mint, Market, Bank, and Stock Exchange. Earn Great Merchants 50% faster.
+				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from [ICON_CITIZEN] Specialists. Earn Great Merchants 50% faster. Purchasing Buildings in Cities requires 40% less [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_TEXT"> 
@@ -102254,7 +102255,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]+25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Settler in all cities. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
+				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]A free Settler appears near the [ICON_CAPITAL] Capital. +25% [ICON_PRODUCTION] Production towards Barracks. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102264,7 +102265,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]+2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Barracks, Armories and Military Academies. The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade. [ICON_GREAT_GENERAL] Great Generals spawn 20% faster.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade. [ICON_GREAT_GENERAL] Great Generals spawn 20% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102324,7 +102325,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, Workshops and Aqueducts.
+				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith from Aqueducts and Workshops. Allows for the purchase of [COLOR_POSITIVE_TEXT]Missions[ENDCOLOR] with [ICON_PEACE] Faith in cities with a [ICON_RELIGION] Religion for 100 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -102334,7 +102335,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE]+3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] in all cities. +10% [ICON_STRENGTH] Combat Strength against cities for gunpowder units.
+				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from Unique Luxuries. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -102379,7 +102380,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists. +1 [ICON_HAPPINESS_1] Happiness for every 7 [ICON_CITIZEN] Population.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists. +1 [ICON_HAPPINESS_1] Happiness for every 7 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -102429,7 +102430,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples. Cities receive increased border expansion. [NEWLINE][NEWLINE] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Holy Sites
+				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples. Cities receive increased border expansion. [NEWLINE][NEWLINE] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Holy Sites. [NEWLINE][NEWLINE]Build Grand Temple in half the usual time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OVERSEAS_EMPIRE"> 
@@ -102604,7 +102605,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Stock Speculation[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts. Receive 2 free Great Merchants.
+				[COLOR_POSITIVE_TEXT]Stock Speculation[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Trading Posts. Receive 2 free Great Merchants.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_TEXT"> 
@@ -102764,7 +102765,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Scientific Revolution[ENDCOLOR][NEWLINE]+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Aqueducts and Gardens. Earn Great Scientists 25% faster.
+				[COLOR_POSITIVE_TEXT]Scientific Revolution[ENDCOLOR][NEWLINE]A free [ICON_GREAT_SCIENTIST] Great Scientist spawns.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM"> 
@@ -102774,7 +102775,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Libraries, Universities, Observatories, Public Schools, and Research Labs. +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Specialist.
+				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Specialist.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_TEXT"> 
@@ -102834,7 +102835,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Libraries, Universities, Observatories, Public Schools and Research Labs.
+				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [ICON_CULTURE] Culture from Libraries, Universities, Observatories, Public Schools and Research Labs. +10% [ICON_RESEARCH] Science when the Empire is [ICON_HAPPINESS_1] Happy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_TEXT"> 
@@ -102909,7 +102910,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Temples. +15% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Grand Temple. [NEWLINE][NEWLINE]+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Holy Sites. 
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Temples.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 
@@ -102959,7 +102960,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Hakkapeliittas at Architecture and Foreign Legions at Economics. [NEWLINE][NEWLINE]Purchasing items in Cities requires 20% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Foreign Legions at Economics. [NEWLINE][NEWLINE]Purchasing Units in Cities requires 20% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Units cost 25% less [ICON_GOLD] Gold Maintenance.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADITION"> 
@@ -105843,9 +105844,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ALTITUDE_TRAINING_HELP"> 
 			<Text>
-				+5% [ICON_STRENGTH] Combat Strength when fighting in [COLOR_POSITIVE_TEXT]Hill[ENDCOLOR].
+				+5% [ICON_STRENGTH] Combat Strength and Double Movement when fighting in [COLOR_POSITIVE_TEXT]Hills[ENDCOLOR].
 			</Text>
 		</Replace>
+		
 		<Replace Tag="TXT_KEY_PROMOTION_AMBITION"> 
 			<Text>
 				Ambition
@@ -108018,7 +108020,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_VOLLEY_HELP"> 
 			<Text>
-				+50% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
+				+50% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR] and Fortified Units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_VS_CITIES"> 
@@ -123182,12 +123184,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"> 
 			<Text>
-				Melee units receive +15% bonus to Attacking. +5 [ICON_CULTURE] to Fuji Wonder
+				Units fight as though they were at full strength even when damaged.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT"> 
 			<Text>
-				Way of the Warrior
+				Bushido Code
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FIRST_2_IRON"> 
@@ -123682,7 +123684,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES"> 
 			<Text>
-				[ICON_HAPPINESS_1] Happiness from Natural Wonders tripled. +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Natural Wonders.
+				Doubles yield from Natural Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES_SHORT"> 
@@ -130122,7 +130124,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				+15 XP for all Units built in this City and Receive an Armory in the City.
+				+15 XP for Melee, Gunpowder, and Mounted Units trained in this City and Receive a free Armory in this City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 
@@ -130962,7 +130964,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FLOOD_OF_FLESH">
 			<Text>
-				Use 30 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Training Ground (+10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units)[NEWLINE]This building is not buffed by any beliefs.
+				Use 30 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Training Ground (+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units)[NEWLINE]This building is not buffed by any beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FLOOD_OF_FLESH_SHORT">
@@ -130976,7 +130978,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_ALT">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from city connections
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from city connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ALT_SHORT">
@@ -131361,7 +131363,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in cities working any Specialist
+				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_FOOD] Food in cities working any Specialist
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
@@ -131384,6 +131386,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				+8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Palace
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH_HELP">
+			<Text>Replaces the Mint. Provides additional yields and does not require any improved resources nearby. Each source of [ICON_RES_GOLD] Gold, [ICON_RES_SILVER] Silver, and [ICON_RES_COPPER] Copper worked by this City produces +2 [ICON_GOLD] Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH">
+			<Text>Silversmith</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_HAJJJJ_SHORT">
 			<Text>
 				Hajj
@@ -131531,7 +131539,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Luxury resources.
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Luxury resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
@@ -131776,7 +131784,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness from cities on rivers. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Water Mills.
+				+1 [ICON_HAPPINESS_1] Happiness from cities on rivers. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1 [ICON_CULTURE] Culture from Water Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PEACE_GARDENS">
@@ -132051,7 +132059,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] for each [ICON_RES_HORSE] Horse, [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, and [ICON_RES_COW] Cow
+				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] for each [ICON_RES_HORSE] Horse, [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, [ICON_RES_SHEEP] Sheep, and [ICON_RES_COW] Cow
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS_SHORT">
@@ -132081,7 +132089,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
 			<Text>
-				Use 40 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Swords Into Plowshares (+10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [ICON_FOOD] Food)[NEWLINE]This building is not buffed by any beliefs.
+				Use 40 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Swords Into Plowshares (+10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR])[NEWLINE]This building is not buffed by any beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT">
@@ -132266,7 +132274,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE">
 			<Text>
-				+2 [ICON_HAPPINESS_1] Happiness from Caravansaries
+				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Caravansaries. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE_SHORT">
@@ -132369,7 +132377,1085 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 		
 		
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_0">
+			<Text>Ankara</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_1">
+			<Text>Istanbul</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_2">
+			<Text>Izmir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_3">
+			<Text>Bursa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_4">
+			<Text>Adana</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_5">
+			<Text>Gaziantep</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_6">
+			<Text>Konya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_7">
+			<Text>Antalya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_8">
+			<Text>Diyarbakir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_9">
+			<Text>Mersin</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_10">
+			<Text>Kayseri</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_11">
+			<Text>Eskisehir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_12">
+			<Text>Gebze</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_13">
+			<Text>Sanliurfa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_14">
+			<Text>Denizli</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_15">
+			<Text>Samsun</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_16">
+			<Text>Kahramanmaras</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_17">
+			<Text>Trabzon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_18">
+			<Text>Adapazari</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_19">
+			<Text>Malatya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_20">
+			<Text>Erzurum</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_21">
+			<Text>Van</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_22">
+			<Text>Batman</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_23">
+			<Text>Elazig</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_24">
+			<Text>Izmit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_25">
+			<Text>Manisa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_26">
+			<Text>Tarsus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_27">
+			<Text>Sivas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_0">
+			<Text>Shahnaz</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_1">
+			<Text>Farahnaz</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_2">
+			<Text>Ali</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_3">
+			<Text>Leila</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_4">
+			<Text>Jafar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_5">
+			<Text>Asadollah</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_6">
+			<Text>Amir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_7">
+			<Text>Ebrahim</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_8">
+			<Text>Ahmad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TURKEY_9">
+			<Text>Eskander</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_TURKEY_DESC">
+			<Text>Republic of Turkey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_TURKEY_SHORT_DESC">
+			<Text>zzTurkey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_TURKEY_ADJECTIVE">
+			<Text>Turkish</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_TURKEY">
+			<Text>Turkey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION_SHORT">
+			<Text>Westernization</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
+			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
+			<Text>Ataturk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_UC_ATATURK_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_PEDIA">
+			<Text>Franklin Delano Roosevelt, the 32nd President of the United States, is best known for leading the US out of the Great Depression and to victory in WWII. Crippled by polio at 39, Roosevelt displayed indomitable courage and resolve to overcome his disability and achieve his goals.[NEWLINE][NEWLINE]Roosevelt was a man of contradictions. Though wealthy and powerful, Roosevelt was beloved by the poor and downtrodden and despised as a socialist by the wealthy and powerful. Roosevelt ran for office on a platform of isolationism, but he hated fascism and oppression, and unceasingly worked behind the scenes to aid the UK and get America into World War II.[NEWLINE][NEWLINE]When Roosevelt first became President in 1932, the United States was in a crippling depression. Banks had closed and businesses had failed. Millions were unemployed and falling into poverty. To counter this malaise, Roosevelt enacted a series of policies that he called the "New Deal:" a sweeping program to bring recovery to business and agriculture, relief to the unemployed and to those in danger of losing businesses, farms and homes.[NEWLINE][NEWLINE]Meanwhile, the Depression raged across the entire planet, and mUCh of the rest of the world was degenerating into chaos. Japan was attacking China, while the two great dictators - Hitler and Stalin - were threatening to engulf Europe. The United States had largely withdrawn from world politics after World War I and the failure of the League of Nations, and few American politicians had the stomach to call for intervention. Roosevelt didn't, either, and in fact he ran for reelection on a platform of isolationism.[NEWLINE][NEWLINE]However, Roosevelt sincerely believed that the United States would have to become involved in the conflict one way or another - he abhorred fascism and totalitarianism - and he feared that, left unchecked, Germany, Russia and Japan would become powerful enough to overwhelm everything in their path - including, eventually, the US. Thus he did everything in his power to ready the US for the upcoming conflict by dramatically increasing the size of the US armed forces, pitifully weakened after the end of World War I. Further, he gave as mUCh aid as was politically feasible to England, whom he rightly saw as the unprepared US's chief protection from the German war machine. Meanwhile, he did his best to turn public opinion around in favor of more direct action.[NEWLINE][NEWLINE]It is not clear that Roosevelt would have sUCceeded in that, if it weren't for Japan's attack against Pearl Harbor. Though casualties were extremely heavy, Pearl Harbor did "awake a sleeping giant," and at long last the citizens of the country realized their peril. And when Germany made the huge strategic blunder of declaring war on the United States shortly thereafter, Roosevelt was able to put all of the United States' massive industrial and military might into the conflict.[NEWLINE][NEWLINE]During the war, Roosevelt showed himself to be a masterful international politician; the UK-Soviet-American alliance was shaky at best, and his adroit handling of Stalin and Churchill did mUCh to keep things running (relatively) smoothly. Meanwhile his "fireside chats" kept the country firmly behind him, and world opinion in the allies' favor. It has been said that Hitler hated Roosevelt even more than Stalin or Churchill - high praise indeed.[NEWLINE][NEWLINE]As a military leader Roosevelt was less sure-footed and the US made some early strategic blunders that could have been avoided. He learned quickly, however, and by the end of his life the US military machine was the most powerful that the world had ever seen.[NEWLINE][NEWLINE]Roosevelt died in 1945, shortly before the war ended. His legacies of social welfare and international cooperation would dominate United States policies for the next half a century.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_ATATURK_LIVED">
+			<Text>1881 - 1938</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_UC_ATATURK">
+			<Text>Ataturk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_UC_ATATURK_SUBTITLE">
+			<Text>Leader of Turkey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_UC_ATATURK_TITLES_1">
+			<Text>President of Turkey (1923 - 1938)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_TURKEY">
+			<Text>The Turkish people bow in your presence, illustrious President Ataturk. Your bravery while defending Gallipolli during the Great War won you respect throughout the Turkish nation, who would find itself divided amongst the imperial powers at the war's end. You took command of the Turkish liberation forces and succeeded in securing the independence of the Turkish people from colonial rule. While millions across Turkey lamented the death of the Ottoman Empire and reminisced of the glory they had once known, you instead looked towards the future. Your efforts to reform the Turkish government and society were ambitious, eschewing long standing cornerstones of Turkish society like the caliphate, traditional clothing, Sharia law, and the writing script. Your efforts culminated in the transformation of Turkey into the most modern Middle Eastern nation and a powerhouse in the region. Turkish citizens were proud to repeat your quote "Happy is he who is a Turk!"[NEWLINE][NEWLINE]Visionary president, the future of Turkey is unclear and your people need you to lead the nation once again into greatness. Can you convince the Turkish people of your vision and lead them to modernity? Can you validate your claim to being "Kemal", perfect, by bringing a glory to Turkey unseen for centuries? Can you build a civilization that will stand the test of time?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_UC_UC_ATATURK">
+			<Text>Ataturk</Text>
+		</Row>
 		
+		
+		
+		
+		
+		<!-- Ireland CIV -->
+		
+		<Row Tag="TXT_KEY_TRAIT_GAELIC_SHORT">
+			<Text>Gaelic Revival</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_GAELIC">
+			<Text>+2 [ICON_HAPPINESS_1] Happiness from National Wonders (excluding the Palace). [ICON_PRODUCTION] Production output towards buildings required for National Wonders increased by 15%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_IRISH_PUB">
+			<Text>Irish Pub</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_IRISH_PUB_HELP">
+			<Text>Unique Irish Zoo replacement. Does not require any maintenance and provides +3 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from [ICON_RES_TEA] Tea, [ICON_RES_WINE] Wine, [ICON_RES_COFFEE] Coffee and [ICON_RES_TOBACCO] Tobacco</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_IRISH_RIFLEMAN">
+			<Text>Fenian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_IRISH_RIFLEMAN_HELP">
+			<Text>Unique Unit for the Irish. This unit is cheaper and is much stronger than the Rifleman that it replaces.</Text>
+		</Row>
+		<!-- City names -->
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_1">
+			<Text>Dublin</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_2">
+			<Text>Cork</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_3">
+			<Text>Galway</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_4">
+			<Text>Wexford</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_5">
+			<Text>Kilkenny</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_6">
+			<Text>Tralee</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_7">
+			<Text>Limerick</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_8">
+			<Text>Castlebar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_9">
+			<Text>Lifford</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_10">
+			<Text>Clonmel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_11">
+			<Text>Ennis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_12">
+			<Text>Roscommon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_13">
+			<Text>Cavan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_14">
+			<Text>Waterford</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_15">
+			<Text>Nenagh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_16">
+			<Text>Sligo</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_17">
+			<Text>Monaghan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_18">
+			<Text>Naas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_19">
+			<Text>Navan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_20">
+			<Text>Dundalk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_21">
+			<Text>Carrick-on-Shannon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_22">
+			<Text>Wicklow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_23">
+			<Text>Tullamore</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_24">
+			<Text>Mullingar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_25">
+			<Text>Portlaoighise</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_26">
+			<Text>Swords</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_27">
+			<Text>Bray</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_28">
+			<Text>Carlow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_29">
+			<Text>Armagh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_30">
+			<Text>Ballinna</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_31">
+			<Text>Letterkenny</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_32">
+			<Text>Athlone</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_33">
+			<Text>Celbridge</Text>
+		</Row>
+		<!-- Spy Names -->
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_0">
+			<Text>Patrick</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_1">
+			<Text>James</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_2">
+			<Text>Thomas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_3">
+			<Text>Michael</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_4">
+			<Text>William</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_5">
+			<Text>Timothy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_6">
+			<Text>Dennis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_7">
+			<Text>Margaret</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_8">
+			<Text>Bridget</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_US_IRELAND_9">
+			<Text>Ann</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<!-- Ireland -->
+		<Row Tag="TXT_KEY_CIVILIZATION_US_IRELAND">
+			<Text>Irish Empire</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILIZATION_US_IRELAND_SHORT">
+			<Text>zzIreland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILIZATION_US_IRELAND_ADJECTIVE">
+			<Text>Irish</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_1">
+			<Text>Ireland is an island in the North Atlantic. It is separated from Great Britain to its east by the North Channel, the Irish Sea, and St George's Channel. Ireland is the second-largest island of the British Isles, the third-largest in Europe, and the twentieth-largest on Earth. Irish culture has had a significant influence on other cultures, especially in the field of literature. Alongside mainstream Western culture, a strong indigenous culture exists, as expressed through Gaelic games, Irish music and the Irish language.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_2">
+			<Text>Geography and Climate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_2">
+			<Text>The geography of Ireland comprises relatively low-lying mountains surrounding a central plain, with several navigable rivers extending inland. Its lush vegetation is a product of its mild but changeable climate which is free of extremes in temperature. The Irish climate is influenced by the Atlantic Ocean and thus very moderate, and winters are milder than expected for such a northerly area, although summers are cooler than those in continental Europe. Rainfall and cloud cover are abundant.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_3">
+			<Text>Pre-Christian Era</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_3">
+			<Text>The pre-Christian era in Ireland is known chiefly through legend, although there is archaeological evidence of habitation during the Stone and Bronze ages. In about the 4th century bc, the tall, red-haired Celts from Gaul or Galicia arrived, bringing with them the Iron Age. They subdued the Picts in the north and the Érainn tribe in the south, then settled down to establish a Gaelic civilization, absorbing many of the traditions of the previous inhabitants. By the 3rd century ad, the Gaels had established five permanent kingdoms—Ulster, Connacht, Leinster, Meath (North Leinster), and Munster—with a high king, whose title was often little more than honorary, at Tara. After St. Patrick's arrival in ad 432, Christian Ireland rapidly became a center of Latin and Gaelic learning. Irish monasteries drew not only the pious but also the intellectuals of the day, and sent out missionaries to many parts of Europe.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_4">
+			<Text>The English Crown</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_4">
+			<Text>Toward the end of the 8th century, the Vikings began their invasions, destroying monasteries and wreaking havoc on the land, but also intermarrying, adopting Irish customs, and establishing coastal settlements from which have grown Ireland's chief cities. Viking power was finally broken at the Battle of Clontarf in 1014. About 150 years later, the Anglo-Norman invasions began. Gradually, the invaders gained control of the whole country. Many of them intermarried, adopted the Irish language, customs, and traditions, and became more Irish than the Gaels. But the political attachment to the English crown instituted by the Norman invasion caused almost 800 years of strife, as successive English monarchs sought to subdue Gaels and Norman-Irish alike. Wholesale confiscations of land and large plantations of English colonists began under Mary I (Mary Tudor) and continued under Elizabeth I, Cromwell, and William III. Treatment of the Irish reached a brutal climax in the 18th century with the Penal Laws, which deprived Catholics and Dissenters (the majority of the population) of all legal rights.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_5">
+			<Text>Catholic Emancipation and the Great Famine</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_5">
+			<Text>By the end of the 18th century, many of the English colonists had come to regard themselves as Irish and, like the English colonists in America, resented the domination of London and their own lack of power to rule themselves. In 1783, they forced the establishment of an independent Irish parliament, but it was abolished by the Act of Union (1800), which gave Ireland direct representation in Westminster. Catholic emancipation was finally achieved in 1829 through the efforts of Daniel O'Connell, but the great famine of the 1840s, when millions died or emigrated for lack of potatoes while landlords continued to export other crops to England, emphasized the tragic condition of the Irish peasant and the great need for land reform.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_6">
+			<Text>Desire for Independence</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_6">
+			<Text>A series of uprisings and the growth of various movements aimed at home rule or outright independence led gradually to many reforms, but the desire for complete independence continued to grow. After the bloodshed and political maneuvers that followed the Easter Uprising of 1916 and the proclamation of an Irish Republic by Irish members of Parliament in 1919, the Anglo-Irish Treaty was signed in 1921, establishing an Irish Free State with dominion status in the British Commonwealth. Violent opposition to dominion status and to a separate government in Protestant-dominated Northern Ireland precipitated a civil war lasting almost a year. The Free State was officially proclaimed and a new constitution adopted in 1922, but sentiment in favor of a reunified Irish Republic remained strong, represented at its extreme by the terrorist activities of the Irish Republican Army (IRA). Powerful at first, the IRA lost much of its popularity after Éamon de Valera, a disillusioned supporter, took over the government in 1932. During the civil violence that disrupted Northern Ireland from the late 1960s on, the Irish government attempted to curb the "provisional wing" of the IRA, a terrorist organization that used Ireland as a base for attacks in the north. Beginning in 1976, the government assumed emergency powers to cope with IRA activities, but the terrorist acts continued, most notably the assassination on 27 August 1979 of the British Earl Mountbatten.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_7">
+			<Text>Peace Negotiations and Northern Ireland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_7">
+			<Text>The Irish government continued to favor union with Northern Ireland, but only by peaceful means. In November 1985, with the aim of promoting peace in Northern Ireland, Ireland and the United Kingdom ratified a treaty enabling Ireland to play a role in various aspects of Northern Ireland's affairs. On 10 April 1998 the Irish Republic jointly signed a peace agreement with the United Kingdom to resolve the Northern Ireland crisis. Ireland pledged to amend articles 2 and 3 of the Irish Constitution, which lay claim to the territory of the North, in return for the United Kingdom promising to amend the Government of Ireland Act. On 22 May 1998, 94.4% of the electorate voted in a referendum to drop Ireland's claim to Northern Ireland. A year after the agreement, several key provisions of the Good Friday Agreement had been implemented. The peace process has since then witnessed long moments of gloom in spite of the ongoing involvements of the British and Irish prime ministers to resolve the situation in Northern Ireland. One of the largest obstacles was the disarmament of the IRA and the reservations on the part of the Ulster Unionists to share power with Sinn Feìn, the political arm of the IRA. Finally, in May 2000, the IRA proposed that outside observers be shown the contents of arms dumps and reinspect them at regular intervals to ensure that weaponry had not been removed and was back in circulation. The Ulster Unionists agreed to power-sharing arrangements and to endorse devolution of Northern Ireland. Decommissioning of the IRA did not progress in early 2001, however, and David Trimble, the first minister of the power-sharing government, resigned in July 2001. Sinn Feìn's offices at Stormont, the Northern Ireland Assembly, were raided by the police in October 2002, due to spying allegations. On 14 October 2002, devolution was suspended and direct rule from London returned to Northern Ireland. Elections planned for the assembly in May 2003 were indefinitely postponed by British Prime Minister Tony Blair, due to a lack of evidence of peaceful intentions on the part of the IRA. Talks aimed at restoring devolved government in 2004 failed due to the continued IRA possession of illegal arms and its refusal to disband and pull out of illegal activities. Progress did not look eminent as of January 2005, when some IRA members were brutally murdered and the provisional government seemed to make attempts to protect those responsible for the murders from prosecution.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_HEADING_8">
+			<Text>Irish factoids</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_CIVILIZATIONS_US_IRELAND_TEXT_8">
+			<Text>[ICON_BULLET]The Irish consume in average 131.1 liters of beer per year - the 2nd highest per-capita consumption after the Czech Republic.[NEWLINE][NEWLINE][ICON_BULLET]88% of Irish citizens are nominally Roman Catholic. The Republic of Ireland has one of the highest rates of church attendance in the Western World (around 45% of regular Mass attendance).[NEWLINE][NEWLINE][ICON_BULLET]Many Irish family names start with "Mac" or "O'...", which means respectively "son of ..." and "grandson of ..." in Gaelic.[NEWLINE][NEWLINE][ICON_BULLET]Ireland has had its own Olympics since the Bronze Age. The Tailteann Games (Aonach Tailteann), as they were known, were athletic contests held in honor of the deceased goddess Tailtiu, Lugh's wife. Although historically attested games were held from the 6th to the 12th century CE, it is claimed that the origins of the Tailteann Games go back to 632 BCE, or even as far as 1600 BCE (against 776 BCE for the ancient Greek Olympic Games). Modern revival of the games have been held since 1924.</Text>
+		</Row>
+		<!-- Michael Collins -->
+		<Row Tag="TXT_KEY_LEADER_US_MICHAEL_COLLINS">
+			<Text>Michael Collins</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS_TEXT_1">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS_NAME">
+			<Text>Míceál Ó Coileáin</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS_SUBTITLE">
+			<Text>Leader of Ireland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS_TITLES_1">
+			<Text>Chairman of the Provisional Government</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS_LIVED">
+			<Text>1890 - 1922</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_DAWN_US_IRELAND_TEXT">
+			<Text>Few can boast your patriotism and commitment to the cause of a Free Ireland, Commander Collins. Though you came from the humblest of beginnings, you truly embodied the pride of Irishness. It was not long before you joined the struggle for Home Rule, and you began to build a reputation for yourself – one of dedication, devotion, and pride for Ireland. After the Easter Rising turned bloody, you managed to turn a beaten movement into a potent physical force: One that would successfully found an Irish nation, fight a war for liberation, and win independence. Some did not share your view, however, and soon this incomplete nation descended once more into war. And though you paid the ultimate cost in the subsequent civil war, you gave your life for a free state that was established soon after.[NEWLINE][NEWLINE]Michael Collins, Ireland looks to you again for guidance in a new time of hardship. Will you serve once more for your nation and your people? Will you overcome those that mean to shackle you? Will you build a civilization that can stand the test of time?</Text>
+		</Row>
+		
+		
+		
+		<!-- Scotland civ v24 -->
+		<Row Tag="TXT_KEY_MC_SCOTLAND_DESC">
+			<Text>Scottish Empire</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MC_SCOTLAND_SHORT_DESC">
+			<Text>Scotland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MC_SCOTLAND_ADJECTIVE">
+			<Text>Scottish</Text>
+		</Row>
+		<!-- DOM Text-->
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_MC_SCOTLAND_TEXT">
+			<Text>King Robert I, legendary monarch and enlightened ruler of Scotland, your realm awaits your command. A bastion of freedom, your nation resisted outside rule for nearly a millennium; bravely fighting off invasion after invasion by even the greatest of empires. Through your cunning and ambition, you succeeded in claiming the throne of Scotland from the very foreigners so despised in your land, who ascended through a series of events only God could foresee. With the throne thus claimed and popular support on your side, you defeated the army of Edward I, the English monarch whom you had previously driven from your lands, and one of the greatest threats your nation had ever faced. It was your actions which established a tenuous peace between your warring Kingdoms, fostering a common history which culminated in the union of the two kingdoms under a Scottish monarch in the year 1707. Yet your legacy is one of ensuring the protection of the culture and freedom of the Scottish people, for which you shall forever be remembered.[NEWLINE][NEWLINE]Robert the Bruce, general and king, Scotland once more has enemies encroaching on her land. The Scottish people are in need of a great general once more, to send homeward those who would threaten the sovereignty of their Kingdom. Will you fend off all foes that may threaten your nation? Will you ensure that Scotland is the land of the brave and free? Can you build a civilization that will stand the test of time?</Text>
+		</Row>
+		<!--Diplo lines-->
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_FIRST_GREETING_1">
+			<Text>Welcome to the domain of free men. Be warned that we will fight dearly for our lives if it comes to that.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_FIRST_GREETING_2">
+			<Text>A great king you are! Tell me, do your people hold liberty dearly to their hearts? Or do they forsake it?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_DEFEATED_1">
+			<Text>What I feared has happened. An enemy of the worst kind has triumphed over us.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_DEFEATED_2">
+			<Text>You may take our lands, but you may never take our freedom. We will return. </Text>
+		</Row>
+		<!--Spy Names-->
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_0">
+			<Text>Robert</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_1">
+			<Text>William</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_2">
+			<Text>Angus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_3">
+			<Text>Ewan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_4">
+			<Text>Alastair</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_5">
+			<Text>Ian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_6">
+			<Text>Wallace</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_7">
+			<Text>Fiona</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_8">
+			<Text>Ilsa</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MC_SCOTLAND_9">
+			<Text>Nessie</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<!--Civilopedias-->
+		<Row Tag="TXT_KEY_MC_SCOTLAND">
+			<Text>Scotland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TITLE">
+			<Text>Scottish Empire</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_1">
+			<Text>With a history dating back to the Roman occupation of Britain, Scotland has long been renowned as a cultural stronghold in the north of Europe. Early in its history, the Pictish Confederation spanned almost the entire region, with the Gaels of Ireland coming later to inhabit the west coast. After years of war, the nation was consolidated into the Kingdom of Alba, overwhelmingly the among the most powerful kingdoms in the British Isles. Facing invasion from England, the Scottish Wars of Independence were triggered, and continue to live on in the memory of many romanticists in modern-day Scotland. In later years, the crowns of the often-feuding nations of Scotland and England were made into one, forming the United Kingdom.[NEWLINE][NEWLINE]In the 19th and 20th centuries, Scotland became known for its industry and technological growth, attracting immigrants from all over the world to come and work in places such as the shipbuilding region of the Clyde. During both world wars, Scotland participated fully, and though it took many losses, it came through as a major fighting force, renowned to this day. During later political regimes of the 20th century, movements such as Thatcherism were unpopular among many Scots, sparking Scotland’s independence movement. With the coming of the SNP to power in 2007, a referendum on Scottish independence was scheduled for the 18th of September 2014.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_2">
+			<Text>Geography</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_2">
+			<Text>Often known for its wet, rainy climate, much of Scotland is almost constantly battered by rain. This is particularly bad on the West Coast, where close to no protection is offered from Atlantic storms, thus making rain far more likely here than the East Coast. The Hebrides, Orkney and Shetland also have little protection from such rain storms. In terms of the makeup of the land, Scotland is situated on a line known as the Great Highland Fault, and because of this fault line, the Highlands are a dominant part of Scotland’s geographic makeup. These mountains are a major tourist attraction in Scotland, with mountaineers from all over the world coming to climb them. Scotland also boasts the tallest mountain in the UK, Ben Nevis. Another of Scotland’s more famous features are the lakes, or “lochs”. Lochs in Scotland are typically formed in valleys between the hills. Glens also feature in the Highlands, and are often used in romanticist depictions. In the lowlands of Scotland, it tends to be a lot flatter, though it still retains a lot of mountains near the borders. At no point is Scotland really free of any incline, making it a vibrant and interesting landscape.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_3">
+			<Text>Early History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_3">
+			<Text>Scotland’s history is dominated by legendary figures such as William Wallace and Rob Roy - though one of the first to be mentioned was mostly, if not entirely fabricated. Calgacus, meaning “Swordsman” in Latin, was recorded as the first Scot in history. Presumably a Pictish general of sorts, he allegedly made a speech to the invading Roman soldiers. Calgacus may have done so, but what he would have said is entirely unknown, given very few elements of the Pictish language he would have spoken are known. In the battle that followed, the Romans are speculated to have won, but they were never able to dominate the whole of Scotland, only a couple of border regions. Around 410 AD, crisis in Rome triggered the retreat of effectively all Roman positions around Scotland. This lead to almost complete Pictish domination in the north, and new land ready to take in the south. In the west, however, a power vacuum lead to the settlement of the Gaels. These Gaels founded the Kingdom of Dal Riata, which spanned most of Scotland that was not owned by the Picts.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_4">
+			<Text>Kingdom of Alba</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_4">
+			<Text>After many wars between the rival Picts and Gaels, the two were finally united into the Kingdom of Alba around 900 AD. This came about after a long merger between the two peoples took place, with the Pictish conversion to Christianity and the subsequent struggles in which the ruling dynasties were united. Initially, the kingdom had its seat of power at Scone, and though the monarch often changed courts, Scone was always the ritual capital of the kingdom. During this period, the Scots were frequently at war with the English, which had been recently conceived as a nation as well. In 1066, the Normans attacked England, bringing about colossal social change not only south of the border, but in Scotland as well. Many monarchs of Scotland aimed to emulate the grandeur the Normans brought about, with many members of royal households marrying into Norman families as a sign of prestige. Later kings followed suit, and eventually, many of Scotland’s nobles would have spoken French as their primary language.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_5">
+			<Text>The Wars of Independence</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_5">
+			<Text>After the Battle of Largs, King Alexander III of Scotland was able to make the kingdom more prosperous than ever. During his reign, Scotland experienced a golden age, with a lot more people able to make a decent living. However, this came to an abrupt end in 1286, with the sudden death of King Alexander. While riding home during a storm, his horse had fallen off a cliff, killing him instantly. His successor, Margaret, was a six-year-old Norweigan princess that had never been to Scotland before. On her journey to Scotland, she died in Orkney, leaving the Scottish throne in crisis. To resolve the issue of the new monarch, Scottish nobles called on Edward I of England, noted for his wisdom and diplomatic skills. Out of several candidates for the new Scottish king, he recognized John Balliol as the strongest of them, making him the new monarch. However, in 1294, Balliol refused one of Edward’s demands. Furious, Edward deposed Balliol and invaded Scotland. Before long, the kingdom was effectively a puppet on England. With Wales seized only years before, Edward dominated Great Britain, albeit unstably. Before long, resistance to Edward’s rule became apparent, with one of the most famous characters in Scottish history appearing - William Wallace. [NEWLINE][NEWLINE]An middle-class outlaw from Perth, Wallace was the unlikely champion of the Scottish cause. He had fiercely opposed the English since a dispute with his sheriff, which resulted in his death and the creation of Wallace’s criminal record. As an excellent general and warrior, Wallace was able to recruit men for his cause easily in a guerilla warfare style, especially due to the mass anti-English sentiment. Before long, Wallace had been appointed Guardian of Scotland, having won the Battle of Stirling Bridge, which resulted in total slaughter of the English army. However, it didn’t take long before Wallace himself was defeated by Edward’s superior skill, having brought a battle-hardened army from France to crush the rebels. At the Battle of Falkirk, Wallace was forced to flee, with the independence cause almost completely abandoned. When he attempted to reignite the war seven years later, he was captured by the English and forced to stand trial in London, where he was hung, drawn and quartered. While this was meant to be a lesson to anyone who wanted independence, it only encouraged more people to take up arms against Edward. [NEWLINE][NEWLINE]Robert the Bruce, an ambitious young man born into a wealthy Anglo-Norman family, was next to take up the cause. Though Bruce was a fervent supporter of independence, all he really wanted was kingship. At times, he had backed Edward to fuel this ambition, but with Wallace gone, he knew he could pick up where he left off and recreate Scotland. Bruce met up with John Comyn in a church to discuss the terms of an independent Scotland. Previously, Bruce had allowed Comyn to keep the land while Bruce had the crown - though Comyn had told Edward that Bruce was pretending to be King of Scotland, giving him limited time to act. Bruce’s meeting with Comyn proved eventful, as after Comyn only laughed at Bruce’s demands, he stabbed him to death. A story tells that Bruce came out of the church, with his knife blood-stained, and exclaimed to his friend Fitzpatrick “I’m afraid I’ve stabbed Comyn!”. Fitzpatrick then went into the church, and finished off Comyn for him. The motto of the Fitzpatrick family to this day is allegedly his response to Bruce, “I make sure”. Bruce then went on to start another campaign of guerrilla war. With the death of Edward I, the tide changed for the better. Edward II was a completely incapable commander, and at the Battle of Bannockburn, Bruce overwhelmed the English forces, ending their domination in Scotland for good.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_6">
+			<Text>Arbroath and Aftermath</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_6">
+			<Text>The conclusion to the Wars of Independence was in 1320, when Robert the Bruce signed the Declaration of Arbroath, legally restricting the powers of the king. While the peace treaty with England had been signed, it was not until this document had been created that Scotland could truly function as a kingdom again. Roughly equivalent to the powers of the Magna Carta, the Declaration was later used as a model for the American Declaration of Independence. [NEWLINE][NEWLINE]Following this, Scotland began a period of regrowth and rebirth. Soon after Bruce’s family line had lost claim on the throne, the notoriously corrupt Stuart line came to power. James I was noted for his immense patronage of the arts; however, he was later assassinated in his home, having not been able to escape. James II was a better administrator; however, his fiery passion for war lead to his death at the Siege of Roxburgh Castle, one of the final English strongholds in Scotland, when his cannon exploded and killed him. Often considered Scotland’s first Renaissance king, James III obtained the Orkney and Shetland Islands from Norway due to marriage; however, he was, in most other aspects, an infective king. With little luck in battle, James III was thrown off his horse and killed at the Battle of Sauchie Burn. James IV followed suit in the family tradition of bad battles; at the Battle of Flodden Field, the Scots army was crushed, and James IV was killed, making him the last British monarch to be killed in battle. However, his reign was noted as prosperous in many other aspects, given he was a capable administrator and governor. After defeat at the Battle of Solway Moss, James V returned home in shame and died just hours later. This left his one-week-old daughter, Mary, in control of Scotland.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_7">
+			<Text>Act of Union and Catholicism</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_7">
+			<Text>Mary, Queen of Scots, had one of the most eventful and sad reigns in Scottish history. Due to their Catholic ties, Mary was sent to mary Francis, Dauphin of France, at a very young age. She stayed with the French royalty for a long part of her reign, and thus not able to conform to the massive social changes that were happening in a Scotland deemed unsafe for her at the time. After her husband died, Mary returned to her homeland. However, she was unpopular among the Protestants in Scotland, who now formed a majority - and women in power were also frowned upon at the time. To ease this slightly, Mary married Lord Darnley, a young noble who was a likely candidate for a good monarch. However, a few years into their marriage, Darnley was murdered, presumably on Mary’s orders. John Hepburn was originally thought to have been the murderer, but was cleared of all charges. This became more suspicious still when he married Mary a month later. Not yet popular among the many Protestants in Scotland, Mary was chucked out of the throne, and the crown was given to her son, James. Mary fled to England after a failed uprising known as the “Rising of the North”, an attempt to boost Catholic influence - she had assumed her cousin, Elisabeth, would help her. However, Elisabeth instead imprisoned her, and had Mary executed 18 years later.[NEWLINE][NEWLINE]Though Mary’s rule was turbulent and wild, James had a far more peaceful and prosperous reign. At an early age, he was perceived as a wise King of Scots - though the most important event in his reign came when Elizabeth died without a heir. The best the English nobility could do to find a successor was to ask James, who accepted - this meant that for the first time in history, Scotland and England were in a peaceful union. James, unlike his mother, had been raised as a Protestant king - previously unheard of in Scotland. With England also a Protestant country, this made James popular in both nations, though not to all. Guy Fawkes, an English Catholic, wanted rid of James on both the counts that he was Protestant and Scottish. Fawkes was an explosives expert as he had been fighting for the Spanish in the Netherlands prior to the plot to kill James - he used this to his advantage. Though Fawkes was not the leader of the group of Catholics against James, he is the most famous today as he was the first caught conspirator of the ploy, now popularly known as the “Gunpowder Plot” - every year in Britain, the attempted plot is commemorated with Guy Fawkes Night on the 5th of November.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_8">
+			<Text>The Commonwealth and The Glorious Revolution</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_8">
+			<Text>After James’ passing, his con, Charles I, took over. A big believer in divine right of the king, Charles was a holy man - but a useless monarch. Charles dismissed his parliament initially so that he could rule with supreme authority, but he called them back as soon as he ran into trouble. This displeased the parliamentary nobles, so among them they decided to rid themselves of Charles, which soon sparked the War of Three Kingdoms. Though most of the nation was held by Charles or the now-proclaimed Commonwealth of England, there were two other major factions - the Confederates in Ireland, and the Covenanters in Scotland. A Presbyterian movement in Scotland, the Covenanters fought against both the Irish Confederates and the English Crown, triumphing over both. However, only a few years later, they were crushed by Oliver Cromwell’s New Model Army. For ten years, all three of these kingdoms were ruled by the Lord Protector Cromwell - the first time in British history that the islands had no king to be seen. However, Cromwell felt like a king to many, his reign portrayed as a harsh, hard time for the isles. With Cromwell’s death, the monarchy was brought back by Charles II, a time often seen as a reawakening of Britain’s crushed spirits. Charles was never particularly religious, but rather strangely, he converted to Catholicism upon his death; he had not dared do so beforehand for fear of another revolt.  [NEWLINE][NEWLINE]However, Charles’ brother, James VII of Scotland and II of England, made no secret of being a Catholic. With his rule in turmoil within a couple of months, James was challenged as king by the upstart ruler William of Orange, a Dutch prince and diehard Protestant. William began the so-called Glorious Revolution by gathering his men to fight against the crown and install him in James’ place; this went incredibly well. James was forced into full retreat after the Battle of the Boyne, and William became king once more. Anne, William’s successor, was not particularly notable as a monarch - though she does have ties to Scotland. In 1707, the Act of Union was created, a document that unified the crowns of Scotland and England into one. This came after the disastrous Darrian Project, which involved Scotland colonising Panama. However, they failed miserably to do so, and with investments wasted, Scotland was bankrupted. The Act of Union lead to an uneasy merger of the countries, and was widely opposed in Scotland at the time, though it probably saved the economy in its entirety.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_9">
+			<Text>Jacob Bites Back</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_9">
+			<Text>In the newly-formed United Kingdom, the ruling dynasty had now been changed to the German Hanoverians - mostly on account of them being the closest Protestant relatives to the late Queen Anne. King George I was unpopular in the UK, as he rarely visited, spending most his time in Hanover, and never bothered to learn English - this lead to him creating the post of Prime Minister to fulfil his day-to-day needs in the UK. This lead to people wanting to do something about it. James II’s son, James Francis Stuart, was brought up in France by the exiled James in the hope he would one day return a Catholic to the throne. James inspired the Jacobite movement, which means “Followers of Jacob” in Latin. Finding help from the movement in Scotland, James decided to attack - however, he turned out to be a bad leader and strategist, and subsequently this first Jacobite rising, in 1715, ended in failure. However, James’ son - Charles Edward Stuart - knew better how to start a rising. Charles went to Scotland in 1745, and after proclaiming his father King James VIII of Scotland, he began his campaign by rallying armed clansmen to fight for his cause. This rising was initially a great success, but before they could think about marching on London, they were thwarted by the betrayal of Dudley Bradstreet, and English spy who had told the Jacobites that their army would be destroyed if they stayed in England, thus forcing them to return to the north. However, the Jacobite cause was quickly defeated at the Battle of Culloden; this ended the Jacobites for once and for all. Charles was forced to escape to the isle of Skye and then France, an event immortalised in Scottish folklore. Charles was helped to disguise himself as a woman by Flora Macdonald so that he could escape, through one account describes Charles as “the ugliest woman I’ve ever seen”. Regardless, Charles was able to escape to safety like his father, though his rising had been far more successful.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_10">
+			<Text>Empire and Industry</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_10">
+			<Text>Following the risings, Scotland became a true Enlightenment era state, with many people from there stepping forth to leave their mark on the world. One of the many contributors to this was the Glaswegian merchant Adam Smith, who is credited with describing modern capitalism in his book, The Wealth of Nations. One of Scotland’s most famous pioneers was James Watt, a  scientist and inventor who helped make steam power one of the most mainstream energy sources in the world - Watt is also credited with popularising railways as a method of transport, thus paving the way for the Industrial world. However, in the wake of the Jacobite cause, a lot of Scotland’s dying romanticism was put to good use. Robert Burns, one of Scotland’s most famous poets, wrote verses in a fluidly Scottish manner. Internationally, the song and poem “Auld Lang Syne” is likely the most famous of Burns’ works, as it it used all over the world to celebrate New Years’ Day, or “Hogmanay” in Scotland. [NEWLINE][NEWLINE]During this time, cities such as Glasgow became massive immigration and industry centres. When the Potato Famine struck Ireland in 1847, tens of thousands of immigrants made the journey to places such as Scotland, where large Irish communities were formed and still exist today. Shipbuilding was a major industry in the Clyde area in general, and as a result, it created thousands of new jobs. The burst of industry into Scotland also created substantial amounts of work for Scots and immigrants alike, creating a massive boost in productivity. Scotland became an integral part of the British Empire during this time, with Glasgow even being called the UK’s second city at times. Glasgow’s prominence declined towards the end of the 19th century, but Scotland was still an integral part of the Empire. </Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_11">
+			<Text>The War Years</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_11">
+			<Text>When Scotland, as part of the British Empire, entered the First World War in 1914, men rushed to recruitment as part of so-called “Pals Regiments” - like so many other soldiers in the Great War, they tended to sign up with their friends. The Scots saw a lot of action in the Somme, and also in Ypres - they tended to serve alongside the rest of the British regiments for the most part. By the end of the war, Scotland had changed socially to become a poorer, though still highly industrialised nation - this set the scene for a lot of Scottish history since the war. After a period of recovery, Scotland was doing well once more, and was able to function well as part of the British Empire. However, come the Second World War, and Scotland was back in turmoil. The Clydebank area of Glasgow was blitzed due to its vast shipbuilding importance, but Glasgow was still well able to supply the British army with enough ships to continue its campaign. In 1942, the Commando regiment began training in Scotland as a concept of elite soldiers - Scotland’s rugged Highland terrain was perfect for military operations to be practiced. Dundee’s comics of The Beano and The Dandy were immensely popular during the Second World War, as they put in satires of Hitler, Goring and Mussolini in particular, and encouraged children to help the war effort. How much a children's comic could do for a war is debatable, but the writers were put on the kill list of the Nazi party. [NEWLINE][NEWLINE]Out on the other side of the Second World War, and Scotland was again poorer. This time, England seemed to be getting more benefit than Scotland - and while that is unlikely to be true, given the example of post-war London - it certainly stirred an anti-English sentiment among many Scots. The Clyde was still a shipbuilding centre, but with less demand for ships came less demand for jobs. The economy of Scotland gradually stabilized, with progressive Labour governments aiming to help the poor affected by the war across the country, but this didn’t last as long as some hoped. By 1980, the more left-wing Scots had a Tory government in power - this didn’t sit well with the vast majority of Scots</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_HEADING_12">
+			<Text>Thatcherism, Devolution, and The Referendum</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_TEXT_12">
+			<Text>Margaret Thatcher, the UK’s first female Prime Minister, remains a controversial figure even after her passing. In general, she is admired by most right-wingers in the UK, but is a detested figure in most of Scotland. During her time in power, the Poll Tax was introduced - albeit only in Scotland. Though it was seen by a lot of Tories as a good move to ensure it worked on one region before checking the rest, it was incredibly unpopular in Scotland and simply made her approval hit near rock bottom. Furthermore, the Trident nuclear missile program was announced - and it was to take up residence in Scotland. Thatcher’s free-market capitalist and conservative views made her clash with Scotland’s majority left-wing and socialist population, many of which wanted rid of her. Eventually, the Scots got to say goodbye to Thatcher, and under Tony Blair’s Labour government, Scotland got its own devolved parliament in 1999. Scotland’s first First Minister, Donald Dewar, was an advocate of devolution above independence as a means of retaining a strong Labour government in Westminster. The Scottish Parliament was meant to represent Scotland within the United Kingdom - this meant that Scotland was able to take what it valued into its own hands. Matters such as education, healthcare and transport were given over to the Scottish Parliament, which proved to be a huge success. In 2007, the Scottish Nationalist Party were elected to the Scottish Parliament, and promised to hold a referendum on Scottish independence on September 18th, 2014. As of writing this, the results are not yet known, but the result is likely to be incredibly close.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_FACTOID_HEADING">
+			<Text>Factoids</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_FACTOID_TEXT ">
+			<Text>Contrary to popular belief, the Haggis is not a wild animal that runs around in the Scottish Highlands. [NEWLINE][NEWLINE]Italian immigration to Scotland was not only popular, but encouraged among Irish Catholic priests. Given the Italians would often set up ice cream stalls, the priests would advise people to buy ice cream from them instead of going to pubs. [NEWLINE][NEWLINE]Burma was occasionally referred to as “the Scottish Colony” due to the large amounts of Scots who went there and colonised it.</Text>
+		</Row>
+		<!--Leader Civilopedia-->
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_DESC">
+			<Text>Robert I Bruce</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_LIVED">
+			<Text>1274 – 1329 AD</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_NAME">
+			<Text>Robert I Bruce</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_SUBTITLE">
+			<Text>King of Scotland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TITLES_1">
+			<Text>King of Scots</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TITLES_2">
+			<Text>Guardian of Scotland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TITLES_3">
+			<Text>Lord of Annandale</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_1">
+			<Text>Never brought up to be king, Robert the Bruce rose to prominence when the Scottish throne was left for the taking of Edward I of England. Though he had little experience with administration and military, he was able to successfully command an army to recreate the nation of Scotland, fashioned out of the turmoil of almost forty years of instability. Often revered as one of Scotland’s greatest kings, he is a widely respected figure in poetry, literature, music and art to this day. Bruce’s reign is both a time of greatness and collapse, making his time in power one of the most interesting and important on Scottish history.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_2">
+			<Text>Early Life</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_2">
+			<Text>Very little is known of Robert’s childhood, given few would record the lives of those outwith the inner elite. However, given his background, it it likely he was brought up with a mixture of English and Norman culture surrounding him, and likely in the South-East of Scotland to the North of England. At the time, there would have been far less distinction between these areas than there is now, so Bruce would have been considered Scottish. Robert would also have learnt three languages during his youth; Gaelic, the Anglo-Norman language, and an early version of Scots. Though Robert would not have expected to be King of Scotland, as part of a noble family, he was expected to know his courtly manners, so he would likely have been tutored in this. Robert’s grandfather, “Bruce the Competitor”, was probably a large influence on the young Robert. He tried to become king in an event known as the “Great Cause”, which took place after Alexander III had died. Bruce ended up losing the contest to the incompetent John Baliol, given the contest was probably planned by Edward from the start to give Scotland a weak king.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_3">
+			<Text>Temptation of Kingship</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_3">
+			<Text>Robert I Bruce was involved in the Wars of Independence from day one. The very first attack was not bestowed against the English by the Scots, but instead against the Bruce family by the Comyns. They attacked the de Brus family stronghold of Carlisle, which Robert helped defend. The real cause for the war came around the same time - John Baliol had signed a treaty with France, the “Auld Alliance”, which annoyed Edward, given England was at war with them. Edward amassed an army and sieged Berwick, and went on to attack a substantial amount of Scotland, ousting Baliol in the process. For the next couple of years, as Wallace attacked the English in several successful battles - though none more successful than Stirling Bridge - Bruce decided to fight for the Scots and the English interchangeable, with whatever suited him diplomatically taking precedent.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_4">
+			<Text>Murder and Forgiveness</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_4">
+			<Text>In 1305, Bruce signed an agreement with John Comyn over the sovereignty of Scotland. Allegedly, it said that Comyn would relinquish his claim to the Scottish throne in exchange for Bruce’s family lands should Bruce start a rebellion; however, the exact details are not known. Comyn was a more popular character than Bruce at the time, and was more fervently anti-English. However, he had a more personal alliance with Edward, so he was not truly to be trusted. When the uprising started, Comyn almost immediately told Edward about Bruce’s new claim - to the crown of Scotland itself. After the infamous meeting at Greyfriars Church, which ended in Comyn’s death and Bruce’s excommunication, one could imagine that Robert would be looking for allies. Bruce found this in Bishop Wishart of Glasgow, who forgave his sins in this time of need, and proclaimed him King. Bruce, with the power of a nation fighting for freedom behind him, set out almost immediately to better everyone elses’ claim.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_5">
+			<Text>The Scottish Resurgence</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_5">
+			<Text>Bruce set to work quickly on securing his new position as King of Scots. Given Edward would do anything to destroy him, he knew he needed to gain as much as possible before they encountered on the fields of battle. Bruce’s plan used a large amount of guerrilla warfare tactics; he would stay low for a while, then take castles and other military strong points out one by one. He also took this opportunity to destroy the remainder of the Comyn family lands, who were still a threat to his sovereignty. Edward had started marching towards Scotland when he heard that Bruce was calling himself King of Scots - however, his pace was increased when he found out that Comyn was dead. Though Bruce was excommunicated for this, Edward had written a letter to the Pope requesting Bruce’s excommunication before news of Comyn’s murder came to him. Given Bruce had committed one of the worst possible offences in Christendom, and fallen out with its most powerful man, Edward recognised that Bruce would do anything to become king. However, fate took away Edward’s chance to crush Bruce - on the 7th of July 1307, Edward died, leaving his inexperienced son  Edward II to become king. Bruce’s campaign continued until 1314, the date of the final encounter.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_6">
+			<Text>The Battle of Bannockburn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_6">
+			<Text>On the 24th of June 1314, Bruce met with Edward II on the fields of Bannockburn - this was to be the final encounter in the Wars of Independence. Knowing that the English army outnumbered them, Bruce devised a winning strategy, taking advantage of Edward’s incompetence. Prior to the battle, around half of Edward’s army had been cut off from the main fighting force, leaving them with a numerical advantage over the Scots, but only just. Bruce’s men already had the high ground, giving them the advantage. On the morning of the battle, the Scots ploughed forwards to defeat Edward; given the growing fear and lack of morale in the English army, the battle continued for hours. Bruce had already planted rocks in the marshy ground to slow down the English cavalry, and also to give his archers, strategically placed on the hill, a time advantage over the English. Able to well hold his position, the battle carried on well into the day. Bruce, noting that the Scots were on their last legs, decided to pull his gamble. Over the hills, a mass charge of peasants from a distance looked like substantial reinforcements for the Scots - the English, themselves tired from the battle, were forced into retreat by this ploy. The battle had been a tremendous victory, with nothing but Bruce’s excellent military skill winning the war for Scotland. This was the last major battle that would ever threaten Scottish independence - now a stable kingdom, nobody dared attack in Scotland again.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_7">
+			<Text>Later Kingship</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_7">
+			<Text>Following his tremendous victory at Bannockburn, Bruce was undoubtedly the permanent King of Scots, having well established his house as the legitimate line to the throne. In 1321, Bruce signed the Declaration of Arbroath, a document proclaiming the terms on which Scotland would forever be independent, based on rhetoric and patriotism. The Pope, who had previously excommunicated him, decided to take Bruce back into the church and grant Scotland its legal independence. Though this was later overturned by a small diplomatic crisis in the Union of the Crowns, the Declaration remains to this day highly important, as it helped ensure everyone in the country knew what their role was in Scottish freedom. </Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_HEADING_8">
+			<Text>Judgement of History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_TEXT_8">
+			<Text>Overall, Bruce is viewed well by historians. Though his murder of Comyn leaves a mark on his reign, he remains a hero of Scottish independence, though to most people, he would be seem as second only to William Wallace. His story of the spider continuing to build a web is one of the most famous tales in Scottish folklore, and with such a massive influence on the modern world, he is undoubtedly one of Scotland’s greatest leaders. However, Bruce was far more ambitious than a lot of Scots would like to see him as. Instead of being the diligent hero of freedom, he was, at times, a traitor to the Scottish cause. He changed allegiances whenever it suited him, with no regard for what was best for the Scottish people. Bruce probably would have opposed the Declaration of Arbroath given it limited his power - at the end of the day, all he was really in it for was the power. However, he is regardless known as one of Scotland’s greatest heroes, with vast importance in the world today.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_FACTOID_HEADING">
+			<Text>Robert I Bruce Factoids</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MC_ROBERT_BRUS_FACTOID_TEXT">
+			<Text>Robert I Bruce is the only Scottish monarch to have been crowned twice as King of Scots.[NEWLINE][NEWLINE]Bruce’s heart and body are buried in separate locations; this is because Bruce’s dream was to go to the Holy Land. His heart was subsequently sent on an expedition, but when it failed, the heart was brought back to Scotland and buried.</Text>
+		</Row>
+		<!--City List-->
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_EDINBURGH">
+			<Text>Edinburgh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_GLASGOW">
+			<Text>Glasgow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_STIRLING">
+			<Text>Stirling</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_ABERDEEN">
+			<Text>Aberdeen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_DUNDEE">
+			<Text>Dundee</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_INVERNESS">
+			<Text>Inverness</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_PERTH">
+			<Text>Perth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_DUNFERMLINE">
+			<Text>Dunfermline</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_KILMARNOCK">
+			<Text>Kilmarnock</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_DUMFRIES">
+			<Text>Dumfries</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_LANARK">
+			<Text>Lanark</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_DUMBARTON">
+			<Text>Dumbarton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_FALKIRK">
+			<Text>Falkirk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_ARBROATH">
+			<Text>Arbroath</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_LINLITHGOW">
+			<Text>Linlithgow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_KIRKCALDY">
+			<Text>Kirkcaldy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_FORFAR">
+			<Text>Forfar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_SAINT_ANDREWS">
+			<Text>Saint Andrews</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_TAIN">
+			<Text>Tain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_LERWICK">
+			<Text>Lerwick</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_AYR">
+			<Text>Ayr</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_WICK">
+			<Text>Wick</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_THURSO">
+			<Text>Thurso</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_STRANRAER">
+			<Text>Stranraer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_PORTREE">
+			<Text>Portree</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_MELROSE">
+			<Text>Melrose</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_BERWICK">
+			<Text>Berwick</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_OBAN">
+			<Text>Oban</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_ULLAPOOL">
+			<Text>Ullapool</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MC_SCOTLAND_AVIEMORE">
+			<Text>Aviemore</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_SCOTTISH_GALLOWGLASS">
+			<Text>Gallowglass</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_SCOTTISH_GALLOWGLASS_HELP">
+			<Text>Unique Scottish Riflemen. Available earlier, cheaper but slightly weaker. Receives the Altitude Training Promotion for Free and receives a bonus when fighting against fortified units and Cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_SCOTTISH_GALLOWGLASS_STRATEGY">
+			<Text>The Gallowglass is a unique Scottish version of the Riflemen. It moves quickly trough hills. It also receives a bonus when fighting against fortified units and cities, allowing it to do serious damage to enemy defenses.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_SCOTTISH_GALLOWGLASS_PEDIA">
+			<Text>The Gallowglasses were a class of elite mercenaries from mainly Norse-Gaelic clans between the 13th and 16th centuries. Their name is anglicized from the Irish term ‘gallóglaigh’, meaning ‘foreign young warrior’, as the Scots shared common background with the Gaels. Gallowglasses were first recorded in 1259 when Aedh Ó Conchobair, the King of Connacht received 160 Scotting warriors as part of a dowry. Gallowglasses typically wielded a massive two-handed sparth axe and a broadsword, his squires would also carry his throwing spears into battle. By 1512 there were suggested to be 59 groups of gallowglasses across Ireland under their nobility. Gallowglasses remained in commission even during the rise of firearms, they were a part of Hugh Ó Neill’s forces in the Nine Years War against England. By 1601 however recruitment waned, mercenaries remained in commission until the 1640s.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_LAST_OF_THE_FREE_SHORT">
+			<Text>Flower of Scotland</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_LAST_OF_THE_FREE">
+			<Text>+2 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture from Writer's, Artist's and Musician's Guilds. +33% [ICON_GREAT_PEOPLE] Great person generation in the [ICON_CAPITAL] Capital.</Text>
+		</Row>
+		<!-- Wales civ v24 -->
+		<!-- Improvement -->
+		<Row Tag="TXT_KEY_MC_SCOTTISH_CLAN_CASTLE">
+			<Text>Caer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE_HELP">
+			<Text>Boosts defensive strength of units on the tile. +3 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION]. +1 [ICON_CULTURE] Culture with Acoustics. Receives additional yields from certain Policies.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_MC_SCOTTISH_CLAN_CASTLE_PEDIA">
+			<Text>Caer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE">
+			<Text>Construct a [LINK=IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE]Caer[\LINK]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE_HELP">
+			<Text>A Caer increases the [ICON_GOLD] Gold yield of the tile (and [ICON_CULTURE] Culture + [ICON_PRODUCTION] Production yield, after Architecture and Gunpowder are researched). The Caer also boosts the defensive strength of units stationed on the tiles.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE_REC">
+			<Text>It will help with the defense of the tile!</Text>
+		</Row>
+		<!-- DIPLOMACY: VANILLA Vanilla -->
+		<!--First Greeting messages from AI leaders-->
+		<Replace Tag="TXT_KEY_LEADER_US_OWAIN_FIRSTGREETING_1">
+			<Text>Greetings friend, I welcome you to the lands of Wales! If you think to make an enemy of me, study these lands now, for you'll make a greater enemy of them than of I</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_US_OWAIN_FIRSTGREETING_2">
+			<Text>Ah, the prophecies have foretold this meeting since time everlasting, let us not dissapoint them!</Text>
+		</Replace>
+		<!--Defeated messages from AI leaders-->
+		<Replace Tag="TXT_KEY_LEADER_US_OWAIN_DEFEATED_1">
+			<Text>And just like that, my reign has ended. I pray only that my people will hate you as much as they loved me, you are deserving of nothing less.</Text>
+		</Replace>
+		
+		
+		
+		<Replace Tag="TXT_KEY_PROMOTION_URDNOT_SAETHWYR_FORT">
+			<Text>Red Dragon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_URDNOT_SAETHWYR_FORT_HELP">
+			<Text>+15% Combat Strength on Hills</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_HILL_ATTACK">
+			<Text>Defender</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_HILL_ATTACK_HELP">
+			<Text>+20% Combat Strength in Friendly Lands</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_URDNOT_SAETHWYR">
+			<Text>Red Dragon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_URDNOT_SAETHWYR_HELP">
+			<Text>+15% Combat Strength on Hills</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_US_WALES_ADJECTIVE">
+			<Text>Welsh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_US_WALES_DESC">
+			<Text>Wales</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_US_WALES_SHORT_DESC">
+			<Text>Wales</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_1">
+			<Text>Wales is a small constituent nation of the United Kingdom - the dominant political entity in the British isles - known for its unique language, stunning landscapes and hospitable people. Wales became culturally distinct from the rest of Britain during the Saxon invasions, when Wales became the last independent refuge of the indigenous Britonnic peoples. The remainder of the isles were taken over by Germanic and Gaelic invaders which would evolve into the modern nations of England and Scotland respectively. This cultural isolation led to Wales developing a unique culture which has endured some 800 years of English domination. Today, Wales is gradually becoming more attuned to their culture and increasingly rejects the cultural hegemony of England, with something of a rennaisance in the Welsh language flowering recently.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_2">
+			<Text>Geography</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_2">
+			<Text>Wales is situated entirely on a small peninsula which juts out of the west coast of the British Isles into the Irish Sea. Wales is warmed by the gulf stream which keeps it significantly warmer, albeit rainier, than nations on similar latitudes such as Canada or Norway. Like England, Wales is dominated by rolling green hills and valleys, but is considerably more mountainous than its neighbour. Multiple large  mountain ranges runs through Wales - the second largest mountain in Britain is situated in Wales, Snowdon, which is 1,085m tall (3560 ft) and attracts hundreds of thousands of visitors a year. Wales, particularly its northern region, Gwynedd, is an important home for British wildlife, and is home to fairly limited human settlement.  </Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_3">
+			<Text>Origins and Early History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_3">
+			<Text>Wales was settled by humans around the same time as the rest of the British isles, some 12,000 years ago, after neolithic man arrived via a now non-existent land bridge with the European continent which became submerged around 6000BC. Little is known about Wales until Roman contact but it is known that Wales had an important role in exporting valuable metals as far as modern Portugal. The first truly recorded pieces of Welsh history were during the Roman occupation of Great Britain. In the thirty years following AD 48, the Romans came to conquer the entirety of Wales, by defeating many of the native inhabitants; two notable tribes which resisted the Romans were the Silures of south-east Wales and the Ordovices in the north. Both of these tribes were crushed by the invaders, and only the Demetae tribe in present-day Pembrokeshire survived, as they were able to negotiate a treaty with the Romans. </Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_4">
+			<Text>Post-Roman Wales</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_4">
+			<Text>In 383, the decentralisation of power from Rome to Britain lead to individual Welsh kingdoms becoming increasingly autonomous and powerful in the region. Two such examples were the soon-Kingdoms of Powys and Gwent, in mid and south Wales respectively. The person credited with this transfer of power was the Roman Emperor, Magnus Maximus; legend has it that he was asked by his British wife to return some authority to his subjects in Britain. He is credited as a founding father of Wales for this – possibly fictional – contribution. [NEWLINE][NEWLINE] When the Roman Empire fell into terminal decline, troops were recalled from Britain in an attempt to defend Rome in 410 AD. With the Roman garrisons in Wales empty, the various tribal powers were able to reassume full sovereignty. Following the collapse of the Empire, the Welsh tribes experienced a cultural change; Irish settlers in Dyfed brought Ogham script, and Christianity spread throughout the region. The monuments built to various saints – notably Saint David – lead to this period of Welsh history being called the Age of the Saints. Power in Wales was consolidated into several kingdoms, such as Powys and Gwynedd, the latter being one of the most powerful in years to come, embarking on campaigns as far away as Northumbria. [NEWLINE][NEWLINE] Due to Wales’ geography, it evolved separately from neighbouring England. While the west coast of Britain had long been dominated by Brythonic tribes (in contrast to the Angles in the east), events such as the Battle of Chester severed land links to the rest of the Britons, resulting in a split between Wales, Cornwall, and the Kingdom of Strathclyde in the Scottish Lowlands. As the mountainous terrain of Wales was difficult for any army to bypass, its politics remained distinct from those of England due to the geographical divide between them.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_5">
+			<Text>Medieval Wales and English Domination</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_5">
+			<Text>Early Medieval Wales provided more border skirmishes with the increasingly dominant English Kingdom of Mercia, not least on its front with Powys. King Offa of Mercia – unwilling to conquer Wales – built a dyke on the frontier with Wales to formally mark the border. Despite Wales never having formally being consolidated into one nation, the land border likely made it easier for any one king to gain dominance over the country; after all, they would have little to worry about from the Mercian front. Rhodri Mawr (Rhodri the Great), the King of Gwynedd, was able to seize control of most of the country (from the north coast to the southern valleys) in the 9th century. However, dynastic rules lead to the dismantling of this enlarged realm. Gruffydd ap Llywelyn, initially King of Gwynedd as well, united most of Wales in the 11th century, even annexing some of England; however, this too collapsed following defeat by Harold Godwinson. [NEWLINE][NEWLINE] Following the Norman conquest of England in 1066, the invaders quickly turned their attention to Wales and seized much of the Northern half of the country in 1075. In 1081, Gruffudd ap Cynan, king of Gwenydd, was invited to a meeting with the Norman earl of Shrewsbury and the earl of Chester where he was quickly imprisoned and his kingdom was partitioned, handing the rest of North Wales to the Normans. At the same time, William the Conqueror invaded the south and seized much of the south coast. By 1093 it seemed as though Wales would meet the same fate as England. Unlike England however, a massive revolt erupted in Wales the following year. Gruffudd ap Cynan, newly freed, returned to Gwenydd and led the kingdom to freedom and by 1136 the combined forces of Gwenydd and Deheubarth won a crushing victory over the Norman forces at Crug Mawr, liberating southwest Wales. Eventually, Gwenydd rose to become the strongest of the Welsh kingdoms and its king, Llewelyn Fawr, became the first man since the Norman wars to be able to claim to be Prince of Wales, having unified and liberated nearly the entire region. Despite his strength, Gwenydd entered a period of intense struggle following his death in 1240; his weaker son Dafydd entered into renwed conflict with the kingdom of England, resulting in several decades of bitter conflict. Llywelyn the Great's grandson, Llywelyn the Last, was lured into a meeting with the Engish lords where he was murdered and his army slaughtered, making Wales England's first colonial territory and she would stay as such, save for the brief rulership of Owain Glyndwr in the 1400's, until annexed in 1542. [NEWLINE][NEWLINE] Wales faced increasing disenfranchisement in the following centuries as the English lords excercised greater control over the disputed region. A series of massive forifications were constructed by Edward I around Wales and the English heir apparent became the designated Prince of Wales. (a practice that continues to this day) In 1400, a disgruntled minor Nobleman, Owain Glyndwr, rose his battle standard in rebellion against the English after being pushed too far in various land disputes. Glyndwr smashed several English hosts and held the first ever Welsh parliament at Machynlleth. Despite his impressive resistance, the English gradually won back the territory and Glyndwr died sometime around 1415 - he was never captured. Following the rebellion, the Welsh were forbidden from carrying arms or living in fortified towns. [NEWLINE][NEWLINE] In 1455, the Wars of the roses erupted in England, a civil war regarding succession rights to the English throne between the Yorkist and Lancastrian houses. As the two houses fought eachother to bloody pieces, a third claimant, Henry Ap Twdwr, landed in Wales to seek support for his 'third way' - claiming descent from both the houses of York and Lancaster. Henry defeated his exhausted rivals and took the throne as Henry VII of England, beginning the Tudor dynasty. This new dynasty would rule England until the death of Elizabeth I Tudor in 1603. The Tudors, being Welsh, albeit heavily saxonised, greatly relaxed restrictions on the Welsh people and supported a flowering rennaisance of Welsh culture. Some of the greatest and most famous English rulers of all time hail from this small Welsh family such as Henry VIII, who founded the church of England and was a key figure in the European reformation, and Elizabeth I who smashed the Spanish armada, cemented protestanism in Britain and began Englands colonial empire.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_6">
+			<Text>Wales in the Empire</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_6">
+			<Text>During the early modern period, Wales became increasingly anglicised. While the majority of the population spoke Welsh, the elites of the nation used English. The Catholics were displaced by the Church of Wales – at least partially due to the entire Bible being translated into Welsh for use by Anglican preachers – though they still remained influential in parts of the country. During the Wars of Three Kingdoms, Wales was largely royalist, and supplied a sizable portion of the King’s army; however, there were no major battles in Wales. [NEWLINE][NEWLINE] Much of Wales’ population – especially in the rural areas – was illiterate in this time. In 1731, Griffith Jones came up with the idea of a circulating school that would visit various areas in Wales, and teach the people there how to write, before moving on after a few months; around 250,000 people learnt how to read via this method. As Welsh was still the majority language of the country, people were taught how to write using Welsh. The language was now more widely used in Wales due to the increase in the number of people being able to write it, leading to a slight revival of the language. [NEWLINE][NEWLINE] The Industrial Revolution – which swept Europe during the 18th century – took a firm grip on Wales. In the southern valleys, the large deposits of coal and other minerals proved vital to extract, helping the United Kingdom adapt to the advancing technologies. The valleys became the natural home to the ironworkers, leading to a population increase in Wales, especially during the 19th century. Places such as Merthyr Tydfil and the Rhondda saw large increases in mining, with many workers taking up jobs in this new-found industrial heartland. Over the course of the next few decades, Wales found itself as one of the world’s largest coal exporters. [NEWLINE][NEWLINE] During the early 20th century, the Labour Party became dominant in southern Wales, with its first leader, Kier Hardie, elected as a member for two constituencies in the Valleys as the party rose to dominance there. Though the Liberals had long been the natural party of governance in Wales, the large-scale industry caused a huge concentration of workers in the valleys, and – with the enlarged voting franchise – Labour became the obvious choice for the workers there. The industry in south Wales provided a huge boost not only for the economy of the region, but for Welsh national identity; the tradition of eisteddfod began to gain acceptance across Wales once more, and the thriving economy allowed the creation of a national museum for the country. </Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_HEADING_7">
+			<Text>Modern Wales</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5PEDIA_US_WALES_TEXT_7">
+			<Text>Today, attempts to revive the Welsh national identity continue strong, with a Welsh assembly (A parliament without tax raising powers) was created in the 1998 Government of Wales act which received considerable boosts to its power and autonomy in 2006 and 2011. The Welsh nationalist party, Plaid Cymru, which seeks greater autonomy and eventual independence for Wales, gained a record 15 seats in the 60-seat national assembly in 2007 and 22.4% of the vote. The Welsh language continues to grow and is now taught in schools - about 20% of Welsh people now speak Welsh and it became the official language of Wales in 2011. Interestingly, this makes it the only de jure official language in Britain. After a millenium and a half of the Mother Tongue being hounded out of Britain and onto a small spit of land in the Irish channel, Welsh is back.</Text>
+		</Replace>
+		<!-- City Names -->
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_1">
+			<Text>Cardiff</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_2">
+			<Text>Swansea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_3">
+			<Text>Casnewydd</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_4">
+			<Text>Wrecsam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_5">
+			<Text>Y Barri</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_6">
+			<Text>Cwmbran</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_7">
+			<Text>Pen-y-bont ar Ogwr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_8">
+			<Text>Llanelli</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_9">
+			<Text>Penrhyndeudraeth</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_10">
+			<Text>Caerffili</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_26">
+			<Text>Pontypridd</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_12">
+			<Text>Ynysybwl</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_13">
+			<Text>Pont-y-pwl</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_14">
+			<Text>Bro Morgannwg</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_15">
+			<Text>Cefn-mawr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_16">
+			<Text>Coed Duon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_17">
+			<Text>Bwcle</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_18">
+			<Text>Ystrad Mynach</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_19">
+			<Text>Maesteg</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_20">
+			<Text>Glyn Ebwy</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_21">
+			<Text>Aberystwyth</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_22">
+			<Text>Bangor</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_23">
+			<Text>Senghenydd</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_24">
+			<Text>Tumble</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_25">
+			<Text>Ystradgynlais</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_11">
+			<Text>Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_US_WALES_27">
+			<Text>Bethesda</Text>
+		</Replace>
+		<!-- Spy Names -->
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_9">
+			<Text>Bryn</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_8">
+			<Text>Llewelyn</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_7">
+			<Text>Mawr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_6">
+			<Text>Hywel Dda</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_5">
+			<Text>Abberffraw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_4">
+			<Text>Madog</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_3">
+			<Text>Fawr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_2">
+			<Text>Ap Gruffudd</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_1">
+			<Text>Ap Tudur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_US_WALES_0">
+			<Text>Gwaelod</Text>
+			<Gender>feminine</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_OWAIN_GLYNDWR_DESC">
+			<Text>Owain Glyndwr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TEXT_1">
+			<Text>Revered throughout Wales as a national hero and symbol of pride, Owain Glyndwr led an ill-fated rebellion against English domination of Wales during the 15th century. Through a balance of brilliance on the field and expert diplomacy with England's enemies, Owain was able to sustain a major rebellion for 15 years and inspire Welshmen across the isles.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_HEADING_2">
+			<Text>Early Life</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TEXT_2">
+			<Text>Glyndwr was born in either 1349 or 1359 at a time in which English dominance over Wales was near-total. He was born into a prosperous Anglo-Welsh noble family in the disputed Welsh Marches, the traditional border between Wales and England. The Welsh marches served to guard England from Wales and acted the marcher lords there easily flitted between English and Welsh high society, usually speaking both languages - a rarity in the medieval period. The marcher lords were respected in English society as an instrument of royal power in Wales, and in Welsh society as uchelwyr, nobility descended from pre-conquest Welsh kings. As such, Glyndwr was granted an extremely fortunate upbringing before leaving for London to study Law sometime around 1380, though he returned in 1383. Owain was schooled in the art of warfare while serving with the English army in Scotland and returned to Wales in 1387 to retire on his considerable estate.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_HEADING_3">
+			<Text>Pushed to Rebellion</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TEXT_3">
+			<Text>Despite Glyndwrs cozy position, a series of events began to push him towards revolt throughout the 1390s. Glyndwrs neighbour, Baron Grey de Ruthyn, seized some of his lands, focing Glyndwr to appeal to parliament regarding this clearly illegal seizure. Facing discrimination due to his welsh heritage, Glyndwr left London empty-handed and red-faced. Soon after, Glyndwr was recalled for military service in Scotland but Grey refused to relay the message until it was too late, returning to London in order to denounce the unknowing Glyndwr as a traitor and justify further seizures of Glyndwr lands. Though Glynwdr was quick to point out the absurdity of the situation, Grey was an old friend of the English king Henry IV and went unpunished. Branded a traitor and on the list of the king's personal enemies, Glynwdr returned to Powys where, following a series of riots, he was crowned Prince of Powys, rose his battle standard, and attacked Grey's stronghold. </Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_HEADING_4">
+			<Text>War with England</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TEXT_4">
+			<Text>A few mild skirmishes followed the seizure of Lord Grey's lands, until in 1401 the revolt went truly national. Shocked, Henry IV appointed Henry Hotspur to crush the rebellion, who offered amnesties for any treasonous Welshmen save for Glyndwr himself and his cousins (who, interestingly, were Tudurs, ancestors of Henry VII who would begin the Tudor line in England). In June, Glyndwr and Henry met on the field for the first time, resulting in a crushing defeat for the English attackers, forced into the hilly terrain of Mynydd Hyddgen where Glyndwrs light archers and hill ponies excelled. Humiliated, Henry responded with the Welsh Penal laws in early 1402, which banned Welshmen from carrying weapons or living in fortified towns - though supposed to control the spread of rebellion, the harsh measures merely pushed undecided Welshmen towards Glywndwr and the revolt only spread. [NEWLINE][NEWLINE] In 1403, the revolt began to spread like wildfire as Welshmen from across the isles took up the banner. Students stole away from Oxford in the dead of night to join their Welsh bretheren on the field while hundreds of Welsh archers serving with England, seasoned by campaigns in France and Scotland, deserted their posts to join Glynwdr - it had captured the Welsh consciousness and all but banished the English from Wales. In 1404 Glynwdr held the first Welsh parliament, setting out his plans for the war and the peace - committing to two Welsh universities and a return to the ancient laws of Hewyl Dda. [NEWLINE][NEWLINE] Despite the successes, Glyndwr knew that he couldn't succeed alone and dispatched messengers to England's traditional enemies - the Scottish, the Irish and above all, the French. Despite a lukewarm reception in Ireland, the French and Scottish both agreed to aid Wales' struggle and began plundering the seas surrounding Wales. By 1405 the alliance with France was formalised and an enormous invasion of english aquitaine began to take attention away from the beleagured Welshmen. Despite this, in 1406 politics in Paris shifted and French support was withdrawn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_HEADING_5">
+			<Text>Defeat, Death and Dissapearence</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TEXT_5">
+			<Text>Owain remained nigh-unbeatable in the field, but he had more serious problems. Without the numbers or equipment to seige major fortifications, Owain was forced to remain in the countryside awaiting English hosts. When no such hosts were sent out, following a new, more defensive strategy by the English, Owain was goaded into an offensive. Tearing through England, Glyndwr sacked as far as Birmingham in 1407 but Wales' ancient castles remained in English hands as larger and larger sorties began to reclaim the surrounding land for the English crown. While in England, Glyndwrs ancient home was captured by the English in 1409. His wife and children were imprisoned in the tower of London and Glyndwr was now a prince with no seat and no home, constantly on the run. Overnight, the prince who seemed as though he couldn't be beaten was suddenly on the back foot. [NEWLINE][NEWLINE] Returning to raids and skirmishes, Glyndwr's men were one-by-one captured or killed in suicide raids into English territory. Meanwhile, Henry V, a far more capable king than his father, adopted a conciliatory attitude towards the Welsh - considerably relaxing laws and offering royal pardons to any who surrendered, plus an enormous reward for Glyndwr and his cousins. Despite this, and the fact that most had put down their arms, Glyndwr was never turned in by his people, hurrying from castle to castle, house to house, always one step ahead of his pursuers. He continued his revenge campaign against England until he died in 1415.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_HEADING_6">
+			<Text>Legacy</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TEXT_6">
+			<Text>Glyndwr remains an important symbol of Welsh heritage and as a reminder of the free spirit of the Welsh people. His war is known in Wales as the Last War of Welsh independence, reminding all that his dream is yet to be realised. With Welsh national consciousness continuing to grow and with further demands for Welsh freedom, Glyndwr is as topical as ever today. He may be long dead, but his vision of a free and independent Wales lives on in his countrymen. Even soon after his war, Glyndwr was recognised as a true and fair leader, even Shakespeare noted that he was "not in the roll of common men and a worthy gentleman, exceedingly well read, and profited in strange concealments; valiant as a lion, and wondrous affable; and as bountiful as mines of India".</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_LIVED">
+			<Text>1359 - 1415</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_NAME">
+			<Text>Owain Glyndwyr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_SUBTITLE">
+			<Text>Prince of Wales</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TITLES_2">
+			<Text>Prince of Powys Fadog</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN_TITLES_1">
+			<Text>Prince of Wales</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DAWN_OF_MAN_US_WALES_TEXT">
+			<Text>O prince, hail thee who rebels against all odds, may your enemies curse your name! You lead the Welsh people, the single refuge of a Britonnic culture which once spanned these hallowed isles, but are now reduced to a small peninsula - forced to flee by the dreaded Saxon menace. Under your esteemed leadership however, the Welsh people were renewed again after centuries of subjugation. Against all odds, you rallied your tiny princedom to defy a King, and smashed several English hosts in the battlefield - such was the devotion you inspired in the Welsh people that despite the considerable price on your head, not a single Welshman dared turn you in to the English scourge. Your rebellion inspired your bretheren from across the isles to travel home to rid their land of English hegemony, becoming a folk hero and legend in your own right for centuries to come.[NEWLINE][NEWLINE]Mighty prince, the people of Wales labour under suzerains who they dare not call friend - they long to take their rightful place among the great nations of albion. Can you rally this nation of poets and rebels into a major power? Can you defy all attempts to cow you or your people? Can you build a civilisation to stand the test of time?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_US_WALES_SHORT">
+			<Text>Rhyfelgyrch Gwyr Harlech</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
+			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. All Units receive a 10% Combat Bonus on Hills.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN">
+			<Text>Saethwyr</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_CIVILOPEDIA">
+			<Text>Though the Longbow is famous throughout the British Isles, many believe that the Welsh bowmen truly perfected or even invented the art. Records of Longbow use appear very early in Welsh history and proved a considerable obstacle to English attempts to subdue the small nation. Several invasions were stymied by Welsh longbowmen or Saethwyr (Marksmen specialised in taking out individual targets with incredible accuracy) in defensive positions. The hilly, wooded Welsh terrain proved a considerable boon to the marksmen who knew the lands well - as noted in the multiple crushing defeats of English hosts during Welsh rebellions such as Glyndwrs. Eventually, after the Welsh were conquered, the Welsh longbowman became a staple in English armies - multiple Welsh regiments were present at Agincourt and other notable English battles, and served across the kingdom from Scotland to Spain.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_HELP">
+			<Text>The Saethwyr replaces the Crossbowmen. It comes with the Indirect Fire promotion.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_STRATEGY">
+			<Text>The Saethwyr is the Welsh unique unit, replacing the Crossbowman. It is very flexible as it effectively ignores enemy terrain.</Text>
+		</Replace>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT">
+			<Text>Gain 2 Inquisitors, 2 mounted units, 2 ranged units, and 2 siege units</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT_SHORT">
+			<Text>Deus Vult</Text>
+		</Row>
 		<Row Tag="TXT_KEY_CITY_NAME_NEBRASKA_01">
 			<Text>Lincoln</Text>
 		</Row>
@@ -132661,6 +133747,18 @@ The ship has weather'd every rack; the prize we sought is won."
         <Row Tag="TXT_KEY_BELIEF_ANCESTOR">
 			<Text>+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PEACE] Faith from Shrines.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_STONED">
+			<Text>+1 [ICON_PRODUCTION] Production from Quarries.</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BELIEF_STONED_SHORT">
+			<Text>Stone Circles</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MINE_FAITH">
+			<Text>+1 [ICON_PEACE] Faith from Mines.</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BELIEF_MINE_FAITH_SHORT">
+			<Text>God of Efficiency</Text>
+		</Row>
       
 	    <Row Tag="TXT_KEY_BELIEF_STRATEGICS_SHORT">
 			<Text>Nowhere Land</Text>
@@ -132677,7 +133775,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		
 		<Row Tag="TXT_KEY_BELIEF_KNOCKKNOCK">
-			<Text>Missionaries cost 75% less [ICON_PEACE] Faith to purchase.</Text>
+			<Text>Missionaries cost 80% less [ICON_PEACE] Faith to purchase for the founder of this religion.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_KNOCKKNOCK_SHORT">
 			<Text>Knock Knock</Text>
