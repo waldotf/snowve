@@ -141591,7 +141591,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA">
-			<Text>+6 [ICON_FOOD] Food and +18 [ICON_GOLD] Gold from the Grand Temple</Text>
+			<Text>+10 [ICON_FOOD] Food and +20 [ICON_GOLD] Gold from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA_SHORT">
@@ -141599,7 +141599,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_HAJJ" />
 		<Row Tag="TXT_KEY_BELIEF_HAJJ">
-			<Text>+6 [ICON_PRODUCTION] Production and +8 [ICON_CULTURE] Culture from the Grand Temple</Text>
+			<Text>+8 [ICON_PRODUCTION] Production and +10 [ICON_CULTURE] Culture from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_HAJJ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_HAJJ_SHORT">
@@ -141625,7 +141625,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR">
 			<Text>
-				+5 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
+				+4 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR_SHORT">
@@ -141633,7 +141633,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL">
-			<Text>+5 [ICON_HAPPINESS_1] Happiness from Palace.</Text>
+			<Text>+6 [ICON_HAPPINESS_1] Happiness from Circus Maximus.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
