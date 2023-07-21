@@ -77225,7 +77225,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_BREWERY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
