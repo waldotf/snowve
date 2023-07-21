@@ -70,7 +70,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums, +4 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] Happiness from the Circus Maximus.</Text>
+			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos.</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -13054,7 +13054,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
 			<Text>
-				+2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
+				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DAWAHH"> 
@@ -141719,7 +141719,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP">
-			<Text>+1 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities working any Specialist</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production in cities working any Specialist</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
