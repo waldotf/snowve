@@ -89122,7 +89122,7 @@ Fruitstrike
 		</Row>
 
 		<Row>
-			<ID>272</ID>
+			<ID>329</ID>
 			<Type>BUILDING_INDIA_TRAIT_1</Type>
 			<Description>Trait</Description>
 			<Civilopedia>Trait</Civilopedia>
@@ -89258,7 +89258,7 @@ Fruitstrike
 		</Row>
 
 		<Row>
-			<ID>272</ID>
+			<ID>330</ID>
 			<Type>BUILDING_INDIA_TRAIT_2</Type>
 			<Description>Trait</Description>
 			<Civilopedia>Trait</Civilopedia>
@@ -254245,7 +254245,6 @@ Fruitstrike
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
 			<FreeBuilding>BUILDING_INDIA_TRAIT_1</FreeBuilding>
-			<FreeBuildingOnConquest>BUILDING_INDIA_TRAIT_1</FreeBuildingOnConquest>
 		</Row>
 		<Row>
 			<ID>7</ID>
