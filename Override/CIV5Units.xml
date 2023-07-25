@@ -171326,7 +171326,7 @@ Fruitstrike
 			<RiverSideMakesValid>false</RiverSideMakesValid>
 			<NoFreshWater>false</NoFreshWater>
 			<RequiresFlatlands>false</RequiresFlatlands>
-			<RequiresFlatlandsOrFreshWater>true</RequiresFlatlandsOrFreshWater>
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
 			<RequiresFeature>false</RequiresFeature>
 			<RequiresImprovement>false</RequiresImprovement>
 			<RemovesResource>false</RemovesResource>
