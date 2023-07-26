@@ -3664,7 +3664,7 @@
 			<Text>A powerful, Industrial Era Naval Melee Unit, the Defender is much stronger and resists ranged attacks better and has a combat bonus inside friendly lands. Ignores enemy Zone of Control when it starts its turn within 2 tiles of a friendly city. </Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_DEFENDER_TEXT">
-			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft & Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
+			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft and Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_DEFENDER">
 			<Text>Coast Guard</Text>
@@ -133439,6 +133439,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TREASURY_RESOURCE_FOUND"> 
 			<Text>
 				A group of Horses has appeared!
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_COW_RESOURCE_FOUND">
+			<Text>
+				A group of Cows has appeared!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 

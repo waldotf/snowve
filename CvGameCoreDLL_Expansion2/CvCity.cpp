@@ -6725,7 +6725,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 					if(pNotifications)
 					{
-						localizedText = Localization::Lookup("TXT_KEY_TREASURY_RESOURCE_FOUND");
+						localizedText = Localization::Lookup("TXT_KEY_COW_RESOURCE_FOUND");
 						localizedText << resourceName << getNameKey();
 						pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
 					}
