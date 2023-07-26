@@ -337151,8 +337151,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_IRISH_RIFLEMAN_HELP</Help>
 			<Combat>40</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>150</Cost>
-			<FaithCost>320</FaithCost>
+			<Cost>280</Cost>
+			<FaithCost>435</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
@@ -347731,6 +347731,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_GREAT_GENERAL</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
 		</Row>
 	</Unit_FreePromotions>
