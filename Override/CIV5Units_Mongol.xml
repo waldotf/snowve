@@ -141653,7 +141653,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL">
-			<Text>+2 [ICON_HAPPINESS_1] Happiness from the Palace. +1 [ICON_HAPPINESS_1] Happiness from National Wonders</Text>
+			<Text>+3 [ICON_HAPPINESS_1] Happiness from the Palace. +1 [ICON_HAPPINESS_1] Happiness from National Wonders</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL_SHORT">

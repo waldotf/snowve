@@ -342919,7 +342919,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_KOTEL</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>2</Happiness>
+			<Happiness>3</Happiness>
 		</Row>
 		<!-- Circus Maximus -->
 		<Row>
