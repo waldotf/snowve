@@ -105316,7 +105316,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_TRAIT_GREAT_ANDEAN_ROAD"> 
 			<Text>
-				Units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
+				Non-military units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_TRAIT_GREAT_ANDEAN_ROAD_SHORT"> 
@@ -134118,7 +134118,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH"> 
 			<Text>
-				[ICON_HAPPINESS_4] Unhappiness from number of Cities increased by 100%, [ICON_HAPPINESS_4] Unhappiness from number of [ICON_CITIZEN] Citizens decreased by 25%
+				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Civil Service.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT"> 
