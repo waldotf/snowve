@@ -46074,7 +46074,8 @@ Fruitstrike
 			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
-		</Row> -->
+		</Row> 
+		-->
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -46605,12 +46606,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_JARLIQ</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_JARLIQ</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>3</Yield>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OUTREMER</BuildingType>
@@ -64355,7 +64356,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>120</Cost>
+			<Cost>100</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -346772,10 +346773,12 @@ Fruitstrike
 		</Update>
 		<Delete Type="UNIT_JAPANESE_SAMURAI" />
 		<Delete Type="UNIT_SHOSHONE_PATHFINDER" />
+		<!--
 		<Update>
 			<Where Type="UNIT_SPANISH_TERCIO" />
 			<Set Combat="30" ObsoleteTech="TECH_BALLISTICS" />
 		</Update>
+		-->
 		<Update>
 			<Where Type="UNIT_FORCE_PUBLIQUE" />
 			<Set Combat="51" />
