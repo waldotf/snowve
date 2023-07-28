@@ -46070,11 +46070,11 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
