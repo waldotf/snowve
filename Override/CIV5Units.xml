@@ -89278,7 +89278,7 @@ Fruitstrike
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
 			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>50</ReligiousPressureModifier>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
 			<EspionageModifier>0</EspionageModifier>
 			<GlobalEspionageModifier>0</GlobalEspionageModifier>
 			<ExtraSpies>0</ExtraSpies>
@@ -89729,7 +89729,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>333</ID>
-			<Type>BUILDING_FULL_DEGEN_TRAIT</Type>
+			<Type>BUILDING_BYZANTIUM_TRAIT</Type>
 			<Description>Trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
@@ -89842,7 +89842,7 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_FULL_DEGEN_TRAIT</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_BYZANTIUM_TRAIT</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
@@ -89860,7 +89860,7 @@ Fruitstrike
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
-			<FreeFlatFaith>0</FreeFlatFaith>
+			<FreeFlatFaith>2</FreeFlatFaith>
 			<CowSpawn>false</CowSpawn>
 			<LocalPopulationChange>1</LocalPopulationChange>
 		</Row>
@@ -340262,27 +340262,27 @@ Fruitstrike
 
 		<Row>
 			<ID>249</ID>
-			<Type>UNIT_CHEAP_MISSIONARY</Type>
-			<Description>TXT_KEY_UNIT_CHEAP_MISSIONARY</Description>
-			<Civilopedia>TXT_KEY_CIV5_MISSIONARY_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MISSIONARY_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_MISSIONARY</Help>
+			<Type>UNIT_BOER_WORKER</Type>
+			<Description>TXT_KEY_UNIT_WORKER</Description>
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_WORKER_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WORKER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_WORKER</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>-1</Cost>
-			<FaithCost>100</FaithCost>
+			<Cost>48</Cost>
+			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>4</Moves>
+			<Moves>2</Moves>
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_MISSIONARY</Class>
-			<Capture>UNITCLASS_MISSIONARY</Capture>
+			<Class>UNITCLASS_WORKER</Class>
+			<Capture>UNITCLASS_WORKER</Capture>
 			<Domain>DOMAIN_LAND</Domain>
 			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
-			<DefaultUnitAI>UNITAI_MISSIONARY</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
 			<Food>false</Food>
 			<NoBadGoodies>false</NoBadGoodies>
 			<RivalTerritory>false</RivalTerritory>
@@ -340302,12 +340302,12 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>-1</AdvancedStartCost>
+			<AdvancedStartCost>20</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
 			<AirInterceptRange>0</AirInterceptRange>
 			<AirUnitCap>0</AirUnitCap>
 			<NukeDamageLevel>-1</NukeDamageLevel>
-			<WorkRate>0</WorkRate>
+			<WorkRate>100</WorkRate>
 			<NumFreeTechs>0</NumFreeTechs>
 			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
 			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
@@ -340316,10 +340316,10 @@ Fruitstrike
 			<HurryMultiplier>0</HurryMultiplier>
 			<BaseGold>0</BaseGold>
 			<NumGoldPerEra>0</NumGoldPerEra>
-			<SpreadReligion>true</SpreadReligion>
+			<SpreadReligion>false</SpreadReligion>
 			<RemoveHeresy>false</RemoveHeresy>
-			<ReligionSpreads>2</ReligionSpreads>
-			<ReligiousStrength>500</ReligiousStrength>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
 			<FoundReligion>false</FoundReligion>
 			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
 			<ProhibitsSpread>false</ProhibitsSpread>
@@ -340336,17 +340336,17 @@ Fruitstrike
 			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
 			<NoMaintenance>false</NoMaintenance>
 			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT_MISSIONARY</UnitArtInfo>
+			<UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo>
 			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
-			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
 			<LeaderExperience>0</LeaderExperience>
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
 			<MoveRate>BIPED</MoveRate>
-			<UnitFlagIconOffset>20</UnitFlagIconOffset>
-			<PortraitIndex>20</PortraitIndex>
-			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
-			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>1</UnitFlagIconOffset>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 
 		<Row>

@@ -1079,10 +1079,10 @@ local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function ByzantiumTrait(playerID)
 	local player = Players[playerID]
-    if player:IsEverAlive() and player:GetCivilizationType() == "CIVILIZATION_BYZANTIUM" then 
-			local pCity = player:GetCapitalCity();	
-			local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"])
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"], numBuildings + 1) 
+	if player:IsEverAlive() and player:GetCivilizationType() == "CIVILIZATION_BYZANTIUM" then 
+		local pCity = player:GetCapitalCity();	
+		local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"])
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], numBuildings + 1) 
 	end
 end
 
