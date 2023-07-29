@@ -46838,6 +46838,16 @@ Fruitstrike
 			<Yield>10</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BYZANTIUM_TRAIT</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BYZANTIUM_TRAIT</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_PANAMA</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
@@ -89860,9 +89870,9 @@ Fruitstrike
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
-			<FreeFlatFaith>2</FreeFlatFaith>
+			<FreeFlatFaith>0</FreeFlatFaith>
 			<CowSpawn>false</CowSpawn>
-			<LocalPopulationChange>1</LocalPopulationChange>
+			<LocalPopulationChange>0</LocalPopulationChange>
 		</Row>
 	</Buildings>
 
