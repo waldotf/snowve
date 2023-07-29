@@ -345928,11 +345928,16 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
 	</Belief_YieldChangeAnySpecialist>
