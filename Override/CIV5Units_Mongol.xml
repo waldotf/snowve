@@ -133700,7 +133700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF"> 
 			<Text>
-				Gain +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] per turn for every great person expended. Missionaries are half the price but half as strong.
+				Gain +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] per turn for every great person expended.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT"> 
@@ -137329,12 +137329,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY"> 
 			<Text>
-				Cheap Missionary
+				Apostles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY_STRATEGY"> 
 			<Text>
-				Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion. Once adjacent to a city they can spread their religion to it (expending the Missionary after the second use). If a Missionary enters another civilization without Open Borders, their Religious Strength is reduced each turn. Once their Religious Strength reaches zero, they are destroyed.
+				Like a normal missionary but half the cost, but less effective at converting citizens to the religion. Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MOBILE_SAM"> 
