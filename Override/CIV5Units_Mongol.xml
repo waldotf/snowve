@@ -133700,7 +133700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF"> 
 			<Text>
-				Gain +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] per turn for every great person expended.
+				Gain +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] per turn for every great person expended (besides generals).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT"> 
