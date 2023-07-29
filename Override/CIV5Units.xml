@@ -44371,7 +44371,7 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_INDIA_TRAIT_1</BuildingType>
+			<BuildingType>BUILDING_INDIA_TRAIT_2</BuildingType>
 			<ResourceType>RESOURCE_COW</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
