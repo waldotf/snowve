@@ -95,6 +95,47 @@ end
 --=================================================================================================================
 --=================================================================================================================
 
+-- india UA for faith at theo
+
+local iCiv = GameInfoTypes["CIVILIZATION_INDIA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: india ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
+				local pCity = player:GetCapitalCity();
+				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_2"], 1);
+				end
+			end
+		end
+	end
+end);
+end
+
+-- india ua for cow spawn
+
+local iCiv = GameInfoTypes["CIVILIZATION_INDIA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: india ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_GUILDS"]) then 
+				local pCity = player:GetCapitalCity();
+				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_3"], 1);
+				end
+			end
+		end
+	end
+end);
+end
 
 -- chile UA
 
@@ -337,15 +378,15 @@ function MoorsEraUA2(playerID)
 			if pCity ~= nil then
 				if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"] and player:GetCurrentEra() == GameInfoTypes["ERA_RENAISSANCE"]) then
 					
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 1);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					for pCity in player:Cities() do
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 1);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					end
 				else
 					
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 0);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 0);
 					for pCity in player:Cities() do
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 0);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 0);
 					end
 				end
 			end
@@ -636,6 +677,28 @@ if bIsActive then
 	 GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
 end
 
+
+local iCiv = GameInfoTypes["CIVILIZATION_BABYLON"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function BabyDegenBuildingKek(iPlayer)
+	local pPlayer = Players[iPlayer]
+	if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_BABYLON"] then
+		for pCity in pPlayer:Cities() do
+			local cityPopulation = pCity:GetPopulation()
+			if pCity:IsHasBuilding(GameInfoTypes.BUILDING_BABYLON_DEGEN) and cityPopulation <= 10 then
+					pCity:SetNumRealBuilding(GameInfoTypes.BUILDING_FULL_DEGEN_TRAIT, 1)
+			else
+				pCity:SetNumRealBuilding(GameInfoTypes.BUILDING_FULL_DEGEN_TRAIT, 0)
+			end
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.PlayerDoTurn.Add(BabyDegenBuildingKek)
+	GameEvents.CityConstructed.Add(BabyDegenBuildingKek)
+end
 
 -- bolivia UA. Couldn't bother with the button UI, too much of a time sink ~EAP
 local iCiv = GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"]
@@ -1018,7 +1081,7 @@ local buildingTraitAksumID = GameInfoTypes["BUILDING_AKSUM_TRAIT"]
 function AksumTrait(playerID)
 	print("working: aksum 2")
 	local player = Players[playerID]
-    if player:IsEverAlive() and player:GetCivilizationType() == civilissationID then 
+    if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AKSUM"] then 
 		for city in player:Cities() do
 			city:SetNumRealBuilding(buildingTraitAksumID, math.min(GetTradeRoutesNumberAksum(player, city), 1)) -- it does!
 		end
@@ -1027,6 +1090,25 @@ end
 
 if bIsActive then
 	GameEvents.PlayerDoTurn.Add(AksumTrait)
+end
+
+-- Byz UA 
+local iCiv = GameInfoTypes["CIVILIZATION_BYZANTIUM"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function ByzantiumGreatPeopleTrait(playerID)
+	local player = Players[playerID]
+	local civ = player:GetCivilizationType()
+	print("working byzantium trait")
+	if civ == GameInfoTypes["CIVILIZATION_BYZANTIUM"] then 
+		local pCity = player:GetCapitalCity();	
+		local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"])
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], numBuildings + 1)
+	end
+end
+
+if bIsActive then
+	GameEvents.GreatPersonExpended.Add(ByzantiumGreatPeopleTrait)
 end
 
 -- Kilwa UA 

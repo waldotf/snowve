@@ -10,6 +10,38 @@
 	
 	
 	<Language_en_US>
+
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_RESET"> 
+		<Text>
+			The Turn Timer has been reset by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_PAUSE"> 
+		<Text>
+			The Turn Timer has been paused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_UNPAUSE"> 
+		<Text>
+			The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
+		<Text>
+			Reset/Pause Turn Timer
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
+		<Text>
+			Reset Turn Timer
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CONTROL_PAUSE_TURN_TIMER"> 
+		<Text>
+			Pause Turn Timer
+		</Text>
+	</Row>
+
 	<Row Tag="TXT_KEY_BUILDING_MUSIC_HOUSE">
 			<Text>Vocal Chamber</Text>
 	</Row>
@@ -23,7 +55,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1]) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -38,7 +70,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums, +4 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] Happiness from the Circus Maximus.</Text>
+			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 2 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -54,6 +86,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_FAST_WORKER_HELP">
 			<Text>Unique Unit for the Mauryans. Unlike the worker that it replaces, it ignores terrain cost and is 25% cheaper</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_FUNNY_WORKER_DESC">
+			<Text>Funny Worker</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_FUNNY_WORKER_HELP">
+			<Text>Unique Unit for the Kiwis. Unlike the worker that it replaces, it can paradrop xD.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_INSCRIPTIONS">
 			<Text>Inscriptions of Dharma</Text>
@@ -2422,7 +2460,7 @@
 	<!-- v28 Chile -->
 	
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON">
-			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workboats at the Optics technology and a free Great Admiral at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%.
+			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Admiral at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%.
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON_SHORT">
@@ -3626,7 +3664,7 @@
 			<Text>A powerful, Industrial Era Naval Melee Unit, the Defender is much stronger and resists ranged attacks better and has a combat bonus inside friendly lands. Ignores enemy Zone of Control when it starts its turn within 2 tiles of a friendly city. </Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_DEFENDER_TEXT">
-			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft & Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
+			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft and Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_DEFENDER">
 			<Text>Coast Guard</Text>
@@ -11401,7 +11439,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -12936,7 +12974,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+3 [ICON_GOLD] Gold from each city following this religion
+				+3 [ICON_GOLD] Gold from each city following this religion. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -13016,7 +13054,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
 			<Text>
-				+2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills
+				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DAWAHH"> 
@@ -13386,7 +13424,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in cities following this religion.
+				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -13581,7 +13619,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS"> 
 			<Text>
-				+1 [ICON_CULTURE] and +2 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
+				+2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT"> 
@@ -13866,7 +13904,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles.
+				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS_SHORT"> 
@@ -13976,7 +14014,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith from Quarries
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Quarries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES_SHORT"> 
@@ -14026,7 +14064,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Gems, Amber, Lapis Lazuli and Jade
+				+2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from Gems, Amber, Lapis Lazuli and Jade
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT"> 
@@ -14081,7 +14119,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS"> 
 			<Text>
-				+6 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Holy Sites, and Inquisitors and Prophets reduce this religion's presence by half (instead of eliminating it)
+				+6 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites, and Inquisitors and Prophets reduce this religion's presence by half (instead of eliminating it)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS_SHORT"> 
@@ -15694,7 +15732,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HARBOR_HELP"> 
 			<Text>
-				Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 [ICON_GOLD] Gold when connecting to another civilization.[NEWLINE][NEWLINE]City must be built on the coast.
+				Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). Also gives +1 [ICON_CULTURE] Culture to Fish. Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 [ICON_GOLD] Gold when connecting to another civilization.[NEWLINE][NEWLINE]City must be built on the coast.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HARBOR_PEDIA"> 
@@ -15983,7 +16021,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JARLIQ_HELP">
 			<Text>
-				Golden Horde's replacement for the Courthouse. Eliminates extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City. Costs no [ICON_GOLD] Gold Maintenance.
+				Unique caravansery. Yields 2 [ICON_GOLD] Gold and 2 [ICON_PRODUCTION] Production.  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KAUPSTAD"> 
@@ -16252,7 +16290,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MAYA_PYRAMID_STRATEGY"> 
 			<Text>
-				The Pyramid is an Ancient-era building unique to the Maya, replacing the Shrine. It increases the [ICON_RESEARCH] Science and [ICON_PEACE] Faith of a city, speeding Research and the civilization's acquisition of Religions.
+				The Pyramid is an Ancient-era building unique to the Maya, replacing the Shrine. It yields 2 [ICON_CULTURE] Culture and 2 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEAD_HALL"> 
@@ -17677,11 +17715,8 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC"> 
 			<Text>
-				Walls of Babylon
+				Degencia
 			</Text>
-			<Plurality>
-				2
-			</Plurality>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_STRATEGY"> 
 			<Text>
@@ -18308,6 +18343,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILD_TERRACE_FARM"> 
 			<Text>
 				Construct a [LINK=IMPROVEMENT_TERRACE_FARM]Terrace Farm[\LINK]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_BOER_FARM">
+			<Text>
+				Construct a [LINK=IMPROVEMENT_BOER_FARM]Boer Farm[\LINK]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_TIPI"> 
@@ -25149,7 +25189,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_DNIPROPETROVSK"> 
 			<Text>
-				Dnipropetrovsk
+				Dnipro
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_DOESBURG"> 
@@ -28218,7 +28258,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_KYIV"> 
 			<Text>
-				Kiev
+				Kyiv
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_KYOTO"> 
@@ -29956,6 +29996,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Nagara Jayasri
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_VYADHAPURA">
+			<Text> 
+				Vyadhapura
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_NAGASAKI"> 
 			<Text>
 				Nagasaki
@@ -30558,7 +30603,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ODESSA"> 
 			<Text>
-				Odessa
+				Odesa
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_OEA"> 
@@ -36887,22 +36932,37 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_HEADING"> 
 			<Text>
-				Walls of Babylon
+				The Degencia
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_DEGENCIA_DESC"> 
+			<Text>
+				The Degencia
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_INFO"> 
 			<Text>
-				The Walls of Babylon increase the damage output of all the city's ranged attacks and increase the city's defense.
+				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY"> 
 			<Text>
-				The Walls of Babylon are a Babylonian Unique Building, replacing the standard city Walls. The Walls of Babylon increases a city's Defense Strength by 6 and Hit Points by 100 (both significantly more than standard Walls).
+				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_TEXT"> 
 			<Text>
-				Originally included on Antipater's list of the Seven Ancient Wonders of the World, the Walls of Babylon encapsulated the city and protected it from harm, circling the city on all sides and even spanning the Euphrates River (which ran through the center of the city).  The outer walls ran 10 miles in length, measured 25 ft thick, and were said to tower 320 ft over the city. Smaller walls ringed the city behind this primary one, assuring an extra line of defense if the first ever fell.  Some 250 towers dotted the length of the walls, providing excellent look-out points and combat stations for the skilled Babylonian archers.  The walls were impenetrable by any technology available to sieges at the time, large metal gates were installed at the river's ends, (preventing any underwater intruders), and eight massive gates were constructed to contain any foot traffic (the most famous being the Ishtar Gate).  These walls effectively protected the city for almost one hundred years.[NEWLINE][NEWLINE]It wasn't until 539 BC that a way around the wall's defenses was devised; Cyrus the Great unleashed a plan which diverted the Euphrates further upstream, lowering the water level so that anyone could walk through it.  His army snuck under the river's metal gates under the cover of darkness and took the city from within. While capable of stopping any direct means of assault, the walls couldn't stop one man's determined ingenuity.[NEWLINE][NEWLINE]Much of the ancient walls still stand, a testament to their strength.  In 1983, Saddam Hussein began a reconstruction project at the site of the ancient city, including restoration of the walls and a recreation of the Ishtar Gate.  The project has since been put on hold, but Iraq hopes to continue further restoration of the walls and once again make Babylon a place of wonder.
+				The degencia attempts to bring the skirmish experience to wve.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DEGENCIA_INFO"> 
+			<Text>
+				The degencia attempts to bring the glory of skirmish experience to wve.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DEGENCIA_TEXT"> 
+			<Text>
+				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BARBARIANS_HEADING"> 
@@ -41440,6 +41500,16 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
 			<Text>
 				Terrace Farming developed in mountainous areas simultaneously around the world, including Bali, the Philippines, China and Peru.  These skinny, stepped fields are cut into hill and mountain sides, preventing the run off of irrigation water and providing space for arable land, usually where none previously was possible. The Incas in particular were masters of terrace farming, and erected large, drystone walls to hold their terraces in place.  After building the terrace's shape, the Incas then constructed systems of canals and aqueducts to provide the terraces with constant water, increasing the land's fertility.  The ancient Incan's terracing techniques were so successful that modern Peruvian farmers still employ them in their farms today.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_HELP"> 
+			<Text>
+				The Boer farm can be built anywhere, at any time, for any reason, unless the game says you can't. It provides +2 [ICON_FOOD] Food on non-freshwater tiles, and +1 [ICON_FOOD] Food on freshwater tiles, then recieves the yield improvements of a farm. +1 [ICON_CULTURE] Culture at Fertilizer.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_TEXT"> 
+			<Text>
+				The word "Boer" actually means "Farmer"! I don't know anything else about the Boers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_HELP"> 
@@ -66023,7 +66093,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -73513,6 +73583,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_IMPROVEMENT_TERRACE_FARM"> 
 			<Text>
 				Terrace Farm
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_BOER_FARM">
+			<Text>
+				Boer Farm
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_TIBET"> 
@@ -100673,7 +100748,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -105268,7 +105343,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_TRAIT_GREAT_ANDEAN_ROAD"> 
 			<Text>
-				Units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
+				Non-military units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_TRAIT_GREAT_ANDEAN_ROAD_SHORT"> 
@@ -111721,7 +111796,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] abundantly improves your coastal cities.[NEWLINE][NEWLINE]Adopting Exploration causes a free Great Admiral to appear and allows newly created work boats and Admirals to claim adjacent tiles when creating fishing boats and Drydocks. Unlocks building Great Lighthouse.[NEWLINE][NEWLINE]Adopting all policies starts a Golden Age and causes a Great Admiral to appear. Great Admirals may be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] abundantly improves your coastal cities.[NEWLINE][NEWLINE]Adopting Exploration causes a free Great Admiral to appear and allows newly created work boats and Admirals to claim adjacent tiles when creating fishing boats and Drydocks. Unlocks building Great Lighthouse.[NEWLINE][NEWLINE]Adopting all policies starts a Golden Age and causes a Great Admiral to appear. Also gives 1 [ICON_HAPPINESS_1] Happiness per Luxury. Great Admirals may be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -112056,7 +112131,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CREATIVE_EXPRESSION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Creative Expression[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +5 [ICON_GOLD] Gold from each Great Work.
+				[COLOR_POSITIVE_TEXT]Creative Expression[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +3 [ICON_GOLD] Gold from each Great Work.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CREATIVE_EXPRESSION_TEXT"> 
@@ -113501,7 +113576,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_RESEARCH] Science, and +1 [ICON_GOLD].
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT"> 
@@ -113566,7 +113641,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. Start a [ICON_GOLDEN_AGE] Golden Age lasting 5 turns. 
+				[COLOR_POSITIVE_TEXT]Universal Suffrage[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages last 50% longer. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION"> 
@@ -133393,6 +133468,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				A group of Horses has appeared!
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_COW_RESOURCE_FOUND">
+			<Text>
+				A group of Cows has appeared!
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 
 			<Text>
 				Baltic Mythology
@@ -133620,7 +133700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF"> 
 			<Text>
-				Choose one more Belief than normal when you found a Religion.
+				Gain +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] per turn for every great person expended. Missionaries are half the price but half as strong.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT"> 
@@ -133715,7 +133795,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
 			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Farms. +1 [ICON_CULTURE] Culture from Farms upon the discovery of Fertilizer.
+				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from Boer Farms upon the discovery of Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
@@ -133835,7 +133915,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS"> 
 			<Text>
-				Receive free [ICON_GREAT_SCIENTIST] Great Scientist when you discover Philosophy. Earn Great Scientists 25% faster.
+				Receive free [ICON_GREAT_PEOPLE] Great Patron when you discover Philosophy. Earn Great Scientists 25% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS_SHORT"> 
@@ -134035,7 +134115,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT"> 
 			<Text>
-				Receive +3 [ICON_RESEARCH] Science from Writer Specialists and +1 [ICON_CULTURE] Culture from [ICON_RESEARCH] Science buildings.
+				Receive +3 [ICON_RESEARCH] Science from Writer Specialists. Recieve +1 [ICON_CULTURE] Culture from Libraries, +2 [ICON_CULTURE] Culture from Universities, +3 [ICON_CULTURE] Culture from Public Schools, and +4 [ICON_CULTURE] Culture from Laboratories.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT_SHORT"> 
@@ -134065,7 +134145,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH"> 
 			<Text>
-				[ICON_HAPPINESS_4] Unhappiness from number of Cities increased by 100%, [ICON_HAPPINESS_4] Unhappiness from number of [ICON_CITIZEN] Citizens decreased by 25%
+				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith and +2 [ICON_CULTURE] Culture at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Guilds.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT"> 
@@ -137247,6 +137327,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion. Once adjacent to a city they can spread their religion to it (expending the Missionary after the second use). If a Missionary enters another civilization without Open Borders, their Religious Strength is reduced each turn. Once their Religious Strength reaches zero, they are destroyed.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY"> 
+			<Text>
+				Cheap Missionary
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY_STRATEGY"> 
+			<Text>
+				Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion. Once adjacent to a city they can spread their religion to it (expending the Missionary after the second use). If a Missionary enters another civilization without Open Borders, their Religious Strength is reduced each turn. Once their Religious Strength reaches zero, they are destroyed.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MOBILE_SAM"> 
 			<Text>
 				Mobile SAM
@@ -139681,7 +139771,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_HELP"> 
 			<Text>
-				Requires Order. +50% [ICON_PRODUCTION] Production when building Armor Units. 1 Free Social Policy.
+				Requires Order. Yields 3 [ICON_PRODUCTION] and 1 [ICON_HAPPINESS_1] Happiness to every Monument. +50% [ICON_PRODUCTION] Production when building Armor Units in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_QUOTE"> 
@@ -141563,7 +141653,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA">
-			<Text>+6 [ICON_FOOD] Food and +18 [ICON_GOLD] Gold from the Grand Temple</Text>
+			<Text>+10 [ICON_FOOD] Food and +20 [ICON_GOLD] Gold from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA_SHORT">
@@ -141571,7 +141661,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_HAJJ" />
 		<Row Tag="TXT_KEY_BELIEF_HAJJ">
-			<Text>+6 [ICON_PRODUCTION] Production and +8 [ICON_CULTURE] Culture from the Grand Temple</Text>
+			<Text>+8 [ICON_PRODUCTION] Production and +10 [ICON_CULTURE] Culture from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_HAJJ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_HAJJ_SHORT">
@@ -141597,7 +141687,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR">
 			<Text>
-				+5 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
+				+4 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR_SHORT">
@@ -141605,7 +141695,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL">
-			<Text>+5 [ICON_HAPPINESS_1] Happiness from Palace.</Text>
+			<Text>+3 [ICON_HAPPINESS_1] Happiness from the Palace. +1 [ICON_HAPPINESS_1] Happiness from National Wonders</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
@@ -141618,7 +141708,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<!-- Reformation -->
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ">
-			<Text>+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -141626,7 +141716,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from buildings unlocked by Religious Beliefs.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from buildings unlocked by Religious Beliefs.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -141642,16 +141732,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES" />
 		<Row Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
-			<Text>+1 [ICON_FOOD] Food and +25% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
+			<Text>+1 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PEACE] Faith from Monuments and +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture from Shrines.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH_SHORT">
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+5 [ICON_CULTURE] Culture in Cities with at least 6 [ICON_CITIZEN] Citizens.</Text>
+			<Text>+4 [ICON_CULTURE] Culture in Cities with at least 4 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
@@ -141691,7 +141781,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP">
-			<Text>+1 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities working any Specialist</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production in cities working any Specialist</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
@@ -141752,7 +141842,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
-			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests</Text>
+			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VISION_QUESTS" />
 		<Row Tag="TXT_KEY_BELIEF_VISION_QUESTS">
@@ -141801,11 +141891,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_WORLD_CHURCH"/>
 		<Row Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
-			<Text>+1 [ICON_CULTURE] Culture for every 4 followers of this religion in foreign cities.</Text>
+			<Text>+1 [ICON_CULTURE] Culture for every 5 followers of this religion in foreign cities.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
-			<Text>+6 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
+			<Text>+6 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT" />
 		<Row Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT">
@@ -141830,11 +141920,11 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Divine Inspiration</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES"> 
-			<Text>+1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith from Quarries.</Text>
+			<Text>+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Quarries.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE] +20% [ICON_RESEARCH] Science. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each team may build one)[ENDCOLOR][NEWLINE][NEWLINE] +20% [ICON_RESEARCH] Science and +10 [ICON_RESEARCH] Science. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GREAT_LIBRARY_HELP"> 
@@ -142084,7 +142174,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
@@ -142102,13 +142192,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Greed</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED">
-			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold from Markets, Banks, and Stock Exchanges.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from Markets, Banks, and Stock Exchanges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
 			<Text>Zodiac</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
-			<Text>+1 [ICON_PRODUCTION] Production +1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Buildings enabled with Luxuries and Circus.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith from Stoneworks, Circuses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
@@ -142198,7 +142288,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_SISTINE_CHAPEL_HELP"> 
 			<Text>
-				+15% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
+				+20% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
@@ -142370,7 +142460,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT">
 			<Text>
-				+5 [ICON_PRODUCTION] Production from the Palace
+				+5 [ICON_PRODUCTION] Production from the Palace, and Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
@@ -142395,7 +142485,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%; +1 [ICON_PRODUCTION] Production at 6 [ICON_CITIZEN] Population.
+				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 7%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
@@ -142425,7 +142515,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
 			<Text>
-				+5 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
+				+4 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY"> 
