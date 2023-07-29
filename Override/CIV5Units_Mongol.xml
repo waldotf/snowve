@@ -16011,7 +16011,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JARLIQ_HELP">
 			<Text>
-				Golden Horde's replacement for the Courthouse. Eliminates extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City. Costs no [ICON_GOLD] Gold Maintenance.
+				Unique caravansery. Yields 2 [ICON_GOLD] Gold and 2 [ICON_PRODUCTION] Production.  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KAUPSTAD"> 
@@ -16280,7 +16280,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MAYA_PYRAMID_STRATEGY"> 
 			<Text>
-				The Pyramid is an Ancient-era building unique to the Maya, replacing the Shrine. It increases the [ICON_RESEARCH] Science and [ICON_PEACE] Faith of a city, speeding Research and the civilization's acquisition of Religions.
+				The Pyramid is an Ancient-era building unique to the Maya, replacing the Shrine. It yields 2 [ICON_CULTURE] Culture and 2 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEAD_HALL"> 
