@@ -169300,13 +169300,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 
-				
-		<Row>
-			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
-			<TechType>TECH_CIVIL_SERVICE</TechType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 
 		<Row>
 			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>

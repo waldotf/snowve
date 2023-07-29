@@ -127,7 +127,7 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		local player = Players[playerID];
 		if player:GetCivilizationType() == iCiv then
 			if player:GetTeam() == iTeam then 
-				if (iTech == GameInfoTypes["TECH_GUILDS"]) then 
+				if (iTech == GameInfoTypes["TECH_CHIVALRY"]) then 
 				local pCity = player:GetCapitalCity();
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_3"], 1);
 				end
