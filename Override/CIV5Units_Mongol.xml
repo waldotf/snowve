@@ -29986,7 +29986,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Nagara Jayasri
 			</Text>
 		</Replace>
-		<Repalce Tag="TXT_KEY_CITY_NAME_VYADHAPURA">
+		<Replace Tag="TXT_KEY_CITY_NAME_VYADHAPURA">
 			<Text> 
 				Vyadhapura
 			</Text>
