@@ -127,7 +127,7 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		local player = Players[playerID];
 		if player:GetCivilizationType() == iCiv then
 			if player:GetTeam() == iTeam then 
-				if (iTech == GameInfoTypes["TECH_CIVIL_SERVICE"]) then 
+				if (iTech == GameInfoTypes["TECH_CHIVALRY"]) then 
 				local pCity = player:GetCapitalCity();
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_3"], 1);
 				end
@@ -297,8 +297,6 @@ function JFD_TombProduction(playerID)
 	end
 end
 
-
-
 if bIsActive then
 
 GameEvents.TeamSetHasTech.Add(function(iPlayer)
@@ -322,6 +320,29 @@ end);
 
 GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
 GameEvents.UnitSetXY.Add(ZabonahDiscovery)
+end
+
+---- Portogual UB
+
+local iCiv = GameInfoTypes["CIVILIZATION_PORTUGAL"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function PortoIndiaGold(playerID)
+	local player = Players[playerID]
+	print('working portugal trait')
+	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_PORTUGAL"] and player:IsAlive() then
+		for city in player:Cities() do
+			if city and city:IsHasBuilding(GameInfoTypes["BUILDING_PORTO_INDIA"]) then
+				local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"])
+				print('adding porto trait building number', numBuildings)
+				city:SetNumRealBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"], numBuildings + 1) 
+			end
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.PlayerDoTurn.Add(PortoIndiaGold)
 end
 
 --- Moors ua
@@ -1062,7 +1083,7 @@ local buildingTraitAksumID = GameInfoTypes["BUILDING_AKSUM_TRAIT"]
 function AksumTrait(playerID)
 	print("working: aksum 2")
 	local player = Players[playerID]
-    if player:IsEverAlive() and player:GetCivilizationType() == civilissationID then 
+    if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AKSUM"] then 
 		for city in player:Cities() do
 			city:SetNumRealBuilding(buildingTraitAksumID, math.min(GetTradeRoutesNumberAksum(player, city), 1)) -- it does!
 		end
@@ -1071,6 +1092,25 @@ end
 
 if bIsActive then
 	GameEvents.PlayerDoTurn.Add(AksumTrait)
+end
+
+-- Byz UA 
+local iCiv = GameInfoTypes["CIVILIZATION_BYZANTIUM"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function ByzantiumGreatPeopleTrait(playerID)
+	local player = Players[playerID]
+	local civ = player:GetCivilizationType()
+	print("working byzantium trait")
+	if civ == GameInfoTypes["CIVILIZATION_BYZANTIUM"] then 
+		local pCity = player:GetCapitalCity();	
+		local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"])
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], numBuildings + 1)
+	end
+end
+
+if bIsActive then
+	GameEvents.GreatPersonExpended.Add(ByzantiumGreatPeopleTrait)
 end
 
 -- Kilwa UA 

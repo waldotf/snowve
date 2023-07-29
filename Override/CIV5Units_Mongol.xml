@@ -15494,6 +15494,16 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Gain 2 additional trade route slots and +25% [ICON_GOLD] Gold in the city in which it is built. Trade routes other players make to a city with the Grand Canal will generate an extra 4 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 2 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PORTO_INDIA"> 
+			<Text>
+				Mercado do Bolhão[COLOR_CULTURE_STORED]*[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PORTO_INDIA_HELP"> 
+			<Text>
+				[COLOR_CULTURE_STORED]* Unique National Wonder.[ENDCOLOR][NEWLINE][NEWLINE]Does not require markets. Gain 1 additional trade route slots and +25% [ICON_GOLD] Gold in the city in which it is built. The Mercado do Bolhão will generate an additional 1 [ICON_GOLD] gold in the city each turn after being constructed.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDSTAND"> 
 			<Text>
 				Grandstand
@@ -41064,12 +41074,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FEITORIA_HELP"> 
 			<Text>
-				A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource.  It provides to you one copy of each Luxury Resource type that City-State has connected, regardless of your status with that City-State, but that copy cannot be traded.  It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+				The Feitoria - Portuguese for "factory" - were trading posts established in foreign territories during the Middle Ages. A feitoria served simultaneously as marketplace, warehouse, settlement, and staging point for exploration. Often established with a grant from the Portuguese crown, these private enterprises repaid their debt through the buying and selling of goods on behalf of the crown and through collecting taxes on trade that passed through their gates. During the 15th and 16th centuries, a chain of over 50 feitoria were built along the coasts of west and east Africa, India, Malaya, China and Japan. The feitoria allowed Portugal to dominate the Atlantic and Indian Ocean trade routes for three centuries.[NEWLINE][NEWLINE]A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource.  It provides one copy of each Luxury Resource type that the City-State has connected, regardless of your status with that City-State, but that copy cannot be traded.  It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FEITORIA_TEXT"> 
 			<Text>
-				The Feitoria - Portuguese for "factory" - were trading posts established in foreign territories during the Middle Ages. A feitoria served simultaneously as marketplace, warehouse, settlement, and staging point for exploration. Often established with a grant from the Portuguese crown, these private enterprises repaid their debt through the buying and selling of goods on behalf of the crown and through collecting taxes on trade that passed through their gates. During the 15th and 16th centuries, a chain of over 50 feitoria were built along the coasts of west and east Africa, India, Malaya, China and Japan. The feitoria allowed Portugal to dominate the Atlantic and Indian Ocean trade routes for three centuries.[NEWLINE][NEWLINE]A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource.  It provides one copy of each Luxury Resource type that the City-State has connected, regardless of your status with that City-State, but that copy cannot be traded.  It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+				The Entrepot can be built along river networks and the coast. They can be built on any tile, but not adjacent, and will improve both strategic and luxeries. The improvement will add +1 [ICON_PRODUCTION] hammer along with the normal yields for improving the resource under it. It will receive +1 [ICON_GOLD] gold at Physics and +1 [ICON_CULTURE] culture at Civil Service.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FISHINGBOATS"> 
@@ -73451,7 +73461,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_FEITORIA"> 
 			<Text>
-				Feitoria
+				Entrepot
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_FISHING_BOATS"> 
@@ -112496,7 +112506,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Caer, Kasbah, and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
@@ -133690,7 +133700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF"> 
 			<Text>
-				Choose one more Belief than normal when you found a Religion.
+				Gain +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] per turn for every great person expended.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT"> 
@@ -134135,7 +134145,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH"> 
 			<Text>
-				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Civil Service.
+				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith and +2 [ICON_CULTURE] Culture at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Guilds.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT"> 
@@ -137315,6 +137325,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_MISSIONARY_STRATEGY"> 
 			<Text>
 				Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion. Once adjacent to a city they can spread their religion to it (expending the Missionary after the second use). If a Missionary enters another civilization without Open Borders, their Religious Strength is reduced each turn. Once their Religious Strength reaches zero, they are destroyed.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY"> 
+			<Text>
+				Apostles
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_CHEAP_MISSIONARY_STRATEGY"> 
+			<Text>
+				Like a normal missionary but half the cost, but less effective at converting citizens to the religion. Can be purchased with [ICON_PEACE] Faith in any city with a majority Religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MOBILE_SAM"> 
@@ -141761,7 +141781,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production in cities working any Specialist</Text>
+			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
@@ -142211,7 +142231,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE] +1 [ICON_FOOD] Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE] +1 [ICON_FOOD] Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, Entrepot, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
@@ -142475,12 +142495,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears. +1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Kasbah, Motte and Bailey and Great Person tile improvement.
+				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears. +1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Kasbah, Caer, Motte and Bailey, and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Kasbah, Entrepot, Caer, Motte and Bailey, and Chateau.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
