@@ -70,7 +70,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums, +4 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] Happiness from the Circus Maximus.</Text>
+			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 2 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -3664,7 +3664,7 @@
 			<Text>A powerful, Industrial Era Naval Melee Unit, the Defender is much stronger and resists ranged attacks better and has a combat bonus inside friendly lands. Ignores enemy Zone of Control when it starts its turn within 2 tiles of a friendly city. </Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_DEFENDER_TEXT">
-			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft & Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
+			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft and Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_DEFENDER">
 			<Text>Coast Guard</Text>
@@ -13054,7 +13054,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
 			<Text>
-				+2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
+				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DAWAHH"> 
@@ -13424,7 +13424,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
+				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -17705,11 +17705,8 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC"> 
 			<Text>
-				Walls of Babylon
+				Degencia
 			</Text>
-			<Plurality>
-				2
-			</Plurality>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_STRATEGY"> 
 			<Text>
@@ -18336,6 +18333,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILD_TERRACE_FARM"> 
 			<Text>
 				Construct a [LINK=IMPROVEMENT_TERRACE_FARM]Terrace Farm[\LINK]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_BOER_FARM">
+			<Text>
+				Construct a [LINK=IMPROVEMENT_BOER_FARM]Boer Farm[\LINK]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_TIPI"> 
@@ -29984,6 +29986,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Nagara Jayasri
 			</Text>
 		</Replace>
+		<Repalce Tag="TXT_KEY_CITY_NAME_VYADHAPURA">
+			<Text> 
+				Vyadhapura
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_NAGASAKI"> 
 			<Text>
 				Nagasaki
@@ -36915,22 +36922,37 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_HEADING"> 
 			<Text>
-				Walls of Babylon
+				The Degencia
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_DEGENCIA_DESC"> 
+			<Text>
+				The Degencia
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_INFO"> 
 			<Text>
-				The Walls of Babylon increase the damage output of all the city's ranged attacks and increase the city's defense.
+				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY"> 
 			<Text>
-				The Walls of Babylon are a Babylonian Unique Building, replacing the standard city Walls. The Walls of Babylon increases a city's Defense Strength by 6 and Hit Points by 100 (both significantly more than standard Walls).
+				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_TEXT"> 
 			<Text>
-				Originally included on Antipater's list of the Seven Ancient Wonders of the World, the Walls of Babylon encapsulated the city and protected it from harm, circling the city on all sides and even spanning the Euphrates River (which ran through the center of the city).  The outer walls ran 10 miles in length, measured 25 ft thick, and were said to tower 320 ft over the city. Smaller walls ringed the city behind this primary one, assuring an extra line of defense if the first ever fell.  Some 250 towers dotted the length of the walls, providing excellent look-out points and combat stations for the skilled Babylonian archers.  The walls were impenetrable by any technology available to sieges at the time, large metal gates were installed at the river's ends, (preventing any underwater intruders), and eight massive gates were constructed to contain any foot traffic (the most famous being the Ishtar Gate).  These walls effectively protected the city for almost one hundred years.[NEWLINE][NEWLINE]It wasn't until 539 BC that a way around the wall's defenses was devised; Cyrus the Great unleashed a plan which diverted the Euphrates further upstream, lowering the water level so that anyone could walk through it.  His army snuck under the river's metal gates under the cover of darkness and took the city from within. While capable of stopping any direct means of assault, the walls couldn't stop one man's determined ingenuity.[NEWLINE][NEWLINE]Much of the ancient walls still stand, a testament to their strength.  In 1983, Saddam Hussein began a reconstruction project at the site of the ancient city, including restoration of the walls and a recreation of the Ishtar Gate.  The project has since been put on hold, but Iraq hopes to continue further restoration of the walls and once again make Babylon a place of wonder.
+				The degencia attempts to bring the skirmish experience to wve.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DEGENCIA_INFO"> 
+			<Text>
+				The degencia attempts to bring the glory of skirmish experience to wve.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DEGENCIA_TEXT"> 
+			<Text>
+				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BARBARIANS_HEADING"> 
@@ -41468,6 +41490,16 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
 			<Text>
 				Terrace Farming developed in mountainous areas simultaneously around the world, including Bali, the Philippines, China and Peru.  These skinny, stepped fields are cut into hill and mountain sides, preventing the run off of irrigation water and providing space for arable land, usually where none previously was possible. The Incas in particular were masters of terrace farming, and erected large, drystone walls to hold their terraces in place.  After building the terrace's shape, the Incas then constructed systems of canals and aqueducts to provide the terraces with constant water, increasing the land's fertility.  The ancient Incan's terracing techniques were so successful that modern Peruvian farmers still employ them in their farms today.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_HELP"> 
+			<Text>
+				The Boer farm can be built anywhere, at any time, for any reason, unless the game says you can't. It provides +2 [ICON_FOOD] Food on non-freshwater tiles, and +1 [ICON_FOOD] Food on freshwater tiles, then recieves the yield improvements of a farm. +1 [ICON_CULTURE] Culture at Fertilizer.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_TEXT"> 
+			<Text>
+				The word "Boer" actually means "Farmer"! I don't know anything else about the Boers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_HELP"> 
@@ -73543,6 +73575,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Terrace Farm
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_BOER_FARM">
+			<Text>
+				Boer Farm
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_TIBET"> 
 			<Text>
 				Monastery
@@ -105296,7 +105333,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_TRAIT_GREAT_ANDEAN_ROAD"> 
 			<Text>
-				Units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
+				Non-military units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_TRAIT_GREAT_ANDEAN_ROAD_SHORT"> 
@@ -133421,6 +133458,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				A group of Horses has appeared!
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_COW_RESOURCE_FOUND">
+			<Text>
+				A group of Cows has appeared!
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 
 			<Text>
 				Baltic Mythology
@@ -133648,7 +133690,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF"> 
 			<Text>
-				Cities emanate 50% more pressure. Missionaries are half the price but half as strong.
+				Gain +2 [ICON_PEACE] Faith per turn for every great person expended. Missionaries are half the price but half as strong.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT"> 
@@ -133743,7 +133785,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
 			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Farms. +1 [ICON_CULTURE] Culture from Farms upon the discovery of Fertilizer.
+				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from Boer Farms upon the discovery of Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
@@ -133863,7 +133905,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS"> 
 			<Text>
-				Receive free [ICON_GREAT_SCIENTIST] Great Scientist when you discover Philosophy. Earn Great Scientists 25% faster.
+				Receive free [ICON_GREAT_PEOPLE] Great Patron when you discover Philosophy. Earn Great Scientists 25% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS_SHORT"> 
@@ -134093,7 +134135,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH"> 
 			<Text>
-				[ICON_HAPPINESS_4] Unhappiness from number of Cities increased by 100%, [ICON_HAPPINESS_4] Unhappiness from number of [ICON_CITIZEN] Citizens decreased by 25%
+				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Civil Service.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT"> 
@@ -141601,7 +141643,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA">
-			<Text>+6 [ICON_FOOD] Food and +18 [ICON_GOLD] Gold from the Grand Temple</Text>
+			<Text>+10 [ICON_FOOD] Food and +20 [ICON_GOLD] Gold from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA_SHORT">
@@ -141609,7 +141651,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_HAJJ" />
 		<Row Tag="TXT_KEY_BELIEF_HAJJ">
-			<Text>+6 [ICON_PRODUCTION] Production and +8 [ICON_CULTURE] Culture from the Grand Temple</Text>
+			<Text>+8 [ICON_PRODUCTION] Production and +10 [ICON_CULTURE] Culture from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_HAJJ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_HAJJ_SHORT">
@@ -141635,7 +141677,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR">
 			<Text>
-				+5 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
+				+4 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR_SHORT">
@@ -141643,7 +141685,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL">
-			<Text>+5 [ICON_HAPPINESS_1] Happiness from Palace.</Text>
+			<Text>+3 [ICON_HAPPINESS_1] Happiness from the Palace. +1 [ICON_HAPPINESS_1] Happiness from National Wonders</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_KOTEL_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
@@ -141656,7 +141698,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<!-- Reformation -->
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ">
-			<Text>+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -141695,7 +141737,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +1 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production Universities.</Text>
+			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -141729,7 +141771,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP">
-			<Text>+1 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities working any Specialist</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production in cities working any Specialist</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
@@ -142152,7 +142194,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Covenant</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT">
-			<Text>+1 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith from Luxury Resources</Text>
+			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
 			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
