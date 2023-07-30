@@ -1098,15 +1098,19 @@ end
 local iCiv = GameInfoTypes["CIVILIZATION_BYZANTIUM"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
-function ByzantiumGreatPeopleTrait(playerID, iUnit)
+function ByzantiumGreatPeopleTrait(playerID, unitID)
+	print("working byzantium trait")
+	local GeneralID = GameInfoTypes["UNIT_GREAT_GENERAL"]
 	local player = Players[playerID]
 	local civ = player:GetCivilizationType()
-	local GeneralID = GameInfoTypes["UNIT_GREAT_GENERAL"]
-	print("working byzantium trait")
-	if civ == GameInfoTypes["CIVILIZATION_BYZANTIUM"] and unitID != GeneralID then 
-		local pCity = player:GetCapitalCity();	
-		local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"])
-		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], numBuildings + 1)
+	local isGeneral = (unitID == GeneralID)
+	if civ == GameInfoTypes["CIVILIZATION_BYZANTIUM"] then
+		if not isGeneral then
+			print("Adding byz trait")
+			local pCity = player:GetCapitalCity();	
+			local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"])
+			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], numBuildings + 1)
+		end
 	end
 end
 

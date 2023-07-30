@@ -134145,7 +134145,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH"> 
 			<Text>
-				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith and +2 [ICON_CULTURE] Culture at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Guilds.
+				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_FAITH] Faith and +2 [ICON_CULTURE] Culture at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Chivalry.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT"> 
