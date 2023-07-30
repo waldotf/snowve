@@ -101180,7 +101180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Commerce allows you to build Markets, Banks, Caravansaries, Mints and Stock Exchanges with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from every Customs House. Additionally, East India receives +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +4 [ICON_HAPPINESS_1] Happiness. It also allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.[NEWLINE][NEWLINE]Maintenance paid on Buildings reduced by 25%.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Commerce allows you to build Markets, Banks, Caravansaries, Mints and Stock Exchanges with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you +1 [ICON_GOLD] Gold from Trading Posts as well as Maintenance paid on Buildings reduced by 25%. It also allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EUROPEAN"> 
@@ -101200,7 +101200,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives +1 [ICON_CULTURE] Culture from Mines. Receive a free Conquistador and allows you to train Conquistadors. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, [ICON_GOLDEN_AGE] Golden Ages last 50% longer. Receive a [ICON_GREAT_ARTIST] Great Artist. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives a free Conquistador and allows you to train Conquistadors. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, [ICON_GOLDEN_AGE] Golden Ages last 50% longer. Receive a [ICON_GREAT_ARTIST] Great Artist. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -101230,7 +101230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives 1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives 1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. +10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101355,7 +101355,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1 [ICON_CULTURE] Culture from Markets, Caravansaries, Breweries, and Mints.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1 [ICON_CULTURE] Culture from Markets, Caravansaries, Breweries, and Mints. +1 [ICON_HAPPINESS_1] Happiness from Markets.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_TEXT"> 
@@ -101645,7 +101645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+5% [ICON_STRENGTH] Combat Strength for all Units and military units gain 50% more Experience from combat. Gain an additional +5% [ICON_STRENGTH] Combat Strength while in foreign territory for all military units. +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from garrisoned units. +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Courthouses and built half the usual time.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+5% [ICON_STRENGTH] Combat Strength for all Units and military units gain 50% more Experience from combat. Gain an additional +5% [ICON_STRENGTH] Combat Strength while in foreign territory for all military units. +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Courthouses and built half the usual time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -101995,7 +101995,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+25% [ICON_RESEARCH] Science from National College and Oxford University. +4 [ICON_CULTURE] Culture from National college and Oxford University. Build Oxford University in half the usual time. A building with 2 [ICON_CITIZEN] Scientists slots appears in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+25% [ICON_RESEARCH] Science from National College and Oxford University. +4 [ICON_CULTURE] Culture from National college and Oxford University. Build Oxford University in half the usual time. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_TEXT"> 
@@ -102130,7 +102130,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]10% discount on all purchases of religious units and buildings with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and Temples. Receive a free [ICON_WORKER] Worker. [NEWLINE][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Holy Sites.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]15% discount on all purchases of religious units and buildings with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and Temples. Receive a free [ICON_WORKER] Worker. [NEWLINE][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Holy Sites.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -102255,7 +102255,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]A free Settler appears near the [ICON_CAPITAL] Capital. +25% [ICON_PRODUCTION] Production towards Barracks. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
+				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Settlers in the [ICON_CAPITAL] Capital. +25% [ICON_PRODUCTION] Production towards Barracks. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CULTURE] Culture and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102325,7 +102325,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith from Aqueducts and Workshops. Allows for the purchase of [COLOR_POSITIVE_TEXT]Missions[ENDCOLOR] with [ICON_PEACE] Faith in cities with a [ICON_RELIGION] Religion for 100 [ICON_PEACE] Faith.
+				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE]10% discount on all purchases of religious units and buildings with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]. +1 [ICON_PEACE] Faith from Aqueducts and Workshops. Allows for the purchase of [COLOR_POSITIVE_TEXT]Missions[ENDCOLOR] with [ICON_PEACE] Faith in cities with a [ICON_RELIGION] Religion for 100 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -102335,7 +102335,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from Unique Luxuries. 
+				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture from Workshops and Aqueducts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -132274,7 +132274,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Caravansaries. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges
+				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE_SHORT">
