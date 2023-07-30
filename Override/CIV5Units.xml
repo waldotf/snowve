@@ -338245,15 +338245,15 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_HELP</Help>
 			<Combat>22</Combat>
-			<RangedCombat>30</RangedCombat>
-			<Cost>280</Cost>
+			<RangedCombat>28</RangedCombat>
+			<Cost>270</Cost>
 			<FaithCost>450</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>2</Range>
+			<Range>1</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_GATLINGGUN</Class>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>

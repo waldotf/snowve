@@ -7308,10 +7308,10 @@
 			<Text>Vanator</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_HELP">
-			<Text>Unique Romanian Gatling Gun. Has a higher [ICON_STRENGTH] Combat strength, is cheaper and has 1 additional range.</Text>
+			<Text>Unique Romanian Gatling Gun. Has a lower [ICON_STRENGTH] Combat strength, but is cheaper and has 1 additional range.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_STRATEGY">
-			<Text>Unique Romanian Gatling Gun. Has a higher [ICON_STRENGTH] Combat strength, is cheaper and has 1 additional range..</Text>
+			<Text>Unique Romanian Gatling Gun. Has a lower [ICON_STRENGTH] Combat strength, but is cheaper and has 1 additional range..</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_PEDIA">
 			<Text>During the Russo-Turkish War, Romania was caught in the middle of these two superpowers, desperate to declare its independence. An ally of Russia, Romania was able to supply troops to fight for their side, and played a significant role in getting the Ottomans out of the Balkans. In general, the Romanian divisions tended to fight around the Danube River, protecting the Romanian heartland. They would often fight with Russian or Bulgarian troops, and their victories are immortalised in art to this day, in places such as Grivita and Plevna.</Text>
