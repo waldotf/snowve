@@ -115414,11 +115414,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
 			<UnitType>UNIT_AUSTRIAN_HUSSAR</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_BYZANTIUM</CivilizationType>
 			<UnitClassType>UNITCLASS_MISSIONARY</UnitClassType>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType>
 			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
@@ -267462,11 +267462,11 @@ Fruitstrike
 			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_PRIVATEER</UnitType>
 			<SelectionSound>AS2D_SELECT_FRIGATE</SelectionSound>
@@ -310384,10 +310384,10 @@ Fruitstrike
 			<UnitType>UNIT_MISSIONARY</UnitType>
 			<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_COMPOSITE_BOWMAN</UnitType>
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
@@ -314687,11 +314687,11 @@ Fruitstrike
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>10</Flavor>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_INQUISITOR</UnitType>
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -316081,18 +316081,18 @@ Fruitstrike
 			<UnitType>UNIT_MISSIONARY</UnitType>
 			<PromotionType>PROMOTION_UNWELCOME_EVANGELIST</PromotionType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<PromotionType>PROMOTION_RIVAL_TERRITORY</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
-		</Row>
+		</Row> 
 		<Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<PromotionType>PROMOTION_UNWELCOME_EVANGELIST</PromotionType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_COMPOSITE_BOWMAN</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
@@ -341441,7 +341441,7 @@ Fruitstrike
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 
-		<Row>
+		<!-- <Row>
 			<ID>250</ID>
 			<Type>UNIT_CHEAP_MISSIONARY</Type>
 			<Description>TXT_KEY_UNIT_CHEAP_MISSIONARY</Description>
@@ -341528,7 +341528,7 @@ Fruitstrike
 			<PortraitIndex>20</PortraitIndex>
 			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 
 	</Units>
 
@@ -347888,10 +347888,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
 			<UnitType>UNIT_MISSIONARY</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
-		</Row>
+		</Row> -->
 		<Row>
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
 			<UnitType>UNIT_INQUISITOR</UnitType>
