@@ -346071,7 +346071,7 @@ Fruitstrike
 
 	<Belief_TerrainYieldChanges>
 		<Update>
-			<Set Yield="2" />
+			<Set Yield="1" />
 			<Where BeliefType="BELIEF_DESERT_FOLKLORE" />
 		</Update>
 	</Belief_TerrainYieldChanges>
@@ -346081,6 +346081,12 @@ Fruitstrike
 			<BeliefType>BELIEF_SACRED_PATH</BeliefType>
 			<FeatureType>FEATURE_FOREST</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DESERT_FOLKLORE</BeliefType>
+			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Belief_FeatureYieldChanges>

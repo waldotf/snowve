@@ -13094,7 +13094,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE_NWS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Desert tiles
+				+1 [ICON_PEACE] Faith from Desert tiles, +1 [ICON_PEACE] Faith from Flood Plains
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE_SHORT"> 
