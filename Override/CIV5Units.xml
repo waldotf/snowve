@@ -115414,11 +115414,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
 			<UnitType>UNIT_AUSTRIAN_HUSSAR</UnitType>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_BYZANTIUM</CivilizationType>
-			<UnitClassType>UNITCLASS_MISSIONARY</UnitClassType>
-			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
-		</Row> -->
+			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
+			<UnitType>UNIT_BYZANTINE_CATAPHRACT</UnitType>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType>
 			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
@@ -329782,8 +329782,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_BYZANTINE_CATAPHRACT</Help>
 			<Combat>15</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>75</Cost>
-			<FaithCost>150</FaithCost>
+			<Cost>60</Cost>
+			<FaithCost>120</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
@@ -329831,10 +329831,10 @@ Fruitstrike
 			<HurryMultiplier>0</HurryMultiplier>
 			<BaseGold>0</BaseGold>
 			<NumGoldPerEra>0</NumGoldPerEra>
-			<SpreadReligion>false</SpreadReligion>
+			<SpreadReligion>true</SpreadReligion>
 			<RemoveHeresy>false</RemoveHeresy>
-			<ReligionSpreads>0</ReligionSpreads>
-			<ReligiousStrength>0</ReligiousStrength>
+			<ReligionSpreads>2</ReligionSpreads>
+			<ReligiousStrength>1000</ReligiousStrength>
 			<FoundReligion>false</FoundReligion>
 			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
 			<ProhibitsSpread>false</ProhibitsSpread>

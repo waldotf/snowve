@@ -136261,7 +136261,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BYZANTINE_CATAPHRACT"> 
 			<Text>
-				Fast and powerful early game Mounted Unit. Only the Byzantines may build it. This Unit is slower but has a higher [ICON_STRENGTH] Combat Strength, defends better, and attacks cities more effectively than the Horseman which it replaces.
+				This horseman acts as a missionary and can spread religion to friendly cities. Slightly cheaper to produce.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BYZANTINE_DROMON"> 
