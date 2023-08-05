@@ -134145,8 +134145,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH"> 
 			<Text>
-				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Chivalry. Starting from the top right tile in the first ring of the city and proceeding counterclockwise, the first non-resource tile in your borders will then be a [ICON_RES_COW] Cattle tile.
-			</Text>
+				-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle tiles. These tiles recieve an additional +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture at Theology. Spawn a [ICON_RES_COW] Cattle tile in each city at Chivalry.
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POPULATION_GROWTH_SHORT"> 
 			<Text>
@@ -141732,7 +141731,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES" />
 		<Row Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
-			<Text>+1 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
+			<Text>+1 [ICON_FOOD] Food and +20% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
