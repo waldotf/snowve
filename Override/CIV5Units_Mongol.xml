@@ -11439,7 +11439,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.7.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13094,7 +13094,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE_NWS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Desert tiles
+				+1 [ICON_PEACE] Faith from Desert tiles, +1 [ICON_PEACE] Faith from Flood Plains
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE_SHORT"> 
@@ -66093,7 +66093,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.7.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100748,7 +100748,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.6.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.7.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -136260,7 +136260,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BYZANTINE_CATAPHRACT"> 
 			<Text>
-				Fast and powerful early game Mounted Unit. Only the Byzantines may build it. This Unit is slower but has a higher [ICON_STRENGTH] Combat Strength, defends better, and attacks cities more effectively than the Horseman which it replaces.
+				This horseman acts as a missionary and can spread religion to friendly cities. Slightly cheaper to produce.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BYZANTINE_DROMON"> 
@@ -139410,7 +139410,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ALHAMBRA_HELP"> 
 			<Text>
-				All newly-trained non-air Units in this City receive the [COLOR_POSITIVE_TEXT]Drill I[ENDCOLOR] Promotion, improving [ICON_STRENGTH] combat strength when fighting in [COLOR_POSITIVE_TEXT]ROUGH[ENDCOLOR] Terrain. Provides a free Castle in the city in which it is built. Boosts city [ICON_CULTURE] Culture output by 20%.
+				All newly-trained non-air Units in this City receive the [COLOR_POSITIVE_TEXT]Drill I[ENDCOLOR] Promotion, improving [ICON_STRENGTH] combat strength when fighting in [COLOR_POSITIVE_TEXT]ROUGH[ENDCOLOR] Terrain. Provides a free Castle in the city in which it is built. Boosts city [ICON_CULTURE] Culture output by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ALHAMBRA_QUOTE"> 
@@ -139490,7 +139490,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BROADWAY_HELP"> 
 			<Text>
-				1 free Great Musician appears near the City where the Wonder was built. Contains 3 slots for Great Works of Music.
+				3 free Great Musicians appear near the City where the Wonder was built. Contains 3 slots for Great Works of Music.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CHICHENITZA_DESC"> 
@@ -139770,7 +139770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_HELP"> 
 			<Text>
-				Requires Order. Yields 3 [ICON_PRODUCTION] and 1 [ICON_HAPPINESS_1] Happiness to every Monument. +50% [ICON_PRODUCTION] Production when building Armor Units in this city.
+				Requires Order. Gives 3 [ICON_PRODUCTION] Production and 1 [ICON_HAPPINESS_1] Happiness to every Monument. +50% [ICON_PRODUCTION] Production when building Armor Units in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_KREMLIN_QUOTE"> 
@@ -140680,7 +140680,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_HELP"> 
 			<Text>
-				All units gain +15% [ICON_STRENGTH] combat strength when attacking cities. +10% [ICON_PRODUCTION] Production towards all military units in this city.
+				All units gain +15% [ICON_STRENGTH] combat strength when attacking cities. +15% [ICON_PRODUCTION] Production towards all military units in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_QUOTE"> 
@@ -141702,7 +141702,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION" />
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION">
-			<Text>+1 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from National and World Wonders.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>
 		</Row>
 		<!-- Reformation -->
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ" />
@@ -141913,7 +141913,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +2 [ICON_HAPPINESS_1] Happiness from the Palace.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE">
-			<Text>+1 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from National and World Wonders.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE_SHORT">
 			<Text>Divine Inspiration</Text>
