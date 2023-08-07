@@ -343395,7 +343395,7 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_ADMIRAL</BuildingClassType>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_SALATTS</BeliefType>
+			<BeliefType>BELIEF_SALATT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_WRITER</BuildingClassType>
 		</Row>
 	</Belief_BuildingClassFaithPurchase>
