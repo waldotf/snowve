@@ -41652,7 +41652,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_BROADWAY</BuildingType>
 			<UnitType>UNIT_MUSICIAN</UnitType>
-			<NumUnits>1</NumUnits>
+			<NumUnits>3</NumUnits>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
@@ -44423,7 +44423,7 @@ Fruitstrike
 			<BuildingType>BUILDING_INDIA_TRAIT_2</BuildingType>
 			<ResourceType>RESOURCE_COW</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 
 		<Row>
@@ -45456,77 +45456,77 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
-			<Modifier>10</Modifier>
+			<Modifier>15</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_QARA</BuildingType>
@@ -45848,7 +45848,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_BIG_BEN</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>4</Yield>
+			<Yield>12</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MACHU_PICHU</BuildingType>
@@ -46299,7 +46299,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CANDI</BuildingType>
@@ -46329,7 +46329,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_PARTHENON</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>4</Yield>
+			<Yield>8</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_RED_FORT</BuildingType>
@@ -61987,7 +61987,7 @@ Fruitstrike
 			<ConquestProb>100</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>20</CultureRateModifier>
+			<CultureRateModifier>25</CultureRateModifier>
 			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
@@ -85910,7 +85910,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
+			<Happiness>2</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -115414,11 +115414,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
 			<UnitType>UNIT_AUSTRIAN_HUSSAR</UnitType>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_BYZANTIUM</CivilizationType>
-			<UnitClassType>UNITCLASS_MISSIONARY</UnitClassType>
-			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
-		</Row> -->
+			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
+			<UnitType>UNIT_BYZANTINE_CATAPHRACT</UnitType>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType>
 			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
@@ -169468,6 +169468,18 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
 			<TechType>TECH_FERTILIZER</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -329770,8 +329782,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_BYZANTINE_CATAPHRACT</Help>
 			<Combat>15</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>75</Cost>
-			<FaithCost>150</FaithCost>
+			<Cost>60</Cost>
+			<FaithCost>120</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
@@ -329819,10 +329831,10 @@ Fruitstrike
 			<HurryMultiplier>0</HurryMultiplier>
 			<BaseGold>0</BaseGold>
 			<NumGoldPerEra>0</NumGoldPerEra>
-			<SpreadReligion>false</SpreadReligion>
+			<SpreadReligion>true</SpreadReligion>
 			<RemoveHeresy>false</RemoveHeresy>
-			<ReligionSpreads>0</ReligionSpreads>
-			<ReligiousStrength>0</ReligiousStrength>
+			<ReligionSpreads>2</ReligionSpreads>
+			<ReligiousStrength>1000</ReligiousStrength>
 			<FoundReligion>false</FoundReligion>
 			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
 			<ProhibitsSpread>false</ProhibitsSpread>
@@ -338245,15 +338257,15 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_HELP</Help>
 			<Combat>22</Combat>
-			<RangedCombat>30</RangedCombat>
-			<Cost>280</Cost>
+			<RangedCombat>28</RangedCombat>
+			<Cost>270</Cost>
 			<FaithCost>450</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>2</Range>
+			<Range>1</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_GATLINGGUN</Class>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
@@ -343383,7 +343395,7 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_ADMIRAL</BuildingClassType>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_SALATTS</BeliefType>
+			<BeliefType>BELIEF_SALATT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_WRITER</BuildingClassType>
 		</Row>
 	</Belief_BuildingClassFaithPurchase>
@@ -344930,143 +344942,143 @@ Fruitstrike
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- East India Company -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- Grand Temple -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- Hermitage -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- Heroic Epic -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- Ironworks -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- National College -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- National Epic -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- National Intelligence Agency -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- National Visitor Center -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- Oxford University -->
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<!-- ALAMR -->
 		<Row>
@@ -345122,12 +345134,12 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>3</Yield>
 		</Row>
 	</Belief_YieldChangeWorldWonder>
 	<Belief_HolyCityYieldChanges>
@@ -346071,7 +346083,7 @@ Fruitstrike
 
 	<Belief_TerrainYieldChanges>
 		<Update>
-			<Set Yield="2" />
+			<Set Yield="1" />
 			<Where BeliefType="BELIEF_DESERT_FOLKLORE" />
 		</Update>
 	</Belief_TerrainYieldChanges>
@@ -346081,6 +346093,12 @@ Fruitstrike
 			<BeliefType>BELIEF_SACRED_PATH</BeliefType>
 			<FeatureType>FEATURE_FOREST</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DESERT_FOLKLORE</BeliefType>
+			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Belief_FeatureYieldChanges>
@@ -351240,10 +351258,6 @@ Fruitstrike
 		</Row>
 	</Civilization_BuildingClassOverrides>
 	<Buildings>
-		<Update>
-			<Where Type="BUILDING_NOTRE_DAME" />
-			<Set UnmoddedHappiness="8" />
-		</Update>
 		<Update>
 			<Where Type="BUILDING_CHICHEN_ITZA" />
 			<Set Happiness="2" />
