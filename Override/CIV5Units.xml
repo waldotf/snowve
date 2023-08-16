@@ -147875,8 +147875,8 @@ Fruitstrike
 		<Row>
 			<ID>43</ID>
 			<Type>GAMEOPTION_ALLOW_SAMETURN_BELIEFS</Type>
-			<Description>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR</Description>
-			<Help>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP</Help>
+			<Description>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN</Description>
+			<Help>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP</Help>
 			<Default>0</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>

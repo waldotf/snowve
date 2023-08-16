@@ -3976,14 +3976,22 @@
 			<Text>Naval Targeting III</Text>
 		</Row>
 	<!-- New options -->
-	<!-- v26 -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR">
 			<Text>[COLOR_CYAN]Fast Hand[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
 			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE][NEWLINE]With this option enabled, given the turns are simultaneous and the turn timer is active, Units may no longer paradrop and Airplanes may no longer be set to intercept during the second half of the Turn Timer (planes still intercept enemy aircraft if set before).</Text>
 		</Row>
+	
+		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN">
+			<Text>[ICON_RELIGION] Allow Same Turn Religion</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP">
+			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn.</Text>
+		</Row>
 	<!-- --> 
+
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
 			<Text>AI Ignores Aggressive Settling</Text>
 		</Row>
