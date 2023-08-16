@@ -147872,6 +147872,16 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>43</ID>
+			<Type>GAMEOPTION_ALLOW_SAMETURN_BELIEFS</Type>
+			<Description>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR</Description>
+			<Help>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP</Help>
+			<Default>0</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">
