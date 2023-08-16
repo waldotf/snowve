@@ -46329,7 +46329,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_PARTHENON</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>8</Yield>
+			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_RED_FORT</BuildingType>
