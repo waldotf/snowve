@@ -533,6 +533,9 @@ public:
 	// Serialization
 	void Read(FDataStream& kStream);
 	void Write(FDataStream& kStream) const;
+#ifdef ALLOW_SAMETURN_BELIEFS
+	int* m_paiBeliefAdoptionTurn;
+#endif
 
 private:
 	// Cached data about this religion's beliefs
