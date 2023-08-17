@@ -147878,9 +147878,9 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN</Description>
 			<Help>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP</Help>
 			<Default>0</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer>
 		</Row>
 	</GameOptions>
 
