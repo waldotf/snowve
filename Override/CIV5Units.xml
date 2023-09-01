@@ -266684,6 +266684,17 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_BYZANTINE_DROMON</DefaultUnit>
 		</Row>
+
+		<Row>
+			<ID>107</ID>
+			<Type>UNITCLASS_PATRO_MUSICIAN</Type>
+			<Description>TXT_KEY_UNIT_GREAT_MUSICIAN</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_PATRO_MUSICIAN</DefaultUnit>
+		</Row>
 	</UnitClasses>
 
 	<Table name="UnitCombatInfos">
@@ -311185,6 +311196,10 @@ Fruitstrike
 			<BuildType>BUILD_CONCERT</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_PATRO_MUSICIAN</UnitType>
+			<BuildType>BUILD_CONCERT</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_MERCHANT</UnitType>
 			<BuildType>BUILD_CUSTOMS_HOUSE</BuildType>
 		</Row>
@@ -340435,7 +340450,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_DYNAMITE</PrereqTech>
+			<PrereqTech>TECH_RAILROAD</PrereqTech>
 			<ObsoleteTech>TECH_COMBINED_ARMS</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_ANTI_TANK_GUN</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
@@ -341551,7 +341566,93 @@ Fruitstrike
 			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row> -->
-
+		<Row>
+			<ID>251</ID>
+			<Type>UNIT_PATRO_MUSICIAN</Type>
+			<Description>TXT_KEY_UNIT_GREAT_MUSICIAN</Description>
+			<Civilopedia>TXT_KEY_CIV5_GREATMUSICIANS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GREAT_MUSICIAN_STRATEGY</Strategy>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_PATRO_MUSICIAN</Class>
+			<Special>SPECIALUNIT_PEOPLE</Special>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_MUSICIAN</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>10</OneShotTourism>
+			<OneShotTourismPercentOthers>20</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>1</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_GREAT_MUSICIAN</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>GREAT_PERSON</MoveRate>
+			<UnitFlagIconOffset>7</UnitFlagIconOffset>
+			<PortraitIndex>7</PortraitIndex>
+			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
 	</Units>
 
 	<Table name="Victories">
@@ -351062,7 +351163,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
-			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
+			<UnitClassType>UNITCLASS_PATRO_MUSICIAN</UnitClassType>
 			<Count>1</Count>
 		</Row>
 		<Row>
@@ -351092,7 +351193,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CONSULATES</PolicyType>
-			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
+			<UnitClassType>UNITCLASS_PATRO_MUSICIAN</UnitClassType>
 			<Count>1</Count>
 		</Row>
 		<Row>

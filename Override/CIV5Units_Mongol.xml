@@ -2448,7 +2448,7 @@
 			<Text>Colorado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LEU_COLORADO_HELP">
-			<Text>Unique unit for Bolivia. Available earlier and much weaker against armored units than the Anti-Tank Rifle that it replaces, but has a significant higher base [ICON_STRENGTH] Combat Strength. +2 [ICON_STRENGTH] Combat Strength for every 5 excess [ICON_HAPPINESS_1] Happiness in the Empire.</Text>
+			<Text>Unique unit for Bolivia. Weaker against armored units than the Anti-Tank Rifle that it replaces, but has a significantly higher base [ICON_STRENGTH] Combat Strength. +2 [ICON_STRENGTH] Combat Strength for every 5 excess [ICON_HAPPINESS_1] Happiness in the Empire.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LEU_COLORADO_STRATEGY">
 			<Text>Unique unit for Bolivia. Much weaker against armored units than the Anti-Tank Rifle (100% versus 200%) that it replaces, but has a significant higher base [ICON_STRENGTH] Combat Strength of 38. +2 [ICON_STRENGTH] Combat Strength for every 5 excess [ICON_HAPPINESS_1] Happiness in the Empire.</Text>
