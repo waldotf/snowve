@@ -37975,12 +37975,12 @@ Fruitstrike
 			<BuildingType>BUILDING_ALCAZABA</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
 		</Row>
-		<!--
+		
 		<Row> 
 			<BuildingType>BUILDING_MUGHAL_FORT</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
 		</Row>
-		-->
+		
 		<Row>
 			<BuildingType>BUILDING_MILITARY_BASE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
@@ -216665,7 +216665,7 @@ Fruitstrike
 			<NumExtraBuilders>0</NumExtraBuilders>
 			<PlotGoldCostMod>0</PlotGoldCostMod>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier>
+			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
@@ -217148,7 +217148,7 @@ Fruitstrike
 			<NumExtraBuilders>0</NumExtraBuilders>
 			<PlotGoldCostMod>0</PlotGoldCostMod>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
+			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
