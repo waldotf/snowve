@@ -44514,7 +44514,7 @@ Nebuchadnezzar II died in Babylon in 562 BC. He is remembered as a successful mi
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_POLICY_REFORMATION_HEADING"> 
 			<Text>
-				Reformation
+				Millennialism
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_POLICY_REPRESENTATION_HEADING"> 
@@ -113259,12 +113259,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION"> 
 			<Text>
-				Reformation
+				Millennialism
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE]If you founded a religion, gain a bonus Reformation belief. +15% [ICON_CULTURE] Border Growth from Culture.
+				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE]+15% [ICON_CULTURE] Border Growth from Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 
@@ -141980,7 +141980,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR]
 				[NEWLINE]+1 [ICON_FOOD] Food and [NEWLINE]+1 [ICON_PRODUCTION] Production from Temples.
-				[NEWLINE]+3 [ICON_FOOD] Food from the Palace and [NEWLINE]+6 [ICON_PRODUCTION] Production from the Grand Temple. If you founded a religion, gain a bonus Reformation belief.
+				[NEWLINE]+3 [ICON_FOOD] Food from the Palace and [NEWLINE]+6 [ICON_PRODUCTION] Production from the Grand Temple. Build Grand Temple twice as fast.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP">

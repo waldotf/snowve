@@ -2611,6 +2611,29 @@ function Piety_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Piety_OnPolicyAdopted);
 
+function GrandTempleDummyPolicy(playerId, cityId, buildingId)
+	local player = Players[playerId];
+	local currentBuildingClass = GameInfo.Buildings[buildingId].BuildingClass
+	local grandTempleClass = GameInfoTypes["BUILDINGCLASS_GRAND_TEMPLE"]
+	local buildingClass = GameInfo.BuildingClasses[currentBuildingClass]
+	print("Grand temple policy check")
+	print(currentBuildingClass)
+	print(grandTempleClass)
+	if currentBuildingClass == "BUILDINGCLASS_GRAND_TEMPLE" then
+		print('Grand Temple Constructed, adding reformation policy')
+
+		if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_REFORMATION"]) then
+			player:SetNumFreePolicies(1)
+			player:SetNumFreePolicies(0)
+			player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_REFORMATION"], true)
+		end 
+	end
+end
+GameEvents.CityConstructed.Add(GrandTempleDummyPolicy)
+local grandTempleClass = GameInfoTypes["BUILDINGCLASS_GRAND_TEMPLE"]
+print("Grand temple policy check")
+print(grandTempleClass)
+
 
 -- HonorChanges
 -- Author: Cirra
