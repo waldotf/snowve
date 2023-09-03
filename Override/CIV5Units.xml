@@ -316,7 +316,12 @@ Fruitstrike
 			<CostModifier>-10</CostModifier>
 		</Row>
 
-
+		<Row>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+			<RequiredEra>ERA_INDUSTRIAL</RequiredEra>
+			<CostModifier>-10</CostModifier>
+		</Row>
 	</Resource_UnitCombatProductionCostModifiersLocal>
 
 	<Table name="Resource_BuildingProductionCostModifiersLocal">
@@ -45459,6 +45464,11 @@ Fruitstrike
 			<Modifier>25</Modifier>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_ZIMBABWE_TRAIT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<Modifier>15</Modifier>
@@ -45531,6 +45541,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
+			<Modifier>15</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
 			<Modifier>15</Modifier>
 		</Row>
 		<Row>
@@ -226210,7 +226225,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>66</ID>
 			<Type>POLICY_VOLUNTEER_ARMY</Type>
 			<Description>TXT_KEY_POLICY_VOLUNTEER_ARMY</Description>
@@ -226370,7 +226385,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>67</ID>
 			<Type>POLICY_COVERT_ACTION</Type>
@@ -228788,10 +228803,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>82</ID>
-			<Type>POLICY_NATURE_TRANSFORMATION</Type>
-			<Description>TXT_KEY_POLICY_NATURE_TRANSFORMATION</Description>
-			<Civilopedia>TXT_KEY_POLICY_NATURE_TRANSFORMATION_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_NATURE_TRANSFORMATION_HELP</Help>
+			<Type>POLICY_GREAT_LEAP</Type>
+			<Description>TXT_KEY_POLICY_GREAT_LEAP</Description>
+			<Civilopedia>TXT_KEY_POLICY_GREAT_LEAP_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_GREAT_LEAP_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -239139,7 +239154,7 @@ Fruitstrike
 			<Flavor>33</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATURE_TRANSFORMATION</PolicyType>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>40</Flavor>
 		</Row>
@@ -239782,32 +239797,56 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATURE_TRANSFORMATION</PolicyType>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>-1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATURE_TRANSFORMATION</PolicyType>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>-1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATURE_TRANSFORMATION</PolicyType>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
+			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>-1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
+			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>-1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>-1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATURE_TRANSFORMATION</PolicyType>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
+			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>-1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATURE_TRANSFORMATION</PolicyType>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
+			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>4</Yield>
 		</Row>
@@ -267152,6 +267191,11 @@ Fruitstrike
 			<ID>16</ID>
 			<Type>UNITCOMBAT_ARCHAEOLOGIST</Type>
 			<Description>TXT_KEY_UNITCOMBAT_ARCHAEOLOGIST</Description>
+		</Row>
+		<Row>
+			<ID>17</ID>
+			<Type>UNITCOMBAT_NUKE</Type>
+			<Description>TXT_KEY_UNITCOMBAT_NUKE</Description>
 		</Row>
 	</UnitCombatInfos>
 
@@ -323299,6 +323343,7 @@ Fruitstrike
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_NUCLEAR_MISSILE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
+			<CombatClass>UNITCOMBAT_NUKE</CombatClass>
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_ICBM</DefaultUnitAI>
 			<Food>false</Food>
@@ -348028,6 +348073,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
 			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
 			<Modifier>20</Modifier>
 		</Row>
 	</Building_UnitCombatProductionModifiers>

@@ -112257,19 +112257,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				In a military structure, discipline refers to a soldier's willingness to follow legitimate orders, to respect superior officers, and to put their life in jeopardy or even die when required. Disciplined soldiers are expected to uphold the dignity of their uniform when off-duty and to protect the weak and helpless. Lapses in discipline may lead to military punishment or even courts-martial and discharge.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_NATURE_TRANSFORMATION"> 
+		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP"> 
 			<Text>
-				The Great Transformation of Nature
+				Great Leap Forward
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_NATURE_TRANSFORMATION_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]The Great Transformation of Nature[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +2 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] from Plantations.
+				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +2 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] Production from Plantations.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_NATURE_TRANSFORMATION_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_TEXT"> 
 			<Text>
-				The Great Transformation of Nature was a Soviet plan to turn not very fertile lands of modern-day Uzbekistan into cotton plantations. These cotton plantations were planned to be watered by nearby Kyr-Darya and Sur-Darya rivers. These rivers previously watered the 4th largest lake on Earth, the Aral Sea. The Soviet plan going through led to drying out the Aral Sea and a ecological disaster
+				The Great Transformation of Nature was a Soviet plan to turn not very fertile lands of modern-day Uzbekistan into cotton plantations. These cotton plantations were planned to be watered by nearby Kyr-Darya and Sur-Darya rivers. These rivers previously watered the 4th largest lake on Earth, the Aral Sea. The Soviet plan going through led to drying out the Aral Sea and a ecological disaster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY"> 
@@ -134990,6 +134990,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNITCOMBAT_BOMBER"> 
 			<Text>
 				Bomber Units
+			</Text>
+			<Plurality>
+				2
+			</Plurality>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNITCOMBAT_NUKE"> 
+			<Text>
+				Nuclear Missile Units
 			</Text>
 			<Plurality>
 				2
