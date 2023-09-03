@@ -13432,7 +13432,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
+				+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -15574,7 +15574,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_TEMPLE_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (only one allowed per team)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_TEMPLE_STRATEGY"> 
@@ -112257,19 +112257,29 @@ The ship has weather'd every rack; the prize we sought is won."
 				In a military structure, discipline refers to a soldier's willingness to follow legitimate orders, to respect superior officers, and to put their life in jeopardy or even die when required. Disciplined soldiers are expected to uphold the dignity of their uniform when off-duty and to protect the weak and helpless. Lapses in discipline may lead to military punishment or even courts-martial and discharge.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_DOUBLE_AGENTS"> 
+		<Replace Tag="TXT_KEY_POLICY_NATURE_TRANSFORMATION"> 
 			<Text>
-				Double Agents
+				The Great Transformation of Nature
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_DOUBLE_AGENTS_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_NATURE_TRANSFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Double Agents[ENDCOLOR][NEWLINE]Spies twice as likely to capture enemy spies attempting to steal a technology.
+				[COLOR_POSITIVE_TEXT]The Great Transformation of Nature[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +2 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] from Plantations.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_DOUBLE_AGENTS_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_NATURE_TRANSFORMATION_TEXT"> 
 			<Text>
-				Double Agents in counterintelligence espionage are employees or member of an enemy organization who have agreed to spy on it but in fact remain loyal and spy on their controllers. The use of Double Agents to penetrate enemy spy rings has a long history, but came to the fore during World War II and the Cold War. British MI5 proved particularly adept at "turning" enemy agents, while during the Cold War the Soviet Union infiltrated both the CIA and British intelligence operations successfully.
+				The Great Transformation of Nature was a Soviet plan to turn not very fertile lands of modern-day Uzbekistan into cotton plantations. These cotton plantations were planned to be watered by nearby Kyr-Darya and Sur-Darya rivers. These rivers previously watered the 4th largest lake on Earth, the Aral Sea. The Soviet plan going through led to drying out the Aral Sea and a ecological disaster
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY"> 
+			<Text>
+				People's Army
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Military Academies and Armories and they each provide +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_PYRAMID"> 
@@ -113039,7 +113049,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PARTY_LEADERSHIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] Gold per city.
+				[COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science and +1 [ICON_GOLD] Gold per city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PARTY_LEADERSHIP_TEXT"> 
@@ -113374,7 +113384,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SKYSCRAPERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Skyscrapers[ENDCOLOR][NEWLINE][ICON_GOLD] Gold cost of purchasing buildings reduced by 50%.
+				[COLOR_POSITIVE_TEXT]Skyscrapers[ENDCOLOR][NEWLINE][ICON_GOLD] Gold cost of purchasing buildings reduced by 50%. +2 [ICON_GOLD] Gold from Industrial and later era buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SKYSCRAPERS_TEXT"> 
@@ -141716,7 +141726,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<!-- Reformation -->
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ">
-			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -141749,7 +141759,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+4 [ICON_CULTURE] Culture in Cities with at least 4 [ICON_CITIZEN] Citizens.</Text>
+			<Text>+5 [ICON_CULTURE] Culture in Cities with at least 8 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
@@ -142212,7 +142222,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Covenant</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT">
-			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources</Text>
+			<Text>+1 [ICON_CULTURE] Culture +4 [ICON_PEACE] Faith from Luxury Resources</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
 			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
