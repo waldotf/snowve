@@ -111944,7 +111944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]Provides +1 [ICON_HAPPINESS_1] Happiness from Markets, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]Provides +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills, and +1 [ICON_GOLD] from Markets.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -112009,7 +112009,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CIVIL_SOCIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE] Specialists yield +1 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE] Specialists yield +1 [ICON_FOOD] Food, and each specialist costs half the [ICON_HAPPINESS_4] Unhappiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE"> 
@@ -112944,7 +112944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science. and +1 [ICON_PEACE] Faith from Great Person tile improvements, except Citadels and Farmer's Markets.
+				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science. and +1 [ICON_PEACE] Faith from Landmarks and from Great Person tile improvements, except Citadels and Farmer's Markets.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_TEXT"> 
