@@ -2566,7 +2566,7 @@ end
 
 GameEvents.PlayerAdoptPolicy.Add(Patronage_OnPolicyAdopted);
 
-function Piety_OnPolicyAdopted(playerID, policyID)
+--[[function Piety_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
 
@@ -2609,7 +2609,7 @@ function Piety_OnPolicyAdopted(playerID, policyID)
 
 	end
 end
-GameEvents.PlayerAdoptPolicy.Add(Piety_OnPolicyAdopted);
+GameEvents.PlayerAdoptPolicy.Add(Piety_OnPolicyAdopted); --]]
 
 function GrandTempleDummyPolicy(playerId, cityId, buildingId)
 	local player = Players[playerId];
