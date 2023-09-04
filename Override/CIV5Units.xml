@@ -227998,10 +227998,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>77</ID>
-			<Type>POLICY_SPACE_PROCUREMENTS</Type>
-			<Description>TXT_KEY_POLICY_SPACE_PROCUREMENTS</Description>
-			<Civilopedia>TXT_KEY_POLICY_SPACE_PROCUREMENTS_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_SPACE_PROCUREMENTS_HELP</Help>
+			<Type>POLICY_NATION_WEALTH</Type>
+			<Description>TXT_KEY_POLICY_NATION_WEALTH</Description>
+			<Civilopedia>TXT_KEY_POLICY_NATION_WEALTH_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NATION_WEALTH_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -228142,7 +228142,7 @@ Fruitstrike
 			<EnablesSSPartPurchase>true</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
-			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
 			<PortraitIndex>25</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -230381,7 +230381,7 @@ Fruitstrike
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier>
 			<CityStateTradeChange>0</CityStateTradeChange>
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier>
-			<InternalTradeRouteYieldModifier>200</InternalTradeRouteYieldModifier>
+			<InternalTradeRouteYieldModifier>240</InternalTradeRouteYieldModifier>
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier>
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier>
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier>
@@ -231011,7 +231011,7 @@ Fruitstrike
 			<MinorFriendshipMinimum>0</MinorFriendshipMinimum>
 			<MinorFriendshipDecayMod>0</MinorFriendshipDecayMod>
 			<OtherPlayersMinorFriendshipDecayMod>0</OtherPlayersMinorFriendshipDecayMod>
-			<CityStateUnitFrequencyModifier>100</CityStateUnitFrequencyModifier>
+			<CityStateUnitFrequencyModifier>0</CityStateUnitFrequencyModifier>
 			<CommonFoeTourismModifier>0</CommonFoeTourismModifier>
 			<LessHappyTourismModifier>0</LessHappyTourismModifier>
 			<SharedIdeologyTourismModifier>0</SharedIdeologyTourismModifier>
@@ -236933,6 +236933,26 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
 			<CultureChange>3</CultureChange> 
 		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
 	</Policy_BuildingClassCultureChanges>
 
 	<Table name="Policy_BuildingClassHappiness">
@@ -238207,6 +238227,30 @@ Fruitstrike
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row>
 			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -239199,8 +239243,8 @@ Fruitstrike
 			<Flavor>66</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_SPACE_PROCUREMENTS</PolicyType>
-			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>66</Flavor>
 		</Row>
 		<Row>
@@ -239597,6 +239641,11 @@ Fruitstrike
 			<Count>2</Count>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
+			<Count>1</Count>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType>
 			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
 			<Count>1</Count>
@@ -239802,6 +239851,46 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_CHILE_DOCK</ImprovementType>
 			<CultureChange>1</CultureChange>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_FORT</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
 	</Policy_ImprovementCultureChanges>
 
 	<Table name="Policy_ImprovementYieldChanges">
@@ -239870,6 +239959,54 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType>
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -239934,6 +240071,54 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_FORT</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<!--New Deal Changes-->
 		<!--Landmark-->
@@ -342960,10 +343145,6 @@ Fruitstrike
 		<Update>
 			<Where Type="POLICY_MOBILIZATION" />
 			<Set Level="1" />
-		</Update>
-		<Update>
-			<Where Type="POLICY_UNITED_FRONT" />
-			<Set Level="0" />
 		</Update>
 		<Update>
 			<Where Type="POLICY_FUTURISM" />

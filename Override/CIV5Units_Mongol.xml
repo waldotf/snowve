@@ -112639,7 +112639,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_CURTAIN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]Internal trade routes provide +10 more [ICON_FOOD] Food or [ICON_PRODUCTION] Production, and an additional +1 extra per era after Industrial.
+				[COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]Internal trade routes provide +12 more [ICON_FOOD] Food or [ICON_PRODUCTION] Production, and an additional +1 extra per era after Industrial.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_CURTAIN_TEXT"> 
@@ -113452,14 +113452,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				The Soviet Union dedicated significant resources to its space program, viewing it as a race against the United States and a chance to prove to the world its scientific and technologic superiority. A number of courageous "cosmonauts" were the first human beings to reach space and orbit the Earth in small capsules. In April 1961 Yuri Gagarin was the first man to reach orbit and circled the world for 108 minutes about the spacecraft Vostok 1; the first woman launched into space was Valentina Tereshkova in 1963, orbiting the Earth for almost three days.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_SPACE_PROCUREMENTS"> 
+		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH"> 
 			<Text>
-				Space Procurements
+				Wealth of Nations
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_SPACE_PROCUREMENTS_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Space Procurements[ENDCOLOR][NEWLINE]May buy Spaceship parts with [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+2 [ICON_GOLD] Gold from Trading Posts, +10 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant. May buy Spaceship parts with [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPACE_PROCUREMENTS_TEXT"> 
@@ -113629,7 +113629,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNITED_FRONT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE]Militaristic City-States grant units twice as often when you are at war with a common foe.
+				[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture from defensive buidings and defensive improvements (forts, citadels, any UI with defense). 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSALSUFFRAGE_TEXT"> 
