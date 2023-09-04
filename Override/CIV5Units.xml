@@ -232829,9 +232829,9 @@ Fruitstrike
 		<Row>
 			<ID>108</ID>
 			<Type>POLICY_UNIVERSAL_HEALTHCARE_F</Type>
-			<Description>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE</Description>
-			<Civilopedia>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_HELP</Help>
+			<Description>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F</Description>
+			<Civilopedia>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -237156,7 +237156,8 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
 			<Happiness>2</Happiness>
 		</Row>
-		<Row>
+		<!-- universal healthcare national wonder yields -->
+		<!-- <Row>
 			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -237215,7 +237216,7 @@ Fruitstrike
 			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
 			<Happiness>1</Happiness>
-		</Row>
+		</Row> -->
 		<Row>
 			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_O</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
@@ -237736,6 +237737,18 @@ Fruitstrike
 			<PolicyType>POLICY_MILLENNIALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
+		</Row>
+
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUIDINGCLASS_HOSPITAL</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 	</Policy_BuildingClassProductionModifiers>
 
@@ -238366,6 +238379,36 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>5</YieldChange>
 		</Row>
 	</Policy_BuildingClassYieldChanges>
 
