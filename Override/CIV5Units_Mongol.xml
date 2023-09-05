@@ -113692,19 +113692,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				Urbanization, or "urban draft," is the physical growth of cities as a result of rural migration or suburban concentration into cities. Urbanization is closely linked with industrialization, modernization and sociological rationalization, all movements that began during the course of the Industrial Age and have accelerated into the Information Age. The United Nations has stated that roughly half the world's population lived in urban areas at the end of 2006 AD, and projects that by 2050 as much as 85% of humanity will be urbanized.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_VOLUNTEER_ARMY"> 
+		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY"> 
 			<Text>
-				Volunteer Army
+				Alternative Energy
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_VOLUNTEER_ARMY_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Volunteer Army[ENDCOLOR][NEWLINE]6 units are maintenance free. Receive 6 Foreign Legion infantry units immediately.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE] Build Hydro Plants, Nuclear Plants, and Solar Plants at twice the rate. May construct the latter two at Electronics instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_VOLUNTEER_ARMY_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
 			<Text>
-				A standing Volunteer Army is one that draws its manpower from volunteers rather than conscription or mandatory service; generally found in democracies, the voluntary military offers attractive pay, incentives and benefits to recruit and retain its servicemen. Most countries with volunteer armies also have conscription laws in place for use in the event of a national emergency.
+				"Alternative energy is energy that does not come from fossil fuels, and thus produces little to no greenhouse gases like carbon dioxide (CO2). This means that energy produced from alternative sources does not contribute to the greenhouse effect that causes climate change."" -National Geographic, September 4th, 2023.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WARRIORCODE_TEXT"> 

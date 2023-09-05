@@ -37775,6 +37775,20 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+
+		<Row>
+			<ID>240</ID>
+			<Type>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</Type>
+			<Description>TXT_KEY_BUILDING_NUCLEAR_PLANT</Description>
+			<DefaultBuilding>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</DefaultBuilding>
+		</Row>
+
+		<Row>
+			<ID>241</ID>
+			<Type>BUILDINGCLASS_ALTERNATIVE_URANIUM</Type>
+			<Description>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Description>
+			<DefaultBuilding>BUILDING_ALTERNATIVE_URANIUM</DefaultBuilding>
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -38080,6 +38094,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 		</Row>
 		<Row>
@@ -42191,6 +42209,11 @@ Fruitstrike
 			<Quantity>3</Quantity>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_ALTERNATIVE_URANIUM</BuildingType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_SLAVE</BuildingType>
 			<ResourceType>RESOURCE_SLAVES</ResourceType>
 			<Quantity>1</Quantity>
@@ -42253,6 +42276,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -44411,6 +44439,12 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -45817,6 +45851,11 @@ Fruitstrike
 			<Yield>5</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_HOSPITAL</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>5</Yield>
@@ -47088,6 +47127,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>15</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>15</Yield>
 		</Row>
@@ -90247,13 +90291,47 @@ Fruitstrike
 			<GoldMaintenance>3</GoldMaintenance>
 			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
 			<Cost>500</Cost>
+			<ConquestProb>66</ConquestProb>
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
 			<BuildingClass>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClass>
 			<NearbyTerrainRequired>TERRAIN_DESERT</NearbyTerrainRequired>
 			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
 			<PortraitIndex>31</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 			<MinAreaSize>-1</MinAreaSize>
+		</Row>
+		<Row>
+			<ID>337</ID>
+			<Type>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</Type>
+			<Description>TXT_KEY_BUILDING_NUCLEAR_PLANT</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_NUCLEARPLANT_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_NUCLEAR_PLANT_HELP</Help>
+			<GoldMaintenance>3</GoldMaintenance>
+			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
+			<Cost>500</Cost>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<PortraitIndex>43</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+		</Row>
+		<Row>
+			<ID>338</ID>
+			<Type>BUILDING_ALTERNATIVE_URANIUM</Type>
+			<Description>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Description>
+			<Civilopedia>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Help>
+			<Cost>-1</Cost>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_ALTERNATIVE_URANIUM</BuildingClass>
 		</Row>
 	</Buildings>
 
@@ -226275,7 +226353,7 @@ Fruitstrike
 		<Row>
 			<ID>66</ID>
 			<Type>POLICY_ALTERNATIVE_ENERGY</Type>
-			<Description>TXT_KEY_POLICY_ALTNERNATIVE_ENERGY</Description>
+			<Description>TXT_KEY_POLICY_ALTERNATIVE_ENERGY</Description>
 			<Civilopedia>TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
@@ -237816,6 +237894,32 @@ Fruitstrike
 			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<!-- freedom alternative energy -->
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
 		</Row>
 	</Policy_BuildingClassProductionModifiers>
 

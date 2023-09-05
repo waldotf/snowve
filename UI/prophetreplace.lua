@@ -2549,6 +2549,22 @@ function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
 
+-- Alternative Energy Uranium spawn
+-- Author: Ashwin 
+-- DateCreated: 9/5/2023
+-------------------------------------------------------------
+function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+
+	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
+		local pCity = player:GetCapitalCity(); 
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ALTERNATIVE_URANIUM"], 1);
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(Alternative_Energy_OnPolicyAdopted);
+
 
 -- PietyChanges
 -- Author: Cirra
@@ -2565,6 +2581,8 @@ function Patronage_OnPolicyAdopted(playerID, policyID)
 end
 
 GameEvents.PlayerAdoptPolicy.Add(Patronage_OnPolicyAdopted);
+
+--[[Piety finisher (deprecated - done in DLL)--]]
 
 --[[function Piety_OnPolicyAdopted(playerID, policyID)
 
