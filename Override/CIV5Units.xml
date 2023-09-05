@@ -37762,6 +37762,19 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+
+		<Row>
+			<ID>239</ID>
+			<Type>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</Type>
+			<Description>TXT_KEY_BUILDING_SOLAR_PLANT</Description>
+			<DefaultBuilding>BUILDING_SOLAR_PLANT_ALTERNATIVE</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -38059,6 +38072,10 @@ Fruitstrike
 		<!-- piety changes -->
 		<Row>
 			<BuildingType>BUILDING_SOLAR_PLANT</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 		</Row>
 		<Row>
@@ -45790,6 +45807,11 @@ Fruitstrike
 			<Yield>5</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>5</Yield>
@@ -47060,6 +47082,11 @@ Fruitstrike
 			<Yield>15</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>15</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>15</Yield>
@@ -47341,6 +47368,7 @@ Fruitstrike
 		<Column name="ReplacementBuildingClass" type="text" default="NULL" />
 		<Column name="PrereqTech" type="text" default="NULL" />
 		<Column name="PolicyBranchType" type="text" default="NULL" />
+		<Column name="PolicyType" type="text" default="NULL" />
 		<Column name="SpecialistType" type="text" default="NULL" />
 		<Column name="SpecialistCount" type="integer" default="0" />
 		<Column name="GreatWorkSlotType" type="text" default="NULL" />
@@ -90207,6 +90235,25 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+
+		<Row>
+			<ID>336</ID>
+			<Type>BUILDING_SOLAR_PLANT_ALTERNATIVE</Type>
+			<Description>TXT_KEY_BUILDING_SOLAR_PLANT</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SOLARPLANT_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SOLAR_PLANT_HELP</Help>
+			<GoldMaintenance>3</GoldMaintenance>
+			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
+			<Cost>500</Cost>
+			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
+			<BuildingClass>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClass>
+			<NearbyTerrainRequired>TERRAIN_DESERT</NearbyTerrainRequired>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PortraitIndex>31</PortraitIndex>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<MinAreaSize>-1</MinAreaSize>
 		</Row>
 	</Buildings>
 
@@ -226225,12 +226272,12 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<ID>66</ID>
-			<Type>POLICY_VOLUNTEER_ARMY</Type>
-			<Description>TXT_KEY_POLICY_VOLUNTEER_ARMY</Description>
-			<Civilopedia>TXT_KEY_POLICY_VOLUNTEER_ARMY_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_VOLUNTEER_ARMY_HELP</Help>
+			<Type>POLICY_ALTERNATIVE_ENERGY</Type>
+			<Description>TXT_KEY_POLICY_ALTNERNATIVE_ENERGY</Description>
+			<Civilopedia>TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -226371,7 +226418,7 @@ Fruitstrike
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
 			<PortraitIndex>25</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -226385,7 +226432,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>67</ID>
 			<Type>POLICY_COVERT_ACTION</Type>
@@ -239123,12 +239170,12 @@ Fruitstrike
 			<Flavor>18</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
 			<Flavor>18</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 			<FlavorType>FLAVOR_DEFENSE</FlavorType>
 			<Flavor>15</Flavor>
 		</Row>
@@ -239629,11 +239676,6 @@ Fruitstrike
 			<PolicyType>POLICY_CITIZENSHIP</PolicyType>
 			<UnitClassType>UNITCLASS_WORKER</UnitClassType>
 			<Count>1</Count>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_VOLUNTEER_ARMY</PolicyType>
-			<UnitClassType>UNITCLASS_FOREIGNLEGION</UnitClassType>
-			<Count>6</Count>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DUMMY_CUBA</PolicyType>
