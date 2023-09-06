@@ -17425,19 +17425,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Provides +1 Spy and doubles coup chance and influence change from coups.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_T1_ECONOMIC_UNION_DESC"> 
+		<Replace Tag="TXT_KEY_BUILDING_EU_TRADE_DESC"> 
 			<Text>
 				Trade Depot
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_T1_ECONOMIC_UNION_PEDIA"> 
+		<Replace Tag="TXT_KEY_BUILDING_EU_TRADE_PEDIA"> 
 			<Text>
-				A Trade Depot is automatically constructed in every city after you have adopted the Economic Union tenet in the Freedom ideology.
+				A Trade Depot is automatically constructed in your Capital after you have adopted the Economic Union tenet in the Freedom ideology.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_T1_ECONOMIC_UNION_STRATEGY"> 
+		<Replace Tag="TXT_KEY_BUILDING_EU_TRADE_STRATEGY"> 
 			<Text>
-				+5% [ICON_GOLD] Gold for each Trade Route your civilization has with a City-State.
+				1 Free Trade route.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TAJ_MAHAL"> 
@@ -112304,8 +112304,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]All cities gain +5% [ICON_GOLD] Gold for each Trade Route your civilization has with a City-State.
-			</Text>
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE] Gain a free Trade Route. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +8% [ICON_GOLD] Gold for each internal trade route departing the city.
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
 			<Text>

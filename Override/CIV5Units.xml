@@ -36682,9 +36682,9 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>147</ID>
-			<Type>BUILDINGCLASS_T1_ECONOMIC_UNION</Type>
-			<Description>TXT_KEY_BUILDING_T1_ECONOMIC_UNION_DESC</Description>
-			<DefaultBuilding>BUILDING_T1_ECONOMIC_UNION</DefaultBuilding>
+			<Type>BUILDINGCLASS_EU_TRADE</Type>
+			<Description>TXT_KEY_BUILDING_EU_TRADE_DESC</Description>
+			<DefaultBuilding>BUILDING_EU_TRADE</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
@@ -37788,6 +37788,20 @@ Fruitstrike
 			<Type>BUILDINGCLASS_ALTERNATIVE_URANIUM</Type>
 			<Description>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Description>
 			<DefaultBuilding>BUILDING_ALTERNATIVE_URANIUM</DefaultBuilding>
+		</Row>
+
+		<Row>
+			<ID>242</ID>
+			<Type>BUILDINGCLASS_EU_FOOD</Type>
+			<Description>TXT_KEY_BUILDING_EU_FOOD</Description>
+			<DefaultBuilding>BUILDING_EU_FOOD</DefaultBuilding>
+		</Row>
+
+		<Row>
+			<ID>243</ID>
+			<Type>BUILDINGCLASS_EU_GOLD</Type>
+			<Description>TXT_KEY_BUILDING_EU_GOLD</Description>
+			<DefaultBuilding>BUILDING_EU_GOLD</DefaultBuilding>
 		</Row>
 	</BuildingClasses>
 
@@ -47089,6 +47103,16 @@ Fruitstrike
 			<BuildingType>BUILDING_KILWA_TRAIT</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EU_FOOD</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EU_GOLD</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>8</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType>
@@ -69595,11 +69619,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>183</ID>
-			<Type>BUILDING_T1_ECONOMIC_UNION</Type>
-			<Description>TXT_KEY_BUILDING_T1_ECONOMIC_UNION_DESC</Description>
-			<Civilopedia>TXT_KEY_BUILDING_T1_ECONOMIC_UNION_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_T1_ECONOMIC_UNION_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_T1_ECONOMIC_UNION_STRATEGY</Help>
+			<Type>BUILDING_EU_TRADE</Type>
+			<Description>TXT_KEY_BUILDING_EU_TRADE_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_EU_TRADE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_EU_TRADE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_EU_TRADE_STRATEGY</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
@@ -69697,7 +69721,7 @@ Fruitstrike
 			<InstantSpyRankChange>0</InstantSpyRankChange>
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<NumTradeRouteBonus>1</NumTradeRouteBonus>
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
@@ -69708,7 +69732,7 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_T1_ECONOMIC_UNION</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_EU_TRADE</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
@@ -69725,7 +69749,7 @@ Fruitstrike
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
 			<MountainScienceYield>0</MountainScienceYield>
-			<CityStateTradeRouteGoldModifier>5</CityStateTradeRouteGoldModifier>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
 		<Row>
@@ -90332,6 +90356,30 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_ALTERNATIVE_URANIUM</BuildingClass>
+		</Row>
+
+		<Row>
+			<ID>339</ID>
+			<Type>BUILDING_EU_FOOD</Type>
+			<Description>TXT_KEY_BUILDING_EU_FOOD</Description>
+			<Civilopedia>TXT_KEY_BUILDING_EU_FOOD</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_EU_FOOD</Strategy>
+			<Help>TXT_KEY_BUILDING_EU_FOOD</Help>
+			<Cost>-1</Cost>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_EU_FOOD</BuildingClass>
+		</Row>
+
+		<Row>
+			<ID>340</ID>
+			<Type>BUILDING_EU_GOLD</Type>
+			<Description>TXT_KEY_BUILDING_EU_GOLD</Description>
+			<Civilopedia>TXT_KEY_BUILDING_EU_GOLD</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_EU_GOLD</Strategy>
+			<Help>TXT_KEY_BUILDING_EU_GOLD</Help>
+			<Cost>-1</Cost>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_EU_GOLD</BuildingClass>
 		</Row>
 	</Buildings>
 
@@ -226522,7 +226570,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -343270,10 +343318,6 @@ Fruitstrike
 		</Update>
 		<Update>
 			<Where Type="POLICY_CIVIL_SOCIETY" />
-			<Set Level="2" />
-		</Update>
-		<Update>
-			<Where Type="POLICY_ECONOMIC_UNION" />
 			<Set Level="2" />
 		</Update>
 		<Update>

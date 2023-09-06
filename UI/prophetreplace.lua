@@ -1143,6 +1143,19 @@ function GetTradeRoutesNumber(player, city)
 	return numRoutes
 end
 
+-- anti kilwa ua function
+function GetTradeRoutesInternalNumber(pllayer, city)
+	local tradeRoutes = player:GetTradeRoutes()
+	local numRoutes = 0 
+	for i, v in ipairs(tradeRoutes) do 
+		local originatingCity = v.FromCity 
+		if (originatingCity == city) and (v.FromID == v.ToID) then 
+			numRoutes = numRoutes + 1
+		end
+	end
+	return numRoutes
+end
+
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
 function KilwaTrait(playerID)
@@ -2565,6 +2578,42 @@ end
 
 GameEvents.PlayerAdoptPolicy.Add(Alternative_Energy_OnPolicyAdopted);
 
+-- Economic union free trade route
+-- Author: Ashwin
+-- DateCreated: 9/5/2023
+-------------------------------------------------------------
+
+function EU_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+
+	if (policyID == GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then 
+		local pCity = player:GetCapitalCity(); 
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_EU_TRADE"], 1); 
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(EU_OnPolicyAdopted);
+
+-- Economic union yields
+-- Author: Ashwin
+-- DateCreated: 9/5/2023
+
+function EU_FOOD(playerID)
+
+	local player = Players[playerID]
+	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
+	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
+
+	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		for city in player:Cities() do
+			city:SetNumRealBuilding(building_Food, math.min(GetTradeRoutesNumber(player, city), 100));
+			city:SetNumRealBuidling(building_Gold, math.min(GetTradeRoutesInternalNumber(player, city), 100));
+		end
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(EU_FOOD);
 
 -- PietyChanges
 -- Author: Cirra
