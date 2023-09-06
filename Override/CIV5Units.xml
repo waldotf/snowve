@@ -226892,7 +226892,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -343307,10 +343307,6 @@ Fruitstrike
 		<Update>
 			<Where Type="POLICY_SECULARISM" />
 			<Set GridX="2" GridY="2" />
-		</Update>
-		<Update>
-			<Where Type="POLICY_COVERT_ACTION" />
-			<Set Level="2" />
 		</Update>
 		<Update>
 			<Where Type="POLICY_UNIVERSAL_SUFFRAGE" />
