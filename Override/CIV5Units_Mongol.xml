@@ -112305,6 +112305,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE] Gain a free Trade Route. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +8% [ICON_GOLD] Gold for each internal trade route departing the city.
+			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
 			<Text>
