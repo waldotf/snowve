@@ -112009,7 +112009,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CIVIL_SOCIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE] Specialists yield +1 [ICON_FOOD] Food, and each specialist costs half the [ICON_HAPPINESS_4] Unhappiness.
+				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE]Each specialist yields +1 [ICON_FOOD] Food, and each specialist costs half of the usual [ICON_HAPPINESS_4] Unhappiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE"> 
@@ -112279,7 +112279,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Military Academies and Armories and they each provide +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Military Academies and Armories and they each provide +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_PYRAMID"> 
@@ -112304,7 +112304,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE] Gain a free Trade Route. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +8% [ICON_GOLD] Gold for each internal trade route departing the city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Gain a free Trade Route slot. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +8% [ICON_GOLD] Gold for each internal trade route departing the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -113659,7 +113659,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospitals and Medical Labs and they each yield +3 [ICON_SCIENCE] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospitals and Medical Labs and they each yield +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
@@ -113699,7 +113699,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE] Build Hydro Plants, Nuclear Plants, and Solar Plants at twice the rate. May construct the latter two at Electronics instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Electronics instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
