@@ -142501,7 +142501,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT">
 			<Text>
-				+5 [ICON_PRODUCTION] Production from the Palace, and Grand Temple.
+				+3 [ICON_PRODUCTION] Production from the Palace, +4 [ICON_PRODUCTION] Production from Ironworks, and +5 [ICON_PRODUCTION] Production from Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
