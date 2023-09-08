@@ -1143,6 +1143,19 @@ function GetTradeRoutesNumber(player, city)
 	return numRoutes
 end
 
+-- anti kilwa ua function
+function GetTradeRoutesInternalNumber(pllayer, city)
+	local tradeRoutes = player:GetTradeRoutes()
+	local numRoutes = 0 
+	for i, v in ipairs(tradeRoutes) do 
+		local originatingCity = v.FromCity 
+		if (originatingCity == city) and (v.FromID == v.ToID) then 
+			numRoutes = numRoutes + 1
+		end
+	end
+	return numRoutes
+end
+
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
 function KilwaTrait(playerID)
@@ -2549,6 +2562,58 @@ function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
 
+-- Alternative Energy Uranium spawn
+-- Author: Ashwin 
+-- DateCreated: 9/5/2023
+-------------------------------------------------------------
+function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+
+	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
+		local pCity = player:GetCapitalCity(); 
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ALTERNATIVE_URANIUM"], 1);
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(Alternative_Energy_OnPolicyAdopted);
+
+-- Economic union free trade route
+-- Author: Ashwin
+-- DateCreated: 9/5/2023
+-------------------------------------------------------------
+
+function EU_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+
+	if (policyID == GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then 
+		local pCity = player:GetCapitalCity(); 
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_EU_TRADE"], 1); 
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(EU_OnPolicyAdopted);
+
+-- Economic union yields
+-- Author: Ashwin
+-- DateCreated: 9/5/2023
+
+function EU_FOOD(playerID)
+
+	local player = Players[playerID]
+	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
+	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
+
+	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		for city in player:Cities() do
+			city:SetNumRealBuilding(building_Food, math.min(GetTradeRoutesNumber(player, city), 100));
+			city:SetNumRealBuidling(building_Gold, math.min(GetTradeRoutesInternalNumber(player, city), 100));
+		end
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(EU_FOOD);
 
 -- PietyChanges
 -- Author: Cirra
@@ -2565,75 +2630,6 @@ function Patronage_OnPolicyAdopted(playerID, policyID)
 end
 
 GameEvents.PlayerAdoptPolicy.Add(Patronage_OnPolicyAdopted);
-
-function Piety_OnPolicyAdopted(playerID, policyID)
-
-	local player = Players[playerID]
-
-	-- Piety finisher
-
-	if	(policyID == GameInfo.Policies["POLICY_THEOCRACY"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-		(policyID == GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-		(policyID == GameInfo.Policies["POLICY_FREE_RELIGION"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-		(policyID == GameInfo.Policies["POLICY_REFORMATION"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)) then
-
-		-- The player has finished Piety. Add a Grand Monument to the capital, gives allows buying great people.
-		-- local pCity = player:GetCapitalCity();
-		-- pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_PIETY_FINISHER"], 1);
-
-
-		local i = 0
-		local iIndo = GameInfo.Civilizations["CIVILIZATION_INDONESIA"].ID
-		local iKhmer = GameInfo.Civilizations["CIVILIZATION_KHMER"].ID
-		local iRoma = GameInfo.Civilizations["CIVILIZATION_MC_ROMANIA"].ID
-		for pCity in player:Cities() do
-			-- if i >= 4 then break end
-			if (player:GetCivilizationType() == iIndo) then pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CANDI"], 1) 
-			elseif (player:GetCivilizationType() == iKhmer) then pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARAY"], 1)
-			elseif (player:GetCivilizationType() == iRoma) then pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MC_ROMANIAN_PAINTED_MONASTERY"], 1)
-			else pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GARDEN"], 1) end
-			i = i + 1
-		end
-
-	end
-end
-GameEvents.PlayerAdoptPolicy.Add(Piety_OnPolicyAdopted);
-
-function GrandTempleDummyPolicy(playerId, cityId, buildingId)
-	local player = Players[playerId];
-	local currentBuildingClass = GameInfo.Buildings[buildingId].BuildingClass
-	local grandTempleClass = GameInfoTypes["BUILDINGCLASS_GRAND_TEMPLE"]
-	local buildingClass = GameInfo.BuildingClasses[currentBuildingClass]
-	print("Grand temple policy check")
-	print(currentBuildingClass)
-	print(grandTempleClass)
-	if currentBuildingClass == "BUILDINGCLASS_GRAND_TEMPLE" then
-		print('Grand Temple Constructed, adding reformation policy')
-
-		if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_REFORMATION"]) then
-			player:SetNumFreePolicies(1)
-			player:SetNumFreePolicies(0)
-			player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_REFORMATION"], true)
-		end 
-	end
-end
-GameEvents.CityConstructed.Add(GrandTempleDummyPolicy)
-local grandTempleClass = GameInfoTypes["BUILDINGCLASS_GRAND_TEMPLE"]
-print("Grand temple policy check")
-print(grandTempleClass)
-
 
 -- HonorChanges
 -- Author: Cirra

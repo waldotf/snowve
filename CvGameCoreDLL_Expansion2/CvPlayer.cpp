@@ -7970,6 +7970,17 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		}
 	}
 
+	// checks to make sure civilization has the prerequisite policy to construct the building (ashwin):
+
+	PolicyTypes ePolicy = (PolicyTypes)pBuildingInfo.GetPolicyType(); 
+	if (ePolicy != NO_POLICY)
+	{
+		if (!GetPlayerPolicies()->HasPolicy(ePolicy))
+		{
+			return false;
+		}
+	}
+
 	if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTech()))))
 	{
 		return false;
