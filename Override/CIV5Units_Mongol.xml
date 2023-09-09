@@ -112304,7 +112304,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Gain a free Trade Route slot. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +8% [ICON_GOLD] Gold for each internal trade route departing the city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Gain a free Trade Route slot. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +10% [ICON_GOLD] Gold for each internal trade route departing the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -113699,7 +113699,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Electronics instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Electricity instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
@@ -141747,10 +141747,6 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>
 		</Row>
 		<!-- Reformation -->
-		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ" />
-		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ">
-			<Text>+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion</Text>
-		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
 			<Text>Indulgences</Text>
@@ -142562,6 +142558,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY"> 
 			<Text>
 				Embarked units have +1 Movement [ICON_MOVES]. Melee units pay no movement point cost to pillage. +1 [ICON_PRODUCTION] Production from [ICON_RES_FISH] Fish.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_EU_FOOD">
+			<Text>
+				Economic Union Food Building
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_EU_GOLD">
+			<Text>
+				Economic Union Gold Building
 			</Text>
 		</Replace>
 	</Language_en_US>

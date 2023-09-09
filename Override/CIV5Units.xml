@@ -47101,7 +47101,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_EU_GOLD</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>8</Yield>
+			<Yield>10</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType>
@@ -90308,7 +90308,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
 			<BuildingClass>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClass>
 			<NearbyTerrainRequired>TERRAIN_DESERT</NearbyTerrainRequired>
-			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PrereqTech>TECH_ELECTRICITY</PrereqTech>
 			<PortraitIndex>31</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
@@ -90329,7 +90329,7 @@ Fruitstrike
 			<ConquestProb>66</ConquestProb>
 			<BuildingClass>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
-			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PrereqTech>TECH_ELECTRICITY</PrereqTech>
 			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 			<PortraitIndex>43</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
@@ -90342,6 +90342,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Help>
+			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
 			<Cost>-1</Cost>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_ALTERNATIVE_URANIUM</BuildingClass>
@@ -90355,6 +90356,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_BUILDING_EU_FOOD</Strategy>
 			<Help>TXT_KEY_BUILDING_EU_FOOD</Help>
 			<Cost>-1</Cost>
+			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_FOOD</BuildingClass>
 		</Row>
@@ -90366,6 +90368,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_BUILDING_EU_GOLD</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_EU_GOLD</Strategy>
 			<Help>TXT_KEY_BUILDING_EU_GOLD</Help>
+			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
 			<Cost>-1</Cost>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_GOLD</BuildingClass>
