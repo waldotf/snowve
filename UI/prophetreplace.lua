@@ -1143,18 +1143,6 @@ function GetTradeRoutesNumber(player, city)
 	return numRoutes
 end
 
--- anti kilwa ua function
-function GetTradeRoutesInternalNumber(pllayer, city)
-	local tradeRoutes = player:GetTradeRoutes()
-	local numRoutes = 0 
-	for i, v in ipairs(tradeRoutes) do 
-		local originatingCity = v.FromCity 
-		if (originatingCity == city) and (v.FromID == v.ToID) then 
-			numRoutes = numRoutes + 1
-		end
-	end
-	return numRoutes
-end
 
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
@@ -2599,21 +2587,34 @@ GameEvents.PlayerAdoptPolicy.Add(EU_OnPolicyAdopted);
 -- Author: Ashwin
 -- DateCreated: 9/5/2023
 
-function EU_FOOD(playerID)
+function Economic_Union(playerID)
 
 	local player = Players[playerID]
 	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
 	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
 
 	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		local tradeRoutes = player:GetTradeRoutes();
+		local numRoutesInternal = 0; local numRoutesExternal = 0;
 		for city in player:Cities() do
-			city:SetNumRealBuilding(building_Food, math.min(GetTradeRoutesNumber(player, city), 100));
-			city:SetNumRealBuidling(building_Gold, math.min(GetTradeRoutesInternalNumber(player, city), 100));
+			numRoutesInternal = 0;
+			numRoutesExternal = 0;
+			for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
+				if tradeRoute.FromCity == city then
+					if tradeRoute.ToID == playerID then
+						numRoutesInternal = numRoutesInternal + 1;
+					else
+						numRoutesExternal = numRoutesExternal + 1;
+					end
+				end
+			end
+			city:SetNumRealBuilding(building_Food, numRoutesExternal);
+			city:SetNumRealBuilding(building_Gold, numRoutesInternal);
 		end
 	end
-end
+end 
 
-GameEvents.PlayerDoTurn.Add(EU_FOOD);
+GameEvents.PlayerDoTurn.Add(Economic_Union);
 
 -- PietyChanges
 -- Author: Cirra
