@@ -111944,7 +111944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]Provides +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills, and +1 [ICON_GOLD] from Markets.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold from Markets, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -112304,7 +112304,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Gain a free Trade Route slot. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +10% [ICON_GOLD] Gold for each internal trade route departing the city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. +5% [ICON_FOOD] Food for each external and +10% [ICON_GOLD] Gold for each internal trade route departing that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -112944,7 +112944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science. and +1 [ICON_PEACE] Faith from Landmarks and from Great Person tile improvements, except Citadels and Farmer's Markets.
+				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] [ICON_PRODUCTION] [ICON_CULTURE] [ICON_RESEARCH] [ICON_PEACE] from Landmarks and Great Person tile improvements, except Citadels and Farmer's Markets.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_TEXT"> 
@@ -113659,7 +113659,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospitals and Medical Labs and they each yield +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
@@ -142568,6 +142568,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BUILDING_EU_GOLD">
 			<Text>
 				Economic Union Gold Building
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ALTERNATIVE_URANIUM">
+			<Text>
+				Free Uranium
 			</Text>
 		</Replace>
 	</Language_en_US>
