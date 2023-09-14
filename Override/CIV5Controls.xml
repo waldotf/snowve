@@ -44080,5 +44080,27 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_NUKEIMMUNE</PediaEntry>
 		</Row>
+		<Row> 
+			<Type>PROMOTION_SWISS_MOUNTAINEER</Type> 
+			<Description>TXT_KEY_PROMOTION_SWISS_MOUNTAINEER</Description> 
+			<Help>TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_HELP</Help> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 			
+			<CannotBeChosen>true</CannotBeChosen> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_HELP</PediaEntry> 
+		</Row>
+		<Row> 
+			<Type>PROMOTION_SWISS_MOUNTAINEER_ACTIVE</Type> 
+			<Description>TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE</Description> 
+			<Help>TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE_HELP</Help> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>  
+			<CombatPercent>0</CombatPercent> 
+			<MovesChange>1</MovesChange>
+			<CannotBeChosen>true</CannotBeChosen>  
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE_HELP</PediaEntry> 
+		</Row>
 	</UnitPromotions>
 </GameData>

@@ -37707,6 +37707,116 @@ Fruitstrike
 			<Description>TXT_KEY_BUILDING_EU_GOLD</Description>
 			<DefaultBuilding>BUILDING_EU_GOLD</DefaultBuilding>
 		</Row>
+		<Delete Type="BUILDINGCLASS_SYNAGOGUE" />
+		<Delete Type="BUILDINGCLASS_VIHARA" />
+		<Delete Type="BUILDINGCLASS_PAGODA" />
+		<Delete Type="BUILDINGCLASS_MANDIR" />
+		<Delete Type="BUILDINGCLASS_GURDWARA" />
+		<Delete Type="BUILDINGCLASS_MONASTERY" />
+		<Row>
+			<Type>BUILDINGCLASS_SYNAGOGUE</Type>
+			<DefaultBuilding>BUILDING_SYNAGOGUE</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_VIHARA</Type>
+			<DefaultBuilding>BUILDING_VIHARA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_VIHARA</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_CHURCH</Type>
+			<DefaultBuilding>BUILDING_CHURCH</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_CHURCH</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_PAGODA</Type>
+			<DefaultBuilding>BUILDING_PAGODA</DefaultBuilding>
+			<Description>BUILDING_PAGODA</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_MAN</Type>
+			<DefaultBuilding>BUILDING_MAN</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_MAN</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_MONA</Type>
+			<DefaultBuilding>BUILDING_MONA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_MONA</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_GUG</Type>
+			<DefaultBuilding>BUILDING_GUG</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_GUG</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_STUPA</Type>
+			<DefaultBuilding>BUILDING_STUPA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_STUPA</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_KIVA</Type>
+			<DefaultBuilding>BUILDING_KIVA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_KIVA</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_HOF</Type>
+			<DefaultBuilding>BUILDING_HOF</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HOF</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_SIAM_TRAIT</Type>
+			<DefaultBuilding>BUILDING_SIAM_TRAIT</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_ARSENAL_DEMOCRACY</Type>
+			<DefaultBuilding>BUILDING_ARSENAL_DEMOCRACY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
+		</Row>
+		<Update>
+			<Where Type="BUILDING_OXFORD_UNIVERSITY" />
+			<Set MaxTeamInstances="-1" MaxPlayerInstances="1" />
+		</Update>
+		<Row>
+			<Type>BUILDINGCLASS_HONOR_GENERAL</Type>
+			<DefaultBuilding>BUILDING_HONOR_GENERAL</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
+		</Row>
+		<Row>
+			<ID>9999</ID>
+			<Type>BUILDINGCLASS_HONOR_GLOBAL_HAPPY</Type>
+			<DefaultBuilding>BUILDING_HONOR_GLOBAL_HAPPY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<NoLimit>1</NoLimit>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_SUPERMARKET</Type>
+			<DefaultBuilding>BUILDING_SUPERMARKET</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_SUPERMARKET_DESC</Description>
+			<MaxPlayerInstances>2</MaxPlayerInstances>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_EMBASSAY</Type>
+			<DefaultBuilding>BUILDING_EMBASSAY</DefaultBuilding>
+			<Description>Embassay</Description>
+			<MaxPlayerInstances>1</MaxPlayerInstances>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_CAP_EMBASSAY</Type>
+			<DefaultBuilding>BUILDING_CAP_EMBASSAY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_CAP_EMBASSAY_DESC</Description>
+			<MaxPlayerInstances>1</MaxPlayerInstances>
+		</Row>
+		<Row> 
+			<Type>BUILDINGCLASS_SWISS_TRAIT</Type> 
+			<DefaultBuilding>BUILDING_SWISS_TRAIT</DefaultBuilding> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -38196,7 +38306,7 @@ Fruitstrike
 		-->
 		<Row>
 			<BuildingType>BUILDING_TIMMYS</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CANTON</BuildingType>
@@ -38221,8 +38331,16 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_IRISH_PUB</BuildingType>
+			<BuildingType>BUILDING_FLAV</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 		</Row>
 	</Building_ClassesNeededInCity>
 
@@ -38468,6 +38586,66 @@ Fruitstrike
 			<BuildingType>BUILDING_NATIONALCHURCH</BuildingType>
 			<DomainType>DOMAIN_HOVER</DomainType>
 			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<DomainType>DOMAIN_HOVER</DomainType>
+			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<DomainType>DOMAIN_AIR</DomainType>
+			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
+			<DomainType>DOMAIN_AIR</DomainType>
+			<Experience>15</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPARTA</BuildingType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<Experience>30</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPARTA</BuildingType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<Experience>30</Experience>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPARTA</BuildingType>
+			<DomainType>DOMAIN_AIR</DomainType>
+			<Experience>30</Experience>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<DomainType>DOMAIN_HOVER</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<DomainType>DOMAIN_SEA</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<DomainType>DOMAIN_AIR</DomainType> 
+			<Experience>15</Experience> 
 		</Row>
 	</Building_DomainFreeExperiences>
 
@@ -41495,6 +41673,11 @@ Fruitstrike
 			<FlavorType>FLAVOR_WONDER</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
+			<Flavor>20</Flavor> 
+		</Row>
 	</Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -41658,6 +41841,31 @@ Fruitstrike
 			<BuildingType>BUILDING_PANAMA</BuildingType>
 			<UnitType>UNIT_MERCHANT</UnitType>
 			<NumUnits>1</NumUnits>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
+			<UnitType>UNIT_MERCHANT</UnitType>
+			<NumUnits>1</NumUnits>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HONOR_GENERAL</BuildingType>
+			<UnitType>UNIT_GREAT_GENERAL</UnitType>
+			<NumUnits>1</NumUnits>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
+			<UnitType>UNIT_GREAT_GENERAL</UnitType>
+			<NumUnits>1</NumUnits>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<UnitType>UNIT_CARAVAN</UnitType>
+			<NumUnits>1</NumUnits>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
+			<NumUnits>1</NumUnits> 
 		</Row>
 	</Building_FreeUnits>
 
@@ -46913,6 +47121,340 @@ Fruitstrike
 			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Update>
+			<Set Yield="3" />
+			<Where BuildingType="BUILDING_CATHEDRAL" YieldType="YIELD_CULTURE" />
+		</Update>
+		<Update>
+			<Where BuildingType="BUILDING_MOSQUE" YieldType="YIELD_CULTURE" />
+			<Set Yield="2" />
+		</Update>
+		<Update>
+			<Where BuildingType="BUILDING_MOSQUE" YieldType="YIELD_FAITH" />
+			<Set Yield="4" />
+		</Update>
+		<Update>
+			<Where BuildingType="BUILDING_DARBAS" YieldType="YIELD_SCIENCE" />
+			<Set Yield="2" />
+		</Update>
+		<Row>
+			<BuildingType>BUILDING_OUTREMER</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOKHI</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPARTA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HANSE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DARBAS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VIHARA</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VIHARA</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VIHARA</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CHURCH</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CHURCH</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CHURCH</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PAGODA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>0</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PAGODA</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PAGODA</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STUPA</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GUG</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MONA</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MONA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAN</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_KIVA</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_KIVA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HOF</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HOF</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HOF</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DOJO</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DOJO</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Update>
+			<Where BuildingType="BUILDING_DOJO" YieldType="YIELD_SCIENCE" />
+			<Set Yield="0" />
+		</Update>
+		<Row>
+			<BuildingType>BUILDING_GREAT_LIBRARY</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ORACLE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_COTHON</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Update>
+			<Where BuildingType="BUILDING_OXFORD_UNIVERSITY" YieldType="YIELD_SCIENCE" />
+			<Set Yield="10" />
+		</Update>
+		<Row>
+			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>0</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CHINA</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_IKANDA</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_IKANDA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_IKANDA</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HAMMAM</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>6</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HUNTING_GROUNDS</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HUNTING_GROUNDS</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MCD</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MCD</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FLAV</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>8</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SILVERSMITH</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EMBASSAY</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EMBASSAY</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EMBASSAY</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EMBASSAY</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TIMMYS</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_SKI_RESORT</BuildingType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
 		</Row>
 	</Building_YieldChanges>
 
@@ -90148,6 +90690,817 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_GOLD</BuildingClass>
 		</Row>
+		<Update>
+			<Set PrereqTech="TECH_BRONZE_WORKING" />
+			<Where Type="BUILDING_HEROIC_EPIC" />
+		</Update>
+		<Update>
+			<Set Happiness="1" SpecialistCount="1" SpecialistType="SPECIALIST_ARTIST" FaithCost="225" />
+			<Where Type="BUILDING_CATHEDRAL" />
+		</Update>
+		<Delete Type="BUILDING_SYNAGOGUE" />
+		<Delete Type="BUILDING_VIHARA" />
+		<Delete Type="BUILDING_PAGODA" />
+		<Delete Type="BUILDING_MANDIR" />
+		<Delete Type="BUILDING_GURDWARA" />
+		<Delete Type="BUILDING_MONASTERY" />
+		<Row>
+			<Type>BUILDING_SYNAGOGUE</Type>
+			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>225</FaithCost>
+			<Happiness>1</Happiness>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_SYNAGOGUE</Help>
+			<Strategy>TXT_KEY_BUILDING_SYNAGOGUE_STRATEGY</Strategy>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<ConquestProb>100</ConquestProb>
+			<PortraitIndex>61</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_VIHARA</Type>
+			<BuildingClass>BUILDINGCLASS_VIHARA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>225</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_VIHARA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<SpecialistCount>0</SpecialistCount>
+			<ConquestProb>100</ConquestProb>
+			<Happiness>1</Happiness>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>5</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_CHURCH</Type>
+			<BuildingClass>BUILDINGCLASS_CHURCH</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>200</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_CHURCH</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<Happiness>1</Happiness>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_PAGODA</Type>
+			<BuildingClass>BUILDINGCLASS_PAGODA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>200</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_PAGODA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<Happiness>1</Happiness>
+			<FoodKept>10</FoodKept>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>6</PortraitIndex>
+
+		</Row>
+		<Row>
+			<Type>BUILDING_MAN</Type>
+			<BuildingClass>BUILDINGCLASS_MAN</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>75</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_MAN</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>6</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_MONA</Type>
+			<BuildingClass>BUILDINGCLASS_MONA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>75</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_MONA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>38</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_GUG</Type>
+			<BuildingClass>BUILDINGCLASS_GUG</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>75</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_GUG</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>32</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_KIVA</Type>
+			<BuildingClass>BUILDINGCLASS_KIVA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>120</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_KIVA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>32</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_HOF</Type>
+			<BuildingClass>BUILDINGCLASS_HOF</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>120</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Happiness>1</Happiness>
+			<Description>TXT_KEY_BUILDING_HOF</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_STUPA</Type>
+			<BuildingClass>BUILDINGCLASS_STUPA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>150</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Happiness>2</Happiness>
+			<Description>TXT_KEY_BUILDING_STUPA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>32</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_SIAM_TRAIT</Type>
+			<Description>Trait</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<Help>Trait</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_SIAM_TRAIT</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<PortraitIndex>2</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_ARSENAL_DEMOCRACY</Type>
+			<Description>AD_Policy</Description>
+			<Civilopedia>AD_Policy</Civilopedia>
+			<Strategy>AD_Policy</Strategy>
+			<Help>AD_POLICY</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_ARSENAL_DEMOCRACY</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<PortraitIndex>2</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</Type>
+			<Description>TXT_KEY_BUILDING_EAST_INDIA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_EAST_INDIA_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_EAST_INDIA_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_NATIONAL_TREASURY_HELP</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>125</Cost>
+			<NumCityCostMod>30</NumCityCostMod>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<TradeRouteRecipientBonus>4</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>2</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>1</NumTradeRouteBonus>
+			<BuildingClass>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_TREASURY</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas>
+		</Row>
+		<Update>
+			<Where Type="BUILDING_MOSQUE_OF_DJENNE" />
+			<Set GreatPeopleRateChange="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_GREAT_LIBRARY" />
+			<Set FreeTechs="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TEMPLE_ARTEMIS" />
+			<Set PrereqTech="TECH_MATHEMATICS" Cost="250" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_ORACLE" />
+			<Set FreePolicies="0" PolicyCostModifier="-10" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TERRACOTTA_ARMY" />
+			<Set InstantMilitaryIncrease="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TERRACOTTA_ARMY" />
+			<Set FreeBuildingThisCity="BUILDINGCLASS_ARMORY" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PRORA_RESORT" />
+			<Set FreePolicies="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_STATUE_OF_LIBERTY" />
+			<Set FreePolicies="0" />
+		</Update>
+		<Update>
+			<Set UnmoddedHappiness="5" LocalPopulationChange="5" />
+			<Where Type="BUILDING_STATUE_OF_LIBERTY" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_KREMLIN" />
+			<Set FreePolicies="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_CRISTO_REDENTOR" />
+			<Set FreePolicies="1" PolicyCostModifier="0" Cost="1060" />
+		</Update>
+		<!--
+		<Update>
+			<Where Type="BUILDING_CRISTO_REDENTOR"/>
+			<Set FreePolicies="0" PolicyCostModifier="-15" Cost="1060"/>
+		</Update>
+		-->
+		<Update>
+			<Where BuildingClass="BUILDINGCLASS_ANGKOR_WAT" />
+			<Set PrereqTech="TECH_EDUCATION" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_BOMB_SHELTER" />
+			<Set PrereqTech="TECH_ADVANCED_BALLISTICS" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_LEANING_TOWER" />
+			<Set FreeBuilding="BUILDINGCLASS_GARDEN" GlobalGreatPeopleRateModifier="0"
+				GreatPeopleRateModifier="20" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_OXFORD_UNIVERSITY" />
+			<Set FreeTechs="0" />
+		</Update>
+		<Update>
+			<Where BuildingClass="BUILDINGCLASS_PENTAGON" />
+			<Set PrereqTech="TECH_BALLISTICS" />
+		</Update>
+		<Update>
+			<Where BuildingClass="BUILDINGCLASS_NEUSCHWANSTEIN" />
+			<Set PrereqTech="TECH_INDUSTRIALIZATION" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_DARBAS" />
+			<Set PreReqTech="TECH_EDUCATION" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_HANSE" />
+			<Set CityStateTradeRouteProductionModifier="0" TradeRouteTargetBonus="0"
+				TradeRouteRecipientBonus="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_MC_TONGAN_MALAE" />
+			<Set PreReqTech="TECH_POTTERY" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TRADE_HARBOUR" />
+			<Set PreReqTech="TECH_INDUSTRIALIZATION" SpecialistType="SPECIALIST_ENGINEER"
+				SpecialistCount="2" Cost="360" FaithCost="533" GoldMaintenance="3" UnlockedByBelief="true"
+				Water="false" TradeRouteSeaDistanceModifier="0" TradeRouteSeaGoldBonus="0"
+				BuildingClass="BUILDINGCLASS_FACTORY" AllowsWaterRoutes="0" HurryCostModifier="0" />
+		</Update>
+		<Update>
+			<Where BuildingClass="BUILDINGCLASS_CARAVANSARY" />
+			<Set Cost="75" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_BURJ" />
+			<Set PreReqTech="TECH_ARCHAEOLOGY" LandmarksTourismPercent="0" GreatWorksTourismModifier="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_FALU_GRUVA" />
+			<Set NumCityCostMod="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_OUTREMER" />
+			<Set Cost="75" Happiness="0" BuildingClass="BUILDINGCLASS_CARAVANSARY"
+				NoOccupiedUnhappiness="false" PreReqTech="TECH_HORSEBACK_RIDING" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_JARLIQ" />
+			<Set Cost="75" BuildingClass="BUILDINGCLASS_CARAVANSARY" NoOccupiedUnhappiness="false"
+				PreReqTech="TECH_HORSEBACK_RIDING" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PYRAMID" />
+			<Set SpecialistType="SPECIALIST_ARTIST" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_STONEHENGE" />
+			<Set SpecialistType="SPECIALIST_MUSICIAN" GreatPeopleRateChange="2" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_COFFEE_HOUSE" />
+			<Set PrereqTech="TECH_PRINTING_PRESS" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_CHICHEN_ITZA" />
+			<Set SpecialistType="SPECIALIST_ENGINEER" />
+		</Update>
+		<Row>
+			<Type>BUILDING_VOLK</Type>
+			<Description>TXT_KEY_BUILDING_VOLK</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PUBLIC_SCHOOL_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_PUBLIC_SCHOOL_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_VOLK_HELP</Help>
+			<GoldMaintenance>3</GoldMaintenance>
+			<Cost>300</Cost>
+			<BuildingClass>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_PUBLIC_SCHOOL</ArtDefineTag>
+			<PrereqTech>TECH_SCIENTIFIC_THEORY</PrereqTech>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>MC_GREECE_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_CHINA</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+		</Row>
+		<Row>
+			<Type>BUILDING_HAMMAM</Type>
+			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
+			<FreeStartEra>ERA_FUTURE</FreeStartEra>
+			<Cost>150</Cost>
+			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_BUILDING_HAMMAM</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<Happiness>2</Happiness>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_HUNTING_GROUNDS</Type>
+			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass>
+			<Description>TXT_KEY_BUILDING_HUNTING_GROUNDS</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_GRANARY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_GRANARY_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_GRANARY_HELP</Help>
+			<GoldMaintenance>1</GoldMaintenance>
+			<Cost>60</Cost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes>
+			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
+			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<HurryCostModifier>10</HurryCostModifier>
+			<PortraitIndex>13</PortraitIndex>
+			<IconAtlas>TECH_ATLAS_2</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_STEAM</Type>
+			<BuildingClass>BUILDINGCLASS_FACTORY</BuildingClass>
+			<Cost>240</Cost>
+			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
+			<Help>TXT_KEY_BUILDING_STEAM_HELP</Help>
+			<Description>TXT_KEY_BUILDING_STEAM</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_FACTORY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_FACTORY_STRATEGY</Strategy>
+			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
+			<XBuiltTriggersIdeologyChoice>3</XBuiltTriggersIdeologyChoice>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<HurryCostModifier>0</HurryCostModifier>
+			<PortraitIndex>5</PortraitIndex>
+			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_GER</Type>
+			<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass>
+			<Cost>90</Cost>
+			<GoldMaintenance>1</GoldMaintenance>
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+			<Description>TXT_KEY_BUILDING_GER</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STABLE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_STABLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_GER_HELP</Help>
+			<ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>25</HurryCostModifier>
+			<IconAtlas>GENGHIS_UNIT_ATLAS</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_SPARTA</Type>
+			<BuildingClass>BUILDINGCLASS_BARRACKS</BuildingClass>
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
+			<Cost>75</Cost>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Help>TXT_KEY_BUILDING_SPARTA_HELP</Help>
+			<Description>TXT_KEY_BUILDING_SPARTA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy>
+			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>25</HurryCostModifier>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<NeverCapture>true</NeverCapture>
+			<PortraitIndex>10</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_MCD</Type>
+			<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
+			<Cost>100</Cost>
+			<PrereqTech>TECH_CURRENCY</PrereqTech>
+			<Help>TXT_KEY_BUILDING_MARKET_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_MCD</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MARKET_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_MARKET_STRATEGY</Strategy>
+			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<Happiness>1</Happiness>
+			<TradeRouteRecipientBonus>1</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>1</TradeRouteTargetBonus>
+			<HurryCostModifier>25</HurryCostModifier>
+			<IconAtlas>NEW_BLDG_ATLAS_DLC</IconAtlas>
+			<PortraitIndex>1</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_RUNE</Type>
+			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
+			<Cost>40</Cost>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<Description>TXT_KEY_BUILDING_RUNE</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SHRINE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_SHRINE_STRATEGY</Strategy>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<ConquestProb>66</ConquestProb>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>25</HurryCostModifier>
+			<IconAtlas>BW_ATLAS_2</IconAtlas>
+			<PortraitIndex>2</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_FLAV</Type>
+			<BuildingClass>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClass>
+			<Cost>125</Cost>
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+			<Help>TXT_KEY_BUILDING_CIRCUS_MAXIMUS_HELP</Help>
+			<Description>TXT_KEY_BUILDING_FLAV</Description>
+			<Civilopedia>TXT_KEY_BUILDING_CIRCUS_MAXIMUS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_CIRCUS_MAXIMUS_STRATEGY</Strategy>
+			<ArtDefineTag>ART_DEF_BUILDING_CIRCUS_MAXIMUS</ArtDefineTag>
+			<UnmoddedHappiness>10</UnmoddedHappiness>
+			<NukeImmune>true</NukeImmune>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<NeverCapture>true</NeverCapture>
+			<IconAtlas>NEW_BLDG_ATLAS_DLC</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_SEOWON</Type>
+			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
+			<Cost>160</Cost>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<FaithCost>200</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Help>TXT_KEY_BUILDING_SEOWON_HELP</Help>
+			<Description>TXT_KEY_BUILDING_SEOWON</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_UNIVERSITY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_UNIVERSITY_STRATEGY</Strategy>
+			<ArtDefineTag>ART_DEF_BUILDING_UNIVERSITY</ArtDefineTag>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<HurryCostModifier>15</HurryCostModifier>
+			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+		</Row>
+		<Update>
+			<Where Type="BUILDING_FACTORY" />
+			<Set XBuiltTriggersIdeologyChoice="0" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PENTAGON" />
+			<Set Cost="905" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PALAZZO" />
+			<Set HappinessPerXPolicies="4" />
+		</Update>
+		<Row>
+			<Type>BUILDING_HONOR_GENERAL</Type>
+			<BuildingClass>BUILDINGCLASS_HONOR_GENERAL</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_HONOR_GENERAL_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HONOR_GENERAL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_HONOR_GENERAL_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>52</PortraitIndex>
+			<Happiness>0</Happiness>
+		</Row>
+		<Row>
+			<Type>BUILDING_HONOR_GLOBAL_HAPPY</Type>
+			<BuildingClass>BUILDINGCLASS_HONOR_GLOBAL_HAPPY</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>52</PortraitIndex>
+			<UnmoddedHappiness>4</UnmoddedHappiness>
+		</Row>
+		<Update>
+			<Where Type="BUILDING_PHOENICIAN_TRAIT" />
+			<Set NumTradeRouteBonus="2" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_COTHON" />
+			<Set Cost="60" MinAreaSize="-1" Water="false" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_SISTINE_CHAPEL" />
+			<Set GlobalCultureRateModifier="20" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TEMPLE" />
+			<Set GoldMaintenance="1" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_ISRAEL_TEMPLE" />
+			<Set GoldMaintenance="1" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_ZIGGGURAT" />
+			<Set GoldMaintenance="0" />
+		</Update>
+		<Row>
+			<Type>BUILDING_SUPERMARKET</Type>
+			<BuildingClass>BUILDINGCLASS_SUPERMARKET</BuildingClass>
+			<Cost>75</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_SUPERMARKET_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_SUPERMARKET_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_SUPERMARKET_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_SUPERMARKET_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<Happiness>0</Happiness>
+			<PortraitIndex>22</PortraitIndex>
+			<IconAtlas>TECH_ATLAS_1</IconAtlas>
+			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+		</Row>
+
+		<Row>
+			<Type>BUILDING_EMBASSAY</Type>
+			<BuildingClass>BUILDINGCLASS_EMBASSAY</BuildingClass>
+			<Cost>75</Cost>
+			<MutuallyExclusiveGroup>2</MutuallyExclusiveGroup>
+			<NukeImmune>true</NukeImmune>
+			<Help>Embassay</Help>
+			<Description>Embassay</Description>
+			<Civilopedia>Embassay</Civilopedia>
+			<Strategy>Embassay</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<Happiness>0</Happiness>
+			<PortraitIndex>19</PortraitIndex>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
+		</Row>
+		<Row>
+			<Type>BUILDING_CAP_EMBASSAY</Type>
+			<BuildingClass>BUILDINGCLASS_CAP_EMBASSAY</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>Capital Embassay</Help>
+			<Description>Capital Embassay</Description>
+			<Civilopedia>Capital Embassay</Civilopedia>
+			<Strategy>Capital Embassay</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<Happiness>0</Happiness>
+			<PortraitIndex>19</PortraitIndex>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
+		</Row>
+		<Update>
+			<Where Type="BUILDING_PALACE" />
+			<Set MutuallyExclusiveGroup="2" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_FORBIDDEN_PALACE" />
+			<Set UnhappinessModifier="0" SpecialistType="SPECIALIST_FARMER" SpecialistCount="1"
+				GreatPeopleRateChange="2" NumTradeRouteBonus="1" PrereqTech="TECH_CIVIL_SERVICE" Cost="300" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_ARTIST" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_WRITER" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_MUSICIAN" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_ADMIRAL" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_ENGINEER" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_GENERAL" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PIETY_MERCHANT" />
+			<Set FaithCost="1245" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_MAUSOLEUM_HALICARNASSUS" />
+			<Set GreatPersonExpendGold="75" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PLAZA_DE_TOROS" />
+			<Set Happiness="3" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_CHICHEN_ITZA" />
+			<Set Happiness="2" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TIMMYS" />
+			<Set PrereqTech="TECH_BANKING" SpecialistCount="1" BuildingClass="BUILDINGCLASS_BANK"
+				Cost="220" Happiness="1" />
+		</Update>
+		<Update>
+			<Where Type="BUILDING_KREPOST" />
+			<Set Cost="51" />
+		</Update>
+		<Row> 
+			<Type>BUILDING_SWISS_REISLAUFER</Type> 
+			<Description>TXT_KEY_BUILDING_SWISS_REISLAUFER</Description> 
+			<Civilopedia>TXT_KEY_BUILDING_SWISS_REISLAUFER_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_SWISS_REISLAUFER_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_SWISS_REISLAUFER_HELP</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<Cost>160</Cost>  
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_ARMORY</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag> 
+			<TrainedFreePromotion>PROMOTION_SWISS_MOUNTAINEER</TrainedFreePromotion>
+			<PrereqTech>TECH_STEEL</PrereqTech> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>1</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_SWISS_SKI_RESORT</Type> 
+			<Description>TXT_KEY_BUILDING_SWISS_SKI_RESORT</Description> 
+			<Civilopedia>TXT_KEY_BUILDING_SWISS_SKI_RESORT_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_SWISS_SKI_RESORT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_SWISS_SKI_RESORT_HELP</Help> 
+			<GoldMaintenance>0</GoldMaintenance> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<Cost>250</Cost>
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>66</ConquestProb> 
+			<Happiness>3</Happiness> 
+			<BuildingClass>BUILDINGCLASS_STADIUM</BuildingClass> 
+			<PrereqTech>TECH_ELECTRICITY</PrereqTech> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas>
+			<EnhancedYieldTech>TECH_ELECTRICITY</EnhancedYieldTech> 
+			<TechEnhancedTourism>5</TechEnhancedTourism>			
+		</Row>
+		<Row> 
+			<Type>BUILDING_SWISS_TRAIT</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_SWISS_TRAIT</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
 	</Buildings>
 
 	<Table name="Calendars">
@@ -91743,11 +93096,6 @@ Fruitstrike
 			<BuildingType>BUILDING_KNYAZ</BuildingType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_CANADA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<BuildingType>BUILDING_TIMMYS</BuildingType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_KONGO</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
 			<BuildingType>BUILDING_SLAVE</BuildingType>
@@ -91950,6 +93298,80 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MYSORE</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
 			<BuildingType>BUILDING_MYSORE_PALACE</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CANADA</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<BuildingType>BUILDING_TIMMYS</BuildingType>
+		</Row>
+		<Update>
+			<Set BuildingClassType="BUILDINGCLASS_FACTORY" />
+			<Where CivilizationType="CIVILIZATION_PHOENICIAN" />
+		</Update>
+		<Row>
+			<CivilizationType>CIVILIZATION_JURCHEN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+			<BuildingType>BUILDING_HAMMAM</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+			<BuildingType>BUILDING_HUNTING_GROUNDS</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ENGLAND</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<BuildingType>BUILDING_STEAM</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MONGOL</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<BuildingType>BUILDING_GER</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GREECE</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<BuildingType>BUILDING_SPARTA</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_AMERICA</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<BuildingType>BUILDING_MCD</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_DENMARK</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROME</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<BuildingType>BUILDING_FLAV</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PRUSSIA</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
+			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_STADIUM</BuildingClassType> 
+			<BuildingType>BUILDING_SWISS_SKI_RESORT</BuildingType> 
 		</Row>
 	</Civilization_BuildingClassOverrides>
 
@@ -106020,6 +107442,90 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MYSORE</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_MYSORE_20</CityName>
 		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_0</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_1</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_2</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_3</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_4</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_5</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_6</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_7</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_8</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_9</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_10</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_11</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_12</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_13</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_14</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_15</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_16</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_17</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_18</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_19</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_SWISS_20</CityName> 
+		</Row>
 	</Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -106521,6 +108027,18 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MYSORE</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_SIAM</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_SIAM_TRAIT</BuildingClassType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PHOENICIAN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PHOENICIAN_TRAIT</BuildingClassType>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
 	</Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -106969,6 +108487,10 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_MYSORE</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
 	</Civilization_FreeTechs>
 
@@ -107644,6 +109166,12 @@ Fruitstrike
 			<Count>1</Count>
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
 	</Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -108080,6 +109608,10 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_MYSORE</CivilizationType>
 			<LeaderheadType>LEADER_MC_AKBAR</LeaderheadType>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<LeaderheadType>LEADER_DUFOUR</LeaderheadType> 
 		</Row>
 	</Civilization_Leaders>
 
@@ -112709,6 +114241,46 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MYSORE</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_MC_MUGHAL_9</SpyName>
 		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_0</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_1</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_2</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_3</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_4</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_5</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_6</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_7</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_8</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_SWISS_9</SpyName> 
+		</Row>
 	</Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -113075,6 +114647,10 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
 			<RegionType>REGION_DESERT</RegionType>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<RegionType>REGION_HILLS</RegionType> 
 		</Row>
 	</Civilization_Start_Region_Priority>
 
@@ -116372,6 +117948,27 @@ Fruitstrike
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_MUGHAL</DawnOfManAudio>
 			<SoundtrackTag>India</SoundtrackTag>
 		</Row>
+		<Row>
+			<ID>107</ID>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<Type>CIVILIZATION_SWISS</Type>
+			<Description>TXT_KEY_CIV_SWISS_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_SWISS_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_SWISS_ADJECTIVE</Adjective>
+			<CivilopediaTag>TXT_KEY_CIV_SWISS_PEDIA</CivilopediaTag>
+			<DefaultPlayerColor>PLAYERCOLOR_SWISS</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_GERMANY</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>SWISS_FLAG</AlphaIconAtlas> 
+			<MapImage>DufourSwissMap.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV_SWISS_PEDIA_TEXT_1</DawnOfManQuote> 
+			<DawnOfManImage>DufourSwissDOM.dds</DawnOfManImage> 
+		</Row>
 	</Civilizations>
 
 	<Table name="Climates">
@@ -119298,6 +120895,22 @@ Fruitstrike
 			<Red>0.188</Red>
 			<Green>0.376</Green>
 			<Blue>0.188</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>365</ID>
+			<Type>COLOR_PLAYER_SWISS_ICON</Type>
+			<Red>0.765</Red>
+			<Green>0.192</Green>
+			<Blue>0.286</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>366</ID>
+			<Type>COLOR_PLAYER_SWISS_BACKGROUND</Type>
+			<Red>0.945</Red>
+			<Green>0.871</Green>
+			<Blue>0.871</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors>
@@ -164092,6 +165705,92 @@ Fruitstrike
 			<IconsPerRow>3</IconsPerRow>
 			<IconsPerColumn>3</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>SWISS_FLAG</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SwissAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_FLAG</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SwissAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_FLAG</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>SwissAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_FLAG</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>SwissAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_FLAG</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>SwissAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		
+		<Row> 
+			<Atlas>SWISS_REISLAUFER_FLAG</Atlas> 
+			<IconSize>32</IconSize> 
+			<Filename>ReislauferFlag_32.dds</Filename> 
+			<IconsPerRow>1</IconsPerRow> 
+			<IconsPerColumn>1</IconsPerColumn> 
+		</Row>
+		
+		<Row>
+			<Atlas>SWISS_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>SwissIconAtlas_256.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>8</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SwissIconAtlas_128.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>8</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>SwissIconAtlas_80.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>8</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SwissIconAtlas_64.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>8</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>SwissIconAtlas_45.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>8</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SWISS_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>SwissIconAtlas_32.dds</Filename>
+			<IconsPerRow>8</IconsPerRow>
+			<IconsPerColumn>8</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="Improvement_AdjacentCityYields">
@@ -197349,6 +199048,14 @@ Fruitstrike
 			<LeaderType>LEADER_MC_AKBAR</LeaderType>
 			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
 		</Row>
+		<Update>
+			<Where LeaderType="LEADER_MC_ASHOKA" />
+			<Set TraitType="TRAIT_INSCRIPTIONS2" /> <!-- this does literally nothing -->
+		</Update>
+		<Row> 
+			<LeaderType>LEADER_DUFOUR</LeaderType> 
+			<TraitType>TRAIT_SWISS_BANKS</TraitType> 
+		</Row>
 	</Leader_Traits>
 
 	<Table name="Leaders">
@@ -200006,6 +201713,28 @@ Fruitstrike
 			<Meanness>6</Meanness>
 			<PortraitIndex>4</PortraitIndex>
 			<IconAtlas>MC_INDIA_ATLAS</IconAtlas>
+		</Row>
+		<Row> 
+			<ID>106</ID> 
+			<Type>LEADER_DUFOUR</Type> 
+			<Description>TXT_KEY_LEADER_DUFOUR</Description> 
+			<CivilopediaTag>TXT_KEY_LEADER_DUFOUR_PEDIA</CivilopediaTag>
+			<ArtDefineTag>Dufour_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
+			<Boldness>8</Boldness>
+			<DiploBalance>7</DiploBalance>
+			<WarmongerHate>3</WarmongerHate>
+			<DenounceWillingness>3</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>2</Loyalty>
+			<Neediness>2</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>3</Chattiness>
+			<Meanness>7</Meanness>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas>
 		</Row>
 	</Leaders>
 
@@ -210556,6 +212285,13 @@ Fruitstrike
 			<Type>PLAYERCOLOR_MC_MUGHAL</Type>
 			<PrimaryColor>COLOR_PLAYER_MC_MUGHAL_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_MC_MUGHAL_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<ID>173</ID>
+			<Type>PLAYERCOLOR_SWISS</Type>
+			<PrimaryColor>COLOR_PLAYER_SWISS_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_SWISS_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors>
@@ -261206,6 +262942,11 @@ Fruitstrike
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
 		</Row>
+		<Row>
+			<Type>TRAIT_SWISS_BANKS</Type> 
+			<Description>TXT_KEY_TRAIT_SWISS_BANKS_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC</ShortDescription> 
+		</Row>
 	</Traits>
 
 	<Table name="TurnTimers">
@@ -262439,6 +264180,16 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_PATRO_MUSICIAN</DefaultUnit>
+		</Row>
+		<Row> 
+			<ID>108</ID> 
+			<Type>UNITCLASS_SWISS_REISLAUFER</Type> 
+			<Description>TXT_KEY_UNIT_SWISS_REISLAUFER</Description> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<InstanceCostModifier>0</InstanceCostModifier> 
+			<DefaultUnit>UNIT_SWISS_REISLAUFER</DefaultUnit> 
 		</Row>
 	</UnitClasses>
 
@@ -266138,6 +267889,34 @@ Fruitstrike
 			<PromotionType>PROMOTION_LITE_AKKAD_IGNORE_ZOC</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
 	</UnitPromotions_UnitCombats>
 
 	<Table name="Unit_AITypes">
@@ -269487,6 +271266,10 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
 			<UnitClassType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassType>
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
+			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 		</Row>
 	</Unit_ClassUpgrades>
 
@@ -274035,6 +275818,96 @@ Fruitstrike
 			<UnitType>UNIT_MC_HAWAIIAN_KOA</UnitType>
 			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
 		</Row>
+		<Delete UnitType="UNIT_TRIPLANE" />
+		<Row>
+			<UnitType>UNIT_TRIPLANE</UnitType>
+			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIPLANE</UnitType>
+			<PromotionType>PROMOTION_AIR_SWEEP</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIPLANE</UnitType>
+			<PromotionType>PROMOTION_AIR_RECON</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIPLANE</UnitType>
+			<PromotionType>PROMOTION_ANTI_AIR_II</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_NUCLEAR_MISSILE</UnitType>
+			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SUBMARINE</UnitType>
+			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_NUCLEAR_SUBMARINE</UnitType>
+			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
+		</Row>
+		<Delete UnitType="UNIT_VIETCONG" />
+		<Row>
+			<UnitType>UNIT_RIFLEMAN</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_SCOTTISH_GALLOWGLASS</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_GREAT_WAR_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TURKISH_GWI</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FORCE_PUBLIQUE</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_VIETCONG</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANTI_AIRCRAFT_GUN</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MOBILE_SAM</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HONOR_GENERAL</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_GREAT_GENERAL</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
+			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+		</Row>
 	</Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -277500,6 +279373,11 @@ Fruitstrike
 			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>100</Yield>
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>200</Yield> 
 		</Row>
 	</Unit_YieldFromKills>
 
@@ -298473,6 +300351,308 @@ Fruitstrike
 			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
 			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+		<Update>
+			<Where Type="UNIT_SCIENTIST" />
+			<Set BaseBeakersTurnsToCount="6" />
+		</Update>
+		<Delete Type="UNIT_JAPANESE_SAMURAI" />
+		<Delete Type="UNIT_SHOSHONE_PATHFINDER" />
+		<!--
+		<Update>
+			<Where Type="UNIT_SPANISH_TERCIO" />
+			<Set Combat="30" ObsoleteTech="TECH_BALLISTICS" />
+		</Update>
+		-->
+		<Update>
+			<Where Type="UNIT_FORCE_PUBLIQUE" />
+			<Set Combat="51" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_ETHIOPIAN_MEHAL_SEFARI" />
+			<Set Combat="35" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_FRENCH_FOREIGNLEGION" />
+			<Set Combat="45" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_TURKISH_GWI" />
+			<Set Combat="48" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_PHILIPINO_MARINE" />
+			<Set Combat="50" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_DALAILAMA" />
+			<Set GoldenAgeTurns="8" ReligionSpreads="4" ReligiousStrength="1000" />
+		</Update>
+		<Delete Type="UNIT_OTTOMAN_SIPAHI" />
+		<Delete Type="UNIT_ENGLISH_SHIPOFTHELINE" />
+		<Delete Type="UNIT_MONGOLIAN_KESHIK" />
+		<Delete Type="UNIT_GREEK_HOPLITE" />
+		<Delete Type="UNIT_AMERICAN_MINUTEMAN" />
+		<Delete Type="UNIT_DANISH_LONGSHIP" />
+		<Delete Type="UNIT_ROMAN_BALLISTA" />
+		<Delete Type="UNIT_KOREAN_HWACHA" />
+		<Delete Type="UNIT_TOTENKOPF" />
+		<Update>
+			<Set PrereqTech="TECH_RIFLING" />
+			<Where Type="UNIT_LANDWHER" />
+		</Update>
+		<Update>
+			<Set PrereqTech="TECH_BALLISTICS" />
+			<Where Type="UNIT_JAPANESE_ZERO" />
+		</Update>
+		<Update>
+			<Set PrereqTech="TECH_RIFLING" />
+			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
+		</Update>
+		<Update>
+			<Set Combat="70" />
+			<Where Type="UNIT_HELICOPTER_GUNSHIP" />
+		</Update>
+		<Update>
+			<Set Cost="200" />
+			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
+		</Update>
+		<Update>
+			<Set Combat="31" />
+			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
+		</Update>
+		<Update>
+			<Set Cost="1900" />
+			<Where Type="UNIT_NUCLEAR_MISSILE" />
+		</Update>
+		<Update>
+			<Set Cost="90" />
+			<Where Type="UNIT_CARGO_SHIP" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_MUSICIAN" />
+			<Set Moves="4" />
+		</Update>
+		<Row>
+			<Type>UNIT_PATRON</Type>
+			<Description>TXT_KEY_UNIT_GREAT_PATRON</Description>
+			<Civilopedia>TXT_KEY_CIV5_GREATENGINEERS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GREAT_PATRON_STRATEGY</Strategy>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>4</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_PATRON</Class>
+			<Special>SPECIALUNIT_PEOPLE</Special>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_ENGINEER</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>1</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_ENGINEER</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>GREAT_PERSON</MoveRate>
+			<UnitFlagIconOffset>2</UnitFlagIconOffset>
+			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>22</PortraitIndex>
+			<IconAtlas>TECH_ATLAS_1</IconAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_HONOR_GENERAL</Type>
+			<Description>TXT_KEY_UNIT_GREAT_GENERAL</Description>
+			<Civilopedia>TXT_KEY_CIV5_GREATGENERALS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GREAT_GENERAL_STRATEGY</Strategy>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>4</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_HONOR_GENERAL</Class>
+			<Special>SPECIALUNIT_PEOPLE</Special>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>1</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>true</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>GREAT_PERSON</MoveRate>
+			<UnitFlagIconOffset>90</UnitFlagIconOffset>
+			<PortraitIndex>48</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Update>
+			<Where Type="UNIT_WWI_BOMBER" />
+			<Set Range="8" RangedCombat="50" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_TRIPLANE" />
+			<Set Range="6" AirInterceptRange="6" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_FAST_WORKER" />
+			<Set Cost="48" />
+		</Update>
+		<Update>
+			<Where Type="UNIT_PHILIPINO_MARINE" />
+			<Set Cost="460" />
+		</Update>
+		<Row> 
+			<Type>UNIT_SWISS_REISLAUFER</Type> 
+			<Description>TXT_KEY_UNIT_SWISS_REISLAUFER</Description> 
+			<Civilopedia>TXT_KEY_UNIT_SWISS_REISLAUFER_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_SWISS_REISLAUFER_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_SWISS_REISLAUFER_HELP</Help> 
+			<Combat>20</Combat>
+			<Cost>-1</Cost>
+			<MoveAfterPurchase>true</MoveAfterPurchase> 
+			<Moves>3</Moves> 
+			<BaseSightRange>2</BaseSightRange> 
+			<Class>UNITCLASS_SWISS_REISLAUFER</Class> 
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_RIFLEMAN</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<NukeDamageLevel>-1</NukeDamageLevel> 
+			<CombatLimit>100</CombatLimit> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_U_GERMAN_LANDSKNECHT</UnitArtInfo> 
+			<ShowInPedia>true</ShowInPedia> 
+			<MoveRate>BIPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<PortraitIndex>34</PortraitIndex> 
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
+			<UnitFlagAtlas>SWISS_REISLAUFER_FLAG</UnitFlagAtlas> 
+		</Row>
 	</Units>
 
 	<Table name="Victories">
@@ -299901,22 +302081,6 @@ Fruitstrike
 	<!-- Religion -->
 	<!-- Buildings -->
 
-	<Buildings>
-		<Update>
-			<Set PrereqTech="TECH_BRONZE_WORKING" />
-			<Where Type="BUILDING_HEROIC_EPIC" />
-		</Update>
-		<Update>
-			<Set Happiness="1" SpecialistCount="1" SpecialistType="SPECIALIST_ARTIST" FaithCost="225" />
-			<Where Type="BUILDING_CATHEDRAL" />
-		</Update>
-	</Buildings>
-	<Building_YieldChanges>
-		<Update>
-			<Set Yield="3" />
-			<Where BuildingType="BUILDING_CATHEDRAL" YieldType="YIELD_CULTURE" />
-		</Update>
-	</Building_YieldChanges>
 	<Building_DomainProductionModifiers>
 		<Delete BuildingType="BUILDING_TRADE_HARBOUR" />
 	</Building_DomainProductionModifiers>
@@ -300313,319 +302477,7 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_WRITER</BuildingClassType>
 		</Row>
 	</Belief_BuildingClassFaithPurchase>
-	<BuildingClasses>
-		<Delete Type="BUILDINGCLASS_SYNAGOGUE" />
-		<Delete Type="BUILDINGCLASS_VIHARA" />
-		<Delete Type="BUILDINGCLASS_PAGODA" />
-		<Delete Type="BUILDINGCLASS_MANDIR" />
-		<Delete Type="BUILDINGCLASS_GURDWARA" />
-		<Delete Type="BUILDINGCLASS_MONASTERY" />
-		<Row>
-			<Type>BUILDINGCLASS_SYNAGOGUE</Type>
-			<DefaultBuilding>BUILDING_SYNAGOGUE</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_VIHARA</Type>
-			<DefaultBuilding>BUILDING_VIHARA</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_VIHARA</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_CHURCH</Type>
-			<DefaultBuilding>BUILDING_CHURCH</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_CHURCH</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_PAGODA</Type>
-			<DefaultBuilding>BUILDING_PAGODA</DefaultBuilding>
-			<Description>BUILDING_PAGODA</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_MAN</Type>
-			<DefaultBuilding>BUILDING_MAN</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_MAN</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_MONA</Type>
-			<DefaultBuilding>BUILDING_MONA</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_MONA</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_GUG</Type>
-			<DefaultBuilding>BUILDING_GUG</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_GUG</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_STUPA</Type>
-			<DefaultBuilding>BUILDING_STUPA</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_STUPA</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_KIVA</Type>
-			<DefaultBuilding>BUILDING_KIVA</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_KIVA</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_HOF</Type>
-			<DefaultBuilding>BUILDING_HOF</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_HOF</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_SIAM_TRAIT</Type>
-			<DefaultBuilding>BUILDING_SIAM_TRAIT</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_ARSENAL_DEMOCRACY</Type>
-			<DefaultBuilding>BUILDING_ARSENAL_DEMOCRACY</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
-		</Row>
-	</BuildingClasses>
-	<Buildings>
-		<Delete Type="BUILDING_SYNAGOGUE" />
-		<Delete Type="BUILDING_VIHARA" />
-		<Delete Type="BUILDING_PAGODA" />
-		<Delete Type="BUILDING_MANDIR" />
-		<Delete Type="BUILDING_GURDWARA" />
-		<Delete Type="BUILDING_MONASTERY" />
-		<Row>
-			<Type>BUILDING_SYNAGOGUE</Type>
-			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
-			<Happiness>1</Happiness>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_SYNAGOGUE</Help>
-			<Strategy>TXT_KEY_BUILDING_SYNAGOGUE_STRATEGY</Strategy>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<ConquestProb>100</ConquestProb>
-			<PortraitIndex>61</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_VIHARA</Type>
-			<BuildingClass>BUILDINGCLASS_VIHARA</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_VIHARA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-			<SpecialistCount>0</SpecialistCount>
-			<ConquestProb>100</ConquestProb>
-			<Happiness>1</Happiness>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>5</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_CHURCH</Type>
-			<BuildingClass>BUILDINGCLASS_CHURCH</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_CHURCH</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<Happiness>1</Happiness>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>0</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_PAGODA</Type>
-			<BuildingClass>BUILDINGCLASS_PAGODA</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_PAGODA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<Happiness>1</Happiness>
-			<FoodKept>10</FoodKept>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>6</PortraitIndex>
 
-		</Row>
-		<Row>
-			<Type>BUILDING_MAN</Type>
-			<BuildingClass>BUILDINGCLASS_MAN</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>75</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_MAN</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>6</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_MONA</Type>
-			<BuildingClass>BUILDINGCLASS_MONA</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>75</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_MONA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>38</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_GUG</Type>
-			<BuildingClass>BUILDINGCLASS_GUG</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>75</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_GUG</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>32</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_KIVA</Type>
-			<BuildingClass>BUILDINGCLASS_KIVA</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>120</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_KIVA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>32</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_HOF</Type>
-			<BuildingClass>BUILDINGCLASS_HOF</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>120</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Happiness>1</Happiness>
-			<Description>TXT_KEY_BUILDING_HOF</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>0</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_STUPA</Type>
-			<BuildingClass>BUILDINGCLASS_STUPA</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Happiness>2</Happiness>
-			<Description>TXT_KEY_BUILDING_STUPA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>32</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_SIAM_TRAIT</Type>
-			<Description>Trait</Description>
-			<Civilopedia>Trait</Civilopedia>
-			<Strategy>Trait</Strategy>
-			<Help>Trait</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_SIAM_TRAIT</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<PortraitIndex>2</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_ARSENAL_DEMOCRACY</Type>
-			<Description>AD_Policy</Description>
-			<Civilopedia>AD_Policy</Civilopedia>
-			<Strategy>AD_Policy</Strategy>
-			<Help>AD_POLICY</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_ARSENAL_DEMOCRACY</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<PortraitIndex>2</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</Type>
-			<Description>TXT_KEY_BUILDING_EAST_INDIA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_EAST_INDIA_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_EAST_INDIA_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_NATIONAL_TREASURY_HELP</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>true</NukeImmune>
-			<Cost>125</Cost>
-			<NumCityCostMod>30</NumCityCostMod>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<TradeRouteRecipientBonus>4</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>2</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>1</NumTradeRouteBonus>
-			<BuildingClass>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClass>
-			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_TREASURY</ArtDefineTag>
-			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_GUILDS</PrereqTech>
-			<PortraitIndex>0</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas>
-		</Row>
-	</Buildings>
-	<Building_FreeUnits>
-		<Row>
-			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
-			<UnitType>UNIT_MERCHANT</UnitType>
-			<NumUnits>1</NumUnits>
-		</Row>
-	</Building_FreeUnits>
 	<Building_RiverPlotYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_SIAM_TRAIT</BuildingType>
@@ -300633,179 +302485,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Building_RiverPlotYieldChanges>
-	<Building_YieldChanges>
-		<Update>
-			<Where BuildingType="BUILDING_MOSQUE" YieldType="YIELD_CULTURE" />
-			<Set Yield="2" />
-		</Update>
-		<Update>
-			<Where BuildingType="BUILDING_MOSQUE" YieldType="YIELD_FAITH" />
-			<Set Yield="4" />
-		</Update>
-		<Update>
-			<Where BuildingType="BUILDING_DARBAS" YieldType="YIELD_SCIENCE" />
-			<Set Yield="2" />
-		</Update>
-		<Row>
-			<BuildingType>BUILDING_OUTREMER</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VOKHI</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SPARTA</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HANSE</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DARBAS</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VIHARA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VIHARA</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VIHARA</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CHURCH</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CHURCH</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CHURCH</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PAGODA</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PAGODA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PAGODA</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STUPA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_GUG</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MONA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MONA</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_KIVA</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_KIVA</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HOF</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HOF</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HOF</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>4</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>4</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Update>
-			<Where BuildingType="BUILDING_DOJO" YieldType="YIELD_SCIENCE" />
-			<Set Yield="0" />
-		</Update>
-	</Building_YieldChanges>
+
 	<Building_YieldModifiers>
 		<Row>
 			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
@@ -304087,34 +305767,6 @@ Fruitstrike
 	</Belief_ResourceYieldChanges>
 	<!-- End Religion -->
 
-	<Building_DomainFreeExperiences>
-
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<DomainType>DOMAIN_HOVER</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<DomainType>DOMAIN_SEA</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<DomainType>DOMAIN_AIR</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
-			<DomainType>DOMAIN_AIR</DomainType>
-			<Experience>15</Experience>
-		</Row>
-	</Building_DomainFreeExperiences>
 	<Building_BuildingClassYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_KREMLIN</BuildingType>
@@ -304212,133 +305864,6 @@ Fruitstrike
 			<Modifier>20</Modifier>
 		</Row>
 	</Building_UnitCombatProductionModifiers>
-	<Buildings>
-		<Update>
-			<Where Type="BUILDING_MOSQUE_OF_DJENNE" />
-			<Set GreatPeopleRateChange="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_GREAT_LIBRARY" />
-			<Set FreeTechs="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_TEMPLE_ARTEMIS" />
-			<Set PrereqTech="TECH_MATHEMATICS" Cost="250" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_ORACLE" />
-			<Set FreePolicies="0" PolicyCostModifier="-10" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_TERRACOTTA_ARMY" />
-			<Set InstantMilitaryIncrease="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_TERRACOTTA_ARMY" />
-			<Set FreeBuildingThisCity="BUILDINGCLASS_ARMORY" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PRORA_RESORT" />
-			<Set FreePolicies="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_STATUE_OF_LIBERTY" />
-			<Set FreePolicies="0" />
-		</Update>
-		<Update>
-			<Set UnmoddedHappiness="5" LocalPopulationChange="5" />
-			<Where Type="BUILDING_STATUE_OF_LIBERTY" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_KREMLIN" />
-			<Set FreePolicies="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_CRISTO_REDENTOR" />
-			<Set FreePolicies="1" PolicyCostModifier="0" Cost="1060" />
-		</Update>
-		<!--
-		<Update>
-			<Where Type="BUILDING_CRISTO_REDENTOR"/>
-			<Set FreePolicies="0" PolicyCostModifier="-15" Cost="1060"/>
-		</Update>
-		-->
-		<Update>
-			<Where BuildingClass="BUILDINGCLASS_ANGKOR_WAT" />
-			<Set PrereqTech="TECH_EDUCATION" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_BOMB_SHELTER" />
-			<Set PrereqTech="TECH_ADVANCED_BALLISTICS" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_LEANING_TOWER" />
-			<Set FreeBuilding="BUILDINGCLASS_GARDEN" GlobalGreatPeopleRateModifier="0"
-				GreatPeopleRateModifier="20" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_OXFORD_UNIVERSITY" />
-			<Set FreeTechs="0" />
-		</Update>
-		<Update>
-			<Where BuildingClass="BUILDINGCLASS_PENTAGON" />
-			<Set PrereqTech="TECH_BALLISTICS" />
-		</Update>
-		<Update>
-			<Where BuildingClass="BUILDINGCLASS_NEUSCHWANSTEIN" />
-			<Set PrereqTech="TECH_INDUSTRIALIZATION" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_DARBAS" />
-			<Set PreReqTech="TECH_EDUCATION" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_HANSE" />
-			<Set CityStateTradeRouteProductionModifier="0" TradeRouteTargetBonus="0"
-				TradeRouteRecipientBonus="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_MC_TONGAN_MALAE" />
-			<Set PreReqTech="TECH_POTTERY" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_TRADE_HARBOUR" />
-			<Set PreReqTech="TECH_INDUSTRIALIZATION" SpecialistType="SPECIALIST_ENGINEER"
-				SpecialistCount="2" Cost="360" FaithCost="533" GoldMaintenance="3" UnlockedByBelief="true"
-				Water="false" TradeRouteSeaDistanceModifier="0" TradeRouteSeaGoldBonus="0"
-				BuildingClass="BUILDINGCLASS_FACTORY" AllowsWaterRoutes="0" HurryCostModifier="0" />
-		</Update>
-		<Update>
-			<Where BuildingClass="BUILDINGCLASS_CARAVANSARY" />
-			<Set Cost="75" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_BURJ" />
-			<Set PreReqTech="TECH_ARCHAEOLOGY" LandmarksTourismPercent="0" GreatWorksTourismModifier="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_FALU_GRUVA" />
-			<Set NumCityCostMod="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_OUTREMER" />
-			<Set Cost="75" Happiness="0" BuildingClass="BUILDINGCLASS_CARAVANSARY"
-				NoOccupiedUnhappiness="false" PreReqTech="TECH_HORSEBACK_RIDING" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_JARLIQ" />
-			<Set Cost="75" BuildingClass="BUILDINGCLASS_CARAVANSARY" NoOccupiedUnhappiness="false"
-				PreReqTech="TECH_HORSEBACK_RIDING" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PYRAMID" />
-			<Set SpecialistType="SPECIALIST_ARTIST" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_STONEHENGE" />
-			<Set SpecialistType="SPECIALIST_MUSICIAN" GreatPeopleRateChange="2" />
-		</Update>
-	</Buildings>
 	<Building_ImprovementYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
@@ -304353,27 +305878,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 	</Building_ImprovementYieldChanges>
-	<Building_YieldChanges>
-		<Row>
-			<BuildingType>BUILDING_GREAT_LIBRARY</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ORACLE</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>4</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_COTHON</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Update>
-			<Where BuildingType="BUILDING_OXFORD_UNIVERSITY" YieldType="YIELD_SCIENCE" />
-			<Set Yield="10" />
-		</Update>
-	</Building_YieldChanges>
 
 	<Building_YieldModifiers>
 		<Row>
@@ -304982,457 +306486,7 @@ Fruitstrike
 			<Yield>1</Yield> 
 		</Row>
 	</Improvement_TechYieldChanges>
-	<Civilization_FreeBuildingClasses>
-		<Row>
-			<CivilizationType>CIVILIZATION_SIAM</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_SIAM_TRAIT</BuildingClassType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_PHOENICIAN</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_PHOENICIAN_TRAIT</BuildingClassType>
-		</Row>
-	</Civilization_FreeBuildingClasses>
-	<Buildings>
-		<Update>
-			<Where Type="BUILDING_COFFEE_HOUSE" />
-			<Set PrereqTech="TECH_PRINTING_PRESS" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_CHICHEN_ITZA" />
-			<Set SpecialistType="SPECIALIST_ENGINEER" />
-		</Update>
-	</Buildings>
-	<Units>
-		<Update>
-			<Where Type="UNIT_SCIENTIST" />
-			<Set BaseBeakersTurnsToCount="6" />
-		</Update>
-		<Delete Type="UNIT_JAPANESE_SAMURAI" />
-		<Delete Type="UNIT_SHOSHONE_PATHFINDER" />
-		<!--
-		<Update>
-			<Where Type="UNIT_SPANISH_TERCIO" />
-			<Set Combat="30" ObsoleteTech="TECH_BALLISTICS" />
-		</Update>
-		-->
-		<Update>
-			<Where Type="UNIT_FORCE_PUBLIQUE" />
-			<Set Combat="51" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_ETHIOPIAN_MEHAL_SEFARI" />
-			<Set Combat="35" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_FRENCH_FOREIGNLEGION" />
-			<Set Combat="45" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_TURKISH_GWI" />
-			<Set Combat="48" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_PHILIPINO_MARINE" />
-			<Set Combat="50" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_DALAILAMA" />
-			<Set GoldenAgeTurns="8" ReligionSpreads="4" ReligiousStrength="1000" />
-		</Update>
-		<Delete Type="UNIT_OTTOMAN_SIPAHI" />
-		<Delete Type="UNIT_ENGLISH_SHIPOFTHELINE" />
-		<Delete Type="UNIT_MONGOLIAN_KESHIK" />
-		<Delete Type="UNIT_GREEK_HOPLITE" />
-		<Delete Type="UNIT_AMERICAN_MINUTEMAN" />
-		<Delete Type="UNIT_DANISH_LONGSHIP" />
-		<Delete Type="UNIT_ROMAN_BALLISTA" />
-		<Delete Type="UNIT_KOREAN_HWACHA" />
-		<Delete Type="UNIT_TOTENKOPF" />
-		<Update>
-			<Set PrereqTech="TECH_RIFLING" />
-			<Where Type="UNIT_LANDWHER" />
-		</Update>
-		<Update>
-			<Set PrereqTech="TECH_BALLISTICS" />
-			<Where Type="UNIT_JAPANESE_ZERO" />
-		</Update>
-		<Update>
-			<Set PrereqTech="TECH_RIFLING" />
-			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
-		</Update>
-		<Update>
-			<Set Combat="70" />
-			<Where Type="UNIT_HELICOPTER_GUNSHIP" />
-		</Update>
-		<Update>
-			<Set Cost="200" />
-			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
-		</Update>
-		<Update>
-			<Set Combat="31" />
-			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
-		</Update>
-	</Units>
-	<Civilization_BuildingClassOverrides>
-		<Update>
-			<Set BuildingClassType="BUILDINGCLASS_FACTORY" />
-			<Where CivilizationType="CIVILIZATION_PHOENICIAN" />
-		</Update>
-		<Row>
-			<CivilizationType>CIVILIZATION_JURCHEN</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
-			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
-			<BuildingType>BUILDING_HAMMAM</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
-			<BuildingType>BUILDING_HUNTING_GROUNDS</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_ENGLAND</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-			<BuildingType>BUILDING_STEAM</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_MONGOL</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
-			<BuildingType>BUILDING_GER</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_GREECE</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<BuildingType>BUILDING_SPARTA</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_AMERICA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<BuildingType>BUILDING_MCD</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_DENMARK</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_ROME</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<BuildingType>BUILDING_FLAV</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
-			<BuildingType>BUILDING_SEOWON</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_PRUSSIA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-		</Row>
-	</Civilization_BuildingClassOverrides>
-	<Buildings>
-		<Row>
-			<Type>BUILDING_VOLK</Type>
-			<Description>TXT_KEY_BUILDING_VOLK</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PUBLIC_SCHOOL_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_PUBLIC_SCHOOL_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_VOLK_HELP</Help>
-			<GoldMaintenance>3</GoldMaintenance>
-			<Cost>300</Cost>
-			<BuildingClass>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClass>
-			<ArtDefineTag>ART_DEF_BUILDING_PUBLIC_SCHOOL</ArtDefineTag>
-			<PrereqTech>TECH_SCIENTIFIC_THEORY</PrereqTech>
-			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-			<SpecialistCount>1</SpecialistCount>
-			<PortraitIndex>10</PortraitIndex>
-			<IconAtlas>MC_GREECE_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_CHINA</Type>
-			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
-			<Cost>-1</Cost>
-			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
-			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
-			<ArtDefineTag>THEATRE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<HurryCostModifier>10</HurryCostModifier>
-			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
-			<PortraitIndex>11</PortraitIndex>
-			<River>true</River>
-		</Row>
-		<Row>
-			<Type>BUILDING_HAMMAM</Type>
-			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
-			<FreeStartEra>ERA_FUTURE</FreeStartEra>
-			<Cost>150</Cost>
-			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
-			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_BUILDING_HAMMAM</Description>
-			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
-			<ArtDefineTag>THEATRE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
-			<Happiness>2</Happiness>
-			<HurryCostModifier>10</HurryCostModifier>
-			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
-			<PortraitIndex>11</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_HUNTING_GROUNDS</Type>
-			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass>
-			<Description>TXT_KEY_BUILDING_HUNTING_GROUNDS</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_GRANARY_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_GRANARY_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_GRANARY_HELP</Help>
-			<GoldMaintenance>1</GoldMaintenance>
-			<Cost>60</Cost>
-			<MinAreaSize>-1</MinAreaSize>
-			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes>
-			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
-			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra>
-			<PrereqTech>TECH_POTTERY</PrereqTech>
-			<HurryCostModifier>10</HurryCostModifier>
-			<PortraitIndex>13</PortraitIndex>
-			<IconAtlas>TECH_ATLAS_2</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_STEAM</Type>
-			<BuildingClass>BUILDINGCLASS_FACTORY</BuildingClass>
-			<Cost>240</Cost>
-			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
-			<Help>TXT_KEY_BUILDING_STEAM_HELP</Help>
-			<Description>TXT_KEY_BUILDING_STEAM</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_FACTORY_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_FACTORY_STRATEGY</Strategy>
-			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
-			<XBuiltTriggersIdeologyChoice>3</XBuiltTriggersIdeologyChoice>
-			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
-			<SpecialistCount>2</SpecialistCount>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
-			<HurryCostModifier>0</HurryCostModifier>
-			<PortraitIndex>5</PortraitIndex>
-			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_GER</Type>
-			<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass>
-			<Cost>90</Cost>
-			<GoldMaintenance>1</GoldMaintenance>
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
-			<Description>TXT_KEY_BUILDING_GER</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STABLE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_STABLE_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_GER_HELP</Help>
-			<ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<HurryCostModifier>25</HurryCostModifier>
-			<IconAtlas>GENGHIS_UNIT_ATLAS</IconAtlas>
-			<PortraitIndex>0</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_SPARTA</Type>
-			<BuildingClass>BUILDINGCLASS_BARRACKS</BuildingClass>
-			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
-			<Cost>75</Cost>
-			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
-			<Help>TXT_KEY_BUILDING_SPARTA_HELP</Help>
-			<Description>TXT_KEY_BUILDING_SPARTA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<HurryCostModifier>25</HurryCostModifier>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
-			<NeverCapture>true</NeverCapture>
-			<PortraitIndex>10</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_MCD</Type>
-			<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
-			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
-			<Cost>100</Cost>
-			<PrereqTech>TECH_CURRENCY</PrereqTech>
-			<Help>TXT_KEY_BUILDING_MARKET_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_MCD</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MARKET_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MARKET_STRATEGY</Strategy>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-			<SpecialistCount>1</SpecialistCount>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
-			<Happiness>1</Happiness>
-			<TradeRouteRecipientBonus>1</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>1</TradeRouteTargetBonus>
-			<HurryCostModifier>25</HurryCostModifier>
-			<IconAtlas>NEW_BLDG_ATLAS_DLC</IconAtlas>
-			<PortraitIndex>1</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_RUNE</Type>
-			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
-			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
-			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
-			<Cost>40</Cost>
-			<PrereqTech>TECH_POTTERY</PrereqTech>
-			<Description>TXT_KEY_BUILDING_RUNE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SHRINE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_SHRINE_STRATEGY</Strategy>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<ConquestProb>66</ConquestProb>
-			<MinAreaSize>-1</MinAreaSize>
-			<HurryCostModifier>25</HurryCostModifier>
-			<IconAtlas>BW_ATLAS_2</IconAtlas>
-			<PortraitIndex>2</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_FLAV</Type>
-			<BuildingClass>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClass>
-			<Cost>125</Cost>
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
-			<Help>TXT_KEY_BUILDING_CIRCUS_MAXIMUS_HELP</Help>
-			<Description>TXT_KEY_BUILDING_FLAV</Description>
-			<Civilopedia>TXT_KEY_BUILDING_CIRCUS_MAXIMUS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_CIRCUS_MAXIMUS_STRATEGY</Strategy>
-			<ArtDefineTag>ART_DEF_BUILDING_CIRCUS_MAXIMUS</ArtDefineTag>
-			<UnmoddedHappiness>10</UnmoddedHappiness>
-			<NukeImmune>true</NukeImmune>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<NeverCapture>true</NeverCapture>
-			<IconAtlas>NEW_BLDG_ATLAS_DLC</IconAtlas>
-			<PortraitIndex>0</PortraitIndex>
-		</Row>
-		<Row>
-			<Type>BUILDING_SEOWON</Type>
-			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
-			<Cost>160</Cost>
-			<PrereqTech>TECH_EDUCATION</PrereqTech>
-			<FaithCost>200</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Help>TXT_KEY_BUILDING_SEOWON_HELP</Help>
-			<Description>TXT_KEY_BUILDING_SEOWON</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_UNIVERSITY_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_UNIVERSITY_STRATEGY</Strategy>
-			<ArtDefineTag>ART_DEF_BUILDING_UNIVERSITY</ArtDefineTag>
-			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-			<SpecialistCount>2</SpecialistCount>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
-			<HurryCostModifier>15</HurryCostModifier>
-			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
-			<PortraitIndex>0</PortraitIndex>
-		</Row>
-		<Update>
-			<Where Type="BUILDING_FACTORY" />
-			<Set XBuiltTriggersIdeologyChoice="0" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PENTAGON" />
-			<Set Cost="905" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PALAZZO" />
-			<Set HappinessPerXPolicies="4" />
-		</Update>
-	</Buildings>
 
-	<BuildingClasses>
-		<Update>
-			<Where Type="BUILDING_OXFORD_UNIVERSITY" />
-			<Set MaxTeamInstances="-1" MaxPlayerInstances="1" />
-		</Update>
-	</BuildingClasses>
-	<Building_YieldChanges>
-		<Row>
-			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CHINA</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_IKANDA</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_IKANDA</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_IKANDA</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HAMMAM</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>6</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HUNTING_GROUNDS</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HUNTING_GROUNDS</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MCD</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MCD</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FLAV</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>8</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SILVERSMITH</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-	</Building_YieldChanges>
 	<Building_YieldModifiers>
 		<Row>
 			<BuildingType>BUILDING_STEAM</BuildingType>
@@ -305587,23 +306641,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Building_ResourceYieldChanges>
-	<Building_DomainFreeExperiences>
-		<Row>
-			<BuildingType>BUILDING_SPARTA</BuildingType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Experience>30</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SPARTA</BuildingType>
-			<DomainType>DOMAIN_SEA</DomainType>
-			<Experience>30</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SPARTA</BuildingType>
-			<DomainType>DOMAIN_AIR</DomainType>
-			<Experience>30</Experience>
-		</Row>
-	</Building_DomainFreeExperiences>
 	<Building_FeatureYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_PUBLIC_SCHOOL</BuildingType>
@@ -306096,16 +307133,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 	</Building_ResourceYieldChanges>
-	<Building_ClassesNeededInCity>
-		<Row>
-			<BuildingType>BUILDING_FLAV</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-		</Row>
-	</Building_ClassesNeededInCity>
 	<Building_PrereqBuildingClasses>
 		<Row>
 			<BuildingType>BUILDING_FLAV</BuildingType>
@@ -306205,104 +307232,6 @@ Fruitstrike
 			<Where Type="IMPROVEMENT_GOTH" />
 		</Update>
 	</Improvements>
-	<Unit_FreePromotions>
-		<Delete UnitType="UNIT_TRIPLANE" />
-		<Row>
-			<UnitType>UNIT_TRIPLANE</UnitType>
-			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_TRIPLANE</UnitType>
-			<PromotionType>PROMOTION_AIR_SWEEP</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_TRIPLANE</UnitType>
-			<PromotionType>PROMOTION_AIR_RECON</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_TRIPLANE</UnitType>
-			<PromotionType>PROMOTION_ANTI_AIR_II</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_NUCLEAR_MISSILE</UnitType>
-			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_SUBMARINE</UnitType>
-			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_NUCLEAR_SUBMARINE</UnitType>
-			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
-		</Row>
-		<Delete UnitType="UNIT_VIETCONG" />
-		<Row>
-			<UnitType>UNIT_RIFLEMAN</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_MC_SCOTTISH_GALLOWGLASS</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_GREAT_WAR_INFANTRY</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_TURKISH_GWI</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_FORCE_PUBLIQUE</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_INFANTRY</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_VIETCONG</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ANTI_AIRCRAFT_GUN</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_MOBILE_SAM</UnitType>
-			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_HONOR_GENERAL</UnitType>
-			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_GREAT_GENERAL</UnitType>
-			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
-			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
-		</Row>
-	</Unit_FreePromotions>
-	<Units>
-		<Update>
-			<Set Cost="1900" />
-			<Where Type="UNIT_NUCLEAR_MISSILE" />
-		</Update>
-		<Update>
-			<Set Cost="90" />
-			<Where Type="UNIT_CARGO_SHIP" />
-		</Update>
-	</Units>
 	<Worlds>
 		<Update>
 			<Set NumCitiesTechCostMod="0" />
@@ -306330,88 +307259,6 @@ Fruitstrike
 			<Yield>0</Yield>
 		</Row>
 	</Building_GlobalYieldModifiers>
-	<BuildingClasses>
-		<Row>
-			<Type>BUILDINGCLASS_HONOR_GENERAL</Type>
-			<DefaultBuilding>BUILDING_HONOR_GENERAL</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
-		</Row>
-		<Row>
-			<ID>9999</ID>
-			<Type>BUILDINGCLASS_HONOR_GLOBAL_HAPPY</Type>
-			<DefaultBuilding>BUILDING_HONOR_GLOBAL_HAPPY</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
-			<NoLimit>1</NoLimit>
-		</Row>
-	</BuildingClasses>
-	<Buildings>
-		<Row>
-			<Type>BUILDING_HONOR_GENERAL</Type>
-			<BuildingClass>BUILDINGCLASS_HONOR_GENERAL</BuildingClass>
-			<Cost>-1</Cost>
-			<NukeImmune>true</NukeImmune>
-			<Help>TXT_KEY_BUILDING_HONOR_GENERAL_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
-			<Civilopedia>TXT_KEY_BUILDING_HONOR_GENERAL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_HONOR_GENERAL_STRATEGY</Strategy>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>52</PortraitIndex>
-			<Happiness>0</Happiness>
-		</Row>
-		<Row>
-			<Type>BUILDING_HONOR_GLOBAL_HAPPY</Type>
-			<BuildingClass>BUILDINGCLASS_HONOR_GLOBAL_HAPPY</BuildingClass>
-			<Cost>-1</Cost>
-			<NukeImmune>true</NukeImmune>
-			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
-			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>52</PortraitIndex>
-			<UnmoddedHappiness>4</UnmoddedHappiness>
-		</Row>
-		<Update>
-			<Where Type="BUILDING_PHOENICIAN_TRAIT" />
-			<Set NumTradeRouteBonus="2" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_COTHON" />
-			<Set Cost="60" MinAreaSize="-1" Water="false" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_SISTINE_CHAPEL" />
-			<Set GlobalCultureRateModifier="20" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_TEMPLE" />
-			<Set GoldMaintenance="1" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_ISRAEL_TEMPLE" />
-			<Set GoldMaintenance="1" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_ZIGGGURAT" />
-			<Set GoldMaintenance="0" />
-		</Update>
-	</Buildings>
-	<Building_FreeUnits>
-		<Row>
-			<BuildingType>BUILDING_HONOR_GENERAL</BuildingType>
-			<UnitType>UNIT_GREAT_GENERAL</UnitType>
-			<NumUnits>1</NumUnits>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<UnitType>UNIT_GREAT_GENERAL</UnitType>
-			<NumUnits>1</NumUnits>
-		</Row>
-	</Building_FreeUnits>
 
 	<Building_ResourceYieldChanges>
 		<Row>
@@ -306685,199 +307532,9 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Improvement_TechYieldChanges>
-
-	<Building_ClassesNeededInCity>
-		<Delete BuildingType="BUILDING_IRISH_PUB" />
-	</Building_ClassesNeededInCity>
 	<Policy_FreePromotions>
 		<Delete PolicyType="POLICY_DISCIPLINE" />
 	</Policy_FreePromotions>
-	<Units>
-		<Update>
-			<Where Type="UNIT_MUSICIAN" />
-			<Set Moves="4" />
-		</Update>
-		<Row>
-			<Type>UNIT_PATRON</Type>
-			<Description>TXT_KEY_UNIT_GREAT_PATRON</Description>
-			<Civilopedia>TXT_KEY_CIV5_GREATENGINEERS_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_PATRON_STRATEGY</Strategy>
-			<Combat>0</Combat>
-			<RangedCombat>0</RangedCombat>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
-			<PurchaseOnly>false</PurchaseOnly>
-			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>4</Moves>
-			<Immobile>false</Immobile>
-			<Range>0</Range>
-			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_PATRON</Class>
-			<Special>SPECIALUNIT_PEOPLE</Special>
-			<Domain>DOMAIN_LAND</Domain>
-			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
-			<DefaultUnitAI>UNITAI_ENGINEER</DefaultUnitAI>
-			<Food>false</Food>
-			<NoBadGoodies>false</NoBadGoodies>
-			<RivalTerritory>false</RivalTerritory>
-			<MilitarySupport>false</MilitarySupport>
-			<MilitaryProduction>false</MilitaryProduction>
-			<Pillage>false</Pillage>
-			<Found>false</Found>
-			<FoundAbroad>false</FoundAbroad>
-			<CultureBombRadius>0</CultureBombRadius>
-			<GoldenAgeTurns>0</GoldenAgeTurns>
-			<FreePolicies>0</FreePolicies>
-			<OneShotTourism>0</OneShotTourism>
-			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
-			<PrereqResources>false</PrereqResources>
-			<Mechanized>false</Mechanized>
-			<Suicide>false</Suicide>
-			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>-1</AdvancedStartCost>
-			<MinAreaSize>-1</MinAreaSize>
-			<AirInterceptRange>0</AirInterceptRange>
-			<AirUnitCap>0</AirUnitCap>
-			<NukeDamageLevel>-1</NukeDamageLevel>
-			<WorkRate>1</WorkRate>
-			<NumFreeTechs>0</NumFreeTechs>
-			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
-			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
-			<RushBuilding>false</RushBuilding>
-			<BaseHurry>0</BaseHurry>
-			<HurryMultiplier>0</HurryMultiplier>
-			<BaseGold>0</BaseGold>
-			<NumGoldPerEra>0</NumGoldPerEra>
-			<SpreadReligion>false</SpreadReligion>
-			<RemoveHeresy>false</RemoveHeresy>
-			<ReligionSpreads>0</ReligionSpreads>
-			<ReligiousStrength>0</ReligiousStrength>
-			<FoundReligion>false</FoundReligion>
-			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
-			<ProhibitsSpread>false</ProhibitsSpread>
-			<CanBuyCityState>false</CanBuyCityState>
-			<CombatLimit>0</CombatLimit>
-			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
-			<Trade>false</Trade>
-			<NumExoticGoods>0</NumExoticGoods>
-			<RangedCombatLimit>0</RangedCombatLimit>
-			<XPValueAttack>0</XPValueAttack>
-			<XPValueDefense>0</XPValueDefense>
-			<Conscription>0</Conscription>
-			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
-			<NoMaintenance>false</NoMaintenance>
-			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT_ENGINEER</UnitArtInfo>
-			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
-			<LeaderExperience>0</LeaderExperience>
-			<DontShowYields>false</DontShowYields>
-			<ShowInPedia>true</ShowInPedia>
-			<MoveRate>GREAT_PERSON</MoveRate>
-			<UnitFlagIconOffset>2</UnitFlagIconOffset>
-			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
-			<PortraitIndex>22</PortraitIndex>
-			<IconAtlas>TECH_ATLAS_1</IconAtlas>
-		</Row>
-		<Row>
-			<Type>UNIT_HONOR_GENERAL</Type>
-			<Description>TXT_KEY_UNIT_GREAT_GENERAL</Description>
-			<Civilopedia>TXT_KEY_CIV5_GREATGENERALS_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_GENERAL_STRATEGY</Strategy>
-			<Combat>0</Combat>
-			<RangedCombat>0</RangedCombat>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
-			<PurchaseOnly>false</PurchaseOnly>
-			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>4</Moves>
-			<Immobile>false</Immobile>
-			<Range>0</Range>
-			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_HONOR_GENERAL</Class>
-			<Special>SPECIALUNIT_PEOPLE</Special>
-			<Domain>DOMAIN_LAND</Domain>
-			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
-			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
-			<Food>false</Food>
-			<NoBadGoodies>false</NoBadGoodies>
-			<RivalTerritory>false</RivalTerritory>
-			<MilitarySupport>false</MilitarySupport>
-			<MilitaryProduction>false</MilitaryProduction>
-			<Pillage>false</Pillage>
-			<Found>false</Found>
-			<FoundAbroad>false</FoundAbroad>
-			<CultureBombRadius>0</CultureBombRadius>
-			<GoldenAgeTurns>0</GoldenAgeTurns>
-			<FreePolicies>0</FreePolicies>
-			<OneShotTourism>0</OneShotTourism>
-			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
-			<PrereqResources>false</PrereqResources>
-			<Mechanized>false</Mechanized>
-			<Suicide>false</Suicide>
-			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>-1</AdvancedStartCost>
-			<MinAreaSize>-1</MinAreaSize>
-			<AirInterceptRange>0</AirInterceptRange>
-			<AirUnitCap>0</AirUnitCap>
-			<NukeDamageLevel>-1</NukeDamageLevel>
-			<WorkRate>1</WorkRate>
-			<NumFreeTechs>0</NumFreeTechs>
-			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
-			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
-			<RushBuilding>false</RushBuilding>
-			<BaseHurry>0</BaseHurry>
-			<HurryMultiplier>0</HurryMultiplier>
-			<BaseGold>0</BaseGold>
-			<NumGoldPerEra>0</NumGoldPerEra>
-			<SpreadReligion>false</SpreadReligion>
-			<RemoveHeresy>false</RemoveHeresy>
-			<ReligionSpreads>0</ReligionSpreads>
-			<ReligiousStrength>0</ReligiousStrength>
-			<FoundReligion>false</FoundReligion>
-			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
-			<ProhibitsSpread>false</ProhibitsSpread>
-			<CanBuyCityState>false</CanBuyCityState>
-			<CombatLimit>0</CombatLimit>
-			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
-			<Trade>false</Trade>
-			<NumExoticGoods>0</NumExoticGoods>
-			<RangedCombatLimit>0</RangedCombatLimit>
-			<XPValueAttack>0</XPValueAttack>
-			<XPValueDefense>0</XPValueDefense>
-			<Conscription>0</Conscription>
-			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
-			<NoMaintenance>false</NoMaintenance>
-			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
-			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
-			<LeaderExperience>0</LeaderExperience>
-			<DontShowYields>true</DontShowYields>
-			<ShowInPedia>true</ShowInPedia>
-			<MoveRate>GREAT_PERSON</MoveRate>
-			<UnitFlagIconOffset>90</UnitFlagIconOffset>
-			<PortraitIndex>48</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
-			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Update>
-			<Where Type="UNIT_WWI_BOMBER" />
-			<Set Range="8" RangedCombat="50" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_TRIPLANE" />
-			<Set Range="6" AirInterceptRange="6" />
-		</Update>
-	</Units>
 	<UnitClasses>
 		<Row>
 			<Type>UNITCLASS_PATRON</Type>
@@ -307262,171 +307919,7 @@ Fruitstrike
 			<Yield>4</Yield>
 		</Row>
 	</SpecialistYields>
-	<BuildingClasses>
-		<Row>
-			<Type>BUILDINGCLASS_SUPERMARKET</Type>
-			<DefaultBuilding>BUILDING_SUPERMARKET</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_SUPERMARKET_DESC</Description>
-			<MaxPlayerInstances>2</MaxPlayerInstances>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_EMBASSAY</Type>
-			<DefaultBuilding>BUILDING_EMBASSAY</DefaultBuilding>
-			<Description>Embassay</Description>
-			<MaxPlayerInstances>1</MaxPlayerInstances>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_CAP_EMBASSAY</Type>
-			<DefaultBuilding>BUILDING_CAP_EMBASSAY</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_CAP_EMBASSAY_DESC</Description>
-			<MaxPlayerInstances>1</MaxPlayerInstances>
-		</Row>
-	</BuildingClasses>
-	<Buildings>
-		<Row>
-			<Type>BUILDING_SUPERMARKET</Type>
-			<BuildingClass>BUILDINGCLASS_SUPERMARKET</BuildingClass>
-			<Cost>75</Cost>
-			<NukeImmune>true</NukeImmune>
-			<Help>TXT_KEY_BUILDING_SUPERMARKET_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_SUPERMARKET_DESC</Description>
-			<Civilopedia>TXT_KEY_BUILDING_SUPERMARKET_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_SUPERMARKET_STRATEGY</Strategy>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<Happiness>0</Happiness>
-			<PortraitIndex>22</PortraitIndex>
-			<IconAtlas>TECH_ATLAS_1</IconAtlas>
-			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
-			<SpecialistCount>2</SpecialistCount>
-			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
-		</Row>
 
-		<Row>
-			<Type>BUILDING_EMBASSAY</Type>
-			<BuildingClass>BUILDINGCLASS_EMBASSAY</BuildingClass>
-			<Cost>75</Cost>
-			<MutuallyExclusiveGroup>2</MutuallyExclusiveGroup>
-			<NukeImmune>true</NukeImmune>
-			<Help>Embassay</Help>
-			<Description>Embassay</Description>
-			<Civilopedia>Embassay</Civilopedia>
-			<Strategy>Embassay</Strategy>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<Happiness>0</Happiness>
-			<PortraitIndex>19</PortraitIndex>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
-			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
-		</Row>
-		<Row>
-			<Type>BUILDING_CAP_EMBASSAY</Type>
-			<BuildingClass>BUILDINGCLASS_CAP_EMBASSAY</BuildingClass>
-			<Cost>-1</Cost>
-			<NukeImmune>true</NukeImmune>
-			<Help>Capital Embassay</Help>
-			<Description>Capital Embassay</Description>
-			<Civilopedia>Capital Embassay</Civilopedia>
-			<Strategy>Capital Embassay</Strategy>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<Happiness>0</Happiness>
-			<PortraitIndex>19</PortraitIndex>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
-		</Row>
-		<Update>
-			<Where Type="BUILDING_PALACE" />
-			<Set MutuallyExclusiveGroup="2" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_FORBIDDEN_PALACE" />
-			<Set UnhappinessModifier="0" SpecialistType="SPECIALIST_FARMER" SpecialistCount="1"
-				GreatPeopleRateChange="2" NumTradeRouteBonus="1" PrereqTech="TECH_CIVIL_SERVICE" Cost="300" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_ARTIST" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_WRITER" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_MUSICIAN" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_ADMIRAL" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_ENGINEER" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_GENERAL" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PIETY_MERCHANT" />
-			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_MAUSOLEUM_HALICARNASSUS" />
-			<Set GreatPersonExpendGold="75" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_PLAZA_DE_TOROS" />
-			<Set Happiness="3" />
-		</Update>
-
-	</Buildings>
-	<Building_FreeUnits>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<UnitType>UNIT_CARAVAN</UnitType>
-			<NumUnits>1</NumUnits>
-		</Row>
-	</Building_FreeUnits>
-	<Building_YieldChanges>
-		<Row>
-			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>4</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_EMBASSAY</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_EMBASSAY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_EMBASSAY</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_EMBASSAY</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
-		</Row>
-	</Building_YieldChanges>
 	<Policy_BuildingClassYieldModifiers>
 		<Row>
 			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
@@ -307808,53 +308301,8 @@ Fruitstrike
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 		</Row>
 	</Building_LocalResourceOrs>
-	<Civilization_BuildingClassOverrides>
-		<Delete CivilizationType="CIVILIZATION_CANADA" />
-		<Row>
-			<CivilizationType>CIVILIZATION_CANADA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<BuildingType>BUILDING_TIMMYS</BuildingType>
-		</Row>
-	</Civilization_BuildingClassOverrides>
-	<Buildings>
-		<Update>
-			<Where Type="BUILDING_CHICHEN_ITZA" />
-			<Set Happiness="2" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_TIMMYS" />
-			<Set PrereqTech="TECH_BANKING" SpecialistCount="1" BuildingClass="BUILDINGCLASS_BANK"
-				Cost="220" Happiness="1" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_KREPOST" />
-			<Set Cost="51" />
-		</Update>
-	</Buildings>
-	<Units>
-		<Update>
-			<Where Type="UNIT_FAST_WORKER" />
-			<Set Cost="48" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_PHILIPINO_MARINE" />
-			<Set Cost="460" />
-		</Update>
 
-	</Units>
-	<Building_YieldChanges>
-		<Row>
-			<BuildingType>BUILDING_TIMMYS</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-	</Building_YieldChanges>
-	<Building_ClassesNeededInCity>
-		<Update>
-			<Where BuildingType="BUILDING_TIMMYS" />
-			<Set BuildingClassType="BUILDINGCLASS_MARKET" />
-		</Update>
-	</Building_ClassesNeededInCity>
+
 	<Building_BuildingClassYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_MACEDONIA</BuildingType>
@@ -307885,11 +308333,4 @@ Fruitstrike
 			<ShortDescription>KEKW</ShortDescription>
 		</Row>
 	</Traits>
-	<Leader_Traits>
-		<Update>
-			<Where LeaderType="LEADER_MC_ASHOKA" />
-			<Set TraitType="TRAIT_INSCRIPTIONS2" /> <!-- this does literally nothing -->
-		</Update>
-	</Leader_Traits>
-
 </GameData>
