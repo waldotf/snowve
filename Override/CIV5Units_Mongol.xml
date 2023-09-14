@@ -2030,7 +2030,7 @@
 			<Text>Guerrillero</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_GUERRILLERO">
-			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it unlocks and immediately receive 2 the moment you have selected your first Tenet in an ideology. It is much weaker, but is 20% cheaper and receives +1 [ICON_MOVES] Movement.</Text>
+			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it unlocks at Electricity. It is much weaker, but is 20% cheaper and receives +1 [ICON_MOVES] Movement.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GUERRILLERO_STRATEGY">
 			<Text>This unit comes the moment you pick your first Tenet in an ideology, which can be much earlier than the Unit that it replaces. It may be weaker, but if unlocked early enough, might just make up for it. Use this unit as a deterrend for Industrial Era or earlier attacks, or as a powerfull attack, with combat strength towering above any other unit before the Modern Era.</Text>
@@ -2039,7 +2039,7 @@
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other Civilization you have met, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. Upon selecting your first Tenet in an Ideology, immediately receive 2 Guerrilleros.
+			<Text>For every other player on your team, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">

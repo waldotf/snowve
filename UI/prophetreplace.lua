@@ -650,7 +650,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
             for i = 0, GameDefines.MAX_MAJOR_CIVS - 1, 1 do
                 if (iPlayer ~= i) then
                     local pOtPlayer = Players[i]
-                    if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and Teams[player:GetTeam()]:IsHasMet(pOtPlayer:GetTeam()) then
+                    if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and player:GetTeam() == pOtPlayer:GetTeam() then
                         print("has met a civ, begin stealing their culture...")
                         local otherCapital = pOtPlayer:GetCapitalCity()
                         iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .20) )
@@ -662,23 +662,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
     end
 end
 
--- UU
-
-function UUnlock(iPlayer, policyTypeID)
-	local player = Players[iPlayer]
-	local capital = player:GetCapitalCity()
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
-		local policyLevel = GameInfo.Policies[policyTypeID].Level
-		if policyLevel == 1 then
-			DummyPolicyCuba(player)
-			capital:SetNumRealBuilding(GameInfoTypes.BUILDING_CUBA_TRAIT_UB3, 1)
-		end
-	end
-end
-
-
 if bIsActive then
-	GameEvents.PlayerAdoptPolicy.Add(UUnlock);
 	 GameEvents.PlayerDoTurn.Add(DanceHallDo)
 	 GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
 end
