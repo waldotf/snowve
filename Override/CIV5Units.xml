@@ -232921,7 +232921,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
-			<BuildingClassType>BUIDINGCLASS_HOSPITAL</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
 
