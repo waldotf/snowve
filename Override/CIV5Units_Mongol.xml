@@ -167,7 +167,7 @@
 		<Text>Mountaineer</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_HELP">			
-		<Text>+15% [ICON_STRENGTH] Strength and +1 [ICON_MOVES] Movement near mountains.</Text>
+		<Text>+1 [ICON_MOVES] Movement near mountains.</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE">			
