@@ -140227,7 +140227,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PRORA_RESORT_HELP"> 
 			<Text>
-				Provides +2 [ICON_HAPPINESS_1] Happiness and +1 additional [ICON_HAPPINESS_1] Happiness for every 2 Social Policies adopted. Provides 1 free Social Policy.
+				Requires Autocracy. Provides 20% Production and +15 Experience towards military units in this city. +2 [ICON_HAPPINESS_1] Happiness, and an additional [ICON_HAPPINESS_1] Happiness for each 2 Social Policies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PYRAMIDS_DESC"> 
