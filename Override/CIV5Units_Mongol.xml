@@ -142354,7 +142354,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BUILDING_HANSE_HELP"/>
 		<Replace Tag="TXT_KEY_BUILDING_HANSE_HELP"> 
 			<Text>
-				Replaces the Bank. Provides additional [ICON_PRODUCTION] Culture[NEWLINE][NEWLINE]City must have a market
+				Replaces the Bank. Provides additional +2 [ICON_PRODUCTION] Production. [NEWLINE][NEWLINE]City must have a market.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_TAMGIAO"/>
