@@ -3614,6 +3614,10 @@ int CvCityCitizens::GetSpecialistUpgradeThreshold(UnitClassTypes eUnitClass)
 	{
 		iNumCreated = GET_PLAYER(GetCity()->getOwner()).getGreatMerchantsCreated();
 	}
+	else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PATRON", true))
+	{
+		iNumCreated = GET_PLAYER(GetCity()->getOwner()).getGreatPatronsCreated();
+	}
 	// GJS: end separation of great people types
 	else
 	{
