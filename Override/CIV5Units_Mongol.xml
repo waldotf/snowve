@@ -15429,12 +15429,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP"> 
 			<Text>
-				+15 XP for all Units. +2 [ICON_RESEARCH] Science in the City. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
+				+15 XP for all Units. +2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_STRATEGY"> 
 			<Text>
-				The Dojo is the Japanese unique building, replacing the barracks. It provides unit experience, city science, and a unique promotion that gives extra combat strength to Japan's units. Dojos can significantly advance your military capabilities.
+				The Dojo is the Japanese unique building, replacing the barracks. It provides unit experience, gold, science, and a unique promotion that gives extra combat strength to Japan's units. Dojos can significantly advance your military capabilities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DREAMTIME"> 
@@ -142198,7 +142198,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP" />
 		<Row Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE] +50% [ICON_PRODUCTION] towards building Colosseums. Colosseums provide +1 [ICON_FOOD] food and +1 [ICON_GOLD] gold.[NEWLINE]Courthouses provide +3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production, and +3 [ICON_GOLD] Gold and are built in half the usual time. Unit upgrades cost 20% less.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE] +50% [ICON_PRODUCTION] towards building Colosseums. Colosseums provide +1 [ICON_FOOD] food and +1 [ICON_GOLD] gold.[NEWLINE]Courthouses provide +3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production, and +3 [ICON_GOLD] Gold and are built in half the usual time. </Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP">
 			<Text>
@@ -142209,7 +142209,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear and provides +4 [ICON_HAPPINESS_1] from the Grand Temple. Holy Sites provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free garden in every city.
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear and provides +4 [ICON_HAPPINESS_1] from the Grand Temple. Holy Sites provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free garden in your first 32 cities.
 			</Text>
 		</Replace>	
 
