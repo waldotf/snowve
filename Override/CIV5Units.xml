@@ -115356,7 +115356,7 @@ Fruitstrike
 		-->
 		<Row>
 			<CivilizationType>CIVILIZATION_LITE_AKKAD</CivilizationType>
-			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+			<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
 			<UnitType>UNIT_LITE_AKKAD_LAPUTTU</UnitType>
 		</Row>
 		<Row>
