@@ -11642,11 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-<<<<<<< HEAD
-				[COLOR_POSITIVE_TEXT]Snowve 6.9.1[ENDCOLOR]
-=======
 				[COLOR_POSITIVE_TEXT]Snowve 6.9.3[ENDCOLOR]
->>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66300,11 +66296,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-<<<<<<< HEAD
-				[COLOR_POSITIVE_TEXT]Snowve 6.9.1[ENDCOLOR]
-=======
 				[COLOR_POSITIVE_TEXT]Snowve 6.9.3[ENDCOLOR]
->>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100959,11 +100951,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-<<<<<<< HEAD
-				[COLOR_POSITIVE_TEXT]Snowve 6.9.1[ENDCOLOR]
-=======
 				[COLOR_POSITIVE_TEXT]Snowve 6.9.3[ENDCOLOR]
->>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113866,11 +113854,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP"> 
 			<Text>
-<<<<<<< HEAD
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospitals and Medical Labs and they each yield +3 [ICON_RESEARCH] Science and +3 [ICON_FOOD] Food. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
-=======
 				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
->>>>>>> snowve-dev
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
