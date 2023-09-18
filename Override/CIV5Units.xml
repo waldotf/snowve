@@ -300267,9 +300267,9 @@ Fruitstrike
 		<Row>
 			<ID>251</ID>
 			<Type>UNIT_PATRO_MUSICIAN</Type>
-			<Description>TXT_KEY_UNIT_GREAT_MUSICIAN</Description>
+			<Description>TXT_KEY_UNIT_GREAT_MUSICIAN_PATRO</Description>
 			<Civilopedia>TXT_KEY_CIV5_GREATMUSICIANS_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_MUSICIAN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_GREAT_MUSICIAN_PATRO_STRATEGY</Strategy>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>-1</Cost>

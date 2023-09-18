@@ -136317,6 +136317,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				A Great Musician can create a Great Work of Music (generates both [ICON_CULTURE] Culture and [ICON_TOURISM] Tourism) that is placed in the nearest city that has an appropriate building with an empty slot (like an Opera House or Broadcast Tower). A Great Musician can also travel to another civilization and perform a Concert Tour, which will give you a one-time boost in [ICON_TOURISM] Tourism in that territory. Great Musicians are expended when used either of these ways.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRO">
+			<Text>
+				Great Musician (Patronage)
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRON_STRATEGY">
+			<Text>
+				Unlike its big brother, the true Great Musician, the Patronage Great Musician has no unique units. All it does is make Great Works and plant for Festivals. It spends its whole life playing second fiddle.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GREAT_PROPHET"> 
 			<Text>
 				Great Prophet
