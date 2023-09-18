@@ -650,7 +650,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
             for i = 0, GameDefines.MAX_MAJOR_CIVS - 1, 1 do
                 if (iPlayer ~= i) then
                     local pOtPlayer = Players[i]
-                    if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and Teams[player:GetTeam()]:IsHasMet(pOtPlayer:GetTeam()) then
+                    if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and player:GetTeam() == pOtPlayer:GetTeam() then
                         print("has met a civ, begin stealing their culture...")
                         local otherCapital = pOtPlayer:GetCapitalCity()
                         iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .20) )
@@ -662,23 +662,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
     end
 end
 
--- UU
-
-function UUnlock(iPlayer, policyTypeID)
-	local player = Players[iPlayer]
-	local capital = player:GetCapitalCity()
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
-		local policyLevel = GameInfo.Policies[policyTypeID].Level
-		if policyLevel == 1 then
-			DummyPolicyCuba(player)
-			capital:SetNumRealBuilding(GameInfoTypes.BUILDING_CUBA_TRAIT_UB3, 1)
-		end
-	end
-end
-
-
 if bIsActive then
-	GameEvents.PlayerAdoptPolicy.Add(UUnlock);
 	 GameEvents.PlayerDoTurn.Add(DanceHallDo)
 	 GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
 end
@@ -1143,18 +1127,6 @@ function GetTradeRoutesNumber(player, city)
 	return numRoutes
 end
 
--- anti kilwa ua function
-function GetTradeRoutesInternalNumber(pllayer, city)
-	local tradeRoutes = player:GetTradeRoutes()
-	local numRoutes = 0 
-	for i, v in ipairs(tradeRoutes) do 
-		local originatingCity = v.FromCity 
-		if (originatingCity == city) and (v.FromID == v.ToID) then 
-			numRoutes = numRoutes + 1
-		end
-	end
-	return numRoutes
-end
 
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
@@ -2599,21 +2571,34 @@ GameEvents.PlayerAdoptPolicy.Add(EU_OnPolicyAdopted);
 -- Author: Ashwin
 -- DateCreated: 9/5/2023
 
-function EU_FOOD(playerID)
+function Economic_Union(playerID)
 
 	local player = Players[playerID]
 	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
 	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
 
 	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		local tradeRoutes = player:GetTradeRoutes();
+		local numRoutesInternal = 0; local numRoutesExternal = 0;
 		for city in player:Cities() do
-			city:SetNumRealBuilding(building_Food, math.min(GetTradeRoutesNumber(player, city), 100));
-			city:SetNumRealBuidling(building_Gold, math.min(GetTradeRoutesInternalNumber(player, city), 100));
+			numRoutesInternal = 0;
+			numRoutesExternal = 0;
+			for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
+				if tradeRoute.FromCity == city then
+					if tradeRoute.ToID == playerID then
+						numRoutesInternal = numRoutesInternal + 1;
+					else
+						numRoutesExternal = numRoutesExternal + 1;
+					end
+				end
+			end
+			city:SetNumRealBuilding(building_Food, numRoutesExternal);
+			city:SetNumRealBuilding(building_Gold, numRoutesInternal);
 		end
 	end
-end
+end 
 
-GameEvents.PlayerDoTurn.Add(EU_FOOD);
+GameEvents.PlayerDoTurn.Add(Economic_Union);
 
 -- PietyChanges
 -- Author: Cirra
@@ -2780,3 +2765,86 @@ function DummyPolicy(player)
 	end 
 end
 Events.SequenceGameInitComplete.Add(DummyPolicy)
+
+-- Switzerland policies
+-- Author: Ashwin (copying from Lekmod 31.9)
+-- DateCreated: 9/14/2023
+
+
+local civSwiss = GameInfoTypes["CIVILIZATION_SWISS"];
+local swissIsActive = JFD_IsCivilisationActive(civSwiss);
+
+local skiResort = GameInfoTypes["BUILDING_SWISS_SKI_RESORT"];
+local skiResortM = GameInfoTypes["BUILDING_SWISS_SKI_RESORT_MOUNTAIN"];
+
+local swissTrait = GameInfoTypes["BUILDING_SWISS_TRAIT"];
+
+local mountaineer = GameInfoTypes["PROMOTION_SWISS_MOUNTAINEER"];
+local mountaineerActive = GameInfoTypes["PROMOTION_SWISS_MOUNTAINEER_ACTIVE"];
+
+local reislaufer = GameInfoTypes["UNIT_SWISS_REISLAUFER"];
+
+function Mountaineer(playerID, unitID, x, y)
+	local player = Players[playerID];
+	local unit = player:GetUnitByID(unitID);
+	
+	if unit:IsHasPromotion(mountaineer) then
+		local pPlot = Map.GetPlot(unit:GetX(),unit:GetY());
+			
+		local isNearMountain = false;
+			
+		for pAdjacentPlot in PlotAreaSweepIterator(pPlot, 1, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
+			if pAdjacentPlot:IsMountain() then
+				isNearMountain = true;
+			end
+			if isNearMountain then
+				break;
+			end
+		end
+		
+		if isNearMountain then
+			unit:SetHasPromotion(mountaineerActive, true);
+		else
+			unit:SetHasPromotion(mountaineerActive, false);
+		end
+	end	
+	
+	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
+		for pUnit in player:Units() do
+			if pUnit:GetUnitType() == reislaufer and not pUnit:IsDead() then
+				if pUnit:GetLevel() == 0 and pUnit:GetExperience() == 0 then
+					pUnit:ChangeLevel(2);
+				end
+			end
+		end
+	end
+end
+
+function SwissUA(playerID)
+	local player = Players[playerID];
+	
+	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
+		for pCity in player:Cities() do
+			if pCity:GetSpecialistCount(5) > 0 then
+				pCity:SetNumRealBuilding(swissTrait, 1);
+			else
+				pCity:SetNumRealBuilding(swissTrait, 0);
+			end
+		end
+	end
+	
+	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
+		for pUnit in player:Units() do
+			if pUnit:GetUnitType() == reislaufer and not pUnit:IsDead() then
+				if pUnit:GetLevel() == 1 and pUnit:GetExperience() == 0 then
+					pUnit:ChangeExperience(30);
+				end
+			end
+		end
+	end
+end
+
+if swissIsActive then
+GameEvents.PlayerDoTurn.Add(SwissUA);
+GameEvents.UnitSetXY.Add(Mountaineer);
+end
