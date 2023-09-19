@@ -16016,7 +16016,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HIMEJI_CASTLE_STRATEGY"> 
 			<Text>
-				The Himeji Castle Wonder gives a +20% bonus to combat strength to units fighting in friendly territory, as well as +1 [ICON_CULTURE] Culture and +2 Great Engineer points. This Wonder is an awesome addition to your nation's defenses. It doesn't help your cities fight, though, so make sure that you're using military units in your defense!
+				The Himeji Castle Wonder gives a +0% bonus to combat strength to units fighting in friendly territory, as well as +1 [ICON_CULTURE] Culture and +2 Great Engineer points. This Wonder is an awesome addition to your nation's defenses. It doesn't help your cities fight, though, so make sure that you're using military units in your defense!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HIPPODROME"> 
@@ -117771,16 +117771,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unit awards combat bonus to nearby units as if it is a Great General
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE"> 
-			<Text>
-				Himeji Castle
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE_HELP"> 
-			<Text>
-				Gain experience 100% faster.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HOMELAND_GUARDIAN"> 
 			<Text>
 				Homeland Guardian
@@ -139987,7 +139977,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				All units gain experience 75% faster.
+				All units gain experience 50% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -140087,7 +140077,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP"> 
 			<Text>
-				Gain 100 [ICON_GOLD] Gold each time a Great Person is expended. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold.
+				Gain 75 [ICON_GOLD] Gold each time a Great Person is expended. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE"> 

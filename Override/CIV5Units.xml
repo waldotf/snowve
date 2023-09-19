@@ -46339,11 +46339,6 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_COFFEE_HOUSE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
@@ -60908,7 +60903,7 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>100</GreatPersonExpendGold>
+			<GreatPersonExpendGold>75</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<Experience>0</Experience>
@@ -91418,10 +91413,6 @@ Fruitstrike
 		<Update>
 			<Where Type="BUILDING_PIETY_MERCHANT" />
 			<Set FaithCost="1245" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_MAUSOLEUM_HALICARNASSUS" />
-			<Set GreatPersonExpendGold="75" />
 		</Update>
 		<Update>
 			<Where Type="BUILDING_PLAZA_DE_TOROS" />
