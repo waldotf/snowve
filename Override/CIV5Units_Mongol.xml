@@ -2225,7 +2225,7 @@
 			<Text>Guerrillero</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_GUERRILLERO">
-			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it unlocks at Electricity. It is much weaker, but is 20% cheaper and receives +1 [ICON_MOVES] Movement.</Text>
+			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it is slightly weaker, but is significantly cheaper and receives +1 [ICON_MOVES] Movement.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GUERRILLERO_STRATEGY">
 			<Text>This unit comes the moment you pick your first Tenet in an ideology, which can be much earlier than the Unit that it replaces. It may be weaker, but if unlocked early enough, might just make up for it. Use this unit as a deterrend for Industrial Era or earlier attacks, or as a powerfull attack, with combat strength towering above any other unit before the Modern Era.</Text>
@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.9.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.9.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66296,7 +66296,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.9.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.9.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100951,7 +100951,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.9.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.9.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 

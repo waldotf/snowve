@@ -299295,7 +299295,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_GUERRILLERO</Help>
 			<Combat>44</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>245</Cost>
+			<Cost>270</Cost>
 			<FaithCost>528</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -299374,7 +299374,7 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>CL_UC_CUBA_COLOR_ATLAS</IconAtlas>
 			<UnitFlagAtlas>CL_UC_GUERRILLERO_FLAG_ATLAS</UnitFlagAtlas>
-			<PrereqTech>TECH_ELECTRICITY</PrereqTech>
+			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
 		</Row>
 		<Row>
 			<ID>241</ID>
