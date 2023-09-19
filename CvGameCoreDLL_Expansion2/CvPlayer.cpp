@@ -14511,7 +14511,7 @@ void CvPlayer::incrementGreatMerchantsCreated()
 }
 
 // ---------------------------------------------------------------------------------
-// make Great Patrons have a separate counter
+// Ashwin: make Great Patrons have a separate counter
 int CvPlayer::getGreatPatronsCreated() const
 {
 	return m_iGreatPatronsCreated;
@@ -24257,6 +24257,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 									{
 										// GJS NQMP - Free Great Merchants from policies are actually free
 										//incrementGreatMerchantsCreated();
+										pNewUnit->jumpToNearestValidPlot();
+									}
+									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PATRON"))
+									{
+										//Ashwin: think this just separates the class so the counter doesn't go up for other units
+										//incrementGreatPatronsCreated();
 										pNewUnit->jumpToNearestValidPlot();
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
