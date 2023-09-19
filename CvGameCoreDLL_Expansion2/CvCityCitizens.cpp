@@ -3709,6 +3709,11 @@ void CvCityCitizens::DoSpawnGreatPerson(UnitTypes eUnit, bool bIncrementCount, b
 		{
 			kPlayer.incrementGreatMerchantsCreated();
 		}
+		else if (newUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PATRON"))
+		{
+			// Ashwin: increment Great Patron count when you spawn one
+			kPlayer.incrementGreatPatronsCreated();
+		}
 		else if (newUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
 		{
 			kPlayer.incrementGreatProphetsCreated();
