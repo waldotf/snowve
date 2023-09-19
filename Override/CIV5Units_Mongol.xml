@@ -79,7 +79,202 @@
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD_HELP">
 			<Text>+50% Attack Bonus when Attacking</Text>
 	</Row>
+	<!-- swiss -->
+
+	<Row Tag="TXT_KEY_CIV_SWISS_DESC">				
+		<Text>Swiss Confederation</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_SWISS_SHORT_DESC">			
+		<Text>Switzerland</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_SWISS_ADJECTIVE">			
+		<Text>Swiss</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_SWISS_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_SWISS_PEDIA_TEXT_1">			
+		<Text>The establishment of the Old Swiss Confederacy in the Late Middle Ages resulted from a series of military successes against Austria and Burgundy. Swiss independence from the Holy Roman Empire was formally recognised in the Peace of Westphalia in 1648. The Federal Charter of 1291 is considered the founding document of Switzerland, which is celebrated on Swiss National Day. Since the Reformation of the 16th century, Switzerland has maintained a firm policy of armed neutrality; it has not fought an international war since 1815 and did not join the United Nations until 2002. Nevertheless, it pursues an active foreign policy. It is frequently involved in peace-building processes worldwide. Switzerland is the birthplace of the Red Cross, one of the world's oldest and best known humanitarian organisations. It is a founding member of the European Free Trade Association, but notably not part of the European Union, the European Economic Area or the Eurozone. However, it participates in the Schengen Area and the European Single Market through bilateral treaties. (Wikipedia)</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_LEADER_DUFOUR">			
+		<Text>Henri Dufour</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DUFOUR_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DUFOUR_PEDIA_TEXT_1">			
+		<Text>Guillaume Henri Dufour (15 September 1787 – 14 July 1875) was a Swiss army officer, structural engineer and topographer. He served under Napoleon I and held the Swiss office of General four times in his career, firstly in 1847 when he led the Swiss Confederation forces to victory against the Sonderbund. In 1864 Dufour presided over the First Geneva Convention which established the International Red Cross. He was founder and president (1838 to 1865) of the Swiss Federal Office of Topography. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DUFOUR_PEDIA_NAME">			
+		<Text>Guillaume Henri Dufour</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DUFOUR_PEDIA_SUBTITLE">			
+		<Text>General of Switzerland</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DUFOUR_PEDIA_LIVED">			
+		<Text>1787-1875 AD</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
+		<Text>Cities with an active Merchant Specialist receive +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
+		<Text>Swiss Banking</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_SWISS_REISLAUFER">			
+		<Text>Reisläufer Post</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SWISS_REISLAUFER_PEDIA">			
+		<Text>Swiss mercenaries (Reisläufer) were notable for their service in foreign armies, especially the armies of the Kings of France, throughout the Early Modern period of European history, from the Later Middle Ages into the Age of Enlightenment. Their service as mercenaries was at its peak during the Renaissance, when their proven battlefield capabilities made them sought-after mercenary troops. There followed a period of decline, as technological and organizational advances counteracted the Swiss' advantages. Switzerland's military isolationism largely put an end to organized mercenary activity; the principal remnant of the practice is the Pontifical Swiss Guard at the Vatican. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SWISS_REISLAUFER_HELP">			
+		<Text>Unique building for Switzerland. Replaces the Armory. In addition to the typical perks, units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Upon completion, a Reisläufer appears in the City. Costs no [ICON_GOLD] Gold maintenance. </Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SWISS_REISLAUFER_STRATEGY">			
+		<Text>The Reisläufer Post's granted combat bonuses vary in usefulness depending on available terrain but will aid on both offense and defense, weakening your opponents' attempts at using Mountains as choke points and enabling you to do the same with greater ease. The Reisläufer recruited upon completion can help round out your forces no matter the circumstance, comparable to a Longswordsman.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT">			
+		<Text>Ski Resort</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_PEDIA">			
+		<Text>Tourists are drawn to Switzerland's diverse landscape as well as the available activities, which take advantage of the Alpine climate and landscapes, in particular for skiing and mountaineering. Tourism began in Switzerland with British mountaineers climbing the main peaks of the Bernese Alps in the early 19th century. The Alpine Club in London was founded in 1857. Reconvalescence in the Alpine climate, in particular from tuberculosis, was another important branch of tourism in the 19th and early 20th centuries: for example in Davos, Graubünden. Due to the prominence of the Bernese Alps in British mountaineering, the Bernese Oberland was long especially known as a tourist destination. Meiringen's Reichenbach Falls achieved literary fame as the site of the fictional death of Sir Arthur Conan Doyle's Sherlock Holmes. The first organised tourist holidays to Switzerland were offered during the 19th century by the Thomas Cook and Lunn Travel companies. Tourism in Switzerland had been exclusively for the rich until the 20th century. It started to become more popular and accessible to others from the early 1900s. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_HELP">			
+		<Text>Unique building for Switzerland. Replaces the Stadium. Available at Electricity (instead of Refrigeration). In addition to the typical perks, provides an additional +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Costs less to construct, costs no [ICON_GOLD] Gold maintenance, and may be built without a Colosseum or Zoo in the City.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_STRATEGY">			
+		<Text>Available significantly earlier, the Ski Resort most notably provides a significant [ICON_HAPPINESS_1] Happiness injection upon its arrival, and, without building prerequisites, can be constructed immediately if you skimped on earlier [ICON_HAPPINESS_1] Happiness buildings. Combined with its halved [ICON_PRODUCTION] Production cost, the Ski Resort becomes significantly easier to justify building sooner rather than later.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_UNIT_SWISS_REISLAUFER">			
+		<Text>Reisläufer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SWISS_REISLAUFER_PEDIA">			
+		<Text>Swiss mercenaries (Reisläufer) were notable for their service in foreign armies, especially the armies of the Kings of France, throughout the Early Modern period of European history, from the Later Middle Ages into the Age of Enlightenment. Their service as mercenaries was at its peak during the Renaissance, when their proven battlefield capabilities made them sought-after mercenary troops. There followed a period of decline, as technological and organizational advances counteracted the Swiss' advantages. Switzerland's military isolationism largely put an end to organized mercenary activity; the principal remnant of the practice is the Pontifical Swiss Guard at the Vatican. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SWISS_REISLAUFER_HELP">			
+		<Text>Unique unit for Switzerland. Cannot be constructed, instead available only as a bonus for completing a Reisläufer Post. Comparable in [ICON_STRENGTH] Strength to a Longswordsman, but moves further and generates [ICON_GOLD] Gold equal to twice the strength of defeated foes. Upgrades into Riflemen.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SWISS_REISLAUFER_STRATEGY">			
+		<Text>Your supply of Reisläufers is tied to the amount of Posts you can build, but are not necessarily so special or valuable to warrant preserving throughout an entire war, instead shining as an expendable front line force, burning bright instead of fizzling out as technology progresses (unless you like Riflemen).</Text>
+	</Row>
 	
+
+	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER">			
+		<Text>Mountaineer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_HELP">			
+		<Text>+1 [ICON_MOVES] Movement near mountains.</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE">			
+		<Text>Mountaineer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE_HELP">			
+		<Text>Currently near a mountain.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_0">			
+		<Text>Bern</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_1">			
+		<Text>Zurich</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_2">			
+		<Text>Geneve</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_3">			
+		<Text>Basel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_4">			
+		<Text>Lausanne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_5">			
+		<Text>Winterthur</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_6">			
+		<Text>Sankt Gallen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_7">			
+		<Text>Lugano</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_8">			
+		<Text>Luzern</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_9">			
+		<Text>Koniz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_10">			
+		<Text>Biel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_11">			
+		<Text>Thun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_12">			
+		<Text>Rapperswil</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_13">			
+		<Text>Schaffhausen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_14">			
+		<Text>Fribourg</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_15">			
+		<Text>Chur</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_16">			
+		<Text>Neuchatel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_17">			
+		<Text>Vernier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_18">			
+		<Text>Sitten</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_19">			
+		<Text>Lancy</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_SWISS_20">			
+		<Text>Emmen</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_0">			
+		<Text>Felix</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_1">			
+		<Text>Amelie</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_2">			
+		<Text>Finn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_3">			
+		<Text>Emilia</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_4">			
+		<Text>Conrad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_5">			
+		<Text>Clarissa</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_6">			
+		<Text>Hans</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_7">			
+		<Text>Jean</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_8">			
+		<Text>Gigi</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_SWISS_9">			
+		<Text>Lukas</Text>
+	</Row>
 	<!-- v29 Maurya and Mysore -->
 	<Row Tag="TXT_KEY_UNIT_FAST_WORKER_DESC">
 			<Text>Fast Worker</Text>
@@ -2030,7 +2225,7 @@
 			<Text>Guerrillero</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_GUERRILLERO">
-			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it unlocks and immediately receive 2 the moment you have selected your first Tenet in an ideology. It is much weaker, but is 20% cheaper and receives +1 [ICON_MOVES] Movement.</Text>
+			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it is slightly weaker, but is significantly cheaper and receives +1 [ICON_MOVES] Movement.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GUERRILLERO_STRATEGY">
 			<Text>This unit comes the moment you pick your first Tenet in an ideology, which can be much earlier than the Unit that it replaces. It may be weaker, but if unlocked early enough, might just make up for it. Use this unit as a deterrend for Industrial Era or earlier attacks, or as a powerfull attack, with combat strength towering above any other unit before the Modern Era.</Text>
@@ -2039,7 +2234,7 @@
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other Civilization you have met, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. Upon selecting your first Tenet in an Ideology, immediately receive 2 Guerrilleros.
+			<Text>For every other player on your team, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">
@@ -8967,12 +9162,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<!-- -->
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_DESCRIPTION"> 
 			<Text>
-				Gods & Kings Expansion Pack
+				Gods and Kings Expansion Pack
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_NAME"> 
 			<Text>
-				Expansion: Gods & Kings
+				Expansion: Gods and Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_1066_SCENARIO_ALLY_GAINED"> 
@@ -11447,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.9.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15234,12 +15429,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP"> 
 			<Text>
-				+15 XP for all Units. +2 [ICON_RESEARCH] Science in the City. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
+				+15 XP for all Units. +2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_STRATEGY"> 
 			<Text>
-				The Dojo is the Japanese unique building, replacing the barracks. It provides unit experience, city science, and a unique promotion that gives extra combat strength to Japan's units. Dojos can significantly advance your military capabilities.
+				The Dojo is the Japanese unique building, replacing the barracks. It provides unit experience, gold, science, and a unique promotion that gives extra combat strength to Japan's units. Dojos can significantly advance your military capabilities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DREAMTIME"> 
@@ -17538,7 +17733,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TIMMYS_HELP"> 
 			<Text>
-				Canadian replacement for the Stock Exchange. Besides the regular effects of a Stock Exchange, the Tim Hortons gives +1 [ICON_GOLD] Gold from River tiles.[NEWLINE][NEWLINE]City must have a bank.
+				Canadian replacement for the Bank. Besides the regular effects of a Bank, the Tim Hortons gives +1 [ICON_GOLD] Gold from River tiles.[NEWLINE][NEWLINE]City must have a Market.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TORUS_DYNAMO"> 
@@ -44764,7 +44959,7 @@ Nebuchadnezzar II died in Babylon in 562 BC. He is remembered as a successful mi
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_PORTUGAL_HEADING_4"> 
 			<Text>
-				Muslim Iberia & Reconquista
+				Muslim Iberia and Reconquista
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_PORTUGAL_HEADING_5"> 
@@ -66101,7 +66296,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.9.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -73025,7 +73220,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_AND_RESOURCES"> 
 			<Text>
-				Resources & Happiness
+				Resources and Happiness
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_CAUSESUNHAPPINESS_ADV_QUEST"> 
@@ -74726,7 +74921,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADERBOARD_CIV5EXP1_NAME"> 
 			<Text>
-				Gods & Kings
+				Gods and Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADERBOARD_CIV5EXP2_NAME"> 
@@ -100756,7 +100951,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.9.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -109689,7 +109884,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_OPSCREEN_TUTORIAL_NEW_TO_XP"> 
 			<Text>
-				New to Gods & Kings
+				New to Gods and Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_OPSCREEN_TUTORIAL_NEW_TO_XP2"> 
@@ -111944,7 +112139,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]Provides +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills, and +1 [ICON_GOLD] from Markets.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold from Markets, Banks, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -112304,7 +112499,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Gain a free Trade Route slot. Each city gets +5% [ICON_FOOD] Food for each external trade route departing the city, and +10% [ICON_GOLD] Gold for each internal trade route departing the city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. +5% [ICON_FOOD] Food for each external and +10% [ICON_GOLD] Gold for each internal trade route departing that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -112944,7 +113139,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science. and +1 [ICON_PEACE] Faith from Landmarks and from Great Person tile improvements, except Citadels and Farmer's Markets.
+				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] [ICON_PRODUCTION] [ICON_CULTURE] [ICON_RESEARCH] [ICON_PEACE] from Landmarks and Great Person tile improvements, except Citadels and Farmer's Markets.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_TEXT"> 
@@ -113659,7 +113854,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospitals and Medical Labs and they each yield +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
@@ -113699,7 +113894,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Electricity instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Replaceable Parts instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
@@ -136122,6 +136317,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				A Great Musician can create a Great Work of Music (generates both [ICON_CULTURE] Culture and [ICON_TOURISM] Tourism) that is placed in the nearest city that has an appropriate building with an empty slot (like an Opera House or Broadcast Tower). A Great Musician can also travel to another civilization and perform a Concert Tour, which will give you a one-time boost in [ICON_TOURISM] Tourism in that territory. Great Musicians are expended when used either of these ways.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRO">
+			<Text>
+				Great Musician (Patronage)
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRON_STRATEGY">
+			<Text>
+				Unlike its big brother, the true Great Musician, the Patronage Great Musician has no unique units. All it does is make Great Works and plant for Festivals. It spends its whole life playing second fiddle.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GREAT_PROPHET"> 
 			<Text>
 				Great Prophet
@@ -140032,7 +140237,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PRORA_RESORT_HELP"> 
 			<Text>
-				Provides +2 [ICON_HAPPINESS_1] Happiness and +1 additional [ICON_HAPPINESS_1] Happiness for every 2 Social Policies adopted. Provides 1 free Social Policy.
+				Requires Autocracy. Provides 20% Production and +15 Experience towards military units in this city. +2 [ICON_HAPPINESS_1] Happiness, and an additional [ICON_HAPPINESS_1] Happiness for each 2 Social Policies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PYRAMIDS_DESC"> 
@@ -142003,7 +142208,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP" />
 		<Row Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE] +50% [ICON_PRODUCTION] towards building Colosseums. Colosseums provide +1 [ICON_FOOD] food and +1 [ICON_GOLD] gold.[NEWLINE]Courthouses provide +3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production, and +3 [ICON_GOLD] Gold and are built in half the usual time. Unit upgrades cost 20% less.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE] +50% [ICON_PRODUCTION] towards building Colosseums. Colosseums provide +1 [ICON_FOOD] food and +1 [ICON_GOLD] gold.[NEWLINE]Courthouses provide +3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production, and +3 [ICON_GOLD] Gold and are built in half the usual time. </Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP">
 			<Text>
@@ -142014,7 +142219,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear and provides +4 [ICON_HAPPINESS_1] from the Grand Temple. Holy Sites provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free garden in every city.
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear and provides +4 [ICON_HAPPINESS_1] from the Grand Temple. Holy Sites provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free garden in your first 32 cities.
 			</Text>
 		</Replace>	
 
@@ -142159,7 +142364,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BUILDING_HANSE_HELP"/>
 		<Replace Tag="TXT_KEY_BUILDING_HANSE_HELP"> 
 			<Text>
-				Replaces the Bank. Provides additional [ICON_PRODUCTION] Culture[NEWLINE][NEWLINE]City must have a market
+				Replaces the Bank. Provides additional +2 [ICON_PRODUCTION] Production. [NEWLINE][NEWLINE]City must have a market.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_TAMGIAO"/>
@@ -142568,6 +142773,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BUILDING_EU_GOLD">
 			<Text>
 				Economic Union Gold Building
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ALTERNATIVE_URANIUM">
+			<Text>
+				Free Uranium
 			</Text>
 		</Replace>
 	</Language_en_US>

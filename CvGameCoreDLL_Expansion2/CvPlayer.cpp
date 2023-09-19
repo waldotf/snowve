@@ -206,6 +206,7 @@ CvPlayer::CvPlayer() :
 	, m_iGreatScientistsCreated(0) // GJS
 	, m_iGreatEngineersCreated(0) // GJS
 	, m_iGreatMerchantsCreated(0) // GJS
+	, m_iGreatPatronsCreated(0) // Ashwin
 	, m_iGreatProphetsCreated(0) // GJS
 	, m_iMerchantsFromFaith(0)
 	, m_iScientistsFromFaith(0)
@@ -897,6 +898,7 @@ void CvPlayer::uninit()
 	m_iGreatScientistsCreated = 0; // GJS
 	m_iGreatEngineersCreated = 0; // GJS
 	m_iGreatMerchantsCreated = 0; // GJS
+	m_iGreatPatronsCreated = 0; // Ashwin
 	m_iGreatProphetsCreated = 0; // GJS
 	m_iMerchantsFromFaith = 0;
 	m_iScientistsFromFaith = 0;
@@ -14508,6 +14510,17 @@ void CvPlayer::incrementGreatMerchantsCreated()
 	m_iGreatMerchantsCreated++;
 }
 
+// ---------------------------------------------------------------------------------
+// Ashwin: make Great Patrons have a separate counter
+int CvPlayer::getGreatPatronsCreated() const
+{
+	return m_iGreatPatronsCreated;
+}
+
+void CvPlayer::incrementGreatPatronsCreated()
+{
+	m_iGreatPatronsCreated++;
+}
 //	--------------------------------------------------------------------------------
 int CvPlayer::getGreatProphetsCreated() const
 {
@@ -24246,6 +24259,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										//incrementGreatMerchantsCreated();
 										pNewUnit->jumpToNearestValidPlot();
 									}
+									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PATRON"))
+									{
+										//Ashwin: think this just separates the class so the counter doesn't go up for other units
+										//incrementGreatPatronsCreated();
+										pNewUnit->jumpToNearestValidPlot();
+									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
 									{
 										incrementGreatProphetsCreated();
@@ -24650,6 +24669,7 @@ void CvPlayer::Read(FDataStream& kStream)
 	kStream >> m_iGreatScientistsCreated; // GJS
 	kStream >> m_iGreatEngineersCreated; // GJS
 	kStream >> m_iGreatMerchantsCreated; // GJS
+	kStream >> m_iGreatPatronsCreated; // Ashwin
 	kStream >> m_iGreatProphetsCreated; // GJS
 	kStream >> m_iMerchantsFromFaith;
 	kStream >> m_iScientistsFromFaith;
@@ -25257,6 +25277,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iGreatScientistsCreated; // GJS
 	kStream << m_iGreatEngineersCreated; // GJS
 	kStream << m_iGreatMerchantsCreated; // GJS
+	kStream << m_iGreatPatronsCreated; // Ashwin
 	kStream << m_iGreatProphetsCreated; // GJS
 	kStream << m_iMerchantsFromFaith;
 	kStream << m_iScientistsFromFaith;
