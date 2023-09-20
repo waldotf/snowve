@@ -142646,7 +142646,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born in the capital is increased by 20%. The Embassay provides +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science. Provides a free [ICON_GREAT_PEOPLE] Great Patron.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born in the capital is increased by 20%. The Embassy provides +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science. Provides a free [ICON_GREAT_PEOPLE] Great Patron.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
