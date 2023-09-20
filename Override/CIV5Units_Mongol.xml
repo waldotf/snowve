@@ -113049,12 +113049,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
 			<Text>
-				Mobilization
+				Four Year Plan
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mobilization[ENDCOLOR][NEWLINE][ICON_GOLD] Gold cost of purchasing units reduced by 25%.
+				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]For the remainder of the current era, gain a +50% [ICON_PRODUCTION] Production modifier towards buildings, but any building constructed with this effect cost an additional -4 [ICON_GOLD] Gold per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_TEXT"> 
@@ -113462,7 +113462,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				Rationalism is a worldview that looks to reason (rather than, say, faith) to explain the world. Rationalism believes that reason trumps all other ways of interpreting the world, including any data gathered by one's five senses. This philosophy can be traced back to the great Socrates of ancient Greece, and it enjoyed something of a resurgence during the 16th and 17th century in Europe, when it was explored by men like Descartes, Spinoza, and Kant.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_REFORMATION"> 
+		<Replace Tag="TXT_KEY_POLICY_REFORMATION">
 			<Text>
 				Reformation
 			</Text>

@@ -2848,3 +2848,37 @@ if swissIsActive then
 GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
+
+function FourYearPlanBuildingConstructed(playerId, cityId)
+	print('FourYearPlan: Building constructed');
+	local player = Players[playerId];
+	local city = player:GetCityByID(cityID);
+	if city:IsHasBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_ACTIVE"]) then
+		local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"]);
+		city:SetNumRealBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"], numBuildings + 1)
+	end
+end
+
+function FourYearPlanCheckEra(playerId)
+	print('FourYearPlan: Era change detected');
+	local player = Players[playerId];
+	for city in player:Cities() do
+		city:SetNumRealBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_ACTIVE"], 0);
+	end
+end
+
+function FourYearPlanPolicyTaken(playerId, policyId)
+	print('FourYearPlan: Policy taken');
+	local player = Players[playerId];
+	if (policyId == GameInfo.Policies["POLICY_MOBILIZATION"].ID) then
+		for city in player:Cities() do
+			city:SetNumRealBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_ACTIVE"], 1);
+		end
+	end
+end
+
+print('FourYearPlan: adding events');
+GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed);
+GameEvents.TeamSetEra.Add(FourYearPlanCheckEra);
+GameEvents.PlayerAdoptPolicy.Add(FourYearPlanPolicyTaken);
+print('FourYearPlan: events added');
