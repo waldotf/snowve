@@ -1817,12 +1817,14 @@ void CvPlayerTraits::InitPlayerTraits()
 #endif
 				{
 					int iChange = trait->GetSpecialistYieldChanges((SpecialistTypes)iSpecialistLoop, (YieldTypes)iYield);
-					if(iChange > 0)
+					// if(iChange > 0)
+					// Megawac: removing check so you can do negative specialist yields
+					if(true)
 					{
 						Firaxis::Array<int, NUM_YIELD_TYPES> yields = m_ppaaiSpecialistYieldChange[iSpecialistLoop];
 						yields[iYield] = (m_ppaaiSpecialistYieldChange[iSpecialistLoop][iYield] + iChange);
 						m_ppaaiSpecialistYieldChange[iSpecialistLoop] = yields;
-					}
+					} 
 				}
 			}
 			CvAssert(GC.getNumTerrainInfos() <= NUM_TERRAIN_TYPES);
