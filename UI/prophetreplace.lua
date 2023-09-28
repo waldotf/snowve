@@ -95,6 +95,51 @@ end
 --=================================================================================================================
 --=================================================================================================================
 
+-- india UA for faith at theo
+
+local iCiv = GameInfoTypes["CIVILIZATION_INDIA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: india ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
+					local pCity = player:GetCapitalCity();
+					for pCity in player:Cities() do
+						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_2"], 1);
+					end
+				end
+			end
+		end
+	end
+end);
+end
+
+-- india ua for cow spawn
+
+local iCiv = GameInfoTypes["CIVILIZATION_INDIA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: india ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_CHIVALRY"]) then 
+				local pCity = player:GetCapitalCity();
+					for pCity in player:Cities() do
+						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_3"], 1);
+					end
+				end
+			end
+		end
+	end
+end);
+end
 
 -- chile UA
 
@@ -256,8 +301,6 @@ function JFD_TombProduction(playerID)
 	end
 end
 
-
-
 if bIsActive then
 
 GameEvents.TeamSetHasTech.Add(function(iPlayer)
@@ -281,6 +324,29 @@ end);
 
 GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
 GameEvents.UnitSetXY.Add(ZabonahDiscovery)
+end
+
+---- Portogual UB
+
+local iCiv = GameInfoTypes["CIVILIZATION_PORTUGAL"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function PortoIndiaGold(playerID)
+	local player = Players[playerID]
+	print('working portugal trait')
+	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_PORTUGAL"] and player:IsAlive() then
+		for city in player:Cities() do
+			if city and city:IsHasBuilding(GameInfoTypes["BUILDING_PORTO_INDIA"]) then
+				local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"])
+				print('adding porto trait building number', numBuildings)
+				city:SetNumRealBuilding(GameInfoTypes["BUILDING_PORTO_TRAIT"], numBuildings + 1) 
+			end
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.PlayerDoTurn.Add(PortoIndiaGold)
 end
 
 --- Moors ua
@@ -318,15 +384,15 @@ function MoorsEraUA2(playerID)
 			if pCity ~= nil then
 				if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"] and player:GetCurrentEra() == GameInfoTypes["ERA_RENAISSANCE"]) then
 					
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 1);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					for pCity in player:Cities() do
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 1);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					end
 				else
 					
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 0);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 0);
 					for pCity in player:Cities() do
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT_2"], 0);
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 0);
 					end
 				end
 			end
@@ -574,26 +640,55 @@ function DanceHallDo(iPlayer)
     end
 end
 
--- UU
+-- UA
+function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Master of the Galaxy)
+    local player = Players[iPlayer]
+    if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
+        local capital = player:GetCapitalCity()
+        if (capital ~= nil) then
+            local iNumToSet = 0
+            for i = 0, GameDefines.MAX_MAJOR_CIVS - 1, 1 do
+                if (iPlayer ~= i) then
+                    local pOtPlayer = Players[i]
+                    if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and player:GetTeam() == pOtPlayer:GetTeam() then
+                        print("has met a civ, begin stealing their culture...")
+                        local otherCapital = pOtPlayer:GetCapitalCity()
+                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .20) )
+                    end
+                end
+            end
+            capital:SetNumRealBuilding(GameInfoTypes.BUILDING_CUBA_TRAIT_UB2, iNumToSet)
+        end
+    end
+end
 
-function UUnlock(iPlayer, policyTypeID)
-	local player = Players[iPlayer]
-	local capital = player:GetCapitalCity()
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
-		local policyLevel = GameInfo.Policies[policyTypeID].Level
-		if policyLevel == 1 then
-			DummyPolicyCuba(player)
-			capital:SetNumRealBuilding(GameInfoTypes.BUILDING_CUBA_TRAIT_UB3, 1)
+if bIsActive then
+	 GameEvents.PlayerDoTurn.Add(DanceHallDo)
+	 GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
+end
+
+
+local iCiv = GameInfoTypes["CIVILIZATION_BABYLON"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function BabyDegenBuildingKek(iPlayer)
+	local pPlayer = Players[iPlayer]
+	if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_BABYLON"] then
+		for pCity in pPlayer:Cities() do
+			local cityPopulation = pCity:GetPopulation()
+			if pCity:IsHasBuilding(GameInfoTypes.BUILDING_BABYLON_DEGEN) and cityPopulation <= 10 then
+					pCity:SetNumRealBuilding(GameInfoTypes.BUILDING_FULL_DEGEN_TRAIT, 1)
+			else
+				pCity:SetNumRealBuilding(GameInfoTypes.BUILDING_FULL_DEGEN_TRAIT, 0)
+			end
 		end
 	end
 end
 
-
 if bIsActive then
-	GameEvents.PlayerAdoptPolicy.Add(UUnlock);
-	GameEvents.PlayerDoTurn.Add(DanceHallDo);
+	GameEvents.PlayerDoTurn.Add(BabyDegenBuildingKek)
+	GameEvents.CityConstructed.Add(BabyDegenBuildingKek)
 end
-
 
 -- bolivia UA. Couldn't bother with the button UI, too much of a time sink ~EAP
 local iCiv = GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"]
@@ -608,24 +703,22 @@ function IsPersonExpended(iPlayer, iUnit)
 		print("found a civ")
         if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"] then
 			print("found Bolivia")
-			if Teams[pPlayer:GetTeam()]:IsHasTech(GameInfoTypes["TECH_BANKING"]) then
-				local ArtUnitID = GameInfoTypes["UNIT_ARTIST"]
-				if (iUnit == ArtUnitID) then
-					print("found the Unit -> Artist")
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 1);
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 0);
-					if pPlayer:IsHuman() and pPlayer:GetCivilizationType() == iCiv and Game.GetActivePlayer() == iPlayer then
-					Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_RIGHT"))
-					end
+			local ArtUnitID = GameInfoTypes["UNIT_ARTIST"]
+			if (iUnit == ArtUnitID) then
+				print("found the Unit -> Artist")
+				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 1);
+				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 0);
+				if pPlayer:IsHuman() and pPlayer:GetCivilizationType() == iCiv and Game.GetActivePlayer() == iPlayer then
+				Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_RIGHT"))
 				end
-				local iWriter = GameInfoTypes["UNIT_WRITER"]
-				if (iUnit == iWriter) then
-					print("found the Unit -> Writer")
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 1);
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 0);
-					if (pPlayer:IsHuman() and pPlayer:GetCivilizationType() == iCiv and Game.GetActivePlayer() == iPlayer) then
-					Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT"))
-					end
+			end
+			local iWriter = GameInfoTypes["UNIT_WRITER"]
+			if (iUnit == iWriter) then
+				print("found the Unit -> Writer")
+				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 1);
+				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 0);
+				if (pPlayer:IsHuman() and pPlayer:GetCivilizationType() == iCiv and Game.GetActivePlayer() == iPlayer) then
+				Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT"))
 				end
 			end
 		end
@@ -978,7 +1071,7 @@ local buildingTraitAksumID = GameInfoTypes["BUILDING_AKSUM_TRAIT"]
 function AksumTrait(playerID)
 	print("working: aksum 2")
 	local player = Players[playerID]
-    if player:IsEverAlive() and player:GetCivilizationType() == civilissationID then 
+    if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AKSUM"] then 
 		for city in player:Cities() do
 			city:SetNumRealBuilding(buildingTraitAksumID, math.min(GetTradeRoutesNumberAksum(player, city), 1)) -- it does!
 		end
@@ -987,6 +1080,30 @@ end
 
 if bIsActive then
 	GameEvents.PlayerDoTurn.Add(AksumTrait)
+end
+
+-- Byz UA 
+local iCiv = GameInfoTypes["CIVILIZATION_BYZANTIUM"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function ByzantiumGreatPeopleTrait(playerID, unitID)
+	print("working byzantium trait")
+	local GeneralID = GameInfoTypes["UNIT_GREAT_GENERAL"]
+	local player = Players[playerID]
+	local civ = player:GetCivilizationType()
+	local isGeneral = (unitID == GeneralID)
+	if civ == GameInfoTypes["CIVILIZATION_BYZANTIUM"] then
+		if not isGeneral then
+			print("Adding byz trait")
+			local pCity = player:GetCapitalCity();	
+			local numBuildings = pCity:GetNumBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"])
+			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BYZANTIUM_TRAIT"], numBuildings + 1)
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.GreatPersonExpended.Add(ByzantiumGreatPeopleTrait)
 end
 
 -- Kilwa UA 
@@ -1009,6 +1126,7 @@ function GetTradeRoutesNumber(player, city)
 	
 	return numRoutes
 end
+
 
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
@@ -1964,6 +2082,57 @@ end
 Events.SerialEventUnitCreated.Add(ArgentinaWorkerROverride)
 
 ----////--------------------------------------------------
+--- AKKAD WORKER ---
+----////--------------------------------------------------
+
+local OldUnitType = "UNIT_WORKER"
+local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_AKKAD_WORKER.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_LITE_AKKAD"].ID
+
+function AkkadWorkerOverride(iPlayer, iUnit)
+    local pPlayer = Players[iPlayer];
+    if (pPlayer:IsEverAlive()) then
+        if (pPlayer:GetCivilizationType() == iCivType) then
+       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
+		pUnit = pPlayer:GetUnitByID(iUnit);
+                if (pUnit:GetUnitType() == oldUnitID) then
+                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
+                    newUnit:Convert(pUnit);
+                end
+            end
+        end
+    end
+end
+
+Events.SerialEventUnitCreated.Add(AkkadWorkerOverride)
+
+
+-- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
+
+local OldUnitType = "UNIT_AKKAD_WORKER"
+local oldUnitID = GameInfo.Units.UNIT_AKKAD_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_WORKER.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_LITE_AKKAD"].ID
+
+function AkkadWorkerROverride(iPlayer, iUnit)
+    local pPlayer = Players[iPlayer];
+    if (pPlayer:IsEverAlive()) then
+        if (not pPlayer:GetCivilizationType() == iCivType) then
+       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
+		pUnit = pPlayer:GetUnitByID(iUnit);
+                if (pUnit:GetUnitType() == oldUnitID) then
+                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
+                    newUnit:Convert(pUnit);
+                end
+            end
+        end
+    end
+end
+
+Events.SerialEventUnitCreated.Add(AkkadWorkerROverride)
+
+----////--------------------------------------------------
 				--- EXPLO WORKBOAT ---
 --- This replaces your newly created workboats with Chile workboats if you have exploration opened. ---
 ----////--------------------------------------------------
@@ -2365,6 +2534,71 @@ function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
 
+-- Alternative Energy Uranium spawn
+-- Author: Ashwin 
+-- DateCreated: 9/5/2023
+-------------------------------------------------------------
+function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+
+	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
+		local pCity = player:GetCapitalCity(); 
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ALTERNATIVE_URANIUM"], 1);
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(Alternative_Energy_OnPolicyAdopted);
+
+-- Economic union free trade route
+-- Author: Ashwin
+-- DateCreated: 9/5/2023
+-------------------------------------------------------------
+
+function EU_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+
+	if (policyID == GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then 
+		local pCity = player:GetCapitalCity(); 
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_EU_TRADE"], 1); 
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(EU_OnPolicyAdopted);
+
+-- Economic union yields
+-- Author: Ashwin
+-- DateCreated: 9/5/2023
+
+function Economic_Union(playerID)
+
+	local player = Players[playerID]
+	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
+	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
+
+	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		local tradeRoutes = player:GetTradeRoutes();
+		local numRoutesInternal = 0; local numRoutesExternal = 0;
+		for city in player:Cities() do
+			numRoutesInternal = 0;
+			numRoutesExternal = 0;
+			for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
+				if tradeRoute.FromCity == city then
+					if tradeRoute.ToID == playerID then
+						numRoutesInternal = numRoutesInternal + 1;
+					else
+						numRoutesExternal = numRoutesExternal + 1;
+					end
+				end
+			end
+			city:SetNumRealBuilding(building_Food, numRoutesExternal);
+			city:SetNumRealBuilding(building_Gold, numRoutesInternal);
+		end
+	end
+end 
+
+GameEvents.PlayerDoTurn.Add(Economic_Union);
 
 -- PietyChanges
 -- Author: Cirra
@@ -2381,52 +2615,6 @@ function Patronage_OnPolicyAdopted(playerID, policyID)
 end
 
 GameEvents.PlayerAdoptPolicy.Add(Patronage_OnPolicyAdopted);
-
-function Piety_OnPolicyAdopted(playerID, policyID)
-
-	local player = Players[playerID]
-
-	-- Piety finisher
-
-	if	(policyID == GameInfo.Policies["POLICY_THEOCRACY"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-		(policyID == GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-		(policyID == GameInfo.Policies["POLICY_FREE_RELIGION"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-		(policyID == GameInfo.Policies["POLICY_REFORMATION"].ID 
-		and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-		and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)) then
-
-		-- The player has finished Piety. Add a Grand Monument to the capital, gives allows buying great people.
-		-- local pCity = player:GetCapitalCity();
-		-- pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_PIETY_FINISHER"], 1);
-
-
-		local i = 0
-		local iIndo = GameInfo.Civilizations["CIVILIZATION_INDONESIA"].ID
-		local iKhmer = GameInfo.Civilizations["CIVILIZATION_KHMER"].ID
-		local iRoma = GameInfo.Civilizations["CIVILIZATION_MC_ROMANIA"].ID
-		for pCity in player:Cities() do
-			-- if i >= 4 then break end
-			if (player:GetCivilizationType() == iIndo) then pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CANDI"], 1) 
-			elseif (player:GetCivilizationType() == iKhmer) then pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARAY"], 1)
-			elseif (player:GetCivilizationType() == iRoma) then pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MC_ROMANIAN_PAINTED_MONASTERY"], 1)
-			else pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GARDEN"], 1) end
-			i = i + 1
-		end
-
-	end
-end
-GameEvents.PlayerAdoptPolicy.Add(Piety_OnPolicyAdopted);
-
 
 -- HonorChanges
 -- Author: Cirra
@@ -2577,3 +2765,86 @@ function DummyPolicy(player)
 	end 
 end
 Events.SequenceGameInitComplete.Add(DummyPolicy)
+
+-- Switzerland policies
+-- Author: Ashwin (copying from Lekmod 31.9)
+-- DateCreated: 9/14/2023
+
+
+local civSwiss = GameInfoTypes["CIVILIZATION_SWISS"];
+local swissIsActive = JFD_IsCivilisationActive(civSwiss);
+
+local skiResort = GameInfoTypes["BUILDING_SWISS_SKI_RESORT"];
+local skiResortM = GameInfoTypes["BUILDING_SWISS_SKI_RESORT_MOUNTAIN"];
+
+local swissTrait = GameInfoTypes["BUILDING_SWISS_TRAIT"];
+
+local mountaineer = GameInfoTypes["PROMOTION_SWISS_MOUNTAINEER"];
+local mountaineerActive = GameInfoTypes["PROMOTION_SWISS_MOUNTAINEER_ACTIVE"];
+
+local reislaufer = GameInfoTypes["UNIT_SWISS_REISLAUFER"];
+
+function Mountaineer(playerID, unitID, x, y)
+	local player = Players[playerID];
+	local unit = player:GetUnitByID(unitID);
+	
+	if unit:IsHasPromotion(mountaineer) then
+		local pPlot = Map.GetPlot(unit:GetX(),unit:GetY());
+			
+		local isNearMountain = false;
+			
+		for pAdjacentPlot in PlotAreaSweepIterator(pPlot, 1, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
+			if pAdjacentPlot:IsMountain() then
+				isNearMountain = true;
+			end
+			if isNearMountain then
+				break;
+			end
+		end
+		
+		if isNearMountain then
+			unit:SetHasPromotion(mountaineerActive, true);
+		else
+			unit:SetHasPromotion(mountaineerActive, false);
+		end
+	end	
+	
+	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
+		for pUnit in player:Units() do
+			if pUnit:GetUnitType() == reislaufer and not pUnit:IsDead() then
+				if pUnit:GetLevel() == 0 and pUnit:GetExperience() == 0 then
+					pUnit:ChangeLevel(2);
+				end
+			end
+		end
+	end
+end
+
+function SwissUA(playerID)
+	local player = Players[playerID];
+	
+	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
+		for pCity in player:Cities() do
+			if pCity:GetSpecialistCount(5) > 0 then
+				pCity:SetNumRealBuilding(swissTrait, 1);
+			else
+				pCity:SetNumRealBuilding(swissTrait, 0);
+			end
+		end
+	end
+	
+	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
+		for pUnit in player:Units() do
+			if pUnit:GetUnitType() == reislaufer and not pUnit:IsDead() then
+				if pUnit:GetLevel() == 1 and pUnit:GetExperience() == 0 then
+					pUnit:ChangeExperience(30);
+				end
+			end
+		end
+	end
+end
+
+if swissIsActive then
+GameEvents.PlayerDoTurn.Add(SwissUA);
+GameEvents.UnitSetXY.Add(Mountaineer);
+end

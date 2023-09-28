@@ -2316,6 +2316,7 @@
   <Actions>
     <OnModActivated>
       <UpdateDatabase>Override/CIV5Units.xml</UpdateDatabase>
+      <UpdateDatabase>Override/CIV5Controls.xml</UpdateDatabase>
       <UpdateDatabase>Override/CIV5Units_Mongol.xml</UpdateDatabase>
     </OnModActivated>
   </Actions>
