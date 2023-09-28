@@ -16016,7 +16016,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HIMEJI_CASTLE_STRATEGY"> 
 			<Text>
-				The Himeji Castle Wonder gives a +20% bonus to combat strength to units fighting in friendly territory, as well as +1 [ICON_CULTURE] Culture and +2 Great Engineer points. This Wonder is an awesome addition to your nation's defenses. It doesn't help your cities fight, though, so make sure that you're using military units in your defense!
+				The Himeji Castle Wonder gives a +0% bonus to combat strength to units fighting in friendly territory, as well as +1 [ICON_CULTURE] Culture and +2 Great Engineer points. This Wonder is an awesome addition to your nation's defenses. It doesn't help your cities fight, though, so make sure that you're using military units in your defense!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HIPPODROME"> 
@@ -112354,7 +112354,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Amphitheaters, Opera Houses, Museums and Broadcast Towers.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster and Guilds provide +3 [ICON_FOOD] Food and +3 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 
@@ -113049,12 +113049,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
 			<Text>
-				Mobilization
+				Four Year Plan
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mobilization[ENDCOLOR][NEWLINE][ICON_GOLD] Gold cost of purchasing units reduced by 25%.
+				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]For the remainder of the current era, gain a +50% [ICON_PRODUCTION] Production modifier towards buildings, but any building constructed with this effect cost an additional -4 [ICON_GOLD] Gold per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_TEXT"> 
@@ -113462,7 +113462,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				Rationalism is a worldview that looks to reason (rather than, say, faith) to explain the world. Rationalism believes that reason trumps all other ways of interpreting the world, including any data gathered by one's five senses. This philosophy can be traced back to the great Socrates of ancient Greece, and it enjoyed something of a resurgence during the 16th and 17th century in Europe, when it was explored by men like Descartes, Spinoza, and Kant.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_REFORMATION"> 
+		<Replace Tag="TXT_KEY_POLICY_REFORMATION">
 			<Text>
 				Reformation
 			</Text>
@@ -117769,16 +117769,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_HEROISM_HELP"> 
 			<Text>
 				Unit awards combat bonus to nearby units as if it is a Great General
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE"> 
-			<Text>
-				Himeji Castle
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE_HELP"> 
-			<Text>
-				Gain experience 100% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HOMELAND_GUARDIAN"> 
@@ -139987,7 +139977,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				All units gain experience 75% faster.
+				All units gain experience 50% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -140087,7 +140077,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP"> 
 			<Text>
-				Gain 100 [ICON_GOLD] Gold each time a Great Person is expended. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold.
+				Gain 75 [ICON_GOLD] Gold each time a Great Person is expended. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE"> 
@@ -142656,7 +142646,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born in the capital is increased by 20%. The Embassay provides +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science. Provides a free [ICON_GREAT_PEOPLE] Great Patron.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born in the capital is increased by 20%. The Embassy provides +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science. Provides a free [ICON_GREAT_PEOPLE] Great Patron.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
@@ -142707,7 +142697,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]Adopting Aesthetics allows you to earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster and Guilds provide +3 [ICON_FOOD] Food. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [ICON_PEACE] Faith starting in the Industrial Era. Grants 1 free Social Policy upon completing the tree.
+				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]Adopting Aesthetics gives +100% [ICON_PRODUCTION] Production towards Amphitheaters, Opera Houses, Museums and Broadcast Towers. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [ICON_PEACE] Faith starting in the Industrial Era. Grants 1 free Social Policy upon completing the tree.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
