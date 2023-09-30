@@ -112139,7 +112139,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold from Markets, Banks, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from Markets, Banks, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -113094,7 +113094,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Nationalism[ENDCOLOR][NEWLINE]Reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%.
+				[COLOR_POSITIVE_TEXT]Nationalism[ENDCOLOR][NEWLINE]Reduces Unit [ICON_GOLD] Gold Maintenance costs by 50%, and reduces Unit [ICON_GOLD] Purchasing costs by 30%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM_TEXT"> 

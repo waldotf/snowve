@@ -223696,7 +223696,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -228909,7 +228909,7 @@ Fruitstrike
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
-			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
+			<UnitPurchaseCostModifier>-30</UnitPurchaseCostModifier>
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier>
 			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier>
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier>
@@ -228922,7 +228922,7 @@ Fruitstrike
 			<GoldPerMilitaryUnit>0</GoldPerMilitaryUnit>
 			<RouteGoldMaintenanceMod>0</RouteGoldMaintenanceMod>
 			<BuildingGoldMaintenanceMod>0</BuildingGoldMaintenanceMod>
-			<UnitGoldMaintenanceMod>-33</UnitGoldMaintenanceMod>
+			<UnitGoldMaintenanceMod>-50</UnitGoldMaintenanceMod>
 			<UnitSupplyMod>0</UnitSupplyMod>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<CityStrengthMod>0</CityStrengthMod>
@@ -235219,6 +235219,7 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<!-- Removing Capitalism gold yields
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
@@ -235266,7 +235267,7 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
-		</Row>
+		</Row> -->
 		<Row>
 			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
@@ -301631,10 +301632,6 @@ Fruitstrike
 			<Set Level="2" />
 		</Update>
 		<Update>
-			<Where Type="POLICY_FREE_MIND" />
-			<Set Level="1" />
-		</Update>
-		<Update>
 			<Where Type="POLICY_NEW_DEAL" />
 			<Set Level="1" />
 		</Update>
@@ -301643,19 +301640,11 @@ Fruitstrike
 			<Set Level="1" />
 		</Update>
 		<Update>
-			<Where Type="POLICY_FUTURISM" />
-			<Set Level="2" />
-		</Update>
-		<Update>
 			<Where Type="POLICY_ELITE_FORCES" />
 			<Set Level="2" />
 		</Update>
 		<Update>
 			<Where Type="POLICY_SKYSCRAPERS" BuildingPurchaseCostModifier="-33" />
-			<Set Level="1" />
-		</Update>
-		<Update>
-			<Where Type="POLICY_NATIONALISM" />
 			<Set Level="1" />
 		</Update>
 		<Update>
