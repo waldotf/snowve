@@ -113894,7 +113894,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Replaceable Parts instead of their usual techs. +2 [ICON_RES_URANIUM] Uranium in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. May construct the latter two at Replaceable Parts instead of their usual techs; they each provide an additional +10% [ICON_PRODUCTION] Production. +2 [ICON_RES_URANIUM] Uranium in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 

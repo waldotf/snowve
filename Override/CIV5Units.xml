@@ -308213,6 +308213,30 @@ Fruitstrike
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldMod>10</YieldMod>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldMod>10</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldMod>10</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldMod>10</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldMod>10</YieldMod>
+		</Row>
 	</Policy_BuildingClassYieldModifiers>
 	<Building_YieldChangesPerPop>
 		<Row>
