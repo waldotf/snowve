@@ -275241,6 +275241,7 @@ Fruitstrike
 			<UnitType>UNIT_KRIS_SWORDSMAN</UnitType>
 			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
 		</Row>
+		<!-- Removing mystic blade (you win, EU)
 		<Row>
 			<UnitType>UNIT_MUSKETMAN</UnitType>
 			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
@@ -275318,7 +275319,7 @@ Fruitstrike
 		</Row>		<Row>
 			<UnitType>UNIT_OTTOMAN_JANISSARY</UnitType>
 			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_BARBARIAN_HORSEMAN</UnitType>
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
