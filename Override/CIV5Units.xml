@@ -300496,7 +300496,7 @@ Fruitstrike
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>2</Moves>
+			<Moves>4</Moves>
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
