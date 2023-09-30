@@ -45661,6 +45661,11 @@ Fruitstrike
 			<Modifier>25</Modifier>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_ZIMBABWE_TRAIT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<Modifier>15</Modifier>
@@ -45738,6 +45743,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+			<Modifier>15</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<Modifier>15</Modifier>
 		</Row>
 		<Row>
@@ -265412,6 +265422,7 @@ Fruitstrike
 			<DomainType>DOMAIN_SEA</DomainType>
 			<Modifier>33</Modifier>
 		</Row>
+		<!-- Ashwin: splitting bomber promos
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
@@ -265426,7 +265437,7 @@ Fruitstrike
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
 			<Modifier>34</Modifier>
-		</Row>
+		</Row> -->
 		<Row>
 			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
@@ -265834,6 +265845,11 @@ Fruitstrike
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_HELI_AMBUSH_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>25</Modifier>
@@ -266032,6 +266048,141 @@ Fruitstrike
 			<PromotionType>PROMOTION_PFLICH</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>50</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</PromotionType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</PromotionType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</PromotionType>
+			<Modifier>34</Modifier>
 		</Row>
 	</UnitPromotions_UnitCombatMods>
 
@@ -266681,6 +266832,14 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_AIR_AMBUSH_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+		</Row>
+				<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
 		</Row>
 		<Row>
@@ -305935,6 +306094,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<Modifier>20</Modifier>
 		</Row>
 	</Building_UnitCombatProductionModifiers>
