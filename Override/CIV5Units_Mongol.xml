@@ -112499,7 +112499,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. +5% [ICON_FOOD] Food for each external and +10% [ICON_GOLD] Gold for each internal trade route departing that city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. +5% [ICON_FOOD] Food for each external and +5% [ICON_PRODUCTION] Production for each internal trade route departing that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -142772,7 +142772,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_EU_GOLD">
 			<Text>
-				Economic Union Gold Building
+				Economic Union Production Building
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ALTERNATIVE_URANIUM">

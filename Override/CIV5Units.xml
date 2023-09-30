@@ -37703,9 +37703,9 @@ Fruitstrike
 
 		<Row>
 			<ID>243</ID>
-			<Type>BUILDINGCLASS_EU_GOLD</Type>
-			<Description>TXT_KEY_BUILDING_EU_GOLD</Description>
-			<DefaultBuilding>BUILDING_EU_GOLD</DefaultBuilding>
+			<Type>BUILDINGCLASS_EU_PROD</Type>
+			<Description>TXT_KEY_BUILDING_EU_PROD</Description>
+			<DefaultBuilding>BUILDING_EU_PROD</DefaultBuilding>
 		</Row>
 		<Delete Type="BUILDINGCLASS_SYNAGOGUE" />
 		<Delete Type="BUILDINGCLASS_VIHARA" />
@@ -47576,9 +47576,9 @@ Fruitstrike
 			<Yield>5</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_EU_GOLD</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>10</Yield>
+			<BuildingType>BUILDING_EU_PROD</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType>
@@ -90705,15 +90705,15 @@ Fruitstrike
 
 		<Row>
 			<ID>340</ID>
-			<Type>BUILDING_EU_GOLD</Type>
-			<Description>TXT_KEY_BUILDING_EU_GOLD</Description>
-			<Civilopedia>TXT_KEY_BUILDING_EU_GOLD</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_EU_GOLD</Strategy>
-			<Help>TXT_KEY_BUILDING_EU_GOLD</Help>
+			<Type>BUILDING_EU_PROD</Type>
+			<Description>TXT_KEY_BUILDING_EU_PROD</Description>
+			<Civilopedia>TXT_KEY_BUILDING_EU_PROD</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_EU_PROD</Strategy>
+			<Help>TXT_KEY_BUILDING_EU_PROD</Help>
 			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
 			<Cost>-1</Cost>
 			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_EU_GOLD</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_EU_PROD</BuildingClass>
 		</Row>
 		<Update>
 			<Set PrereqTech="TECH_BRONZE_WORKING" />

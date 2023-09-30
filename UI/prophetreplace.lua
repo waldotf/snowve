@@ -2575,7 +2575,7 @@ function Economic_Union(playerID)
 
 	local player = Players[playerID]
 	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
-	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
+	local building_Prod = GameInfoTypes["BUILDING_EU_PROD"]
 
 	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
 		local tradeRoutes = player:GetTradeRoutes();
@@ -2593,7 +2593,7 @@ function Economic_Union(playerID)
 				end
 			end
 			city:SetNumRealBuilding(building_Food, numRoutesExternal);
-			city:SetNumRealBuilding(building_Gold, numRoutesInternal);
+			city:SetNumRealBuilding(building_Prod, numRoutesInternal);
 		end
 	end
 end 
