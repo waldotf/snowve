@@ -289977,7 +289977,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_WWI_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_WWI_BOMBER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>55</RangedCombat>
+			<RangedCombat>50</RangedCombat>
 			<Cost>415</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -289985,7 +289985,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>6</Range>
+			<Range>7</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_WWI_BOMBER</Class>
 			<Special>SPECIALUNIT_FIGHTER</Special>
@@ -300825,14 +300825,6 @@ Fruitstrike
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-		<Update>
-			<Where Type="UNIT_WWI_BOMBER" />
-			<Set Range="8" RangedCombat="50" />
-		</Update>
-		<Update>
-			<Where Type="UNIT_TRIPLANE" />
-			<Set Range="6" AirInterceptRange="6" />
-		</Update>
 		<Update>
 			<Where Type="UNIT_FAST_WORKER" />
 			<Set Cost="48" />
