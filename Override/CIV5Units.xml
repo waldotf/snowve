@@ -171486,7 +171486,7 @@ Fruitstrike
 			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
 			<GoldMaintenance>0</GoldMaintenance>
 			<CultureBombRadius>0</CultureBombRadius>
-			<RequiresXAdjacentLand>2</RequiresXAdjacentLand>
+			<RequiresXAdjacentLand>1</RequiresXAdjacentLand>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>CIVIL_WAR_IMPROVEMENT_ICON_ATLAS</IconAtlas>
 		</Row>
