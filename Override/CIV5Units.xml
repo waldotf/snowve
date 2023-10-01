@@ -115233,7 +115233,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_TIMUR</CivilizationType>
-			<UnitClassType>UNITCLASS_MACHINE_GUN</UnitClassType>
+			<UnitClassType>UNITCLASS_ANTI_AIRCRAFT_GUN</UnitClassType>
 			<UnitType>UNIT_ANACHRONISM</UnitType>
 		</Row>
 		<Row>
@@ -271468,7 +271468,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ANACHRONISM</UnitType>
-			<UnitClassType>UNITCLASS_BAZOOKA</UnitClassType>
+			<UnitClassType>UNITCLASS_MOBILE_SAM</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_PEDITE</UnitType>
@@ -276264,6 +276264,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ANTI_AIRCRAFT_GUN</UnitType>
+			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANACHRONISM</UnitType>
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row>
@@ -293067,24 +293071,24 @@ Fruitstrike
 			<ID>168</ID>
 			<Type>UNIT_ANACHRONISM</Type>
 			<Description>TXT_KEY_UNIT_ANACHRONISM</Description>
-			<Civilopedia>TXT_KEY_CIV5_MACHINE_GUN_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_MACHINE_GUN</Help>
-			<Combat>40</Combat>
-			<RangedCombat>50</RangedCombat>
-			<Cost>525</Cost>
-			<FaithCost>780</FaithCost>
+			<Civilopedia>TXT_KEY_CIV5_ANACHRONISM_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_ANTI_AIRCRAFT_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_ANACHRONISM</Help>
+			<Combat>50</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>565</Cost>
+			<FaithCost>840</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>2</Range>
+			<Range>3</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_MACHINE_GUN</Class>
-			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
+			<Class>UNITCLASS_ANTI_AIRCRAFT_GUN</Class>
+			<CombatClass>UNITCOMBAT_GUN</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
 			<Food>false</Food>
 			<NoBadGoodies>false</NoBadGoodies>
 			<RivalTerritory>false</RivalTerritory>
@@ -293104,12 +293108,12 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_BALLISTICS</PrereqTech>
-			<ObsoleteTech>TECH_NUCLEAR_FISSION</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_BAZOOKA</GoodyHutUpgradeUnitClass>
+			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MOBILE_SAM</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>30</AdvancedStartCost>
+			<AdvancedStartCost>35</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
-			<AirInterceptRange>2</AirInterceptRange>
+			<AirInterceptRange>3</AirInterceptRange>
 			<AirUnitCap>0</AirUnitCap>
 			<NukeDamageLevel>-1</NukeDamageLevel>
 			<WorkRate>0</WorkRate>
@@ -293137,17 +293141,17 @@ Fruitstrike
 			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
-			<Conscription>0</Conscription>
+			<Conscription>5</Conscription>
 			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
 			<NoMaintenance>false</NoMaintenance>
 			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT_U_OTTOMAN_SIPAHI</UnitArtInfo>
+			<UnitArtInfo>ART_DEF_UNIT_ANTI_AIRCRAFT_GUN</UnitArtInfo>
 			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
 			<LeaderExperience>0</LeaderExperience>
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
-			<MoveRate>BIPED</MoveRate>
+			<MoveRate>HEAVY_BIPED</MoveRate>
 			<UnitFlagIconOffset>46</UnitFlagIconOffset>
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>TIMURIDS_ATLAS</IconAtlas>

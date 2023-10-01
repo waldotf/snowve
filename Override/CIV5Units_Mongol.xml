@@ -137494,7 +137494,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ANACHRONISM"> 
 			<Text>
-				Machine Gun with Antiaircraft promo. Does it work? Good Question.  
+				Unique Anti-Aircraft Gun with 3 Intercept range.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_ANACHRONISM_TEXT">
+			<Text>
+				Unique Anti-Aircraft Gun with 3 Intercept range.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MARINE"> 
