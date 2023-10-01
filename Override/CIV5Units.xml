@@ -39356,6 +39356,76 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_PUBLIC_SCHOOL</BuildingType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Update>
+			<Set Yield="2" />
+			<Where BuildingType="BUILDING_DARBAS" YieldType="YIELD_SCIENCE" />
+		</Update>
+		<Row>
+			<BuildingType>BUILDING_DARBAS</BuildingType>
+			<FeatureType>FEATURE_ARARAT_MOUNTAIN</FeatureType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>0</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
+			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+			<Row> 
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
+			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
 	</Building_FeatureYieldChanges>
 
 	<Table name="Building_Flavors">
@@ -41820,11 +41890,11 @@ Fruitstrike
 			<UnitType>UNIT_MUSICIAN</UnitType>
 			<NumUnits>3</NumUnits>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
 			<UnitType>UNIT_MISSIONARY</UnitType>
 			<NumUnits>3</NumUnits>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType>
 			<UnitType>UNIT_WORKER</UnitType>
@@ -41976,6 +42046,16 @@ Fruitstrike
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
 		</Row>
 	</Building_LakePlotYieldChanges>
 
@@ -44667,6 +44747,11 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_RiverPlotYieldChanges>
 
 	<Table name="Building_SeaPlotYieldChanges">
@@ -46551,7 +46636,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>5</Yield>
+			<Yield>4</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PARTHENON</BuildingType>
@@ -46562,6 +46647,11 @@ Fruitstrike
 			<BuildingType>BUILDING_RED_FORT</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>8</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_HANSE</BuildingType>
@@ -66824,7 +66914,7 @@ Fruitstrike
 			<TeamShare>false</TeamShare>
 			<Water>false</Water>
 			<River>false</River>
-			<FreshWater>false</FreshWater>
+			<FreshWater>true</FreshWater>
 			<Mountain>false</Mountain>
 			<NearbyMountainRequired>false</NearbyMountainRequired>
 			<Hill>false</Hill>
@@ -66848,7 +66938,7 @@ Fruitstrike
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>true</HolyCity>
+			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
@@ -66940,6 +67030,7 @@ Fruitstrike
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
 			<CityWall>false</CityWall>
+			<TrainedFreePromotion>PROMOTION_AMPHIBIOUS</TrainedFreePromotion>
 			<DisplayPosition>4</DisplayPosition>
 			<PortraitIndex>5</PortraitIndex>
 			<WonderSplashImage>WonderConceptBorobudur.dds</WonderSplashImage>
@@ -306731,66 +306822,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Building_ResourceYieldChanges>
-	<Building_FeatureYieldChanges>
-		<Row>
-			<BuildingType>BUILDING_PUBLIC_SCHOOL</BuildingType>
-			<FeatureType>FEATURE_FOREST</FeatureType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-			<FeatureType>FEATURE_FOREST</FeatureType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SEOWON</BuildingType>
-			<FeatureType>FEATURE_FOREST</FeatureType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Update>
-			<Set Yield="2" />
-			<Where BuildingType="BUILDING_DARBAS" YieldType="YIELD_SCIENCE" />
-		</Update>
-		<Row>
-			<BuildingType>BUILDING_DARBAS</BuildingType>
-			<FeatureType>FEATURE_ARARAT_MOUNTAIN</FeatureType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
-			<FeatureType>FEATURE_MARSH</FeatureType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
-			<FeatureType>FEATURE_MARSH</FeatureType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
-		</Row>
-	</Building_FeatureYieldChanges>
 	<Building_ResourceYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_SEOWON</BuildingType>
