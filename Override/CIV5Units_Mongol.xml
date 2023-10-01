@@ -43037,12 +43037,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_KOREA_HWACHA_HELP"> 
 			<Text>
-				Anti-personnel rocket unit of the Medieval Era. Very strong against land units, but has no bonuses against cities. Only Korea may build it. Replaces the Trebuchet.
+				Sige unit of the Modern Era. Much earlier and cheaper than the Rocket Artillery it replaces, but also much weaker.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_KOREA_HWACHA_STRATEGY"> 
 			<Text>
-				The Hwach'a is extremely effective against enemy land units. It is slow and vulnerable to enemy melee attack; it always should be supported by other units when it's in the field. The Hwach'a must "set up" (1 Movement Point) before attacking.
+				The Hwach'a is extremely effective against cities. As it doesn't need to set up before firing, it may shoot cities even in the presence of heavy bomber defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_KOREA_HWACHA_TEXT"> 
@@ -134453,7 +134453,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL"> 
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and +2 [ICON_RESEARCH] Science for all Great Person tile improvements. +1 [ICON_RESEARCH] Science from the Palace
+				+1 [ICON_RESEARCH] Science from the Palace. +1 [ICON_FOOD] from all Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL_SHORT"> 
@@ -142269,7 +142269,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Seowon</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SEOWON_HELP">
-			<Text>In addition to the effects of a University, the Seowon provides +2 [ICON_SCIENCE] Science from Luxury Resources.</Text>
+			<Text>In addition to the effects of a Public School, the Seowon provides +2 [ICON_SCIENCE] Science from Luxury Resources.</Text>
 		</Row>
 		
 		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR"> 

@@ -47357,6 +47357,11 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_CHINA</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -91270,18 +91275,19 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_SEOWON</Type>
-			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
-			<Cost>160</Cost>
-			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<BuildingClass>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClass>
+			<Cost>300</Cost>
+			<PrereqTech>TECH_SCIENTIFIC_THEORY</PrereqTech>
 			<FaithCost>200</FaithCost>
+			<GoldMaintenance>3</GoldMaintenance>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Help>TXT_KEY_BUILDING_SEOWON_HELP</Help>
 			<Description>TXT_KEY_BUILDING_SEOWON</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_UNIVERSITY_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_UNIVERSITY_STRATEGY</Strategy>
-			<ArtDefineTag>ART_DEF_BUILDING_UNIVERSITY</ArtDefineTag>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PUBLIC_SCHOOL_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_PUBLIC_SCHOOL_STRATEGY</Strategy>
+			<ArtDefineTag>ART_DEF_BUILDING_PUBLIC_SCHOOL</ArtDefineTag>
 			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-			<SpecialistCount>2</SpecialistCount>
+			<SpecialistCount>1</SpecialistCount>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>66</ConquestProb>
 			<HurryCostModifier>15</HurryCostModifier>
@@ -93421,7 +93427,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
 			<BuildingType>BUILDING_SEOWON</BuildingType>
 		</Row>
 		<Row>
@@ -115069,14 +115075,15 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
 			<UnitType>UNIT_DANISH_BERSERKER</UnitType>
 		</Row>
+		<!-- Ashwin: Killing Turtle Ship 
 		<Row>
 			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
 			<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 			<UnitType>UNIT_KOREAN_TURTLE_SHIP</UnitType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
-			<UnitClassType>UNITCLASS_TREBUCHET</UnitClassType>
+			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
 		</Row>
 		<Row>
@@ -235298,6 +235305,250 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>5</YieldChange>
 		</Row>
+		<Update>
+			<Set YieldChange="0" />
+			<Where PolicyType="POLICY_REPRESENTATION" BuildingClassType="BUILDINGCLASS_MONUMENT"
+				YieldType="YIELD_GOLD" />
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_PROFESSIONAL_ARMY" BuildingClassType="BUILDINGCLASS_BARRACKS"
+				YieldType="YIELD_GOLD" />
+			<Set YieldChange="0" />
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_PROFESSIONAL_ARMY" BuildingClassType="BUILDINGCLASS_ARMORY"
+				YieldType="YIELD_GOLD" />
+			<Set YieldChange="0" />
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_PROFESSIONAL_ARMY"
+				BuildingClassType="BUILDINGCLASS_MILITARY_ACADEMY" YieldType="YIELD_GOLD" />
+			<Set YieldChange="0" />
+		</Update>
+
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+
+		<Row>
+			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Update>
+			<Set YieldChange="0" />
+			<Where PolicyType="POLICY_HONOR_FINISHER" YieldType="YIELD_PRODUCTION" />
+		</Update>
+		<Update>
+			<Set YieldChange="0" />
+			<Where PolicyType="POLICY_HONOR_FINISHER" YieldType="YIELD_GOLD" />
+		</Update>
+		<!-- Commerce change v21 -->
+		<Update>
+			<Set YieldChange="0" />
+			<Where PolicyType="POLICY_MERCANTILISM" BuildingClassType="BUILDINGCLASS_MINT" />
+		</Update>
+		<!-- <Update> -->
+		<!-- <Set YieldChange="2"/>  -->
+		<!-- <Where PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_PALACE"
+		YieldType="YIELD_FAITH" />  -->
+		<!-- </Update>	 -->
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_WARRIOR_CODE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>0</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MERCANTILISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>0</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MERCANTILISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>0</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MERCANTILISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>0</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Update>
+			<Where PolicyType="POLICY_PIETY_FINISHER" BuildingClassType="BUILDINGCLASS_GRAND_TEMPLE"
+				YieldType="YIELD_GOLD" />
+			<Set YieldChange="0" />
+		</Update>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
 	</Policy_BuildingClassYieldChanges>
 
 	<Table name="Policy_BuildingClassYieldModifiers">
@@ -252012,66 +252263,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CHILE_DOCK</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
 			<TraitType>TRAIT_RAZE_AND_HORSES</TraitType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -252273,44 +252464,6 @@ Fruitstrike
 	</Table>
 	<Trait_SpecialistYieldChanges>
 		<Delete />
-
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-
 		<Row>
 			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
@@ -271138,10 +271291,6 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_IRONCLAD</UnitClassType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
-			<UnitClassType>UNITCLASS_CANNON</UnitClassType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
 			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType>
 		</Row>
@@ -274720,7 +274869,15 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
+			<PromotionType>PROMOTION_CITY_SIEGE</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
@@ -274728,7 +274885,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
-			<PromotionType>PROMOTION_MUST_SET_UP</PromotionType>
+			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
@@ -288269,6 +288426,7 @@ Fruitstrike
 			<IconAtlas>HARALD_UNIT_ATLAS</IconAtlas>
 			<UnitFlagAtlas>HARALD_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+		<!-- Ashwin: killing Turtle Ship 
 		<Row>
 			<ID>98</ID>
 			<Type>UNIT_KOREAN_TURTLE_SHIP</Type>
@@ -288357,7 +288515,7 @@ Fruitstrike
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
 			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>99</ID>
 			<Type>UNIT_KOREAN_HWACHA</Type>
@@ -288365,18 +288523,18 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_KOREA_HWACHA_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_CIV5_KOREA_HWACHA_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIV5_KOREA_HWACHA_HELP</Help>
-			<Combat>11</Combat>
-			<RangedCombat>26</RangedCombat>
-			<Cost>100</Cost>
-			<FaithCost>240</FaithCost>
+			<Combat>33</Combat>
+			<RangedCombat>44</RangedCombat>
+			<Cost>500</Cost>
+			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>2</Range>
+			<Range>3</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_TREBUCHET</Class>
+			<Class>UNITCLASS_ROCKET_ARTILLERY</Class>
 			<CombatClass>UNITCOMBAT_SIEGE</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI>
@@ -288398,8 +288556,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_PHYSICS</PrereqTech>
-			<ObsoleteTech>TECH_CHEMISTRY</ObsoleteTech>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_CANNON</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>25</AdvancedStartCost>
@@ -300615,7 +300772,6 @@ Fruitstrike
 		<Delete Type="UNIT_AMERICAN_MINUTEMAN" />
 		<Delete Type="UNIT_DANISH_LONGSHIP" />
 		<Delete Type="UNIT_ROMAN_BALLISTA" />
-		<Delete Type="UNIT_KOREAN_HWACHA" />
 		<Delete Type="UNIT_TOTENKOPF" />
 		<Update>
 			<Set PrereqTech="TECH_RIFLING" />
@@ -301881,85 +302037,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Policy_ImprovementYieldChanges>
-	<Policy_BuildingClassYieldChanges>
-		<Update>
-			<Set YieldChange="0" />
-			<Where PolicyType="POLICY_REPRESENTATION" BuildingClassType="BUILDINGCLASS_MONUMENT"
-				YieldType="YIELD_GOLD" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_PROFESSIONAL_ARMY" BuildingClassType="BUILDINGCLASS_BARRACKS"
-				YieldType="YIELD_GOLD" />
-			<Set YieldChange="0" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_PROFESSIONAL_ARMY" BuildingClassType="BUILDINGCLASS_ARMORY"
-				YieldType="YIELD_GOLD" />
-			<Set YieldChange="0" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_PROFESSIONAL_ARMY"
-				BuildingClassType="BUILDINGCLASS_MILITARY_ACADEMY" YieldType="YIELD_GOLD" />
-			<Set YieldChange="0" />
-		</Update>
-
-		<Row>
-			<PolicyType>POLICY_REFORMATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_REFORMATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>6</YieldChange>
-		</Row>
-
-		<Row>
-			<PolicyType>POLICY_REFORMATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_REFORMATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-	</Policy_BuildingClassYieldChanges>
 	<Policy_BuildingClassProductionModifiers>
 		<Update>
 			<Where PolicyType="POLICY_HONOR_FINISHER" BuildingClassType="BUILDINGCLASS_HEROIC_EPIC" />
@@ -301995,28 +302072,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
-		<!--
-		<Update>
-			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_LIBRARY" />
-			<Set ProductionModifier="50" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_UNIVERSITY" />
-			<Set ProductionModifier="50" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_OBSERVATORY" />
-			<Set ProductionModifier="50" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_PUBLIC_SCHOOL" />
-			<Set ProductionModifier="50" />
-		</Update>
-		<Update>
-			<Where PolicyType="POLICY_HUMANISM" BuildingClassType="BUILDINGCLASS_LABORATORY" />
-			<Set ProductionModifier="50" />
-		</Update>
-		-->
 		<Row>
 			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
@@ -302032,6 +302087,7 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<ProductionModifier>20</ProductionModifier>
 		</Row>
+		<!-- Ashwin: Killing Korea production modifier to science buildings
 		<Row>
 			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
@@ -302056,7 +302112,7 @@ Fruitstrike
 			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
 			<ProductionModifier>15</ProductionModifier>
-		</Row>
+		</Row> -->
 	</Policy_BuildingClassProductionModifiers>
 	<Policy_BuildingClassCultureChanges>
 		<Row>
@@ -302145,145 +302201,6 @@ Fruitstrike
 			<Where PolicyType="POLICY_WARRIOR_CODE" />
 		</Update>
 	</Policy_FreeUnitClasses>
-	<Policy_BuildingClassYieldChanges>
-		<Update>
-			<Set YieldChange="0" />
-			<Where PolicyType="POLICY_HONOR_FINISHER" YieldType="YIELD_PRODUCTION" />
-		</Update>
-		<Update>
-			<Set YieldChange="0" />
-			<Where PolicyType="POLICY_HONOR_FINISHER" YieldType="YIELD_GOLD" />
-		</Update>
-		<!-- Commerce change v21 -->
-		<Update>
-			<Set YieldChange="0" />
-			<Where PolicyType="POLICY_MERCANTILISM" BuildingClassType="BUILDINGCLASS_MINT" />
-		</Update>
-		<!-- <Update> -->
-		<!-- <Set YieldChange="2"/>  -->
-		<!-- <Where PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_PALACE"
-		YieldType="YIELD_FAITH" />  -->
-		<!-- </Update>	 -->
-		<Row>
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_WARRIOR_CODE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>0</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MERCANTILISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>0</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MERCANTILISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>0</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MERCANTILISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>0</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Update>
-			<Where PolicyType="POLICY_PIETY_FINISHER" BuildingClassType="BUILDINGCLASS_GRAND_TEMPLE"
-				YieldType="YIELD_GOLD" />
-			<Set YieldChange="0" />
-		</Update>
-	</Policy_BuildingClassYieldChanges>
 	<Policy_BuildingClassHappiness>
 		<Row>
 			<PolicyType>POLICY_PIETY_FINISHER</PolicyType>
@@ -306221,7 +306138,6 @@ Fruitstrike
 		<Delete UnitType="UNIT_GREEK_HOPLITE" />
 		<Delete UnitType="UNIT_DANISH_LONGSHIP" />
 		<Delete UnitType="UNIT_ROMAN_BALLISTA" />
-		<Delete UnitType="UNIT_KOREAN_HWACHA" />
 		<Delete UnitType="UNIT_SHOSHONE_PATHFINDER" />
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
@@ -306342,60 +306258,6 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>0</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_FINNS</TraitType>
@@ -306728,11 +306590,6 @@ Fruitstrike
 			<Yield>10</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_SEOWON</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_VIHARA</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>15</Yield>
@@ -306753,6 +306610,11 @@ Fruitstrike
 			<BuildingType>BUILDING_STEAM</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</YieldType>
 		</Row>
 	</Building_YieldChangesPerPop>
 	<Building_LocalResourceOrs>
@@ -306880,20 +306742,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SEOWON</BuildingType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
-		<!--
-		<Update>
-			<Set Yield="3"/>
-			<Where BuildingType="BUILDING_ARARAT" YieldType="YIELD_PRODUCTION"/>
-		</Update>
-		<Update>
-			<Set Yield="0"/>
-			<Where BuildingType="BUILDING_ARARAT" YieldType="YIELD_GOLD"/>
-		</Update>
-		-->
 		<Update>
 			<Set Yield="2" />
 			<Where BuildingType="BUILDING_DARBAS" YieldType="YIELD_SCIENCE" />
@@ -307119,6 +306971,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_SEOWON</BuildingType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -308240,12 +308098,6 @@ Fruitstrike
 		</Row>
 	</Building_SpecialistYieldChanges>
 	<Trait_SpecialistYieldChanges>
-		<Row>
-			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
-			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 		<Row>
 			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
 			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
