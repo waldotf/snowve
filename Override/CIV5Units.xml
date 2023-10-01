@@ -46571,7 +46571,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STADE</BuildingType>
@@ -257166,7 +257166,7 @@ Fruitstrike
 			<TradeRouteResourceModifier>0</TradeRouteResourceModifier>
 			<UniqueLuxuryCities>0</UniqueLuxuryCities>
 			<UniqueLuxuryQuantity>0</UniqueLuxuryQuantity>
-			<WorkerSpeedModifier>25</WorkerSpeedModifier>
+			<WorkerSpeedModifier>50</WorkerSpeedModifier>
 			<AfraidMinorPerTurnInfluence>0</AfraidMinorPerTurnInfluence>
 			<LandTradeRouteRangeBonus>0</LandTradeRouteRangeBonus>
 			<TradeReligionModifier>0</TradeReligionModifier>
