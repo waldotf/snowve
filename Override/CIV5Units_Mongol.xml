@@ -16448,7 +16448,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_HELP"> 
 			<Text>
-				Replaces the University. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oasisis worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City.[NEWLINE][NEWLINE]City must have a Library.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_STRATEGY"> 
@@ -134163,7 +134163,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN"> 
 			<Text>
-				Receive a free Burial Tomb in all cities captured. +25% Worker Improvement Rates.
+				Receive a free Burial Tomb in all cities captured. +50% Worker Improvement Rates.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN_SHORT"> 
