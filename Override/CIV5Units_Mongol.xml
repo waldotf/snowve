@@ -142685,6 +142685,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][NEWLINE]Adopting all policies in the Patronage tree will grant +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science in the [ICON_CAPITAL] Capital and the Embassay and allows purchasing of 1 [ICON_GREAT_PEOPLE] great person of every kind with exception to a scientist in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_EMBASSAY">
+			<Text>
+				Embassay
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_EMBASSAY_HELP">
+			<Text>
+				Provides +3 [ICON_RESEARCH_1] Science, [ICON_PRODUCTION] Production, [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture, as well as [ICON_GREAT_PEOPLE] +20% Great Person generation.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP">
 			<Text>
 				Requires Patronage. Grants a free caravan and an extra [ICON_CITIZEN] Farmer specialist slot.
@@ -142770,7 +142780,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				Economic Union Food Building
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_EU_GOLD">
+		<Replace Tag="TXT_KEY_BUILDING_EU_PROD">
 			<Text>
 				Economic Union Production Building
 			</Text>

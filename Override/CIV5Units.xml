@@ -37798,7 +37798,7 @@ Fruitstrike
 		<Row>
 			<Type>BUILDINGCLASS_EMBASSAY</Type>
 			<DefaultBuilding>BUILDING_EMBASSAY</DefaultBuilding>
-			<Description>Embassay</Description>
+			<Description>TXT_KEY_BUILDING_EMBASSAY</Description>
 			<MaxPlayerInstances>1</MaxPlayerInstances>
 		</Row>
 		<Row>
@@ -91379,8 +91379,8 @@ Fruitstrike
 			<Cost>75</Cost>
 			<MutuallyExclusiveGroup>2</MutuallyExclusiveGroup>
 			<NukeImmune>true</NukeImmune>
-			<Help>Embassay</Help>
-			<Description>Embassay</Description>
+			<Help>TXT_KEY_BUILDING_EMBASSAY_HELP</Help>
+			<Description>TXT_KEY_BUILDING_EMBASSAY</Description>
 			<Civilopedia>Embassay</Civilopedia>
 			<Strategy>Embassay</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
