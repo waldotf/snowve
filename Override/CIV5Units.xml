@@ -228043,7 +228043,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -228848,7 +228848,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -228909,7 +228909,7 @@ Fruitstrike
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
-			<UnitPurchaseCostModifier>-30</UnitPurchaseCostModifier>
+			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier>
 			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier>
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier>
@@ -228922,9 +228922,9 @@ Fruitstrike
 			<GoldPerMilitaryUnit>0</GoldPerMilitaryUnit>
 			<RouteGoldMaintenanceMod>0</RouteGoldMaintenanceMod>
 			<BuildingGoldMaintenanceMod>0</BuildingGoldMaintenanceMod>
-			<UnitGoldMaintenanceMod>-50</UnitGoldMaintenanceMod>
+			<UnitGoldMaintenanceMod>-33</UnitGoldMaintenanceMod>
 			<UnitSupplyMod>0</UnitSupplyMod>
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<UnitUpgradeCostMod>-25</UnitUpgradeCostMod>
 			<CityStrengthMod>0</CityStrengthMod>
 			<CityGrowthMod>0</CityGrowthMod>
 			<CapitalGrowthMod>0</CapitalGrowthMod>
