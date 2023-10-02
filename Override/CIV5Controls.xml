@@ -25963,7 +25963,7 @@
 			<CtrlDown>false</CtrlDown>
 			<CtrlDownAlt>false</CtrlDownAlt>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>false</CannotBeChosen>
+			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
 			<InstaHeal>true</InstaHeal>
@@ -26060,7 +26060,7 @@
 			<FriendlyLandsModifier>0</FriendlyLandsModifier>
 			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier>
 			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier>
-			<HPHealedIfDestroyEnemy>25</HPHealedIfDestroyEnemy>
+			<HPHealedIfDestroyEnemy>15</HPHealedIfDestroyEnemy>
 			<ExtraWithdrawal>0</ExtraWithdrawal>
 			<EmbarkExtraVisibility>0</EmbarkExtraVisibility>
 			<EmbarkDefenseModifier>0</EmbarkDefenseModifier>

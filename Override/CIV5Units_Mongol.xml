@@ -15792,7 +15792,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_FIREWALL_HELP"> 
 			<Text>
-				99.9% reduction in effectiveness of enemy spies in the city in which it is built. All other cities in the civilization get a 25% reduction in enemy spy effectiveness. Negates the [ICON_TOURISM] Tourism bonus from other players' Internet technology.
+				+50% experience to all units. Negates the [ICON_TOURISM] Tourism bonus from other players' Internet technology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_LIBRARY"> 
@@ -110784,7 +110784,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 25 Damage If Kills a Unit
+				Heals 15 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_RANGED_SUPPORT_FIRE"> 
@@ -118293,7 +118293,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 25 Damage If Kills a Unit
+				Heals 15 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PFLICH"> 
@@ -139992,7 +139992,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				All units gain experience 50% faster.
+				Non-Air units trained in this city recieve 15 HP upon killing an enemy unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
