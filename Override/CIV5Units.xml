@@ -266300,137 +266300,137 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_RECON</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_GUN</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_RECON</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_GUN</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_RECON</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_GUN</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 	</UnitPromotions_UnitCombatMods>
@@ -306709,7 +306709,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_SEOWON</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</YieldType>
+			<Yield>50</Yield>
 		</Row>
 	</Building_YieldChangesPerPop>
 	<Building_LocalResourceOrs>
