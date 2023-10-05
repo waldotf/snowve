@@ -2534,6 +2534,24 @@ function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
 
+-- Cultural Centers Updates
+-- Author: Glossen
+--DateCreated: 10/4/2023 11:30:ish PM
+--------------------------------------------------------------
+function Cultural_Centers_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+	local hasCultural_Centers = (policyID==GameInfo.Policies["POLICY_CULTURAL_CENTERS"].ID)
+
+	if	(hasCultural_Centers) then
+
+		for pCity in player:Cities() do
+			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CULTURAL_CENTERS"], 1)
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Cultural_Centers_OnPolicyAdopted);
+
 -- Alternative Energy Uranium spawn
 -- Author: Ashwin 
 -- DateCreated: 9/5/2023
