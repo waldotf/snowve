@@ -653,7 +653,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
                     if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and player:GetTeam() == pOtPlayer:GetTeam() then
                         print("has met a civ, begin stealing their culture...")
                         local otherCapital = pOtPlayer:GetCapitalCity()
-                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .20) )
+                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .25) )
                     end
                 end
             end
@@ -2534,6 +2534,24 @@ function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
 
+-- Cultural Centers Updates
+-- Author: Glossen
+--DateCreated: 10/4/2023 11:30:ish PM
+--------------------------------------------------------------
+function Cultural_Centers_OnPolicyAdopted(playerID, policyID)
+
+	local player = Players[playerID]
+	local hasCultural_Centers = (policyID==GameInfo.Policies["POLICY_CULTURAL_CENTERS"].ID)
+
+	if	(hasCultural_Centers) then
+
+		for pCity in player:Cities() do
+			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CULTURAL_CENTERS"], 1)
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Cultural_Centers_OnPolicyAdopted);
+
 -- Alternative Energy Uranium spawn
 -- Author: Ashwin 
 -- DateCreated: 9/5/2023
@@ -2575,7 +2593,7 @@ function Economic_Union(playerID)
 
 	local player = Players[playerID]
 	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
-	local building_Gold = GameInfoTypes["BUILDING_EU_GOLD"]
+	local building_Prod = GameInfoTypes["BUILDING_EU_PROD"]
 
 	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
 		local tradeRoutes = player:GetTradeRoutes();
@@ -2593,7 +2611,7 @@ function Economic_Union(playerID)
 				end
 			end
 			city:SetNumRealBuilding(building_Food, numRoutesExternal);
-			city:SetNumRealBuilding(building_Gold, numRoutesInternal);
+			city:SetNumRealBuilding(building_Prod, numRoutesInternal);
 		end
 	end
 end 
