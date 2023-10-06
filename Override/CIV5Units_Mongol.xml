@@ -117626,6 +117626,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Earn points toward a Golden Age for each enemy killed.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_FAITH_FROM_KILLS"> 
+			<Text>
+				Faith From Kills
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_FAITH_FROM_KILLS_HELP"> 
+			<Text>
+				Earn Faith for each enemy killed.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_GOODY_HUT_PICKER"> 
 			<Text>
 				Native Tongue
@@ -139717,7 +139727,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
 			<Text>
-				+1 [ICON_PEACE] Faith on River tiles, and +2 [ICON_FOOD] Food and [ICON_CULTURE] Culture on Lake tiles. Units trained in this city recieve a free Amphibious promotion. Requires fresh water.
+				+1 [ICON_PEACE] Faith on River tiles, and +2 [ICON_FOOD] Food and [ICON_CULTURE] Culture on Lake tiles. Units trained in this city earn 50% of enemy combat strength as Faith. Requires fresh water.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 

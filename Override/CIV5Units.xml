@@ -67054,7 +67054,7 @@ Fruitstrike
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
 			<CityWall>false</CityWall>
-			<TrainedFreePromotion>PROMOTION_AMPHIBIOUS</TrainedFreePromotion>
+			<TrainedFreePromotion>PROMOTION_FAITH_FROM_KILLS</TrainedFreePromotion>
 			<DisplayPosition>4</DisplayPosition>
 			<PortraitIndex>5</PortraitIndex>
 			<WonderSplashImage>WonderConceptBorobudur.dds</WonderSplashImage>
@@ -268475,6 +268475,54 @@ Fruitstrike
 		<Row> 
 			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FAITH_FROM_KILLS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 	</UnitPromotions_UnitCombats>
 
