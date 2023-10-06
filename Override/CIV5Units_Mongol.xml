@@ -113084,7 +113084,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills and 50% more Experience from Combat.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
@@ -142209,7 +142209,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_DISCIPLINE_HELP" />
 		<Row Tag="TXT_KEY_POLICY_DISCIPLINE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]Citadels provide +1 [ICON_FOOD] Food. Provides a free [ICON_GREAT_GENERAL] Great General. Military units gain 50% more Experience from combat.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]Citadels provide +1 [ICON_FOOD] Food. Provides a free [ICON_GREAT_GENERAL] Great General. </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP" />
 		<Row Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP">

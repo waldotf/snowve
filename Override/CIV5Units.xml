@@ -215131,7 +215131,7 @@ Fruitstrike
 			<AlwaysSeeBarbCamps>false</AlwaysSeeBarbCamps>
 			<RevealAllCapitals>false</RevealAllCapitals>
 			<FreeSpecialist>0</FreeSpecialist>
-			<ExpModifier>50</ExpModifier>
+			<ExpModifier>0</ExpModifier>
 			<ExpInBorderModifier>0</ExpInBorderModifier>
 			<MinorQuestFriendshipMod>0</MinorQuestFriendshipMod>
 			<MinorGoldFriendshipMod>0</MinorGoldFriendshipMod>
@@ -233423,7 +233423,7 @@ Fruitstrike
 			<AlwaysSeeBarbCamps>false</AlwaysSeeBarbCamps> 
 			<RevealAllCapitals>false</RevealAllCapitals> 
 			<FreeSpecialist>0</FreeSpecialist> 
-			<ExpModifier>50</ExpModifier> 
+			<ExpModifier>0</ExpModifier> 
 			<ExpInBorderModifier>0</ExpInBorderModifier> 
 			<MinorQuestFriendshipMod>0</MinorQuestFriendshipMod> 
 			<MinorGoldFriendshipMod>0</MinorGoldFriendshipMod> 
