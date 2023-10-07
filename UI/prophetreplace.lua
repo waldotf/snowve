@@ -2544,10 +2544,8 @@ function Cultural_Centers_OnPolicyAdopted(playerID, policyID)
 	local hasCultural_Centers = (policyID==GameInfo.Policies["POLICY_CULTURAL_CENTERS"].ID)
 
 	if	(hasCultural_Centers) then
-
-		for pCity in player:Cities() do
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CULTURAL_CENTERS"], 1)
-		end
+		local pCity = player:GetCapitalCity();
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CULTURAL_CENTERS"], 1)
 	end
 end
 GameEvents.PlayerAdoptPolicy.Add(Cultural_Centers_OnPolicyAdopted);
