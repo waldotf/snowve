@@ -26062,7 +26062,7 @@
 			<FriendlyLandsModifier>0</FriendlyLandsModifier>
 			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier>
 			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier>
-			<HPHealedIfDestroyEnemy>15</HPHealedIfDestroyEnemy>
+			<HPHealedIfDestroyEnemy>25</HPHealedIfDestroyEnemy>
 			<ExtraWithdrawal>0</ExtraWithdrawal>
 			<EmbarkExtraVisibility>0</EmbarkExtraVisibility>
 			<EmbarkDefenseModifier>0</EmbarkDefenseModifier>
@@ -44106,8 +44106,8 @@
 			<Type>PROMOTION_FAITH_FROM_KILLS</Type>
 			<Description>TXT_KEY_PROMOTION_FAITH_FROM_KILLS</Description>
 			<Help>TXT_KEY_PROMOTION_FAITH_FROM_KILLS_HELP</Help>
-			<PortraitIndex>2</PortraitIndex>
-			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>0</OrderPriority>

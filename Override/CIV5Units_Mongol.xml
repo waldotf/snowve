@@ -110797,7 +110797,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 15 Damage If Kills a Unit
+				Heals 25 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_RANGED_SUPPORT_FIRE"> 
@@ -118316,7 +118316,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 15 Damage If Kills a Unit
+				Heals 25 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PFLICH"> 
@@ -140020,7 +140020,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				Non-Air units trained in this city recieve 15 HP upon killing an enemy unit.
+				Non-Air units trained in this city heal upon killing an enemy unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
