@@ -39419,18 +39419,6 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-			<Row> 
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
 	</Building_FeatureYieldChanges>
 
 	<Table name="Building_Flavors">
@@ -41895,11 +41883,11 @@ Fruitstrike
 			<UnitType>UNIT_MUSICIAN</UnitType>
 			<NumUnits>3</NumUnits>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
 			<UnitType>UNIT_MISSIONARY</UnitType>
 			<NumUnits>3</NumUnits>
-		</Row> -->
+		</Row> 
 		<Row>
 			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType>
 			<UnitType>UNIT_WORKER</UnitType>
@@ -42051,16 +42039,6 @@ Fruitstrike
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
 		</Row>
 	</Building_LakePlotYieldChanges>
 
@@ -44752,11 +44730,6 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Building_RiverPlotYieldChanges>
 
 	<Table name="Building_SeaPlotYieldChanges">
@@ -46659,7 +46632,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>4</Yield>
+			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PARTHENON</BuildingType>
@@ -46670,11 +46643,6 @@ Fruitstrike
 			<BuildingType>BUILDING_RED_FORT</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>8</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_HANSE</BuildingType>
@@ -66938,7 +66906,7 @@ Fruitstrike
 			<TeamShare>false</TeamShare>
 			<Water>false</Water>
 			<River>false</River>
-			<FreshWater>true</FreshWater>
+			<FreshWater>false</FreshWater>
 			<Mountain>false</Mountain>
 			<NearbyMountainRequired>false</NearbyMountainRequired>
 			<Hill>false</Hill>
@@ -66962,7 +66930,7 @@ Fruitstrike
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>false</HolyCity>
+			<HolyCity>true</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
