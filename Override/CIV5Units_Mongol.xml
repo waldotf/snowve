@@ -15006,6 +15006,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[NEWLINE][TAB][TAB]"When you realize how perfect everything is, you will tilt your head back and laugh at the sky."[NEWLINE][TAB][TAB] - Gautama Buddha[NEWLINE][TAB]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_LAKE_WONDER"> 
+			<Text>
+				Huey Teocalli
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LAKE_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]"What's a lake?"[NEWLINE][TAB][TAB] - Anonymous Californian[NEWLINE][TAB]
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BRANDENBURG_GATE"> 
 			<Text>
 				Brandenburg Gate
@@ -16838,12 +16851,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_HELP"> 
 			<Text>
-				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +4 [ICON_RESEARCH] Science on Mountain tiles.
+				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +5 [ICON_RESEARCH] Science on Mountain tiles. It also provides +5 base [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_STRATEGY"> 
 			<Text>
-				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +4 [ICON_RESEARCH] Science on Mountain tiles and certain Natural Wonders.
+				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +5 [ICON_RESEARCH] Science on Mountain tiles and certain Natural Wonders. It also provides +5 base [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DARBAS_STRATEGY"> 
@@ -139728,6 +139741,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
 			<Text>
 				Recieve 3 free Missionaries. The city gets a free garden.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
+			<Text>
+				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. Units trained in the city get faith from kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
