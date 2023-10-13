@@ -134386,7 +134386,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE"> 
 			<Text>
-				All coastal Cities get a free Harbor. Units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
+				All coastal Cities get a free Harbor. Civilian units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT"> 
