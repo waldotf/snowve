@@ -274969,6 +274969,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_NO_CAPTURE</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_CARDOEN</UnitType>
+			<PromotionType>PROMOTION_NO_CAPTURE</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_MOBILE_SAM</UnitType>
 			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
 		</Row>
