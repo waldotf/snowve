@@ -264127,6 +264127,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_NUCLEAR_MISSILE</DefaultUnit>
 		</Row>
+		<!-- GDR Giant Death Robot-->
 		<Row>
 			<ID>38</ID>
 			<Type>UNITCLASS_MECH</Type>
@@ -272023,10 +272024,11 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 		</Row>
+		<!-- Ashwin: don't know why I thought this was a good idea 
 		<Row>
 			<UnitType>UNIT_MODERN_ARMOR</UnitType>
 			<UnitClassType>UNITCLASS_MECH</UnitClassType>
-		</Row>
+		</Row> -->
 	</Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -282298,6 +282300,7 @@ Fruitstrike
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+		<!-- GDR Giant Death Robot -->
 		<Row>
 			<ID>23</ID>
 			<Type>UNIT_MECH</Type>
