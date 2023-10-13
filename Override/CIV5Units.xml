@@ -271506,7 +271506,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_OTTOMAN_SIPAHI</UnitType>
-			<UnitClassType>UNITCLASS_ANTI_TANK_GUN</UnitClassType>
+			<UnitClassType>UNITCLASS_ANTI_TANK_RIFLE</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_LANCER</UnitType>
@@ -271791,7 +271791,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_POLISH_WINGED_HUSSAR</UnitType>
-			<UnitClassType>UNITCLASS_ANTI_TANK_GUN</UnitClassType>
+			<UnitClassType>UNITCLASS_ANTI_TANK_RIFLE</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ASSYRIAN_SIEGE_TOWER</UnitType>
