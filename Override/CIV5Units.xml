@@ -272023,6 +272023,10 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 		</Row>
+		<Row>
+			<UnitType>UNIT_MODERN_ARMOR</UnitType>
+			<UnitClassType>UNITCLASS_MECH</UnitClassType>
+		</Row>
 	</Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -282377,6 +282381,7 @@ Fruitstrike
 			<PortraitIndex>36</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
 		</Row>
 		<Row>
 			<ID>24</ID>
