@@ -17349,7 +17349,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_HELP"> 
 			<Text>
-				City must be built on or next to Desert and must not contain a Nuclear Plant.[NEWLINE][NEWLINE]City must have a Factory.
+				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY"> 
