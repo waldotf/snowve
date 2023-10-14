@@ -305162,7 +305162,7 @@ Fruitstrike
 		<Row> 
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
