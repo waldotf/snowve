@@ -133851,7 +133851,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
+				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith. Each building constructed in the capital provides +5 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 

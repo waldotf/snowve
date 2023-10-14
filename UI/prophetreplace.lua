@@ -2898,3 +2898,18 @@ GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed);
 GameEvents.TeamSetEra.Add(FourYearPlanCheckEra);
 GameEvents.PlayerAdoptPolicy.Add(FourYearPlanPolicyTaken);
 print('FourYearPlan: events added');
+
+local civOtto = GameInfoTypes["CIVILIZATION_OTTOMAN"]
+local ottoIsActive = JFD_IsCivilisationActive(civOtto)	
+function OttoBuildingFaith(playerID, cityID)
+	local player = Players[playerID];
+	local rewardFaith = 5;
+	if player:GetCivilizationType() == civOtto and player:IsAlive() then
+		local pCity = player:GetCityByID(cityID);
+		if pCity:IsCapital() then
+			player:ChangeFaith(rewardFaith);
+		end
+	end
+end
+
+GameEvents.CityConstructed.Add(OttoBuildingFaith)
