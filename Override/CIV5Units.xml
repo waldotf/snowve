@@ -44945,6 +44945,24 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_SpecialistYieldChanges>
 
 	<Table name="Building_TechAndPrereqs">
@@ -47593,21 +47611,6 @@ Fruitstrike
 			<BuildingType>BUILDING_SWISS_SKI_RESORT</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>3</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType> 
-			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LAKE_WONDER</BuildingType> 
@@ -108394,6 +108397,10 @@ Fruitstrike
 		<Row> 
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_SWISS</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_SWISS_TRAIT</BuildingClassType>
 		</Row>
 	</Civilization_FreeBuildingClasses>
 

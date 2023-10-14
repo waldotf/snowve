@@ -117,7 +117,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
-		<Text>Cities with an active Merchant Specialist receive +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
+		<Text>Merchant Specialists provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
 		<Text>Swiss Banking</Text>

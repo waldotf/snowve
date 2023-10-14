@@ -2840,16 +2840,6 @@ function SwissUA(playerID)
 	local player = Players[playerID];
 	
 	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
-		for pCity in player:Cities() do
-			if pCity:GetSpecialistCount(5) > 0 then
-				pCity:SetNumRealBuilding(swissTrait, 1);
-			else
-				pCity:SetNumRealBuilding(swissTrait, 0);
-			end
-		end
-	end
-	
-	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
 		for pUnit in player:Units() do
 			if pUnit:GetUnitType() == reislaufer and not pUnit:IsDead() then
 				if pUnit:GetLevel() == 1 and pUnit:GetExperience() == 0 then
