@@ -67069,7 +67069,6 @@ Fruitstrike
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
 			<CityWall>false</CityWall>
-			<TrainedFreePromotion>PROMOTION_FAITH_FROM_KILLS</TrainedFreePromotion>
 			<DisplayPosition>4</DisplayPosition>
 			<PortraitIndex>5</PortraitIndex>
 			<WonderSplashImage>WonderConceptBorobudur.dds</WonderSplashImage>
@@ -91855,7 +91854,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield> 
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
-			<TrainedFreePromotion>PROMOTION_FAITH_FROM_KILLS</TrainedFreePromotion>
+			<FreePromotion>PROMOTION_FAITH_FROM_KILLS</FreePromotion>
 		</Row>
 	</Buildings>
 
