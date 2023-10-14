@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+3 [ICON_GOLD] Gold from each city following this religion. 
+				+2 [ICON_GOLD] Gold from each city following this religion. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -112897,7 +112897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for Great Generals, Armored Units, Gunpowder Units and Workers.
+				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement and +10% attack bonus for Great Generals, Armored Units, Gunpowder Units and Workers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT"> 
@@ -117946,7 +117946,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				+1 [ICON_MOVES] Movement.
+				+1 [ICON_MOVES] Movement, +10% attack bonus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_LOGISTICS"> 

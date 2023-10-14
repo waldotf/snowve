@@ -32705,7 +32705,7 @@
 			<UpgradeDiscount>0</UpgradeDiscount>
 			<ExperiencePercent>0</ExperiencePercent>
 			<AdjacentMod>0</AdjacentMod>
-			<AttackMod>0</AttackMod>
+			<AttackMod>10</AttackMod>
 			<DefenseMod>0</DefenseMod>
 			<DropRange>0</DropRange>
 			<GreatGeneral>false</GreatGeneral>
