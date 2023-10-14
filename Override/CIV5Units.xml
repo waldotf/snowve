@@ -28768,21 +28768,6 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>2</Yield>
-		</Row>
 	</Belief_YieldChangeAnySpecialist>
 
 	<Table name="Belief_YieldChangeNaturalWonder">
@@ -32443,9 +32428,9 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>89</ID>
-			<Type>BELIEF_GURUSHIPP</Type>
-			<Description>TXT_KEY_BELIEF_GURUSHIPP</Description>
-			<ShortDescription>TXT_KEY_BELIEF_GURUSHIPP_SHORT</ShortDescription>
+			<Type>BELIEF_SERVANTS</Type>
+			<Description>TXT_KEY_BELIEF_SERVANTS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SERVANTS_SHORT</ShortDescription>
 			<Pantheon>false</Pantheon>
 			<Founder>false</Founder>
 			<Follower>true</Follower>
@@ -304537,7 +304522,7 @@ Fruitstrike
 		<Delete Type="BELIEF_PEACE_GARDENS" />
 		<Delete Type="BELIEF_RELIGIOUS_FART" />
 		<Delete Type="BELIEF_GURUSHIP" />
-		<Delete Type="BELIEF_GURUSHIPP" />
+		<Delete Type="BELIEF_SERVANTS" />
 		<Delete Type="BELIEF_FAITH_HEALERS" />
 		<Delete Type="BELIEF_HOLY_WARRIORS" />
 		<Delete Type="BELIEF_RELIGIOUS_FERVOR" />
@@ -304579,9 +304564,9 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
-			<Type>BELIEF_GURUSHIPP</Type>
-			<Description>TXT_KEY_BELIEF_GURUSHIPP</Description>
-			<ShortDescription>TXT_KEY_BELIEF_GURUSHIPP_SHORT</ShortDescription>
+			<Type>BELIEF_SERVANTS</Type>
+			<Description>TXT_KEY_BELIEF_SERVANTS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SERVANTS_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
 		<Row>
@@ -305091,19 +305076,19 @@ Fruitstrike
 	</Belief_BuildingClassHappiness>
 	<Belief_YieldChangeAnySpecialist>
 		<!-- Servants of God updated here -->
-		<Delete BeliefType="BELIEF_GURUSHIPP" />
+		<Delete BeliefType="BELIEF_SERVANTS" />
 		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
+			<BeliefType>BELIEF_SERVANTS</BeliefType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
+			<BeliefType>BELIEF_SERVANTS</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
+			<BeliefType>BELIEF_SERVANTS</BeliefType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>

@@ -13505,16 +13505,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				+2 [ICON_PRODUCTION] Production if city has a Specialist
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP"> 
-			<Text>
-				+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities working any Specialist
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT"> 
-			<Text>
-				Guruship
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIP_SHORT"> 
 			<Text>
 				Guruship
@@ -30100,6 +30090,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CITY_NAME_MUANG_TAM"> 
 			<Text>
 				Muang Tam
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PRE_RUP"> 
+			<Text>
+				Pre Rup
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_MUGLA"> 
@@ -142054,12 +142049,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT">
 			<Text>Peace Gardens</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP" />
-		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP">
+		<Row Tag="TXT_KEY_BELIEF_SERVANTS">
 			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
+		<Row Tag="TXT_KEY_BELIEF_SERVANTS_SHORT">
 			<Text>Servants of God</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
