@@ -304576,9 +304576,9 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
-			<Type>BELIEF_DPS_MOM</Type>
-			<Description>TXT_KEY_BELIEF_DPS_MOM</Description>
-			<ShortDescription>TXT_KEY_BELIEF_DPS_MOM_SHORT</ShortDescription>
+			<Type>BELIEF_BLESSED_ARM</Type>
+			<Description>TXT_KEY_BELIEF_BLESSED_ARM</Description>
+			<ShortDescription>TXT_KEY_BELIEF_BLESSED_ARM_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
 		<Row>
@@ -304835,19 +304835,19 @@ Fruitstrike
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_DPS_MOM</BeliefType>
+			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_DPS_MOM</BeliefType>
+			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_DPS_MOM</BeliefType>
+			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
@@ -305044,7 +305044,7 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_DPS_MOM</BeliefType>
+			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>

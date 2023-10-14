@@ -13252,7 +13252,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS_SHORT"> 
 			<Text>
-				Followers of the Refined Crafts
+				Refined Crafts
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
@@ -142023,10 +142023,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jesuit Education</Text>
 		</Row>
 		<!-- Followers -->
-		<Row Tag="TXT_KEY_BELIEF_DPS_MOM">
+		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
 			<Text>Barracks provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_DPS_MOM_SHORT">
+		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
