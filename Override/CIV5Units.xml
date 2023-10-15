@@ -237229,46 +237229,9 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_FORT</ImprovementType>
-			<CultureChange>2</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<CultureChange>2</CultureChange>
 		</Row>
-		<!-- Ashwin: nerfing United Front for UIs 
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		-->
 	</Policy_ImprovementCultureChanges>
 
 	<Table name="Policy_ImprovementYieldChanges">
@@ -237452,54 +237415,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_FORT</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- Ashwin: nerfing United Front for UIs 
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		-->
 		<!--New Deal Changes-->
 		<!--Landmark-->
 		<Row>
