@@ -234566,12 +234566,12 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
+			<ProductionModifier>50</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
+			<ProductionModifier>50</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType>
