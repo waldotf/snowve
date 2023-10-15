@@ -228111,7 +228111,7 @@ Fruitstrike
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
-			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
+			<UnitPurchaseCostModifier>-25</UnitPurchaseCostModifier>
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier>
 			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier>
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier>
@@ -229253,7 +229253,7 @@ Fruitstrike
 			<BuildingGoldMaintenanceMod>0</BuildingGoldMaintenanceMod>
 			<UnitGoldMaintenanceMod>-33</UnitGoldMaintenanceMod>
 			<UnitSupplyMod>0</UnitSupplyMod>
-			<UnitUpgradeCostMod>-25</UnitUpgradeCostMod>
+			<UnitUpgradeCostMod>-10</UnitUpgradeCostMod>
 			<CityStrengthMod>0</CityStrengthMod>
 			<CityGrowthMod>0</CityGrowthMod>
 			<CapitalGrowthMod>0</CapitalGrowthMod>

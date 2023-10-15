@@ -2855,6 +2855,7 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
+--[[ four year plan (megawac)
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	print('FourYearPlan: Building constructed');
 	local player = Players[playerId];
@@ -2887,7 +2888,7 @@ print('FourYearPlan: adding events');
 GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed);
 GameEvents.TeamSetEra.Add(FourYearPlanCheckEra);
 GameEvents.PlayerAdoptPolicy.Add(FourYearPlanPolicyTaken);
-print('FourYearPlan: events added');
+print('FourYearPlan: events added'); --]]
 
 local civOtto = GameInfoTypes["CIVILIZATION_OTTOMAN"]
 local ottoIsActive = JFD_IsCivilisationActive(civOtto)	
