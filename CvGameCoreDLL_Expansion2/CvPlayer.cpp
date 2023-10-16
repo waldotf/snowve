@@ -11257,8 +11257,10 @@ void CvPlayer::DoYieldBonusFromKill(YieldTypes eYield, UnitTypes eAttackingUnitT
 				}
 			}
 			
-			// NQMP GJS - Cap Yields from kills to 30 per type (policy/trait/belief/other)
-			iPolicyValue = min((iPolicyValue * iCombatStrength) / 100, 30); 
+			// Ashwin: get the kill yield cap from the trait
+			int iKillYieldCap = 0;
+			iKillYieldCap += GetPlayerTraits()->GetKillYieldCap();
+			iPolicyValue = min((iPolicyValue * iCombatStrength) / 100, iKillYieldCap); 
 			iTraitValue = (iTraitValue * iCombatStrength) / 100;
 			iBeliefValue = min((iBeliefValue * iCombatStrength) / 100, 30);
 			iOtherValue = (iOtherValue * iCombatStrength) / 100;
