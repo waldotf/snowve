@@ -763,16 +763,17 @@
 			<Type>MISSION_REPAIR_FLEET</Type>
 			<Description>TXT_KEY_MISSION_REPAIR_FLEET</Description>
 			<Help>TXT_KEY_MISSION_REPAIR_FLEET_HELP</Help>
+			<HotKey>KB_S</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>199</OrderPriority>
-			<AltDown>false</AltDown>
+			<AltDown>true</AltDown>
 			<AltDownAlt>false</AltDownAlt>
 			<ShiftDown>false</ShiftDown>
 			<ShiftDownAlt>false</ShiftDownAlt>
 			<CtrlDown>false</CtrlDown>
 			<CtrlDownAlt>false</CtrlDownAlt>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<Time>25</Time>
 			<Target>false</Target>
 			<Build>false</Build>

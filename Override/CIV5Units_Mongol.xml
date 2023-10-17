@@ -98294,7 +98294,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_REPAIR_FLEET_HELP"> 
 			<Text>
-				This order will consume the Great Admiral and heal all of your naval units and embarked units in this tile and all adjacent tiles.
+				Default hotkey Alt-S. This order will consume the Great Admiral and heal all of your naval units and embarked units in this tile and all adjacent tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_ROUTE_TO"> 
