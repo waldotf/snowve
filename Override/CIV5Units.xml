@@ -237230,7 +237230,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<CultureChange>2</CultureChange>
+			<CultureChange>1</CultureChange>
 		</Row>
 	</Policy_ImprovementCultureChanges>
 
