@@ -2461,7 +2461,7 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 	if(enterPlot.isMountain())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-		if(!kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsHoveringUnit() && !canMoveAllTerrain())
+		if(!(kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsCombatUnit()) && !IsHoveringUnit() && !canMoveAllTerrain())
 		{
 			return false;
 		}
@@ -20266,7 +20266,6 @@ void CvUnit::read(FDataStream& kStream)
 
 	kStream >> m_iHealOnPillageCount;
 	kStream >> m_iFlankAttackModifier;
-	kStream >> m_iFaithFromKills;
 
 	if (uiVersion >= 3)
 	{
@@ -20276,6 +20275,7 @@ void CvUnit::read(FDataStream& kStream)
 	{
 		m_iGoldenAgeValueFromKills = 0;
 	}
+	kStream >> m_iFaithFromKills;
 
 	kStream >> m_iGreatGeneralReceivesMovementCount;
 	kStream >> m_iEmbarkedUnitReceivesMovementCount; // NQMP GJS - Danish Lonship
