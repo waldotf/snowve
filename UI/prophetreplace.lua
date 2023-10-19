@@ -2840,16 +2840,6 @@ function SwissUA(playerID)
 	local player = Players[playerID];
 	
 	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
-		for pCity in player:Cities() do
-			if pCity:GetSpecialistCount(5) > 0 then
-				pCity:SetNumRealBuilding(swissTrait, 1);
-			else
-				pCity:SetNumRealBuilding(swissTrait, 0);
-			end
-		end
-	end
-	
-	if player:GetCivilizationType() == civSwiss and player:IsAlive() then
 		for pUnit in player:Units() do
 			if pUnit:GetUnitType() == reislaufer and not pUnit:IsDead() then
 				if pUnit:GetLevel() == 1 and pUnit:GetExperience() == 0 then
@@ -2865,6 +2855,7 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
+--[[ four year plan (megawac)
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	print('FourYearPlan: Building constructed');
 	local player = Players[playerId];
@@ -2897,4 +2888,19 @@ print('FourYearPlan: adding events');
 GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed);
 GameEvents.TeamSetEra.Add(FourYearPlanCheckEra);
 GameEvents.PlayerAdoptPolicy.Add(FourYearPlanPolicyTaken);
-print('FourYearPlan: events added');
+print('FourYearPlan: events added'); --]]
+
+local civOtto = GameInfoTypes["CIVILIZATION_OTTOMAN"]
+local ottoIsActive = JFD_IsCivilisationActive(civOtto)	
+function OttoBuildingFaith(playerID, cityID)
+	local player = Players[playerID];
+	local rewardFaith = 5;
+	if player:GetCivilizationType() == civOtto and player:IsAlive() then
+		local pCity = player:GetCityByID(cityID);
+		if pCity:IsCapital() then
+			player:ChangeFaith(rewardFaith);
+		end
+	end
+end
+
+GameEvents.CityConstructed.Add(OttoBuildingFaith)

@@ -117,7 +117,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
-		<Text>Cities with an active Merchant Specialist receive +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
+		<Text>Merchant Specialists provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
 		<Text>Swiss Banking</Text>
@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+3 [ICON_GOLD] Gold from each city following this religion. 
+				+2 [ICON_GOLD] Gold from each city following this religion. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -13252,7 +13252,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS_SHORT"> 
 			<Text>
-				Followers of the Refined Crafts
+				Refined Crafts
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
@@ -13503,16 +13503,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIP"> 
 			<Text>
 				+2 [ICON_PRODUCTION] Production if city has a Specialist
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP"> 
-			<Text>
-				+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities working any Specialist
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT"> 
-			<Text>
-				Guruship
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIP_SHORT"> 
@@ -14995,7 +14985,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOROBUDUR"> 
 			<Text>
-				Huey Teocalli
+				Borobudur
 			</Text>
 			<Gender>
 				neuter:the
@@ -15004,6 +14994,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_BOROBUDUR_QUOTE"> 
 			<Text>
 				[NEWLINE][TAB][TAB]"When you realize how perfect everything is, you will tilt your head back and laugh at the sky."[NEWLINE][TAB][TAB] - Gautama Buddha[NEWLINE][TAB]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_LAKE_WONDER"> 
+			<Text>
+				Huey Teocalli
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LAKE_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]"What's a lake?"[NEWLINE][TAB][TAB] - Anonymous Californian[NEWLINE][TAB]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BRANDENBURG_GATE"> 
@@ -15935,7 +15938,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HARBOR_HELP"> 
 			<Text>
-				Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). Also gives +1 [ICON_CULTURE] Culture to Fish. Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 [ICON_GOLD] Gold when connecting to another civilization.[NEWLINE][NEWLINE]City must be built on the coast.
+				Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 [ICON_GOLD] Gold when connecting to another civilization.[NEWLINE][NEWLINE]City must be built on the coast. +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Sea Resources worked in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HARBOR_PEDIA"> 
@@ -16838,12 +16841,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_HELP"> 
 			<Text>
-				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +4 [ICON_RESEARCH] Science on Mountain tiles.
+				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +5 [ICON_RESEARCH] Science on Mountain tiles. It also provides +5 base [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_STRATEGY"> 
 			<Text>
-				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +4 [ICON_RESEARCH] Science on Mountain tiles and certain Natural Wonders.
+				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +5 [ICON_RESEARCH] Science on Mountain tiles and certain Natural Wonders. It also provides +5 base [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DARBAS_STRATEGY"> 
@@ -17336,7 +17339,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_HELP"> 
 			<Text>
-				City must be built on or next to Desert and must not contain a Nuclear Plant.[NEWLINE][NEWLINE]City must have a Factory.
+				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY"> 
@@ -30087,6 +30090,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CITY_NAME_MUANG_TAM"> 
 			<Text>
 				Muang Tam
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PRE_RUP"> 
+			<Text>
+				Pre Rup
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_MUGLA"> 
@@ -66296,7 +66304,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -98286,7 +98294,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_REPAIR_FLEET_HELP"> 
 			<Text>
-				This order will consume the Great Admiral and heal all of your naval units and embarked units in this tile and all adjacent tiles.
+				Default hotkey Alt-S. This order will consume the Great Admiral and heal all of your naval units and embarked units in this tile and all adjacent tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_ROUTE_TO"> 
@@ -100951,7 +100959,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -110784,7 +110792,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 15 Damage If Kills a Unit
+				Heals 25 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_RANGED_SUPPORT_FIRE"> 
@@ -112889,7 +112897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for Great Generals, Armored Units, Gunpowder Units and Workers.
+				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement and +10% attack bonus for Great Generals, Armored Units, Gunpowder Units and Workers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT"> 
@@ -113049,12 +113057,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
 			<Text>
-				Four Year Plan
+				Mobilization
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]For the remainder of the current era, gain a +50% [ICON_PRODUCTION] Production modifier towards buildings, but any building constructed with this effect cost an additional -4 [ICON_GOLD] Gold per turn.
+				[COLOR_POSITIVE_TEXT]Mobilization[ENDCOLOR][NEWLINE][ICON_GOLD] Gold costs of purchasing units reduced by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_TEXT"> 
@@ -113094,7 +113102,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Nationalism[ENDCOLOR][NEWLINE]Reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, and reduces Unit upgrade costs by 25%.
+				[COLOR_POSITIVE_TEXT]Nationalism[ENDCOLOR][NEWLINE]Reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, and reduces Unit upgrade costs by 10%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM_TEXT"> 
@@ -113384,7 +113392,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks, Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks. +50% [ICON_PRODUCTION] towards Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -113824,7 +113832,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNITED_FRONT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture from defensive buildings. +1 [ICON_PRODUCTION], +2 [ICON_CULTURE] from Forts and Citadels.
+				[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture from defensive buildings. +1 [ICON_PRODUCTION], +1 [ICON_CULTURE] from Citadels.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSALSUFFRAGE_TEXT"> 
@@ -117938,7 +117946,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				+1 [ICON_MOVES] Movement.
+				+1 [ICON_MOVES] Movement, +10% attack bonus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_LOGISTICS"> 
@@ -118303,7 +118311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 15 Damage If Kills a Unit
+				Heals 25 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PFLICH"> 
@@ -133838,7 +133846,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
+				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith. Each building constructed in the capital provides +5 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
@@ -134043,7 +134051,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD"> 
 			<Text>
-				Units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
+				Civilian units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT"> 
@@ -134373,7 +134381,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE"> 
 			<Text>
-				All coastal Cities get a free Harbor. Units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
+				All coastal Cities get a free Harbor. Civilian units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT"> 
@@ -139727,7 +139735,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
 			<Text>
-				+1 [ICON_PEACE] Faith on River tiles, and +2 [ICON_FOOD] Food and [ICON_CULTURE] Culture on Lake tiles. Units trained in this city earn 50% of enemy combat strength as Faith. Requires fresh water.
+				Recieve 3 free Missionaries. The city gets a free garden.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
+			<Text>
+				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. All units recieve faith from kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
@@ -140002,7 +140015,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				Non-Air units trained in this city recieve 15 HP upon killing an enemy unit.
+				Non-Air units trained in this city heal upon killing an enemy unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -142010,10 +142023,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jesuit Education</Text>
 		</Row>
 		<!-- Followers -->
-		<Row Tag="TXT_KEY_BELIEF_DPS_MOM">
+		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
 			<Text>Barracks provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_DPS_MOM_SHORT">
+		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
@@ -142036,12 +142049,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT">
 			<Text>Peace Gardens</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP" />
-		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP">
+		<Row Tag="TXT_KEY_BELIEF_SERVANTS">
 			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
+		<Row Tag="TXT_KEY_BELIEF_SERVANTS_SHORT">
 			<Text>Servants of God</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
