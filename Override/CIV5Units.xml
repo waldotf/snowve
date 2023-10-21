@@ -91860,6 +91860,7 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
 			<FreePromotion>PROMOTION_FAITH_FROM_KILLS</FreePromotion>
+			<FreeBuildingThisCity>BUILDINGCLASS_GARDEN</FreeBuildingThisCity>
 		</Row>
 	</Buildings>
 
