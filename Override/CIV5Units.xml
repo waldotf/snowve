@@ -42022,16 +42022,6 @@
 			<Experience>15</Experience> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
 			<Experience>15</Experience> 
@@ -43445,6 +43435,11 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>10</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>10</Yield> 
 		</Row>

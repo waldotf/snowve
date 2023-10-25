@@ -130104,7 +130104,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
 			<Text>
-				Requires Honor. +15XP to ranged units trained in this city. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building ranged units in this city.
+				Requires Honor. +10% food in this city. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building ranged units in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE"> 
