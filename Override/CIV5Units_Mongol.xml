@@ -106753,6 +106753,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Earns experience toward promotions 100% faster.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_NO_EXPERIENCE"> 
+			<Text>
+				Terracotta Unit
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_NO_EXPERIENCE_HELP"> 
+			<Text>
+				Does not gain experience from combat.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_GAIN_EXPERIENCE_HALF"> 
 			<Text>
 				Art of War
@@ -130124,7 +130134,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				+15 XP for Melee, Gunpowder, and Mounted Units trained in this City and Receive a free Armory in this City.
+				+50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units in this city. Military units trained in this city start with 0xp and cannot gain experience from combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 

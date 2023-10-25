@@ -35879,6 +35879,11 @@
 			<Experience>15</Experience> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>-100</Experience> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_BRANDENBURG_GATE</BuildingType> 
 			<DomainType>DOMAIN_LAND</DomainType> 
 			<Experience>15</Experience> 
@@ -42021,21 +42026,6 @@
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
 			<Experience>15</Experience> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
 	</Building_UnitCombatFreeExperiences> 
 
 	<Table name="Building_UnitCombatProductionModifiers">
@@ -42150,6 +42140,76 @@
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
 			<Modifier>10</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<Modifier>50</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<Modifier>50</Modifier> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
@@ -42860,11 +42920,6 @@
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_CANDI</BuildingType> 
@@ -59216,8 +59271,8 @@
 			<BuildingClass>BUILDINGCLASS_TERRACOTTA_ARMY</BuildingClass> 
 			<ArtDefineTag>TERRACOTTA ARMY</ArtDefineTag> 
 			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra> 
-			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<FreeBuildingThisCity>BUILDINGCLASS_ARMORY</FreeBuildingThisCity> 
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<TrainedFreePromotion>PROMOTION_NO_EXPERIENCE</TrainedFreePromotion>  
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -251724,6 +251779,139 @@
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
 		<Row> 
+			<ID>170</ID> 
+			<Type>PROMOTION_NO_EXPERIENCE</Type> 
+			<Description>TXT_KEY_PROMOTION_NO_EXPERIENCE</Description> 
+			<Help>TXT_KEY_PROMOTION_NO_EXPERIENCE_HELP</Help> 
+			<PortraitIndex>57</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>0</OrderPriority> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>true</CannotBeChosen> 
+			<LostWithUpgrade>false</LostWithUpgrade> 
+			<NotWithUpgrade>false</NotWithUpgrade> 
+			<InstaHeal>false</InstaHeal> 
+			<Leader>false</Leader> 
+			<Blitz>false</Blitz> 
+			<Amphib>false</Amphib> 
+			<River>false</River> 
+			<EnemyRoute>false</EnemyRoute> 
+			<RivalTerritory>false</RivalTerritory> 
+			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
+			<RangedSupportFire>false</RangedSupportFire> 
+			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
+			<AlwaysHeal>false</AlwaysHeal> 
+			<HealOutsideFriendly>false</HealOutsideFriendly> 
+			<HillsDoubleMove>false</HillsDoubleMove> 
+			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
+			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
+			<HoveringUnit>false</HoveringUnit> 
+			<FlatMovementCost>false</FlatMovementCost> 
+			<CanMoveImpassable>false</CanMoveImpassable> 
+			<NoCapture>false</NoCapture> 
+			<OnlyDefensive>false</OnlyDefensive> 
+			<NoDefensiveBonus>false</NoDefensiveBonus> 
+			<NukeImmune>false</NukeImmune> 
+			<HiddenNationality>false</HiddenNationality> 
+			<AlwaysHostile>false</AlwaysHostile> 
+			<NoRevealMap>false</NoRevealMap> 
+			<Recon>false</Recon> 
+			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
+			<FreePillageMoves>false</FreePillageMoves> 
+			<AirSweepCapable>false</AirSweepCapable> 
+			<AllowsEmbarkation>false</AllowsEmbarkation> 
+			<EmbarkedAllWater>false</EmbarkedAllWater> 
+			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
+			<CityAttackOnly>false</CityAttackOnly> 
+			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
+			<HealOnPillage>false</HealOnPillage> 
+			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
+			<IgnoreZOC>false</IgnoreZOC> 
+			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
+			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
+			<RangedAttackModifier>0</RangedAttackModifier> 
+			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
+			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
+			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
+			<ExtraAttacks>0</ExtraAttacks> 
+			<ExtraNavalMovement>0</ExtraNavalMovement> 
+			<VisibilityChange>0</VisibilityChange> 
+			<MovesChange>0</MovesChange> 
+			<MoveDiscountChange>0</MoveDiscountChange> 
+			<RangeChange>0</RangeChange> 
+			<InterceptChanceChange>0</InterceptChanceChange> 
+			<NumInterceptionChange>0</NumInterceptionChange> 
+			<EvasionChange>0</EvasionChange> 
+			<CargoChange>0</CargoChange> 
+			<EnemyHealChange>0</EnemyHealChange> 
+			<NeutralHealChange>0</NeutralHealChange> 
+			<FriendlyHealChange>0</FriendlyHealChange> 
+			<SameTileHealChange>0</SameTileHealChange> 
+			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
+			<EnemyDamageChance>0</EnemyDamageChance> 
+			<NeutralDamageChance>0</NeutralDamageChance> 
+			<EnemyDamage>0</EnemyDamage> 
+			<NeutralDamage>0</NeutralDamage> 
+			<CombatPercent>0</CombatPercent> 
+			<CityAttack>0</CityAttack> 
+			<CityDefense>0</CityDefense> 
+			<RangedDefenseMod>0</RangedDefenseMod> 
+			<HillsAttack>0</HillsAttack> 
+			<HillsDefense>0</HillsDefense> 
+			<OpenAttack>0</OpenAttack> 
+			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
+			<OpenDefense>0</OpenDefense> 
+			<RoughAttack>0</RoughAttack> 
+			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
+			<RoughDefense>0</RoughDefense> 
+			<AttackFortifiedMod>0</AttackFortifiedMod> 
+			<AttackWoundedMod>0</AttackWoundedMod> 
+			<FlankAttackModifier>0</FlankAttackModifier> 
+			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
+			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
+			<UpgradeDiscount>0</UpgradeDiscount> 
+			<ExperiencePercent>-200</ExperiencePercent> 
+			<AdjacentMod>0</AdjacentMod> 
+			<AttackMod>0</AttackMod> 
+			<DefenseMod>0</DefenseMod> 
+			<DropRange>0</DropRange> 
+			<GreatGeneral>false</GreatGeneral> 
+			<GreatAdmiral>false</GreatAdmiral> 
+			<GreatGeneralModifier>0</GreatGeneralModifier> 
+			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
+			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
+			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
+			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
+			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
+			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
+			<ExtraWithdrawal>0</ExtraWithdrawal> 
+			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
+			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
+			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
+			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
+			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
+			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
+			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
+			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
+			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
+			<Sapper>false</Sapper> 
+			<HeavyCharge>false</HeavyCharge> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_NO_EXPERIENCE</PediaEntry> 
+			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
+			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
+			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
+		</Row>
+		<Row> 
 			<ID>171</ID> 
 			<Type>PROMOTION_HAKA_WAR_DANCE</Type> 
 			<Description>TXT_KEY_PROMOTION_HAKA_WAR_DANCE</Description> 
@@ -267390,6 +267578,58 @@
 		<Row> 
 			<PromotionType>PROMOTION_MORALE</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
