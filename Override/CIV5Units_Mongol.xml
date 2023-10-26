@@ -142026,7 +142026,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
-			<Text>+1 [ICON_FOOD] Food from Shrines and +1 [ICON_PEACE] Faith, +3 [ICON_FOOD] Food from Temples</Text>
+			<Text>+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
@@ -142052,7 +142052,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture from Shrines and +1 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Temples</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Shrines, +4 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center. </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -142581,7 +142581,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production
+				Temples provide +5 [ICON_PEACE] Faith, +3 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold. [COLOR_RED] Cannot be picked with Choral Music or Feed the World [ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
