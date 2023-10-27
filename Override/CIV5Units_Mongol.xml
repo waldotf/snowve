@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13617,7 +13617,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
+				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion that have at least 3 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -13812,7 +13812,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS"> 
 			<Text>
-				+2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
+				+2 [ICON_CULTURE] and +1 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT"> 
@@ -66304,7 +66304,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100959,7 +100959,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112362,7 +112362,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster. Writer, Artist, and Musician Specialist slots yield 2 [ICON_FOOD] Food.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster. Writer, Artist, and Musician Specialist slots yield 1 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 
@@ -113388,11 +113388,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY"> 
 			<Text>
 				Professional Army
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks. +50% [ICON_PRODUCTION] towards Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -139740,7 +139735,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. All units recieve faith from kills.
+				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. All units recieve faith from kills. Provides a free Garden in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
@@ -142031,7 +142026,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
-			<Text>+1 [ICON_FOOD] Food from Shrines and +1 [ICON_PEACE] Faith, +3 [ICON_FOOD] Food from Temples</Text>
+			<Text>+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
@@ -142057,7 +142052,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture from Shrines and +1 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Temples</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Shrines, +4 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center. </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -142524,7 +142519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks, Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks; 50% Production Towards Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BUILDING_HONOR_GENERAL_DESC">
@@ -142586,7 +142581,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production
+				Temples provide +5 [ICON_PEACE] Faith, +3 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold. [COLOR_RED] Cannot be picked with Choral Music or Feed the World [ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
