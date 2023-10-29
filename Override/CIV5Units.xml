@@ -38080,7 +38080,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONALCHURCH</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STADIUM</BuildingType>
