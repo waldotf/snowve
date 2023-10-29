@@ -171051,7 +171051,7 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
-			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<RiverSideMakesValid>true</RiverSideMakesValid>
 			<NoFreshWater>false</NoFreshWater>
 			<RequiresFlatlands>false</RequiresFlatlands>
 			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
@@ -171059,7 +171059,7 @@ Fruitstrike
 			<RequiresImprovement>false</RequiresImprovement>
 			<RemovesResource>false</RemovesResource>
 			<PromptWhenComplete>false</PromptWhenComplete>
-			<Coastal>true</Coastal>
+			<Coastal>false</Coastal>
 			<Water>false</Water>
 			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
 			<DisplacePillager>false</DisplacePillager>
