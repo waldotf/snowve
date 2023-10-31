@@ -36890,7 +36890,6 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
-		<!-- Malagasy Changes
 		<Row> 
 			<ID>173</ID> 
 			<Type>BUILDINGCLASS_MALAGASY</Type> 
@@ -36903,7 +36902,6 @@ Fruitstrike
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
-		-->
 		<Row>
 			<ID>174</ID>
 			<Type>BUILDINGCLASS_FUCK</Type>
@@ -45234,14 +45232,14 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- Malagasy changes
+
 		<Row> 
 			<BuildingType>BUILDING_MALAGASY</BuildingType> 
 			<TerrainType>TERRAIN_HILL</TerrainType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		Norway Changes
+		<!-- Norway Changes
 		<Row> 
 			<BuildingType>BUILDING_STAVE</BuildingType> 
 			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
@@ -75236,7 +75234,6 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
-		<!--
 		<Row> 
 			<ID>220</ID> 
 			<Type>BUILDING_MALAGASY</Type> 
@@ -75372,7 +75369,6 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
-		-->
 		<Row>
 			<ID>221</ID>
 			<Type>BUILDING_KYAWWAT</Type>
@@ -252517,19 +252513,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<TraitType>TRAIT_MALAGASY</TraitType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>6</Yield>
-		</Row>
-
-		<Row>
-			<TraitType>TRAIT_MALAGASY</TraitType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>6</Yield>
-		</Row>
-		<Row>
 			<TraitType>TRAIT_VATICAN</TraitType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -259990,7 +259973,6 @@ Fruitstrike
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea>
 			<RiverTradeRoad>false</RiverTradeRoad>
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
-			<FreeBuilding>BUILDING_MALAGASY</FreeBuilding>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>

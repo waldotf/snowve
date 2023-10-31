@@ -134271,7 +134271,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY"> 
 			<Text>
-				+6 [ICON_CULTURE] Culture and +6 [ICON_PEACE] Faith from Holy Sites.
+				+1 [ICON_PEACE] Faith from hills upon discovery of Theology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY_SHORT"> 
