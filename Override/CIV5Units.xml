@@ -169708,7 +169708,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -171432,7 +171432,7 @@ Fruitstrike
 			<ID>29</ID>
 			<Type>IMPROVEMENT_MOTTE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_MOTTE_BAILEY</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP</Civilopedia>
 			<Help>TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP</Help>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOTTE_BAILEY</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
@@ -307988,16 +307988,6 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
 		</Row>
 	</Improvement_Yields>
 	<Improvement_ResourceType_Yields>
