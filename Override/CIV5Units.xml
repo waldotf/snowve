@@ -27290,13 +27290,7 @@ Fruitstrike
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
@@ -27650,8 +27644,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
@@ -36896,7 +36890,6 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
-		<!-- Malagasy Changes
 		<Row> 
 			<ID>173</ID> 
 			<Type>BUILDINGCLASS_MALAGASY</Type> 
@@ -36909,7 +36902,6 @@ Fruitstrike
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
-		-->
 		<Row>
 			<ID>174</ID>
 			<Type>BUILDINGCLASS_FUCK</Type>
@@ -38080,7 +38072,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONALCHURCH</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STADIUM</BuildingType>
@@ -45240,14 +45232,14 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- Malagasy changes
+
 		<Row> 
 			<BuildingType>BUILDING_MALAGASY</BuildingType> 
 			<TerrainType>TERRAIN_HILL</TerrainType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		Norway Changes
+		<!-- Norway Changes
 		<Row> 
 			<BuildingType>BUILDING_STAVE</BuildingType> 
 			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
@@ -75242,7 +75234,6 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
-		<!--
 		<Row> 
 			<ID>220</ID> 
 			<Type>BUILDING_MALAGASY</Type> 
@@ -75378,7 +75369,6 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
-		-->
 		<Row>
 			<ID>221</ID>
 			<Type>BUILDING_KYAWWAT</Type>
@@ -166219,7 +166209,7 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
@@ -169714,7 +169704,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -171057,7 +171047,7 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
-			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<RiverSideMakesValid>true</RiverSideMakesValid>
 			<NoFreshWater>false</NoFreshWater>
 			<RequiresFlatlands>false</RequiresFlatlands>
 			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
@@ -171065,7 +171055,7 @@ Fruitstrike
 			<RequiresImprovement>false</RequiresImprovement>
 			<RemovesResource>false</RemovesResource>
 			<PromptWhenComplete>false</PromptWhenComplete>
-			<Coastal>true</Coastal>
+			<Coastal>false</Coastal>
 			<Water>false</Water>
 			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
 			<DisplacePillager>false</DisplacePillager>
@@ -171438,7 +171428,7 @@ Fruitstrike
 			<ID>29</ID>
 			<Type>IMPROVEMENT_MOTTE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_MOTTE_BAILEY</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP</Civilopedia>
 			<Help>TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP</Help>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOTTE_BAILEY</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
@@ -252523,19 +252513,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<TraitType>TRAIT_MALAGASY</TraitType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>6</Yield>
-		</Row>
-
-		<Row>
-			<TraitType>TRAIT_MALAGASY</TraitType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>6</Yield>
-		</Row>
-		<Row>
 			<TraitType>TRAIT_VATICAN</TraitType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -259996,7 +259973,6 @@ Fruitstrike
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea>
 			<RiverTradeRoad>false</RiverTradeRoad>
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
-			<FreeBuilding>BUILDING_MALAGASY</FreeBuilding>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
@@ -304761,13 +304737,13 @@ Fruitstrike
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
@@ -307838,17 +307814,8 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Improvement_Yields>
 	<Improvement_AdjacentMountainYieldChanges>
-		<Update>
-			<Where ImprovementType="IMPROVEMENT_TERRACE_FARM" />
-			<Set Yield="2" />
-		</Update>
 		<Row>
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -307994,16 +307961,6 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
 		</Row>
 	</Improvement_Yields>
 	<Improvement_ResourceType_Yields>

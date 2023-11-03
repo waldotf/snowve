@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_GOLD] Gold and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 7 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 7 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -41460,7 +41460,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP"> 
 			<Text>
-				Moai can only be built on the coast.  If built next to another Moai, it provides additional [ICON_CULTURE] Culture. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
+				Moai can only be built along rivers.  If built next to another Moai, it provides additional [ICON_CULTURE] Culture. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT"> 
@@ -41470,12 +41470,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP"> 
 			<Text>
-				Built by Norman Swordsmen, the Motte and Bailey provides +100% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Any enemy unit which ends its turn next to the Motte and Bailey takes 3 damage.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_TEXT"> 
-			<Text>
-				A design first attributed to the Normans in the 10th century, the motte-and-bailey was a type of elevated castle built on top of a raised earthwork mound. The Motte was formed by digging a trench around the prospective castle site. The leftover fill-dirt was then used to construct an artificial hill or mound, upon which the castle itself was built. The "Bailey" refers to the lower courtyard, typically enclosed by a large wall, containing a barracks, servants' quarters, and storage buildings. Any unit stationed within a Motte and Bailey receives a 100% defensive strength bonus. Additionally, any enemy unit which ends its turn next to a Motte and Bailey takes 3 damage.
+				Motte and Baileys are buildiable on any terrain, but they're not allowed to be next to each other. Available at Construction, they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold and +25% defense. Additionally they gain an extra +1 [ICON_PRODUCTION] production on machinery and +2 [ICON_CULTURE] culture and +2 [ICON_GOLD] gold at flight
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OFFSHOREPLATFORM"> 
@@ -41705,7 +41700,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP"> 
 			<Text>
-				The Terrace Farm can only be built on hills and does not need a source of fresh water to do so.  If built next to a mountain it will provide additional food.
+				The Terrace Farm can only be built on hills and does not need a source of fresh water to do so.  If built next to a mountain it will provide 2 additional food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
@@ -66304,7 +66299,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100959,7 +100954,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -134276,7 +134271,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY"> 
 			<Text>
-				+6 [ICON_CULTURE] Culture and +6 [ICON_PEACE] Faith from Holy Sites.
+				+1 [ICON_PEACE] Faith from hills upon discovery of Theology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY_SHORT"> 
@@ -142019,7 +142014,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- Followers -->
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
-			<Text>Barracks provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Barracks provide +3 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
@@ -142581,7 +142576,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +3 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold. [COLOR_RED] Cannot be picked with Choral Music or Feed the World [ENDCOLOR]
+				Temples provide +3 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production. [COLOR_RED] Cannot be picked with Choral Music or Feed the World [ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
