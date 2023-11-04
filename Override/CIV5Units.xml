@@ -26048,19 +26048,19 @@
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<BeliefType>BELIEF_SPIRITUALS</BeliefType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_SPIRITUALS</BeliefType>
+			<BeliefType>BELIEF_SPIRIT_TREES</BeliefType>
 			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_SPIRITUALS</BeliefType>
+			<BeliefType>BELIEF_SPIRIT_TREES</BeliefType>
 			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -26716,7 +26716,31 @@
 		<Row>
 			<BeliefType>BELIEF_SUN_GOD</BeliefType>
 			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -26728,73 +26752,25 @@
 		<Row>
 			<BeliefType>BELIEF_SUN_GOD</BeliefType>
 			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SUN_GOD</BeliefType>
 			<ResourceType>RESOURCE_BANANA</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_TOBACCO</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_TEA</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_SPICES</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_SUGAR</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_PERFUME</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_INCENSE</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_DYE</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_COTTON</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
-			<ResourceType>RESOURCE_COFFEE</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -28533,6 +28509,59 @@
 			<GoldenAgeTurns>0</GoldenAgeTurns>
 		</Row>
 		<Row>
+			<ID>66</ID>
+			<Type>BELIEF_SPIRITUALS</Type>
+			<Description>TXT_KEY_BELIEF_SPIRITUALS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SPIRITUALS_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>false</Enhancer>
+			<Reformation>false</Reformation>
+			<RequiresPeace>false</RequiresPeace>
+			<ConvertsBarbarians>false</ConvertsBarbarians>
+			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
+			<MinPopulation>0</MinPopulation>
+			<MinFollowers>0</MinFollowers>
+			<MaxDistance>0</MaxDistance>
+			<CityGrowthModifier>0</CityGrowthModifier>
+			<FaithFromKills>0</FaithFromKills>
+			<FaithFromDyingUnits>0</FaithFromDyingUnits>
+			<RiverHappiness>0</RiverHappiness>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
+			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
+			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
+			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
+			<FriendlyHealChange>0</FriendlyHealChange>
+			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
+			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<PlayerHappiness>0</PlayerHappiness>
+			<PlayerCultureModifier>0</PlayerCultureModifier>
+			<GoldPerFollowingCity>0</GoldPerFollowingCity>
+			<GoldPerXFollowers>0</GoldPerXFollowers>
+			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
+			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
+			<SpreadDistanceModifier>0</SpreadDistanceModifier>
+			<SpreadStrengthModifier>0</SpreadStrengthModifier>
+			<ProphetStrengthModifier>0</ProphetStrengthModifier>
+			<ProphetCostModifier>0</ProphetCostModifier>
+			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
+			<MissionaryCostModifier>0</MissionaryCostModifier>
+			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
+			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
+			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
+			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
+			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
+			<SpyPressure>0</SpyPressure>
+			<InquisitorPressureRetention>0</InquisitorPressureRetention>
+			<FaithBuildingTourism>0</FaithBuildingTourism>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+		</Row>
+		<Row>
 			<ID>67</ID>
 			<Type>BELIEF_GOD_KING</Type>
 			<Description>TXT_KEY_BELIEF_GOD_KING</Description>
@@ -28746,9 +28775,9 @@
 		</Row>
 		<Row>
 			<ID>71</ID>
-			<Type>BELIEF_SPIRITUALS</Type>
-			<Description>TXT_KEY_BELIEF_SPIRITUALS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_SPIRITUALS_SHORT</ShortDescription>
+			<Type>BELIEF_SPIRIT_TREES</Type>
+			<Description>TXT_KEY_BELIEF_SPIRIT_TREES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SPIRIT_TREES_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
 			<Founder>false</Founder>
 			<Follower>false</Follower>
@@ -202000,11 +202029,6 @@
 			<CultureChange>1</CultureChange> 
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
-			<CultureChange>3</CultureChange>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<CultureChange>1</CultureChange>
@@ -202363,11 +202387,6 @@
 		<Row> 
 			<PolicyType>POLICY_POLICE_STATE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 		<Row> 
@@ -202855,18 +202874,6 @@
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<YieldChange>2</YieldChange> 
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType>

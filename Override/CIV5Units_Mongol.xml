@@ -101035,7 +101035,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Wonders. +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the National College and build it in half the usual time. 
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Wonders. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -132037,9 +132037,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				+4 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Citadels and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] Forts, +30% increase in city [ICON_RANGE_STRENGTH] Ranged Combat Strength, and may build Walls with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES">
+			<Text>
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Lumbermills
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES_SHORT">
+			<Text>
+				Spirit trees
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS">
 			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Lumbermills
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], from Plantations
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS_SHORT">
@@ -132069,7 +132079,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD">
 			<Text>
-				+1 [ICON_PEACE] Food from [ICON_RES_BANANA] Plantation resources. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Plantations
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Cocoa, Olives and Citrus. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Bananas.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD_SHORT">
