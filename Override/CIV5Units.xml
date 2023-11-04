@@ -32092,8 +32092,8 @@
 		<Row>
 			<ID>519</ID>
 			<Type>BELIEF_STONE_CIRCLES</Type>
-			<Description>TXT_KEY_BELIEF_STONE_CIRCLES</Description>
-			<ShortDescription>TXT_KEY_BELIEF_STONE_CIRCLES_SHORT</ShortDescription>
+			<Description>TXT_KEY_BELIEF_STONED</Description>
+			<ShortDescription>TXT_KEY_BELIEF_STONED_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
 			<Founder>false</Founder>
 			<Follower>false</Follower>
