@@ -142458,6 +142458,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
 			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith from Stoneworks, Circuses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT">
+			<Text>Hawk's Spirit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT">
+			<Text>+10 [ICON_PEACE] Faith from Aqueducts.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
 		</Row>

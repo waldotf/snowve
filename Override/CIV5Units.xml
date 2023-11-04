@@ -304499,6 +304499,12 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_GREED_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
+		<Row>
+			<Type>BELIEF_HAWKS_SPIRIT</Type>
+			<Description>TXT_KEY_BELIEF_HAWKS_SPIRIT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
 	</Beliefs>
 	<Belief_ResourceYieldChanges>
 		<Row>
@@ -304798,6 +304804,12 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>10</YieldChange>
 		</Row>
 		<Update>
 			<Set YieldChange="0" />
