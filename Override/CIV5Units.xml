@@ -42451,11 +42451,7 @@ Fruitstrike
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_MC_KOKH</BuildingType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
-			<Quantity>2</Quantity>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_OUTREMER</BuildingType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
@@ -47115,11 +47111,6 @@ Fruitstrike
 			<BuildingType>BUILDING_CARAVANSARY</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MC_KOKH</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MC_KOKH</BuildingType>
@@ -88356,7 +88347,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>90</Cost>
+			<Cost>100</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -88384,7 +88375,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
+			<Happiness>2</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -88440,10 +88431,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>200</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_CARAVANSARY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_CIRCUS</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+			<PrereqTech>TECH_TRAPPING</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -93631,7 +93622,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<BuildingType>BUILDING_MC_KOKH</BuildingType>
 		</Row>
 		<Row>
