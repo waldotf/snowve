@@ -1049,7 +1049,7 @@
 			<Text>Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 [ICON_FOOD] Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT">
-			<Text>Fresh Water Farms yield +1 [ICON_FOOD] Food at Mathematics rather than Civil Service.</Text>
+			<Text>Receive a free Rock-Cut Tomb in your capital.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT_SHORT">
 			<Text>Spring of Moses</Text>

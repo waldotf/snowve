@@ -108357,6 +108357,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
 		<Row>
+			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
+		</Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_CB_AGUINALDOPH</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
