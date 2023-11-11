@@ -166255,11 +166255,6 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>0</Yield>
 		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
 	</Improvement_HillsYields>
 
 	<Table name="Improvement_PrereqNatureYields">
@@ -166794,13 +166789,13 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_URANIUM</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>4</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
@@ -166834,12 +166829,6 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
-			<ResourceType>RESOURCE_DEER</ResourceType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_BANANA</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>3</Yield> 
@@ -166854,9 +166843,15 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>1</Yield>
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_HARDWOOD</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row>
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_MAIZE</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -166924,6 +166919,12 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_SALT</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
@@ -166937,6 +166938,12 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_BISON</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_DEER</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -167081,7 +167088,19 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_GOLD</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_SILVER</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -167093,7 +167112,19 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_COPPER</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_COPPER</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_GEMS</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -167105,13 +167136,31 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_JADE</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_JADE</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_AMBER</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_AMBER</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_LAPIS</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -168268,6 +168317,22 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_MAIZE</ResourceType> 
+			<ResourceMakesValid>false</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_BISON</ResourceType> 
+			<ResourceMakesValid>false</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_DEER</ResourceType> 
 			<ResourceMakesValid>false</ResourceMakesValid> 
 			<ResourceTrade>true</ResourceTrade> 
 			<DiscoveryRand>0</DiscoveryRand> 
