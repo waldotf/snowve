@@ -304978,6 +304978,12 @@ Fruitstrike
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_GREED</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -305001,6 +305007,11 @@ Fruitstrike
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GREED</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<Happiness>4</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
