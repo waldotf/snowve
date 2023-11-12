@@ -283972,8 +283972,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_GUN</Help>
 			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>490</Cost>
-			<FaithCost>720</FaithCost>
+			<Cost>575</Cost>
+			<FaithCost>830</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
