@@ -308556,6 +308556,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<CultureChange>1</CultureChange>
 		</Row>
@@ -308618,6 +308623,12 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -308637,6 +308648,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>0</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
@@ -308650,6 +308667,12 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
