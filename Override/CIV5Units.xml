@@ -42451,11 +42451,7 @@ Fruitstrike
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_MC_KOKH</BuildingType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
-			<Quantity>2</Quantity>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_OUTREMER</BuildingType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
@@ -47115,11 +47111,6 @@ Fruitstrike
 			<BuildingType>BUILDING_CARAVANSARY</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MC_KOKH</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MC_KOKH</BuildingType>
@@ -88356,7 +88347,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>90</Cost>
+			<Cost>100</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -88384,7 +88375,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
+			<Happiness>2</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -88440,10 +88431,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>200</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_CARAVANSARY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_CIRCUS</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+			<PrereqTech>TECH_TRAPPING</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -93631,7 +93622,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<BuildingType>BUILDING_MC_KOKH</BuildingType>
 		</Row>
 		<Row>
@@ -108364,6 +108355,10 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CB_AGUINALDOPH</CivilizationType>
@@ -166260,11 +166255,6 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>0</Yield>
 		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
 	</Improvement_HillsYields>
 
 	<Table name="Improvement_PrereqNatureYields">
@@ -166799,13 +166789,13 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_URANIUM</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>4</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
@@ -166839,12 +166829,6 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
-			<ResourceType>RESOURCE_DEER</ResourceType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_BANANA</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>3</Yield> 
@@ -166859,9 +166843,15 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>1</Yield>
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_HARDWOOD</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row>
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_MAIZE</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -166929,6 +166919,12 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_SALT</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
@@ -166942,6 +166938,12 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_BISON</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_DEER</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -167086,7 +167088,19 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_GOLD</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_SILVER</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -167098,7 +167112,19 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_COPPER</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_COPPER</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_GEMS</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -167110,13 +167136,31 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_JADE</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_JADE</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_AMBER</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_AMBER</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_LAPIS</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -168273,6 +168317,22 @@ Fruitstrike
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_MAIZE</ResourceType> 
+			<ResourceMakesValid>false</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_BISON</ResourceType> 
+			<ResourceMakesValid>false</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_DEER</ResourceType> 
 			<ResourceMakesValid>false</ResourceMakesValid> 
 			<ResourceTrade>true</ResourceTrade> 
 			<DiscoveryRand>0</DiscoveryRand> 
@@ -234029,11 +234089,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
-			<CultureChange>2</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
 			<CultureChange>2</CultureChange>
 		</Row>
@@ -234120,11 +234175,6 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
@@ -283912,8 +283962,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_GUN</Help>
 			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>490</Cost>
-			<FaithCost>720</FaithCost>
+			<Cost>575</Cost>
+			<FaithCost>830</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
@@ -304499,6 +304549,12 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_GREED_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
+		<Row>
+			<Type>BELIEF_HAWKS_SPIRIT</Type>
+			<Description>TXT_KEY_BELIEF_HAWKS_SPIRIT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
 	</Beliefs>
 	<Belief_ResourceYieldChanges>
 		<Row>
@@ -304799,6 +304855,12 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>10</YieldChange>
+		</Row>
 		<Update>
 			<Set YieldChange="0" />
 			<Where BeliefType="BELIEF_SACRED_WATERS" BuildingClassType="BUILDINGCLASS_GARDEN"
@@ -304906,6 +304968,12 @@ Fruitstrike
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_GREED</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -304929,6 +304997,11 @@ Fruitstrike
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GREED</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<Happiness>4</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
@@ -308473,6 +308546,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<CultureChange>1</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<CultureChange>1</CultureChange>
 		</Row>
@@ -308535,6 +308613,12 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -308554,6 +308638,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>0</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
@@ -308567,6 +308657,12 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>

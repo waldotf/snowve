@@ -323,28 +323,8 @@ function JFD_TombProduction(playerID)
 end
 
 if bIsActive then
-
-GameEvents.TeamSetHasTech.Add(function(iPlayer)
-	print("triggered: nabatea ontechbonus")
-	local player = Players[iPlayer];
-	if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NABATEA"]) then
-		if Teams[player:GetTeam()]:IsHasTech(GameInfoTypes["TECH_CIVIL_SERVICE"]) then
-			Teams[player:GetTeam()]:SetHasTech(GameInfoTypes["TECH_CIVIL_DUMMY"], false);
-			print("removed dummy")
-		end
-	end
-	if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NABATEA"] and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes["TECH_MATHEMATICS"])) then
-		if (not Teams[player:GetTeam()]:IsHasTech(GameInfoTypes["TECH_CIVIL_SERVICE"])) then
-			Teams[player:GetTeam()]:SetHasTech(GameInfoTypes["TECH_CIVIL_DUMMY"], true);
-			print("applied dummy")
-		else
-			Teams[player:GetTeam()]:SetHasTech(GameInfoTypes["TECH_CIVIL_DUMMY"], false);
-		end
-	end
-end);
-
-GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
-GameEvents.UnitSetXY.Add(ZabonahDiscovery)
+	GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
+	GameEvents.UnitSetXY.Add(ZabonahDiscovery)
 end
 
 ---- Portogual UB
