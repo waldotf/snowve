@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from each city following this religion. 
+				+2 [ICON_GOLD] Gold from each city following this religion, +50% Religious City Pressure.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
