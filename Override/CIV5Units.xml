@@ -306429,10 +306429,6 @@ Fruitstrike
 			<TechType>TECH_STEAM_POWER</TechType>
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
 		</Row>
-		<Row>
-			<TechType>TECH_STEAM_POWER</TechType>
-			<PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech>
-		</Row>
 
 		<Delete TechType="TECH_METALLURGY" />
 		<Delete TechType="TECH_FERTILIZER" />
