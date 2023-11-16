@@ -5094,7 +5094,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CENTER_OF_PROGRESS_STRATEGY"> 
 			<Text>
-				Building the Center of Progress unlocks an Ideology for your civilization.
+				Building the Center of Progress unlocks an Ideology for your civilization. Requires all Windmills to be built.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CHATEAU"> 
@@ -131193,7 +131193,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National and World Wonders
+				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National and World Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_SHORT">
@@ -132049,7 +132049,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], from Plantations
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Plantations
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS_SHORT">
@@ -134788,7 +134788,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE][COLOR_WARNING_TEXT](DE_DE text) [ENDCOLOR]1 Free Technology. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE][COLOR_WARNING_TEXT](DE_DE text) [ENDCOLOR]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ANGKOR_WAT_HELP"> 
