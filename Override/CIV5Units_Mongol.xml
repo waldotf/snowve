@@ -1046,10 +1046,10 @@
 			<Text>Perhaps the best known feature of Nabataean culture were the intricate rock-cut façades of their tombs. The tomb façades draw upon a rich array of Hellenistic and Near Eastern architecture and, in this sense, their architecture reflects the diverse and different cultures with which the Nabateans traded, interacted, and even intermarried (King Aretas IV''s daughter was married to Herod Antipas, the son of Herod the Great, whose mother was also Nabataean). Many of the tombs contain niches or small chambers for burials, cut into the stone walls. No human remains have ever been found in any of the tombs, and the exact funerary practices of the Nabataeans remain unknown.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_MC_KOKH_HELP">
-			<Text>Unique Building for Nabataea. Unlike the Caravansary that it replaces, it provides more [ICON_GOLD] Gold and +2 [ICON_FOOD] Food. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.</Text>
+			<Text>Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 [ICON_FOOD] Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT">
-			<Text>Fresh Water Farms yield +1 [ICON_FOOD] Food at Mathematics rather than Civil Service.</Text>
+			<Text>Receive a free Rock-Cut Tomb in your capital.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT_SHORT">
 			<Text>Spring of Moses</Text>
@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from each city following this religion. 
+				+2 [ICON_GOLD] Gold from each city following this religion, +50% Religious City Pressure.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -113117,7 +113117,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Harbor, Seaport, or Lighthouse.
+				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Harbor and Seaport.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -142450,7 +142450,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Greed</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED">
-			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from Markets, Banks, and Stock Exchanges.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from Markets, Banks, and Stock Exchanges. +4 [ICON_CULTURE] Culture +4 [ICON_HAPPINESS_1] Happiness from the East India Company.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
 			<Text>Zodiac</Text>
