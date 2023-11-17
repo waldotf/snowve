@@ -119579,6 +119579,226 @@ The ship has weather'd every rack; the prize we sought is won."
 				Worked Tiles
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN">
+			<Text>
+				Faith [ICON_PEACE] Per Turn
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
+			<Text>
+				Total Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
+			<Text>
+				Born Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
+			<Text>
+				Bought Scientists [ICON_GREAT_SCIENTIST] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
+			<Text>
+				Total Number of Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
+			<Text>
+				Born Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
+			<Text>
+				Bought Engineers [ICON_GREAT_ENGINEER] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
+			<Text>
+				Total Number of Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
+			<Text>
+				Born Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
+			<Text>
+				Bought Merchants [ICON_GREAT_MERCHANT] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
+			<Text>
+				Total Number of Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
+			<Text>
+				Born Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
+			<Text>
+				Bought Writers [ICON_GREAT_WRITER] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
+			<Text>
+				Total Number of Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
+			<Text>
+				Born Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
+			<Text>
+				Bought Artists [ICON_GREAT_ARTIST] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
+			<Text>
+				Total Number of Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
+			<Text>
+				Born Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
+			<Text>
+				Bought Musicians [ICON_GREAT_MUSICIAN] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
+			<Text>
+				Total Number of Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
+			<Text>
+				Born Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
+			<Text>
+				Bought Generals [ICON_GREAT_GENERAL] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
+			<Text>
+				Total Number of Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
+			<Text>
+				Born Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
+			<Text>
+				Bought Admirals [ICON_GREAT_ADMIRAL] For Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
+			<Text>
+				Total Number of Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
+			<Text>
+				Bought Prophets [ICON_PROPHET] for Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
+			<Text>
+				Total Number of Prophets [ICON_PROPHET]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDFROMBULLING"> 
+			<Text>
+				Gold [ICON_GOLD] from Bulling of City-States [ICON_CITY_STATE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_WORKERSFROMBULLING"> 
+			<Text>
+				Workers from Bulling of City-States [ICON_CITY_STATE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
+			<Text>
+				Number of Trained Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
+			<Text>
+				Number of Lost Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
+			<Text>
+				Number of Killed Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
+			<Text>
+				Number of Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
+			<Text>
+				Revealed Tiles
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMSTOLENSCIENCE"> 
+			<Text>
+				Stolen Science [ICON_RESEARCH]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
+			<Text>
+				Damage dealt to Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
+			<Text>
+				Damage dealt to Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
+			<Text>
+				Damage taken by Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
+			<Text>
+				Damage taken by Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMDELEGATES"> 
+			<Text>
+				Number of Delegates
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
+			<Text>
+				Number of openings Demographics Screen
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
+			<Text>
+				Production [ICON_PRODUCTION] from Forest, Jungle and Marsh
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
+			<Text>
+				Gold [ICON_GOLD] gained from losing World Wonders
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data
