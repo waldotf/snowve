@@ -142596,7 +142596,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 100 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
 			<Text>Stupas</Text>

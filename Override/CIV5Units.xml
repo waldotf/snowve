@@ -91008,7 +91008,7 @@ Fruitstrike
 			<Type>BUILDING_STUPA</Type>
 			<BuildingClass>BUILDINGCLASS_STUPA</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>225</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Happiness>2</Happiness>
 			<Description>TXT_KEY_BUILDING_STUPA</Description>
