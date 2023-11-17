@@ -2131,10 +2131,20 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 	{
 #endif
 #ifdef NQ_SPOILS_OF_WAR
-			// Will this be the first time we have owned this city? And was it not a city state?
+			// Will this be the first time anyone on the team has owned this city? And was it not a city state?
 	//if(GC.getGame().isOption("GAMEOPTION_SPOILS_OF_WAR")) // Here we check for the Spoils of War Game option to be enabled
 	//{
-		if (!pOldCity->isEverOwned(GetID()) && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
+		bool bTeamHasCaptured = false;
+		for (int i=0; i < MAX_PLAYERS; i++)
+		{
+			PlayerTypes ePlayer = (PlayerTypes)i;
+			if (GET_PLAYER(ePlayer).getTeam() == getTeam() && pOldCity->isEverOwned(ePlayer))
+			{
+				bTeamHasCaptured = true;
+				break;
+			}
+		}
+		if (!bTeamHasCaptured && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
 		{
 			DoTechFromCityConquer(pOldCity);
 		}
