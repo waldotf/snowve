@@ -142693,7 +142693,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Philanthropy[ENDCOLOR][NEWLINE]-12% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities. 
+				[COLOR_POSITIVE_TEXT]Philanthropy[ENDCOLOR][NEWLINE]-12% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities. Grants a free [ICON_GREAT_MERCHANT] Great Merchant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">

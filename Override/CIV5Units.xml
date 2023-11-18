@@ -308495,6 +308495,11 @@ Fruitstrike
 			<Count>1</Count>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_PHILANTHROPY</PolicyType>
+			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
+			<Count>1</Count>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
 			<UnitClassType>UNITCLASS_PATRON</UnitClassType>
 			<Count>1</Count>
