@@ -2131,10 +2131,20 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 	{
 #endif
 #ifdef NQ_SPOILS_OF_WAR
-			// Will this be the first time we have owned this city? And was it not a city state?
+			// Will this be the first time anyone on the team has owned this city? And was it not a city state?
 	//if(GC.getGame().isOption("GAMEOPTION_SPOILS_OF_WAR")) // Here we check for the Spoils of War Game option to be enabled
 	//{
-		if (!pOldCity->isEverOwned(GetID()) && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
+		bool bTeamHasCaptured = false;
+		for (int i=0; i < MAX_PLAYERS; i++)
+		{
+			PlayerTypes ePlayer = (PlayerTypes)i;
+			if (GET_PLAYER(ePlayer).getTeam() == getTeam() && pOldCity->isEverOwned(ePlayer))
+			{
+				bTeamHasCaptured = true;
+				break;
+			}
+		}
+		if (!bTeamHasCaptured && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
 		{
 			DoTechFromCityConquer(pOldCity);
 		}
@@ -5583,7 +5593,12 @@ int CvPlayer::GetScoreFromPopulation() const
 // Score from Land: 6 per plot (with mod for map size)
 int CvPlayer::GetScoreFromLand() const
 {
-	int iScore = getTotalLand() * /*1*/ GC.getSCORE_LAND_MULTIPLIER();
+	int iScore = getTotalLand();
+
+	if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
+		iScore *= GC.getNEW_SCORE_LAND_MULTIPLIER();
+	else 
+		iScore *= GC.getSCORE_LAND_MULTIPLIER();
 
 	iScore *= GC.getGame().GetMapScoreMod();
 	iScore /= 100;
@@ -5666,7 +5681,10 @@ int CvPlayer::GetScoreFromReligion() const
 #else
 		iScore += pReligion->m_Beliefs.GetNumBeliefs() * /*20*/ GC.getSCORE_BELIEF_MULTIPLIER();
 #endif
-		iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * /*1*/ GC.getSCORE_RELIGION_CITIES_MULTIPLIER();
+		if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
+			iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * GC.getNEW_SCORE_RELIGION_CITIES_MULTIPLIER();
+		else
+			iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * GC.getSCORE_RELIGION_CITIES_MULTIPLIER();
 	}
 	return iScore;
 }
