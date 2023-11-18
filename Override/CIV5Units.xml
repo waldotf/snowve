@@ -38261,6 +38261,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BURJ</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_AMPHITHEATER</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 		</Row>
@@ -38810,18 +38814,6 @@ Fruitstrike
 			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>-2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>-2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
@@ -41313,11 +41305,6 @@ Fruitstrike
 			<Flavor>50</Flavor>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FlavorType>FLAVOR_TOURISM</FlavorType>
-			<Flavor>50</Flavor>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_AIRPORT</BuildingType>
 			<FlavorType>FLAVOR_TOURISM</FlavorType>
 			<Flavor>30</Flavor>
@@ -42025,11 +42012,6 @@ Fruitstrike
 			<BuildingType>BUILDING_HOTEL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LAKE_WONDER</BuildingType> 
@@ -87935,9 +87917,9 @@ Fruitstrike
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>25</HurryCostModifier>
+			<HurryCostModifier>10</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
+			<ConquestProb>100</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
@@ -88002,9 +87984,9 @@ Fruitstrike
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
 			<NumTradeRouteBonus>0</NumTradeRouteBonus>
-			<LandmarksTourismPercent>50</LandmarksTourismPercent>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
-			<GreatWorksTourismModifier>50</GreatWorksTourismModifier>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
 			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
@@ -88012,12 +87994,13 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_HOTEL</BuildingClass>
-			<ArtDefineTag>ART_DEF_BUILDING_HOTEL</ArtDefineTag>
+			<BuildingClass>BUILDINGCLASS_OPERA_HOUSE</BuildingClass>
+			<ArtDefineTag>OPERA_HOUSE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_REFRIGERATION</PrereqTech>
+			<PrereqTech>TECH_ACOUSTICS</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType>
+			<GreatWorkCount>1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -91183,10 +91166,6 @@ Fruitstrike
 		<Update>
 			<Where BuildingClass="BUILDINGCLASS_CARAVANSARY" />
 			<Set Cost="75" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_BURJ" />
-			<Set PreReqTech="TECH_ACOUSTICS" LandmarksTourismPercent="0" GreatWorksTourismModifier="0" />
 		</Update>
 		<Update>
 			<Where Type="BUILDING_FALU_GRUVA" />
@@ -266064,6 +266043,12 @@ Fruitstrike
 	<UnitPromotions_Terrains>
 		<Delete />
 
+		<Row>
+			<PromotionType>PROMOTION_TUNDRA_MOVE</PromotionType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+			<DoubleMove>true</DoubleMove>
+			<Impassable>false</Impassable>
+		</Row>
 		<Row>
 			<PromotionType>PROMOTION_OCEAN_IMPASSABLE_UNTIL_ASTRONOMY</PromotionType>
 			<TerrainType>TERRAIN_OCEAN</TerrainType>
