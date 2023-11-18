@@ -17465,7 +17465,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY"> 
 			<Text>
-				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost and is cheaper than the Temple which it replaces. It also does not require a Shrine.
+				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Shrine it replaces.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_DESC"> 
@@ -134311,7 +134311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Tundra and +1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow.
+				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. Civilian units have double movement on tundra. Coming soon!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT"> 

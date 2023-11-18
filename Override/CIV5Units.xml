@@ -45248,12 +45248,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_KAUPSTAD</BuildingType>
-			<TerrainType>TERRAIN_TUNDRA</TerrainType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_ALTHING</BuildingType>
 			<TerrainType>TERRAIN_TUNDRA</TerrainType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -76043,7 +76037,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>75</Cost>
+			<Cost>40</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -76127,11 +76121,11 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<ArtDefineTag>SHRINE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -93442,7 +93436,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_NORSK</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<BuildingType>BUILDING_STAVE</BuildingType>
 		</Row>
 		<Row>
@@ -252274,6 +252268,9 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
 			<PromotionType>PROMOTION_VOLLEY</PromotionType>
 		</Row>
+
+		
+		<!-- Prussia UA Trait -->
 		<Row>
 			<TraitType>TRAIT_PRUSSIA</TraitType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
@@ -252319,7 +252316,7 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<PromotionType>PROMOTION_GEHORSAM</PromotionType>
 		</Row>
-
+		
 		<Row>
 			<TraitType>TRAIT_FINNS</TraitType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
