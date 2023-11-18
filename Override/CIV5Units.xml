@@ -27271,7 +27271,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
@@ -27667,11 +27667,13 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!--
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		-->
 		<Row>
 			<BeliefType>BELIEF_GOD_CRAFTS</BeliefType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -27766,7 +27768,7 @@ Fruitstrike
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
 			<FeatureType>FEATURE_ATOLL</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_OCEANS_BOUNTY</BeliefType>
@@ -28438,31 +28440,31 @@ Fruitstrike
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
 			<ResourceType>RESOURCE_FISH</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
 			<ResourceType>RESOURCE_WHALE</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
 			<ResourceType>RESOURCE_PEARLS</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_SEA</BeliefType>
@@ -29970,8 +29972,8 @@ Fruitstrike
 			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
 			<ExtraTradeRoutes>0</ExtraTradeRoutes>
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
+			<SpreadModifierOwnedCities>50</SpreadModifierOwnedCities>
+			<SpreadModifierUnownedCities>50</SpreadModifierUnownedCities>
 		</Row>
 		<Row>
 			<ID>31</ID>
@@ -38261,6 +38263,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BURJ</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_AMPHITHEATER</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 		</Row>
@@ -38728,18 +38734,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_OASIS</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_HOTEL</BuildingType>
 			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -38822,18 +38816,6 @@ Fruitstrike
 			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>-2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>-2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
@@ -41325,11 +41307,6 @@ Fruitstrike
 			<Flavor>50</Flavor>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FlavorType>FLAVOR_TOURISM</FlavorType>
-			<Flavor>50</Flavor>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_AIRPORT</BuildingType>
 			<FlavorType>FLAVOR_TOURISM</FlavorType>
 			<Flavor>30</Flavor>
@@ -42035,11 +42012,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_HOTEL</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -45276,12 +45248,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_KAUPSTAD</BuildingType>
-			<TerrainType>TERRAIN_TUNDRA</TerrainType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_ALTHING</BuildingType>
 			<TerrainType>TERRAIN_TUNDRA</TerrainType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -46856,7 +46822,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_VIHARA</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_KNYAZ</BuildingType>
@@ -47346,7 +47312,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CHURCH</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CHURCH</BuildingType>
@@ -47366,7 +47332,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_PAGODA</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PAGODA</BuildingType>
@@ -76071,7 +76037,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>75</Cost>
+			<Cost>40</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -76155,11 +76121,11 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<ArtDefineTag>SHRINE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -87940,16 +87906,16 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>200</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>25</HurryCostModifier>
+			<HurryCostModifier>10</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
+			<ConquestProb>100</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
@@ -88014,9 +87980,9 @@ Fruitstrike
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
 			<NumTradeRouteBonus>0</NumTradeRouteBonus>
-			<LandmarksTourismPercent>50</LandmarksTourismPercent>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
-			<GreatWorksTourismModifier>50</GreatWorksTourismModifier>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
 			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
@@ -88024,12 +87990,13 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_HOTEL</BuildingClass>
-			<ArtDefineTag>ART_DEF_BUILDING_HOTEL</ArtDefineTag>
+			<BuildingClass>BUILDINGCLASS_OPERA_HOUSE</BuildingClass>
+			<ArtDefineTag>OPERA_HOUSE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_REFRIGERATION</PrereqTech>
+			<PrereqTech>TECH_ACOUSTICS</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType>
+			<GreatWorkCount>1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -90852,7 +90819,7 @@ Fruitstrike
 			<Type>BUILDING_SYNAGOGUE</Type>
 			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
+			<FaithCost>200</FaithCost>
 			<Happiness>1</Happiness>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
@@ -90869,7 +90836,7 @@ Fruitstrike
 			<Type>BUILDING_VIHARA</Type>
 			<BuildingClass>BUILDINGCLASS_VIHARA</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
+			<FaithCost>200</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_VIHARA</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
@@ -91002,7 +90969,7 @@ Fruitstrike
 			<Type>BUILDING_STUPA</Type>
 			<BuildingClass>BUILDINGCLASS_STUPA</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>200</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Happiness>2</Happiness>
 			<Description>TXT_KEY_BUILDING_STUPA</Description>
@@ -91195,10 +91162,6 @@ Fruitstrike
 		<Update>
 			<Where BuildingClass="BUILDINGCLASS_CARAVANSARY" />
 			<Set Cost="75" />
-		</Update>
-		<Update>
-			<Where Type="BUILDING_BURJ" />
-			<Set PreReqTech="TECH_ARCHAEOLOGY" LandmarksTourismPercent="0" GreatWorksTourismModifier="0" />
 		</Update>
 		<Update>
 			<Where Type="BUILDING_FALU_GRUVA" />
@@ -93473,7 +93436,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_NORSK</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<BuildingType>BUILDING_STAVE</BuildingType>
 		</Row>
 		<Row>
@@ -93612,7 +93575,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_UAE</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 		</Row>
 		<Row>
@@ -239397,226 +239360,6 @@ Fruitstrike
 			<Type>REPLAYDATASET_MILITARYMIGHT</Type>
 			<Description>TXT_KEY_REPLAY_DATA_MILITARYMIGHT</Description>
 		</Row>
-		<Row> 
-			<ID>27</ID> 
-			<Type>REPLAYDATASET_FAITHPERTURN</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_FAITHPERTURN</Description> 
-		</Row>
-		<Row> 
-			<ID>28</ID> 
-			<Type>REPLAYDATASET_TOTALFAITH</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALFAITH</Description> 
-		</Row>
-		<Row> 
-			<ID>29</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNSCIENTISTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS</Description> 
-		</Row>
-		<Row> 
-			<ID>30</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTSCIENTISTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS</Description> 
-		</Row>
-		<Row> 
-			<ID>31</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFSCIENTISTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS</Description> 
-		</Row>
-		<Row> 
-			<ID>32</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNENGINEERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS</Description> 
-		</Row>
-		<Row> 
-			<ID>33</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTENGINEERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS</Description> 
-		</Row>
-		<Row> 
-			<ID>34</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFENGINEERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS</Description> 
-		</Row>
-		<Row> 
-			<ID>35</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNMERCHANTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS</Description> 
-		</Row>
-		<Row> 
-			<ID>36</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTMERCHANTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS</Description> 
-		</Row>
-		<Row> 
-			<ID>37</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFMERCHANTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS</Description> 
-		</Row>
-		<Row> 
-			<ID>38</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNWRITERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS</Description> 
-		</Row>
-		<Row> 
-			<ID>39</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTWRITERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS</Description> 
-		</Row>
-		<Row> 
-			<ID>40</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFWRITERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS</Description> 
-		</Row>
-		<Row> 
-			<ID>41</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNARTISTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS</Description> 
-		</Row>
-		<Row> 
-			<ID>42</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTARTISTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS</Description> 
-		</Row>
-		<Row> 
-			<ID>43</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFARTISTS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS</Description> 
-		</Row>
-		<Row> 
-			<ID>44</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNMUSICIANS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS</Description> 
-		</Row>
-		<Row> 
-			<ID>45</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTMUSICIANS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS</Description> 
-		</Row>
-		<Row> 
-			<ID>46</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFMUSICIANS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS</Description> 
-		</Row>
-		<Row> 
-			<ID>47</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTPROPHETS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS</Description> 
-		</Row>
-		<Row> 
-			<ID>48</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFPROPHETS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS</Description> 
-		</Row>
-		<Row> 
-			<ID>49</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNGENERALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS</Description> 
-		</Row>
-		<Row> 
-			<ID>50</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTGENERALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS</Description> 
-		</Row>
-		<Row> 
-			<ID>51</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFGENERALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS</Description> 
-		</Row>
-		<Row> 
-			<ID>52</ID> 
-			<Type>REPLAYDATASET_NUMOFBORNADMIRALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS</Description> 
-		</Row>
-		<Row> 
-			<ID>53</ID> 
-			<Type>REPLAYDATASET_NUMOFBOUGHTADMIRALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS</Description> 
-		</Row>
-		<Row> 
-			<ID>54</ID> 
-			<Type>REPLAYDATASET_TOTALNUMOFADMIRALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS</Description> 
-		</Row>
-		<Row> 
-			<ID>55</ID> 
-			<Type>REPLAYDATASET_GOLDFROMBULLING</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_GOLDFROMBULLING</Description> 
-		</Row>
-		<Row> 
-			<ID>56</ID> 
-			<Type>REPLAYDATASET_WORKERSFROMBULLING</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_WORKERSFROMBULLING</Description> 
-		</Row>
-		<Row> 
-			<ID>57</ID> 
-			<Type>REPLAYDATASET_NUMTRAINEDUNITS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS</Description> 
-		</Row>
-		<Row> 
-			<ID>58</ID> 
-			<Type>REPLAYDATASET_NUMLOSTUNITS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMLOSTUNITS</Description> 
-		</Row>
-		<Row> 
-			<ID>59</ID> 
-			<Type>REPLAYDATASET_NUMKILLEDUNITS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS</Description> 
-		</Row>
-		<Row> 
-			<ID>60</ID> 
-			<Type>REPLAYDATASET_NUMBUILTWONDERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS</Description> 
-		</Row>
-		<Row> 
-			<ID>61</ID> 
-			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description> 
-		</Row>
-		<Row> 
-			<ID>62</ID> 
-			<Type>REPLAYDATASET_NUMSTOLENSCIENCE</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMSTOLENSCIENCE</Description> 
-		</Row>
-		<Row> 
-			<ID>63</ID> 
-			<Type>REPLAYDATASET_DAMAGEDEALTTOUNITS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS</Description> 
-		</Row>
-		<Row> 
-			<ID>64</ID> 
-			<Type>REPLAYDATASET_DAMAGEDEALTTOCITIES</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES</Description> 
-		</Row>
-		<Row> 
-			<ID>65</ID> 
-			<Type>REPLAYDATASET_DAMAGETAKENBYUNITS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS</Description> 
-		</Row>
-		<Row> 
-			<ID>66</ID> 
-			<Type>REPLAYDATASET_DAMAGETAKENBYCITIES</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES</Description> 
-		</Row>
-		<Row> 
-			<ID>67</ID> 
-			<Type>REPLAYDATASET_NUMDELEGATES</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMDELEGATES</Description> 
-		</Row>
-		<Row> 
-			<ID>68</ID> 
-			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description> 
-		</Row>
-		<Row> 
-			<ID>69</ID> 
-			<Type>REPLAYDATASET_TOTALCHOPS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALCHOPS</Description> 
-		</Row>
-		<Row> 
-			<ID>70</ID> 
-			<Type>REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS</Description> 
-		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
@@ -252525,6 +252268,9 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
 			<PromotionType>PROMOTION_VOLLEY</PromotionType>
 		</Row>
+
+		
+		<!-- Prussia UA Trait -->
 		<Row>
 			<TraitType>TRAIT_PRUSSIA</TraitType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
@@ -252570,7 +252316,7 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<PromotionType>PROMOTION_GEHORSAM</PromotionType>
 		</Row>
-
+		
 		<Row>
 			<TraitType>TRAIT_FINNS</TraitType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
@@ -266296,6 +266042,12 @@ Fruitstrike
 	<UnitPromotions_Terrains>
 		<Delete />
 
+		<Row>
+			<PromotionType>PROMOTION_TUNDRA_MOVE</PromotionType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+			<DoubleMove>true</DoubleMove>
+			<Impassable>false</Impassable>
+		</Row>
 		<Row>
 			<PromotionType>PROMOTION_OCEAN_IMPASSABLE_UNTIL_ASTRONOMY</PromotionType>
 			<TerrainType>TERRAIN_OCEAN</TerrainType>
@@ -304423,6 +304175,12 @@ Fruitstrike
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SALATT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -306649,10 +306407,6 @@ Fruitstrike
 			<TechType>TECH_STEAM_POWER</TechType>
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
 		</Row>
-		<Row>
-			<TechType>TECH_STEAM_POWER</TechType>
-			<PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech>
-		</Row>
 
 		<Delete TechType="TECH_METALLURGY" />
 		<Delete TechType="TECH_FERTILIZER" />
@@ -308713,6 +308467,11 @@ Fruitstrike
 			<Count>1</Count>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_PHILANTHROPY</PolicyType>
+			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
+			<Count>1</Count>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType>
 			<UnitClassType>UNITCLASS_PATRON</UnitClassType>
 			<Count>1</Count>
@@ -308752,27 +308511,27 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 	</Policy_ImprovementCultureChanges>
 	<Policy_ImprovementYieldChanges>
@@ -308793,7 +308552,7 @@ Fruitstrike
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
@@ -308818,25 +308577,25 @@ Fruitstrike
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>

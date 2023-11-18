@@ -1389,10 +1389,10 @@
 			<Text>Burj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_HELP">
-			<Text>Unique Hotel Replacement for the U.A.E. Does not provide tourism, but every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Unique Opera Replacement for the U.A.E.Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_STRATEGY">
-			<Text>Unique Hotel Replacement for the U.A.E. Does not provide tourism, but every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Unique Opera Replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_PEDIA">
 			<Text>The glimmering towers of the Abu Dhabi and Dubai skylines have come to define the nation and its otherwordly extravegance. Starting in the late 20th century, as wealth flooded into the UAE from the increasing value of oil, businesses flocked to the fledgling nation. Nonexistent tax rates, a cooperative government and a fantastic climate turned the barren desert into a haven for the rich and famous and within mere decades some of the most incredible feats of modern engineering began to spring up across the nation. [NEWLINE] [NEWLINE] Some of the most famous towers are the mega-skyscrapers of Dubai, the nations most populous and important city. The Burj Al-Arab, an enormous mega-hotel in the cities prestigious coastal Jumeirah district, boasts an alleged 7 star rating, invidiual rooms spanning nearly 800 square metres, an underwater restaurant and prices of up to 24,000 USD per night! The Burj-Khalifa, constructed in 2010 after six years of construction and costing over 1.5 billion USD (Which is roughly the entire annual GDP of Belize) is the worlds tallest building at over 800m (nearly 3000ft) tall. That's taller than 18 Statue of Liberties! Besides its size, the tower also boasts a 200 million dollar fountain which hosts shows every 30 minutes, in which water is projected 150m into the air (Roughly the height of the Great Pyramid of Giza.) The megacities boast dozens of these megaskyscrapers, from a replica giant big ben to a rotating hotel, each more opulent than the last. All this in one of the the driest most inhospitable places in the world.</Text>
@@ -8315,7 +8315,7 @@
 			<Text>Synagogues</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness).</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness).</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_BELIEF_HOLY_TEMPLE_SHORT">
@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.8[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from each city following this religion. 
+				+2 [ICON_GOLD] Gold from each city following this religion, +50% Religious City Pressure. 4 [ICON_CULTURE] Culture from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -13472,7 +13472,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_SEA"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Fish, Whales, Crab, Pearls, Coral, and Atolls
+				+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Fish, Whales, Crab, Pearls, Coral, and Atolls
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_SEA_SHORT"> 
@@ -13617,7 +13617,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion that have at least 3 [ICON_CITIZEN] Population.
+				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion that have at least 3 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -16940,7 +16940,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PAGODA_HELP"> 
 			<Text>
-				10% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born
+				+2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, 10% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PAGODA_STRATEGY"> 
@@ -17465,7 +17465,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY"> 
 			<Text>
-				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost and is cheaper than the Temple which it replaces. It also does not require a Shrine.
+				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Shrine it replaces.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_DESC"> 
@@ -66299,7 +66299,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.8[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100954,7 +100954,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 6.10.8[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -119579,226 +119579,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Worked Tiles
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN">
-			<Text>
-				Faith [ICON_PEACE] Per Turn
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
-			<Text>
-				Total Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
-			<Text>
-				Born Scientists [ICON_GREAT_SCIENTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
-			<Text>
-				Bought Scientists [ICON_GREAT_SCIENTIST] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
-			<Text>
-				Total Number of Scientists [ICON_GREAT_SCIENTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
-			<Text>
-				Born Engineers [ICON_GREAT_ENGINEER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
-			<Text>
-				Bought Engineers [ICON_GREAT_ENGINEER] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
-			<Text>
-				Total Number of Engineers [ICON_GREAT_ENGINEER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
-			<Text>
-				Born Merchants [ICON_GREAT_MERCHANT]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
-			<Text>
-				Bought Merchants [ICON_GREAT_MERCHANT] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
-			<Text>
-				Total Number of Merchants [ICON_GREAT_MERCHANT]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
-			<Text>
-				Born Writers [ICON_GREAT_WRITER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
-			<Text>
-				Bought Writers [ICON_GREAT_WRITER] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
-			<Text>
-				Total Number of Writers [ICON_GREAT_WRITER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
-			<Text>
-				Born Artists [ICON_GREAT_ARTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
-			<Text>
-				Bought Artists [ICON_GREAT_ARTIST] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
-			<Text>
-				Total Number of Artists [ICON_GREAT_ARTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
-			<Text>
-				Born Musicians [ICON_GREAT_MUSICIAN]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
-			<Text>
-				Bought Musicians [ICON_GREAT_MUSICIAN] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
-			<Text>
-				Total Number of Musicians [ICON_GREAT_MUSICIAN]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
-			<Text>
-				Born Generals [ICON_GREAT_GENERAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
-			<Text>
-				Bought Generals [ICON_GREAT_GENERAL] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
-			<Text>
-				Total Number of Generals [ICON_GREAT_GENERAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
-			<Text>
-				Born Admirals [ICON_GREAT_ADMIRAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
-			<Text>
-				Bought Admirals [ICON_GREAT_ADMIRAL] For Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
-			<Text>
-				Total Number of Admirals [ICON_GREAT_ADMIRAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
-			<Text>
-				Bought Prophets [ICON_PROPHET] for Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
-			<Text>
-				Total Number of Prophets [ICON_PROPHET]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDFROMBULLING"> 
-			<Text>
-				Gold [ICON_GOLD] from Bulling of City-States [ICON_CITY_STATE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_WORKERSFROMBULLING"> 
-			<Text>
-				Workers from Bulling of City-States [ICON_CITY_STATE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
-			<Text>
-				Number of Trained Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
-			<Text>
-				Number of Lost Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
-			<Text>
-				Number of Killed Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
-			<Text>
-				Number of Wonders
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
-			<Text>
-				Revealed Tiles
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMSTOLENSCIENCE"> 
-			<Text>
-				Stolen Science [ICON_RESEARCH]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
-			<Text>
-				Damage dealt to Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
-			<Text>
-				Damage dealt to Cities
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
-			<Text>
-				Damage taken by Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
-			<Text>
-				Damage taken by Cities
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMDELEGATES"> 
-			<Text>
-				Number of Delegates
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
-			<Text>
-				Number of openings Demographics Screen
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
-			<Text>
-				Production [ICON_PRODUCTION] from Forest, Jungle and Marsh
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
-			<Text>
-				Gold [ICON_GOLD] gained from losing World Wonders
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data
@@ -134531,7 +134311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Tundra and +1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow.
+				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. Civilian units have double movement on tundra. Coming soon!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT"> 
@@ -142044,7 +141824,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -142056,7 +141836,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VIHARAS" />
 		<Row Tag="TXT_KEY_BELIEF_VIHARAS">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Viharas (+3 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] food, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_GOLD] Gold)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Viharas (+2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] food, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_GOLD] Gold)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VIHARAS_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_VIHARAS_SHORT">
@@ -142068,7 +141848,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
@@ -142082,7 +141862,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Use 100 [ICON_PEACE] Faith to purchase Mosques (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH_SHORT">
 			<Text>Churches</Text>
@@ -142245,7 +142025,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+3 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Amphitheaters. +2 [ICON_PEACE] Faith and +3 [ICON_CULTURE] Culture from Opera Houses</Text>
+			<Text>+3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +3 [ICON_CULTURE] Culture from Opera Houses</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
@@ -142816,7 +142596,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 100 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
 			<Text>Stupas</Text>
@@ -142908,12 +142688,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture and +3 [ICON_PEACE] Faith from Manufactories, Holy Sites, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
+				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Philanthropy[ENDCOLOR][NEWLINE]-12% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities. 
+				[COLOR_POSITIVE_TEXT]Philanthropy[ENDCOLOR][NEWLINE]-12% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities. Grants a free [ICON_GREAT_MERCHANT] Great Merchant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
