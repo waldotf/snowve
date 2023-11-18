@@ -26715,12 +26715,10 @@ Fruitstrike
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ARTIST</BuildingClassType>
 		</Row>
-		<!--
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ARTIST</BuildingClassType>
 		</Row>
-		-->
 		<Row>
 			<BeliefType>BELIEF_WORK_ETHIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ARTIST</BuildingClassType>
@@ -27649,7 +27647,6 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<!--
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -27675,7 +27672,6 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		-->
 		<Row>
 			<BeliefType>BELIEF_GOD_CRAFTS</BeliefType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -32257,7 +32253,6 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-		<!---
 		<Row>
 			<ID>86</ID>
 			<Type>BELIEF_INDULGENCEZ</Type>
@@ -32315,7 +32310,6 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-		-->
 		<Row>
 			<ID>87</ID>
 			<Type>BELIEF_HAJJJJ</Type>
