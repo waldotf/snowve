@@ -308534,27 +308534,27 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 	</Policy_ImprovementCultureChanges>
 	<Policy_ImprovementYieldChanges>
@@ -308575,7 +308575,7 @@ Fruitstrike
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
@@ -308600,25 +308600,25 @@ Fruitstrike
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SCHOLASTICISM</PolicyType>
