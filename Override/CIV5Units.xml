@@ -27667,11 +27667,13 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!--
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		-->
 		<Row>
 			<BeliefType>BELIEF_GOD_CRAFTS</BeliefType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
