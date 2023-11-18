@@ -38728,18 +38728,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<FeatureType>FEATURE_OASIS</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_HOTEL</BuildingType>
 			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -42041,7 +42029,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LAKE_WONDER</BuildingType> 
@@ -87940,7 +87928,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>200</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -91198,7 +91186,7 @@ Fruitstrike
 		</Update>
 		<Update>
 			<Where Type="BUILDING_BURJ" />
-			<Set PreReqTech="TECH_ARCHAEOLOGY" LandmarksTourismPercent="0" GreatWorksTourismModifier="0" />
+			<Set PreReqTech="TECH_ACOUSTICS" LandmarksTourismPercent="0" GreatWorksTourismModifier="0" />
 		</Update>
 		<Update>
 			<Where Type="BUILDING_FALU_GRUVA" />
@@ -93612,7 +93600,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_UAE</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 		</Row>
 		<Row>
@@ -304205,8 +304193,8 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SALATT</BeliefType>
