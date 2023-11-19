@@ -28494,7 +28494,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_DYE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -28506,7 +28506,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_PERFUME</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -28518,7 +28518,7 @@ Fruitstrike
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_TOBACCO</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
