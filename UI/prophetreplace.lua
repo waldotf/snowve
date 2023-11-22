@@ -2138,6 +2138,8 @@ Events.SerialEventUnitCreated.Add(AkkadWorkerROverride)
 --- This replaces your newly created workboats with Chile workboats if you have exploration opened. ---
 ----////--------------------------------------------------
 
+--[[ Ashwin: removing this whole workboat conversion thing
+
 local OldUnitType = "UNIT_WORKBOAT"
 local oldUnitID = GameInfo.Units.UNIT_WORKBOAT.ID
 local newUnitID = GameInfo.Units.UNIT_CHILE_WORKBOAT.ID
@@ -2182,7 +2184,7 @@ function ChileWorkBoatROverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(ChileWorkBoatROverride)
+Events.SerialEventUnitCreated.Add(ChileWorkBoatROverride) ]]--
 
 
 
