@@ -142211,7 +142211,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
 		<Row Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture. Gain [ICON_GOLD] Gold for each enemy unit killed.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>

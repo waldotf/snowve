@@ -214923,7 +214923,7 @@ Fruitstrike
 			<CultureWonderMultiplier>0</CultureWonderMultiplier>
 			<CulturePerTechResearched>0</CulturePerTechResearched>
 			<CultureImprovementChange>0</CultureImprovementChange>
-			<CultureFromKills>100</CultureFromKills>
+			<CultureFromKills>0</CultureFromKills>
 			<CultureFromBarbarianKills>0</CultureFromBarbarianKills>
 			<GoldFromKills>0</GoldFromKills>
 			<EmbarkedExtraMoves>0</EmbarkedExtraMoves>
@@ -215086,7 +215086,7 @@ Fruitstrike
 			<CultureImprovementChange>0</CultureImprovementChange>
 			<CultureFromKills>0</CultureFromKills>
 			<CultureFromBarbarianKills>0</CultureFromBarbarianKills>
-			<GoldFromKills>100</GoldFromKills>
+			<GoldFromKills>0</GoldFromKills>
 			<EmbarkedExtraMoves>0</EmbarkedExtraMoves>
 			<AttackBonusTurns>0</AttackBonusTurns>
 			<GoldenAgeTurns>0</GoldenAgeTurns>
@@ -220190,7 +220190,7 @@ Fruitstrike
 			<PortraitIndex>0</PortraitIndex>
 			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork>
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount>
-			<ScienceFromKills>100</ScienceFromKills>
+			<ScienceFromKills>0</ScienceFromKills>
 			<ProductionFromGarrison>0</ProductionFromGarrison>
 			<MinorMilitaryNumExtraUnitsToGift>0</MinorMilitaryNumExtraUnitsToGift>
 			<CityStateBonusModifier>0</CityStateBonusModifier>
