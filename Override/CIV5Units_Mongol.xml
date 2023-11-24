@@ -142404,7 +142404,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_EIGHT_BANNERS"/>
 		<Replace Tag="TXT_KEY_TRAIT_EIGHT_BANNERS"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Custom Houses. Receive a free [ICON_GREAT_MERCHANT] Great Merchant whenever you complete the East India Company.
+				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Great People improvements (not generals). Receive a free [ICON_GREAT_MERCHANT] Great Merchant whenever you complete the East India Company. +100% production to stables.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_BUILDING_TRADE_HARBOUR_HELP"/>
