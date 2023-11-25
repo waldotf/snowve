@@ -305011,6 +305011,11 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<Happiness>4</Happiness>
+		</Row>
 	</Belief_BuildingClassHappiness>
 	<Belief_YieldChangeAnySpecialist>
 		<!-- Servants of God updated here -->
