@@ -306445,10 +306445,12 @@ Fruitstrike
 			<TechType>TECH_MILITARY_SCIENCE</TechType>
 			<PrereqTech>TECH_FERTILIZER</PrereqTech>
 		</Row>
+		<!--
 		<Row>
 			<TechType>TECH_ELECTRONICS</TechType>
 			<PrereqTech>TECH_RAILROAD</PrereqTech>
 		</Row>
+		-->
 	</Technology_PrereqTechs>
 
 	<Technology_TradeRouteDomainExtraRange>
