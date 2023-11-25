@@ -253084,7 +253084,7 @@ Fruitstrike
 		<Column name="CapitalFreeBuildingPrereqTech" type="text" default="NULL" />
 		<Column name="FreeCapitalBuilding" type="text" default="NULL" />
 		<!-- Ashwin: edit kill yield caps here-->
-		<Column name="KillYieldCap" type="int" default="15"/> 
+		<Column name="KillYieldCap" type="int" default="30"/> 
 	</Table>
 	<Traits>
 		<Delete />
