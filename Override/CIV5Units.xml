@@ -29972,8 +29972,8 @@ Fruitstrike
 			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
 			<ExtraTradeRoutes>0</ExtraTradeRoutes>
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>50</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>50</SpreadModifierUnownedCities>
+			<SpreadModifierOwnedCities>25</SpreadModifierOwnedCities>
+			<SpreadModifierUnownedCities>25</SpreadModifierUnownedCities>
 		</Row>
 		<Row>
 			<ID>31</ID>
