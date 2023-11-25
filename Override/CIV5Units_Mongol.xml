@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14950,7 +14950,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_HELP"> 
 			<Text>
-				Replaces the Forge. +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] From [ICON_RES_IRON] Iron but does not require any nearby. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
+				Replaces the Forge. +2 [ICON_CULTURE] culture and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] From [ICON_RES_IRON] Iron but does not require any nearby. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_STRATEGY"> 
@@ -16328,7 +16328,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AKKAD_LIBRARY_HELP"> 
 			<Text>
-				+2 [ICON_FAITH] Faith and +1 additional [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.
+				+2 [ICON_PEACE] Faith and +1 additional [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_LIBRARY_STRATEGY"> 
@@ -66299,7 +66299,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100954,7 +100954,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 6.10.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -139730,7 +139730,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. All units recieve faith from kills. Provides a free Garden in the city.
+				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. All units recieve faith from kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
@@ -140005,7 +140005,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				Non-Air units trained in this city heal upon killing an enemy unit.
+				Non-Air units trained in this city receive march.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -142211,7 +142211,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
 		<Row Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture. Gain [ICON_GOLD] Gold for each enemy unit killed.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
@@ -142404,7 +142404,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_EIGHT_BANNERS"/>
 		<Replace Tag="TXT_KEY_TRAIT_EIGHT_BANNERS"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Custom Houses. Receive a free [ICON_GREAT_MERCHANT] Great Merchant whenever you complete the East India Company.
+				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Great People improvements (not generals). Receive a free [ICON_GREAT_MERCHANT] Great Merchant whenever you complete the East India Company. +100% production to stables.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_BUILDING_TRADE_HARBOUR_HELP"/>
@@ -142426,7 +142426,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture and +2 [ICON_PRODUCTION] Production from Walls. +2 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production from Castles.</Text>
+			<Text>+1 [ICON_CULTURE] Culture and +2 [ICON_PRODUCTION] Production from Walls. +2 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production from Castles. +4 [ICON_HAPPINESS_1] Happiness from Arsenals.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
