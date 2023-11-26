@@ -305146,9 +305146,9 @@ Fruitstrike
 			<Pantheon>true</Pantheon>
 		</Row>
 		<Row>
-			<Type>BELIEF_MOO</Type>
-			<Description>TXT_KEY_BELIEF_MOO</Description>
-			<ShortDescription>TXT_KEY_BELIEF_MOO_SHORT</ShortDescription>
+			<Type>BELIEF_COUNCIL_OF_SHEPHERDS</Type>
+			<Description>TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
 		</Row>
 		<Row>
@@ -305212,11 +305212,6 @@ Fruitstrike
 			<Set Yield="2" />
 			<Where BeliefType="BELIEF_STONE_CIRCLES" YieldType="YIELD_FAITH"
 				ImprovementType="IMPROVEMENT_QUARRY" />
-		</Update>
-		<Update>
-			<Set Yield="0" />
-			<Where BeliefType="BELIEF_OPEN_SKY" YieldType="YIELD_CULTURE"
-				ImprovementType="IMPROVEMENT_PASTURE" />
 		</Update>
 	</Belief_ImprovementYieldChanges>
 
@@ -305296,21 +305291,8 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- Haymanot Updated Here -->
 		<Row>
-			<BeliefType>BELIEF_MOO</BeliefType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_MOO</BeliefType>
-			<ResourceType>RESOURCE_COW</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_OPEN_SKY</BeliefType>
+			<BeliefType>BELIEF_COUNCIL_OF_SHEPHERDS</BeliefType>
 			<ResourceType>RESOURCE_SHEEP</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>

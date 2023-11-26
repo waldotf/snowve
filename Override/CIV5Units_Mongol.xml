@@ -13867,7 +13867,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Sheep
+				+1 [ICON_CULTURE] Culture from Pastures
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY_SHORT"> 
@@ -142074,13 +142074,13 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
 			<Text>Goddess of Protection</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MOO" />
-		<Row Tag="TXT_KEY_BELIEF_MOO">
-			<Text>+1 [ICON_CULTURE] Culture from Horses and Cows</Text>
+		<Delete Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS" />
+		<Row Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS">
+			<Text>+1 [ICON_CULTURE] Culture from Sheep</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MOO_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_MOO_SHORT">
-			<Text>Haymanot</Text>
+		<Delete Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT" />
+		<Row Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT">
+			<Text>Council of Shepherds</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE"/>
 		<Row Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE">
