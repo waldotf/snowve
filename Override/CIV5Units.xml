@@ -266923,6 +266923,10 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_CHARGE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_VOLLEY</PromotionType>
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 		</Row>
@@ -267017,6 +267021,14 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_MARCH</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_MARCH</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_MARCH</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_BLITZ</PromotionType>
@@ -267225,10 +267237,6 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_SORTIE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_REPAIR</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_AIR_REPAIR</PromotionType>
