@@ -306376,7 +306376,6 @@ Fruitstrike
 	</Building_ResourceQuantityRequirements>
 
 	<!-- Tech -->
-	<!--
 	<Technologies>
 		<Update>
 			<Where Type="TECH_FERTILIZER" />
@@ -306387,7 +306386,7 @@ Fruitstrike
 			<Set GridX="9" GridY="9" Cost="1600" Era="ERA_INDUSTRIAL" />
 		</Update>
 	</Technologies>
-	-->
+
 	<Technology_PrereqTechs>
 		<Row>
 			<TechType>TECH_ACOUSTICS</TechType>
@@ -306406,7 +306405,7 @@ Fruitstrike
 			<TechType>TECH_STEAM_POWER</TechType>
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
 		</Row>
-		<!--
+
 		<Delete TechType="TECH_METALLURGY" />
 		<Delete TechType="TECH_FERTILIZER" />
 		<Delete TechType="TECH_RIFLING" />
@@ -306444,6 +306443,7 @@ Fruitstrike
 			<TechType>TECH_MILITARY_SCIENCE</TechType>
 			<PrereqTech>TECH_FERTILIZER</PrereqTech>
 		</Row>
+		<!--
 		<Row>
 			<TechType>TECH_ELECTRONICS</TechType>
 			<PrereqTech>TECH_RAILROAD</PrereqTech>
