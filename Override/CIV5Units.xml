@@ -202447,57 +202447,57 @@
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType> 
-			<ProductionModifier>35</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
