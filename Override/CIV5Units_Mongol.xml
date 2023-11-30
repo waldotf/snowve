@@ -132089,7 +132089,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
 			<Text>
-				Use 40 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Swords Into Plowshares (+10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR])[NEWLINE]This building is not buffed by any beliefs.
+				Use 40 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Swords Into Plowshares (+15% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR])[NEWLINE]This building is not buffed by any beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT">
@@ -132324,7 +132324,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Yeshivas (+2 [ICON_HAPPINESS_1] Happiness, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR])
+				Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Yeshivas (+1 [ICON_HAPPINESS_1] Happiness, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -133805,19 +133805,22 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jinjas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SYNAGOGUE_HELP">
-			<Text>+25% [ICON_PRODUCTION] Production towards buildings.</Text>
+			<Text>+2 [ICON_PRODUCTION] and +25% [ICON_PRODUCTION] Production towards buildings.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SYNAGOGUE_STRATEGY">
-			<Text>+25% [ICON_PRODUCTION] Production towards buildings.</Text>
+			<Text>Make all the buildings. Quick!</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HOF_HELP">
 			<Text>+5 [ICON_PRODUCTION] Production.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HOF_STRATEGY">
+			<Text>Hammers good. More hammers better. Most hammers win.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BUILDING_HOF">
 			<Text>Hof</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOFS">
-			<Text>Use 400 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Hofs (+5 [ICON_PRODUCTION] Production)</Text>
+			<Text>Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Hofs (+5 [ICON_PRODUCTION] Production)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_HOFS_SHORT">
 			<Text>Hofs</Text>
