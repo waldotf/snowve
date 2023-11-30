@@ -101035,7 +101035,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Wonders. 
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+33% [ICON_PRODUCTION] Production when building National Wonders and +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -101320,7 +101320,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital beyond any normal City.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities and also grants 3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital . Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant further +20% [ICON_FOOD] Growth in the [ICON_CAPITAL] Capital and +25% [ICON_GREAT_PEOPLE] Great Person Generation. It also allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 5 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities and also grants 3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant further +15% [ICON_FOOD] Growth in all your cities and free Aqueducts in your first 5 cities. It also allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -102045,7 +102045,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]Receive a free Aqueduct and +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR]  in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +3 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM"> 
@@ -102055,7 +102055,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building and [ICON_WORKER] Worker in the [ICON_CAPITAL] Capital. +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National Wonders and World Wonders. Additional faster border growth.
+				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities. +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_TEXT"> 
@@ -102290,7 +102290,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MONARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Monarchy[ENDCOLOR][NEWLINE]+20% [ICON_FOOD] Growth in the [ICON_CAPITAL] Capital. +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and -1 [ICON_HAPPINESS_4] Unhappiness for every 2 [ICON_CITIZEN] Citizens in the [ICON_CAPITAL] Capital. 
+				[COLOR_POSITIVE_TEXT]Monarchy[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture and -1 [ICON_HAPPINESS_4] Unhappiness for every 2 [ICON_CITIZEN] Citizens in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MONARCHY_TEXT"> 
@@ -102375,12 +102375,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY"> 
 			<Text>
-				Royal Guard
+				Oligarchy
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists. +1 [ICON_HAPPINESS_1] Happiness for every 7 [ICON_CITIZEN] Population.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists. Garrisoned units cost no maintenance and cities with a garrison gain +20% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
