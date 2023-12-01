@@ -37176,11 +37176,6 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
-			<Flavor>250</Flavor> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
 			<FlavorType>FLAVOR_CULTURE</FlavorType> 
 			<Flavor>10</Flavor> 
 		</Row>
@@ -38198,6 +38193,11 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_PETRA</BuildingType> 
+			<UnitType>UNIT_CARAVAN</UnitType> 
+			<NumUnits>1</NumUnits> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
 			<UnitType>UNIT_CARAVAN</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
@@ -42445,7 +42445,7 @@
 		<Row> 
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>0</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_TAJ_MAHAL</BuildingType> 
@@ -43264,11 +43264,6 @@
 	<Building_YieldModifiers>
 		<Delete />
 		
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>15</Yield> 
-		</Row>
 		<Row> 
 			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -54402,7 +54397,7 @@
 			<ConquestProb>100</ConquestProb> 
 			<CitiesPrereq>0</CitiesPrereq> 
 			<LevelPrereq>0</LevelPrereq> 
-			<CultureRateModifier>15</CultureRateModifier> 
+			<CultureRateModifier>0</CultureRateModifier> 
 			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
@@ -54463,7 +54458,7 @@
 			<InstantSpyRankChange>0</InstantSpyRankChange> 
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>2</NumTradeRouteBonus> 
+			<NumTradeRouteBonus>1</NumTradeRouteBonus> 
 			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
@@ -187670,15 +187665,15 @@
 		</Row>
 		<Row> 
 			<ID>25</ID> 
-			<Type>POLICY_PHILANTHROPY</Type> 
-			<Description>TXT_KEY_POLICY_PHILANTHROPY</Description> 
-			<Civilopedia>TXT_KEY_POLICY_PHILANTHROPY_TEXT</Civilopedia> 
-			<Help>TXT_KEY_POLICY_PHILANTHROPY_HELP</Help> 
+			<Type>POLICY_TRADERS_HUB</Type> 
+			<Description>TXT_KEY_POLICY_TRADERS_HUB</Description> 
+			<Civilopedia>TXT_KEY_POLICY_TRADERS_HUB_TEXT</Civilopedia> 
+			<Help>TXT_KEY_POLICY_TRADERS_HUB_HELP</Help> 
 			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
 			<GridX>2</GridX> 
-			<GridY>3</GridY> 
+			<GridY>2</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
@@ -187700,7 +187695,7 @@
 			<MedianTechPercentChange>0</MedianTechPercentChange> 
 			<StrategicResourceMod>0</StrategicResourceMod> 
 			<WonderProductionModifier>0</WonderProductionModifier> 
-			<BuildingProductionModifier>25</BuildingProductionModifier> 
+			<BuildingProductionModifier>0</BuildingProductionModifier> 
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier> 
@@ -187758,7 +187753,7 @@
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
 			<CityStrengthMod>0</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
-			<CapitalGrowthMod>15</CapitalGrowthMod> 
+			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier> 
 			<NewCityExtraPopulation>0</NewCityExtraPopulation> 
@@ -187831,14 +187826,14 @@
 		</Row>
 		<Row> 
 			<ID>26</ID> 
-			<Type>POLICY_CONSULATES</Type> 
-			<Description>TXT_KEY_POLICY_CONSULATES</Description> 
-			<Civilopedia>TXT_KEY_POLICY_CONSULATES_TEXT</Civilopedia> 
-			<Help>TXT_KEY_POLICY_CONSULATES_HELP</Help> 
+			<Type>POLICY_BETTER_STORAGE</Type> 
+			<Description>TXT_KEY_POLICY_BETTER_STORAGE</Description> 
+			<Civilopedia>TXT_KEY_POLICY_BETTER_STORAGE_TEXT</Civilopedia> 
+			<Help>TXT_KEY_POLICY_BETTER_STORAGE_HELP</Help> 
 			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
-			<GridX>3</GridX> 
+			<GridX>4</GridX> 
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
@@ -187928,7 +187923,7 @@
 			<MilitaryFoodProduction>false</MilitaryFoodProduction> 
 			<HappinessToCulture>0</HappinessToCulture> 
 			<HappinessToScience>0</HappinessToScience> 
-			<NumCitiesFreeCultureBuilding>4</NumCitiesFreeCultureBuilding> 
+			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding> 
 			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding> 
 			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness> 
 			<HalfSpecialistFood>false</HalfSpecialistFood> 
@@ -187992,10 +187987,10 @@
 		</Row>
 		<Row> 
 			<ID>27</ID> 
-			<Type>POLICY_SCHOLASTICISM</Type> 
-			<Description>TXT_KEY_POLICY_SCHOLASTICISM</Description> 
-			<Civilopedia>TXT_KEY_POLICY_SCHOLASTICISM_TEXT</Civilopedia> 
-			<Help>TXT_KEY_POLICY_SCHOLASTICISM_HELP</Help> 
+			<Type>POLICY_PROSPERING_CITIES</Type> 
+			<Description>TXT_KEY_POLICY_PROSPERING_CITIES</Description> 
+			<Civilopedia>TXT_KEY_POLICY_PROSPERING_CITIES_TEXT</Civilopedia> 
+			<Help>TXT_KEY_POLICY_PROSPERING_CITIES_HELP</Help> 
 			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
@@ -188053,7 +188048,7 @@
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit> 
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit> 
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute> 
-			<HappinessPerXPopulation>4</HappinessPerXPopulation> 
+			<HappinessPerXPopulation>6</HappinessPerXPopulation> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod> 
 			<NumExtraBuilders>0</NumExtraBuilders> 
@@ -188074,7 +188069,7 @@
 			<GoldPerUnit>0</GoldPerUnit> 
 			<GoldPerMilitaryUnit>0</GoldPerMilitaryUnit> 
 			<RouteGoldMaintenanceMod>0</RouteGoldMaintenanceMod> 
-			<BuildingGoldMaintenanceMod>-25</BuildingGoldMaintenanceMod> 
+			<BuildingGoldMaintenanceMod>0</BuildingGoldMaintenanceMod> 
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
@@ -188111,7 +188106,7 @@
 			<CommonFoeTourismModifier>0</CommonFoeTourismModifier> 
 			<LessHappyTourismModifier>0</LessHappyTourismModifier> 
 			<SharedIdeologyTourismModifier>0</SharedIdeologyTourismModifier> 
-			<LandTradeRouteGoldChange>100</LandTradeRouteGoldChange> 
+			<LandTradeRouteGoldChange>200</LandTradeRouteGoldChange> 
 			<SeaTradeRouteGoldChange>0</SeaTradeRouteGoldChange> 
 			<SharedIdeologyTradeGoldChange>0</SharedIdeologyTradeGoldChange> 
 			<RiggingElectionModifier>0</RiggingElectionModifier> 
@@ -188148,20 +188143,20 @@
 			<CityStateBonusModifier>0</CityStateBonusModifier> 
 			<NumCitiesFreeAestheticsSchools>0</NumCitiesFreeAestheticsSchools> 
 			<TourismPerWonder>0</TourismPerWonder> 
-			<InternalTradeRouteGoldChange>100</InternalTradeRouteGoldChange> 
+			<InternalTradeRouteGoldChange>200</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
 		</Row>
 		<Row> 
 			<ID>28</ID> 
-			<Type>POLICY_CULTURAL_DIPLOMACY</Type> 
-			<Description>TXT_KEY_POLICY_CULTURAL_DIPLOMACY</Description> 
+			<Type>POLICY_GOODS_EXCHANGE</Type> 
+			<Description>TXT_KEY_POLICY_GOODS_EXCHANGE</Description> 
 			<Civilopedia>TXT_KEY_POLICY_CULTURALDIPLOMACY_TEXT</Civilopedia> 
-			<Help>TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP</Help> 
+			<Help>TXT_KEY_POLICY_GOODS_EXCHANGE_HELP</Help> 
 			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
 			<GridX>2</GridX> 
-			<GridY>2</GridY> 
+			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
@@ -188220,7 +188215,7 @@
 			<NumExtraBuilders>0</NumExtraBuilders> 
 			<PlotGoldCostMod>0</PlotGoldCostMod> 
 			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier> 
+			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
@@ -188251,7 +188246,7 @@
 			<HappinessToCulture>0</HappinessToCulture> 
 			<HappinessToScience>0</HappinessToScience> 
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding> 
-			<NumCitiesFreeFoodBuilding>4</NumCitiesFreeFoodBuilding> 
+			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding> 
 			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness> 
 			<HalfSpecialistFood>false</HalfSpecialistFood> 
 			<MaxConscript>0</MaxConscript> 
@@ -191057,7 +191052,7 @@
 			<StrategicResourceMod>0</StrategicResourceMod> 
 			<WonderProductionModifier>0</WonderProductionModifier> 
 			<BuildingProductionModifier>0</BuildingProductionModifier> 
-			<GreatPeopleRateModifier>25</GreatPeopleRateModifier> 
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier> 
 			<GreatWriterRateModifier>0</GreatWriterRateModifier> 
@@ -191113,7 +191108,7 @@
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
 			<CityStrengthMod>0</CityStrengthMod> 
-			<CityGrowthMod>15</CityGrowthMod> 
+			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier> 
@@ -191155,7 +191150,7 @@
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier> 
 			<CityStateTradeChange>0</CityStateTradeChange> 
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier> 
-			<InternalTradeRouteYieldModifier>0</InternalTradeRouteYieldModifier> 
+			<InternalTradeRouteYieldModifier>50</InternalTradeRouteYieldModifier> 
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier> 
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier> 
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier> 
@@ -201899,6 +201894,16 @@
 			<CultureChange>1</CultureChange> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType> 
+			<CultureChange>1</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
+			<CultureChange>2</CultureChange> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_HUMANISM</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType> 
 			<CultureChange>4</CultureChange> 
@@ -202077,6 +202082,11 @@
 		<Row> 
 			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType> 
+			<Happiness>1</Happiness> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
 			<Happiness>1</Happiness> 
 		</Row>
 		<Row> 
@@ -202565,6 +202575,11 @@
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_COMMERCE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
 			<ProductionModifier>50</ProductionModifier> 
@@ -202895,6 +202910,18 @@
 			<YieldChange>8</YieldChange> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_URBANIZATION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -203047,21 +203074,6 @@
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PATRONAGE</PolicyType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_PATRONAGE</PolicyType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield>
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield>
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_TRADITION</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>3</Yield>
@@ -203144,11 +203156,6 @@
 		<Row> 
 			<PolicyType>POLICY_REPUBLIC</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_CONSULATES</PolicyType> 
-			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -203421,37 +203428,37 @@
 			<Flavor>20</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
 			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
 			<Flavor>10</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
 			<FlavorType>FLAVOR_GOLD</FlavorType> 
 			<Flavor>10</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_CONSULATES</PolicyType> 
+			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
 			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
 			<Flavor>20</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
-			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<PolicyType>POLICY_PROSPERING_CITIES</PolicyType> 
+			<FlavorType>FLAVOR_GOLD</FlavorType> 
 			<Flavor>15</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
-			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
-			<Flavor>5</Flavor> 
+			<PolicyType>POLICY_PROSPERING_CITIES</PolicyType> 
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
+			<Flavor>20</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
+			<PolicyType>POLICY_GOODS_EXCHANGE</PolicyType> 
 			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
 			<Flavor>15</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
+			<PolicyType>POLICY_GOODS_EXCHANGE</PolicyType> 
 			<FlavorType>FLAVOR_DIPLOMACY</FlavorType> 
 			<Flavor>5</Flavor> 
 		</Row>
@@ -204191,13 +204198,8 @@
 		<Delete />
 		
 		<Row> 
-			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
+			<PolicyType>POLICY_GOODS_EXCHANGE</PolicyType> 
 			<UnitClassType>UNITCLASS_CARAVAN</UnitClassType> 
-			<Count>1</Count> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_CONSULATES</PolicyType> 
-			<UnitClassType>UNITCLASS_WORKER</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
 		<Row> 
@@ -204635,26 +204637,26 @@
 			<PrereqPolicy>POLICY_ORGANIZED_RELIGION</PrereqPolicy> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_SCHOLASTICISM</PolicyType> 
+			<PolicyType>POLICY_PROSPERING_CITIES</PolicyType> 
 			<PrereqPolicy>POLICY_MERCHANT_CONFEDERACY</PrereqPolicy> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
-			<PrereqPolicy>POLICY_CULTURAL_DIPLOMACY</PrereqPolicy> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
+			<PrereqPolicy>POLICY_GOODS_EXCHANGE</PrereqPolicy> 
 		</Row>
 		<!--
 		<Row> 
-			<PolicyType>POLICY_PHILANTHROPY</PolicyType> 
+			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
 			<PrereqPolicy>POLICY_MERCHANT_CONFEDERACY</PrereqPolicy> 
 		</Row>
 		-->
 		<Row> 
-			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType> 
-			<PrereqPolicy>POLICY_CONSULATES</PrereqPolicy> 
+			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType> 
+			<PrereqPolicy>POLICY_GOODS_EXCHANGE</PrereqPolicy> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_MERCHANT_CONFEDERACY</PolicyType> 
-			<PrereqPolicy>POLICY_CONSULATES</PrereqPolicy> 
+			<PrereqPolicy>POLICY_BETTER_STORAGE</PrereqPolicy> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_ETHICS</PolicyType> 

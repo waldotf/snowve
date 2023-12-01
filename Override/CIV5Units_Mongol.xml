@@ -101483,17 +101483,17 @@ The ship has weather'd every rack; the prize we sought is won."
 				A constitution is a set of rules which outlines how the government will operate. It lists the powers and obligations of the rulers and it describes how elections are to be held (if the state has elections). Many countries have written constitutions but others do not. The United Kingdom famously has an "unwritten" constitution which is derived from the statutes, court judgments and royal prerogatives which determine how the country is governed.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CONSULATES"> 
+		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE"> 
 			<Text>
-				Infrastructure Projects
+				Better Storage
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Infrastructure Projects[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in every city and first 4 cities receive free culture building. Receive a free [ICON_WORKER] Worker in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CONSULATES_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
 			<Text>
 				As relations between nations became more formal, consulates were established to assist and protect the interests of a country's citizens in the territory of another country, and to promote trade and friendship between the two countries. Whereas an ambassador is the singular personal representative from one ruler to another, there can be several consuls in a country, usually one in each major city.[NEWLINE][NEWLINE]The concept of providing service to a nation's citizens while abroad arose out of the ancient Greek practice of wealthy merchants acting as a "proxenos" in other Hellenic city-states to aid fellow merchants. Although the role of the consulate expanded in the late 1800s to include cultural and educational exchanges, its role as a nation's representation on the local level in a distant land remains unchanged.
 			</Text>
@@ -101563,14 +101563,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				A Cultural Center is any building, complex or institution that promotes the arts. In some cases, this means the sponsorship of museums and art galleries open to all. In some cases, cultural centers may offer donations to encourage the construction or operation of privately-owned venues for performance art, and may help in acquiring talent for civic orchestras, theaters, dance ensembles, and vocal groups.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY"> 
+		<Replace Tag="TXT_KEY_POLICY_GOODS_EXCHANGE"> 
 			<Text>
 				Goods Exchange
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_GOODS_EXCHANGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE]Receive a [ICON_INTERNATIONAL_TRADE] free Caravan. First 4 cities receive free aqueducts and cities have increased border growth.
+				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE]Receive a [ICON_INTERNATIONAL_TRADE] free Caravan and a free trade route slot. +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Caravans.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION"> 
@@ -102493,17 +102493,17 @@ The ship has weather'd every rack; the prize we sought is won."
 				Patronage is the policy where the wealthy and powerful - often the nobility - support the talented artisans in a society. In many ancient societies, a society's wealth was concentrated in a few individuals: the Royal Family, say, or the merchant princes. Painters, sculptors, musicians, and other gifted artists worked for the elite, as they were the only ones who could afford to pay them. While perhaps unfair to commoners, this system has produced brilliant works by the likes of Leonardo da Vinci, Ben Johnson, and Mozart. The system is enjoying something of a revival today, with the role of patron being taken by mega-corporations rather than individuals.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY"> 
+		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB"> 
 			<Text>
-				Grand Cities
+				Traders' Hub
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Grand Cities[ENDCOLOR][NEWLINE]+25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities when constructing Buildings. +15% [ICON_FOOD] Growth in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_TEXT"> 
 			<Text>
 				Philanthropy is the policy where a nation's wealthiest citizens give some portion of their wealth back to the people, often in the form of libraries, museums, hospitals or scholarships. Unlike patronage, where the citizen is paying for the creation of art for himself and others of his class, philanthropy tends to benefit the poorer members of society. Scottish-American Andrew Carnegie was one of the great philanthropists in history. For much of his life Carnegie was an utterly ruthless businessman, creating the US Steel company and making the second largest fortune in history, largely on the backs of the men who slaved in his mines and foundries. Upon selling his business in 1901, Carnegie devoted the last 19 years of his life to building libraries in poor cities, providing funding to some 3,000 in the US, Canada, the United Kingdom, Ireland, Australia, New Zealand, and other countries around the world.
 			</Text>
@@ -102738,17 +102738,17 @@ The ship has weather'd every rack; the prize we sought is won."
 				Many native North American religions are animistic, in that spiritual essences are embodied by natural physical objects - animals, plants, weather phenomena, and even certain places. For many tribes, from the Haudenausaunee (Iroquois) to the Lakota Sioux, protecting their sacred lands - such as the Cohoes Falls or Black Hills or Mount Shasta - was a matter of faith as well as tribal policy.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM"> 
+		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES"> 
 			<Text>
-				Foreign Workers
+				Prospering Cities
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Foreign Workers[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all foreign and internal trade routes. Additional [ICON_HAPPINESS_1] Happiness for every 4 [ICON_CITIZEN] Population. Maintenance paid on buildings reduced by 25%.
+				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE]+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all foreign and internal trade routes. Additional [ICON_HAPPINESS_1] Happiness for every 6 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_TEXT"> 
 			<Text>
 				Scholasticism is a style of teaching employed in medieval European universities from around 1000-1500 AD. The method emphasized critical reasoning and debate. The teacher would choose a book for study, and then he and the students would debate the meaning of the book, examine other books on the same topic, examine any criticism of the work, and so forth, by so doing gaining a fuller understanding of the topic than might be gained by rote memorization. The movement was largely fueled by the rediscovery of the works of Greek philosophers and subsequent attempts to integrate them with Christianity.[NEWLINE][NEWLINE]City State [COLOR_POSITIVE_TEXT]Friends[ENDCOLOR] bonus per turn (per [COLOR_POSITIVE_TEXT]Friend[ENDCOLOR]):[NEWLINE]1 [ICON_RESEARCH] in Classical Era[NEWLINE]2 [ICON_RESEARCH] in Medieval Era[NEWLINE]3 [ICON_RESEARCH] in Renaissance Era[NEWLINE]4 [ICON_RESEARCH] in Industrial Era[NEWLINE]5 [ICON_RESEARCH] in Modern Era[NEWLINE]6 [ICON_RESEARCH] in Atomic Era[NEWLINE]7 [ICON_RESEARCH] in Information Era[NEWLINE][NEWLINE]City State [COLOR_POSITIVE_TEXT]Allies[ENDCOLOR] bonus per turn (per [COLOR_POSITIVE_TEXT]Ally[ENDCOLOR]):[NEWLINE]1 [ICON_RESEARCH] in Classical Era[NEWLINE]3 [ICON_RESEARCH] in Medieval Era[NEWLINE]6 [ICON_RESEARCH] in Renaissance Era[NEWLINE]10 [ICON_RESEARCH] in Industrial Era[NEWLINE]15 [ICON_RESEARCH] in Modern Era[NEWLINE]21 [ICON_RESEARCH] in Atomic Era[NEWLINE]28 [ICON_RESEARCH] in Information Era
 			</Text>
