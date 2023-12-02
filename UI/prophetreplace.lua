@@ -93,4 +93,18 @@ end
 
 Events.SerialEventUnitCreated.Add(KriviOverride)
 
+-- Exchange opener
+-- Author: Kuba
+-- DatCreated: 1.12.2023
 
+function GranaryOnExchangeOpener(playerID, policyID)
+
+	local player = Players[playerID]
+	local hasExchangeOpener = (policyID==GameInfo.Policies["POLICY_PATRONAGE"].ID)
+
+	if	(hasExchangeOpener) then
+		local pCity = player:GetCapitalCity();
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GRANARY"], 1)
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(GranaryOnExchangeOpener);

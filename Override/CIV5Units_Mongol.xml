@@ -101275,7 +101275,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange gives 1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +25% [ICON_GREAT_PEOPLE] Great Person Generation and all cities receive +15% [ICON_FOOD] additional Growth.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants a free Granary in the [ICON_CAPITAL] Capital. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +3 [ICON_INTERNATIONAL_TRADE_ROUTE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -102500,7 +102500,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Grand Cities[ENDCOLOR][NEWLINE]+25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities when constructing Buildings. +15% [ICON_FOOD] Growth in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE]+50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Caravansaries and they provide +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_TEXT"> 

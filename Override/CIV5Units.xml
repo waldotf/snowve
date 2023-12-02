@@ -24953,13 +24953,13 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FORTUNE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClTassType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FORTUNE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClTassType>
+			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
