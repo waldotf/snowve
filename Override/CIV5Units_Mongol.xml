@@ -131288,7 +131288,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Silk, Dyes, Perfume and Tobacco
+				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Silk, Dyes, Perfume and Tobacco
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT">
