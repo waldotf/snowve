@@ -101275,7 +101275,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants a free Granary in the [ICON_CAPITAL] Capital. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +3 [ICON_INTERNATIONAL_TRADE_ROUTE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +3 [ICON_INTERNATIONAL_TRADE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101320,7 +101320,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 5 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities and also grants 3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant further +15% [ICON_FOOD] Growth in all your cities and free Aqueducts in your first 5 cities. It also allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 5 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities and also grants 5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant further +15% [ICON_FOOD] Growth in all your cities and free Aqueducts in your first 5 cities. It also allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -101490,7 +101490,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Granaries and they provide +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -102045,7 +102045,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +3 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +3 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital. Receive a free [ICON_WORKER] Worker in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM"> 
@@ -102190,7 +102190,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]+50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR],[COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] cities receive from Internal Trade Routes. +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]+50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
