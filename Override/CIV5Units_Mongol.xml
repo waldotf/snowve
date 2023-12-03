@@ -10,8 +10,20 @@
 	
 	
 	<Language_en_US>
+		<Row Tag="TXT_KEY_GAME_OPTION_AI_XP_CAP">
+			<Text>[COLOR_CYAN]No XP from AI[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_AI_XP_CAP_HELP">
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If enabled, units will no longer be able to gain above 30 xp when in combat with major civilizations controlled by AI</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_ANTI_GUNPOWDER_NON_IMPI_DESC">
+			<Text>Anti Gunpowder (25)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_ANTI_GUNPOWDER_NON_IMPI_HELP">
+			<Text>+25% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units</Text>
+		</Row>
 		<Row Tag="TXT_KEY_ANTINAVAL_PROMO_HELI_HELP">
-			<Text>+25% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Naval[ENDCOLOR] units.</Text>
+			<Text>+25% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Naval[ENDCOLOR] units</Text>
 		</Row>
 		<Row Tag="TXT_KEY_ANTINAVAL_PROMO_HELI_1">
 			<Text>Naval Targeting I (25)</Text>
@@ -32,16 +44,16 @@
 			<Text>Transfers Movement to Civilian Units Stationed on the same tile</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR">
-			<Text>[COLOR_CYAN]Scaled Spoils of War[ENDCOLOR]</Text>
+			<Text>Scaled Spoils of War</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Instead of stealing a Technology from a successful City capture, you now instead gain a certain amount of [ICON_RESEARCH] Science towards the tech you normally would steal.[NEWLINE]This amount is based on the Era the Technology is in and is calculated using the base cost (includes game speed, but not other modifiers such as Known Tech Discounts).[NEWLINE]If the amount of [ICON_RESEARCH] Science added exceeds the base cost of the Technology, you simply gain the Technology like normal instead of [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]% amount of the Technology stolen for each era given in [ICON_RESEARCH] Science are (100% simply steals the entire tech like normal):[NEWLINE][COLOR_POSITIVE_TEXT]Ancient[ENDCOLOR] - [COLOR_POSITIVE_TEXT]Industrial[ENDCOLOR] era: 100%[NEWLINE][COLOR_POSITIVE_TEXT]Modern[ENDCOLOR] era: 90%[NEWLINE][COLOR_POSITIVE_TEXT]Atomic[ENDCOLOR] era: 60%[NEWLINE][COLOR_POSITIVE_TEXT]Information[ENDCOLOR] era: 30%</Text>
+			<Text>Instead of stealing a Technology from a successful City capture, you now instead gain a certain amount of [ICON_RESEARCH] Science towards the tech you normally would steal.[NEWLINE]This amount is based on the Era the Technology is in and is calculated using the base cost (includes game speed, but not other modifiers such as Known Tech Discounts).[NEWLINE]If the amount of [ICON_RESEARCH] Science added exceeds the base cost of the Technology, you simply gain the Technology like normal instead of [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]% amount of the Technology stolen for each era given in [ICON_RESEARCH] Science are (100% simply steals the entire tech like normal):[NEWLINE][COLOR_POSITIVE_TEXT]Ancient[ENDCOLOR] - [COLOR_POSITIVE_TEXT]Industrial[ENDCOLOR] era: 100%[NEWLINE][COLOR_POSITIVE_TEXT]Modern[ENDCOLOR] era: 90%[NEWLINE][COLOR_POSITIVE_TEXT]Atomic[ENDCOLOR] era: 60%[NEWLINE][COLOR_POSITIVE_TEXT]Information[ENDCOLOR] era: 30%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX">
-			<Text>[COLOR_CYAN]Combat Halt[ENDCOLOR]</Text>
+			<Text>[COLOR_CYAN]Turn Start Combat Limits[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Given the Turn Timer is enabled, this option will disable Players at war with other Civilizations from queueing up unit actions during turn transitions. This does not include automated units.</Text>
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Players at war with other human players are only allowed to perform one unit action during the start of a new turn.</Text>
 		</Row>
 		
 		<Row Tag="TXT_KEY_RESET_TURN_TIMER">
@@ -926,7 +938,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_DESC">			
-		<Text>Buildings unlocked by religious beliefs (with the exception of Art Houses) can only be built using [ICON_PRODUCTION] Production (cost equal to a third of the otherwise required [ICON_PEACE] Faith); these buildings provide +2 [ICON_PRODUCTION] Production.</Text>
+		<Text>Buildings unlocked by religious beliefs (with the exception of Art Houses) can only be built using [ICON_PRODUCTION] Production (cost equal to half of the otherwise required [ICON_PEACE] Faith); these buildings provide +2 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_SHORT_DESC">			
 		<Text>Ecclesiastical Architecture</Text>
@@ -2043,7 +2055,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Unique Building for Nabataea. Unlike the Caravansary that it replaces, it provides more [ICON_GOLD] Gold and +2 [ICON_FOOD] Food. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT">
-			<Text>Fresh Water Farms yield +1 [ICON_FOOD] Food at Currency rather than Civil Service.</Text>
+			<Text>Fresh Water Farms yield +1 [ICON_FOOD] Food at Mathematics rather than Civil Service.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT_SHORT">
 			<Text>Spring of Moses</Text>
@@ -2396,7 +2408,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Qasimi Raider</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_QASIMI_RAIDER_HELP">
-			<Text>Unique Unit for the U.A.E. Replaces the Privateer. In addition, this Unit has +2 [ICON_MOVES] Movement and gains +100% [ICON_GOLD] Gold when pillaging enemy trade routes and Cities.</Text>
+			<Text>Unique Unit for the U.A.E. Replaces the Privateer. In addition, this Unit has +2 [ICON_MOVES] Movement</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_QASIMI_RAIDER_STRATEGY">
 			<Text>The Qasimi Raider is an expert piracy unit, able to appear out of nowhere to seize enemy ships or plunder trade routes, and just as quickly dissapear.</Text>
@@ -5167,7 +5179,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v31.8[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Lekmod v31.10[ENDCOLOR] [ICON_WORKER] [COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR] [ICON_WORKER] </Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -12622,7 +12634,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.10[ENDCOLOR] [ICON_WORKER] [COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR] [ICON_WORKER] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15875,6 +15887,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Basilica
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_BASIL_HELP"> 
+			<Text>
+				Unique Building for Italy. Replaces the museum. In addition to the typical perks, the Basilica comes available at a different technology, provides +20% [ICON_GREAT_PEOPLE] Great Person Generation and provides +2 [ICON_GREAT_ARTIST] Great Artist points and Citizen Slots.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BAZAAR_DESC"> 
 			<Text>
 				Bazaar
@@ -16336,7 +16353,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COTHON_HELP"> 
 			<Text>
-				Replaces the Lighthouse. Provides an extra [ICON_PRODUCTION] Production and [ICON_FOOD] Food.
+				Replaces the Lighthouse. Provides an extra [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COURTHOUSE"> 
@@ -16846,7 +16863,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HACIENDA_STRATEGY"> 
 			<Text>
-				Replaces the Windmill. Additionally provides +1 [ICON_GOLD] Gold to Bonus Resources, +1 [ICON_PRODUCTION] Production to Luxury Resources, and +1 [ICON_FOOD] Food to Strategic Resources.
+				Replaces the Windmill. In addition to the typical perks, the Hacienda provides +1 [ICON_GOLD] Gold to Bonus Resources, +1 [ICON_PRODUCTION] Production to Luxury Resources, and +1 [ICON_FOOD] Food to Strategic Resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HAGIA_SOPHIA"> 
@@ -17813,7 +17830,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ARMENIA_OBSERVATORY_STRATEGY"> 
 			<Text>
-				In addition to the usual effects of the Observatory, this building provides +3 [ICON_CULTURE] Culture from Mountain tiles and Mountain Natural Wonders. It also provides a +1 [ICON_CULTURE] Culture base yield.
+				In addition to the usual effects of the Observatory, this building provides +2 [ICON_CULTURE] Culture from Mountain tiles and Mountain Natural Wonders. It also provides a +4 [ICON_CULTURE] Culture base yield.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ODEON"> 
@@ -21252,17 +21269,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_HAVANA"> 
 			<Text>
-				Havana
+				Tashkent
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_HAVANA_ADJ"> 
 			<Text>
-				Habanero
+				Tashkent
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_HAVANA_TEXT"> 
 			<Text>
-				Havana is the capital city, largest city, province, major port, and leading commercial center of Cuba.
+				Tashkent is the capital of uzbekistan
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_HEADING1_BODY"> 
@@ -27875,7 +27892,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_HAVANA"> 
 			<Text>
-				Havana
+				Nassau
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_HAVELULOTO"> 
@@ -42669,7 +42686,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_TEXT"> 
 			<Text>
-				The tipi (or teepee) is a portable, conical tent constructed of tanned hides and wooden poles traditionally associated with the migratory North American Plains Indians. The word itself comes from the Lakota for "they dwell." Often elaborately painted, tipis not only sheltered the Shoshone but served to identify the separate tribes.[NEWLINE][NEWLINE]A Tipi can only be built on Flat Plains tile (even if it has a feature) not adjacent to another Tipi.
+				The tipi (or teepee) is a portable, conical tent constructed of tanned hides and wooden poles traditionally associated with the migratory North American Plains Indians. The word itself comes from the Lakota for "they dwell." Often elaborately painted, tipis not only sheltered the Shoshone but served to identify the separate tribes.[NEWLINE][NEWLINE]A Tipi can only be built on Flat Plains tile (even if it has a feature).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TITLE1_TEXT"> 
@@ -67203,7 +67220,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.10[ENDCOLOR] [ICON_WORKER] [COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR] [ICON_WORKER] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101853,7 +101870,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v31.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v31.10[ENDCOLOR] [ICON_WORKER] [COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR] [ICON_WORKER] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113348,7 +113365,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [ICON_HAPPINESS_1] Happiness, +4 [ICON_PRODUCTION] Production, +4 [ICON_GOLD] Gold and +4 [ICON_CULTURE] Culture. Military units gain 50% more Experience from combat.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [ICON_HAPPINESS_1] Happiness, +4 [ICON_PRODUCTION] Production, +4 [ICON_GOLD] Gold and +4 [ICON_CULTURE] Culture. Non-Airplane Military units gain 50% more Experience from combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -113979,7 +113996,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills and 50% more Experience from Combat.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. All Non-Airplane units earn 50% more Experience from Combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
@@ -114154,7 +114171,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]All units earn 50% more experience during Combat. +15% attack bonus when fighting in friendly territory.
+				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]All Non-Air units earn 50% more experience during Combat. +15% attack bonus when fighting in friendly territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_TEXT"> 
@@ -134623,7 +134640,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture and +1 [ICON_FOOD]  Food from each farm.
+				+1 [ICON_FOOD] Food from non-fresh water Farms. +1 [ICON_CULTURE] Culture from Farms upon the discovery of Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS_SHORT"> 
@@ -134928,22 +134945,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA"> 
 			<Text>
-				+4 Gold [ICON_GOLD] and +2 [ICON_CULTURE] Culture for each Trade Route with a different civ or City-State, increasing by +1 Gold [ICON_GOLD] and +1 [ICON_CULTURE] each Era. Other civs gain +2 [ICON_GOLD] Gold for each Trade Route sent to Morocco.
+				+4 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture for each Trade Route with a different civ or City-State, increasing by +1 [ICON_GOLD] Gold  and +1 [ICON_CULTURE] Culture each Era. Other civs gain +2 [ICON_GOLD] Gold for each Trade Route sent to Morocco.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA_SHORT"> 
 			<Text>
 				Gateway to Africa
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
-			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Farms. +1 [ICON_CULTURE] Culture from Farms upon the discovery of Fertilizer.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
-			<Text>
-				The Great Trek
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD"> 
@@ -135468,7 +135475,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				Begin with a free Apedemak’s Bow.
+				Begin the game with a free Apedemak’s Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
@@ -135578,7 +135585,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Receive +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_CULTURE] Culture, [ICON_PEACE] Faith, and [ICON_RESEARCH] Science from every Holy Site. Receives 2 free World Congress Delegates.
+				Owned [ICON_OCCUPIED] Occupied Cities that follow your [ICON_RELIGION] Religion instantly receive a Courthouse. +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from every Great Person Tile Improvement. Receive 2 free World Congress Delegates.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
@@ -139233,7 +139240,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VIETCONG"> 
 			<Text>
-				Unique unit for Vietnam. Replaces the Infantry. Has a higher base [ICON_STRENGTH] Strength, more movement and performs a ranged attack before it performes a melee on. Also has a [ICON_STRENGTH] Combat bonus against Gunpowder Units.
+				Unique unit for Vietnam. Replaces the Infantry. Has 1 additional [ICON_MOVES] Movement and performs a ranged attack before it performes a melee one. Also has a [ICON_STRENGTH] Combat bonus against Gunpowder Units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VOORTREKKER"> 
