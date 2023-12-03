@@ -5663,7 +5663,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_LIBRARY_STRATEGY"> 
 			<Text>
-				The Great Library provides a free technology, plus +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 Great Scientist point. This Wonder can provide a big early-game tech boost at a fairly cheap production cost.
+				The Great Library provides +3 [COLOR_BLUEK][ICON_SCIENCE] Science[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] a free Library and +1 Great Scientist point. This Wonder can provide a big early-game tech boost at a fairly cheap production cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_LIGHTHOUSE"> 
@@ -6745,7 +6745,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY"> 
 			<Text>
-				The Oxford University National Wonder provides 1 free technology and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. The civilization must have a university in all cities before it can construct Oxford University.
+				The Oxford University National Wonder provides +25% [COLOR_BLUEK][ICON_SCIENCE] Science [ENDCOLOR], +3 [COLOR_BLUEK][ICON_SCIENCE] Science [ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. The civilization must have a university in all cities before it can construct Oxford University.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PAGODA"> 
@@ -136411,7 +136411,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE][COLOR_WARNING_TEXT](PL_PL text) [ENDCOLOR]1 Free Technology. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE][COLOR_WARNING_TEXT](PL_PL text) [ENDCOLOR]Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ANGKOR_WAT_HELP"> 
@@ -137856,7 +137856,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE][COLOR_WARNING_TEXT](RU_RU text) [ENDCOLOR]1 Free Technology. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE][COLOR_WARNING_TEXT](RU_RU text) [ENDCOLOR]Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ANGKOR_WAT_HELP"> 
