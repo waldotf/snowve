@@ -90822,7 +90822,7 @@ Fruitstrike
 			<Type>BUILDING_SYNAGOGUE</Type>
 			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>225</FaithCost>
 			<Happiness>1</Happiness>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
