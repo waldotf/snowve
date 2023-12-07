@@ -101942,7 +101942,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Universities, Observatories, Public Schools, Research Labs and Caravansaries. +1 [ICON_RESEARCH] Science from Trading Posts, Brazilwood Camps, and Caers.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Universities, Observatories, Public Schools, Research Labs. +1 [ICON_RESEARCH] Science from Trading Posts, Brazilwood Camps, and Caers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
