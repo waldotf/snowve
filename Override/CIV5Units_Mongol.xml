@@ -102287,7 +102287,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Settlers in the [ICON_CAPITAL] Capital. +25% [ICON_PRODUCTION] Production towards Barracks. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CULTURE] Culture and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
+				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Settlers in the [ICON_CAPITAL] Capital. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CULTURE] Culture and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
