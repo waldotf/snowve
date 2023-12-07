@@ -106932,7 +106932,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAL_INSTANTLY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Heal this Unit[ENDCOLOR] 50 HP. Doing so will [COLOR_POSITIVE_TEXT]Consume this Opportunity[ENDCOLOR] to choose a Promotion.
+				[COLOR_POSITIVE_TEXT]Heal this Unit[ENDCOLOR] 35 HP. Doing so will [COLOR_POSITIVE_TEXT]Consume this Opportunity[ENDCOLOR] to choose a Promotion. This may only be chosen once per unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_CHARGE"> 
