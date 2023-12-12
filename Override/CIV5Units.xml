@@ -184970,7 +184970,7 @@
 			<NumExtraBuilders>0</NumExtraBuilders>
 			<PlotGoldCostMod>0</PlotGoldCostMod>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier>
+			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
@@ -185292,7 +185292,7 @@
 			<NumExtraBuilders>0</NumExtraBuilders>
 			<PlotGoldCostMod>0</PlotGoldCostMod>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
+			<PlotCultureExponentModifier>-33</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>20</GarrisonedCityRangeStrikeModifier>
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
@@ -203380,7 +203380,7 @@
 		<Row> 
 			<PolicyType>POLICY_TRADITION</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>5</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 
@@ -205035,9 +205035,9 @@
 			<Yield>2</Yield> 
 		</Row>
 		<Row>
-			<PolicyType>POLICY_OLIGARCHY</PolicyType>
+			<PolicyType>POLICY_TRADITION_FINISHER</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MERCANTILISM</PolicyType>
