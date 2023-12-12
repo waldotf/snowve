@@ -212405,7 +212405,7 @@
 			<Help>TXT_KEY_TECH_IRON_WORKING_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>125</Cost> 
+			<Cost>175</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_CLASSICAL</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
