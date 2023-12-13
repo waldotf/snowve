@@ -128740,7 +128740,7 @@
 			<Type>GAMEOPTION_NO_LEAGUES</Type> 
 			<Description>TXT_KEY_GAME_OPTION_NO_LEAGUES</Description> 
 			<Help>TXT_KEY_GAME_OPTION_NO_LEAGUES_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>false</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -187863,7 +187863,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod> 
 			<NumExtraBuilders>0</NumExtraBuilders> 
-			<PlotGoldCostMod>0</PlotGoldCostMod> 
+			<PlotGoldCostMod>-50</PlotGoldCostMod> 
 			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
@@ -188323,7 +188323,7 @@
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
-			<UnhappinessMod>0</UnhappinessMod> 
+			<UnhappinessMod>-20</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod> 
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod> 
@@ -188342,7 +188342,7 @@
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit> 
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit> 
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute> 
-			<HappinessPerXPopulation>6</HappinessPerXPopulation> 
+			<HappinessPerXPopulation>0</HappinessPerXPopulation> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod> 
 			<NumExtraBuilders>0</NumExtraBuilders> 
@@ -188400,7 +188400,7 @@
 			<CommonFoeTourismModifier>0</CommonFoeTourismModifier> 
 			<LessHappyTourismModifier>0</LessHappyTourismModifier> 
 			<SharedIdeologyTourismModifier>0</SharedIdeologyTourismModifier> 
-			<LandTradeRouteGoldChange>200</LandTradeRouteGoldChange> 
+			<LandTradeRouteGoldChange>0</LandTradeRouteGoldChange> 
 			<SeaTradeRouteGoldChange>0</SeaTradeRouteGoldChange> 
 			<SharedIdeologyTradeGoldChange>0</SharedIdeologyTradeGoldChange> 
 			<RiggingElectionModifier>0</RiggingElectionModifier> 
@@ -188437,7 +188437,7 @@
 			<CityStateBonusModifier>0</CityStateBonusModifier> 
 			<NumCitiesFreeAestheticsSchools>0</NumCitiesFreeAestheticsSchools> 
 			<TourismPerWonder>0</TourismPerWonder> 
-			<InternalTradeRouteGoldChange>200</InternalTradeRouteGoldChange> 
+			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
 		</Row>
 		<Row> 
@@ -188722,7 +188722,7 @@
 			<CommonFoeTourismModifier>0</CommonFoeTourismModifier> 
 			<LessHappyTourismModifier>0</LessHappyTourismModifier> 
 			<SharedIdeologyTourismModifier>0</SharedIdeologyTourismModifier> 
-			<LandTradeRouteGoldChange>0</LandTradeRouteGoldChange> 
+			<LandTradeRouteGoldChange>200</LandTradeRouteGoldChange> 
 			<SeaTradeRouteGoldChange>0</SeaTradeRouteGoldChange> 
 			<SharedIdeologyTradeGoldChange>0</SharedIdeologyTradeGoldChange> 
 			<RiggingElectionModifier>0</RiggingElectionModifier> 
@@ -188759,7 +188759,7 @@
 			<CityStateBonusModifier>0</CityStateBonusModifier> 
 			<NumCitiesFreeAestheticsSchools>0</NumCitiesFreeAestheticsSchools> 
 			<TourismPerWonder>0</TourismPerWonder> 
-			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
+			<InternalTradeRouteGoldChange>200</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
 		</Row>
 		<Row> 
@@ -202188,7 +202188,7 @@
 			<CultureChange>1</CultureChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PATRONAGE</PolicyType> 
+			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType> 
 			<CultureChange>1</CultureChange> 
 		</Row>
@@ -202909,6 +202909,11 @@
 			<ProductionModifier>50</ProductionModifier> 
 		</Row>
 		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<ProductionModifier>25</ProductionModifier>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
 			<ProductionModifier>50</ProductionModifier>
@@ -203220,6 +203225,12 @@
 			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -203381,6 +203392,11 @@
 			<PolicyType>POLICY_TRADITION</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>3</Yield>
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PATRONAGE</PolicyType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 

@@ -101307,7 +101307,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +3 [ICON_INTERNATIONAL_TRADE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital and reduces [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] cost for tile purchasing by 50%. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +3 [ICON_INTERNATIONAL_TRADE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101522,7 +101522,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Granaries and they provide +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Granaries and they provide +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -102222,7 +102222,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]+50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]+50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
@@ -102287,7 +102287,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Settlers in the [ICON_CAPITAL] Capital. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CULTURE] Culture and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
+				[COLOR_POSITIVE_TEXT]Forward Settlements[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Barracks, +25% [ICON_PRODUCTION] Production towards Settlers in the [ICON_CAPITAL] Capital. Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CULTURE] Culture and cost no maintenance.[NEWLINE][NEWLINE]Provides 2 free Scouts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102777,7 +102777,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE]+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all foreign and internal trade routes. Additional [ICON_HAPPINESS_1] Happiness for every 6 [ICON_CITIZEN] Population.
+				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE]-20% [ICON_HAPPINESS_4] Unhappiness from Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_TEXT"> 
