@@ -42528,129 +42528,14 @@
 			<Help>TXT_KEY_BUILDING_SYNAGOGUE_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>6</MutuallyExclusiveGroup>
-			<TeamShare>false</TeamShare>
-			<Water>false</Water>
-			<River>false</River>
-			<FreshWater>false</FreshWater>
-			<Mountain>false</Mountain>
-			<NearbyMountainRequired>false</NearbyMountainRequired>
-			<Hill>false</Hill>
-			<Flat>false</Flat>
-			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
-			<BorderObstacle>false</BorderObstacle>
-			<PlayerBorderObstacle>false</PlayerBorderObstacle>
-			<Capital>false</Capital>
-			<GoldenAge>false</GoldenAge>
-			<MapCentering>false</MapCentering>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>false</NukeImmune>
-			<AllowsWaterRoutes>false</AllowsWaterRoutes>
-			<ExtraLuxuries>false</ExtraLuxuries>
-			<DiplomaticVoting>false</DiplomaticVoting>
-			<AffectSpiesNow>false</AffectSpiesNow>
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
 			<Cost>-1</Cost>
 			<FaithCost>150</FaithCost>
-			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
-			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>false</HolyCity>
-			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>0</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
-			<CitiesPrereq>0</CitiesPrereq>
-			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>0</CultureRateModifier>
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>0</GreatPersonExpendGold>
-			<GoldenAgeModifier>0</GoldenAgeModifier>
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
-			<GlobalExperience>0</GlobalExperience>
-			<FoodKept>0</FoodKept>
-			<Airlift>false</Airlift>
-			<AirModifier>0</AirModifier>
-			<NukeModifier>0</NukeModifier>
-			<NukeExplosionRand>0</NukeExplosionRand>
-			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
-			<UnmoddedHappiness>0</UnmoddedHappiness>
-			<UnhappinessModifier>0</UnhappinessModifier>
-			<HappinessPerXPolicies>0</HappinessPerXPolicies>
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
-			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<MilitaryProductionModifier>0</MilitaryProductionModifier>
-			<SpaceProductionModifier>0</SpaceProductionModifier>
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
 			<BuildingProductionModifier>25</BuildingProductionModifier>
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
-			<CapturePlunderModifier>0</CapturePlunderModifier>
-			<PolicyCostModifier>0</PolicyCostModifier>
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
-			<PlotBuyCostModifier>0</PlotBuyCostModifier>
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
-			<GlobalPopulationChange>0</GlobalPopulationChange>
-			<TechShare>0</TechShare>
-			<FreeTechs>0</FreeTechs>
-			<FreePolicies>0</FreePolicies>
-			<FreeGreatPeople>0</FreeGreatPeople>
-			<MedianTechPercentChange>0</MedianTechPercentChange>
-			<Gold>0</Gold>
-			<AllowsRangeStrike>false</AllowsRangeStrike>
-			<Espionage>false</Espionage>
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>0</Defense>
-			<ExtraCityHitPoints>0</ExtraCityHitPoints>
-			<GlobalDefenseMod>0</GlobalDefenseMod>
-			<MinorFriendshipChange>0</MinorFriendshipChange>
-			<VictoryPoints>0</VictoryPoints>
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>0</ReligiousPressureModifier>
-			<EspionageModifier>0</EspionageModifier>
-			<GlobalEspionageModifier>0</GlobalEspionageModifier>
-			<ExtraSpies>0</ExtraSpies>
-			<SpyRankChange>0</SpyRankChange>
-			<InstantSpyRankChange>0</InstantSpyRankChange>
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>0</NumTradeRouteBonus>
-			<LandmarksTourismPercent>0</LandmarksTourismPercent>
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
 			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<GreatWorkCount>0</GreatWorkCount>
-			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<ExtraLeagueVotes>0</ExtraLeagueVotes>
-			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
-			<SpecialistCount>0</SpecialistCount>
-			<CityWall>false</CityWall>
-			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>61</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
-			<ArtInfoEraVariation>false</ArtInfoEraVariation>
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-			<MountainScienceYield>0</MountainScienceYield>
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
-			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
 		<Row> 
 			<ID>254</ID> 
@@ -42723,23 +42608,8 @@
 			<ArtDefineTag>TEMPLE</ArtDefineTag> 
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra> 
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech> 
-			<PolicyBranchType></PolicyBranchType>
-			<SpecialistType></SpecialistType>
-			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
-			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<ExtraLeagueVotes>0</ExtraLeagueVotes>
-			<CityWall>0</CityWall>
-			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>3</PortraitIndex>
-			<WonderSplashImage></WonderSplashImage>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<WonderSplashAudio></WonderSplashAudio>
 			<IconAtlas>CB_AGUINALDOPH_ATLAS2</IconAtlas>
-			<ArtInfoCulturalVariation>0</ArtInfoCulturalVariation>
-			<ArtInfoEraVariation>0</ArtInfoEraVariation>
-			<ArtInfoRandomVariation>0</ArtInfoRandomVariation>
 		</Row>
 		<Row> 
 			<ID>258</ID> 
@@ -43617,19 +43487,19 @@
 		<Column name="Time" type="integer"  />
 		<Column name="Cost" type="integer"  default="0"/>
 		<Column name="CostIncreasePerImprovement" type="integer"  default="0"/>
-		<Column name="Kill" type="boolean"  default="0"/>
-		<Column name="Repair" type="boolean"  default="0"/>
-		<Column name="RemoveRoute" type="boolean"  default="0"/>
-		<Column name="Water" type="boolean"  default="0"/>
-		<Column name="CanBeEmbarked" type="boolean"  default="0"/>
+		<Column name="Kill" type="boolean"  default="false"/>
+		<Column name="Repair" type="boolean"  default="false"/>
+		<Column name="RemoveRoute" type="boolean"  default="false"/>
+		<Column name="Water" type="boolean"  default="false"/>
+		<Column name="CanBeEmbarked" type="boolean"  default="false"/>
 		<Column name="PrereqTech" type="text"  default="NULL"/>
 		<Column name="ImprovementType" type="text"  default="NULL"/>
 		<Column name="RouteType" type="text"  default="NULL"/>
 		<Column name="EntityEvent" type="text"  default="NULL"/>
 		<Column name="IconIndex" type="integer"  default="-1"/>
 		<Column name="IconAtlas" type="text"  default="NULL"/>
-		<Column name="ShowInPedia" type="boolean"  default="1"/>
-		<Column name="ShowInTechTree" type="boolean"  default="1"/>
+		<Column name="ShowInPedia" type="boolean"  default="true"/>
+		<Column name="ShowInTechTree" type="boolean"  default="true"/>
 	</Table> 
 	<Builds>
 		<Delete />
@@ -43640,23 +43510,15 @@
 			<Description>TXT_KEY_BUILD_ROAD</Description> 
 			<Help>TXT_KEY_BUILD_ROAD_HELP</Help> 
 			<Recommendation>TXT_KEY_BUILD_ROAD_REC</Recommendation> 
-			<HotKey>KB_R</HotKey> 
-			
+			<HotKey>KB_R</HotKey> 	
 			<OrderPriority>95</OrderPriority> 
 			<CtrlDownAlt>true</CtrlDownAlt> 
 			<Time>400</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_THE_WHEEL</PrereqTech> 
 			<RouteType>ROUTE_ROAD</RouteType> 
 			<EntityEvent>ENTITY_EVENT_SHOVEL</EntityEvent> 
 			<IconIndex>24</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>1</ID> 
@@ -43669,18 +43531,11 @@
 			<OrderPriority>95</OrderPriority> 
 			<AltDown>true</AltDown> 
 			<Time>400</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_RAILROAD</PrereqTech> 
 			<RouteType>ROUTE_RAILROAD</RouteType> 
 			<EntityEvent>ENTITY_EVENT_RAILROAD</EntityEvent> 
 			<IconIndex>25</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>2</ID> 
@@ -43690,18 +43545,11 @@
 			
 			<OrderPriority>97</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_AGRICULTURE</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent> 
 			<IconIndex>21</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>3</ID> 
@@ -43711,18 +43559,11 @@
 			
 			<OrderPriority>96</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_MINING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>22</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>4</ID> 
@@ -43732,18 +43573,11 @@
 			
 			<OrderPriority>95</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>41</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>5</ID> 
@@ -43754,18 +43588,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>28</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>6</ID> 
@@ -43775,18 +43602,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>800</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_ANIMAL_HUSBANDRY</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>29</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>7</ID> 
@@ -43796,18 +43616,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_TRAPPING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>32</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>8</ID> 
@@ -43817,18 +43630,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>600</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CALENDAR</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent> 
 			<IconIndex>27</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>9</ID> 
@@ -43838,18 +43644,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>800</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_MASONRY</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>26</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>10</ID> 
@@ -43859,18 +43658,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>900</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_SCIENTIFIC_THEORY</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_WELL</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>33</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>11</ID> 
@@ -43880,19 +43672,13 @@
 			<HotKey>KB_O</HotKey> 
 			
 			<OrderPriority>98</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_REFRIGERATION</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_OFFSHORE_PLATFORM</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>34</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>12</ID> 
@@ -43902,19 +43688,13 @@
 			<HotKey>KB_F</HotKey> 
 			<HotKeyPriority>1</HotKeyPriority> 
 			<OrderPriority>98</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_SAILING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>35</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>13</ID> 
@@ -43927,18 +43707,11 @@
 			<OrderPriority>1</OrderPriority> 
 			<CtrlDown>true</CtrlDown> 
 			<Time>800</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_FORT</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>30</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>14</ID> 
@@ -43950,17 +43723,10 @@
 			
 			<OrderPriority>50</OrderPriority> 
 			<AltDown>true</AltDown> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
 			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent> 
 			<IconIndex>31</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>15</ID> 
@@ -43972,17 +43738,10 @@
 			
 			<OrderPriority>50</OrderPriority> 
 			<AltDown>true</AltDown> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_MINING</PrereqTech> 
 			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent> 
 			<IconIndex>31</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>16</ID> 
@@ -43994,17 +43753,10 @@
 			
 			<OrderPriority>50</OrderPriority> 
 			<AltDown>true</AltDown> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_MASONRY</PrereqTech> 
 			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent> 
 			<IconIndex>38</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>17</ID> 
@@ -44015,16 +43767,9 @@
 			<HotKey>KB_S</HotKey> 
 			<HotKeyPriority>1</HotKeyPriority> 
 			<OrderPriority>99</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent> 
 			<IconIndex>59</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>18</ID> 
@@ -44037,16 +43782,10 @@
 			<OrderPriority>99</OrderPriority> 
 			<CtrlDown>true</CtrlDown> 
 			<Time>300</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
 			<Repair>true</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>36</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>19</ID> 
@@ -44059,16 +43798,10 @@
 			<AltDown>true</AltDown> 
 			<CtrlDown>true</CtrlDown> 
 			<Time>200</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
 			<RemoveRoute>true</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>42</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>20</ID> 
@@ -44078,17 +43811,11 @@
 			<HotKey>KB_L</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>54</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>21</ID> 
@@ -44098,17 +43825,11 @@
 			<HotKey>KB_A</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>23</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>22</ID> 
@@ -44118,17 +43839,11 @@
 			<HotKey>KB_H</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>57</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>23</ID> 
@@ -44138,17 +43853,11 @@
 			<HotKey>KB_M</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>56</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>24</ID> 
@@ -44160,17 +43869,11 @@
 			
 			<OrderPriority>96</OrderPriority> 
 			<CtrlDown>true</CtrlDown> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>51</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>25</ID> 
@@ -44181,18 +43884,11 @@
 			
 			<OrderPriority>97</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>UNIT_ACTION_DLC02_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>26</ID> 
@@ -44204,18 +43900,11 @@
 			
 			<OrderPriority>97</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>UNIT_ACTION_DLC03_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>27</ID> 
@@ -44225,17 +43914,11 @@
 			<HotKey>KB_L</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>1</IconIndex> 
 			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>28</ID> 
@@ -44246,18 +43929,11 @@
 			
 			<OrderPriority>97</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_POLDER</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>29</ID> 
@@ -44270,18 +43946,11 @@
 			<OrderPriority>96</OrderPriority> 
 			<CtrlDown>true</CtrlDown> 
 			<Time>600</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_ARCHAEOLOGICAL_DIG</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_ARCHAEOLOGY</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>30</ID> 
@@ -44293,18 +43962,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>1</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_EXP2</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>31</ID> 
@@ -44316,18 +43978,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_EXP2</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>32</ID> 
@@ -44339,18 +43994,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>2</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_EXP2</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>33</ID> 
@@ -44362,18 +44010,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>3</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_EXP2</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>34</ID> 
@@ -44382,12 +44023,7 @@
 			<HotKey>KB_F</HotKey> 
 			<HotKeyPriority>1</HotKeyPriority> 
 			<OrderPriority>98</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_SAILING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
@@ -44406,18 +44042,11 @@
 			
 			<OrderPriority>1</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>UNIT_ACTION_DLC04_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>36</ID> 
@@ -44429,18 +44058,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_TRAPPING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>2</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_DLC_07</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>37</ID> 
@@ -44450,17 +44072,11 @@
 			<HotKey>KB_S</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>54</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>39</ID> 
@@ -44471,18 +44087,11 @@
 			
 			<OrderPriority>97</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_SAILING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>4</IconIndex> 
 			<IconAtlas>BRUNE_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>40</ID> 
@@ -44492,18 +44101,11 @@
 			
 			<OrderPriority>98</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_MINING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_GOTH</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>36</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>41</ID> 
@@ -44513,18 +44115,11 @@
 			
 			<OrderPriority>96</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CALENDAR</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS_ARCHAEOLOGY</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row> 
 			<ID>42</ID> 
@@ -44535,18 +44130,13 @@
 			<HotKey>KB_Z</HotKey> 
 			<HotKeyPriority>1</HotKeyPriority> 
 			<OrderPriority>98</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_PONTOON_BRIDGE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>0</IconIndex> 
 			<IconAtlas>CIVIL_WAR_UNIT_ACTION_ICON_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
 			<ShowInTechTree>false</ShowInTechTree> 
 		</Row>
 		<Row> 
@@ -44557,18 +44147,12 @@
 			<HotKey>KB_M</HotKey> 
 			
 			<OrderPriority>96</OrderPriority> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
 			<Water>true</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>56</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 		<Row>
 			<ID>44</ID> 
@@ -44594,18 +44178,11 @@
 			
 			<OrderPriority>97</OrderPriority> 
 			<Time>700</Time> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>false</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
 			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
 			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType> 
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>4</IconIndex> 
 			<IconAtlas>MC_SCOTLAND_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
 	</Builds> 
 
@@ -64181,8 +63758,8 @@
 		<Column name="Civilopedia" type="text"  default="NULL"/>
 		<Column name="CivilopediaTag" type="text"  />
 		<Column name="Strategy" type="text"  />
-		<Column name="Playable" type="boolean"  default="1"/>
-		<Column name="AIPlayable" type="boolean"  default="1"/>
+		<Column name="Playable" type="boolean"  default="true"/>
+		<Column name="AIPlayable" type="boolean"  default="true"/>
 		<Column name="ShortDescription" type="text"  default="NULL"/>
 		<Column name="Adjective" type="text"  default="NULL"/>
 		<Column name="DefaultPlayerColor" type="text"  default="NULL"/>
@@ -64209,8 +63786,6 @@
 			<Type>CIVILIZATION_AMERICA</Type> 
 			<Description>TXT_KEY_CIV_AMERICA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_UNITEDSTATES</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_AMERICA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_AMERICA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_AMERICA</DefaultPlayerColor> 
@@ -64231,8 +63806,6 @@
 			<Type>CIVILIZATION_ARABIA</Type> 
 			<Description>TXT_KEY_CIV_ARABIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ARABIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ARABIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ARABIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ARABIA</DefaultPlayerColor> 
@@ -64253,8 +63826,6 @@
 			<Type>CIVILIZATION_AZTEC</Type> 
 			<Description>TXT_KEY_CIV_AZTEC_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_AZTECS</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_AZTEC_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_AZTEC_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_AZTEC</DefaultPlayerColor> 
@@ -64275,8 +63846,6 @@
 			<Type>CIVILIZATION_CHINA</Type> 
 			<Description>TXT_KEY_CIV_CHINA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_CHINA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_CHINA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_CHINA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_CHINA</DefaultPlayerColor> 
@@ -64297,8 +63866,6 @@
 			<Type>CIVILIZATION_EGYPT</Type> 
 			<Description>TXT_KEY_CIV_EGYPT_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_EGYPT</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_EGYPT_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_EGYPT_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_EGYPT</DefaultPlayerColor> 
@@ -64319,8 +63886,6 @@
 			<Type>CIVILIZATION_ENGLAND</Type> 
 			<Description>TXT_KEY_CIV_ENGLAND_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ENGLAND</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ENGLAND_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ENGLAND_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ENGLAND</DefaultPlayerColor> 
@@ -64341,8 +63906,6 @@
 			<Type>CIVILIZATION_FRANCE</Type> 
 			<Description>TXT_KEY_CIV_FRANCE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_FRANCE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_FRANCE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_FRANCE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_FRANCE</DefaultPlayerColor> 
@@ -64363,8 +63926,6 @@
 			<Type>CIVILIZATION_GERMANY</Type> 
 			<Description>TXT_KEY_CIV_GERMANY_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_GERMANY</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_GERMANY_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_GERMANY_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_GERMANY</DefaultPlayerColor> 
@@ -64385,8 +63946,6 @@
 			<Type>CIVILIZATION_GREECE</Type> 
 			<Description>TXT_KEY_CIV_GREECE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_GREECE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_GREECE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_GREECE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_GREECE</DefaultPlayerColor> 
@@ -64407,8 +63966,6 @@
 			<Type>CIVILIZATION_INDIA</Type> 
 			<Description>TXT_KEY_CIV_INDIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_INDIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_INDIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_INDIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_INDIA</DefaultPlayerColor> 
@@ -64429,8 +63986,6 @@
 			<Type>CIVILIZATION_IROQUOIS</Type> 
 			<Description>TXT_KEY_CIV_IROQUOIS_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_IROQUOIS</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_IROQUOIS_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_IROQUOIS_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_IROQUOIS</DefaultPlayerColor> 
@@ -64451,8 +64006,6 @@
 			<Type>CIVILIZATION_JAPAN</Type> 
 			<Description>TXT_KEY_CIV_JAPAN_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_JAPAN</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_JAPAN_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_JAPAN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_JAPAN</DefaultPlayerColor> 
@@ -64473,8 +64026,6 @@
 			<Type>CIVILIZATION_OTTOMAN</Type> 
 			<Description>TXT_KEY_CIV_OTTOMAN_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_OTTOMAN</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_OTTOMAN_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_OTTOMAN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_OTTOMAN</DefaultPlayerColor> 
@@ -64495,8 +64046,6 @@
 			<Type>CIVILIZATION_PERSIA</Type> 
 			<Description>TXT_KEY_CIV_PERSIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_PERSIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_PERSIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_PERSIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_PERSIA</DefaultPlayerColor> 
@@ -64517,8 +64066,6 @@
 			<Type>CIVILIZATION_ROME</Type> 
 			<Description>TXT_KEY_CIV_ROME_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ROME</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ROME_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ROME_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ROME</DefaultPlayerColor> 
@@ -64539,8 +64086,6 @@
 			<Type>CIVILIZATION_RUSSIA</Type> 
 			<Description>TXT_KEY_CIV_RUSSIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_RUSSIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_RUSSIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_RUSSIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_RUSSIA</DefaultPlayerColor> 
@@ -64561,8 +64106,6 @@
 			<Type>CIVILIZATION_SIAM</Type> 
 			<Description>TXT_KEY_CIV_SIAM_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SIAM</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SIAM_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SIAM_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SIAM</DefaultPlayerColor> 
@@ -64583,8 +64126,6 @@
 			<Type>CIVILIZATION_SONGHAI</Type> 
 			<Description>TXT_KEY_CIV_SONGHAI_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SONGHAI</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SONGHAI_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SONGHAI_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SONGHAI</DefaultPlayerColor> 
@@ -64635,8 +64176,6 @@
 			<Type>CIVILIZATION_MONGOL</Type> 
 			<Description>TXT_KEY_CIV_MONGOL_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MONGOLIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_MONGOL_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_MONGOL_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MONGOL</DefaultPlayerColor> 
@@ -64658,8 +64197,6 @@
 			<Type>CIVILIZATION_INCA</Type> 
 			<Description>TXT_KEY_CIV_INCA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_INCA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_INCA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_INCA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_INCA</DefaultPlayerColor> 
@@ -64681,8 +64218,6 @@
 			<Type>CIVILIZATION_SPAIN</Type> 
 			<Description>TXT_KEY_CIV_SPAIN_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SPAIN</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SPAIN_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SPAIN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SPAIN</DefaultPlayerColor> 
@@ -64704,8 +64239,6 @@
 			<Type>CIVILIZATION_POLYNESIA</Type> 
 			<Description>TXT_KEY_CIV_POLYNESIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_POLYNESIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_POLYNESIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_POLYNESIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_POLYNESIA</DefaultPlayerColor> 
@@ -64728,8 +64261,6 @@
 			<Type>CIVILIZATION_DENMARK</Type> 
 			<Description>TXT_KEY_CIV_DENMARK_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_DENMARK</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_DENMARK_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_DENMARK_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_DENMARK</DefaultPlayerColor> 
@@ -64751,8 +64282,6 @@
 			<Type>CIVILIZATION_KOREA</Type> 
 			<Description>TXT_KEY_CIV_KOREA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_KOREA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_KOREA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_KOREA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_KOREA</DefaultPlayerColor> 
@@ -64774,8 +64303,6 @@
 			<Type>CIVILIZATION_BABYLON</Type> 
 			<Description>TXT_KEY_CIV_BABYLON_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_BABYLON</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BABYLON_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BABYLON_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_BABYLON</DefaultPlayerColor> 
@@ -64797,8 +64324,6 @@
 			<Type>CIVILIZATION_AUSTRIA</Type> 
 			<Description>TXT_KEY_CIV_AUSTRIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_AUSTRIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_AUSTRIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_AUSTRIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_AUSTRIA</DefaultPlayerColor> 
@@ -64820,8 +64345,6 @@
 			<Type>CIVILIZATION_BYZANTIUM</Type> 
 			<Description>TXT_KEY_CIV_BYZANTIUM_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_BYZANTIUM</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BYZANTIUM_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BYZANTIUM_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_BYZANTIUM</DefaultPlayerColor> 
@@ -64843,8 +64366,6 @@
 			<Type>CIVILIZATION_CARTHAGE</Type> 
 			<Description>TXT_KEY_CIV_CARTHAGE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_CARTHAGE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_CARTHAGE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_CARTHAGE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_CARTHAGE</DefaultPlayerColor> 
@@ -64866,8 +64387,6 @@
 			<Type>CIVILIZATION_CELTS</Type> 
 			<Description>TXT_KEY_CIV_CELTS_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_CELTS</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_CELTS_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_CELTS_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_CELTS</DefaultPlayerColor> 
@@ -64889,8 +64408,6 @@
 			<Type>CIVILIZATION_ETHIOPIA</Type> 
 			<Description>TXT_KEY_CIV_ETHIOPIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ETHIOPIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ETHIOPIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ETHIOPIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ETHIOPIA</DefaultPlayerColor> 
@@ -64912,8 +64429,6 @@
 			<Type>CIVILIZATION_HUNS</Type> 
 			<Description>TXT_KEY_CIV_HUNS_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_HUNS</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_HUNS_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_HUNS_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_HUNS</DefaultPlayerColor> 
@@ -64935,8 +64450,6 @@
 			<Type>CIVILIZATION_MAYA</Type> 
 			<Description>TXT_KEY_CIV_MAYA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MAYA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_MAYA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_MAYA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MAYA</DefaultPlayerColor> 
@@ -64958,8 +64471,6 @@
 			<Type>CIVILIZATION_NETHERLANDS</Type> 
 			<Description>TXT_KEY_CIV_NETHERLANDS_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_NETHERLANDS</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_NETHERLANDS_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_NETHERLANDS_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_NETHERLANDS</DefaultPlayerColor> 
@@ -64981,8 +64492,6 @@
 			<Type>CIVILIZATION_SWEDEN</Type> 
 			<Description>TXT_KEY_CIV_SWEDEN_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SWEDEN</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SWEDEN_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SWEDEN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SWEDEN</DefaultPlayerColor> 
@@ -65004,8 +64513,6 @@
 			<Type>CIVILIZATION_ASSYRIA</Type> 
 			<Description>TXT_KEY_CIV_ASSYRIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ASSYRIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ASSYRIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ASSYRIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ASSYRIA</DefaultPlayerColor> 
@@ -65027,8 +64534,6 @@
 			<Type>CIVILIZATION_BRAZIL</Type> 
 			<Description>TXT_KEY_CIV_BRAZIL_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_BRAZIL</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BRAZIL_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BRAZIL_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_BRAZIL</DefaultPlayerColor> 
@@ -65050,8 +64555,6 @@
 			<Type>CIVILIZATION_INDONESIA</Type> 
 			<Description>TXT_KEY_CIV_INDONESIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_INDONESIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_INDONESIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_INDONESIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_INDONESIA</DefaultPlayerColor> 
@@ -65073,8 +64576,6 @@
 			<Type>CIVILIZATION_MOROCCO</Type> 
 			<Description>TXT_KEY_CIV_MOROCCO_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MOROCCO</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_MOROCCO_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_MOROCCO_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MOROCCO</DefaultPlayerColor> 
@@ -65096,8 +64597,6 @@
 			<Type>CIVILIZATION_POLAND</Type> 
 			<Description>TXT_KEY_CIV_POLAND_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_POLAND</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_POLAND_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_POLAND_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_POLAND</DefaultPlayerColor> 
@@ -65119,8 +64618,6 @@
 			<Type>CIVILIZATION_PORTUGALE</Type> 
 			<Description>TXT_KEY_CIV_PORTUGAL_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_PORTUGAL</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_PORTUGAL_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_PORTUGAL_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_PORTUGAL</DefaultPlayerColor> 
@@ -65142,8 +64639,6 @@
 			<Type>CIVILIZATION_SHOSHONE</Type> 
 			<Description>TXT_KEY_CIV_SHOSHONE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SHOSHONE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SHOSHONE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SHOSHONE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SHOSHONE</DefaultPlayerColor> 
@@ -65188,8 +64683,6 @@
 			<Type>CIVILIZATION_ZULU</Type> 
 			<Description>TXT_KEY_CIV_ZULU_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ZULU</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ZULU_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ZULU_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ZULU</DefaultPlayerColor> 
@@ -65211,8 +64704,6 @@
 			<Type>CIVILIZATION_AYYUBID</Type> 
 			<Description>TXT_KEY_MEDIEVAL_SCENARIO_CIV_SONGHAI_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_MEDIEVAL_SCENARIO_CIV_SONGHAI</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_AYYUBID_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_MEDIEVAL_SCENARIO_CIV_SONGHAI_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_AYYUBID</DefaultPlayerColor> 
@@ -65234,8 +64725,6 @@
 			<Type>CIVILIZATION_BELGIUM</Type> 
 			<Description>TXT_KEY_CIV_BELGIUM_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_SCRAMBLE_AFRICA_CIV_BELGIUM</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BELGIUM_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BELGIUM_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_BELGIUM</DefaultPlayerColor> 
@@ -65257,8 +64746,6 @@
 			<Type>CIVILIZATION_LEKBOERS</Type> 
 			<Description>TXT_KEY_CIV_LEKBOERS_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_SCRAMBLE_AFRICA_CIV_BOERS</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_LEKBOERS_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_LEKBOERS_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_LEKBOERS</DefaultPlayerColor> 
@@ -65280,8 +64767,6 @@
 			<Type>CIVILIZATION_BULGARIA</Type> 
 			<Description>TXT_KEY_CIV_BULGARIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_UNITEDSTATES</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BULGARIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BULGARIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SAXON</DefaultPlayerColor> 
@@ -65302,8 +64787,6 @@
 			<Type>CIVILIZATION_ITALY</Type> 
 			<Description>TXT_KEY_CIV_ITALY_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_FRANCE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ITALY_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ITALY_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ITALY</DefaultPlayerColor> 
@@ -65325,8 +64808,6 @@
 			<Type>CIVILIZATION_ARMENIA</Type> 
 			<Description>TXT_KEY_CIV_ARMENIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_GREECE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ARMENIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ARMENIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_ARMENIA</DefaultPlayerColor> 
@@ -65348,8 +64829,6 @@
 			<Type>CIVILIZATION_TIMUR</Type> 
 			<Description>TXT_KEY_CIV_TIMUR_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MOROCCO</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_TIMUR_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_TIMUR_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_TIMUR</DefaultPlayerColor> 
@@ -65371,8 +64850,6 @@
 			<Type>CIVILIZATION_NORM</Type> 
 			<Description>TXT_KEY_1066_SCENARIO_CIV_FRANCE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_1066_SCENARIO_CIV_NORMANDY</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_1066_SCENARIO_CIV_FRANCE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_1066_SCENARIO_CIV_FRANCE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_NORM</DefaultPlayerColor> 
@@ -65394,8 +64871,6 @@
 			<Type>CIVILIZATION_SIOUX</Type> 
 			<Description>TXT_KEY_CIV_SIOUX_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SHOSHONE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SIOUX_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SIOUX_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SIOUX</DefaultPlayerColor> 
@@ -65416,8 +64891,6 @@
 			<Type>CIVILIZATION_SUMER</Type> 
 			<Description>TXT_KEY_CIV_SUMER_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_WONDER_SCENARIO_CIV_SUMERIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_SUMER_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_SUMER_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_SUMER</DefaultPlayerColor> 
@@ -65439,8 +64912,6 @@
 			<Type>CIVILIZATION_VIET</Type> 
 			<Description>TXT_KEY_CIV_VIET_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_CHINA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_VIET_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_VIET_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_VIET</DefaultPlayerColor> 
@@ -65463,8 +64934,6 @@
 			<Description>TXT_KEY_CIV_HITTITE_DESC</Description> 
 			<Civilopedia>TXT_KEY_WONDER_SCENARIO_CIV_HITTITES_PEDIA</Civilopedia> 
 			<CivilopediaTag>TXT_KEY_CIV5_HITTITES</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_HITTITE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_WONDER_SCENARIO_CIV_OTTOMAN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_HITTITE</DefaultPlayerColor> 
@@ -65485,8 +64954,6 @@
 			<Type>CIVILIZATION_LITHUANIA</Type> 
 			<Description>TXT_KEY_CIV_LITHUANIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_POLAND</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_LITHUANIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_LITHUANIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_LITHUANIA</DefaultPlayerColor> 
@@ -65508,8 +64975,6 @@
 			<Type>CIVILIZATION_KHMER</Type> 
 			<Description>TXT_KEY_CIV_KHMER_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SIAM</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_KHMER_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_KHMER_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_KHMER</DefaultPlayerColor> 
@@ -65531,8 +64996,6 @@
 			<Type>CIVILIZATION_VENEZ</Type> 
 			<Description>TXT_KEY_CIV_VENICE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_VENICE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_VENICE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_VENICE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_VENICE</DefaultPlayerColor> 
@@ -65554,8 +65017,6 @@
 			<Type>CIVILIZATION_BRUNE</Type> 
 			<Description>TXT_KEY_CIV_BRUNE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MEXICO</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BRUNE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BRUNE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_CL_MALAYSIA</DefaultPlayerColor> 
@@ -65577,8 +65038,6 @@
 			<Type>CIVILIZATION_FRANKS</Type> 
 			<Description>TXT_KEY_CIV_FRANKS_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_FOR_SCENARIO_CIV_FRANCE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_FRANKS_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_FRANKS_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_FRANK</DefaultPlayerColor> 
@@ -65600,8 +65059,6 @@
 			<Type>CIVILIZATION_AUSTRALIA</Type> 
 			<Description>TXT_KEY_CIV_AUSTRALIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_UNITEDSTATES</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_AUSTRALIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_AUSTRALIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_AUSTRALIA</DefaultPlayerColor> 
@@ -65622,8 +65079,6 @@
 			<Type>CIVILIZATION_HUNGARY</Type> 
 			<Description>TXT_KEY_CIV_HUNGARY_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_POLAND</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_HUNGARY_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_HUNGARY_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_HUNGARY</DefaultPlayerColor> 
@@ -65645,8 +65100,6 @@
 			<Type>CIVILIZATION_UKRAINE</Type> 
 			<Description>TXT_KEY_CIV_UKRAINE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_GERMANY</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_UKRAINE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_UKRAINE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_UKRAINE</DefaultPlayerColor> 
@@ -65668,8 +65121,6 @@
 			<Type>CIVILIZATION_GOTH</Type> 
 			<Description>TXT_KEY_CIV_GOTH_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_FOR_SCENARIO_CIV_GERMANY</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_GOTH_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_GOTH_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_GOTH</DefaultPlayerColor> 
@@ -65691,8 +65142,6 @@
 			<Type>CIVILIZATION_TIBET</Type> 
 			<Description>TXT_KEY_CIV_TIBET_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_SIAM</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_TIBET_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_TIBET_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_TIBET</DefaultPlayerColor> 
@@ -65713,8 +65162,6 @@
 			<Type>CIVILIZATION_CANADA</Type> 
 			<Description>TXT_KEY_CIV_CANADA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ENGLAND</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_CANADA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_CANADA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_CANADA</DefaultPlayerColor> 
@@ -65736,8 +65183,6 @@
 			<Type>CIVILIZATION_KONGO</Type> 
 			<Description>TXT_KEY_CIV_KONGO_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ZULU</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_KONGO_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_KONGO_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_KONGO</DefaultPlayerColor> 
@@ -65758,8 +65203,6 @@
 			<Type>CIVILIZATION_MACEDON</Type> 
 			<Description>TXT_KEY_CIV_MACEDON_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_GREECE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_MACEDON_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_MACEDON_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MACEDON</DefaultPlayerColor> 
@@ -65781,8 +65224,6 @@
 			<Type>CIVILIZATION_JURCHEN</Type> 
 			<Description>TXT_KEY_CIV_JURCHEN_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_KOREA_SCENARIO_CIV_MANCHURIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_JURCHEN_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_JURCHEN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MANCHU</DefaultPlayerColor> 
@@ -65804,8 +65245,6 @@
 			<Type>CIVILIZATION_MALAGASY</Type> 
 			<Description>TXT_KEY_CIV_MALAGASY_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MALAGA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_MALAGASY_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_MALAGASY_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MALAGASY</DefaultPlayerColor> 
@@ -65826,8 +65265,6 @@
 			<Type>CIVILIZATION_BURMA</Type> 
 			<Description>TXT_KEY_CIV_BURMA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_INDONESIA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_BURMA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_BURMA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_BURMA</DefaultPlayerColor> 
@@ -65849,8 +65286,6 @@
 			<Type>CIVILIZATION_LEXICO</Type> 
 			<Description>TXT_KEY_CIV_MEXICO_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MEXICO</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_MEXICO_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_MEXICO_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_MEXICO</DefaultPlayerColor> 
@@ -65872,8 +65307,6 @@
 			<Type>CIVILIZATION_HORDE</Type> 
 			<Description>TXT_KEY_CIV_HORDE_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_HORDE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_HORDE_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_HORDE_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_HORDE</DefaultPlayerColor> 
@@ -65895,8 +65328,6 @@
 			<Type>CIVILIZATION_JER</Type> 
 			<Description>TXT_KEY_CIV_JER_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_ROME</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_JER_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_JER_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_JER</DefaultPlayerColor> 
@@ -65917,8 +65348,6 @@
 			<Type>CIVILIZATION_NORSK</Type> 
 			<Description>TXT_KEY_CIV_NORSK_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_1066_SCENARIO_CIV_NORWAY</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_NORSK_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_NORSK_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_NORWEE</DefaultPlayerColor> 
@@ -65940,8 +65369,6 @@
 			<Type>CIVILIZATION_VATICAN</Type> 
 			<Description>TXT_KEY_CIV_VATICAN_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_MALAGA</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_VATICAN_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_VATICAN_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_VATICAN</DefaultPlayerColor> 
@@ -65962,8 +65389,6 @@
 			<Type>CIVILIZATION_NUBIA</Type> 
 			<Description>TXT_KEY_CIV_NUBIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_CARTHAGE</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_NUBIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_NUBIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_NUBIA</DefaultPlayerColor> 
@@ -65985,8 +65410,6 @@
 			<Type>CIVILIZATION_PRUSSIA</Type> 
 			<Description>TXT_KEY_CIV_PRUSSIA_DESC</Description> 
 			<CivilopediaTag>TXT_KEY_CIV5_GERMANY</CivilopediaTag> 
-			<Playable>true</Playable> 
-			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_PRUSSIA_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_PRUSSIA_ADJECTIVE</Adjective> 
 			<DefaultPlayerColor>PLAYERCOLOR_JFD_PRUSSIA</DefaultPlayerColor> 
@@ -68786,8 +68209,8 @@
 		<Column name="ShiftDownAlt" type="boolean"  default="false"/>
 		<Column name="CtrlDown" type="boolean"  default="false"/>
 		<Column name="CtrlDownAlt" type="boolean"  default="false"/>
-		<Column name="Visible" type="boolean"  default="0"/>
-		<Column name="All" type="boolean"  default="0"/>
+		<Column name="Visible" type="boolean"  default="false"/>
+		<Column name="All" type="boolean"  default="false"/>
 		<Column name="ConfirmCommand" type="boolean"  default="false"/>
 		<Column name="Automate" type="text"  />
 		<Column name="IconIndex" type="integer"  default="-1"/>
@@ -68800,10 +68223,7 @@
 			<ID>0</ID> 
 			<Type>COMMAND_PROMOTION</Type> 
 			<Description>TXT_KEY_COMMAND_PROMOTION</Description> 
-			
 			<OrderPriority>198</OrderPriority> 
-			<Visible>false</Visible> 
-			<All>false</All> 
 			<IconIndex>-1</IconIndex> 
 		</Row>
 		<Row> 
@@ -68814,17 +68234,13 @@
 			<HotKeyPriority>2</HotKeyPriority> 
 			<OrderPriority>150</OrderPriority> 
 			<Visible>true</Visible> 
-			<All>false</All> 
 			<IconIndex>44</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
 		</Row>
 		<Row> 
 			<ID>2</ID> 
 			<Type>COMMAND_AUTOMATE</Type> 
-			<Description>TXT_KEY_COMMAND_AUTOMATE</Description> 
-			
-			<Visible>false</Visible> 
-			<All>false</All> 
+			<Description>TXT_KEY_COMMAND_AUTOMATE</Description> 	
 			<IconIndex>-1</IconIndex> 
 		</Row>
 		<Row> 
@@ -68833,7 +68249,6 @@
 			<Description>TXT_KEY_COMMAND_WAKE</Description> 
 			<Help>TXT_KEY_COMMAND_WAKE_HELP</Help> 
 			<HotKey>KB_F</HotKey> 
-			
 			<OrderPriority>101</OrderPriority> 
 			<Visible>true</Visible> 
 			<All>true</All> 
@@ -68862,7 +68277,6 @@
 			<HotKeyPriority>1</HotKeyPriority> 
 			<OrderPriority>199</OrderPriority> 
 			<ShiftDown>true</ShiftDown> 
-			<Visible>false</Visible> 
 			<All>true</All> 
 			<IconIndex>39</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
@@ -68889,7 +68303,6 @@
 			
 			<OrderPriority>-1</OrderPriority> 
 			<Visible>true</Visible> 
-			<All>false</All> 
 			<ConfirmCommand>true</ConfirmCommand> 
 			<IconIndex>11</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
@@ -68903,7 +68316,6 @@
 			
 			<OrderPriority>1</OrderPriority> 
 			<Visible>true</Visible> 
-			<All>false</All> 
 			<IconIndex>7</IconIndex> 
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas> 
 		</Row>
@@ -68913,8 +68325,6 @@
 			<Description>TXT_KEY_COMMAND_HOTKEY</Description> 
 			<Help>TXT_KEY_COMMAND_HOTKEY_HELP</Help> 
 			
-			<Visible>false</Visible> 
-			<All>false</All> 
 			<IconIndex>-1</IconIndex> 
 		</Row>
 	</Commands> 
@@ -79719,8 +79129,7 @@
 			<Type>CONTROL_SELECTYUNITTYPE</Type> 
 			<Description>TXT_KEY_ACTION_SELECT_UNIT_TYPE</Description> 
 			<HotKey>KB_C</HotKey> 
-			<HotKeyAlt>KB_NUMPAD5</HotKeyAlt> 
-			
+			<HotKeyAlt>KB_NUMPAD5</HotKeyAlt> 	
 			<CtrlDown>true</CtrlDown> 
 			<CtrlDownAlt>true</CtrlDownAlt> 
 		</Row>
@@ -79729,8 +79138,7 @@
 			<Type>CONTROL_SELECTYUNITALL</Type> 
 			<Description>TXT_KEY_ACTION_SELECT_UNIT_ALL</Description> 
 			<HotKey>KB_C</HotKey> 
-			<HotKeyAlt>KB_NUMPAD5</HotKeyAlt> 
-			
+			<HotKeyAlt>KB_NUMPAD5</HotKeyAlt> 	
 			<AltDown>true</AltDown> 
 			<AltDownAlt>true</AltDownAlt> 
 		</Row>
@@ -79738,15 +79146,13 @@
 			<ID>3</ID> 
 			<Type>CONTROL_SELECTCITY</Type> 
 			<Description>TXT_KEY_ACTION_SELECT_CITY</Description> 
-			<HotKey>KB_INSERT</HotKey> 
-			
+			<HotKey>KB_INSERT</HotKey> 	
 		</Row>
 		<Row> 
 			<ID>4</ID> 
 			<Type>CONTROL_SELECTCAPITAL</Type> 
 			<Description>TXT_KEY_ACTION_SELECT_CAPITAL</Description> 
 			<HotKey>KB_F10</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79756,7 +79162,6 @@
 			<Help>TXT_KEY_ACTION_NEXT_CITY_HELP</Help> 
 			<HotKey>KB_HOME</HotKey> 
 			<HotKeyAlt>KB_NUMPADPLUS</HotKeyAlt> 
-			
 		</Row>
 		<Row> 
 			<ID>6</ID> 
@@ -79765,7 +79170,6 @@
 			<Help>TXT_KEY_ACTION_PREVIOUS_CITY_HELP</Help> 
 			<HotKey>KB_END</HotKey> 
 			<HotKeyAlt>KB_NUMPADMINUS</HotKeyAlt> 
-			
 		</Row>
 		<Row> 
 			<ID>7</ID> 
@@ -79773,8 +79177,7 @@
 			<Description>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT_HELP</Description> 
 			<Help>TXT_KEY_ACTION_NEXT_UNIT_HELP</Help> 
 			<HotKey>KB_PERIOD</HotKey> 
-			<HotKeyAlt>KB_NUMPADSTAR</HotKeyAlt> 
-			
+			<HotKeyAlt>KB_NUMPADSTAR</HotKeyAlt> 	
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79783,8 +79186,7 @@
 			<Description>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT_HELP</Description> 
 			<Help>TXT_KEY_ACTION_PREVIOUS_UNIT_HELP</Help> 
 			<HotKey>KB_COMMA</HotKey> 
-			<HotKeyAlt>KB_NUMPADSLASH</HotKeyAlt> 
-			
+			<HotKeyAlt>KB_NUMPADSLASH</HotKeyAlt> 	
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79793,8 +79195,7 @@
 			<Description>TXT_KEY_ACTION_CYCLE_UNITS</Description> 
 			<Help>TXT_KEY_ACTION_CYCLE_UNITS_HELP</Help> 
 			<HotKey>KB_W</HotKey> 
-			<HotKeyAlt>KB_NUMPADENTER</HotKeyAlt> 
-			
+			<HotKeyAlt>KB_NUMPADENTER</HotKeyAlt> 	
 		</Row>
 		<Row> 
 			<ID>10</ID> 
@@ -79802,16 +79203,14 @@
 			<Description>TXT_KEY_ACTION_CYCLE_UNITS_ALT</Description> 
 			<Help>TXT_KEY_ACTION_CYCLE_UNITS_ALT_HELP</Help> 
 			<HotKey>KB_PERIOD</HotKey> 
-			<HotKeyAlt>KB_NUMPAD5</HotKeyAlt> 
-			
+			<HotKeyAlt>KB_NUMPAD5</HotKeyAlt> 	
 		</Row>
 		<Row> 
 			<ID>11</ID> 
 			<Type>CONTROL_CYCLEWORKER</Type> 
 			<Description>TXT_KEY_ACTION_CYCLE_WORKERS</Description> 
 			<Help>TXT_KEY_ACTION_CYCLE_WORKERS_HELP</Help> 
-			<HotKey>KB_SLASH</HotKey> 
-			
+			<HotKey>KB_SLASH</HotKey> 	
 		</Row>
 		<Row> 
 			<ID>12</ID> 
@@ -79819,7 +79218,6 @@
 			<Description>TXT_KEY_ACTION_LASTUNIT</Description> 
 			<Help>TXT_KEY_ACTION_LASTUNIT_HELP</Help> 
 			<HotKey>KB_COMMA</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>13</ID> 
@@ -79837,7 +79235,6 @@
 			<Description>TXT_KEY_ACTION_ENDTURN_ALT</Description> 
 			<Help>TXT_KEY_ACTION_ENDTURN_ALT_HELP</Help> 
 			<HotKey>KB_SPACE</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79847,7 +79244,6 @@
 			<Help>TXT_KEY_ACTION_FORCE_ENDTURN_HELP</Help> 
 			<HotKey>KB_RETURN</HotKey> 
 			<HotKeyAlt>KB_NUMPADENTER</HotKeyAlt> 
-			
 			<ShiftDown>true</ShiftDown> 
 			<ShiftDownAlt>true</ShiftDownAlt> 
 		</Row>
@@ -79857,7 +79253,6 @@
 			<Description>TXT_KEY_ACTION_AUTOMOVES</Description> 
 			<Help>TXT_KEY_ACTION_AUTOMOVES_HELP</Help> 
 			<HotKey>KB_A</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79865,7 +79260,6 @@
 			<Type>CONTROL_PING</Type> 
 			<Description>TXT_KEY_ACTION_PING</Description> 
 			<Help>TXT_KEY_ACTION_PING_HELP</Help> 
-			
 		</Row>
 		<Row> 
 			<ID>18</ID> 
@@ -79873,7 +79267,6 @@
 			<Description>TXT_KEY_ACTION_YIELDS</Description> 
 			<Help>TXT_KEY_ACTION_YIELDS_HELP</Help> 
 			<HotKey>KB_Y</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>19</ID> 
@@ -79881,7 +79274,6 @@
 			<Description>TXT_KEY_ACTION_RESOURCE_ALL</Description> 
 			<Help>TXT_KEY_GLOBELAYER_RESOURCES</Help> 
 			<HotKey>KB_R</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79890,15 +79282,13 @@
 			<Description>TXT_KEY_ACTION_UNIT_ICONS</Description> 
 			<Help>TXT_KEY_GLOBELAYER_UNITS</Help> 
 			<HotKey>KB_U</HotKey> 
-			
 			<AltDown>true</AltDown> 
 		</Row>
 		<Row> 
 			<ID>21</ID> 
 			<Type>CONTROL_SCORES</Type> 
 			<Description>TXT_KEY_ACTION_SCORES</Description> 
-			<Help>TXT_KEY_ACTION_SCORES_HELP</Help> 
-			
+			<Help>TXT_KEY_ACTION_SCORES_HELP</Help> 	
 		</Row>
 		<Row> 
 			<ID>22</ID> 
@@ -79906,7 +79296,6 @@
 			<Description>TXT_KEY_ACTION_LOAD_GAME</Description> 
 			<Help>TXT_KEY_ACTION_LOAD_GAME_HELP</Help> 
 			<HotKey>KB_L</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79915,7 +79304,6 @@
 			<Description>TXT_KEY_ACTION_OPTIONS_SCREEN</Description> 
 			<Help>TXT_KEY_ACTION_OPTIONS_SCREEN_HELP</Help> 
 			<HotKey>KB_O</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79924,7 +79312,6 @@
 			<Description>TXT_KEY_ACTION_RETIRE</Description> 
 			<Help>TXT_KEY_ACTION_RETIRE_HELP</Help> 
 			<HotKey>KB_Q</HotKey> 
-			
 			<AltDown>true</AltDown> 
 		</Row>
 		<Row> 
@@ -79933,7 +79320,6 @@
 			<Description>TXT_KEY_ACTION_SAVE_GROUP</Description> 
 			<Help>TXT_KEY_ACTION_SAVE_GROUP_HELP</Help> 
 			<HotKey>KB_S</HotKey> 
-			
 			<AltDown>true</AltDown> 
 			<CtrlDown>true</CtrlDown> 
 		</Row>
@@ -79943,7 +79329,6 @@
 			<Description>TXT_KEY_ACTION_SAVE_NORMAL</Description> 
 			<Help>TXT_KEY_ACTION_SAVE_GAME_HELP</Help> 
 			<HotKey>KB_S</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
@@ -79951,114 +79336,98 @@
 			<Type>CONTROL_QUICK_SAVE</Type> 
 			<Description>TXT_KEY_ACTION_QUICK_SAVE</Description> 
 			<HotKey>KB_F11</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>28</ID> 
 			<Type>CONTROL_QUICK_LOAD</Type> 
 			<Description>TXT_KEY_ACTION_QUICK_LOAD</Description> 
-			<HotKey>KB_F11</HotKey> 
-			
+			<HotKey>KB_F11</HotKey> 	
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
 			<ID>29</ID> 
 			<Type>CONTROL_CIVILOPEDIA</Type> 
 			<HotKey>KB_F1</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>30</ID> 
 			<Type>CONTROL_POLICIES_SCREEN</Type> 
 			<Description>TXT_KEY_ACTION_SHOW_POLICIES_SCREEN</Description> 
 			<HotKey>KB_F5</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>31</ID> 
 			<Type>CONTROL_FOREIGN_SCREEN</Type> 
 			<Description>TXT_KEY_FOREIGN_ADVISOR_TITLE</Description> 
 			<HotKey>KB_F4</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>32</ID> 
 			<Type>CONTROL_MILITARY_SCREEN</Type> 
 			<Description>TXT_KEY_MILITARY_ADVISOR_TITLE</Description> 
 			<HotKey>KB_F3</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>33</ID> 
 			<Type>CONTROL_TECH_CHOOSER</Type> 
 			<Description>TXT_KEY_TECH_CHOOSER_TITLE</Description> 
 			<HotKey>KB_F6</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>34</ID> 
 			<Type>CONTROL_TURN_LOG</Type> 
 			<Description>TXT_KEY_EVENT_LOG</Description> 
 			<HotKey>KB_F7</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>35</ID> 
 			<Type>CONTROL_DOMESTIC_SCREEN</Type> 
 			<Description>TXT_KEY_DOMESTIC_ADVISOR_TITLE</Description> 
 			<HotKey>KB_F2</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>36</ID> 
 			<Type>CONTROL_VICTORY_SCREEN</Type> 
 			<Description>TXT_KEY_VICTORY_SCREEN_TITLE</Description> 
 			<HotKey>KB_F8</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>37</ID> 
 			<Type>CONTROL_INFO</Type> 
 			<Description>TXT_KEY_INFO_SCREEN</Description> 
 			<HotKey>KB_F9</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>38</ID> 
 			<Type>CONTROL_SELECT_HEALTHY</Type> 
 			<Description>TXT_KEY_MAIN_MENU_HALL_OF_FAME</Description> 
 			<HotKey>KB_H</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
 			<ID>39</ID> 
 			<Type>CONTROL_TOGGLE_STRATEGIC_VIEW</Type> 
 			<Description>TXT_KEY_POP_STRATEGIC_VIEW</Description> 
-			<HotKey>KB_F10</HotKey> 
-			
+			<HotKey>KB_F10</HotKey> 	
 		</Row>
 		<Row> 
 			<ID>40</ID> 
 			<Type>CONTROL_ADVISOR_COUNSEL</Type> 
 			<Description>TXT_KEY_ADVISOR_COUNSEL_TITLE</Description> 
 			<HotKey>KB_V</HotKey> 
-			
 		</Row>
 		<Row> 
 			<ID>41</ID> 
 			<Type>CONTROL_ESPIONAGE_OVERVIEW</Type> 
 			<Description>TXT_KEY_EO_TITLE</Description> 
 			<HotKey>KB_E</HotKey> 
-			
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 		<Row> 
 			<ID>42</ID> 
 			<Type>CONTROL_RELIGION_OVERVIEW</Type> 
 			<Description>TXT_KEY_RELIGION_OVERVIEW</Description> 
-			<HotKey>KB_P</HotKey> 
-			
+			<HotKey>KB_P</HotKey> 	
 			<CtrlDown>true</CtrlDown> 
 		</Row>
 	</Controls> 
@@ -92552,7 +91921,7 @@
 		<Column name="Civilopedia" type="text"  />
 		<Column name="ArtDefineTag" type="text"  />
 		<Column name="StartingLocationWeight" type="integer"  default="0"/>
-		<Column name="Movement" type="integer"  default="0"/>
+		<Column name="Movement" type="integer" />
 		<Column name="SeeThrough" type="integer"  default="0"/>
 		<Column name="Defense" type="integer"  default="0"/>
 		<Column name="InfluenceCost" type="integer"  default="0"/>
@@ -92591,7 +91960,6 @@
 			<Type>FEATURE_LAKE</Type> 
 			<Description>TXT_KEY_CIV5_FEATURES_LAKE_TITLE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_LAKE_TEXT</Civilopedia> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>0</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>0</InfluenceCost> 
@@ -92622,7 +91990,6 @@
 			<Type>FEATURE_RIVER</Type> 
 			<Description>TXT_KEY_CIV5_FEATURES_RIVER_TITLE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_RIVER_TEXT</Civilopedia> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>TXT_KEY_CIV5_FEATURES_RIVER_MVT_TEXT</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>0</InfluenceCost> 
@@ -92966,7 +92333,7 @@
 		<Column name="Help" type="text"  default="NULL"/>
 		<Column name="ArtDefineTag" type="text"  />
 		<Column name="StartingLocationWeight" type="integer"  default="0"/>
-		<Column name="Movement" type="integer"  default="0"/>
+		<Column name="Movement" type="integer" />
 		<Column name="SeeThrough" type="integer"  default="0"/>
 		<Column name="Defense" type="integer"  default="0"/>
 		<Column name="InfluenceCost" type="integer"  default="0"/>
@@ -93010,7 +92377,6 @@
 			<Description>TXT_KEY_FEATURE_ICE</Description> 
 			<Civilopedia>TXT_KEY_FEATURE_ICE_PEDIA</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_ICE</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>3</InfluenceCost> 
@@ -93124,7 +92490,6 @@
 			<Description>TXT_KEY_FEATURE_OASIS</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_OASIS_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_OASIS</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<Defense>-10</Defense> 
@@ -93162,7 +92527,6 @@
 			<Description>TXT_KEY_FEATURE_FLOOD_PLAINS</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_FLOODPLAINS_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_FLOOD_PLAINS</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<Defense>-10</Defense> 
@@ -93198,7 +92562,6 @@
 			<Description>TXT_KEY_FEATURE_FOREST</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_FOREST_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_FOREST</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>2</Movement> 
 			<SeeThrough>1</SeeThrough> 
 			<Defense>15</Defense> 
@@ -93237,7 +92600,6 @@
 			<Description>TXT_KEY_FEATURE_FALLOUT</Description> 
 			<Civilopedia>TXT_KEY_FEATURE_FALLOUT_PEDIA</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_FALLOUT</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>2</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<Defense>-15</Defense> 
@@ -93273,7 +92635,6 @@
 			<Description>TXT_KEY_FEATURE_CRATER</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_BARRINGER_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_CRATER</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93308,7 +92669,6 @@
 			<Description>TXT_KEY_FEATURE_MT_FUJI</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_FUJI_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_FUJI</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93343,7 +92703,6 @@
 			<Description>TXT_KEY_FEATURE_MESA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_GRANDMESA_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_MESA</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93378,7 +92737,6 @@
 			<Description>TXT_KEY_FEATURE_REEF</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_GREATBARRIERREEF_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_REEF</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93413,7 +92771,6 @@
 			<Description>TXT_KEY_FEATURE_VOLCANO</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_KRAKATOA_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_VOLCANO</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93448,7 +92805,6 @@
 			<Description>TXT_KEY_FEATURE_GIBRALTAR</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_GIBRALTER_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_GIBRALTAR</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93483,7 +92839,6 @@
 			<Description>TXT_KEY_FEATURE_GEYSER</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_OLDFAITHFUL_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_GEYSER</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93519,7 +92874,6 @@
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_FOUNTAIN_YOUTH_TEXT</Civilopedia> 
 			<Help>TXT_KEY_CIV5_FEATURES_FOUNTAIN_YOUTH_HELP</Help> 
 			<ArtDefineTag>ART_DEF_FEATURE_FOUNTAIN_YOUTH</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93555,7 +92909,6 @@
 			<Description>TXT_KEY_FEATURE_POTOSI</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_POTOSI_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_POTOSI</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93591,7 +92944,6 @@
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_EL_DORADO_TEXT</Civilopedia> 
 			<Help>TXT_KEY_CIV5_FEATURES_EL_DORADO_HELP</Help> 
 			<ArtDefineTag>ART_DEF_FEATURE_EL_DORADO</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93626,7 +92978,6 @@
 			<Description>TXT_KEY_FEATURE_ATOLL</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_ATOLL_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_ATOLL</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>-1</InfluenceCost> 
@@ -93661,7 +93012,6 @@
 			<Description>TXT_KEY_FEATURE_SRI_PADA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_SRI_PADA_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_SRI_PADA</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93696,7 +93046,6 @@
 			<Description>TXT_KEY_FEATURE_MT_SINAI</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_MT_SINAI_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_MT_SINAI</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93731,7 +93080,6 @@
 			<Description>TXT_KEY_FEATURE_MT_KAILASH</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_MT_KAILASH_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_MT_KAILASH</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93766,7 +93114,6 @@
 			<Description>TXT_KEY_FEATURE_ULURU</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_ULURU_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_ULURU</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93801,7 +93148,6 @@
 			<Description>TXT_KEY_FEATURE_LAKE_VICTORIA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_LAKE_VICTORIA_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_LAKE_VICTORIA</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93837,7 +93183,6 @@
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_KILIMANJARO_TEXT</Civilopedia> 
 			<Help>TXT_KEY_CIV5_FEATURES_KILIMANJARO_HELP</Help> 
 			<ArtDefineTag>ART_DEF_FEATURE_KILIMANJARO</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93872,7 +93217,6 @@
 			<Description>TXT_KEY_FEATURE_SOLOMONS_MINES</Description> 
 			<Civilopedia>TXT_KEY_CIV5_FEATURES_SOLOMONS_MINES_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_FEATURE_SOLOMONS_MINES</ArtDefineTag> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>2</SeeThrough> 
 			<InfluenceCost>-3</InfluenceCost> 
@@ -93907,7 +93251,6 @@
 			<Description>Mountain</Description> 
 			<Civilopedia>Mountain</Civilopedia> 
 			<Help>Mountain</Help> 
-			<StartingLocationWeight>0</StartingLocationWeight> 
 			<Movement>1</Movement> 
 			<SeeThrough>0</SeeThrough> 
 			<InfluenceCost>0</InfluenceCost> 
@@ -237690,7 +237033,7 @@
 		<Column name="LeaderPromotion" type="text"  default="NULL"/>
 		<Column name="LeaderExperience" type="integer"  default="0"/>
 		<Column name="DontShowYields" type="boolean"  default="0"/>
-		<Column name="ShowInPedia" type="boolean"  default="1"/>
+		<Column name="ShowInPedia" type="boolean"  default="true"/>
 		<Column name="MoveRate" type="text"  default="BIPED"/>
 		<Column name="UnitFlagIconOffset" type="integer"  default="0"/>
 		<Column name="PortraitIndex" type="integer"  default="-1"/>
@@ -237778,7 +237121,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -237863,7 +237205,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -237949,7 +237290,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -238033,7 +237373,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>6</UnitFlagIconOffset> 
 			<PortraitIndex>6</PortraitIndex> 
@@ -238117,7 +237456,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>91</UnitFlagIconOffset> 
 			<PortraitIndex>45</PortraitIndex> 
@@ -238201,7 +237539,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>92</UnitFlagIconOffset> 
 			<PortraitIndex>46</PortraitIndex> 
@@ -238285,7 +237622,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>89</UnitFlagIconOffset> 
 			<PortraitIndex>47</PortraitIndex> 
@@ -238369,7 +237705,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>true</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>90</UnitFlagIconOffset> 
 			<PortraitIndex>48</PortraitIndex> 
@@ -238456,7 +237791,6 @@
 			<SpaceshipProject>PROJECT_SS_STASIS_CHAMBER</SpaceshipProject> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>85</UnitFlagIconOffset> 
 			<PortraitIndex>38</PortraitIndex> 
@@ -238543,7 +237877,6 @@
 			<SpaceshipProject>PROJECT_SS_ENGINE</SpaceshipProject> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>86</UnitFlagIconOffset> 
 			<PortraitIndex>39</PortraitIndex> 
@@ -238630,7 +237963,6 @@
 			<SpaceshipProject>PROJECT_SS_COCKPIT</SpaceshipProject> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>84</UnitFlagIconOffset> 
 			<PortraitIndex>36</PortraitIndex> 
@@ -238717,7 +238049,6 @@
 			<SpaceshipProject>PROJECT_SS_BOOSTER</SpaceshipProject> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>87</UnitFlagIconOffset> 
 			<PortraitIndex>35</PortraitIndex> 
@@ -238805,7 +238136,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>80</UnitFlagIconOffset> 
 			<PortraitIndex>33</PortraitIndex> 
@@ -238893,7 +238223,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>SUB</MoveRate> 
 			<UnitFlagIconOffset>81</UnitFlagIconOffset> 
 			<PortraitIndex>34</PortraitIndex> 
@@ -238981,7 +238310,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>70</UnitFlagIconOffset> 
 			<PortraitIndex>23</PortraitIndex> 
@@ -239067,7 +238395,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>68</UnitFlagIconOffset> 
 			<PortraitIndex>21</PortraitIndex> 
@@ -239154,7 +238481,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>SUB</MoveRate> 
 			<UnitFlagIconOffset>69</UnitFlagIconOffset> 
 			<PortraitIndex>22</PortraitIndex> 
@@ -239240,7 +238566,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>67</UnitFlagIconOffset> 
 			<PortraitIndex>20</PortraitIndex> 
@@ -239327,7 +238652,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>53</UnitFlagIconOffset> 
 			<PortraitIndex>10</PortraitIndex> 
@@ -239414,7 +238738,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>51</UnitFlagIconOffset> 
 			<PortraitIndex>8</PortraitIndex> 
@@ -239501,7 +238824,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>42</UnitFlagIconOffset> 
 			<PortraitIndex>43</PortraitIndex> 
@@ -239588,7 +238910,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>24</UnitFlagIconOffset> 
 			<PortraitIndex>24</PortraitIndex> 
@@ -239674,7 +238995,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ROBOT</MoveRate> 
 			<UnitFlagIconOffset>83</UnitFlagIconOffset> 
 			<PortraitIndex>36</PortraitIndex> 
@@ -239760,7 +239080,6 @@
 			<ProjectPrereq>PROJECT_MANHATTAN_PROJECT</ProjectPrereq> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>82</UnitFlagIconOffset> 
 			<PortraitIndex>35</PortraitIndex> 
@@ -239846,7 +239165,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>79</UnitFlagIconOffset> 
 			<PortraitIndex>37</PortraitIndex> 
@@ -239932,7 +239250,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>78</UnitFlagIconOffset> 
 			<PortraitIndex>31</PortraitIndex> 
@@ -240017,7 +239334,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>77</UnitFlagIconOffset> 
 			<PortraitIndex>30</PortraitIndex> 
@@ -240103,7 +239419,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>74</UnitFlagIconOffset> 
 			<PortraitIndex>27</PortraitIndex> 
@@ -240188,7 +239503,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>75</UnitFlagIconOffset> 
 			<PortraitIndex>28</PortraitIndex> 
@@ -240274,7 +239588,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>76</UnitFlagIconOffset> 
 			<PortraitIndex>29</PortraitIndex> 
@@ -240360,7 +239673,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>72</UnitFlagIconOffset> 
 			<PortraitIndex>25</PortraitIndex> 
@@ -240446,7 +239758,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>73</UnitFlagIconOffset> 
 			<PortraitIndex>26</PortraitIndex> 
@@ -240532,7 +239843,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>64</UnitFlagIconOffset> 
 			<PortraitIndex>18</PortraitIndex> 
@@ -240618,7 +239928,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>65</UnitFlagIconOffset> 
 			<PortraitIndex>42</PortraitIndex> 
@@ -240704,7 +240013,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>62</UnitFlagIconOffset> 
 			<PortraitIndex>17</PortraitIndex> 
@@ -240790,7 +240098,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>63</UnitFlagIconOffset> 
 			<PortraitIndex>40</PortraitIndex> 
@@ -240876,7 +240183,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>59</UnitFlagIconOffset> 
 			<PortraitIndex>14</PortraitIndex> 
@@ -240963,7 +240269,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>57</UnitFlagIconOffset> 
 			<PortraitIndex>13</PortraitIndex> 
@@ -241050,7 +240355,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>58</UnitFlagIconOffset> 
 			<PortraitIndex>39</PortraitIndex> 
@@ -241137,7 +240441,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>56</UnitFlagIconOffset> 
 			<PortraitIndex>12</PortraitIndex> 
@@ -241225,7 +240528,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>61</UnitFlagIconOffset> 
 			<PortraitIndex>16</PortraitIndex> 
@@ -241312,7 +240614,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>60</UnitFlagIconOffset> 
 			<PortraitIndex>15</PortraitIndex> 
@@ -241400,7 +240701,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>54</UnitFlagIconOffset> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -241487,7 +240787,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>55</UnitFlagIconOffset> 
 			<PortraitIndex>38</PortraitIndex> 
@@ -241575,7 +240874,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>48</UnitFlagIconOffset> 
 			<PortraitIndex>5</PortraitIndex> 
@@ -241663,7 +240961,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>49</UnitFlagIconOffset> 
 			<PortraitIndex>6</PortraitIndex> 
@@ -241751,7 +241048,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>47</UnitFlagIconOffset> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -241839,7 +241135,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>44</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -241927,7 +241222,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>46</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -242015,7 +241309,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>43</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -242103,7 +241396,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>37</UnitFlagIconOffset> 
 			<PortraitIndex>38</PortraitIndex> 
@@ -242191,7 +241483,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>38</UnitFlagIconOffset> 
 			<PortraitIndex>39</PortraitIndex> 
@@ -242279,7 +241570,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>39</UnitFlagIconOffset> 
 			<PortraitIndex>40</PortraitIndex> 
@@ -242367,7 +241657,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>40</UnitFlagIconOffset> 
 			<PortraitIndex>41</PortraitIndex> 
@@ -242455,7 +241744,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>35</UnitFlagIconOffset> 
 			<PortraitIndex>36</PortraitIndex> 
@@ -242543,7 +241831,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>36</UnitFlagIconOffset> 
 			<PortraitIndex>37</PortraitIndex> 
@@ -242631,7 +241918,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>41</UnitFlagIconOffset> 
 			<PortraitIndex>42</PortraitIndex> 
@@ -242719,7 +242005,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>25</UnitFlagIconOffset> 
 			<PortraitIndex>26</PortraitIndex> 
@@ -242807,7 +242092,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>27</UnitFlagIconOffset> 
 			<PortraitIndex>28</PortraitIndex> 
@@ -242895,7 +242179,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>PHANT</MoveRate> 
 			<UnitFlagIconOffset>28</UnitFlagIconOffset> 
 			<PortraitIndex>29</PortraitIndex> 
@@ -242983,7 +242266,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>26</UnitFlagIconOffset> 
 			<PortraitIndex>27</PortraitIndex> 
@@ -243071,7 +242353,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>29</UnitFlagIconOffset> 
 			<PortraitIndex>30</PortraitIndex> 
@@ -243159,7 +242440,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>31</UnitFlagIconOffset> 
 			<PortraitIndex>32</PortraitIndex> 
@@ -243247,7 +242527,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>30</UnitFlagIconOffset> 
 			<PortraitIndex>31</PortraitIndex> 
@@ -243335,7 +242614,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>32</UnitFlagIconOffset> 
 			<PortraitIndex>33</PortraitIndex> 
@@ -243423,7 +242701,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>21</UnitFlagIconOffset> 
 			<PortraitIndex>21</PortraitIndex> 
@@ -243511,7 +242788,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>22</UnitFlagIconOffset> 
 			<PortraitIndex>22</PortraitIndex> 
@@ -243599,7 +242875,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>17</UnitFlagIconOffset> 
 			<PortraitIndex>17</PortraitIndex> 
@@ -243687,7 +242962,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>18</UnitFlagIconOffset> 
 			<PortraitIndex>18</PortraitIndex> 
@@ -243775,7 +243049,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>HEAVY_BIPED</MoveRate> 
 			<UnitFlagIconOffset>14</UnitFlagIconOffset> 
 			<PortraitIndex>14</PortraitIndex> 
@@ -243863,7 +243136,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>16</UnitFlagIconOffset> 
 			<PortraitIndex>16</PortraitIndex> 
@@ -243951,7 +243223,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>HEAVY_BIPED</MoveRate> 
 			<UnitFlagIconOffset>15</UnitFlagIconOffset> 
 			<PortraitIndex>15</PortraitIndex> 
@@ -244039,7 +243310,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>12</UnitFlagIconOffset> 
 			<PortraitIndex>12</PortraitIndex> 
@@ -244127,7 +243397,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>13</UnitFlagIconOffset> 
 			<PortraitIndex>13</PortraitIndex> 
@@ -244215,7 +243484,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>PHANT</MoveRate> 
 			<UnitFlagIconOffset>19</UnitFlagIconOffset> 
 			<PortraitIndex>19</PortraitIndex> 
@@ -244303,7 +243571,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>9</UnitFlagIconOffset> 
 			<PortraitIndex>9</PortraitIndex> 
@@ -244391,7 +243658,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>10</UnitFlagIconOffset> 
 			<PortraitIndex>10</PortraitIndex> 
@@ -244479,7 +243745,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>11</UnitFlagIconOffset> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -244567,7 +243832,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>6</UnitFlagIconOffset> 
 			<PortraitIndex>6</PortraitIndex> 
@@ -244654,7 +243918,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>5</UnitFlagIconOffset> 
 			<PortraitIndex>5</PortraitIndex> 
@@ -244741,7 +244004,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>3</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -244828,7 +244090,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>4</UnitFlagIconOffset> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -244911,7 +244172,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>HEAVY_BIPED</MoveRate> 
 			<UnitFlagIconOffset>3</UnitFlagIconOffset> 
 			<PortraitIndex>25</PortraitIndex> 
@@ -244995,7 +244255,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>23</UnitFlagIconOffset> 
 			<PortraitIndex>23</PortraitIndex> 
@@ -245335,7 +244594,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -245420,7 +244678,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>true</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>90</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -245508,7 +244765,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -245596,7 +244852,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>3</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -245682,7 +244937,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -245769,7 +245023,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -245857,7 +245110,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>HEAVY_BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -245945,7 +245197,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -246033,7 +245284,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -246121,7 +245371,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -246209,7 +245458,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>10</UnitFlagIconOffset> 
 			<PortraitIndex>10</PortraitIndex> 
@@ -246297,7 +245545,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -246385,7 +245632,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>4</UnitFlagIconOffset> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -246473,7 +245719,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -246561,7 +245806,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>7</UnitFlagIconOffset> 
 			<PortraitIndex>7</PortraitIndex> 
@@ -246648,7 +245892,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>8</UnitFlagIconOffset> 
 			<PortraitIndex>8</PortraitIndex> 
@@ -246735,7 +245978,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>9</UnitFlagIconOffset> 
 			<PortraitIndex>9</PortraitIndex> 
@@ -246822,7 +246064,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>12</UnitFlagIconOffset> 
 			<PortraitIndex>12</PortraitIndex> 
@@ -246907,7 +246148,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>16</UnitFlagIconOffset> 
 			<PortraitIndex>16</PortraitIndex> 
@@ -246993,7 +246233,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>20</UnitFlagIconOffset> 
 			<PortraitIndex>20</PortraitIndex> 
@@ -247081,7 +246320,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>13</UnitFlagIconOffset> 
 			<PortraitIndex>13</PortraitIndex> 
@@ -247168,7 +246406,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>14</UnitFlagIconOffset> 
 			<PortraitIndex>14</PortraitIndex> 
@@ -247256,7 +246493,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>25</UnitFlagIconOffset> 
 			<PortraitIndex>25</PortraitIndex> 
@@ -247342,7 +246578,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>19</UnitFlagIconOffset> 
 			<PortraitIndex>19</PortraitIndex> 
@@ -247429,7 +246664,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>24</UnitFlagIconOffset> 
 			<PortraitIndex>24</PortraitIndex> 
@@ -247516,7 +246750,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>22</UnitFlagIconOffset> 
 			<PortraitIndex>22</PortraitIndex> 
@@ -247604,7 +246837,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>23</UnitFlagIconOffset> 
 			<PortraitIndex>23</PortraitIndex> 
@@ -247692,7 +246924,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>18</UnitFlagIconOffset> 
 			<PortraitIndex>18</PortraitIndex> 
@@ -247779,7 +247010,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>21</UnitFlagIconOffset> 
 			<PortraitIndex>21</PortraitIndex> 
@@ -247864,7 +247094,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>17</UnitFlagIconOffset> 
 			<PortraitIndex>17</PortraitIndex> 
@@ -247949,7 +247178,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>true</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>15</UnitFlagIconOffset> 
 			<PortraitIndex>26</PortraitIndex> 
@@ -248037,7 +247265,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>26</UnitFlagIconOffset> 
 			<PortraitIndex>27</PortraitIndex> 
@@ -248125,7 +247352,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>10</UnitFlagIconOffset> 
 			<PortraitIndex>10</PortraitIndex> 
@@ -248210,7 +247436,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>12</UnitFlagIconOffset> 
 			<PortraitIndex>12</PortraitIndex> 
@@ -248298,7 +247523,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>20</UnitFlagIconOffset> 
 			<PortraitIndex>20</PortraitIndex> 
@@ -248384,7 +247608,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>4</UnitFlagIconOffset> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -248470,7 +247693,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>3</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -248554,7 +247776,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>8</UnitFlagIconOffset> 
 			<PortraitIndex>8</PortraitIndex> 
@@ -248638,7 +247859,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>7</UnitFlagIconOffset> 
 			<PortraitIndex>7</PortraitIndex> 
@@ -248725,7 +247945,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -248813,7 +248032,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>17</UnitFlagIconOffset> 
 			<PortraitIndex>17</PortraitIndex> 
@@ -248901,7 +248119,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>47</UnitFlagIconOffset> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -248988,7 +248205,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BOAT</MoveRate> 
 			<UnitFlagIconOffset>13</UnitFlagIconOffset> 
 			<PortraitIndex>13</PortraitIndex> 
@@ -249076,7 +248292,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -249163,7 +248378,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>19</UnitFlagIconOffset> 
 			<PortraitIndex>19</PortraitIndex> 
@@ -249251,7 +248465,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>18</UnitFlagIconOffset> 
 			<PortraitIndex>18</PortraitIndex> 
@@ -249337,7 +248550,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -249425,7 +248637,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>11</UnitFlagIconOffset> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -249597,7 +248808,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>9</UnitFlagIconOffset> 
 			<PortraitIndex>9</PortraitIndex> 
@@ -249683,7 +248893,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>15</UnitFlagIconOffset> 
 			<PortraitIndex>15</PortraitIndex> 
@@ -249771,7 +248980,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>5</UnitFlagIconOffset> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -249859,7 +249067,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -249947,7 +249154,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -250035,7 +249241,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>27</PortraitIndex> 
@@ -250119,7 +249324,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>12</UnitFlagIconOffset> 
 			<PortraitIndex>12</PortraitIndex> 
@@ -250206,7 +249410,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -250293,7 +249496,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>AIR_REBASE</MoveRate> 
 			<UnitFlagIconOffset>46</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -250381,7 +249583,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>HEAVY_BIPED</MoveRate> 
 			<UnitFlagIconOffset>21</UnitFlagIconOffset> 
 			<PortraitIndex>33</PortraitIndex> 
@@ -250469,7 +249670,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>18</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -250557,7 +249757,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -250645,7 +249844,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>88</UnitFlagIconOffset> 
 			<PortraitIndex>44</PortraitIndex> 
@@ -250733,7 +249931,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -250818,7 +250015,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>12</UnitFlagIconOffset> 
 			<PortraitIndex>37</PortraitIndex> 
@@ -250906,7 +250102,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>5</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -250991,7 +250186,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>11</UnitFlagIconOffset> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -251079,7 +250273,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>22</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -251164,7 +250357,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>4</UnitFlagIconOffset> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -251252,7 +250444,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>19</UnitFlagIconOffset> 
 			<PortraitIndex>19</PortraitIndex> 
@@ -251339,7 +250530,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -251427,7 +250617,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -251512,7 +250701,6 @@
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -251600,7 +250788,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -251688,7 +250875,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>3</UnitFlagIconOffset> 
 			<PortraitIndex>36</PortraitIndex> 
@@ -251776,7 +250962,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -251862,7 +251047,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>GREAT_PERSON</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -251950,7 +251134,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>4</UnitFlagIconOffset> 
 			<PortraitIndex>5</PortraitIndex> 
@@ -252038,7 +251221,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>HEAVY_BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -252123,7 +251305,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>18</UnitFlagIconOffset> 
 			<PortraitIndex>5</PortraitIndex> 
@@ -252211,7 +251392,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>7</PortraitIndex> 
@@ -252299,7 +251479,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -252387,7 +251566,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -252559,7 +251737,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>ARTILLERY</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>32</PortraitIndex> 
@@ -252644,7 +251821,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -252732,7 +251908,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -252820,7 +251995,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -252906,7 +252080,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WHEELED</MoveRate> 
 			<UnitFlagIconOffset>7</UnitFlagIconOffset> 
 			<PortraitIndex>7</PortraitIndex> 
@@ -252992,7 +252165,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -253080,7 +252252,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>3</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -253164,7 +252335,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -253251,7 +252421,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>WOODEN_BOAT</MoveRate> 
 			<UnitFlagIconOffset>11</UnitFlagIconOffset> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -253337,7 +252506,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>7</UnitFlagIconOffset> 
 			<PortraitIndex>31</PortraitIndex> 
@@ -253425,7 +252593,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -253513,7 +252680,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -253601,7 +252767,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -253689,7 +252854,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>QUADRUPED</MoveRate> 
 			<UnitFlagIconOffset>18</UnitFlagIconOffset> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -253777,7 +252941,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -253865,7 +253028,6 @@
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
 			<LeaderExperience>0</LeaderExperience> 
 			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
 			<MoveRate>BIPED</MoveRate> 
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
