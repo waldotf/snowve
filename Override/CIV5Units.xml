@@ -255166,7 +255166,7 @@ Fruitstrike
 			<PlunderModifier>0</PlunderModifier>
 			<ImprovementMaintenanceModifier>0</ImprovementMaintenanceModifier>
 			<GoldenAgeDurationModifier>50</GoldenAgeDurationModifier>
-			<GoldenAgeMoveChange>1</GoldenAgeMoveChange>
+			<GoldenAgeMoveChange>0</GoldenAgeMoveChange>
 			<GoldenAgeCombatModifier>10</GoldenAgeCombatModifier>
 			<GoldenAgeTourismModifier>0</GoldenAgeTourismModifier>
 			<GoldenAgeGreatArtistRateModifier>0</GoldenAgeGreatArtistRateModifier>
