@@ -214572,7 +214572,7 @@ Fruitstrike
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>true</OneShot>
-			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
 			<PortraitIndex>57</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -214733,7 +214733,7 @@ Fruitstrike
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
 			<PortraitIndex>58</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -308577,7 +308577,7 @@ Fruitstrike
 	</Policies>
 	<Policy_FreeUnitClasses>
 		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
+			<PolicyType>POLICY_LEGALISM</PolicyType>
 			<UnitClassType>UNITCLASS_WORKER</UnitClassType>
 			<Count>1</Count>
 		</Row>
