@@ -140544,96 +140544,96 @@
 		<Column name="NaturalWonderType" type="text"  notnull="true" />
 		<Column name="EligibilityMethodNumber" type="integer"  default="-1"/>
 		<Column name="OccurrenceFrequency" type="integer"  default="10"/>
-		<Column name="RequireBiggestLandmass" type="boolean"  default="0"/>
-		<Column name="AvoidBiggestLandmass" type="boolean"  default="0"/>
-		<Column name="RequireFreshWater" type="boolean"  default="0"/>
-		<Column name="AvoidFreshWater" type="boolean"  default="1"/>
-		<Column name="LandBased" type="boolean"  default="1"/>
-		<Column name="RequireLandAdjacentToOcean" type="boolean"  default="0"/>
-		<Column name="AvoidLandAdjacentToOcean" type="boolean"  default="0"/>
-		<Column name="RequireLandOnePlotInland" type="boolean"  default="0"/>
-		<Column name="AvoidLandOnePlotInland" type="boolean"  default="0"/>
-		<Column name="RequireLandTwoOrMorePlotsInland" type="boolean"  default="0"/>
-		<Column name="AvoidLandTwoOrMorePlotsInland" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeAnyPlotType" type="boolean"  default="1"/>
-		<Column name="CoreTileCanBeFlatland" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeHills" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeMountain" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeOcean" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeAnyTerrainType" type="boolean"  default="1"/>
-		<Column name="CoreTileCanBeGrass" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBePlains" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeDesert" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeTundra" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeSnow" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeShallowWater" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeDeepWater" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeAnyFeatureType" type="boolean"  default="1"/>
-		<Column name="CoreTileCanBeNoFeature" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeForest" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeJungle" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeOasis" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeFloodPlains" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeMarsh" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeIce" type="boolean"  default="0"/>
-		<Column name="CoreTileCanBeAtoll" type="boolean"  default="0"/>
-		<Column name="AdjacentTilesCareAboutPlotTypes" type="boolean"  default="0"/>
-		<Column name="AdjacentTilesAvoidAnyland" type="boolean"  default="0"/>
-		<Column name="AdjacentTilesRequireFlatland" type="boolean"  default="0"/>
+		<Column name="RequireBiggestLandmass" type="boolean"  default="false"/>
+		<Column name="AvoidBiggestLandmass" type="boolean"  default="false"/>
+		<Column name="RequireFreshWater" type="boolean"  default="false"/>
+		<Column name="AvoidFreshWater" type="boolean"  default="true"/>
+		<Column name="LandBased" type="boolean"  default="true"/>
+		<Column name="RequireLandAdjacentToOcean" type="boolean"  default="false"/>
+		<Column name="AvoidLandAdjacentToOcean" type="boolean"  default="true"/>
+		<Column name="RequireLandOnePlotInland" type="boolean"  default="false"/>
+		<Column name="AvoidLandOnePlotInland" type="boolean"  default="false"/>
+		<Column name="RequireLandTwoOrMorePlotsInland" type="boolean"  default="false"/>
+		<Column name="AvoidLandTwoOrMorePlotsInland" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAnyPlotType" type="boolean"  default="true"/>
+		<Column name="CoreTileCanBeFlatland" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeHills" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeMountain" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeOcean" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAnyTerrainType" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeGrass" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBePlains" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeDesert" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeTundra" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeSnow" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeShallowWater" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeDeepWater" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAnyFeatureType" type="boolean"  default="true"/>
+		<Column name="CoreTileCanBeNoFeature" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeForest" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeJungle" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeOasis" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeFloodPlains" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeMarsh" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeIce" type="boolean"  default="false"/>
+		<Column name="CoreTileCanBeAtoll" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesCareAboutPlotTypes" type="boolean"  default="fa;se"/>
+		<Column name="AdjacentTilesAvoidAnyland" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesRequireFlatland" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentFlatland" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireHills" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireHills" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentHills" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireMountain" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireMountain" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentMountain" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireHillsPlusMountains" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireHillsPlusMountains" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentHillsPlusMountains" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireOcean" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireOcean" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentOcean" type="integer"  default="0"/>
-		<Column name="AdjacentTilesAvoidFlatland" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidFlatland" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentFlatland" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidHills" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidHills" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentHills" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidMountain" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidMountain" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentMountain" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidHillsPlusMountains" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidHillsPlusMountains" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentHillsPlusMountains" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidOcean" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidOcean" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentOcean" type="integer"  default="99"/>
-		<Column name="AdjacentTilesCareAboutTerrainTypes" type="boolean"  default="0"/>
-		<Column name="AdjacentTilesRequireGrass" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesCareAboutTerrainTypes" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesRequireGrass" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentGrass" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequirePlains" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequirePlains" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentPlains" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireDesert" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireDesert" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentDesert" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireTundra" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireTundra" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentTundra" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireSnow" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireSnow" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentSnow" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireShallowWater" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireShallowWater" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentShallowWater" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireDeepWater" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireDeepWater" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentDeepWater" type="integer"  default="0"/>
-		<Column name="AdjacentTilesAvoidGrass" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidGrass" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentGrass" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidPlains" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidPlains" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentPlains" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidDesert" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidDesert" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentDesert" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidTundra" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidTundra" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentTundra" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidSnow" type="boolean"  default="1"/>
+		<Column name="AdjacentTilesAvoidSnow" type="boolean"  default="true"/>
 		<Column name="MaximumAllowedAdjacentSnow" type="integer"  default="0"/>
-		<Column name="AdjacentTilesAvoidShallowWater" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidShallowWater" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentShallowWater" type="integer"  default="99"/>
-		<Column name="AdjacentTilesAvoidDeepWater" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesAvoidDeepWater" type="boolean"  default="false"/>
 		<Column name="MaximumAllowedAdjacentDeepWater" type="integer"  default="99"/>
-		<Column name="AdjacentTilesCareAboutFeatureTypes" type="boolean"  default="0"/>
-		<Column name="AdjacentTilesRequireNoFeature" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesCareAboutFeatureTypes" type="boolean"  default="false"/>
+		<Column name="AdjacentTilesRequireNoFeature" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentNoFeature" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireForest" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireForest" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentForest" type="integer"  default="0"/>
-		<Column name="AdjacentTilesRequireJungle" type="boolean"  default="0"/>
+		<Column name="AdjacentTilesRequireJungle" type="boolean"  default="false"/>
 		<Column name="RequiredNumberOfAdjacentJungle" type="integer"  default="0"/>
 		<Column name="AdjacentTilesRequireOasis" type="boolean"  default="0"/>
 		<Column name="RequiredNumberOfAdjacentOasis" type="integer"  default="0"/>
@@ -140674,99 +140674,16 @@
 		<Row> 
 			<ID>0</ID> 
 			<NaturalWonderType>FEATURE_CRATER</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
 			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
 			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
 			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
 			<AdjacentTilesAvoidHillsPlusMountains>true</AdjacentTilesAvoidHillsPlusMountains> 
 			<MaximumAllowedAdjacentHillsPlusMountains>4</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
 			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
 			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -140803,99 +140720,19 @@
 		<Row> 
 			<ID>1</ID> 
 			<NaturalWonderType>FEATURE_FUJI</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
 			<AdjacentTilesAvoidHills>true</AdjacentTilesAvoidHills> 
 			<MaximumAllowedAdjacentHills>2</MaximumAllowedAdjacentHills> 
 			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>0</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
 			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
 			<MaximumAllowedAdjacentDesert>0</MaximumAllowedAdjacentDesert> 
 			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
 			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
 			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -140932,99 +140769,17 @@
 		<Row> 
 			<ID>2</ID> 
 			<NaturalWonderType>FEATURE_MESA</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
 			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
 			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
 			<AdjacentTilesRequireHills>true</AdjacentTilesRequireHills> 
 			<RequiredNumberOfAdjacentHills>2</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
 			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
 			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
 			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141061,99 +140816,15 @@
 		<Row> 
 			<ID>3</ID> 
 			<NaturalWonderType>FEATURE_REEF</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
 			<AvoidFreshWater>false</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
 			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
 			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>0</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
 			<MaximumAllowedAdjacentHillsPlusMountains>0</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141190,99 +140861,15 @@
 		<Row> 
 			<ID>4</ID> 
 			<NaturalWonderType>FEATURE_VOLCANO</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
 			<AvoidFreshWater>false</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
 			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
 			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>0</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
 			<MaximumAllowedAdjacentHillsPlusMountains>0</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141319,99 +140906,20 @@
 		<Row> 
 			<ID>5</ID> 
 			<NaturalWonderType>FEATURE_GIBRALTAR</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
 			<AvoidLandAdjacentToOcean>false</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
 			<CoreTileCanBeFlatland>true</CoreTileCanBeFlatland> 
 			<CoreTileCanBeHills>true</CoreTileCanBeHills> 
 			<CoreTileCanBeMountain>true</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
 			<CoreTileCanBeTundra>true</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>0</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
 			<AdjacentTilesAvoidPlains>true</AdjacentTilesAvoidPlains> 
 			<MaximumAllowedAdjacentPlains>2</MaximumAllowedAdjacentPlains> 
 			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
 			<MaximumAllowedAdjacentDesert>0</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141448,99 +140956,16 @@
 		<Row> 
 			<ID>6</ID> 
 			<NaturalWonderType>FEATURE_GEYSER</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
 			<CoreTileCanBeAnyTerrainType>true</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
 			<AdjacentTilesRequireHillsPlusMountains>true</AdjacentTilesRequireHillsPlusMountains> 
 			<RequiredNumberOfAdjacentHillsPlusMountains>3</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
 			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>4</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
 			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
 			<MaximumAllowedAdjacentDesert>3</MaximumAllowedAdjacentDesert> 
 			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
 			<MaximumAllowedAdjacentTundra>3</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141577,99 +141002,8 @@
 		<Row> 
 			<ID>7</ID> 
 			<NaturalWonderType>FEATURE_FOUNTAIN_YOUTH</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
 			<OccurrenceFrequency>5</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
 			<CoreTileCanBeAnyTerrainType>true</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141706,99 +141040,11 @@
 		<Row> 
 			<ID>8</ID> 
 			<NaturalWonderType>FEATURE_POTOSI</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
 			<OccurrenceFrequency>5</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
 			<CoreTileCanBeAnyTerrainType>true</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
 			<AdjacentTilesRequireHills>true</AdjacentTilesRequireHills> 
 			<RequiredNumberOfAdjacentHills>1</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -141835,97 +141081,9 @@
 		<Row> 
 			<ID>9</ID> 
 			<NaturalWonderType>FEATURE_EL_DORADO</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
 			<OccurrenceFrequency>5</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
 			<CoreTileCanBeAnyTerrainType>true</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
 			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
 			<AdjacentTilesRequireJungle>true</AdjacentTilesRequireJungle> 
 			<RequiredNumberOfAdjacentJungle>1</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
@@ -141964,99 +141122,15 @@
 		<Row> 
 			<ID>14</ID> 
 			<NaturalWonderType>FEATURE_SRI_PADA</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
 			<AvoidLandAdjacentToOcean>false</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
 			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
 			<MaximumAllowedAdjacentDesert>0</MaximumAllowedAdjacentDesert> 
 			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
 			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
 			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -142093,99 +141167,16 @@
 		<Row> 
 			<ID>15</ID> 
 			<NaturalWonderType>FEATURE_MT_SINAI</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
 			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
 			<AdjacentTilesRequireDesert>true</AdjacentTilesRequireDesert> 
 			<RequiredNumberOfAdjacentDesert>3</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
 			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
 			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
 			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
 			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
 			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -142222,99 +141213,14 @@
 		<Row> 
 			<ID>16</ID> 
 			<NaturalWonderType>FEATURE_MT_KAILASH</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
 			<AdjacentTilesRequireHillsPlusMountains>true</AdjacentTilesRequireHillsPlusMountains> 
 			<RequiredNumberOfAdjacentHillsPlusMountains>4</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
 			<AdjacentTilesAvoidDesert>true</AdjacentTilesAvoidDesert> 
 			<MaximumAllowedAdjacentDesert>1</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
 			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -142351,99 +141257,16 @@
 		<Row> 
 			<ID>17</ID> 
 			<NaturalWonderType>FEATURE_ULURU</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
 			<CoreTileCanBeDesert>true</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
 			<AdjacentTilesCareAboutTerrainTypes>true</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
 			<AdjacentTilesRequirePlains>true</AdjacentTilesRequirePlains> 
 			<RequiredNumberOfAdjacentPlains>3</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
 			<AdjacentTilesAvoidGrass>true</AdjacentTilesAvoidGrass> 
 			<MaximumAllowedAdjacentGrass>0</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
 			<AdjacentTilesAvoidTundra>true</AdjacentTilesAvoidTundra> 
 			<MaximumAllowedAdjacentTundra>0</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
 			<AdjacentTilesCareAboutFeatureTypes>true</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -142480,99 +141303,7 @@
 		<Row> 
 			<ID>18</ID> 
 			<NaturalWonderType>FEATURE_LAKE_VICTORIA</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
 			<CoreTileCanBeAnyTerrainType>true</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
-			<AdjacentTilesCareAboutPlotTypes>false</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
-			<AdjacentTilesAvoidMountain>false</AdjacentTilesAvoidMountain> 
-			<MaximumAllowedAdjacentMountain>99</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -142609,99 +141340,13 @@
 		<Row> 
 			<ID>19</ID> 
 			<NaturalWonderType>FEATURE_KILIMANJARO</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
-			<OccurrenceFrequency>10</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
-			<CoreTileCanBeAnyTerrainType>false</CoreTileCanBeAnyTerrainType> 
 			<CoreTileCanBeGrass>true</CoreTileCanBeGrass> 
 			<CoreTileCanBePlains>true</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
 			<AdjacentTilesRequireHills>true</AdjacentTilesRequireHills> 
 			<RequiredNumberOfAdjacentHills>2</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
 			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
@@ -142738,99 +141383,11 @@
 		<Row> 
 			<ID>20</ID> 
 			<NaturalWonderType>FEATURE_SOLOMONS_MINES</NaturalWonderType> 
-			<EligibilityMethodNumber>-1</EligibilityMethodNumber> 
 			<OccurrenceFrequency>4</OccurrenceFrequency> 
-			<RequireBiggestLandmass>false</RequireBiggestLandmass> 
-			<AvoidBiggestLandmass>false</AvoidBiggestLandmass> 
-			<RequireFreshWater>false</RequireFreshWater> 
-			<AvoidFreshWater>true</AvoidFreshWater> 
-			<LandBased>true</LandBased> 
-			<RequireLandAdjacentToOcean>false</RequireLandAdjacentToOcean> 
-			<AvoidLandAdjacentToOcean>true</AvoidLandAdjacentToOcean> 
-			<RequireLandOnePlotInland>false</RequireLandOnePlotInland> 
-			<AvoidLandOnePlotInland>false</AvoidLandOnePlotInland> 
-			<RequireLandTwoOrMorePlotsInland>false</RequireLandTwoOrMorePlotsInland> 
-			<AvoidLandTwoOrMorePlotsInland>false</AvoidLandTwoOrMorePlotsInland> 
-			<CoreTileCanBeAnyPlotType>true</CoreTileCanBeAnyPlotType> 
-			<CoreTileCanBeFlatland>false</CoreTileCanBeFlatland> 
-			<CoreTileCanBeHills>false</CoreTileCanBeHills> 
-			<CoreTileCanBeMountain>false</CoreTileCanBeMountain> 
-			<CoreTileCanBeOcean>false</CoreTileCanBeOcean> 
 			<CoreTileCanBeAnyTerrainType>true</CoreTileCanBeAnyTerrainType> 
-			<CoreTileCanBeGrass>false</CoreTileCanBeGrass> 
-			<CoreTileCanBePlains>false</CoreTileCanBePlains> 
-			<CoreTileCanBeDesert>false</CoreTileCanBeDesert> 
-			<CoreTileCanBeTundra>false</CoreTileCanBeTundra> 
-			<CoreTileCanBeSnow>false</CoreTileCanBeSnow> 
-			<CoreTileCanBeShallowWater>false</CoreTileCanBeShallowWater> 
-			<CoreTileCanBeDeepWater>false</CoreTileCanBeDeepWater> 
-			<CoreTileCanBeAnyFeatureType>true</CoreTileCanBeAnyFeatureType> 
-			<CoreTileCanBeNoFeature>false</CoreTileCanBeNoFeature> 
-			<CoreTileCanBeForest>false</CoreTileCanBeForest> 
-			<CoreTileCanBeJungle>false</CoreTileCanBeJungle> 
-			<CoreTileCanBeOasis>false</CoreTileCanBeOasis> 
-			<CoreTileCanBeFloodPlains>false</CoreTileCanBeFloodPlains> 
-			<CoreTileCanBeMarsh>false</CoreTileCanBeMarsh> 
-			<CoreTileCanBeIce>false</CoreTileCanBeIce> 
-			<CoreTileCanBeAtoll>false</CoreTileCanBeAtoll> 
 			<AdjacentTilesCareAboutPlotTypes>true</AdjacentTilesCareAboutPlotTypes> 
-			<AdjacentTilesAvoidAnyland>false</AdjacentTilesAvoidAnyland> 
-			<AdjacentTilesRequireFlatland>false</AdjacentTilesRequireFlatland> 
-			<RequiredNumberOfAdjacentFlatland>0</RequiredNumberOfAdjacentFlatland> 
-			<AdjacentTilesRequireHills>false</AdjacentTilesRequireHills> 
-			<RequiredNumberOfAdjacentHills>0</RequiredNumberOfAdjacentHills> 
-			<AdjacentTilesRequireMountain>false</AdjacentTilesRequireMountain> 
-			<RequiredNumberOfAdjacentMountain>0</RequiredNumberOfAdjacentMountain> 
-			<AdjacentTilesRequireHillsPlusMountains>false</AdjacentTilesRequireHillsPlusMountains> 
-			<RequiredNumberOfAdjacentHillsPlusMountains>0</RequiredNumberOfAdjacentHillsPlusMountains> 
-			<AdjacentTilesRequireOcean>false</AdjacentTilesRequireOcean> 
-			<RequiredNumberOfAdjacentOcean>0</RequiredNumberOfAdjacentOcean> 
-			<AdjacentTilesAvoidFlatland>false</AdjacentTilesAvoidFlatland> 
-			<MaximumAllowedAdjacentFlatland>99</MaximumAllowedAdjacentFlatland> 
-			<AdjacentTilesAvoidHills>false</AdjacentTilesAvoidHills> 
-			<MaximumAllowedAdjacentHills>99</MaximumAllowedAdjacentHills> 
 			<AdjacentTilesAvoidMountain>true</AdjacentTilesAvoidMountain> 
 			<MaximumAllowedAdjacentMountain>2</MaximumAllowedAdjacentMountain> 
-			<AdjacentTilesAvoidHillsPlusMountains>false</AdjacentTilesAvoidHillsPlusMountains> 
-			<MaximumAllowedAdjacentHillsPlusMountains>99</MaximumAllowedAdjacentHillsPlusMountains> 
-			<AdjacentTilesAvoidOcean>false</AdjacentTilesAvoidOcean> 
-			<MaximumAllowedAdjacentOcean>99</MaximumAllowedAdjacentOcean> 
-			<AdjacentTilesCareAboutTerrainTypes>false</AdjacentTilesCareAboutTerrainTypes> 
-			<AdjacentTilesRequireGrass>false</AdjacentTilesRequireGrass> 
-			<RequiredNumberOfAdjacentGrass>0</RequiredNumberOfAdjacentGrass> 
-			<AdjacentTilesRequirePlains>false</AdjacentTilesRequirePlains> 
-			<RequiredNumberOfAdjacentPlains>0</RequiredNumberOfAdjacentPlains> 
-			<AdjacentTilesRequireDesert>false</AdjacentTilesRequireDesert> 
-			<RequiredNumberOfAdjacentDesert>0</RequiredNumberOfAdjacentDesert> 
-			<AdjacentTilesRequireTundra>false</AdjacentTilesRequireTundra> 
-			<RequiredNumberOfAdjacentTundra>0</RequiredNumberOfAdjacentTundra> 
-			<AdjacentTilesRequireSnow>false</AdjacentTilesRequireSnow> 
-			<RequiredNumberOfAdjacentSnow>0</RequiredNumberOfAdjacentSnow> 
-			<AdjacentTilesRequireShallowWater>false</AdjacentTilesRequireShallowWater> 
-			<RequiredNumberOfAdjacentShallowWater>0</RequiredNumberOfAdjacentShallowWater> 
-			<AdjacentTilesRequireDeepWater>false</AdjacentTilesRequireDeepWater> 
-			<RequiredNumberOfAdjacentDeepWater>0</RequiredNumberOfAdjacentDeepWater> 
-			<AdjacentTilesAvoidGrass>false</AdjacentTilesAvoidGrass> 
-			<MaximumAllowedAdjacentGrass>99</MaximumAllowedAdjacentGrass> 
-			<AdjacentTilesAvoidPlains>false</AdjacentTilesAvoidPlains> 
-			<MaximumAllowedAdjacentPlains>99</MaximumAllowedAdjacentPlains> 
-			<AdjacentTilesAvoidDesert>false</AdjacentTilesAvoidDesert> 
-			<MaximumAllowedAdjacentDesert>99</MaximumAllowedAdjacentDesert> 
-			<AdjacentTilesAvoidTundra>false</AdjacentTilesAvoidTundra> 
-			<MaximumAllowedAdjacentTundra>99</MaximumAllowedAdjacentTundra> 
-			<AdjacentTilesAvoidSnow>true</AdjacentTilesAvoidSnow> 
-			<MaximumAllowedAdjacentSnow>0</MaximumAllowedAdjacentSnow> 
-			<AdjacentTilesAvoidShallowWater>false</AdjacentTilesAvoidShallowWater> 
-			<MaximumAllowedAdjacentShallowWater>99</MaximumAllowedAdjacentShallowWater> 
-			<AdjacentTilesAvoidDeepWater>false</AdjacentTilesAvoidDeepWater> 
-			<MaximumAllowedAdjacentDeepWater>99</MaximumAllowedAdjacentDeepWater> 
-			<AdjacentTilesCareAboutFeatureTypes>false</AdjacentTilesCareAboutFeatureTypes> 
-			<AdjacentTilesRequireNoFeature>false</AdjacentTilesRequireNoFeature> 
-			<RequiredNumberOfAdjacentNoFeature>0</RequiredNumberOfAdjacentNoFeature> 
-			<AdjacentTilesRequireForest>false</AdjacentTilesRequireForest> 
-			<RequiredNumberOfAdjacentForest>0</RequiredNumberOfAdjacentForest> 
-			<AdjacentTilesRequireJungle>false</AdjacentTilesRequireJungle> 
-			<RequiredNumberOfAdjacentJungle>0</RequiredNumberOfAdjacentJungle> 
 			<AdjacentTilesRequireOasis>false</AdjacentTilesRequireOasis> 
 			<RequiredNumberOfAdjacentOasis>0</RequiredNumberOfAdjacentOasis> 
 			<AdjacentTilesRequireFloodPlains>false</AdjacentTilesRequireFloodPlains> 
