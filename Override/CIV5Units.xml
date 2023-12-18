@@ -304840,7 +304840,7 @@ Fruitstrike
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>

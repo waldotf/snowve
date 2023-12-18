@@ -142432,7 +142432,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +3 [ICON_PRODUCTION] Production from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
