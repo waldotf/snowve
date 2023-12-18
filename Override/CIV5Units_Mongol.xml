@@ -70,7 +70,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 2 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
+			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 4 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from each city following this religion, +50% Religious City Pressure. 4 [ICON_CULTURE] Culture from the Palace. 
+				+2 [ICON_GOLD] Gold from each city following this religion, +25% Religious City Pressure. 4 [ICON_CULTURE] Culture from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -13217,7 +13217,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Tundra tiles
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Tundra tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA_NWS"> 
@@ -13617,7 +13617,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion that have at least 3 [ICON_CITIZEN] Population.
+				+1 [ICON_GOLD] Gold, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -13812,7 +13812,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS"> 
 			<Text>
-				+2 [ICON_CULTURE] and +1 [ICON_PEACE] Faith from Silk, Dyes, Perfume, and Tobacco
+				+2 [ICON_CULTURE] and +1 [ICON_PEACE] Faith from Silk, Dyes, and Perfume
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT"> 
@@ -13867,7 +13867,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Sheep
+				+1 [ICON_CULTURE] Culture from Pastures
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY_SHORT"> 
@@ -14227,7 +14227,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +20% [ICON_FOOD] Growth (excess Food) in all cities
+				+1 [ICON_FOOD] Food and +25% [ICON_FOOD] Growth (excess Food) in all cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
@@ -14312,7 +14312,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS"> 
 			<Text>
-				+6 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites, and Inquisitors and Prophets reduce this religion's presence by half (instead of eliminating it)
+				+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites, and Inquisitors and Prophets reduce this religion's presence by half (instead of eliminating it)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS_SHORT"> 
@@ -66299,7 +66299,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100954,7 +100954,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112462,7 +112462,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +2 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] Production from Plantations.
+				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +3 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] Production from Plantations.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_TEXT"> 
@@ -112477,7 +112477,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Military Academies and Armories and they each provide +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Military Academies and Armories and they each provide +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_PYRAMID"> 
@@ -133926,7 +133926,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_GOLDEN_AGES"> 
 			<Text>
-				[ICON_GOLDEN_AGE] Golden Ages last 50% longer. During a Golden Age, units receive +1 [ICON_MOVES] Movement and a +10% [ICON_STRENGTH] Combat Strength bonus.
+				[ICON_GOLDEN_AGE] Golden Ages last 50% longer. During a Golden Age, units receive a +10% [ICON_STRENGTH] Combat Strength bonus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_GOLDEN_AGES_SHORT"> 
@@ -134561,7 +134561,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				Start with an Apedemak's Bow.
+				+1 [ICON_FOOD] from Flood Plains and Desert tiles. Start with an extra Apedemak's Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
@@ -140005,7 +140005,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				Non-Air units trained in this city receive march.
+				Units heal 15 HP upon killing a unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -141984,7 +141984,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE">
-			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_GOLD] Gold, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +6 [ICON_FOOD] Food, +3 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_GOLD] Gold, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +6 [ICON_FOOD] Food, +6 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT">
@@ -142001,13 +142001,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+4 [ICON_CULTURE] Culture in Cities with at least 4 [ICON_CITIZEN] Citizens.</Text>
+			<Text>+6 [ICON_CULTURE] Culture in Cities with at least 9 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production Universities.</Text>
+			<Text>+2 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -142021,7 +142021,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
-			<Text>+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] </Text>
+			<Text>+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
@@ -142029,7 +142029,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold from Water Mills and Lighthouses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production from Water Mills and Lighthouses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
@@ -142047,7 +142047,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture from Shrines, +4 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Shrines and Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -142074,17 +142074,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
 			<Text>Goddess of Protection</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MOO" />
-		<Row Tag="TXT_KEY_BELIEF_MOO">
-			<Text>+1 [ICON_CULTURE] Culture from Horses and Cows</Text>
+		<Delete Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS" />
+		<Row Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS">
+			<Text>+1 [ICON_CULTURE] Culture from Sheep</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MOO_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_MOO_SHORT">
-			<Text>Haymanot</Text>
+		<Delete Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT" />
+		<Row Tag="TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT">
+			<Text>Council of Shepherds</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE"/>
 		<Row Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE">
-			<Text>+1 [ICON_PEACE] Faith from Desert and +1 [ICON_PEACE] from Flood Plains</Text>
+			<Text>+1 [ICON_CULTURE] Culture from Desert</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_EARTH_MOTHER" />
 		<Row Tag="TXT_KEY_BELIEF_EARTH_MOTHER">
@@ -142136,7 +142136,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GOD_FESTIVALS" />
 		<Row Tag="TXT_KEY_BELIEF_GOD_FESTIVALS">
-			<Text>+1 [ICON_PRODUCTION] Production from Sugar, Wine and Spices</Text>
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Sugar, Wine, Spices, and Tobacco</Text>
 		</Row>
 		<!-- Founders -->
 		<Delete Tag="TXT_KEY_BELIEF_ZAKAT" />
@@ -142241,12 +142241,12 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital. Provides a free Worker.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, and greatly expands the rate of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders.
+				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, and greatly expands the rate of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders. Provides a free Worker.
 			</Text>
 		</Replace>
 		
@@ -142426,13 +142426,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture and +2 [ICON_PRODUCTION] Production from Walls. +2 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production from Castles. +4 [ICON_HAPPINESS_1] Happiness from Arsenals.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_PRODUCTION] Production from Walls and Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +3 [ICON_PRODUCTION] Production from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
@@ -142444,7 +142444,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Xian</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN">
-			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Strategic Resources.</Text>
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Strategic Resources.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED_SHORT">
 			<Text>Greed</Text>
@@ -142462,7 +142462,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawk's Spirit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT">
-			<Text>+10 [ICON_PEACE] Faith from Aqueducts.</Text>
+			<Text>+8 [ICON_PEACE] Faith from Aqueducts.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
@@ -142582,7 +142582,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
 			<Text>
-				Temples provide +3 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production. [COLOR_RED] Cannot be picked with Choral Music or Feed the World [ENDCOLOR]
+				Temples provide +1 [ICON_GOLD] Gold, +1 [ICON_HAPPINESS_1] Happiness, and +3 [ICON_PRODUCTION] Production. [COLOR_RED] Cannot be picked with Choral Music or Feed the World [ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
@@ -142683,7 +142683,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer.
+				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">

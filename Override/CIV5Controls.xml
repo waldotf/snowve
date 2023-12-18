@@ -8538,6 +8538,8 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_SHOCK_2</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_DRILL_2</PromotionPrereqOr2>
+			<PromotionPrereqOr3>PROMOTION_HELI_AMBUSH_2</PromotionPrereqOr3>
+			<PromotionPrereqOr4>PROMOTION_HELI_MOBILITY_2</PromotionPrereqOr4>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CHARGE</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -26063,7 +26065,7 @@
 			<FriendlyLandsModifier>0</FriendlyLandsModifier>
 			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier>
 			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier>
-			<HPHealedIfDestroyEnemy>25</HPHealedIfDestroyEnemy>
+			<HPHealedIfDestroyEnemy>15</HPHealedIfDestroyEnemy>
 			<ExtraWithdrawal>0</ExtraWithdrawal>
 			<EmbarkExtraVisibility>0</EmbarkExtraVisibility>
 			<EmbarkDefenseModifier>0</EmbarkDefenseModifier>
