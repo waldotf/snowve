@@ -304888,7 +304888,7 @@ Fruitstrike
 			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>10</YieldChange>
+			<YieldChange>8</YieldChange>
 		</Row>
 		<Update>
 			<Set YieldChange="0" />
