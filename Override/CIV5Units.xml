@@ -276411,7 +276411,7 @@ Fruitstrike
 			<UnitType>UNIT_MAORI_PIONEER</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
 		</Row>
-		
+		<!--
 		<Row> 
 			<UnitType>UNIT_MACHINE_GUN</UnitType> 
 			<PromotionType>PROMOTION_LOGISTICS</PromotionType> 
@@ -276420,7 +276420,7 @@ Fruitstrike
 			<UnitType>UNIT_BAZOOKA</UnitType> 
 			<PromotionType>PROMOTION_LOGISTICS</PromotionType> 
 		</Row>
-		
+		-->
 		<Row>
 			<UnitType>UNIT_NUBIAN_BOW</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
@@ -290666,9 +290666,9 @@ Fruitstrike
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>3</Moves>
+			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>1</Range>
+			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_MACHINE_GUN</Class>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
@@ -292444,9 +292444,9 @@ Fruitstrike
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>3</Moves>
+			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>1</Range>
+			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_BAZOOKA</Class>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
