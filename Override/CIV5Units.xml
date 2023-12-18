@@ -27050,6 +27050,153 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<Happiness>3</Happiness>
+		</Row>
+		<!-- Circus Maximus -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- East India Company -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Grand Temple -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Hermitage -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Heroic Epic -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Ironworks -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National College -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National Epic -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National Intelligence Agency -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- National Visitor Center -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<!-- Oxford University -->
+		<Row>
+			<BeliefType>BELIEF_KOTEL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Delete BeliefType="BELIEF_PEACE_GARDENS" />
+		<Row>
+			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FUKUJIN</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GREED</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<Happiness>4</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CLERGY</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CLERGY</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CLERGY</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WALAYAH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WALAYAH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<Happiness>6</Happiness>
+		</Row>
 	</Belief_BuildingClassHappiness>
 
 	<Table name="Belief_BuildingClassTourism">
@@ -27283,14 +27430,14 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
@@ -303946,79 +304093,6 @@ Fruitstrike
 			<Enhancer>true</Enhancer>
 		</Row>
 	</Beliefs>
-	<Belief_BuildingClassHappiness>
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>3</Happiness>
-		</Row>
-		<!-- Circus Maximus -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- East India Company -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- Grand Temple -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- Hermitage -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- Heroic Epic -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- Ironworks -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- National College -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- National Epic -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- National Intelligence Agency -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- National Visitor Center -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<!-- Oxford University -->
-		<Row>
-			<BeliefType>BELIEF_KOTEL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-	</Belief_BuildingClassHappiness>
 	<Belief_BuildingClassYieldChanges>
 		<Row>
 			<BeliefType>BELIEF_HAJJ</BeliefType>
@@ -305015,64 +305089,6 @@ Fruitstrike
 			<YieldChange>1</YieldChange>
 		</Row>
 	</Belief_BuildingClassYieldChanges>
-	<Belief_BuildingClassHappiness>
-		<Delete BeliefType="BELIEF_PEACE_GARDENS" />
-		<Row>
-			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FUKUJIN</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_GREED</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
-			<Happiness>4</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CLERGY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CLERGY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CLERGY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-	</Belief_BuildingClassHappiness>
 	<Belief_YieldChangeAnySpecialist>
 		<!-- Servants of God updated here -->
 		<Delete BeliefType="BELIEF_SERVANTS" />
@@ -305846,23 +305862,7 @@ Fruitstrike
 		</Row>
 		-->
 	</Belief_BuildingClassYieldChanges>
-	<Belief_BuildingClassHappiness>
-		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<Happiness>6</Happiness>
-		</Row>
-	</Belief_BuildingClassHappiness>
+
 	<Belief_ResourceYieldChanges>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
