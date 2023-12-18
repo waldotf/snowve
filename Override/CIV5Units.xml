@@ -304906,24 +304906,24 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
-		</Row>
+		</Row> -->
 		<Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
-		</Row>
+		</Row> -->
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>

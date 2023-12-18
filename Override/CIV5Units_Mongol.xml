@@ -142029,7 +142029,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold from Water Mills and Lighthouses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production from Water Mills and Lighthouses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
