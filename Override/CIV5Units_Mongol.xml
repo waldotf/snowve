@@ -142683,7 +142683,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer.
+				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
