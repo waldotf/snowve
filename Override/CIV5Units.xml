@@ -32694,7 +32694,7 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>93</ID>
 			<Type>BELIEF_HORY_WARRIORS</Type>
 			<Description>TXT_KEY_BELIEF_HORY_WARRIORS</Description>
@@ -32750,7 +32750,7 @@ Fruitstrike
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>94</ID>
 			<Type>BELIEF_CITY_OF_GOD</Type>
