@@ -13217,7 +13217,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Tundra tiles
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Tundra tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA_NWS"> 
