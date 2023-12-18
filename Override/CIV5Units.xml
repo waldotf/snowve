@@ -237450,7 +237450,7 @@ Fruitstrike
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
