@@ -305351,7 +305351,7 @@ Fruitstrike
 
 	<Beliefs>
 		<Update>
-			<Set Follower="false" Reformation="true" CityGrowthModifier="20" RequiresPeace="false" />
+			<Set Follower="false" Reformation="true" CityGrowthModifier="25" RequiresPeace="false" />
 			<Where Type="BELIEF_SWORD_PLOWSHARES" />
 		</Update>
 		<Update>
