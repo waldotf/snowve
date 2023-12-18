@@ -27034,7 +27034,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<Happiness>2</Happiness>
+			<Happiness>4</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_STARLIGHT</BeliefType>
