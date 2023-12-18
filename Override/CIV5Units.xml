@@ -305860,7 +305860,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<Happiness>3</Happiness>
+			<Happiness>6</Happiness>
 		</Row>
 	</Belief_BuildingClassHappiness>
 	<Belief_ResourceYieldChanges>
