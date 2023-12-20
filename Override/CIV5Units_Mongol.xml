@@ -8100,7 +8100,7 @@
 		</Replace>
 		<!-- Israel Text -->
 		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE_HELP">
-			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production, but is more expensive to construct.</Text>
+			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production.</Text>
 		</Replace>
 		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE">
 			<Text>Yeshiva</Text>
