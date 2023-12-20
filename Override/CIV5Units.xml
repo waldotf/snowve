@@ -29008,18 +29008,29 @@ Fruitstrike
 	</Table>
 	<Belief_YieldChangePerXForeignFollowers>
 		<Delete />
-
-		<Row>
-			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<ForeignFollowers>5</ForeignFollowers>
-		</Row>
 		<Row>
 			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<ForeignFollowers>2</ForeignFollowers>
 		</Row>
 	</Belief_YieldChangePerXForeignFollowers>
+
+	<!-- Ashwin: new table for yield change per X GLOBAL followers. Only supports science, culture, faith.-->
+
+	<Table name="Belief_YieldChangePerXFollowers">
+		<Column name="BeliefType" type="text" />
+		<Column name="YieldType" type="integer" />
+		<Column name="Followers" type="integer" default="0" />
+	</Table>
+	<Belief_YieldChangePerXFollowers>
+		<Delete />
+		<Row>
+			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Followers>5</Followers>
+		</Row>
+	</Belief_YieldChangePerXFollowers>
+
 
 	<Table name="Belief_YieldChangeTradeRoute">
 		<Column name="BeliefType" type="text" />
