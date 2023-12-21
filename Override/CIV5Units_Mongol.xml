@@ -101677,7 +101677,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+5% [ICON_STRENGTH] Combat Strength for all Units and military units gain 50% more Experience from combat. Gain an additional +5% [ICON_STRENGTH] Combat Strength while in foreign territory for all military units. +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Courthouses and built half the usual time.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]Military units gain 50% more Experience from combat. [ICON_GREAT_GENERAL] Great Generals spawn 20% faster. +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Courthouses and built half the usual time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -102297,7 +102297,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade. [ICON_GREAT_GENERAL] Great Generals spawn 20% faster.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102412,7 +102412,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE] Greatly increases border expansion. Garrisoned units cost no maintenance and cities with a garrison gain +25% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]Greatly increases border expansion. Garrisoned units cost no maintenance and cities with a garrison gain +25% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -107267,7 +107267,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MORALE_HELP"> 
 			<Text>
-				+15% [ICON_STRENGTH] Combat Strength.
+				+10% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MOSASA"> 

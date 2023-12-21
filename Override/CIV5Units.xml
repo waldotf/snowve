@@ -145795,6 +145795,7 @@
 			<NumFreePolicies>0</NumFreePolicies> 
 			<NumFreeGreatPeople>0</NumFreeGreatPeople> 
 			<StrategicResourceMod>0</StrategicResourceMod> 
+			<GreatGeneralRateModifier>20</GreatGeneralRateModifier> 
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier> 
 			<GreatWriterRateModifier>0</GreatWriterRateModifier> 
 			<GreatArtistRateModifier>0</GreatArtistRateModifier> 
@@ -145818,7 +145819,7 @@
 			<FreeUnitsPopulationPercent>0</FreeUnitsPopulationPercent> 
 			<FreeMilitaryUnitsPopulationPercent>0</FreeMilitaryUnitsPopulationPercent> 
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit> 
-			<CulturePerGarrisonedUnit>1</CulturePerGarrisonedUnit> 
+			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit> 
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute> 
 			<HappinessPerXPopulation>0</HappinessPerXPopulation> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
@@ -145945,7 +145946,7 @@
 			<NumFreePolicies>0</NumFreePolicies> 
 			<NumFreeGreatPeople>0</NumFreeGreatPeople> 
 			<StrategicResourceMod>0</StrategicResourceMod> 
-			<GreatGeneralRateModifier>20</GreatGeneralRateModifier> 
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier> 
 			<GreatWriterRateModifier>0</GreatWriterRateModifier> 
 			<GreatArtistRateModifier>0</GreatArtistRateModifier> 
@@ -163009,11 +163010,6 @@
 	</Table> 
 	<Policy_FreePromotions>
 		<Delete />
-
-		<Row> 
-			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
-			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
-		</Row>
 		<Row> 
 			<PolicyType>POLICY_PATRIOTIC_WAR</PolicyType> 
 			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
@@ -197383,7 +197379,7 @@
 			<NeutralDamageChance>0</NeutralDamageChance> 
 			<EnemyDamage>0</EnemyDamage> 
 			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>15</CombatPercent> 
+			<CombatPercent>10</CombatPercent> 
 			<CityAttack>0</CityAttack> 
 			<CityDefense>0</CityDefense> 
 			<RangedDefenseMod>0</RangedDefenseMod> 
@@ -197433,6 +197429,7 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
+		<!--
 		<Row> 
 			<ID>86</ID> 
 			<Type>PROMOTION_ADJACENT_BONUS</Type> 
@@ -197555,6 +197552,7 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
+		-->
 		<Row> 
 			<ID>89</ID> 
 			<Type>PROMOTION_GREAT_LIGHTHOUSE</Type> 
@@ -222110,6 +222108,7 @@
 			<PromotionType>PROMOTION_NO_EXPERIENCE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
+		<!--
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
@@ -222130,6 +222129,7 @@
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 		</Row>
+		-->
 		<Row> 
 			<PromotionType>PROMOTION_GREAT_LIGHTHOUSE</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
@@ -222478,10 +222478,12 @@
 			<PromotionType>PROMOTION_MORALE</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
+		<!--
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
+		-->
 		<Row> 
 			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
@@ -222662,6 +222664,7 @@
 			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
 		</Row>
+		<!--
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
@@ -222678,6 +222681,7 @@
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
+		-->
 		<Row> 
 			<PromotionType>PROMOTION_AIR_TARGETING_3</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
@@ -223046,6 +223050,7 @@
 			<PromotionType>PROMOTION_PFLICH</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
+		<!--
 		<Row> 
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
@@ -223062,6 +223067,7 @@
 			<PromotionType>PROMOTION_ADJACENT_BONUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
 		</Row>
+		-->
 	</UnitPromotions_UnitCombats> 
 
 	<Table name="Unit_AITypes">
