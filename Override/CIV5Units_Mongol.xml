@@ -140930,7 +140930,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_OF_LIBERTY_HELP"> 
 			<Text>
-				Requires Freedom. +5 [ICON_HAPPINESS_1] and +5 [ICON_CITIZEN] population in the city in was built. +1 [ICON_GOLD] Gold from Specialists.
+				Requires Freedom. +5 [ICON_HAPPINESS_1] and +5 [ICON_CITIZEN] population in the city in was built. +2 [ICON_PRODUCTION] from Specialists worked in this city..
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_DESC"> 

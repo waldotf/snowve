@@ -45295,6 +45295,20 @@ Fruitstrike
 		</Row>
 	</Building_TechEnhancedYieldChanges>
 
+	<Table name="Building_LocalSpecialistExtraYield">
+		<Column name="BuildingType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" />
+	</Table>
+	<Building_LocalSpecialistExtraYield>
+		<Delete />
+		<Row>
+			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+	</Building_LocalSpecialistExtraYield>
+
 	<Table name="Building_TerrainYieldChanges">
 		<Column name="BuildingType" type="text" />
 		<Column name="TerrainType" type="text" />
@@ -308531,12 +308545,12 @@ Fruitstrike
 		</Row>
 	</Building_YieldChangesPerPop>
 	<Building_SpecialistYieldChanges>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
 			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 	</Building_SpecialistYieldChanges>
 	<Trait_SpecialistYieldChanges>
 		<Row>
