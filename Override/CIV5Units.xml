@@ -115551,11 +115551,6 @@ Fruitstrike
 			<UnitType>UNIT_KOREAN_TURTLE_SHIP</UnitType>
 		</Row> -->
 		<Row>
-			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
-			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
-			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_BABYLON</CivilizationType>
 			<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
@@ -264849,6 +264844,16 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier> 
 			<DefaultUnit>UNIT_SWISS_REISLAUFER</DefaultUnit> 
 		</Row>
+		<Row>
+			<ID>109</ID>
+			<Type>UNITCLASS_HEAVY_ARTILLERY</Type>
+			<Description>TXT_KEY_UNIT_HEAVY_ARTILLERY</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_HEAVY_ARTILLERY</DefaultUnit>
+		</Row>
 	</UnitClasses>
 
 	<Table name="UnitCombatInfos">
@@ -265504,6 +265509,12 @@ Fruitstrike
 			<SelectionSound>AS2D_SELECT_INFANTRY</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_INFANTRY</FirstSelectionSound>
 		</Row>
+		<!-- Ashwin: Placeholders for Heavy Artillery. New art soon please-->
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<SelectionSound>AS2D_SELECT_CANNON</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_CANNON</FirstSelectionSound>
+		</Row>		
 		<Row>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
 			<SelectionSound>AS2D_SELECT_CANNON</SelectionSound>
@@ -269753,6 +269764,10 @@ Fruitstrike
 			<UnitAIType>UNITAI_ESCORT_SEA</UnitAIType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<UnitAIType>UNITAI_RANGED</UnitAIType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
 		</Row>
@@ -271767,6 +271782,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ARTILLERY</UnitType>
+			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
 			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
 		</Row>
 		<Row>
@@ -275450,6 +275469,26 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_KOREAN_HWACHA</UnitType>
+			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<PromotionType>PROMOTION_CITY_SIEGE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
 			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
 		</Row>
 		<Row>
@@ -301593,6 +301632,95 @@ Fruitstrike
 			<PortraitIndex>34</PortraitIndex> 
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
 			<UnitFlagAtlas>SWISS_REISLAUFER_FLAG</UnitFlagAtlas> 
+		</Row>
+		<Row>
+			<Type>UNIT_HEAVY_ARTILLERY</Type>
+			<Description>TXT_KEY_HEAVY_ARTILLERY_HEADING</Description>
+			<Civilopedia>TXT_KEY_HEAVY_ARTILLERY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
+			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
+			<Combat>33</Combat>
+			<RangedCombat>44</RangedCombat>
+			<Cost>500</Cost>
+			<FaithCost>900</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>false</Immobile>
+			<Range>3</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_HEAVY_ARTILLERY</Class>
+			<CombatClass>UNITCOMBAT_SIEGE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_CANNON</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>25</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_U_KOREAN_HWACHA</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>ARTILLERY</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units>
 

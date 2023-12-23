@@ -135630,6 +135630,26 @@ The ship has weather'd every rack; the prize we sought is won."
 				Artillery is a deadly siege weapon, more powerful than a cannon and with a longer range. Like the cannon it has limited visibility and must set up (1 mp) to attack, but its Ranged Combat strength is tremendous. Artillery also has the "indirect fire" ability, allowing it to shoot over obstructions at targets it cannot see (as long as other friendly units can see them). Like other siege weapons, Artillery is vulnerable to melee attack.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_HEADING"> 
+			<Text>
+				Heavy Artillery
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_HELP"> 
+			<Text>
+				Siege unit of the Modern Era.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_STRATEGY"> 
+			<Text>
+				The Heavy Artillery is extremely effective against cities. As it doesn't need to set up before firing, it may shoot cities even in the presence of heavy bomber defense.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_TEXT"> 
+			<Text>
+				Something about interwar developments in artillery should go here. Someone ask Gaue.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ASSYRIAN_SIEGE_TOWER"> 
 			<Text>
 				Siege Tower
