@@ -101142,17 +101142,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS"> 
 			<Text>
-				Aesthetics
+				Art of War
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_CAP"> 
 			<Text>
-				AESTHETICS
+				ART OF WAR
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Aesthetics allows you to construct Amphitheaters, Opera Houses, Museums and Broadcast Towers 100% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era. Additionally, Hermitage receives +20% [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR]. Grants 1 free Social Policy upon completing the tree.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] uses the power of Great Works to greatly improve your military.[NEWLINE][NEWLINE]Adopting Aesthetics allows you to construct Artists', Writers' and Musicians' Guilds 100% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and Great Works provide +10% military production in the city. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -101587,7 +101587,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Monument, Amphitheater, Opera House, Museum and Broadcast Tower. Earn Great Writers, Artists, and Musicians 25% faster.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn Great Writers, Artists, and Musicians 50% faster. +1 [COLOR_BROWNK]Production [ICON_PRODUCTION][ENDCOLOR] from Artist, Writer and Musician specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 

@@ -29191,19 +29191,22 @@
 			<ID>156</ID> 
 			<Type>BUILDINGCLASS_SCRIPTORIUM</Type> 
 			<Description>TXT_KEY_BUILDING_SCRIPTORIUM_DESC</Description> 
-			<DefaultBuilding>BUILDING_SCRIPTORIUM</DefaultBuilding> 
+			<DefaultBuilding>BUILDING_SCRIPTORIUM</DefaultBuilding>
+			<MaxGlobalInstances>100</MaxGlobalInstances> 
 		</Row>
 		<Row> 
 			<ID>157</ID> 
 			<Type>BUILDINGCLASS_GALLERY</Type> 
 			<Description>TXT_KEY_BUILDING_GALLERY_DESC</Description> 
 			<DefaultBuilding>BUILDING_GALLERY</DefaultBuilding> 
+			<MaxGlobalInstances>100</MaxGlobalInstances> 
 		</Row>
 		<Row> 
 			<ID>158</ID> 
 			<Type>BUILDINGCLASS_CONSERVATORY</Type> 
 			<Description>TXT_KEY_BUILDING_CONSERVATORY_DESC</Description> 
 			<DefaultBuilding>BUILDING_CONSERVATORY</DefaultBuilding> 
+			<MaxGlobalInstances>100</MaxGlobalInstances> 
 		</Row>
 		<Row> 
 			<ID>159</ID> 
@@ -30005,6 +30008,21 @@
 			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType> 
 			<DomainType>DOMAIN_AIR</DomainType> 
 			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SCRIPTORIUM</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>10</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GALLERY</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>10</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CONSERVATORY</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>10</Experience> 
 		</Row>
 	</Building_DomainFreeExperiencePerGreatWork> 
 
@@ -37259,11 +37277,6 @@
 			<Yield>10</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_SCRIPTORIUM</BuildingType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_VILNIUS</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>10</Yield> 
@@ -41338,6 +41351,8 @@
 			<ArtDefineTag>ART_DEF_BUILDING_WRITERS_GUILD</ArtDefineTag> 
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<GreatWorkSlotType>GREAT_WORK_SLOT_LITERATURE</GreatWorkSlotType> 
+			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>21</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
 		</Row>
@@ -41351,11 +41366,12 @@
 			<Cost>-1</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<ConquestProb>100</ConquestProb> 
-			<Happiness>1</Happiness> 
 			<BuildingClass>BUILDINGCLASS_GALLERY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_ARTISTS_GUILD</ArtDefineTag> 
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<GreatWorkSlotType>GREAT_WORK_SLOT_ART_ARTIFACT</GreatWorkSlotType> 
+			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>4</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
 		</Row>
@@ -41372,9 +41388,10 @@
 			<BuildingClass>BUILDINGCLASS_CONSERVATORY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_MUSICIANS_GUILD</ArtDefineTag> 
 			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech> 
-			<TechEnhancedTourism>1</TechEnhancedTourism> 
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType> 
+			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>14</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_2</IconAtlas> 
 		</Row>
@@ -144305,11 +144322,11 @@
 			<Help>TXT_KEY_POLICY_CULTURAL_CENTERS_HELP</Help> 
 			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType> 
 			<CultureCost>10</CultureCost> 
-			<GridX>3</GridX> 
+			<GridX>2</GridX> 
 			<GridY>1</GridY> 
-			<GreatWriterRateModifier>25</GreatWriterRateModifier> 
-			<GreatArtistRateModifier>25</GreatArtistRateModifier> 
-			<GreatMusicianRateModifier>25</GreatMusicianRateModifier> 
+			<GreatWriterRateModifier>50</GreatWriterRateModifier> 
+			<GreatArtistRateModifier>50</GreatArtistRateModifier> 
+			<GreatMusicianRateModifier>50</GreatMusicianRateModifier> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
@@ -145531,31 +145548,6 @@
 			<CultureChange>3</CultureChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-				<Row> 
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_HONOR</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<CultureChange>1</CultureChange> 
@@ -146178,22 +146170,17 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_AESTHETICS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_AESTHETICS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_AESTHETICS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_AESTHETICS</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 	</Policy_BuildingClassProductionModifiers> 
