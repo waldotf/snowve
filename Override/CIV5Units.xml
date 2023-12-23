@@ -58946,7 +58946,7 @@ Fruitstrike
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<FreeBuildingThisCity>BUILDINGCLASS_CASTLE</FreeBuildingThisCity>
-			<FreePromotion>PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</FreePromotion>
+			<FreePromotion>PROMOTION_FLANK_ATTACK_BONUS</FreePromotion>
 			<PrereqTech>TECH_GUNPOWDER</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
