@@ -5,7 +5,7 @@
 files, since it is simple XML, and since I (EAP) do not use modbuddy, copy-paste just saves a lot of
 time.
 
-	Credits go to: JFD, MC, Sukritact, Whoward, Lostsword, Cirra, Kuba, Glossen, Bing, Cardboard and
+	Credits go to: JFD, MC, Sukritact, Whoward, Lostsword, Cirra, Kuba, Glossen, Ashwin, Bing, Cardboard and
 Fruitstrike
 	
 -->
@@ -29031,6 +29031,20 @@ Fruitstrike
 		</Row>
 	</Belief_YieldChangePerXFollowers>
 
+	<!-- Ashwin: new table for yield change for X population.-->
+	<Table name="Belief_YieldChangePerXPop">
+		<Column name="BeliefType" type="text" />
+		<Column name="YieldType" type="integer" />
+		<Column name="Population" type="integer" default="0" />
+	</Table>
+	<Belief_YieldChangePerXPop>
+		<Delete />
+		<Row>
+			<BeliefType>BELIEF_KABBALAH</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Population>5</Population>
+		</Row>
+	</Belief_YieldChangePerXPop>
 
 	<Table name="Belief_YieldChangeTradeRoute">
 		<Column name="BeliefType" type="text" />
@@ -305464,7 +305478,6 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_KABBALAH</Description>
 			<ShortDescription>TXT_KEY_BELIEF_KABBALAH_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
-			<MinPopulation>9</MinPopulation>
 		</Row>
 	</Beliefs>
 	<Belief_BuildingClassYieldChanges>
@@ -305548,7 +305561,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_KABBALAH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>6</Yield>
+			<Yield>3</Yield>
 		</Row>
 	</Belief_CityYieldChanges>
 	<Belief_ImprovementYieldChanges>

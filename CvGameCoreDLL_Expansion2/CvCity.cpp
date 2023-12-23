@@ -7686,7 +7686,11 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 			{
 				int iFollowers = GetCityReligions()->GetNumFollowers(eNewMajority);
 
-				int iReligionYieldChange = pReligion->m_Beliefs.GetCityYieldChange(getPopulation(), (YieldTypes)iYield);
+				int iReligionYieldChange =	pReligion->m_Beliefs.GetCityYieldChange(getPopulation(), (YieldTypes)iYield);
+				if(pReligion->m_Beliefs.GetYieldChangePerXPop((YieldTypes)iYield) != 0)
+				{
+					iReligionYieldChange += getPopulation() / pReligion->m_Beliefs.GetYieldChangePerXPop((YieldTypes)iYield);
+				}
 				BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
 				if (eSecondaryPantheon != NO_BELIEF && getPopulation() >= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMinPopulation())
 				{

@@ -107,6 +107,7 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_paiYieldChangePerForeignCity(NULL),
 	m_paiYieldChangePerXForeignFollowers(NULL),
 	m_paiYieldChangePerXFollowers(NULL),
+	m_paiYieldChangePerXPop(NULL),
 	m_piResourceQuantityModifiers(NULL),
 #ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
 	m_ppiImprovementYieldChanges(std::pair<int**, size_t>(NULL, 0)),
@@ -590,6 +591,12 @@ int CvBeliefEntry::GetYieldChangePerXFollowers(int i) const
 	return m_paiYieldChangePerXFollowers ? m_paiYieldChangePerXFollowers[i] : -1;
 }
 
+/// Accessor: Yield change for population in the city
+int CvBeliefEntry::GetYieldChangePerXPop(int i) const
+{
+	return m_paiYieldChangePerXPop ? m_paiYieldChangePerXPop[i] : -1;
+}
+
 /// Accessor:: Additional quantity of a specific resource
 int CvBeliefEntry::GetResourceQuantityModifier(int i) const
 {
@@ -887,6 +894,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	kUtility.PopulateArrayByValue(m_paiYieldChangePerForeignCity, "Yields", "Belief_YieldChangePerForeignCity", "YieldType", "BeliefType", szBeliefType, "Yield");
 	kUtility.PopulateArrayByValue(m_paiYieldChangePerXForeignFollowers, "Yields", "Belief_YieldChangePerXForeignFollowers", "YieldType", "BeliefType", szBeliefType, "ForeignFollowers");
 	kUtility.PopulateArrayByValue(m_paiYieldChangePerXFollowers, "Yields", "Belief_YieldChangePerXFollowers", "YieldType", "BeliefType", szBeliefType, "Followers");
+	kUtility.PopulateArrayByValue(m_paiYieldChangePerXPop, "Yields", "Belief_YieldChangePerXPop", "YieldType", "BeliefType", szBeliefType, "Population");
 	kUtility.PopulateArrayByExistence(m_pbFaithPurchaseUnitEraEnabled, "Eras", "Belief_EraFaithUnitPurchase", "EraType", "BeliefType", szBeliefType);
 	kUtility.PopulateArrayByExistence(m_pbBuildingClassEnabled, "BuildingClasses", "Belief_BuildingClassFaithPurchase", "BuildingClassType", "BeliefType", szBeliefType);
 
@@ -1740,6 +1748,23 @@ int CvReligionBeliefs::GetYieldChangePerXFollowers(YieldTypes eYield) const
 		if(HasBelief((BeliefTypes)i))
 		{
 			rtnValue += pBeliefs->GetEntry(i)->GetYieldChangePerXFollowers(eYield);
+		}
+	}
+
+	return rtnValue;
+}
+
+/// Extra yield for population in city
+int CvReligionBeliefs::GetYieldChangePerXPop(YieldTypes eYield) const
+{
+	CvBeliefXMLEntries* pBeliefs = GC.GetGameBeliefs();
+	int rtnValue = 0;
+
+	for(int i = 0; i < pBeliefs->GetNumBeliefs(); i++)
+	{
+		if(HasBelief((BeliefTypes)i))
+		{
+			rtnValue += pBeliefs->GetEntry(i)->GetYieldChangePerXPop(eYield);
 		}
 	}
 
