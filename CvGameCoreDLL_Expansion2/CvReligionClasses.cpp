@@ -3115,6 +3115,32 @@ int CvPlayerReligions::GetNumForeignFollowers(bool bAtPeace) const
 	return iRtnValue;
 }
 
+/// How many global citizens are following a religion we founded?
+int CvPlayerReligions::GetNumGlobalFollowers() const
+{
+	CvCity *pLoopCity;
+	int iCityLoop;
+	int iRtnValue = 0;
+
+	ReligionTypes eFounderBenefitReligion = GC.getGame().GetGameReligions()->GetFounderBenefitsReligion(m_pPlayer->GetID());
+	if (eFounderBenefitReligion > RELIGION_PANTHEON)
+	{
+		for(int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
+		{
+			CvPlayer &kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayerLoop);
+			if(kLoopPlayer.isAlive())
+			{
+				for(pLoopCity = GET_PLAYER((PlayerTypes)iPlayerLoop).firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iPlayerLoop).nextCity(&iCityLoop))
+				{
+					iRtnValue += pLoopCity->GetCityReligions()->GetNumFollowers(eFounderBenefitReligion);
+				}
+			}
+		}
+	}
+
+	return iRtnValue;
+}
+
 //=====================================
 // CvCityReligions
 //=====================================

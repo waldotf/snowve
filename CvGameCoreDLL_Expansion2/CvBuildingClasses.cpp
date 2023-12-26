@@ -195,6 +195,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piFlavorValue(NULL),
 	m_piLocalResourceAnds(NULL),
 	m_piLocalResourceOrs(NULL),
+	m_piLocalSpecialistExtraYield(NULL),
 	m_paiHurryModifier(NULL),
 	m_pbBuildingClassNeededInCity(NULL),
 	m_piNumFreeUnits(NULL),
@@ -266,6 +267,7 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	SAFE_DELETE_ARRAY(m_piLocalResourceAnds);
 	SAFE_DELETE_ARRAY(m_piLocalResourceOrs);
+	SAFE_DELETE_ARRAY(m_piLocalSpecialistExtraYield);
 	SAFE_DELETE_ARRAY(m_paiHurryModifier);
 	SAFE_DELETE_ARRAY(m_pbBuildingClassNeededInCity);
 	SAFE_DELETE_ARRAY(m_piNumFreeUnits);
@@ -528,6 +530,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.SetYields(m_piAreaYieldModifier, "Building_AreaYieldModifiers", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piGlobalYieldModifier, "Building_GlobalYieldModifiers", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piTechEnhancedYieldChange, "Building_TechEnhancedYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piLocalSpecialistExtraYield, "Building_LocalSpecialistExtraYield", "BuildingType", szBuildingType);
 
 	kUtility.PopulateArrayByValue(m_piResourceQuantityRequirements, "Resources", "Building_ResourceQuantityRequirements", "ResourceType", "BuildingType", szBuildingType, "Cost");
 	kUtility.PopulateArrayByValue(m_piResourceQuantity, "Resources", "Building_ResourceQuantity", "ResourceType", "BuildingType", szBuildingType, "Quantity");
@@ -2281,6 +2284,20 @@ int* CvBuildingEntry::GetSpecialistYieldChangeArray(int i) const
 #else
 	return m_ppaiSpecialistYieldChange[i];
 #endif
+}
+
+// Change to local specialist yield by yield type
+int CvBuildingEntry::GetLocalSpecialistExtraYield(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piLocalSpecialistExtraYield ? m_piLocalSpecialistExtraYield[i] : -1;
+}
+
+// Array of local specialist extra yield
+int* CvBuildingEntry::GetLocalSpecialistExtraYieldArray() const
+{
+	return m_piLocalSpecialistExtraYield;
 }
 
 /// Modifier to resource yield

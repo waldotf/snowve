@@ -8100,7 +8100,7 @@
 		</Replace>
 		<!-- Israel Text -->
 		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE_HELP">
-			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production, but is more expensive to construct.</Text>
+			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production.</Text>
 		</Replace>
 		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE">
 			<Text>Yeshiva</Text>
@@ -11642,7 +11642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13177,7 +13177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from each city following this religion, +25% Religious City Pressure. 4 [ICON_CULTURE] Culture from the Palace. 
+				+2 [ICON_GOLD] Gold from each city following this religion. +4 [ICON_CULTURE] Culture from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -14388,11 +14388,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BELIEF_WORK_ETHIQ_SHORT"> 
 			<Text>
 				Work Ethic
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH"> 
-			<Text>
-				+1 [ICON_CULTURE] Culture for every 2 followers of this religion in foreign cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH_SHORT"> 
@@ -66299,7 +66294,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100954,7 +100949,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -110787,7 +110782,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
-				Heals 25 Damage If Kills a Unit
+				Heals 15 Damage If Kills a Unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PEDIA_PROMOTION_RANGED_SUPPORT_FIRE"> 
@@ -133836,7 +133831,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith. Each building constructed in the capital provides +5 [ICON_PEACE] Faith.
+				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
@@ -133926,7 +133921,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_GOLDEN_AGES"> 
 			<Text>
-				[ICON_GOLDEN_AGE] Golden Ages last 50% longer. During a Golden Age, units receive a +10% [ICON_STRENGTH] Combat Strength bonus.
+				[ICON_GOLDEN_AGE] Golden Ages last 50% longer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_GOLDEN_AGES_SHORT"> 
@@ -134721,7 +134716,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR"> 
 			<Text>
-				+10% [ICON_STRENGTH] Combat Strength while fighting outside of friendly territory. All cities have +5 [ICON_STRENGTH] Strength.
+				All cities have +5 [ICON_STRENGTH] Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR_SHORT"> 
@@ -135633,6 +135628,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_ARTILLERY_STRATEGY"> 
 			<Text>
 				Artillery is a deadly siege weapon, more powerful than a cannon and with a longer range. Like the cannon it has limited visibility and must set up (1 mp) to attack, but its Ranged Combat strength is tremendous. Artillery also has the "indirect fire" ability, allowing it to shoot over obstructions at targets it cannot see (as long as other friendly units can see them). Like other siege weapons, Artillery is vulnerable to melee attack.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_HEADING"> 
+			<Text>
+				Heavy Artillery
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_HELP"> 
+			<Text>
+				Siege unit of the Modern Era.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_STRATEGY"> 
+			<Text>
+				The Heavy Artillery is extremely effective against cities. 
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_TEXT"> 
+			<Text>
+				Something about interwar developments in artillery should go here. Someone ask Gaue.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ASSYRIAN_SIEGE_TOWER"> 
@@ -140005,7 +140020,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				Units heal 15 HP upon killing a unit.
+				+10% [ICON_PRODUCTION] Production to Mounted and Armor units in this city. Provides +5 [ICON_PRODUCTION] Production, [ICON_GOLD] Gold and [ICON_CULTURE] Culture in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -140935,7 +140950,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_OF_LIBERTY_HELP"> 
 			<Text>
-				Requires Freedom. +5 [ICON_HAPPINESS_1] and +5 [ICON_CITIZEN] population in the city in was built. +1 [ICON_GOLD] Gold from Specialists.
+				Requires Freedom. +5 [ICON_HAPPINESS_1] and +5 [ICON_CITIZEN] population in the city in was built. +2 [ICON_PRODUCTION] from Specialists worked in this city..
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_DESC"> 
@@ -141824,7 +141839,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -142001,7 +142016,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+6 [ICON_CULTURE] Culture in Cities with at least 9 [ICON_CITIZEN] Citizens.</Text>
+			<Text>+2 [ICON_CULTURE] Culture in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
@@ -142149,11 +142164,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_WORLD_CHURCH"/>
 		<Row Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
-			<Text>+1 [ICON_CULTURE] Culture for every 5 followers of this religion in foreign cities.</Text>
+			<Text>+1 [ICON_CULTURE] Culture for every 5 followers of this religion.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
-			<Text>+6 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT" />
 		<Row Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT">
@@ -142462,7 +142477,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawk's Spirit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT">
-			<Text>+8 [ICON_PEACE] Faith from Aqueducts.</Text>
+			<Text>+10 [ICON_PEACE] Faith from Aqueducts.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
@@ -142759,7 +142774,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 7%.
+				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 

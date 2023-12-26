@@ -335,6 +335,7 @@ public:
 	int GetSpyPressure() const;
 	int GetNumForeignCitiesFollowing() const;
 	int GetNumForeignFollowers(bool bAtPeace) const;
+	int GetNumGlobalFollowers() const;
 
 private:
 	CvPlayer* m_pPlayer;

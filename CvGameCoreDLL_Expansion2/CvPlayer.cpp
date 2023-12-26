@@ -10896,6 +10896,16 @@ int CvPlayer::GetCulturePerTurnFromReligionTimes100() const
 				}
 			}
 
+			iTemp = pReligion->m_Beliefs.GetYieldChangePerXFollowers(YIELD_CULTURE);
+			if (iTemp > 0)
+			{
+				int iFollowers = GetReligions()->GetNumGlobalFollowers();
+				if (iFollowers > 0)
+				{
+					iReligionCulturePerTurn += (iFollowers / iTemp);
+				}
+			}
+
 			bool bAtPeace = GET_TEAM(getTeam()).getAtWarCount(false) == 0;
 			int iMod = pReligion->m_Beliefs.GetPlayerCultureModifier(bAtPeace);
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
@@ -12118,6 +12128,16 @@ int CvPlayer::GetFaithPerTurnFromReligion() const
 			if (iTemp > 0)
 			{
 				int iFollowers = GetReligions()->GetNumForeignFollowers(false /*bAtPeace*/);
+				if (iFollowers > 0)
+				{
+					iFaithPerTurn += (iTemp / iFollowers);
+				}
+			}
+
+			iTemp = pReligion->m_Beliefs.GetYieldChangePerXFollowers(YIELD_FAITH);
+			if (iTemp > 0)
+			{
+				int iFollowers = GetReligions()->GetNumGlobalFollowers();
 				if (iFollowers > 0)
 				{
 					iFaithPerTurn += (iTemp / iFollowers);
@@ -19413,6 +19433,17 @@ int CvPlayer::GetScienceFromOtherPlayersTimes100() const
 			if (iTemp > 0)
 			{
 				int iFollowers = GetReligions()->GetNumForeignFollowers(false /*bAtPeace*/);
+				if (iFollowers > 0)
+				{
+					iScienceFromPlayer = (iFollowers / iTemp);
+					iScience += iScienceFromPlayer * 100;
+				}
+			}
+
+			iTemp = pReligion->m_Beliefs.GetYieldChangePerXFollowers(YIELD_SCIENCE);
+			if (iTemp > 0)
+			{
+				int iFollowers = GetReligions()->GetNumGlobalFollowers();
 				if (iFollowers > 0)
 				{
 					iScienceFromPlayer = (iFollowers / iTemp);
