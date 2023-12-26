@@ -305958,7 +305958,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_COMMUNITY</BeliefType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Max>7</Max>
+			<Max>10</Max>
 		</Row>
 	</Belief_MaxYieldModifierPerFollower>
 	<Belief_CityYieldChanges>

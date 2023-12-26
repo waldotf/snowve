@@ -142774,7 +142774,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 7%.
+				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
