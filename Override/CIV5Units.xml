@@ -272838,7 +272838,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ARTILLERY</UnitType>
-			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
+			<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
