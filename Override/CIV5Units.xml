@@ -47043,18 +47043,101 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 			<Modifier>15</Modifier>
 		</Row>
-		<!--
-		<Row> 
-			<BuildingType>BUILDING_TA_SETI</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<Modifier>20</Modifier> 
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+			<Modifier>20</Modifier>
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TA_SETI</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<Modifier>20</Modifier> 
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+			<Modifier>20</Modifier>
 		</Row>
-		-->
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			<Modifier>20</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HIMEJI_CASTLE</BuildingType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HIMEJI_CASTLE</BuildingType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
 	</Building_UnitCombatProductionModifiers>
 
 	<Table name="Building_YieldChanges">
@@ -48753,6 +48836,21 @@ Fruitstrike
 			<BuildingType>BUILDING_LAKE_WONDER</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>4</Yield> 
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HIMEJI_CASTLE</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HIMEJI_CASTLE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HIMEJI_CASTLE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>5</Yield>
 		</Row>
 	</Building_YieldChanges>
 
@@ -59903,8 +60001,7 @@ Fruitstrike
 			<ArtDefineTag>HIMEJI CASTLE</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<FreeBuildingThisCity>BUILDINGCLASS_CASTLE</FreeBuildingThisCity>
-			<FreePromotion>PROMOTION_FLANK_ATTACK_BONUS</FreePromotion>
+			<FreeBuildingThisCity>BUILDINGCLASS_MILITARY_ACADEMY</FreeBuildingThisCity>
 			<PrereqTech>TECH_GUNPOWDER</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
@@ -306439,93 +306536,7 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 	</Building_BuildingClassHappiness>
-	<Building_UnitCombatProductionModifiers>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-			<Modifier>20</Modifier>
-		</Row>
-	</Building_UnitCombatProductionModifiers>
+
 	<Building_ImprovementYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
