@@ -134716,7 +134716,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR"> 
 			<Text>
-				+10% [ICON_STRENGTH] Combat Strength while fighting outside of friendly territory. All cities have +5 [ICON_STRENGTH] Strength.
+				All cities have +5 [ICON_STRENGTH] Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR_SHORT"> 
