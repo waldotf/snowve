@@ -318,6 +318,11 @@ public:
 	int GetSpecialistYieldChange(int i, int j) const;
 #endif
 	int* GetSpecialistYieldChangeArray(int i) const;
+
+	// Ashwin: Local specialist yield changes
+	int GetLocalSpecialistExtraYield(int i) const;
+	int* GetLocalSpecialistExtraYieldArray() const;
+
 	int GetResourceYieldModifier(int i, int j) const;
 	int* GetResourceYieldModifierArray(int i) const;
 	int GetTerrainYieldChange(int i, int j) const;
@@ -528,6 +533,7 @@ private:
 	int* m_piFlavorValue;
 	int* m_piLocalResourceAnds;
 	int* m_piLocalResourceOrs;
+	int* m_piLocalSpecialistExtraYield;
 	int* m_paiHurryModifier;
 
 	bool* m_pbBuildingClassNeededInCity;

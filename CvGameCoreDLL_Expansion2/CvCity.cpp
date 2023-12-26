@@ -258,6 +258,7 @@ CvCity::CvCity() :
 	, m_aiPowerYieldRateModifier("CvCity::m_aiPowerYieldRateModifier", m_syncArchive)
 	, m_aiResourceYieldRateModifier("CvCity::m_aiResourceYieldRateModifier", m_syncArchive)
 	, m_aiExtraSpecialistYield("CvCity::m_aiExtraSpecialistYield", m_syncArchive)
+	, m_aiLocalSpecialistYieldChange("CvCity::m_aiLocalSpecialistYieldChange", m_syncArchive)
 	, m_aiProductionToYieldModifier("CvCity::m_aiProductionToYieldModifier", m_syncArchive)
 	, m_aiDomainFreeExperience("CvCity::m_aiDomainFreeExperience", m_syncArchive)
 	, m_aiDomainProductionModifier("CvCity::m_aiDomainProductionModifier", m_syncArchive)
@@ -997,6 +998,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_aiPowerYieldRateModifier.resize(NUM_YIELD_TYPES);
 	m_aiResourceYieldRateModifier.resize(NUM_YIELD_TYPES);
 	m_aiExtraSpecialistYield.resize(NUM_YIELD_TYPES);
+	m_aiLocalSpecialistYieldChange.resize(NUM_YIELD_TYPES);
 	m_aiProductionToYieldModifier.resize(NUM_YIELD_TYPES);
 	for(iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
@@ -1015,6 +1017,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiPowerYieldRateModifier.setAt(iI, 0);
 		m_aiResourceYieldRateModifier.setAt(iI, 0);
 		m_aiExtraSpecialistYield.setAt(iI, 0);
+		m_aiLocalSpecialistYieldChange.setAt(iI,0);
 		m_aiProductionToYieldModifier.setAt(iI, 0);
 	}
 
@@ -7442,6 +7445,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			CvPlayerPolicies* pPolicies = GET_PLAYER(getOwner()).GetPlayerPolicies();
 			changeYieldRateModifier(eYield, pPolicies->GetBuildingClassYieldModifier(eBuildingClass, eYield) * iChange);
 			ChangeBaseYieldRateFromBuildings(eYield, pPolicies->GetBuildingClassYieldChange(eBuildingClass, eYield) * iChange);
+			changeLocalSpecialistYieldChange(eYield, pBuildingInfo->GetLocalSpecialistExtraYield(eYield) * iChange);
 
 #ifdef AUI_WARNING_FIXES
 			for (uint iJ = 0; iJ < GC.getNumResourceInfos(); iJ++)
@@ -7682,7 +7686,11 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 			{
 				int iFollowers = GetCityReligions()->GetNumFollowers(eNewMajority);
 
-				int iReligionYieldChange = pReligion->m_Beliefs.GetCityYieldChange(getPopulation(), (YieldTypes)iYield);
+				int iReligionYieldChange =	pReligion->m_Beliefs.GetCityYieldChange(getPopulation(), (YieldTypes)iYield);
+				if(pReligion->m_Beliefs.GetYieldChangePerXPop((YieldTypes)iYield) != 0)
+				{
+					iReligionYieldChange += getPopulation() / pReligion->m_Beliefs.GetYieldChangePerXPop((YieldTypes)iYield);
+				}
 				BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
 				if (eSecondaryPantheon != NO_BELIEF && getPopulation() >= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMinPopulation())
 				{
@@ -11524,7 +11532,8 @@ int CvCity::getExtraSpecialistYield(YieldTypes eIndex, SpecialistTypes eSpeciali
 
 	int iYieldMultiplier = GET_PLAYER(getOwner()).getSpecialistExtraYield(eSpecialist, eIndex) +
 	                       GET_PLAYER(getOwner()).getSpecialistExtraYield(eIndex) +
-	                       GET_PLAYER(getOwner()).GetPlayerTraits()->GetSpecialistYieldChange(eSpecialist, eIndex);
+	                       GET_PLAYER(getOwner()).GetPlayerTraits()->GetSpecialistYieldChange(eSpecialist, eIndex) +
+						   getLocalSpecialistYieldChange(eIndex);
 	int iExtraYield = GetCityCitizens()->GetSpecialistCount(eSpecialist) * iYieldMultiplier;
 
 	return iExtraYield;
@@ -11577,6 +11586,26 @@ void CvCity::updateExtraSpecialistYield()
 	}
 }
 
+// local specialist yields - Ashwin
+int CvCity::getLocalSpecialistYieldChange(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiLocalSpecialistYieldChange[eIndex];
+}
+
+void CvCity::changeLocalSpecialistYieldChange(YieldTypes eIndex, int iChange)
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >=0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+
+	if(iChange != 0)
+	{
+		m_aiLocalSpecialistYieldChange.setAt(eIndex, m_aiLocalSpecialistYieldChange[eIndex] + iChange);
+	}
+}
 
 //	--------------------------------------------------------------------------------
 int CvCity::getProductionToYieldModifier(YieldTypes eIndex) const
@@ -16074,6 +16103,7 @@ void CvCity::read(FDataStream& kStream)
 	kStream >> m_aiPowerYieldRateModifier;
 	kStream >> m_aiResourceYieldRateModifier;
 	kStream >> m_aiExtraSpecialistYield;
+	kStream >> m_aiLocalSpecialistYieldChange;
 	kStream >> m_aiProductionToYieldModifier;
 	kStream >> m_aiDomainFreeExperience;
 	kStream >> m_aiDomainProductionModifier;
@@ -16402,6 +16432,7 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_aiPowerYieldRateModifier;
 	kStream << m_aiResourceYieldRateModifier;
 	kStream << m_aiExtraSpecialistYield;
+	kStream << m_aiLocalSpecialistYieldChange;
 	kStream << m_aiProductionToYieldModifier;
 	kStream << m_aiDomainFreeExperience;
 	kStream << m_aiDomainProductionModifier;
