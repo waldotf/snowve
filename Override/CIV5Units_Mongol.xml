@@ -142016,7 +142016,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+3 [ICON_CULTURE] Culture in each city. Additional +1 [ICON_CULTURE] Culture for each 5 [ICON_CITIZEN] Population in that city.</Text>
+			<Text>+2 [ICON_CULTURE] Culture in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
