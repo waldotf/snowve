@@ -135642,7 +135642,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_STRATEGY"> 
 			<Text>
-				The Heavy Artillery is extremely effective against cities. As it doesn't need to set up before firing, it may shoot cities even in the presence of heavy bomber defense.
+				The Heavy Artillery is extremely effective against cities. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HEAVY_ARTILLERY_TEXT"> 

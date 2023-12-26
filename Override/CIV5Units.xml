@@ -275492,6 +275492,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_HEAVY_ARTILLERY</UnitType>
+			<PromotionType>PROMOTION_MUST_SET_UP</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
 		</Row>
@@ -301672,7 +301676,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PrereqTech>TECH_BALLISTICS</PrereqTech>
 			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_CANNON</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
