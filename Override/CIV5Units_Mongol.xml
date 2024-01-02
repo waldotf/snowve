@@ -102297,7 +102297,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +6 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 

@@ -143875,7 +143875,6 @@
 			<CultureCost>10</CultureCost> 
 			<GridX>1</GridX> 
 			<GridY>2</GridY> 
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
 			<UnitUpgradeCostMod>-10</UnitUpgradeCostMod> 
 			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits> 
 			<PortraitIndex>21</PortraitIndex> 
@@ -146401,7 +146400,7 @@
 			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<YieldChange>8</YieldChange> 
+			<YieldChange>6</YieldChange> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
