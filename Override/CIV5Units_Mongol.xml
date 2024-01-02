@@ -101832,7 +101832,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GOLDEN_WORKS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Golden Works[ENDCOLOR][NEWLINE](Provides a free Scriptorium, Gallery, and Conservatory in your first 4 cities)Units gain [ICON_GOLDEN_AGE] Golden Age points from kills. Creating a Great Work starts a [ICON_GOLDEN_AGE] Golden Age for 2 turns.
+				[COLOR_POSITIVE_TEXT]Golden Works[ENDCOLOR][NEWLINE]Units gain [ICON_GOLDEN_AGE] Golden Age points from kills. Creating a Great Work starts a [ICON_GOLDEN_AGE] Golden Age for 2 turns.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GOLDEN_WORKS_TEXT"> 
@@ -106978,6 +106978,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_HEROISM_HELP"> 
 			<Text>
 				Unit awards combat bonus to nearby units as if it is a Great General
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RALLYING_CRY_HELP"> 
+			<Text>
+				+10% attack bonus
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE"> 

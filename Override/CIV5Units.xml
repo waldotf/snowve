@@ -41359,6 +41359,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_WRITERS_GUILD</ArtDefineTag> 
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<TrainedFreePromotion>PROMOTION_TACTICS</TrainedFreePromotion> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_LITERATURE</GreatWorkSlotType> 
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>21</PortraitIndex> 
@@ -41378,6 +41379,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_ARTISTS_GUILD</ArtDefineTag> 
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<TrainedFreePromotion>PROMOTION_HEROISM</TrainedFreePromotion> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_ART_ARTIFACT</GreatWorkSlotType> 
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -41398,6 +41400,7 @@
 			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech> 
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<TrainedFreePromotion>PROMOTION_RALLYING_CRY</TrainedFreePromotion> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType> 
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>14</PortraitIndex> 
@@ -174687,6 +174690,48 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_ANTI_MOUNTED_I</PediaEntry> 
 		</Row>
+		<Row> 
+			<ID>294</ID> 
+			<Type>PROMOTION_EPIC_FLANK</Type> 
+			<Description>Epic Training</Description> 
+			<Help>TXT_KEY_PROMOTION_PHALANX_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>true</CannotBeChosen> 
+			<FlankAttackModifier>50</FlankAttackModifier> 
+			<PediaType>PEDIA_SHARED</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_PHALANX</PediaEntry> 
+		</Row>
+		<Row> 
+			<ID>295</ID> 
+			<Type>PROMOTION_TACTICS</Type> 
+			<Description>Tactics</Description> 
+			<Help>TXT_KEY_PROMOTION_PHALANX_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>true</CannotBeChosen> 
+			<FlankAttackModifier>50</FlankAttackModifier> 
+			<PediaType>PEDIA_SHARED</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_PHALANX</PediaEntry> 
+		</Row>
+		<Row> 
+			<ID>296</ID> 
+			<Type>PROMOTION_RALLYING_CRY</Type> 
+			<Description>Rallying Cry</Description> 
+			<Help>TXT_KEY_PROMOTION_RALLYING_CRY_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>true</CannotBeChosen>
+			<OpenAttack>10</OpenAttack> 
+			<RoughAttack>10</RoughAttack>  
+			<OpenRangedAttackMod>10</OpenRangedAttackMod> 
+			<RoughRangedAttackMod>10</RoughRangedAttackMod> 
+			<PediaType>PEDIA_SHARED</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_PHALANX</PediaEntry> 
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -176220,6 +176265,102 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_GOLDEN_AGE_POINTS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_FLANK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_FLANK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_FLANK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_FLANK</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_TACTICS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_TACTICS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_TACTICS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_TACTICS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_RALLYING_CRY</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
 		</Row>
 		<Row> 
