@@ -32831,6 +32831,18 @@
 			<ResourceType>RESOURCE_COW</ResourceType> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_QARA</BuildingType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_QARA</BuildingType> 
+			<ResourceType>RESOURCE_SHEEP</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_QARA</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_MINT</BuildingType> 
 			<ResourceType>RESOURCE_COPPER</ResourceType> 
 		</Row>
@@ -32950,7 +32962,7 @@
 			<BuildingType>BUILDING_DUCAL_STABLE</BuildingType>
 			<ResourceType>RESOURCE_MAIZE</ResourceType>
 		</Row>
-				<Row>
+		<Row>
 			<BuildingType>BUILDING_QARA</BuildingType>
 			<ResourceType>RESOURCE_MAIZE</ResourceType>
 		</Row>
