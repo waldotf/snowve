@@ -26989,7 +26989,7 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GURUSHIPP</BeliefType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeAnySpecialist>
