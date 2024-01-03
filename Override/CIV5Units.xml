@@ -25356,6 +25356,42 @@
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SCRIPTORIUM</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>-1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GALLERY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>-1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SCRIPTORIUM</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>-1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SCRIPTORIUM</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>-1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GALLERY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>-1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CONSERVATORY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>-1</YieldChange>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_JEZZA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -29182,9 +29218,9 @@
 		</Row>
 		<Row> 
 			<ID>155</ID> 
-			<Type>BUILDINGCLASS_GRAND_MONUMENT</Type> 
-			<Description>TXT_KEY_BUILDING_GRAND_MONUMENT_DESC</Description> 
-			<DefaultBuilding>BUILDING_GRAND_MONUMENT</DefaultBuilding> 
+			<Type>BUILDINGCLASS_CULTURAL_CENTERS</Type> 
+			<Description>TXT_KEY_BUILDING_CULTURAL_CENTERS_DESC</Description> 
+			<DefaultBuilding>BUILDING_CULTURAL_CENTERS</DefaultBuilding> 
 			<MaxPlayerInstances>1</MaxPlayerInstances> 
 		</Row>
 		<Row> 
@@ -35774,6 +35810,24 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType> 
+			<SpecialistType>SPECIALIST_ARTIST</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType> 
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType> 
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_INTERNATIONAL_SPACE_STATION</BuildingType> 
 			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -41329,18 +41383,17 @@
 		</Row>
 		<Row> 
 			<ID>191</ID> 
-			<Type>BUILDING_GRAND_MONUMENT</Type> 
-			<Description>TXT_KEY_BUILDING_GRAND_MONUMENT_DESC</Description> 
-			<Civilopedia>TXT_KEY_BUILDING_GRAND_MONUMENT_PEDIA</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_GRAND_MONUMENT_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_GRAND_MONUMENT_STRATEGY</Help> 
+			<Type>BUILDING_CULTURAL_CENTERS</Type> 
+			<Description>TXT_KEY_BUILDING_CULTURAL_CENTERS_DESC</Description> 
+			<Civilopedia>TXT_KEY_BUILDING_CULTURAL_CENTERS_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_CULTURAL_CENTERS_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_CULTURAL_CENTERS_STRATEGY</Help> 
 			<NeverCapture>true</NeverCapture> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>-1</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<ConquestProb>0</ConquestProb> 
-			<FreePolicies>1</FreePolicies> 
-			<BuildingClass>BUILDINGCLASS_GRAND_MONUMENT</BuildingClass> 
+			<BuildingClass>BUILDINGCLASS_CULTURAL_CENTERS</BuildingClass> 
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<PortraitIndex>43</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
@@ -143499,6 +143552,7 @@
 		<Column name="GoldenAgeTurns" type="integer"  default="0"/>
 		<Column name="GoldenAgeMeterMod" type="integer"  default="0"/>
 		<Column name="GoldenAgeDurationMod" type="integer"  default="0"/>
+		<Column name="GreatWorkGoldenAgeTurns" type="integer" default="0"/>
 		<Column name="NumFreeTechs" type="integer"  default="0"/>
 		<Column name="NumFreePolicies" type="integer"  default="0"/>
 		<Column name="NumFreeGreatPeople" type="integer"  default="0"/>
@@ -144366,12 +144420,10 @@
 			<CultureCost>10</CultureCost> 
 			<GridX>1</GridX> 
 			<GridY>2</GridY> 
-			<CulturePerWonder>2</CulturePerWonder> 
 			<PortraitIndex>5</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
 			<ExtraTourismPerGreatWork>3</ExtraTourismPerGreatWork> 
-			<TourismPerWonder>5</TourismPerWonder> 
 		</Row>
 		<Row> 
 			<ID>53</ID> 
@@ -144383,7 +144435,7 @@
 			<CultureCost>10</CultureCost> 
 			<GridX>5</GridX> 
 			<GridY>2</GridY> 
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits> 
+			<GoldenAgeDurationMod>50</GoldenAgeDurationMod> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
@@ -144398,7 +144450,7 @@
 			<CultureCost>10</CultureCost> 
 			<GridX>4</GridX> 
 			<GridY>1</GridY> 
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits> 
+			<GreatWorkGoldenAgeTurns>2</GreatWorkGoldenAgeTurns>
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>EXPANSIONPATCH_POLICY_ATLAS</IconAtlas> 
 			<IconAtlasAchieved>EXPANSIONPATCH_POLICY_ACHIEVED_ATLAS</IconAtlasAchieved> 
