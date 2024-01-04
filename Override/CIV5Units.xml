@@ -38876,7 +38876,6 @@
 			<Cost>60</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
@@ -41057,7 +41056,6 @@
 			<Cost>60</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
@@ -42375,7 +42373,6 @@
 			<Cost>60</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
