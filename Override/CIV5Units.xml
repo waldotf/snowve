@@ -29497,6 +29497,12 @@
 			<Description>None</Description> 
 			<DefaultBuilding>BUILDING_GOODS_EXCHANGE</DefaultBuilding> 
 		</Row>
+		<Row> 
+			<ID>203</ID> 
+			<Type>BUILDINGCLASS_NATIONAL_EPIC_FLANKING</Type> 
+			<Description>None</Description> 
+			<DefaultBuilding>BUILDING_NATIONAL_EPIC_FLANKING</DefaultBuilding> 
+		</Row>
 		<Row>
 			<ID>500</ID>
 			<Type>BUILDINGCLASS_FLOOD_OF_FLESH</Type>
@@ -42800,7 +42806,7 @@
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<ConquestProb>0</ConquestProb> 
 			<NumTradeRouteBonus>3</NumTradeRouteBonus> 
-			<BuildingClass>BUILDINGCLASS_GRAND_BAZAAR</BuildingClass> 
+			<BuildingClass>BUILDINGCLASS_EXCHANGE_FINISHER</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas> 
@@ -42816,7 +42822,23 @@
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<ConquestProb>0</ConquestProb> 
 			<NumTradeRouteBonus>1</NumTradeRouteBonus> 
-			<BuildingClass>BUILDINGCLASS_GRAND_BAZAAR</BuildingClass> 
+			<BuildingClass>BUILDINGCLASS_GOODS_EXCHANGE</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>276</ID> 
+			<Type>BUILDING_NATIONAL_EPIC_FLANKING</Type> 
+			<Description>Has Epic Training</Description> 
+			<Strategy>None</Strategy> 
+			<Help>+25% flanking</Help> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<ConquestProb>0</ConquestProb> 
+			<TrainedFreePromotion>PROMOTION_NATIONAL_EPIC_FLANKING</TrainedFreePromotion> 
+			<BuildingClass>BUILDINGCLASS_NATIONAL_EPIC_FLANKING</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas> 
@@ -144405,7 +144427,6 @@
 			<PortraitIndex>4</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
-			<NumCitiesFreeAestheticsSchools>4</NumCitiesFreeAestheticsSchools> 
 		</Row>
 		<Row> 
 			<ID>52</ID> 
@@ -174777,6 +174798,19 @@
 			<RoughAttack>10</RoughAttack>  
 			<OpenRangedAttackMod>10</OpenRangedAttackMod> 
 			<RoughRangedAttackMod>10</RoughRangedAttackMod> 
+			<PediaType>PEDIA_SHARED</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_PHALANX</PediaEntry> 
+		</Row>
+		<Row> 
+			<ID>297</ID> 
+			<Type>PROMOTION_NATIONAL_EPIC_FLANKING</Type> 
+			<Description>National Epic Flanking</Description> 
+			<Help>TXT_KEY_PROMOTION_PHALANX_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>true</CannotBeChosen> 
+			<FlankAttackModifier>50</FlankAttackModifier> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_PHALANX</PediaEntry> 
 		</Row>
