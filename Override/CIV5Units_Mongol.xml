@@ -108140,6 +108140,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				50% increased flanking
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_EPIC_FLANKING_HELP"> 
+			<Text>
+				25% increased flanking
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ASSYR"> 
 			<Text>
 				Assyrian Siege Warfare
