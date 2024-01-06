@@ -101862,7 +101862,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Epic. Provides a free Scriptiorium in all cities. Both buildings grant +50% flanking bonus to all newly created units.
+				[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Epic. Provides a free Scriptiorium in all cities, which grants +25% flanking bonus to all newly created units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_EPIC_TRAINING_TEXT"> 
