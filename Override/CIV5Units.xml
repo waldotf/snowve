@@ -26238,18 +26238,6 @@
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_GOD_AGRICULTURE</BeliefType>
-			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_GOD_AGRICULTURE</BeliefType>
-			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -26652,7 +26640,7 @@
 		<Row>
 			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
 			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
-			<YieldType>YIELD_FAIRH</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -26857,6 +26845,18 @@
 			<BeliefType>BELIEF_GOD_AGRICULTURE</BeliefType>
 			<ResourceType>RESOURCE_MAIZE</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_AGRICULTURE</BeliefType>
+			<ResourceType>RESOURCE_WHEAT</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_AGRICULTURE</BeliefType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -27886,6 +27886,7 @@
 			<ShortDescription>TXT_KEY_BELIEF_GOD_EFFICIENCY_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
 		</Row>
+		<!--
 		<Row>
 			<ID>521</ID>
 			<Type>BELIEF_DEUS_VULT</Type>
@@ -27894,7 +27895,7 @@
 			<Enhancer>true</Enhancer>
 			<DeusVult>true</DeusVult>
 		</Row>
-        
+        -->
         
 
 	</Beliefs>
@@ -37629,6 +37630,11 @@
 		<Row> 
 			<BuildingType>BUILDING_MANDIR</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GUG</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -147897,6 +147903,11 @@
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
 			<CultureChange>4</CultureChange> 
 		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
+			<CultureChange>6</CultureChange> 
+		</Row>
 	</Policy_ImprovementCultureChanges> 
 
 	<Table name="Policy_ImprovementYieldChanges">
@@ -147937,6 +147948,18 @@
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
@@ -148240,6 +148263,11 @@
 		<Row> 
 			<PolicyType>POLICY_GOODS_EXCHANGE</PolicyType> 
 			<UnitCombatType>UNITCOMBAT_CARAVAN</UnitCombatType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<UnitCombatType>UNITCOMBAT_ARCHAEOLOGIST</UnitCombatType> 
 			<ProductionModifier>100</ProductionModifier> 
 		</Row>
 	</Policy_UnitCombatProductionModifiers> 
@@ -156067,7 +156095,7 @@
 			<WaterWork>false</WaterWork> 
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites> 
 			<AllowsWorldCongress>false</AllowsWorldCongress> 
-			<GridX>7</GridX> 
+			<GridX>8</GridX> 
 			<GridY>1</GridY> 
 			<Quote>TXT_KEY_TECH_ASTRONOMY_QUOTE</Quote> 
 			<PortraitIndex>34</PortraitIndex> 
@@ -156299,7 +156327,7 @@
 			<AITradeModifier>0</AITradeModifier> 
 			<Cost>1150</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
-			<Era>ERA_RENAISSANCE</Era> 
+			<Era>ERA_INDUSTRIAL</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
 			<UnitFortificationModifier>0</UnitFortificationModifier> 
 			<UnitBaseHealModifier>0</UnitBaseHealModifier> 
@@ -156332,7 +156360,7 @@
 			<WaterWork>false</WaterWork> 
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites> 
 			<AllowsWorldCongress>false</AllowsWorldCongress> 
-			<GridX>8</GridX> 
+			<GridX>9</GridX> 
 			<GridY>1</GridY> 
 			<Quote>TXT_KEY_TECH_NAVIGATION_QUOTE</Quote> 
 			<PortraitIndex>29</PortraitIndex> 
@@ -156562,9 +156590,9 @@
 			<Help>TXT_KEY_TECH_ARCHAEOLOGY_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>1600</Cost> 
+			<Cost>390</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
-			<Era>ERA_INDUSTRIAL</Era> 
+			<Era>ERA_RENAISSANCE</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
 			<UnitFortificationModifier>0</UnitFortificationModifier> 
 			<UnitBaseHealModifier>0</UnitBaseHealModifier> 
@@ -156597,7 +156625,7 @@
 			<WaterWork>false</WaterWork> 
 			<TriggersArchaeologicalSites>true</TriggersArchaeologicalSites> 
 			<AllowsWorldCongress>false</AllowsWorldCongress> 
-			<GridX>9</GridX> 
+			<GridX>7</GridX> 
 			<GridY>1</GridY> 
 			<Quote>TXT_KEY_TECH_ARCHAEOLOGY_QUOTE</Quote> 
 			<PortraitIndex>43</PortraitIndex> 
@@ -160066,11 +160094,11 @@
 			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_ASTRONOMY</TechType> 
+			<TechType>TECH_ARCHAEOLOGY</TechType> 
 			<PrereqTech>TECH_COMPASS</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_ASTRONOMY</TechType> 
+			<TechType>TECH_ARCHAEOLOGY</TechType> 
 			<PrereqTech>TECH_EDUCATION</PrereqTech> 
 		</Row>
 		<Row> 
@@ -160106,8 +160134,8 @@
 			<PrereqTech>TECH_STEEL</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_NAVIGATION</TechType> 
-			<PrereqTech>TECH_ASTRONOMY</PrereqTech> 
+			<TechType>TECH_ASTRONOMY</TechType> 
+			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_ARCHITECTURE</TechType> 
@@ -160130,8 +160158,8 @@
 			<PrereqTech>TECH_GUNPOWDER</PrereqTech> 
 		</Row>
 		<Row> 
-			<TechType>TECH_ARCHAEOLOGY</TechType> 
-			<PrereqTech>TECH_NAVIGATION</PrereqTech> 
+			<TechType>TECH_NAVIGATION</TechType> 
+			<PrereqTech>TECH_ASTRONOMY</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_SCIENTIFIC_THEORY</TechType> 
@@ -160143,7 +160171,7 @@
 		</Row>
 		<Row> 
 			<TechType>TECH_BIOLOGY</TechType> 
-			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech> 
+			<PrereqTech>TECH_NAVIGATION</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_BIOLOGY</TechType> 
@@ -196758,7 +196786,7 @@
 			<Help>TXT_KEY_UNIT_HELP_ARCHAEOLOGIST</Help> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>200</Cost> 
+			<Cost>150</Cost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 

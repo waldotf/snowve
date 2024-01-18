@@ -101152,7 +101152,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] uses the power of Great Works to greatly improve your military.[NEWLINE][NEWLINE]Adopting Aesthetics allows you to construct Artists', Writers' and Musicians' Guilds 100% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies makes Great Works provide +10% [COLOR_BROWNK][ICON_PRODUCTION]Production[ENDCOLOR] towards military units in the city. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] uses the power of Great Works to greatly improve your military.[NEWLINE][NEWLINE]Adopting Aesthetics allows you to construct Artists', Writers' and Musicians' Guilds 100% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies reveals Hidden Antiquity Sites and provides +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Archeologists. Additionally it provides +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +6 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from landmarks and allows the purchase of Great Writers, Artists, or Musicians with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -131055,7 +131055,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE">
 			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Farms and +1 [ICON_FOOD] from [ICON_RES_WHEAT] Wheat and Maize.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_WHEAT] Wheat and Maize.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE_SHORT">
@@ -131380,7 +131380,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG">
 			<Text>
-				Use 70 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdawaras (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
+				Use 70 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdawaras (+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG_SHORT">
