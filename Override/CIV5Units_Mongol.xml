@@ -132081,7 +132081,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Lumbermills
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Lumbermills
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES_SHORT">
