@@ -253637,77 +253637,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
 			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARCHAEOLOGIST</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-
 	</Trait_FreePromotionUnitCombats>
 
 	<Table name="Trait_FreePromotions">
@@ -267409,16 +267338,6 @@ Fruitstrike
 			<DoubleMove>false</DoubleMove>
 			<Impassable>false</Impassable>
 		</Row>
-		<!--
-		<Row> 
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
-			<TerrainType>TERRAIN_HILL</TerrainType> 
-			<Attack>15</Attack> 
-			<Defense>15</Defense> 
-			<DoubleMove>false</DoubleMove> 
-			<Impassable>false</Impassable> 
-		</Row>
-		-->
 		<Row>
 			<PromotionType>PROMOTION_PRAIRIE</PromotionType>
 			<TerrainType>TERRAIN_PLAINS</TerrainType>

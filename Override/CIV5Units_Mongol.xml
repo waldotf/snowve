@@ -6847,7 +6847,7 @@
 			<Text>Rhyfelgyrch Gwyr Harlech</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. All Units receive a 15% Combat Bonus on Hills.</Text>
+			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN">
 			<Text>Saethwyr</Text>
