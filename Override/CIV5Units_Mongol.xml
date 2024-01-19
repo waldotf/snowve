@@ -142560,7 +142560,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>A Global Happiness Building is automatically constructed for every national wonder you build.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food. All Units receive a 15% Combat Bonus on Hills.</Text>
+			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
 			<Text>Gains 2 additional Trade Routes. Trade Routes is increased by 25% and Sea Trade Routes have an 50% Extended Range.</Text>
