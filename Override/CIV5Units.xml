@@ -39713,7 +39713,7 @@
 			<Cost>300</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<ConquestProb>100</ConquestProb> 
-			<NumTradeRouteBonus>1</NumTradeRouteBonus> 
+			<NumTradeRouteBonus>2</NumTradeRouteBonus> 
 			<BuildingClass>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClass> 
 			<ArtDefineTag>FORBIDDEN CITY</ArtDefineTag> 
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
@@ -93589,6 +93589,14 @@
 			<Description>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS_HELP</Help> 
 			<Visible>true</Visible> 
+		</Row>
+		<Row>
+			<ID>38</ID>
+			<Type>GAMEOPTION_ALLOW_SAMETURN_BELIEFS</Type>
+			<Description>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR</Description>
+			<Help>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP</Help>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 		</Row>
 	</GameOptions> 
 
