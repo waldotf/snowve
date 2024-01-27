@@ -48503,11 +48503,6 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
 		<Update>
 			<Set Yield="3" />
 			<Where BuildingType="BUILDING_CATHEDRAL" YieldType="YIELD_CULTURE" />
@@ -253663,7 +253658,12 @@ Fruitstrike
 	</Table>
 	<Trait_FreeResourceFirstXCities>
 		<Delete />
-
+		<Row> 
+			<TraitType>TRAIT_TA_SETI</TraitType> 
+			<ResourceType>RESOURCE_IRON</ResourceType> 
+			<ResourceQuantity>1</ResourceQuantity> 
+			<NumCities>99</NumCities> 
+		</Row>
 	</Trait_FreeResourceFirstXCities>
 
 	<Table name="Trait_ImprovementYieldChanges">
