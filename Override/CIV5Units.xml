@@ -134976,7 +134976,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>MAXIMUM_ACQUIRE_PLOT_DISTANCE</Name>
-			<Value>5</Value>
+			<Value>4</Value>
 		</Row>
 		<Row>
 			<Name>PLOT_INFLUENCE_BASE_MULTIPLIER</Name>
