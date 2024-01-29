@@ -146527,7 +146527,7 @@ Fruitstrike
 		<Row>
 			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>6</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_ULURU</FeatureType>
@@ -147403,7 +147403,7 @@ Fruitstrike
 			<Growth>0</Growth>
 			<TurnDamage>0</TurnDamage>
 			<FirstFinderGold>0</FirstFinderGold>
-			<InBorderHappiness>2</InBorderHappiness>
+			<InBorderHappiness>4</InBorderHappiness>
 			<OccurrenceFrequency>10</OccurrenceFrequency>
 			<YieldNotAdditive>true</YieldNotAdditive>
 			<NoCoast>false</NoCoast>
