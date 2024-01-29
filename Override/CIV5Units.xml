@@ -146432,7 +146432,7 @@ Fruitstrike
 		<Row>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>0</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_FUJI</FeatureType>
@@ -146442,7 +146442,7 @@ Fruitstrike
 		<Row>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>4</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MESA</FeatureType>
