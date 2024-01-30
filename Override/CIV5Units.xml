@@ -148681,6 +148681,16 @@ Fruitstrike
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>false</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>44</ID>
+			<Type>GAMEOPTION_REVEAL_WONDERS</Type>
+			<Description>TXT_KEY_GAME_OPTION_REVEAL_WONDERS</Description>
+			<Help>TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

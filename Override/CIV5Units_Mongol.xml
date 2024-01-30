@@ -4185,6 +4185,13 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP">
 			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
+			<Text>Reveal Wonders</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP">
+			<Text>With this option enabled, wonders on your side of the map are revealed turn 0.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">

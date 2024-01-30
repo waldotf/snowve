@@ -2857,3 +2857,36 @@ if swissIsActive then
 GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
+
+function isLeftOfSnow(plot)
+	local plotX = plot:GetX(), plotY = plot:GetY();
+	for i=1, 40, 1 do
+		if (Map.GetPlot(plotX+i,plotY)):GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
+			return true;
+		end
+	end
+	return false;
+end
+
+
+function RevealWonders
+	local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24};
+	for iPlot = 0, Map.GetNumPlots - 1 do
+		local plot = Map.GetPlotByIndex(iPlot);
+
+		for i=1, 17, 1 do
+			if plot:GetFeatureType() == GameInfoTypes["FEATURE_FOREST"] then 
+				if isLeftOfSnow(plot) then
+					plot:SetRevealed(Teams[0], true);
+				else
+					plot:SetRevealed(Teams[1], true);
+				end
+			end
+		end
+	end
+end
+
+
+if(Game.IsOption("GAMEOPTION_REVEAL_WONDERS")) then
+	Events.SequenceGameInitComplete.Add(RevealWonders);
+end
