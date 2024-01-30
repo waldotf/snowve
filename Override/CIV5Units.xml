@@ -40571,61 +40571,7 @@ Fruitstrike
 		<!-- shrine yields nw -->
 		<Row>
 			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -40650,24 +40596,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_SHRINE</BuildingType>
 			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SHRINE</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -40675,61 +40603,7 @@ Fruitstrike
 		<!-- unique shrines: maya pyramid, stave, finnish sauna, rune-->
 		<Row>
 			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -40754,88 +40628,17 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
 			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 
 		<Row>
 			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_STAVE</BuildingType>
 			<FeatureType>FEATURE_SRI_PADA</FeatureType>
@@ -40861,83 +40664,12 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
 			<FeatureType>FEATURE_SRI_PADA</FeatureType>
@@ -40963,80 +40695,8 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_RUNE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -41061,24 +40721,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_RUNE</BuildingType>
 			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_RUNE</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
