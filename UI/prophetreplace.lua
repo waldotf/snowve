@@ -2858,35 +2858,45 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
-function isLeftOfSnow(plot)
-	local plotX = plot:GetX(), plotY = plot:GetY();
-	for i=1, 40, 1 do
-		if (Map.GetPlot(plotX+i,plotY)):GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
-			return true;
+function IsLeftOfSnow(plot)
+	plotX = plot:GetX()
+	plotY = plot:GetY()
+	iMaxX = Map.GetGridSize() 
+	for x = 1, iMaxX do 
+		pPlot = Map.GetPlot(plotX + x, plotY)
+		if pPlot then
+			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
+				return true
+			end
 		end
 	end
-	return false;
+	return false
 end
 
+local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
-function RevealWonders
-	local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24};
-	for iPlot = 0, Map.GetNumPlots - 1 do
-		local plot = Map.GetPlotByIndex(iPlot);
-
-		for i=1, 17, 1 do
-			if plot:GetFeatureType() == GameInfoTypes["FEATURE_FOREST"] then 
-				if isLeftOfSnow(plot) then
-					plot:SetRevealed(Teams[0], true);
-				else
-					plot:SetRevealed(Teams[1], true);
+function RevealWonders()
+	iMaxX, iMaxY = Map.GetGridSize()
+	iTeam1 = Players[0]:GetTeam()
+	iTeam2 = Players[1]:GetTeam()
+	for x = 1, iMaxX do
+		for y = 1, iMaxY do
+			pPlot = Map.GetPlot(x, y)
+			if pPlot then
+				for i = 1, 17 do 
+					if pPlot:GetFeatureType() == worldWonders[i] then 
+						if IsLeftOfSnow(pPlot) then 
+							pPlot:SetRevealed(iTeam1, true)
+						else
+							pPlot:SetRevealed(iTeam2, true)
+						end
+					end
 				end
 			end
 		end
 	end
 end
 
-
-if(Game.IsOption("GAMEOPTION_REVEAL_WONDERS")) then
-	Events.SequenceGameInitComplete.Add(RevealWonders);
+if Game.IsOption("GAMEOPTION_REVEAL_WONDERS") then 
+	Events.SequenceGameInitComplete.Add(RevealWonders)
 end
