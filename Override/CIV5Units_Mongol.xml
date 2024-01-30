@@ -142261,7 +142261,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, and greatly expands the rate of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders. Provides a free Worker.
+				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, and greatly expands the rate and reduces the cost of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders. Provides a free Worker.
 			</Text>
 		</Replace>
 		

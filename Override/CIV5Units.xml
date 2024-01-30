@@ -216215,7 +216215,7 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
-			<PlotGoldCostMod>0</PlotGoldCostMod>
+			<PlotGoldCostMod>-25</PlotGoldCostMod>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
 			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
