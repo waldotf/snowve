@@ -148247,7 +148247,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_CITY_RAZING</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_CITY_RAZING_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148256,8 +148256,8 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_BARBARIANS</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_BARBARIANS</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_BARBARIANS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148267,7 +148267,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_RAGING_BARBARIANS</Description>
 			<Help>TXT_KEY_GAME_OPTION_RAGING_BARBARIANS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148297,7 +148297,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_ONE_CITY_CHALLENGE</Description>
 			<Help>TXT_KEY_GAME_OPTION_ONE_CITY_CHALLENGE_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148337,7 +148337,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_COMPLETE_KILLS</Description>
 			<Help>TXT_KEY_GAME_OPTION_COMPLETE_KILLS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148346,8 +148346,8 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_GOODY_HUTS</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148357,7 +148357,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_RANDOM_PERSONALITIES</Description>
 			<Help>TXT_KEY_GAME_OPTION_RANDOM_PERSONALITIES_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148367,7 +148367,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_POLICY_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_POLICY_SAVING_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148377,7 +148377,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_PROMOTION_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_PROMOTION_SAVING_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148416,7 +148416,7 @@ Fruitstrike
 			<Type>GAMEOPTION_PITBOSS</Type>
 			<Description>TXT_KEY_GAME_OPTION_PITBOSS</Description>
 			<Help>TXT_KEY_GAME_OPTION_PITBOSS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148426,8 +148426,8 @@ Fruitstrike
 			<Type>GAMEOPTION_QUICK_COMBAT</Type>
 			<Description>TXT_KEY_GAME_OPTION_QUICK_COMBAT</Description>
 			<Help>TXT_KEY_GAME_OPTION_QUICK_COMBAT_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148437,7 +148437,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_DISABLE_START_BIAS</Description>
 			<Help>TXT_KEY_GAME_OPTION_DISABLE_START_BIAS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148486,8 +148486,8 @@ Fruitstrike
 			<Type>GAMEOPTION_QUICK_MOVEMENT</Type>
 			<Description>TXT_KEY_GAME_OPTION_QUICK_MOVEMENT</Description>
 			<Help>TXT_KEY_GAME_OPTION_QUICK_MOVEMENT_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148536,7 +148536,7 @@ Fruitstrike
 			<Type>GAMEOPTION_ALLOW_EXTRA_RELIGIONS</Type>
 			<Description>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS</Description>
 			<Help>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148557,7 +148557,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148567,7 +148567,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148577,7 +148577,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148587,7 +148587,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148596,7 +148596,7 @@ Fruitstrike
 			<Type>GAMEOPTION_RELATIVE_TURN_TIMER</Type>
 			<Description>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148616,7 +148616,7 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148627,7 +148627,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148637,7 +148637,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148647,7 +148647,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_HANDICAP_START</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148657,7 +148657,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER</Description>
 			<Help>TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148666,7 +148666,7 @@ Fruitstrike
 			<Type>GAMEOPTION_FAST_HAND</Type>
 			<Description>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR</Description>
 			<Help>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148676,7 +148676,7 @@ Fruitstrike
 			<Type>GAMEOPTION_ALLOW_SAMETURN_BELIEFS</Type>
 			<Description>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN</Description>
 			<Help>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP</Help>
-			<Default>0</Default>
+			<Default>2</Default>
 			<Visible>false</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>false</SupportsMultiplayer>
