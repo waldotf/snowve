@@ -40727,61 +40727,7 @@ Fruitstrike
 		<!-- temple yields for nw -->
 		<Row>
 			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -40809,82 +40755,12 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<!-- unique temples: burial tomb, mud pyramid mosque, zigggurat, israel temple-->
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -40912,84 +40788,14 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
 			<FeatureType>FEATURE_SRI_PADA</FeatureType>
@@ -41014,81 +40820,10 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -41116,84 +40851,14 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_EL_DORADO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
 			<FeatureType>FEATURE_SRI_PADA</FeatureType>
@@ -41218,24 +40883,7 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<!-- garden yields for nw -->
 		<Row>
 			<BuildingType>BUILDING_GARDEN</BuildingType>
