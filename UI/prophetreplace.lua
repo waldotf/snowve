@@ -2862,6 +2862,7 @@ function IsLeftOfSnow(plot)
 	plotX = plot:GetX()
 	plotY = plot:GetY()
 	iMaxX = Map.GetGridSize() 
+	local pPlot
 	for x = 1, iMaxX do 
 		pPlot = Map.GetPlot(plotX + x, plotY)
 		if pPlot then
@@ -2879,6 +2880,7 @@ function RevealWonders()
 	iMaxX, iMaxY = Map.GetGridSize()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
+	local pPlot
 	for x = 1, iMaxX do
 		for y = 1, iMaxY do
 			pPlot = Map.GetPlot(x, y)
