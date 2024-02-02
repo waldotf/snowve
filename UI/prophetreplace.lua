@@ -2858,7 +2858,7 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
-function IsLeftOfSnow(plot)
+--[[ function IsLeftOfSnow(plot)
 	plotX = plot:GetX()
 	plotY = plot:GetY()
 	iMaxX = Map.GetGridSize() 
@@ -2872,8 +2872,31 @@ function IsLeftOfSnow(plot)
 		end
 	end
 	return false
+end --]]
+
+function IsLeftSide(plot)
+	plotX = plot:GetX()
+	plotY = plot:GetY()
+	iMaxX = Map.GetGridSize()
+	print('map grid size is ' iMaxX)
+	if (2*plotX < iMaxX) then
+		return true 
+	else
+		print(plotX ', ' plotY 'not on our side')
+		return false
+	end
 end
 
+function IsRightSide(plot)
+	plotX = plot:GetX()
+	plotY = plot:GetY()
+	iMaxX = Map.GetGridSize()
+	if (2*plotX > iMaxX) then										
+		return true 
+	else 
+		return false
+	end
+end
 local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
 function RevealWonders()
@@ -2887,9 +2910,9 @@ function RevealWonders()
 			if pPlot then
 				for i = 1, 17 do 
 					if pPlot:GetFeatureType() == worldWonders[i] then 
-						if IsLeftOfSnow(pPlot) then 
+						if IsLeftSide(pPlot) then 
 							pPlot:SetRevealed(iTeam1, true)
-						else
+						elseif IsRightSide(pPlot) then
 							pPlot:SetRevealed(iTeam2, true)
 						end
 					end
