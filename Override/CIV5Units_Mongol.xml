@@ -142783,7 +142783,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL">
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and +15% [ICON_PRODUCTION] Production towards Science buildings. +1 [ICON_RESEARCH] Science from the Palace
+				+1 [ICON_RESEARCH] Science for all specialists and +15% [ICON_PRODUCTION] Production towards Science buildings. +1 [ICON_RESEARCH] Science from the Palace. Upon researching a technology which unlocks a National Wonder, the building that National Wonder requires spawns in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
