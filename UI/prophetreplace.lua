@@ -2858,7 +2858,7 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
---[[ function IsLeftOfSnow(plot)
+function IsLeftOfSnow(plot)
 	plotX = plot:GetX()
 	plotY = plot:GetY()
 	iMaxX = Map.GetGridSize() 
@@ -2872,31 +2872,24 @@ end
 		end
 	end
 	return false
-end --]]
+end
 
-function IsLeftSide(plot)
+function IsRightOfSnow(plot)
 	plotX = plot:GetX()
 	plotY = plot:GetY()
 	iMaxX = Map.GetGridSize()
-	print('map grid size is ' iMaxX)
-	if (2*plotX < iMaxX) then
-		return true 
-	else
-		print(plotX ', ' plotY 'not on our side')
-		return false
+	local pPlot
+	for x = 1, iMaxX do 
+		pPlot = Map.GetPlot(plotX - x, plotY)
+		if pPlot then
+			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
+				return true
+			end
+		end
 	end
+	return false
 end
 
-function IsRightSide(plot)
-	plotX = plot:GetX()
-	plotY = plot:GetY()
-	iMaxX = Map.GetGridSize()
-	if (2*plotX > iMaxX) then										
-		return true 
-	else 
-		return false
-	end
-end
 local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
 function RevealWonders()
@@ -2910,9 +2903,9 @@ function RevealWonders()
 			if pPlot then
 				for i = 1, 17 do 
 					if pPlot:GetFeatureType() == worldWonders[i] then 
-						if IsLeftSide(pPlot) then 
+						if IsLeftOfSnow(pPlot) then 
 							pPlot:SetRevealed(iTeam1, true)
-						elseif IsRightSide(pPlot) then
+						elseif IsRightOfSnow(pPlot) then
 							pPlot:SetRevealed(iTeam2, true)
 						end
 					end
@@ -2922,6 +2915,29 @@ function RevealWonders()
 	end
 end
 
+function RevealSides()
+	iMaxX, iMaxY = Map.GetGridSize()
+	iTeam1 = Players[0]:GetTeam()
+	iTeam2 = Players[1]:GetTeam()
+	local pPlot
+	for x = 1, iMaxX do
+		for y = 1, iMaxY do
+			pPlot = Map.GetPlot(x, y)
+			if pPlot then
+				if IsLeftOfSnow(pPlot) then 
+					pPlot:SetRevealed(iTeam1, true)
+				elseif IsRightOfSnow(pPlot) then
+					pPlot:SetRevealed(iTeam2, true)
+				end
+			end
+		end
+	end
+end
+
 if Game.IsOption("GAMEOPTION_REVEAL_WONDERS") then 
 	Events.SequenceGameInitComplete.Add(RevealWonders)
+end
+
+if Game.IsOption("GAMEOPTION_REVEAL_SIDES") then
+	Events.SequenceGameInitComplete.Add(RevealSides)
 end

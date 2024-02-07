@@ -4192,6 +4192,13 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP">
 			<Text>With this option enabled, wonders on your side of the map are revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES">
+			<Text>Reveal Sides</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP">
+			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
