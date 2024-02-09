@@ -55,7 +55,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -1389,7 +1389,7 @@
 			<Text>Burj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_HELP">
-			<Text>Unique Opera Replacement for the U.A.E.Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Unique Opera Replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_STRATEGY">
 			<Text>Unique Opera Replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
@@ -4185,6 +4185,20 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP">
 			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
+			<Text>Reveal Wonders</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP">
+			<Text>With this option enabled, wonders on your side of the map are revealed turn 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES">
+			<Text>Reveal Sides</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP">
+			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
@@ -6847,7 +6861,7 @@
 			<Text>Rhyfelgyrch Gwyr Harlech</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. All Units receive a 15% Combat Bonus on Hills.</Text>
+			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN">
 			<Text>Saethwyr</Text>
@@ -11642,7 +11656,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -41695,7 +41709,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP"> 
 			<Text>
-				The Terrace Farm can only be built on hills and does not need a source of fresh water to do so.  If built next to a mountain it will provide 2 additional food.
+				The Terrace Farm can only be built on hills and does not need a source of fresh water to do so.  If built next to a mountain it will provide 2 additional food and 1 additional culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
@@ -66294,7 +66308,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100949,7 +100963,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -134556,7 +134570,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				+1 [ICON_FOOD] from Flood Plains and Desert tiles. Start with an extra Apedemak's Bow.
+				+1 [ICON_FOOD] from Flood Plains and Desert tiles. Cities recieve an iron node beneath them when settled. Start with an extra Apedemak's Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
@@ -142256,12 +142270,12 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, and greatly expands the rate of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders. Provides a free Worker.
+				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, and greatly expands the rate and reduces the cost of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders. Provides a free Worker.
 			</Text>
 		</Replace>
 		
@@ -142441,7 +142455,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_PRODUCTION] Production from Walls and Castles.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production from Walls and +1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, and +2 [ICON_PRODUCTION] Production from Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -142560,7 +142574,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>A Global Happiness Building is automatically constructed for every national wonder you build.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food. All Units receive a 15% Combat Bonus on Hills.</Text>
+			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
 			<Text>Gains 2 additional Trade Routes. Trade Routes is increased by 25% and Sea Trade Routes have an 50% Extended Range.</Text>
@@ -142769,7 +142783,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL">
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and +15% [ICON_PRODUCTION] Production towards Science buildings. +1 [ICON_RESEARCH] Science from the Palace
+				+1 [ICON_RESEARCH] Science for all specialists and +15% [ICON_PRODUCTION] Production towards Science buildings. +1 [ICON_RESEARCH] Science from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">

@@ -649,7 +649,7 @@ Panels = {
 						return GameInfo.Colors[playerColor.SecondaryColor];
 					else
 						for color in GameInfo.Colors() do
-							if(IsUniqueColor(color)) then
+							if(IsUniqueColor(color) and not ColorIsBlack(color)) then
 								return color;
 							end
 						end
