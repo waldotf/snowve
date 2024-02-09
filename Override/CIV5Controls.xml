@@ -2718,7 +2718,7 @@
 			<ShiftDownAlt>false</ShiftDownAlt>
 			<CtrlDown>false</CtrlDown>
 			<CtrlDownAlt>false</CtrlDownAlt>
-			<Time>800</Time>
+			<Time>700</Time>
 			<Cost>0</Cost>
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
 			<Kill>false</Kill>

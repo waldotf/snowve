@@ -100,22 +100,22 @@ end
 local iCiv = GameInfoTypes["CIVILIZATION_INDIA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 if bIsActive then
-GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-	print("working: india ontechbonus")
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID];
-		if player:GetCivilizationType() == iCiv then
-			if player:GetTeam() == iTeam then 
-				if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
-					local pCity = player:GetCapitalCity();
-					for pCity in player:Cities() do
-						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_2"], 1);
+	GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+		print("working: india ontechbonus")
+		for playerID, player in pairs(Players) do
+			local player = Players[playerID];
+			if player:GetCivilizationType() == iCiv then
+				if player:GetTeam() == iTeam then 
+					if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
+						local pCity = player:GetCapitalCity();
+						for pCity in player:Cities() do
+							pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_2"], 1);
+						end
 					end
 				end
 			end
 		end
-	end
-end);
+	end);
 end
 
 local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
@@ -1361,6 +1361,47 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 end)
 end
 
+-- korea ua to spawn buildings in cap based on national wonder tech (fix later I guess)
+--[[
+local iCiv = GameInfoTypes["CIVILIZATION_KOREA"]
+local koreaIsActive = JFD_IsCivilisationActive(iCiv)
+
+function KoreaUA(iTeam, iTech, bAdopted)
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv and player:IsAlive() then
+			if player:GetTeam() == iTeam then 
+				local pCity = player:GetCapitalCity()
+				if (iTech == GameInfoTypes["TECH_DRAMA"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MONUMENT"], 1)
+				else if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIBRARY"], 1)
+				else if (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARRACKS"], 1)
+				else if (iTech == GameInfoTypes["TECH_MACHINERY"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_WORKSHOP"], 1)
+				else if (iTech == GameInfoTypes["TECH_EDUCATION"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_UNIVERSITY"], 1)
+				else if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1) 
+				else if (iTech == GameInfoTypes["TECH_GUILDS"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MARKET"], 1)
+				else if (iTech == GameInfoTypes["TECH_HORSEBACK_RIDING"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_COLOSSEUM"], 1)
+				else if (iTech == GameInfoTypes["TECH_ARCHITECTURE"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_OPERA_HOUSE"], 1)
+				else if (iTech == GameInfoTypes["TECH_INDUSTRIALIZATION"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FACTORY"], 1)
+				end
+			end
+		end
+	end
+end
+
+if koreaIsActive then
+	GameEvents.TeamSetHasTech.Add(KoreaUA)
+end 
+--]]
 ----------------------------------------------------------
 -------------------- DUMMY POLICIES ----------------------
 ----------------------------------------------------------
@@ -2856,4 +2897,92 @@ end
 if swissIsActive then
 GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
+end
+
+-- map reveal options 
+-- Author: Ashwin
+-- Date: 2/7/24
+
+function IsLeftOfSnow(plot)
+	plotX = plot:GetX()
+	plotY = plot:GetY()
+	iMaxX = Map.GetGridSize() 
+	local pPlot
+	for x = 1, iMaxX do 
+		pPlot = Map.GetPlot(plotX + x, plotY)
+		if pPlot then
+			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function IsRightOfSnow(plot)
+	plotX = plot:GetX()
+	plotY = plot:GetY()
+	iMaxX = Map.GetGridSize()
+	local pPlot
+	for x = 1, iMaxX do 
+		pPlot = Map.GetPlot(plotX - x, plotY)
+		if pPlot then
+			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
+
+function RevealWonders()
+	iMaxX, iMaxY = Map.GetGridSize()
+	iTeam1 = Players[0]:GetTeam()
+	iTeam2 = Players[1]:GetTeam()
+	local pPlot
+	for x = 1, iMaxX do
+		for y = 1, iMaxY do
+			pPlot = Map.GetPlot(x, y)
+			if pPlot then
+				for i = 1, 17 do 
+					if pPlot:GetFeatureType() == worldWonders[i] then 
+						if IsLeftOfSnow(pPlot) then 
+							pPlot:SetRevealed(iTeam1, true)
+						elseif IsRightOfSnow(pPlot) then
+							pPlot:SetRevealed(iTeam2, true)
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+function RevealSides()
+	iMaxX, iMaxY = Map.GetGridSize()
+	iTeam1 = Players[0]:GetTeam()
+	iTeam2 = Players[1]:GetTeam()
+	local pPlot
+	for x = 1, iMaxX do
+		for y = 1, iMaxY do
+			pPlot = Map.GetPlot(x, y)
+			if pPlot then
+				if (IsLeftOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
+					pPlot:SetRevealed(iTeam1, true)
+				elseif (IsRightOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
+					pPlot:SetRevealed(iTeam2, true)
+				end
+			end
+		end
+	end
+end
+
+if Game.IsOption("GAMEOPTION_REVEAL_WONDERS") then 
+	Events.SequenceGameInitComplete.Add(RevealWonders)
+end
+
+if Game.IsOption("GAMEOPTION_REVEAL_SIDES") then
+	Events.SequenceGameInitComplete.Add(RevealSides)
 end

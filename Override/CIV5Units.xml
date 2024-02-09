@@ -28189,13 +28189,13 @@ Fruitstrike
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CLERGY</BeliefType>
@@ -40568,6 +40568,452 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
+		<!-- shrine yields nw -->
+		<Row>
+			<BuildingType>BUILDING_SHRINE</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHRINE</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHRINE</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHRINE</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHRINE</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<!-- unique shrines: maya pyramid, stave, finnish sauna, rune-->
+		<Row>
+			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAYA_PYRAMID</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_STAVE</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_STAVE</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STAVE</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STAVE</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STAVE</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RUNE</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<!-- temple yields for nw -->
+		<Row>
+			<BuildingType>BUILDING_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<!-- unique temples: burial tomb, mud pyramid mosque, zigggurat, israel temple-->
+
+		<Row>
+			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<!-- garden yields for nw -->
+
+		<Row>
+			<BuildingType>BUILDING_GARDEN</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_GARDEN</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GARDEN</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GARDEN</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GARDEN</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<!-- unique gardens: candi, baray, romanian painted monastery-->
+
+		<Row>
+			<BuildingType>BUILDING_CANDI</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_CANDI</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CANDI</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CANDI</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CANDI</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_BARAY</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_BARAY</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BARAY</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BARAY</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BARAY</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_MC_ROMANIAN_PAINTED_MONASTERY</BuildingType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MC_ROMANIAN_PAINTED_MONASTERY</BuildingType>
+			<FeatureType>FEATURE_SRI_PADA</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MC_ROMANIAN_PAINTED_MONASTERY</BuildingType>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MC_ROMANIAN_PAINTED_MONASTERY</BuildingType>
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MC_ROMANIAN_PAINTED_MONASTERY</BuildingType>
+			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_FeatureYieldChanges>
 
 	<Table name="Building_Flavors">
@@ -47777,7 +48223,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
@@ -47787,7 +48233,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_ARTIST_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ARTIST_HOUSE</BuildingType>
@@ -47797,7 +48243,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType>
@@ -48502,11 +48948,6 @@ Fruitstrike
 			<BuildingType>BUILDING_NATIONALCHURCH</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
 		</Row>
 		<Update>
 			<Set Yield="3" />
@@ -134981,7 +135422,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>MAXIMUM_ACQUIRE_PLOT_DISTANCE</Name>
-			<Value>5</Value>
+			<Value>4</Value>
 		</Row>
 		<Row>
 			<Name>PLOT_INFLUENCE_BASE_MULTIPLIER</Name>
@@ -146437,7 +146878,7 @@ Fruitstrike
 		<Row>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>0</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_FUJI</FeatureType>
@@ -146447,7 +146888,7 @@ Fruitstrike
 		<Row>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>4</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MESA</FeatureType>
@@ -146522,27 +146963,32 @@ Fruitstrike
 		<Row>
 			<FeatureType>FEATURE_SRI_PADA</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>4</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MT_SINAI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>8</Yield>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<FeatureType>FEATURE_MT_SINAI</FeatureType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>6</Yield>
-		</Row>
-		<Row>
-			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_ULURU</FeatureType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<FeatureType>FEATURE_ULURU</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>6</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
@@ -147408,7 +147854,7 @@ Fruitstrike
 			<Growth>0</Growth>
 			<TurnDamage>0</TurnDamage>
 			<FirstFinderGold>0</FirstFinderGold>
-			<InBorderHappiness>2</InBorderHappiness>
+			<InBorderHappiness>4</InBorderHappiness>
 			<OccurrenceFrequency>10</OccurrenceFrequency>
 			<YieldNotAdditive>true</YieldNotAdditive>
 			<NoCoast>false</NoCoast>
@@ -147801,7 +148247,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_CITY_RAZING</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_CITY_RAZING_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147810,8 +148256,8 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_BARBARIANS</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_BARBARIANS</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_BARBARIANS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147821,7 +148267,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_RAGING_BARBARIANS</Description>
 			<Help>TXT_KEY_GAME_OPTION_RAGING_BARBARIANS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147851,7 +148297,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_ONE_CITY_CHALLENGE</Description>
 			<Help>TXT_KEY_GAME_OPTION_ONE_CITY_CHALLENGE_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147891,7 +148337,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_COMPLETE_KILLS</Description>
 			<Help>TXT_KEY_GAME_OPTION_COMPLETE_KILLS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147900,7 +148346,7 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_GOODY_HUTS</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -147911,7 +148357,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_RANDOM_PERSONALITIES</Description>
 			<Help>TXT_KEY_GAME_OPTION_RANDOM_PERSONALITIES_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147921,7 +148367,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_POLICY_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_POLICY_SAVING_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147931,7 +148377,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_PROMOTION_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_PROMOTION_SAVING_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147970,7 +148416,7 @@ Fruitstrike
 			<Type>GAMEOPTION_PITBOSS</Type>
 			<Description>TXT_KEY_GAME_OPTION_PITBOSS</Description>
 			<Help>TXT_KEY_GAME_OPTION_PITBOSS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -147980,8 +148426,8 @@ Fruitstrike
 			<Type>GAMEOPTION_QUICK_COMBAT</Type>
 			<Description>TXT_KEY_GAME_OPTION_QUICK_COMBAT</Description>
 			<Help>TXT_KEY_GAME_OPTION_QUICK_COMBAT_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -147991,7 +148437,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_DISABLE_START_BIAS</Description>
 			<Help>TXT_KEY_GAME_OPTION_DISABLE_START_BIAS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148040,8 +148486,8 @@ Fruitstrike
 			<Type>GAMEOPTION_QUICK_MOVEMENT</Type>
 			<Description>TXT_KEY_GAME_OPTION_QUICK_MOVEMENT</Description>
 			<Help>TXT_KEY_GAME_OPTION_QUICK_MOVEMENT_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
+			<Default>true</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148090,7 +148536,7 @@ Fruitstrike
 			<Type>GAMEOPTION_ALLOW_EXTRA_RELIGIONS</Type>
 			<Description>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS</Description>
 			<Help>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148111,7 +148557,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148121,7 +148567,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148131,7 +148577,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148141,7 +148587,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148150,7 +148596,7 @@ Fruitstrike
 			<Type>GAMEOPTION_RELATIVE_TURN_TIMER</Type>
 			<Description>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148170,7 +148616,7 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148181,7 +148627,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148191,7 +148637,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148201,7 +148647,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_HANDICAP_START</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148211,7 +148657,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER</Description>
 			<Help>TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -148220,7 +148666,7 @@ Fruitstrike
 			<Type>GAMEOPTION_FAST_HAND</Type>
 			<Description>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR</Description>
 			<Help>TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -148230,10 +148676,30 @@ Fruitstrike
 			<Type>GAMEOPTION_ALLOW_SAMETURN_BELIEFS</Type>
 			<Description>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN</Description>
 			<Help>TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP</Help>
-			<Default>0</Default>
+			<Default>2</Default>
 			<Visible>false</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>false</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>44</ID>
+			<Type>GAMEOPTION_REVEAL_WONDERS</Type>
+			<Description>TXT_KEY_GAME_OPTION_REVEAL_WONDERS</Description>
+			<Help>TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>45</ID>
+			<Type>GAMEOPTION_REVEAL_SIDES</Type>
+			<Description>TXT_KEY_GAME_OPTION_REVEAL_SIDES</Description>
+			<Help>TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 	</GameOptions>
 
@@ -167447,6 +167913,11 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
@@ -215769,7 +216240,7 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
-			<PlotGoldCostMod>0</PlotGoldCostMod>
+			<PlotGoldCostMod>-25</PlotGoldCostMod>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
 			<PlotCultureExponentModifier>-25</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
@@ -237167,6 +237638,11 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>5</Yield>
@@ -253637,77 +254113,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
 			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARCHAEOLOGIST</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_US_WALES</TraitType>
-			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType>
-		</Row>
-
 	</Trait_FreePromotionUnitCombats>
 
 	<Table name="Trait_FreePromotions">
@@ -253734,7 +254139,12 @@ Fruitstrike
 	</Table>
 	<Trait_FreeResourceFirstXCities>
 		<Delete />
-
+		<Row> 
+			<TraitType>TRAIT_TA_SETI</TraitType> 
+			<ResourceType>RESOURCE_IRON</ResourceType> 
+			<ResourceQuantity>1</ResourceQuantity> 
+			<NumCities>99</NumCities> 
+		</Row>
 	</Trait_FreeResourceFirstXCities>
 
 	<Table name="Trait_ImprovementYieldChanges">
@@ -267409,16 +267819,6 @@ Fruitstrike
 			<DoubleMove>false</DoubleMove>
 			<Impassable>false</Impassable>
 		</Row>
-		<!--
-		<Row> 
-			<PromotionType>PROMOTION_URDNOT_SAETHWYR</PromotionType> 
-			<TerrainType>TERRAIN_HILL</TerrainType> 
-			<Attack>15</Attack> 
-			<Defense>15</Defense> 
-			<DoubleMove>false</DoubleMove> 
-			<Impassable>false</Impassable> 
-		</Row>
-		-->
 		<Row>
 			<PromotionType>PROMOTION_PRAIRIE</PromotionType>
 			<TerrainType>TERRAIN_PLAINS</TerrainType>

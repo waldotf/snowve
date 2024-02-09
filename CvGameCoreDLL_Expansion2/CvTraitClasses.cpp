@@ -1827,8 +1827,7 @@ void CvPlayerTraits::InitPlayerTraits()
 #endif
 				{
 					int iChange = trait->GetSpecialistYieldChanges((SpecialistTypes)iSpecialistLoop, (YieldTypes)iYield);
-					// if(iChange > 0)
-					// Megawac: removing check so you can do negative specialist yields
+					if(iChange > 0)
 					if(true)
 					{
 						Firaxis::Array<int, NUM_YIELD_TYPES> yields = m_ppaaiSpecialistYieldChange[iSpecialistLoop];
