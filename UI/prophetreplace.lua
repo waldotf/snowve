@@ -1361,6 +1361,47 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 end)
 end
 
+-- korea ua to spawn buildings in cap based on national wonder tech
+--[[
+local iCiv = GameInfoTypes["CIVILIZATION_KOREA"]
+local koreaIsActive = JFD_IsCivilisationActive(iCiv)
+
+function KoreaUA(iTeam, iTech, bAdopted)
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv and player:IsAlive() then
+			if player:GetTeam() == iTeam then 
+				local pCity = player:GetCapitalCity()
+				if (iTech == GameInfoTypes["TECH_DRAMA"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MONUMENT"], 1)
+				else if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIBRARY"], 1)
+				else if (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARRACKS"], 1)
+				else if (iTech == GameInfoTypes["TECH_MACHINERY"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_WORKSHOP"], 1)
+				else if (iTech == GameInfoTypes["TECH_EDUCATION"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_UNIVERSITY"], 1)
+				else if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1) 
+				else if (iTech == GameInfoTypes["TECH_GUILDS"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MARKET"], 1)
+				else if (iTech == GameInfoTypes["TECH_HORSEBACK_RIDING"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_COLOSSEUM"], 1)
+				else if (iTech == GameInfoTypes["TECH_ARCHITECTURE"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_OPERA_HOUSE"], 1)
+				else if (iTech == GameInfoTypes["TECH_INDUSTRIALIZATION"]) then 
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FACTORY"], 1)
+				end
+			end
+		end
+	end
+end
+
+if koreaIsActive then
+	GameEvents.TeamSetHasTech.Add(KoreaUA)
+end 
+--]]
 ----------------------------------------------------------
 -------------------- DUMMY POLICIES ----------------------
 ----------------------------------------------------------
@@ -2858,47 +2899,6 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
--- korea ua to spawn buildings in cap based on national wonder tech
-
-local iCiv = GameInfoTypes["CIVILIZATION_KOREA"]
-local koreaIsActive = JFD_IsCivilisationActive(iCiv)
-
-function KoreaUA(iTeam, iTech, bAdopted)
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID];
-		if player:GetCivilizationType() == iCiv then
-			if player:GetTeam() == iTeam then 
-				local pCity = player:GetCapitalCity()
-				if (iTech == GameInfoTypes["TECH_DRAMA"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MONUMENT"], 1)
-				else if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIBRARY"], 1)
-				else if (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARRACKS"], 1)
-				else if (iTech == GameInfoTypes["TECH_MACHINERY"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_WORKSHOP"], 1)
-				else if (iTech == GameInfoTypes["TECH_EDUCATION"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_UNIVERSITY"], 1)
-				else if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1) 
-				else if (iTech == GameInfoTypes["TECH_GUILDS"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MARKET"], 1)
-				else if (iTech == GameInfoTypes["TECH_HORSEBACK_RIDING"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_COLOSSEUM"], 1)
-				else if (iTech == GameInfoTypes["TECH_ARCHITECTURE"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_OPERA_HOUSE"], 1)
-				else if (iTech == GameInfoTypes["TECH_INDUSTRIALIZATION"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FACTORY"], 1)
-				end
-			end
-		end
-	end
-end
-
-if koreaIsActive then
-	GameEvents.TeamSetHasTech.Add(KoreaUA)
-end
-
 -- map reveal options 
 -- Author: Ashwin
 -- Date: 2/7/24
@@ -2969,9 +2969,9 @@ function RevealSides()
 		for y = 1, iMaxY do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
-				if IsLeftOfSnow(pPlot) then 
+				if (IsLeftOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
 					pPlot:SetRevealed(iTeam1, true)
-				elseif IsRightOfSnow(pPlot) then
+				elseif (IsRightOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
 					pPlot:SetRevealed(iTeam2, true)
 				end
 			end

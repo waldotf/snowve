@@ -148347,7 +148347,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS_HELP</Help>
 			<Default>true</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
