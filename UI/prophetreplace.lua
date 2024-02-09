@@ -1361,7 +1361,7 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 end)
 end
 
--- korea ua to spawn buildings in cap based on national wonder tech
+-- korea ua to spawn buildings in cap based on national wonder tech (fix later I guess)
 --[[
 local iCiv = GameInfoTypes["CIVILIZATION_KOREA"]
 local koreaIsActive = JFD_IsCivilisationActive(iCiv)
