@@ -14062,7 +14062,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE"> 
 			<Text>
-				The Grand Temple provides +5 [ICON_PRODUCTION] Production, +5 [ICON_GOLD] Gold, +15 [ICON_PEACE] Faith, +15 [ICON_CULTURE] Culture, +5 [ICON_FOOD] Food and +15 [ICON_RESEARCH] Science
+				The Grand Temple provides +5 [ICON_PRODUCTION] Production, +5 [ICON_GOLD] Gold, +15 [ICON_PEACE] Faith, +15 [ICON_CULTURE] Culture, +5 [ICON_FOOD] Food and +5 [ICON_RESEARCH] Science. -1 Happiness per City. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT"> 
@@ -14267,7 +14267,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ"> 
 			<Text>
-				+2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture from Great Person tile improvements
+				+2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Great Person tile improvements
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ_SHORT"> 
@@ -14352,12 +14352,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY"> 
 			<Text>
-				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] from Copper, Silver, and Gold
+				+1 [ICON_RESEARCH] Science from Luxuries and Strategic Resources. +5 [ICON_RESEARCH] Science from the Palace. -1 Happiness per city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY_SHORT"> 
 			<Text>
-				Religious Idols
+				Occult Studies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
@@ -14422,7 +14422,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_KING"> 
 			<Text>
-				+2 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture, [ICON_RESEARCH] Science, [ICON_HAPPINESS_1] Happiness and[ICON_PEACE] Faith from the Palace and 20% Wonder Production
+				+2 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture, [ICON_RESEARCH] Science, [ICON_HAPPINESS_1] Happiness and[ICON_PEACE] Faith from the Palace and 20% Wonder Production. -1 Happiness per City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_KING_SHORT"> 
@@ -14922,7 +14922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROMISED_LAND"> 
 			<Text>
-				Religion spreads 100% faster to your cities and cities following your religion.
+				+100 Religious Pressure to your cities and cities following your religion. Borders grow 100% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROMISED_LAND_SHORT"> 
@@ -15017,7 +15017,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_UNITY"> 
 			<Text>
-				Religion spreads to friendly city-states at double rate and +25 [ICON_INFLUENCE] Influence resting point with City-States following this religion
+				+100 Religious Pressure to friendly city-states and +25 [ICON_INFLUENCE] Influence resting point with City-States following this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_UNITY_SHORT"> 
@@ -16632,9 +16632,65 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Granary
 			</Text>
 		</Replace>
+				<Replace Tag="TXT_KEY_BUILDING_NATIONAL_GRANARY"> 
+			<Text>
+				National Granary
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_GRANARY_HELP"> 
+			<Text>
+				Gives 10% growth.
+			</Text>
+		</Replace>
 				<Replace Tag="TXT_KEY_BUILDING_BANANASTAND"> 
 			<Text>
 				Banana Stand
+			</Text>
+		</Replace>
+						<Replace Tag="TXT_KEY_BUILDING_COMPANY_TOWN"> 
+			<Text>
+				Company Town
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_FOOD_MARKET"> 
+			<Text>
+				Food Market
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ANIMAL_KINGDOM"> 
+			<Text>
+				Animal Kingdom
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_COMPANY_TOWN_HELP"> 
+			<Text>
+				-3 Food per Tile. +2 Production and 1 Gold per Tile.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_FOOD_MARKET_HELP"> 
+			<Text>
+				Provides Farmer Slots. Farmers can be used to make a Food Improvement, or can be expended to perform a weak Hurry Production.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPECIALIST_FARMER"> 
+			<Text>
+				Farmer
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_FARMERS_MARKET"> 
+			<Text>
+				Build a Farmers Market
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPECIALIST_FARMER_TITLE"> 
+			<Text>
+				Great Farmer Points
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_GREAT_FARMER"> 
+			<Text>
+				Great Farmer
 			</Text>
 		</Replace>
 				<Replace Tag="TXT_KEY_BUILDING_BANANASTAND_HELP"> 
@@ -18757,6 +18813,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Trade College
 			</Text>
 		</Replace>
+
 		<Replace Tag="TXT_KEY_BUILDING_TRADE_COLLEGE_HELP"> 
 			<Text>
 				Provides [ICON_RESEARCH] Science and [ICON_CULTURE] Culture.
@@ -113328,7 +113385,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Communism[ENDCOLOR][NEWLINE]Increased [ICON_RESEARCH] Science costs for number of cities reduced by 20%.
+				[COLOR_POSITIVE_TEXT]Communism[ENDCOLOR][NEWLINE]Increased [ICON_RESEARCH] Science costs for number of cities reduced by 50%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_TEXT"> 
@@ -113778,7 +113835,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for Great Generals, Armored Units, Gunpowder Units and Workers.
+				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for Great Generals, Armored Units, Gunpowder Units and Workers. Citadels, Forts, and Unique Forts gain 2 Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT"> 
@@ -117453,7 +117510,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_SIEGE_1_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
+				+50% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_SIEGE_2"> 
@@ -117463,7 +117520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_SIEGE_2_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
+				+100% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_SIEGE_3"> 
@@ -117473,7 +117530,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_SIEGE_3_HELP"> 
 			<Text>
-				+34% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
+				+100% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_SWEEP"> 
@@ -119728,7 +119785,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_VOLLEY_HELP"> 
 			<Text>
-				+50% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Fortified Units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
+				+60% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_VS_CITIES"> 
@@ -140714,7 +140771,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CRISTO_REDENTOR_HELP"> 
 			<Text>
-				[ICON_CULTURE] Culture cost of adopting new Policies reduced by 10%.
+				[ICON_CULTURE] Culture cost of adopting new Policies reduced by 10%. Free Great Writer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_EIFFELTOWER_DESC"> 
