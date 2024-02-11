@@ -272231,6 +272231,10 @@ Fruitstrike
 			<BuildType>BUILD_POLDER</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_WATER_POLDER</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_WORKBOAT</UnitType>
 			<BuildType>BUILD_WATER_POLDER</BuildType>
 		</Row>
