@@ -142455,7 +142455,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production from Walls and +1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, and +2 [ICON_PRODUCTION] Production from Castles.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_PRODUCTION] Production from Walls and Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
