@@ -2942,8 +2942,8 @@ function RevealWonders()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
 	local pPlot
-	for x = 1, iMaxX do
-		for y = 1, iMaxY do
+	for x = 0, iMaxX-1 do
+		for y = 0, iMaxY-1 do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
 				for i = 1, 17 do 
@@ -2965,8 +2965,8 @@ function RevealSides()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
 	local pPlot
-	for x = 1, iMaxX do
-		for y = 1, iMaxY do
+	for x = 0, iMaxX-1 do
+		for y = 0, iMaxY-1 do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
 				if (IsLeftOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
