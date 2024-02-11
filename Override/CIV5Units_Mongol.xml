@@ -138230,7 +138230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_SWEDISH_CAROLEAN_STRATEGY"> 
 			<Text>
-				Caroleans are the backbone of the early Industrial era Swedish army. They start with the March promotion that allows it to Heal every turn, even if it performs an action.
+				Swedish replacement for the Rifleman, with one additional movement and the March promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_SWEDISH_HAKKAPELIITTA"> 

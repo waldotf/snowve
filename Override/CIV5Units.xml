@@ -117363,7 +117363,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_SWEDEN</CivilizationType>
-			<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
 			<UnitType>UNIT_CAROL</UnitType>
 		</Row>
 		<Row>
@@ -273604,7 +273604,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_CAROL</UnitType>
-			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_QUINQ</UnitType>
@@ -298537,18 +298537,18 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_MUSKETMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_MUSKETMAN</Help>
-			<Combat>24</Combat>
+			<Combat>34</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>160</Cost>
-			<FaithCost>300</FaithCost>
+			<Cost>280</Cost>
+			<FaithCost>450</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>2</Moves>
+			<Moves>3</Moves>
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_MUSKETMAN</Class>
+			<Class>UNITCLASS_RIFLEMAN</Class>
 			<CombatClass>UNITCOMBAT_GUN</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -298570,9 +298570,9 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_GUNPOWDER</PrereqTech>
-			<ObsoleteTech>TECH_RIFLING</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_RIFLEMAN</GoodyHutUpgradeUnitClass>
+			<PrereqTech>TECH_RIFLING</PrereqTech>
+			<ObsoleteTech>TECH_REPLACEABLE_PARTS</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_GREAT_WAR_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>25</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
