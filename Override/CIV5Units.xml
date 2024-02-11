@@ -153362,7 +153362,7 @@ Fruitstrike
 			<AdvancedStartPointsMod>90</AdvancedStartPointsMod>
 			<StartingPolicyPoints>0</StartingPolicyPoints>
 			<HappinessDefault>9</HappinessDefault>
-			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
+			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury>
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod>
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod>
 			<Gold>0</Gold>

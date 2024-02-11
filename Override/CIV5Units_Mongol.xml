@@ -73177,7 +73177,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_KING_HELP"> 
 			<Text>
-				Hard. The AI players receive small advantages to improve their play.
+				Difficulty level specifically developed for OCE.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_MAINTENANCE_MOD"> 
