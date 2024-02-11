@@ -88718,7 +88718,7 @@ Fruitstrike
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
 			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<MilitaryProductionModifier>15</MilitaryProductionModifier>
 			<SpaceProductionModifier>0</SpaceProductionModifier>
 			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
 			<BuildingProductionModifier>0</BuildingProductionModifier>
@@ -88974,7 +88974,7 @@ Fruitstrike
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
+			<Experience>15</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>
 			<Airlift>false</Airlift>
@@ -88990,7 +88990,7 @@ Fruitstrike
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
 			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<MilitaryProductionModifier>15</MilitaryProductionModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
 			<SpaceProductionModifier>0</SpaceProductionModifier>
 			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
 			<BuildingProductionModifier>0</BuildingProductionModifier>

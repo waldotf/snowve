@@ -654,7 +654,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
                     if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and player:GetTeam() == pOtPlayer:GetTeam() then
                         print("has met a civ, begin stealing their culture...")
                         local otherCapital = pOtPlayer:GetCapitalCity()
-                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .25) )
+                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .34) )
                     end
                 end
             end

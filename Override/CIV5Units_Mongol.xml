@@ -2234,7 +2234,7 @@
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other player on your team, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. 
+			<Text>For every other player on your team, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 3 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">
@@ -2244,10 +2244,10 @@
 			<Text>Cuba’s tradition of popular music began with musical theatre and the “zarzuela” operetta form, a light, satirical opera originally from Spain that turned into a kind of running commentary on Cuban current events. This gave rise to the “bufo” style of musical comedy, which itself spawned the still-practiced guaracha movement. However, the biggest and most important aspect of Cuban music is son, which filled the dance halls and the airwaves alike with Afro-Cuban rhythms. However, the party couldn’t last; it was eventually superseded by jazz and swing, with Arsenio Rodriguez and Beny More the last of the great son artists. It lost its controversial edge, and that would never do in Cuba.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_STRATEGY">
-			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. Provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production if the [ICON_GREAT_WORK] Great Work of Music slot is filled.</Text>
+			<Text>Unique building for Cuba. Replaces the Opera House. It is cheaper, and provides +15% Military Production. If the Great Work slot is filled, it additionally provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture, and +15 XP for units trained in the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. Provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production if the [ICON_GREAT_WORK] Great Work of Music slot is filled.</Text>
+			<Text>Unique building for Cuba. Replaces the Opera House. It is cheaper, and provides +15% Military Production. If the Great Work slot is filled, it additionally provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture, and +15 XP for units trained in the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DAWN_OF_MAN_CL_UC_CUBA">
 			<Text>
