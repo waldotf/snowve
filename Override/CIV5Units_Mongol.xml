@@ -134570,7 +134570,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				+1 [ICON_FOOD] from Flood Plains and Desert tiles. Cities recieve an iron node beneath them when settled. Start with an extra Apedemak's Bow.
+				Cities recieve an Iron node beneath them when settled. Start with an extra Apedemak's Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 

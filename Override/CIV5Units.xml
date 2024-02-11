@@ -46833,12 +46833,13 @@ Fruitstrike
 		</Row>
 
 		<!-- Nubia ua -->
+		<!--
 		<Row>
 			<BuildingType>BUILDING_TA_SETI</BuildingType>
 			<TerrainType>TERRAIN_DESERT</TerrainType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 
 		<!-- Norway Changes
 		<Row> 
