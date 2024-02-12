@@ -134363,7 +134363,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NUKE_LEVEL2_POPULATION_DEATH_BASE</Name>
-			<Value>60</Value>
+			<Value>20</Value>
 		</Row>
 		<Row>
 			<Name>NUKE_LEVEL2_POPULATION_DEATH_RAND_1</Name>
@@ -134383,7 +134383,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NUKE_BLAST_RADIUS</Name>
-			<Value>2</Value>
+			<Value>1</Value>
 		</Row>
 		<Row>
 			<Name>TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER</Name>
@@ -147325,9 +147325,9 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_FEATURE_FALLOUT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_FEATURE_FALLOUT</ArtDefineTag>
 			<StartingLocationWeight>0</StartingLocationWeight>
-			<Movement>2</Movement>
+			<Movement>1</Movement>
 			<SeeThrough>0</SeeThrough>
-			<Defense>-15</Defense>
+			<Defense>0</Defense>
 			<InfluenceCost>0</InfluenceCost>
 			<AppearanceProbability>0</AppearanceProbability>
 			<DisappearanceProbability>500</DisappearanceProbability>
@@ -284080,7 +284080,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_NUCLEAR_MISSILE</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>2100</Cost>
+			<Cost>1000</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -302876,10 +302876,6 @@ Fruitstrike
 		<Update>
 			<Set Combat="31" />
 			<Where Type="UNIT_MC_SCOTTISH_GALLOWGLASS" />
-		</Update>
-		<Update>
-			<Set Cost="1900" />
-			<Where Type="UNIT_NUCLEAR_MISSILE" />
 		</Update>
 		<Update>
 			<Set Cost="90" />
