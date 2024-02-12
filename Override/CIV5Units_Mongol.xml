@@ -134040,7 +134040,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
 			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from Boer Farms upon the discovery of Fertilizer.
+				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from non-freshwater Boer Farms upon the discovery of Acoustics; +1 [ICON_CULTURE] from freshwater Boer Farms upon the discovery of Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
