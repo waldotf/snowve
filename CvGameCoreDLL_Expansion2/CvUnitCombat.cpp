@@ -2644,7 +2644,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 					}
 					else
 					{
-						iBaseDamage = /*60*/ GC.getNUKE_LEVEL2_POPULATION_DEATH_BASE();
+						iBaseDamage = /*20*/ GC.getNUKE_LEVEL2_POPULATION_DEATH_BASE();
 						iRandDamage1 = GC.getGame().getJonRandNum(/*10*/ GC.getNUKE_LEVEL2_POPULATION_DEATH_RAND_1(), "Population Nuked 1");
 						iRandDamage2 = GC.getGame().getJonRandNum(/*10*/ GC.getNUKE_LEVEL2_POPULATION_DEATH_RAND_2(), "Population Nuked 2");
 					}
@@ -2738,10 +2738,10 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 								{
 									iNukeDamage = GC.getMAX_HIT_POINTS();
 								}
-
+								// only do 75% damage to units in cities, maximum: mostly to avoid air unit whining
 								if(pLoopCity != NULL)
 								{
-									iNukeDamage *= std::max(0, (pLoopCity->getNukeModifier() + 100));
+									iNukeDamage *= std::max(0, (pLoopCity->getNukeModifier() + 75));
 									iNukeDamage /= 100;
 								}
 
