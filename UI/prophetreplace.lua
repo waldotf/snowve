@@ -714,7 +714,8 @@ function IsPersonExpended(iPlayer, iUnit)
 				end
 			end
 			local iWriter = GameInfoTypes["UNIT_WRITER"]
-			if (iUnit == iWriter) then
+			local iMusician = GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"]
+			if (iUnit == iWriter or iUnit == iMusician) then
 				print("found the Unit -> Writer")
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 1);
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 0);
