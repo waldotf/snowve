@@ -292404,7 +292404,7 @@ Fruitstrike
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>2</Moves>
+			<Moves>3</Moves>
 			<Immobile>false</Immobile>
 			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
@@ -294182,7 +294182,7 @@ Fruitstrike
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>2</Moves>
+			<Moves>3</Moves>
 			<Immobile>false</Immobile>
 			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
