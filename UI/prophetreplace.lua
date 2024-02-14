@@ -1538,6 +1538,31 @@ end
 if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
+
+-- Norway dummy policy
+
+local iCiv = GameInfoTypes["CIVILIZATION_NORSK"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+print("dummy policy loaded - Norway")
+function DummyPolicy(player)
+	print("working - Norway dummy policy")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_NORSK"] then
+			if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_NORWAY"]) then
+				
+				player:SetNumFreePolicies(1)
+				player:SetNumFreePolicies(0)
+				player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_NORWAY"], true)	
+			end
+		end
+	end 
+end
+if bIsActive then
+Events.SequenceGameInitComplete.Add(DummyPolicy)
+end
+
 -- Mexico dummy policy
 
 local iCiv = GameInfoTypes["CIVILIZATION_LEXICO"]

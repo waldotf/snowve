@@ -2892,8 +2892,16 @@
 			<Text>Wetlands Expert</Text>
 		</Row>
 	<Row Tag="TXT_KEY_PROMOTION_VIETNAM_HELP">
-			<Text>Double movement trough Marsh and Jungle tiles</Text>
+			<Text>Double movement through Marsh and Jungle tiles</Text>
 		</Row>
+
+	<!-- norway prommos -->
+	<Row Tag="TXT_KEY_PROMOTION_TUNDRA_DOUBLE_MOVE">
+		<Text>Tundra Expert</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_TUNDRA_DOUBLE_MOVE_HELP">
+		<Text>Double movement through Tundra and Snow tiles</Text>
+	</Row>
 	
 	<!-- New Civs Tonga & Maori v26 -->
 	
@@ -134320,7 +134328,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. Civilian units have double movement on tundra. Coming soon!
+				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. Civilian, Recon, Range, Melee, Gunpowder, and Paradopper units recieve double movement in Tundra and Snow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT"> 
