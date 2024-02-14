@@ -134476,11 +134476,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Chumatskyi Shliah
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL"> 
-			<Text>
-				+1 [ICON_RESEARCH] Science from the Palace. +1 [ICON_FOOD] from all Science buildings.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL_SHORT"> 
 			<Text>
 				Scholars of the Jade Hall
@@ -142791,7 +142786,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL">
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and +15% [ICON_PRODUCTION] Production towards Science buildings. +1 [ICON_RESEARCH] Science from the Palace. 
+				+1 [ICON_RESEARCH] Science for all specialists and the Palace, and +15% [ICON_PRODUCTION] Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">

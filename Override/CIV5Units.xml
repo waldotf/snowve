@@ -237875,36 +237875,6 @@ Fruitstrike
 				YieldType="YIELD_GOLD" />
 			<Set YieldChange="0" />
 		</Update>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
 	</Policy_BuildingClassYieldChanges>
 
 	<Table name="Policy_BuildingClassYieldModifiers">
@@ -304662,7 +304632,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<ProductionModifier>20</ProductionModifier>
 		</Row>
-		<!-- Ashwin: Killing Korea production modifier to science buildings
 		<Row>
 			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
@@ -304687,7 +304656,7 @@ Fruitstrike
 			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
 			<ProductionModifier>15</ProductionModifier>
-		</Row> -->
+		</Row> 
 	</Policy_BuildingClassProductionModifiers>
 	<Policy_BuildingClassCultureChanges>
 		<Row>
