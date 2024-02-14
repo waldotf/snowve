@@ -780,7 +780,7 @@
 		<Text>National Church</Text>
 	</Row>
 		<Row Tag="TXT_KEY_BUILDING_NATIONALCHURCH_HELP">
-		<Text>Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.</Text>
+		<Text>Unique building for the Philippines. Unlike the Zoo that it replaces, it is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.</Text>
 	</Row>
 		<Row Tag="TXT_KEY_BUILDING_NATIONALCHURCH_STRATEGY">
 		<Text>Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.</Text>
