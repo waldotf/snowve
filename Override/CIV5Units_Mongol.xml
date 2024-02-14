@@ -17477,7 +17477,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_HELP"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Coastal Resources, +1 [ICON_PRODUCTION] Production from Tundra, and +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Snow.
+				+1 [ICON_PEACE] Faith from Coastal Resources, +1 [ICON_PEACE] Faith from Tundra, and +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Snow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY"> 
@@ -134328,7 +134328,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. Civilian, Recon, Range, Melee, Gunpowder, and Paradopper units recieve double movement in Tundra and Snow.
+				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. +1 [ICON_PRODUCTION] from Tundra upon the discovery of Philosophy. Civilian, Recon, Range, Melee, Gunpowder, and Paradopper units recieve double movement in Tundra and Snow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT"> 

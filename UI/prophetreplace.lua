@@ -118,6 +118,8 @@ if bIsActive then
 	end);
 end
 
+-- madagascar faith from hills
+
 local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 if bIsActive then
@@ -154,6 +156,28 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 				local pCity = player:GetCapitalCity();
 					for pCity in player:Cities() do
 						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_3"], 1);
+					end
+				end
+			end
+		end
+	end
+end);
+end
+
+-- norway UA
+local iCiv = GameInfoTypes["CIVILIZATION_NORSK"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: norway ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+					local pCity = player:GetCapitalCity();
+					for pCity in player:Cities() do
+						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TUNDRA_HAMMERS"], 1);
 					end
 				end
 			end
