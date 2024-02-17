@@ -29512,7 +29512,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_SUN_GOD</BeliefType>
+			<BeliefType>BELIEF_SEAFOOD</BeliefType>
 			<ResourceType>RESOURCE_FISH</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
