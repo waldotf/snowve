@@ -237926,11 +237926,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>5</Yield>

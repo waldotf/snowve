@@ -112872,11 +112872,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Landed Elite
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM"> 
 			<Text>
 				Legalism
@@ -142273,7 +142268,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
