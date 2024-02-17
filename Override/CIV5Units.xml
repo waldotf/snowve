@@ -285912,7 +285912,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_DYNAMITE</PrereqTech>
-			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
+			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_ROCKET_ARTILLERY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>40</AdvancedStartCost>
