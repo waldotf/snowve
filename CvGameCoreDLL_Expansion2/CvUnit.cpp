@@ -5978,6 +5978,13 @@ void CvUnit::DoAttrition()
 		changeDamage(50, NO_PLAYER, 0.0, &strAppendText);
 	}
 
+	// Ashwin: all units take attrition damage from fighting in the nuclear wasteland
+	if(getDomainType() == DOMAIN_LAND && pPlot->getFeatureType() == FEATURE_FALLOUT && !canMoveAllTerrain() && !isNukeImmune())
+	{
+		strAppendText =  GetLocalizedText("TXT_KEY_MISC_YOU_UNIT_WAS_DAMAGED_ATTRITION");
+		changeDamage(20, NO_PLAYER, 0.0, &strAppendText);
+	}
+
 	if(getDamage() >= GC.getMAX_HIT_POINTS())
 	{
 		CvString strBuffer;
