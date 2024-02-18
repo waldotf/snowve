@@ -17482,7 +17482,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY"> 
 			<Text>
-				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Shrine it replaces.
+				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Temple it replaces, and does not require a Shrine.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_DESC"> 

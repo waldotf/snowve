@@ -46856,14 +46856,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row> -->
 
-		<!-- Norway Changes
-		<Row> 
-			<BuildingType>BUILDING_STAVE</BuildingType> 
-			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
+		<!-- Norway Changes -->
 		<!--Updating
 		Norway for Snowve mod-->
 		<Row>
@@ -48767,7 +48760,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STAVE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STPETERS</BuildingType>
@@ -77784,7 +77777,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>40</Cost>
+			<Cost>75</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -95314,7 +95307,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_NORSK</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<BuildingType>BUILDING_STAVE</BuildingType>
 		</Row>
 		<Row>
