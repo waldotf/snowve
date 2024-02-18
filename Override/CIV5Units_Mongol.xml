@@ -780,7 +780,7 @@
 		<Text>National Church</Text>
 	</Row>
 		<Row Tag="TXT_KEY_BUILDING_NATIONALCHURCH_HELP">
-		<Text>Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.</Text>
+		<Text>Unique building for the Philippines. Unlike the Zoo that it replaces, it is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.</Text>
 	</Row>
 		<Row Tag="TXT_KEY_BUILDING_NATIONALCHURCH_STRATEGY">
 		<Text>Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.</Text>
@@ -2234,7 +2234,7 @@
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other player on your team, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. 
+			<Text>For every other player on your team, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 3 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">
@@ -2244,10 +2244,10 @@
 			<Text>Cuba’s tradition of popular music began with musical theatre and the “zarzuela” operetta form, a light, satirical opera originally from Spain that turned into a kind of running commentary on Cuban current events. This gave rise to the “bufo” style of musical comedy, which itself spawned the still-practiced guaracha movement. However, the biggest and most important aspect of Cuban music is son, which filled the dance halls and the airwaves alike with Afro-Cuban rhythms. However, the party couldn’t last; it was eventually superseded by jazz and swing, with Arsenio Rodriguez and Beny More the last of the great son artists. It lost its controversial edge, and that would never do in Cuba.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_STRATEGY">
-			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. Provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production if the [ICON_GREAT_WORK] Great Work of Music slot is filled.</Text>
+			<Text>Unique building for Cuba. Replaces the Opera House. It is cheaper, and provides +15% Military Production. If the Great Work slot is filled, it additionally provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture, and +15 XP for units trained in the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. Provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production if the [ICON_GREAT_WORK] Great Work of Music slot is filled.</Text>
+			<Text>Unique building for Cuba. Replaces the Opera House. It is cheaper, and provides +15% Military Production. If the Great Work slot is filled, it additionally provides +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture, and +15 XP for units trained in the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DAWN_OF_MAN_CL_UC_CUBA">
 			<Text>
@@ -2320,7 +2320,7 @@
 			<Text>Revolución Nacional</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BELZU">
-			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
+			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer or unique Bolivian Great Musician improves them with +1 [ICON_FOOD] Food instead.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT">
 			<Text>You nationalized the Mines! They now yield +1 [ICON_FOOD] Food</Text>
@@ -2892,8 +2892,16 @@
 			<Text>Wetlands Expert</Text>
 		</Row>
 	<Row Tag="TXT_KEY_PROMOTION_VIETNAM_HELP">
-			<Text>Double movement trough Marsh and Jungle tiles</Text>
+			<Text>Double movement through Marsh and Jungle tiles</Text>
 		</Row>
+
+	<!-- norway prommos -->
+	<Row Tag="TXT_KEY_PROMOTION_TUNDRA_DOUBLE_MOVE">
+		<Text>Tundra Expert</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_TUNDRA_DOUBLE_MOVE_HELP">
+		<Text>Double movement through Tundra and Snow tiles</Text>
+	</Row>
 	
 	<!-- New Civs Tonga & Maori v26 -->
 	
@@ -11656,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13631,7 +13639,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_GOLD] Gold, +1 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion.
+				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -13846,7 +13854,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SEAFOOD"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Fish
+				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Fish
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SEAFOOD_SHORT"> 
@@ -17469,12 +17477,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_HELP"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Coastal Resources, +1 [ICON_PRODUCTION] Production from Tundra, and +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Snow.
+				+1 [ICON_PEACE] Faith from Coastal Resources, +1 [ICON_PEACE] Faith from Tundra, and +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Snow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY"> 
 			<Text>
-				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Shrine it replaces.
+				The Stave Church increases the [ICON_PEACE] Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Temple it replaces, and does not require a Shrine.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_DESC"> 
@@ -66308,7 +66316,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -73177,7 +73185,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_KING_HELP"> 
 			<Text>
-				Hard. The AI players receive small advantages to improve their play.
+				Difficulty level specifically developed for OCE.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_MAINTENANCE_MOD"> 
@@ -100963,7 +100971,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112862,11 +112870,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE"> 
 			<Text>
 				Landed Elite
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM"> 
@@ -133845,7 +133848,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
+				Completing a building provides one time +5 [ICON_FOOD] Food in that City. Promoting Units provides [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
@@ -134040,7 +134043,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
 			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from Boer Farms upon the discovery of Fertilizer.
+				+1 [ICON_FOOD] Food from non-fresh water Boer Farms. +1 [ICON_CULTURE] Culture from non-freshwater Boer Farms upon the discovery of Acoustics; +1 [ICON_CULTURE] from freshwater Boer Farms upon the discovery of Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
@@ -134320,7 +134323,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. Civilian units have double movement on tundra. Coming soon!
+				+1 [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Snow. +1 [ICON_PRODUCTION] from Tundra upon the discovery of Philosophy. Civilian, Recon, Range, Melee, Gunpowder, and Paradopper units recieve double movement in Tundra and Snow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT"> 
@@ -134468,11 +134471,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Chumatskyi Shliah
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL"> 
-			<Text>
-				+1 [ICON_RESEARCH] Science from the Palace. +1 [ICON_FOOD] from all Science buildings.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL_SHORT"> 
 			<Text>
 				Scholars of the Jade Hall
@@ -134570,7 +134568,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				+1 [ICON_FOOD] from Flood Plains and Desert tiles. Cities recieve an iron node beneath them when settled. Start with an extra Apedemak's Bow.
+				Cities recieve an Iron node beneath them when settled. Start with an extra Apedemak's Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
@@ -138230,7 +138228,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_SWEDISH_CAROLEAN_STRATEGY"> 
 			<Text>
-				Caroleans are the backbone of the early Industrial era Swedish army. They start with the March promotion that allows it to Heal every turn, even if it performs an action.
+				Swedish replacement for the Rifleman, with one additional movement and the March promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_SWEDISH_HAKKAPELIITTA"> 
@@ -140034,7 +140032,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				+10% [ICON_PRODUCTION] Production to Mounted and Armor units in this city. Provides +5 [ICON_PRODUCTION] Production, [ICON_GOLD] Gold and [ICON_CULTURE] Culture in the city.
+				+10% [ICON_PRODUCTION] Production to Mounted and Armor units in this city. Provides a free Military Academy and +5 [ICON_PRODUCTION] Production, [ICON_GOLD] Gold and [ICON_CULTURE] Culture in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -142021,7 +142019,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES" />
 		<Row Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
-			<Text>+1 [ICON_FOOD] Food and +20% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
+			<Text>+2 [ICON_FOOD] Food and +20% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
@@ -142270,7 +142268,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
@@ -142282,6 +142280,9 @@ The ship has weather'd every rack; the prize we sought is won."
 	<!-- Civs -->
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM">
 			<Text>Hammam</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
+			<Text>The Hammam is cheaper than the Zoo it replaces and provides an additional +6 [ICON_GOLD].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>
@@ -142455,7 +142456,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production from Walls and +1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, and +2 [ICON_PRODUCTION] Production from Castles.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_PRODUCTION] Production from Walls and Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -142783,7 +142784,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL">
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and +15% [ICON_PRODUCTION] Production towards Science buildings. +1 [ICON_RESEARCH] Science from the Palace. 
+				+1 [ICON_RESEARCH] Science for all specialists and the Palace, and +15% [ICON_PRODUCTION] Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">

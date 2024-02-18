@@ -118,6 +118,8 @@ if bIsActive then
 	end);
 end
 
+-- madagascar faith from hills
+
 local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 if bIsActive then
@@ -154,6 +156,28 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 				local pCity = player:GetCapitalCity();
 					for pCity in player:Cities() do
 						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_3"], 1);
+					end
+				end
+			end
+		end
+	end
+end);
+end
+
+-- norway UA
+local iCiv = GameInfoTypes["CIVILIZATION_NORSK"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: norway ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+					local pCity = player:GetCapitalCity();
+					for pCity in player:Cities() do
+						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TUNDRA_HAMMERS"], 1);
 					end
 				end
 			end
@@ -654,7 +678,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
                     if (pOtPlayer ~= nil) and pOtPlayer:IsEverAlive() and pOtPlayer:IsAlive() and (pOtPlayer:GetCapitalCity() ~= nil) and player:GetTeam() == pOtPlayer:GetTeam() then
                         print("has met a civ, begin stealing their culture...")
                         local otherCapital = pOtPlayer:GetCapitalCity()
-                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .25) )
+                        iNumToSet = (iNumToSet +  math.floor(otherCapital:GetBaseJONSCulturePerTurn() * .34) )
                     end
                 end
             end
@@ -714,7 +738,8 @@ function IsPersonExpended(iPlayer, iUnit)
 				end
 			end
 			local iWriter = GameInfoTypes["UNIT_WRITER"]
-			if (iUnit == iWriter) then
+			local iMusician = GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"]
+			if (iUnit == iWriter or iUnit == iMusician) then
 				print("found the Unit -> Writer")
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 1);
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 0);
@@ -1234,19 +1259,29 @@ include("FLuaVector.lua")
 local ottoID = GameInfoTypes.CIVILIZATION_OTTOMAN
 
 function OttoPromotion(ownerId, unitId, ePromotion)
-local player = Players[ownerId]
+	local player = Players[ownerId]
 	if player:IsAlive() and player:GetCivilizationType() == ottoID then
-	local unit = player:GetUnitByID(unitId)
-	local xp = unit:GetExperience()
-	local needed = unit:ExperienceNeeded()
-	local faith = math.ceil(needed / 3)
-	player:ChangeFaith(faith)
-	if player:IsHuman() and Game.GetActivePlayer() == ownerId then
-		local hex = ToHexFromGrid(Vector2(unit:GetX(), unit:GetY()))
-		Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("+{1_Num}[ENDCOLOR] [ICON_PEACE]", faith), true)
-			end
+		local unit = player:GetUnitByID(unitId)
+		local xp = unit:GetExperience()
+		local needed = unit:ExperienceNeeded()
+		local faith = math.ceil(needed / 3)
+		player:ChangeFaith(faith)
+		if player:IsHuman() and Game.GetActivePlayer() == ownerId then
+			local hex = ToHexFromGrid(Vector2(unit:GetX(), unit:GetY()))
+			Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("+{1_Num}[ENDCOLOR] [ICON_PEACE]", faith), true)
 		end
 	end
+end
+
+function OttoCityBuiltBuilding(playerID, cityID)
+	local player = Players[playerID]
+	if player:GetCivilizationType() == ottoID then
+		local city = player:GetCityByID(cityID)
+		city:ChangeFood(5)
+	end
+end
+
+GameEvents.CityConstructed.Add(OttoCityBuiltBuilding)
 GameEvents.UnitPromoted.Add(OttoPromotion)
 
 
@@ -1362,36 +1397,36 @@ end)
 end
 
 -- korea ua to spawn buildings in cap based on national wonder tech (fix later I guess)
---[[
+
 local iCiv = GameInfoTypes["CIVILIZATION_KOREA"]
 local koreaIsActive = JFD_IsCivilisationActive(iCiv)
 
 function KoreaUA(iTeam, iTech, bAdopted)
 	for playerID, player in pairs(Players) do
 		local player = Players[playerID];
-		if player:GetCivilizationType() == iCiv and player:IsAlive() then
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_KOREA"] and player:IsAlive() then
 			if player:GetTeam() == iTeam then 
-				local pCity = player:GetCapitalCity()
+				local pCity = player:GetCapitalCity();
 				if (iTech == GameInfoTypes["TECH_DRAMA"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MONUMENT"], 1)
-				else if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+				elseif (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIBRARY"], 1)
-				else if (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
+				elseif (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARRACKS"], 1)
-				else if (iTech == GameInfoTypes["TECH_MACHINERY"]) then 
+				elseif (iTech == GameInfoTypes["TECH_THEOLOGY"]) then
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1)
+				elseif (iTech == GameInfoTypes["TECH_MACHINERY"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_WORKSHOP"], 1)
-				else if (iTech == GameInfoTypes["TECH_EDUCATION"]) then 
+				elseif (iTech == GameInfoTypes["TECH_EDUCATION"]) then
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_UNIVERSITY"], 1)
-				else if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1) 
-				else if (iTech == GameInfoTypes["TECH_GUILDS"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MARKET"], 1)
-				else if (iTech == GameInfoTypes["TECH_HORSEBACK_RIDING"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_COLOSSEUM"], 1)
-				else if (iTech == GameInfoTypes["TECH_ARCHITECTURE"]) then 
-					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_OPERA_HOUSE"], 1)
-				else if (iTech == GameInfoTypes["TECH_INDUSTRIALIZATION"]) then 
+				elseif (iTech == GameInfoTypes["TECH_INDUSTRIALIZATION"]) then
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FACTORY"], 1)
+				elseif (iTech == GameInfoTypes["TECH_GUILDS"]) then
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MARKET"], 1)
+				elseif (iTech == GameInfoTypes["TECH_ARCHITECTURE"]) then
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_OPERA_HOUSE"], 1)
+				elseif (iTech == GameInfoTypes["TECH_HORSEBACK_RIDING"]) then
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_COLOSSEUM"], 1)
 				end
 			end
 		end
@@ -1401,7 +1436,7 @@ end
 if koreaIsActive then
 	GameEvents.TeamSetHasTech.Add(KoreaUA)
 end 
---]]
+
 ----------------------------------------------------------
 -------------------- DUMMY POLICIES ----------------------
 ----------------------------------------------------------
@@ -1537,6 +1572,31 @@ end
 if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
+
+-- Norway dummy policy
+
+local iCiv = GameInfoTypes["CIVILIZATION_NORSK"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+print("dummy policy loaded - Norway")
+function DummyPolicy(player)
+	print("working - Norway dummy policy")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_NORSK"] then
+			if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_NORWAY"]) then
+				
+				player:SetNumFreePolicies(1)
+				player:SetNumFreePolicies(0)
+				player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_NORWAY"], true)	
+			end
+		end
+	end 
+end
+if bIsActive then
+Events.SequenceGameInitComplete.Add(DummyPolicy)
+end
+
 -- Mexico dummy policy
 
 local iCiv = GameInfoTypes["CIVILIZATION_LEXICO"]
@@ -2942,8 +3002,8 @@ function RevealWonders()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
 	local pPlot
-	for x = 1, iMaxX do
-		for y = 1, iMaxY do
+	for x = 0, iMaxX-1 do
+		for y = 0, iMaxY-1 do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
 				for i = 1, 17 do 
@@ -2965,8 +3025,8 @@ function RevealSides()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
 	local pPlot
-	for x = 1, iMaxX do
-		for y = 1, iMaxY do
+	for x = 0, iMaxX-1 do
+		for y = 0, iMaxY-1 do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
 				if (IsLeftOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
