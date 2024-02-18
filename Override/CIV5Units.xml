@@ -92977,7 +92977,7 @@ Fruitstrike
 			<FreeStartEra>ERA_FUTURE</FreeStartEra>
 			<Cost>150</Cost>
 			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
-			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Help>TXT_KEY_BUILDING_HAMMAM_HELP</Help>
 			<Description>TXT_KEY_BUILDING_HAMMAM</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
@@ -93554,7 +93554,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_TUNDRA_HAMMERS</Type> 
-			<Description>TXT_KEY_TRAIT_NORDIC_BOUNTY</Description> 
+			<Description>TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT</Description> 
 			<GoldMaintenance>0</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
 			<TeamShare>false</TeamShare> 

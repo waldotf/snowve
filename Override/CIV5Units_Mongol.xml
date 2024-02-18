@@ -142281,6 +142281,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM">
 			<Text>Hammam</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
+			<Text>The Hammam is cheaper than the Zoo it replaces and provides an additional +6 [ICON_GOLD].</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>
 		</Row>
