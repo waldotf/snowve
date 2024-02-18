@@ -256385,7 +256385,7 @@ Fruitstrike
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
-			<HappinessPerReligion>1</HappinessPerReligion>
+			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
 		</Row>
 		<Row>
