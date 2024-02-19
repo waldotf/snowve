@@ -113129,7 +113129,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Harbor and Seaport.
+				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Lighthouse, Harbor, and Seaport.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -134218,7 +134218,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2"> 
 			<Text>
-				Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. [ICON_OIL] Oil resources are doubled.
+				+1 [ICON_FOOD] Food from Desert tiles. Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. [ICON_OIL] Oil resources are doubled.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2_SHORT"> 

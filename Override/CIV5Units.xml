@@ -46847,14 +46847,13 @@ Fruitstrike
 			<Yield>1</Yield> 
 		</Row>
 
-		<!-- Nubia ua -->
-		<!--
+		<!-- Nubia Desert Building - Given to Arabia -->
 		<Row>
 			<BuildingType>BUILDING_TA_SETI</BuildingType>
 			<TerrainType>TERRAIN_DESERT</TerrainType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
-		</Row> -->
+		</Row>
 
 		<!-- Norway Changes -->
 		<!--Updating
@@ -236111,6 +236110,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
+			<CultureChange>2</CultureChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
 			<CultureChange>2</CultureChange>
 		</Row>
@@ -236189,6 +236193,11 @@ Fruitstrike
 		</Row>
 		-->
 
+		<Row>
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
 		<Row>
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
@@ -256936,6 +256945,8 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<FreeBuilding>BUILDING_TA_SETI</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_TA_SETI</FreeBuildingOnConquest>
 		</Row>
 		<Row>
 			<ID>20</ID>
@@ -262833,8 +262844,11 @@ Fruitstrike
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea>
 			<RiverTradeRoad>false</RiverTradeRoad>
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
+			<!--Removing Nubia Building-->
+			<!-- 
 			<FreeBuilding>BUILDING_TA_SETI</FreeBuilding>
 			<FreeBuildingOnConquest>BUILDING_TA_SETI</FreeBuildingOnConquest>
+			-->
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
