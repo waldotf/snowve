@@ -39519,12 +39519,10 @@ Fruitstrike
 			<BuildingType>BUILDING_CANTON</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 		</Row>
-		<!--
 		<Row> 
 			<BuildingType>BUILDING_STAVE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
 		</Row>
-		-->
 		<Row>
 			<BuildingType>BUILDING_STPETERS</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
