@@ -2963,44 +2963,14 @@ end
 -- Author: Ashwin
 -- Date: 2/7/24
 
-function IsLeftOfSnow(plot)
-	plotX = plot:GetX()
-	plotY = plot:GetY()
-	iMaxX = Map.GetGridSize() 
-	local pPlot
-	for x = 1, iMaxX do 
-		pPlot = Map.GetPlot(plotX + x, plotY)
-		if pPlot then
-			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
-				return true
-			end
-		end
-	end
-	return false
-end
-
-function IsRightOfSnow(plot)
-	plotX = plot:GetX()
-	plotY = plot:GetY()
-	iMaxX = Map.GetGridSize()
-	local pPlot
-	for x = 1, iMaxX do 
-		pPlot = Map.GetPlot(plotX - x, plotY)
-		if pPlot then
-			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
-				return true
-			end
-		end
-	end
-	return false
-end
-
 local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
 function RevealWonders()
-	iMaxX, iMaxY = Map.GetGridSize()
+	iMaxX = Map.GetWidth()
+	iMaxY = Map.GetHeight()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
+	
 	local pPlot
 	for x = 0, iMaxX-1 do
 		for y = 0, iMaxY-1 do
@@ -3008,9 +2978,9 @@ function RevealWonders()
 			if pPlot then
 				for i = 1, 17 do 
 					if pPlot:GetFeatureType() == worldWonders[i] then 
-						if IsLeftOfSnow(pPlot) then 
+						if pPlot:GetX() <= iMaxX / 2 then
 							pPlot:SetRevealed(iTeam1, true)
-						elseif IsRightOfSnow(pPlot) then
+						elseif pPlot:GetX() >= iMaxX / 2 then 
 							pPlot:SetRevealed(iTeam2, true)
 						end
 					end
@@ -3021,7 +2991,8 @@ function RevealWonders()
 end
 
 function RevealSides()
-	iMaxX, iMaxY = Map.GetGridSize()
+	iMaxX = Map.GetWidth()
+	iMaxY = Map.GetHeight()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
 	local pPlot
@@ -3029,9 +3000,9 @@ function RevealSides()
 		for y = 0, iMaxY-1 do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
-				if (IsLeftOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
+				if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
 					pPlot:SetRevealed(iTeam1, true)
-				elseif (IsRightOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
+				elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
 					pPlot:SetRevealed(iTeam2, true)
 				end
 			end
