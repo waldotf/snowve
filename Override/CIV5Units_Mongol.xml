@@ -134578,7 +134578,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR"> 
 			<Text>
-				Upon discovering Chivalry, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food in your current Cities. +30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State and all mounted and armor units receive +1 [ICON_MOVES] Movement.
+				+1 [ICON_CULTURE] Culture from [ICON_RES_HORSE] Horse tiles. Upon discovering Chivalry, a [ICON_RES_HORSE] Horse tile is revealed in each city, and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food. All mounted and armor units receive +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT"> 
@@ -142593,11 +142593,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.[NEWLINE]+100%[ICON_PRODUCTION] towards Markets, Banks, and Stock Exchanges. +1 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_TERROR"> 
-			<Text>
-				[ICON_STRENGTH] +30% Combat Strength when fighting a city-state or its units and all mounted and armor units receive +1 [ICON_MOVES] Movement. +1 [ICON_CULTURE] Culture from horses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
