@@ -1411,7 +1411,7 @@ function KoreaUA(iTeam, iTech, bAdopted)
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MONUMENT"], 1)
 				elseif (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIBRARY"], 1)
-				elseif (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
+				elseif (iTech == GameInfoTypes["TECH_BRONZE_WORKING"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARRACKS"], 1)
 				elseif (iTech == GameInfoTypes["TECH_THEOLOGY"]) then
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1)

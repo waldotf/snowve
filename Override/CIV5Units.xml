@@ -57388,7 +57388,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_BUILDING_HEROIC_EPIC</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<TrainedFreePromotion>PROMOTION_MORALE</TrainedFreePromotion>
-			<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkSlotType>GREAT_WORK_SLOT_LITERATURE</GreatWorkSlotType>
 			<GreatWorkCount>1</GreatWorkCount>
@@ -92538,10 +92538,6 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_PROD</BuildingClass>
 		</Row>
-		<Update>
-			<Set PrereqTech="TECH_BRONZE_WORKING" />
-			<Where Type="BUILDING_HEROIC_EPIC" />
-		</Update>
 		<Update>
 			<Set Happiness="1" SpecialistCount="1" SpecialistType="SPECIALIST_ARTIST" FaithCost="225" />
 			<Where Type="BUILDING_CATHEDRAL" />
