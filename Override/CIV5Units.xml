@@ -302757,7 +302757,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_FAST_WORKER_HELP</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>48</Cost>
+			<Cost>40</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -303439,7 +303439,7 @@ Fruitstrike
 		</Row>
 		<Update>
 			<Where Type="UNIT_FAST_WORKER" />
-			<Set Cost="48" />
+			<Set Cost="40" />
 		</Update>
 		<Update>
 			<Where Type="UNIT_PHILIPINO_MARINE" />
