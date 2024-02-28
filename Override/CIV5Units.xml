@@ -92901,6 +92901,10 @@ Fruitstrike
 			<Set NumCityCostMod="0" />
 		</Update>
 		<Update>
+			<Where Type="BUILDING_EZANA_EPIC" />
+			<Set NumCityCostMod="0" />
+		</Update>
+		<Update>
 			<Where Type="BUILDING_OUTREMER" />
 			<Set Cost="75" Happiness="0" BuildingClass="BUILDINGCLASS_CARAVANSARY"
 				NoOccupiedUnhappiness="false" PreReqTech="TECH_HORSEBACK_RIDING" />
