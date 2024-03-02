@@ -13422,11 +13422,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Religious Idols
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
-			<Text>
-				+1 [ICON_FOOD] Food from Camps
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT"> 
 			<Text>
 				Goddess of the Hunt
@@ -142506,7 +142501,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
 			<Text>
-				+1 [ICON_FOOD] Food +1 [ICON_PEACE] Faith from Camps
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps, +1 [ICON_FAITH] from Granaries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 

@@ -28727,7 +28727,12 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
-
+		<Row>
+			<BeliefType>BELIEF_GODDESS_HUNT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
 	</Belief_BuildingClassYieldChanges>
 
 	<Table name="Belief_CityYieldChanges">
