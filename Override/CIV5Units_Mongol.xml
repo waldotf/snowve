@@ -113134,7 +113134,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]1 free Great Admiral appears. +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] from Fishing Boats and Drydocks.
+				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]1 free Great Admiral appears. +1 [ICON_RESEARCH] Science and +2 [ICON_GOLD] from Fishing Boats and Drydocks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
