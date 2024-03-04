@@ -49305,6 +49305,11 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_YieldChanges>
 
 	<Table name="Building_YieldChangesPerPop">
@@ -254457,7 +254462,7 @@ Fruitstrike
 			<TraitType>TRAIT_TA_SETI</TraitType> 
 			<ResourceType>RESOURCE_IRON</ResourceType> 
 			<ResourceQuantity>1</ResourceQuantity> 
-			<NumCities>99</NumCities> 
+			<NumCities>1</NumCities> 
 		</Row>
 	</Trait_FreeResourceFirstXCities>
 

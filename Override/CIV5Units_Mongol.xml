@@ -14962,7 +14962,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_HELP"> 
 			<Text>
-				Replaces the Forge. +2 [ICON_CULTURE] culture and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] From [ICON_RES_IRON] Iron but does not require any nearby. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
+				Replaces the Forge. +2 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] from [ICON_RES_IRON] Iron. Does not require Iron nearby to be built. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_STRATEGY"> 
@@ -134563,7 +134563,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				Cities recieve an Iron node beneath them when settled. Start with an extra Apedemak's Bow.
+				The [ICON_CAPITAL] Capital recieves an Iron node beneath it when settled. Start with an extra Apedemak's Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
