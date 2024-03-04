@@ -63861,7 +63861,7 @@ Fruitstrike
 			<FoodKept>0</FoodKept>
 			<Airlift>false</Airlift>
 			<AirModifier>0</AirModifier>
-			<NukeModifier>-75</NukeModifier>
+			<NukeModifier>-50</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
 			<Happiness>0</Happiness>
