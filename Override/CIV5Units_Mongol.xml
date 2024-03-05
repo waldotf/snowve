@@ -16919,7 +16919,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OUTREMER_HELP"> 
 			<Text>
-				Replaces the Courthouse. Eliminates extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City.
+				Replaces the Caravansary. In addition to the usual effects, provides +2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY"> 
@@ -134108,7 +134108,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLYLAND"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Luxury Resources.
+				+1 [ICON_PEACE] Faith from Luxury Resources upon the discovery of Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLYLAND_SHORT"> 
