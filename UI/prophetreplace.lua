@@ -198,9 +198,7 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 			if player:GetTeam() == iTeam then 
 				if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
 					local pCity = player:GetCapitalCity();
-					for pCity in player:Cities() do
-						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FUCK"], 1);
-					end
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FUCK"], 1);
 				end
 			end
 		end
