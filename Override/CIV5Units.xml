@@ -148,6 +148,24 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURJ</BuildingType>
+			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURJ</BuildingType>
+			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_JARLIQ</BuildingTYpe>
+			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_ImprovementYieldChanges>
 
 	<Table name="Building_ImprovementYieldChangesGlobal">
@@ -48743,7 +48761,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_JARLIQ</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OUTREMER</BuildingType>
@@ -307328,21 +307346,6 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 	</Building_BuildingClassHappiness>
-
-	<Building_ImprovementYieldChanges>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-	</Building_ImprovementYieldChanges>
 
 	<Building_YieldModifiers>
 		<Row>

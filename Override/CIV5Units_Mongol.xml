@@ -16239,7 +16239,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JARLIQ_HELP">
 			<Text>
-				Unique caravansery. Yields 2 [ICON_GOLD] Gold and 2 [ICON_PRODUCTION] Production.  
+				Unique Caravansary. Yields 2 [ICON_GOLD] Gold, 1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food on each Pasture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KAUPSTAD"> 
