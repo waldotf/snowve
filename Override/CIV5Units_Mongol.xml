@@ -15513,7 +15513,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PRUSSIAN_FACTORY_HELP"> 
 			<Text>
-				Unique Building replacing the Factory. This building is cheaper and does not require [ICON_RES_COAL] Coal.[NEWLINE]Provides +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.[NEWLINE][NEWLINE]City must have a workshop
+				Unique Building replacing the Factory. This building is cheaper and does not require [ICON_RES_COAL] Coal.[NEWLINE]Provides +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.[NEWLINE][NEWLINE]City must have a workshop.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ZAVOD"> 
+			<Text>
+				Zavod
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ZAVOD_HELP"> 
+			<Text>
+				Unique Factory for Golden Horde. In addition to the usual effects of a Factory, it provides +10% [ICON_PRODUCTION] Production towards Gunpowder and Siege units and +15 XP for Archery class units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FACTORY"> 
