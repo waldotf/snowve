@@ -423,6 +423,19 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_INDIA_TRAIT_2</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_INDIA_TRAIT_2</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
 
 	</Building_ResourceYieldChangesGlobal>
 
@@ -46288,19 +46301,7 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_INDIA_TRAIT_2</BuildingType>
-			<ResourceType>RESOURCE_COW</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 
-		<Row>
-			<BuildingType>BUILDING_INDIA_TRAIT_2</BuildingType>
-			<ResourceType>RESOURCE_COW</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
 
 
 	</Building_ResourceYieldChanges>
