@@ -3035,3 +3035,31 @@ end
 if Game.IsOption("GAMEOPTION_REVEAL_SIDES") then
 	Events.SequenceGameInitComplete.Add(RevealSides)
 end
+
+local nuclearMissileID = GameInfoTypes["UNIT_NUCLEAR_MISSILE"]
+local metalGearID = GameInfoTypes["UNIT_METAL_GEAR"]
+local rangePromotionID = GameInfoTypes["PROMOTION_AIR_RANGE"]
+
+-- Define the function that will be triggered when a unit is rebased
+function OnUnitRebased(iPlayerID, iUnitID, iX, iY)
+    local pPlayer = Players[iPlayerID]
+    local pUnit = pPlayer:GetUnitByID(iUnitID)
+
+    -- Check if the unit that was rebased is a nuclear missile
+    if pUnit:GetUnitType() == nuclearMissileID then
+        local pPlot = Map.GetPlot(iX, iY)
+
+        -- Check if there is a metal gear on the same tile
+        for i = 0, pPlot:GetNumUnits() - 1, 1 do
+            local pPlotUnit = pPlot:GetUnit(i)
+            if pPlotUnit:GetUnitType() == metalGearID then
+                pUnit:SetHasPromotion(rangePromotionID, true)
+            end
+        end
+    end
+end
+
+local bIsActive = JFD_IsCivilisationActive(GameInfoTypes["CIVILIZATION_JAPAN"])
+if bIsActive then
+	GameEvents.RebaseTo.Add(OnUnitRebased)
+end

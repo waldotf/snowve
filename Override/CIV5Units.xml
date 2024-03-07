@@ -117313,10 +117313,15 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
 			<UnitType>UNIT_IROQUOIAN_MOHAWKWARRIOR</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
 			<UnitType>UNIT_JAPANESE_SAMURAI</UnitType>
+		</Row> -->
+		<Row>
+			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
+			<UnitClassType>UNITCLASS_MECH</UnitClassType>
+			<UnitType>UNIT_METAL_GEAR</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType>
@@ -269511,6 +269516,10 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AIR_RANGE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_SORTIE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
 		</Row>
@@ -277265,6 +277274,18 @@ Fruitstrike
 			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_METAL_GEAR</UnitType>
+			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_METAL_GEAR</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_METAL_GEAR</UnitType>
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_WORKBOAT</UnitType>
 			<PromotionType>PROMOTION_OCEAN_IMPASSABLE_UNTIL_ASTRONOMY</PromotionType>
 		</Row>
@@ -277404,6 +277425,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MECH</UnitType>
+			<PromotionType>PROMOTION_CARGO_II</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_METAL_GEAR</UnitType>
 			<PromotionType>PROMOTION_CARGO_II</PromotionType>
 		</Row>
 		<Row>
@@ -278375,6 +278400,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WWI_TANK</UnitType>
+			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_METAL_GEAR</UnitType>
 			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 		</Row>
 		<Row>
@@ -303768,6 +303797,95 @@ Fruitstrike
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
 			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_METAL_GEAR</Type>
+			<Description>TXT_KEY_UNIT_METAL_GEAR</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MODERN_MECH_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_MECH_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_METAL_GEAR</Help>
+			<Combat>150</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>810</Cost>
+			<FaithCost>1000</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>5</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_MECH</Class>
+			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_SATELLITES</PrereqTech>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>80</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_MECH</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>36</UnitFlagIconOffset>
+			<PortraitIndex>37</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
+			<DomainCargo>DOMAIN_AIR</DomainCargo>
 		</Row>
 	</Units>
 

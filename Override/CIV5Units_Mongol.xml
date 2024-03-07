@@ -136855,6 +136855,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Isn't benefiting from any defensive terrain bonuses, but is otherwise stronger than any other military unit in the game.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_METAL_GEAR"> 
+			<Text>
+				Unique GDR, available only to Japan.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MECHANIZED_INFANTRY"> 
 			<Text>
 				Fast, basic Unit of the late-game that requires no special resources to build.
@@ -137570,6 +137575,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Giant Death Robot
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_METAL_GEAR"> 
+			<Text>
+				Metal Gear
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MECHANIZED_INFANTRY"> 
 			<Text>
 				Mechanized Infantry
@@ -137586,6 +137596,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_MECH_STRATEGY"> 
 			<Text>
 				The "mech" is a Modern Armor unit on steroids. It has a shockingly high Combat Strength, allowing it to stomp virtually any unit it meets into paste. It can also move after attacking. The GDR doesn't benefit from any defensive terrain bonuses, but frankly, who cares? It's really cool!
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_METAL_GEAR_STRATEGY"> 
+			<Text>
+				Unlike the Giant Death Robot it replaces, the Metal Gear is available much earlier and is much weaker, but does not require [ICON_RES_URANIUM] Uranium. Due to the unique design of the bipedal tank, it is capable of launching the Nuclear Missiles it carries farther.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MEHAL_SEFARI"> 
