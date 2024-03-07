@@ -165,6 +165,8 @@ end
 -- norway UA
 local iCiv = GameInfoTypes["CIVILIZATION_NORSK"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
+local tundraHammersBuilding = GameInfoTypes["BUILDING_TUNDRA_HAMMERS"]
+local philoTech = GameInfoTypes["TECH_PHILOSOPHY"]
 if bIsActive then
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 	print("working: norway ontechbonus")
@@ -172,16 +174,26 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		local player = Players[playerID];
 		if player:GetCivilizationType() == iCiv then
 			if player:GetTeam() == iTeam then 
-				if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+				if (iTech == philoTech) then 
 					local pCity = player:GetCapitalCity();
 					for pCity in player:Cities() do
-						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TUNDRA_HAMMERS"], 1);
+						pCity:SetNumRealBuilding(tundraHammersBuilding, 1);
 					end
 				end
 			end
 		end
 	end
-end);
+end)
+
+GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
+    local pPlayer = Players[playerID]
+    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() then
+        local pPlot = Map.GetPlot(iX, iY)
+        local pCity = pPlot:GetPlotCity()
+		pCity:SetNumRealBuilding(tundraHammersBuilding, 1);
+    end
+end
+)
 end
 
 -- jerusalem UA

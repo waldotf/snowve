@@ -93715,7 +93715,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<SpecialistCount>0</SpecialistCount> 
-			<GreatWorkCount>0</GreatWorkCount> 
+			<GreatWorkCount>-1</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
