@@ -137,6 +137,16 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		end
 	end
 end);
+
+GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
+    local pPlayer = Players[playerID]
+    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(GameInfoTypes["TECH_THEOLOGY"]) then
+        local pPlot = Map.GetPlot(iX, iY)
+        local pCity = pPlot:GetPlotCity()
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MALAGASY"], 1);
+    end
+end
+)
 end
 
 -- india ua for cow spawn
@@ -187,7 +197,7 @@ end)
 
 GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
     local pPlayer = Players[playerID]
-    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() then
+    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(philoTech) then
         local pPlot = Map.GetPlot(iX, iY)
         local pCity = pPlot:GetPlotCity()
 		pCity:SetNumRealBuilding(tundraHammersBuilding, 1);
