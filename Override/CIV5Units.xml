@@ -117545,6 +117545,11 @@ Fruitstrike
 			<UnitType>UNIT_ANACHRONISM</UnitType>
 		</Row>
 		<Row>
+			<CivilizationType>CIVILIZATION_SWEDEN</CivilizationType>
+			<UnitClassType>UNITCLASS_ANTI_AIRCRAFT_GUN</UnitClassType>
+			<UnitType>UNIT_BOFORS</UnitType>
+		</Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_NORM</CivilizationType>
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
 			<UnitType>UNIT_PEDITE</UnitType>
@@ -274098,6 +274103,10 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_MOBILE_SAM</UnitClassType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_BOFORS</UnitType>
+			<UnitClassType>UNITCLASS_MOBILE_SAM</UnitClassType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_PEDITE</UnitType>
 			<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
 		</Row>
@@ -277094,6 +277103,26 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_ANACHRONISM</UnitType>
 			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOFORS</UnitType>
+			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOFORS</UnitType>
+			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOFORS</UnitType>
+			<PromotionType>PROMOTION_ACCURACY_1</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOFORS</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOFORS</UnitType>
+			<PromotionType>PROMOTION_MUST_SET_UP</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_PARATROOPER</UnitType>
@@ -303886,6 +303915,95 @@ Fruitstrike
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
 			<DomainCargo>DOMAIN_AIR</DomainCargo>
+		</Row>
+		<Row>
+			<Type>UNIT_BOFORS</Type>
+			<Description>TXT_KEY_UNIT_BOFORS</Description>
+			<Civilopedia>TXT_KEY_CIV5_BOFORS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_ANTI_AIRCRAFT_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_BOFORS</Help>
+			<Combat>50</Combat>
+			<RangedCombat>50</RangedCombat>
+			<Cost>565</Cost>
+			<FaithCost>840</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>false</Immobile>
+			<Range>2</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_ANTI_AIRCRAFT_GUN</Class>
+			<CombatClass>UNITCOMBAT_GUN</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MOBILE_SAM</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>35</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>2</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>5</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_ANTI_AIRCRAFT_GUN</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>HEAVY_BIPED</MoveRate>
+			<UnitFlagIconOffset>6</UnitFlagIconOffset>
+			<PortraitIndex>6</PortraitIndex>
+			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units>
 

@@ -137547,6 +137547,21 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique Anti-Aircraft Gun with 3 Intercept range.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BOFORS"> 
+			<Text>
+				Bofors
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BOFORS"> 
+			<Text>
+				Unique Anti-Aircraft Gun, available only to the Swedish. Can perform a Ranged attack and gets Accuracy I for free.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_BOFORS_TEXT">
+			<Text>
+				Unique Anti-Aircraft Gun, available only to the Swedish. Can perform a Ranged attack and gets Accuracy I for free.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MARINE"> 
 			<Text>
 				Marine
