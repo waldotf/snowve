@@ -117815,11 +117815,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MC_NEW_ZEALAND</CivilizationType>
 			<UnitClassType>UNITCLASS_IRONCLAD</UnitClassType>
 			<UnitType>UNIT_JFD_DEFENDER</UnitType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_TONGA</CivilizationType>
 			<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
@@ -273887,6 +273887,10 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_JET_FIGHTER</UnitClassType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_WALRUS</UnitType>
+			<UnitClassType>UNITCLASS_JET_FIGHTER</UnitClassType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_BOMBER</UnitType>
 			<UnitClassType>UNITCLASS_STEALTH_BOMBER</UnitClassType>
 		</Row>
@@ -277169,6 +277173,22 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_AIR_II</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_WALRUS</UnitType>
+			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WALRUS</UnitType>
+			<PromotionType>PROMOTION_AIR_SWEEP</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WALRUS</UnitType>
+			<PromotionType>PROMOTION_AIR_RECON</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WALRUS</UnitType>
+			<PromotionType>PROMOTION_ANTI_AIR_II</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_AMERICAN_B17</UnitType>
 			<PromotionType>PROMOTION_EVASION</PromotionType>
 		</Row>
@@ -279143,6 +279163,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_FIGHTER</UnitType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WALRUS</UnitType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -304005,6 +304030,94 @@ Fruitstrike
 			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+		<Row>
+			<Type>UNIT_WALRUS</Type>
+			<Description>TXT_KEY_UNIT_WALRUS</Description>
+			<Civilopedia>TXT_KEY_CIV5_WALRUS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WALRUS_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_WALRUS</Help>
+			<Combat>0</Combat>
+			<RangedCombat>35</RangedCombat>
+			<Cost>360</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>true</Immobile>
+			<Range>8</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_FIGHTER</Class>
+			<Special>SPECIALUNIT_FIGHTER</Special>
+			<CombatClass>UNITCOMBAT_FIGHTER</CombatClass>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_DEFENSE_AIR</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>50</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>8</AirInterceptRange>
+			<AirUnitCap>1</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>100</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>2</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_U_JAPANESE_ZERO</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>AIR_REBASE</MoveRate>
+			<UnitFlagIconOffset>63</UnitFlagIconOffset>
+			<PortraitIndex>40</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
 	</Units>
 
 	<Table name="Victories">
@@ -307880,6 +307993,11 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
 			<UnitClassType>UNITCLASS_FIGHTER</UnitClassType>
 			<UnitType>UNIT_JAPANESE_ZERO</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MC_NEW_ZEALAND</CivilizationType>
+			<UnitClassType>UNITCLASS_FIGHTER</UnitClassType>
+			<UnitType>UNIT_WALRUS</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides>
 	<Policy_FreePromotions>

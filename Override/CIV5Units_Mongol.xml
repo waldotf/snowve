@@ -3884,7 +3884,7 @@
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Earn more [ICON_INFLUENCE] Influence for completing City-State quests. Whenever you first meet a Civilization or a City-State earn a random [ICON_PEACE] Faith, [ICON_CULTURE] Culture, [ICON_GOLD] Gold or [ICON_RESEARCH] Science bonus. </Text>
+			<Text>Workers may Paradrop. </Text>
 		</Row>
 		
 		<!-- names and stuff -->
@@ -42423,6 +42423,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CIV5_INDUSTRIAL_ZERO_TEXT"> 
 			<Text>
 				The Mitsubishi A6M Zero was the fighter aircraft used by Japan throughout World War II. Designed to fight from an aircraft carrier, at the start of World War II the Zero was the best carrier-based fighter in the world. Combining maneuverability and long range, the Zero was excellent at dog-fighting, easily out-flying the inferior American and British aircraft. As the war progressed the Allied fighters dramatically improved while the Japanese air force suffered from increasing materiel and manpower shortages, and by war's end the Zero was overmatched. But at its height the Zero was a great fighter indeed, dominating the vast Pacific theatre.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_WALRUS_TEXT"> 
+			<Text>
+				The Supermarine Walrus (or the Supermarine Seagull V, its original name) was a British single-engine amphibious biplane designed by Supermarine's R. J. Mitchell at their works at Woolston, Southampton. Primarily used as a maritime patrol aircraft, it was the first British squadron-service aircraft to incorporate an undercarriage that was fully retractable, crew accommodation that was enclosed, and a fuselage completely made of metal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_INQUISITOR_TEXT"> 
@@ -137185,6 +137190,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_WALRUS"> 
+			<Text>
+				Unique unit available only to New Zealand. Much cheaper and weaker than the Fighter that it replaces, but is available earlier (at Electronics).
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ZULU_IMPI"> 
 			<Text>
 				Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a first-strike ranged attack before combat and has a bonus against gunpowder units.
@@ -137365,6 +137375,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_JAPANESE_ZERO_STRATEGY"> 
 			<Text>
 				The Zero is the Japanese unique unit, replacing the Fighter. The Zero is a moderately-powerful air unit. It is like the standard fighter, except that it gets a significant combat bonus when battling other fighters and [COLOR_POSITIVE_TEXT]does not require the Oil resource[ENDCOLOR]. It can be based in any city you own or aboard an aircraft carrier. It can move from city to city (or carrier) and can perform "missions" within its range of 8 tiles. See the rules on Aircraft for more information.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_WALRUS"> 
+			<Text>
+				Walrus
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_WALRUS_STRATEGY"> 
+			<Text>
+				Unique unit available only to New Zealand. Much cheaper and weaker than the Fighter that it replaces, but is available earlier (at Electronics).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_JET_FIGHTER"> 
