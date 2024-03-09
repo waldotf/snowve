@@ -1389,10 +1389,10 @@
 			<Text>Burj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_HELP">
-			<Text>Unique Opera Replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Cheaper unique Opera replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_STRATEGY">
-			<Text>Unique Opera Replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Cheaper unique Opera replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_PEDIA">
 			<Text>The glimmering towers of the Abu Dhabi and Dubai skylines have come to define the nation and its otherwordly extravegance. Starting in the late 20th century, as wealth flooded into the UAE from the increasing value of oil, businesses flocked to the fledgling nation. Nonexistent tax rates, a cooperative government and a fantastic climate turned the barren desert into a haven for the rich and famous and within mere decades some of the most incredible feats of modern engineering began to spring up across the nation. [NEWLINE] [NEWLINE] Some of the most famous towers are the mega-skyscrapers of Dubai, the nations most populous and important city. The Burj Al-Arab, an enormous mega-hotel in the cities prestigious coastal Jumeirah district, boasts an alleged 7 star rating, invidiual rooms spanning nearly 800 square metres, an underwater restaurant and prices of up to 24,000 USD per night! The Burj-Khalifa, constructed in 2010 after six years of construction and costing over 1.5 billion USD (Which is roughly the entire annual GDP of Belize) is the worlds tallest building at over 800m (nearly 3000ft) tall. That's taller than 18 Statue of Liberties! Besides its size, the tower also boasts a 200 million dollar fountain which hosts shows every 30 minutes, in which water is projected 150m into the air (Roughly the height of the Great Pyramid of Giza.) The megacities boast dozens of these megaskyscrapers, from a replica giant big ben to a rotating hotel, each more opulent than the last. All this in one of the the driest most inhospitable places in the world.</Text>
@@ -3884,7 +3884,7 @@
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Earn more [ICON_INFLUENCE] Influence for completing City-State quests. Whenever you first meet a Civilization or a City-State earn a random [ICON_PEACE] Faith, [ICON_CULTURE] Culture, [ICON_GOLD] Gold or [ICON_RESEARCH] Science bonus. </Text>
+			<Text>Workers may Paradrop. </Text>
 		</Row>
 		
 		<!-- names and stuff -->
@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13422,11 +13422,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Religious Idols
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
-			<Text>
-				+1 [ICON_FOOD] Food from Camps
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT"> 
 			<Text>
 				Goddess of the Hunt
@@ -14434,17 +14429,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KEKW1_SHORT"> 
 			<Text>
-				KEKW1
+				Dummy Reformation 1
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KEKW2_SHORT"> 
 			<Text>
-				KEKW2
+				Dummy Reformation 2
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KEKW1"> 
 			<Text>
-				[ICON_DENOUNCE] double piety...
+				Select this Reformation for double piety.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT"> 
@@ -14967,7 +14962,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_HELP"> 
 			<Text>
-				Replaces the Forge. +2 [ICON_CULTURE] culture and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] From [ICON_RES_IRON] Iron but does not require any nearby. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
+				Replaces the Forge. +2 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] from [ICON_RES_IRON] Iron. Does not require Iron nearby to be built. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_STRATEGY"> 
@@ -15518,7 +15513,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PRUSSIAN_FACTORY_HELP"> 
 			<Text>
-				Unique Building replacing the Factory. This building is cheaper and does not require [ICON_RES_COAL] Coal.[NEWLINE]Provides +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.[NEWLINE][NEWLINE]City must have a workshop
+				Unique Building replacing the Factory. This building is cheaper and does not require [ICON_RES_COAL] Coal.[NEWLINE]Provides +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.[NEWLINE][NEWLINE]City must have a workshop.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ZAVOD"> 
+			<Text>
+				Zavod
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ZAVOD_HELP"> 
+			<Text>
+				Unique Factory for Golden Horde. In addition to the usual effects of a Factory, it provides +10% [ICON_PRODUCTION] Production towards Gunpowder and Siege units and +15 XP for Archery class units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FACTORY"> 
@@ -16244,7 +16249,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JARLIQ_HELP">
 			<Text>
-				Unique caravansery. Yields 2 [ICON_GOLD] Gold and 2 [ICON_PRODUCTION] Production.  
+				Unique Caravansary. Yields 2 [ICON_GOLD] Gold, 1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food on each Pasture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KAUPSTAD"> 
@@ -16924,7 +16929,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OUTREMER_HELP"> 
 			<Text>
-				Replaces the Courthouse. Eliminates extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City.
+				Replaces the Caravansary. In addition to the usual effects, provides +2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY"> 
@@ -42420,6 +42425,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				The Mitsubishi A6M Zero was the fighter aircraft used by Japan throughout World War II. Designed to fight from an aircraft carrier, at the start of World War II the Zero was the best carrier-based fighter in the world. Combining maneuverability and long range, the Zero was excellent at dog-fighting, easily out-flying the inferior American and British aircraft. As the war progressed the Allied fighters dramatically improved while the Japanese air force suffered from increasing materiel and manpower shortages, and by war's end the Zero was overmatched. But at its height the Zero was a great fighter indeed, dominating the vast Pacific theatre.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_WALRUS_TEXT"> 
+			<Text>
+				The Supermarine Walrus (or the Supermarine Seagull V, its original name) was a British single-engine amphibious biplane designed by Supermarine's R. J. Mitchell at their works at Woolston, Southampton. Primarily used as a maritime patrol aircraft, it was the first British squadron-service aircraft to incorporate an undercarriage that was fully retractable, crew accommodation that was enclosed, and a fuselage completely made of metal.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_INQUISITOR_TEXT"> 
 			<Text>
 				Inquisitors were widely utilized throughout Europe as part of a broad effort to eliminate enemies of the Catholic Church. Those branded as heretics by the Inquisition were oftentimes tortured and executed for their alleged crimes, and there was typically little room for defense against the inquisitor's accusations.
@@ -66316,7 +66326,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100971,7 +100981,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113129,7 +113139,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Harbor and Seaport.
+				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Lighthouse, Harbor, and Seaport.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -113139,7 +113149,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]1 free Great Admiral appears. +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] from Fishing Boats and Drydocks.
+				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]1 free Great Admiral appears. +1 [ICON_RESEARCH] Science and +2 [ICON_GOLD] from Fishing Boats and Drydocks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -134113,7 +134123,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLYLAND"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Luxury Resources.
+				+1 [ICON_PEACE] Faith from Luxury Resources upon the discovery of Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLYLAND_SHORT"> 
@@ -134218,7 +134228,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2"> 
 			<Text>
-				Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. [ICON_OIL] Oil resources are doubled.
+				+1 [ICON_FOOD] Food from Desert tiles. Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. [ICON_OIL] Oil resources are doubled.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2_SHORT"> 
@@ -134568,7 +134578,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				Cities recieve an Iron node beneath them when settled. Start with an extra Apedemak's Bow.
+				The [ICON_CAPITAL] Capital recieves an Iron node beneath it when settled. Start with an extra Apedemak's Bow.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
@@ -134578,7 +134588,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR"> 
 			<Text>
-				Upon discovering Chivalry, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food in your current Cities. +30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State and all mounted and armor units receive +1 [ICON_MOVES] Movement.
+				+1 [ICON_CULTURE] Culture from [ICON_RES_HORSE] Horse tiles. Upon discovering Chivalry, a [ICON_RES_HORSE] Horse tile is revealed in each city, and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food. All mounted and armor units receive +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT"> 
@@ -136850,6 +136860,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Isn't benefiting from any defensive terrain bonuses, but is otherwise stronger than any other military unit in the game.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_METAL_GEAR"> 
+			<Text>
+				Unique GDR, available only to Japan.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MECHANIZED_INFANTRY"> 
 			<Text>
 				Fast, basic Unit of the late-game that requires no special resources to build.
@@ -136883,6 +136898,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_HELP_MODERN_ARMOR"> 
 			<Text>
 				Fast and powerful late-game Unit.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_LECLERC"> 
+			<Text>
+				Unique Modern Armor, available only to the French.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MOHAWK_WARRIOR"> 
@@ -137175,6 +137195,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_WALRUS"> 
+			<Text>
+				Unique unit available only to New Zealand. Much cheaper and weaker than the Fighter that it replaces, but is available earlier (at Electronics).
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ZULU_IMPI"> 
 			<Text>
 				Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a first-strike ranged attack before combat and has a bonus against gunpowder units.
@@ -137357,6 +137382,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				The Zero is the Japanese unique unit, replacing the Fighter. The Zero is a moderately-powerful air unit. It is like the standard fighter, except that it gets a significant combat bonus when battling other fighters and [COLOR_POSITIVE_TEXT]does not require the Oil resource[ENDCOLOR]. It can be based in any city you own or aboard an aircraft carrier. It can move from city to city (or carrier) and can perform "missions" within its range of 8 tiles. See the rules on Aircraft for more information.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_WALRUS"> 
+			<Text>
+				Walrus
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_WALRUS_STRATEGY"> 
+			<Text>
+				Unique unit available only to New Zealand. Much cheaper and weaker than the Fighter that it replaces, but is available earlier (at Electronics).
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_JET_FIGHTER"> 
 			<Text>
 				Jet Fighter
@@ -137537,6 +137572,21 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique Anti-Aircraft Gun with 3 Intercept range.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BOFORS"> 
+			<Text>
+				Bofors
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BOFORS"> 
+			<Text>
+				Unique Anti-Aircraft Gun, available only to the Swedish. Can perform a Ranged attack and gets Accuracy I for free.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_BOFORS_TEXT">
+			<Text>
+				Unique Anti-Aircraft Gun, available only to the Swedish. Can perform a Ranged attack and gets Accuracy I for free.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MARINE"> 
 			<Text>
 				Marine
@@ -137565,6 +137615,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Giant Death Robot
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_METAL_GEAR"> 
+			<Text>
+				Metal Gear
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MECHANIZED_INFANTRY"> 
 			<Text>
 				Mechanized Infantry
@@ -137581,6 +137636,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_MECH_STRATEGY"> 
 			<Text>
 				The "mech" is a Modern Armor unit on steroids. It has a shockingly high Combat Strength, allowing it to stomp virtually any unit it meets into paste. It can also move after attacking. The GDR doesn't benefit from any defensive terrain bonuses, but frankly, who cares? It's really cool!
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_METAL_GEAR_STRATEGY"> 
+			<Text>
+				Unlike the Giant Death Robot it replaces, the Metal Gear is available much earlier and is much weaker, but does not require [ICON_RES_URANIUM] Uranium. Due to the unique design of the bipedal tank, it is capable of launching the Nuclear Missiles it carries farther.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MEHAL_SEFARI"> 
@@ -137641,6 +137701,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_MODERN_ARMOR_STRATEGY"> 
 			<Text>
 				Modern Armor is just like its predecessor, the Tank, only more-so. Modern Armor is much stronger than the Tank unit and possesses all the Tank's abilities, such as moving after combat.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_LECLERC"> 
+			<Text>
+				Leclerc
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_LECLERC_STRATEGY"> 
+			<Text>
+				The Leclerc is a unique Modern Armor available only to the French. In addition to the normal abilities of a Modern Armor, it gets the Charge promotion for free and starts with an extra movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MONGOL_GENGHIS"> 
@@ -141875,7 +141945,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE], +2 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
@@ -142016,10 +142086,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT">
 			<Text>Apostolic Palace</Text>
-		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES" />
-		<Row Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
-			<Text>+2 [ICON_FOOD] Food and +20% [ICON_FOOD] Growth (excess Food) in all cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
@@ -142510,7 +142576,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
 			<Text>
-				+1 [ICON_FOOD] Food +1 [ICON_PEACE] Faith from Camps
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps, +1 [ICON_FAITH] from Granaries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
@@ -142531,11 +142597,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE] +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1 [ICON_CULTURE] Culture from every Market, Bank, and Stock Exchange.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_RINASCIMENTO"> 
-			<Text>
-				+1 [ICON_CULTURE] Culture from Specialists. +1 [ICON_HAPPINESS_1] Happiness per 4 Policies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_HARVEST_FESTIVAL"> 
@@ -142593,11 +142654,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.[NEWLINE]+100%[ICON_PRODUCTION] towards Markets, Banks, and Stock Exchanges. +1 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_TERROR"> 
-			<Text>
-				[ICON_STRENGTH] +30% Combat Strength when fighting a city-state or its units and all mounted and armor units receive +1 [ICON_MOVES] Movement. +1 [ICON_CULTURE] Culture from horses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
@@ -142784,7 +142840,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL">
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and the Palace, and +15% [ICON_PRODUCTION] Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the [ICON_CAPITAL] Capital.
+				+1 [ICON_RESEARCH] Science from the Palace, and +15% [ICON_PRODUCTION] Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">

@@ -108,9 +108,7 @@ if bIsActive then
 				if player:GetTeam() == iTeam then 
 					if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
 						local pCity = player:GetCapitalCity();
-						for pCity in player:Cities() do
 							pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_INDIA_TRAIT_2"], 1);
-						end
 					end
 				end
 			end
@@ -139,6 +137,16 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		end
 	end
 end);
+
+GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
+    local pPlayer = Players[playerID]
+    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(GameInfoTypes["TECH_THEOLOGY"]) then
+        local pPlot = Map.GetPlot(iX, iY)
+        local pCity = pPlot:GetPlotCity()
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MALAGASY"], 1);
+    end
+end
+)
 end
 
 -- india ua for cow spawn
@@ -167,6 +175,8 @@ end
 -- norway UA
 local iCiv = GameInfoTypes["CIVILIZATION_NORSK"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
+local tundraHammersBuilding = GameInfoTypes["BUILDING_TUNDRA_HAMMERS"]
+local philoTech = GameInfoTypes["TECH_PHILOSOPHY"]
 if bIsActive then
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 	print("working: norway ontechbonus")
@@ -174,11 +184,41 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		local player = Players[playerID];
 		if player:GetCivilizationType() == iCiv then
 			if player:GetTeam() == iTeam then 
-				if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+				if (iTech == philoTech) then 
 					local pCity = player:GetCapitalCity();
 					for pCity in player:Cities() do
-						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TUNDRA_HAMMERS"], 1);
+						pCity:SetNumRealBuilding(tundraHammersBuilding, 1);
 					end
+				end
+			end
+		end
+	end
+end)
+
+GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
+    local pPlayer = Players[playerID]
+    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(philoTech) then
+        local pPlot = Map.GetPlot(iX, iY)
+        local pCity = pPlot:GetPlotCity()
+		pCity:SetNumRealBuilding(tundraHammersBuilding, 1);
+    end
+end
+)
+end
+
+-- jerusalem UA
+local iCiv = GameInfoTypes["CIVILIZATION_JER"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: jerusalem ontechbonus")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then 
+				if (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
+					local pCity = player:GetCapitalCity();
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_FUCK"], 1);
 				end
 			end
 		end
@@ -1411,7 +1451,7 @@ function KoreaUA(iTeam, iTech, bAdopted)
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MONUMENT"], 1)
 				elseif (iTech == GameInfoTypes["TECH_PHILOSOPHY"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIBRARY"], 1)
-				elseif (iTech == GameInfoTypes["TECH_IRON_WORKING"]) then 
+				elseif (iTech == GameInfoTypes["TECH_BRONZE_WORKING"]) then 
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BARRACKS"], 1)
 				elseif (iTech == GameInfoTypes["TECH_THEOLOGY"]) then
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TEMPLE"], 1)
@@ -2959,48 +2999,48 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
+-- japan gdr give range promo to nukes based in them
+
+local nuclearMissileID = GameInfoTypes["UNIT_NUCLEAR_MISSILE"]
+local metalGearID = GameInfoTypes["UNIT_METAL_GEAR"]
+local rangePromotionID = GameInfoTypes["PROMOTION_AIR_RANGE"]
+
+-- Define the function that will be triggered when a unit is rebased
+function OnUnitRebased(iPlayerID, iUnitID, iX, iY)
+    local pPlayer = Players[iPlayerID]
+    local pUnit = pPlayer:GetUnitByID(iUnitID)
+
+    -- Check if the unit that was rebased is a nuclear missile
+    if pUnit:GetUnitType() == nuclearMissileID then
+        local pPlot = Map.GetPlot(iX, iY)
+
+        -- Check if there is a metal gear on the same tile
+        for i = 0, pPlot:GetNumUnits() - 1, 1 do
+            local pPlotUnit = pPlot:GetUnit(i)
+            if pPlotUnit:GetUnitType() == metalGearID then
+                pUnit:SetHasPromotion(rangePromotionID, true)
+            end
+        end
+    end
+end
+
+local bIsActive = JFD_IsCivilisationActive(GameInfoTypes["CIVILIZATION_JAPAN"])
+if bIsActive then
+	GameEvents.RebaseTo.Add(OnUnitRebased)
+end
+
 -- map reveal options 
 -- Author: Ashwin
 -- Date: 2/7/24
 
-function IsLeftOfSnow(plot)
-	plotX = plot:GetX()
-	plotY = plot:GetY()
-	iMaxX = Map.GetGridSize() 
-	local pPlot
-	for x = 1, iMaxX do 
-		pPlot = Map.GetPlot(plotX + x, plotY)
-		if pPlot then
-			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
-				return true
-			end
-		end
-	end
-	return false
-end
-
-function IsRightOfSnow(plot)
-	plotX = plot:GetX()
-	plotY = plot:GetY()
-	iMaxX = Map.GetGridSize()
-	local pPlot
-	for x = 1, iMaxX do 
-		pPlot = Map.GetPlot(plotX - x, plotY)
-		if pPlot then
-			if pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
-				return true
-			end
-		end
-	end
-	return false
-end
-
 local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
 function RevealWonders()
-	iMaxX, iMaxY = Map.GetGridSize()
+	iMaxX = Map.GetWidth()
+	iMaxY = Map.GetHeight()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
+	
 	local pPlot
 	for x = 0, iMaxX-1 do
 		for y = 0, iMaxY-1 do
@@ -3008,9 +3048,9 @@ function RevealWonders()
 			if pPlot then
 				for i = 1, 17 do 
 					if pPlot:GetFeatureType() == worldWonders[i] then 
-						if IsLeftOfSnow(pPlot) then 
+						if pPlot:GetX() <= iMaxX / 2 then
 							pPlot:SetRevealed(iTeam1, true)
-						elseif IsRightOfSnow(pPlot) then
+						elseif pPlot:GetX() >= iMaxX / 2 then 
 							pPlot:SetRevealed(iTeam2, true)
 						end
 					end
@@ -3021,7 +3061,8 @@ function RevealWonders()
 end
 
 function RevealSides()
-	iMaxX, iMaxY = Map.GetGridSize()
+	iMaxX = Map.GetWidth()
+	iMaxY = Map.GetHeight()
 	iTeam1 = Players[0]:GetTeam()
 	iTeam2 = Players[1]:GetTeam()
 	local pPlot
@@ -3029,9 +3070,9 @@ function RevealSides()
 		for y = 0, iMaxY-1 do
 			pPlot = Map.GetPlot(x, y)
 			if pPlot then
-				if (IsLeftOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
+				if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
 					pPlot:SetRevealed(iTeam1, true)
-				elseif (IsRightOfSnow(pPlot) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
+				elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
 					pPlot:SetRevealed(iTeam2, true)
 				end
 			end

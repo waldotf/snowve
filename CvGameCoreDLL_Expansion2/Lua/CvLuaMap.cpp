@@ -43,6 +43,8 @@ void CvLuaMap::RegisterMembers(lua_State* L)
 	Method(GetClimate);
 	Method(GetFractalFlags);
 	Method(GetGridSize);
+	Method(GetWidth);
+	Method(GetHeight);
 	Method(GetNumPlots);
 	Method(GetNumResources);
 	Method(GetNumResourcesOnLand);
@@ -164,6 +166,24 @@ int CvLuaMap::lGetGridSize(lua_State* L)
 	lua_pushinteger(L, width);
 	lua_pushinteger(L, height);
 	return 2;
+}
+
+//------------------------------------------------------------------------------
+int CvLuaMap::lGetWidth(lua_State* L)
+{
+	const int width  = GC.getMap().getGridWidth();
+
+	lua_pushinteger(L, width);
+	return 1;
+}
+
+//------------------------------------------------------------------------------
+int CvLuaMap::lGetHeight(lua_State* L)
+{
+	const int height = GC.getMap().getGridHeight();
+
+	lua_pushinteger(L, height);
+	return 1;
 }
 
 //------------------------------------------------------------------------------
