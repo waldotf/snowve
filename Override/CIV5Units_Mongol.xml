@@ -136900,6 +136900,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Fast and powerful late-game Unit.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_LECLERC"> 
+			<Text>
+				Unique Modern Armor, available only to the French.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MOHAWK_WARRIOR"> 
 			<Text>
 				 Replaces the Swordsman. This Unit is stronger an receives a major bonus when fighting on Forest and Jungle.
@@ -137696,6 +137701,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_MODERN_ARMOR_STRATEGY"> 
 			<Text>
 				Modern Armor is just like its predecessor, the Tank, only more-so. Modern Armor is much stronger than the Tank unit and possesses all the Tank's abilities, such as moving after combat.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_LECLERC"> 
+			<Text>
+				Leclerc
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_LECLERC_STRATEGY"> 
+			<Text>
+				The Leclerc is a unique Modern Armor available only to the French. In addition to the normal abilities of a Modern Armor, it gets the Charge promotion for free and starts with an extra movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MONGOL_GENGHIS"> 
