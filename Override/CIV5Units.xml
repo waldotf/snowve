@@ -170123,7 +170123,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_DEER</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170131,7 +170131,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170139,7 +170139,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170147,7 +170147,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170155,7 +170155,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_SPICES</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170163,7 +170163,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_DYE</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170171,7 +170171,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_SILK</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170179,7 +170179,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_COAL</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170195,7 +170195,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170203,7 +170203,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170211,7 +170211,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_COCOA</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170227,7 +170227,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_CITRUS</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170235,7 +170235,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_FUR</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170243,7 +170243,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170251,7 +170251,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170259,7 +170259,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_COCONUT</ResourceType>
 			<ResourceMakesValid>true</ResourceMakesValid>
-			<ResourceTrade>false</ResourceTrade>
+			<ResourceTrade>true</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
 			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
@@ -170891,8 +170891,14 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<TechType>TECH_MACHINERY</TechType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
+			<TechType>TECH_GUILDS</TechType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
