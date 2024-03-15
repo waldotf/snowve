@@ -113932,11 +113932,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Warrior Code
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free, and receive 2 Warriors immediately. Gain [ICON_GOLD] Gold for each enemy unit killed.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES"> 
 			<Text>
 				Workers' Faculties
@@ -134133,7 +134128,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Farms. All units move faster trough Roads and Railroads.
+				+1 [ICON_PEACE] Faith from Farms. All units move faster through Roads and Railroads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT"> 
@@ -142302,9 +142297,8 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist.
 			</Text>
 		</Replace>
-		<Delete Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
 		<Row Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
