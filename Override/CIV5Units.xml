@@ -286475,7 +286475,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_INFANTRY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_INFANTRY</Help>
-			<Combat>70</Combat>
+			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>840</FaithCost>
@@ -296219,7 +296219,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_INFANTRY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_INFANTRY</Help>
-			<Combat>70</Combat>
+			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>750</FaithCost>
