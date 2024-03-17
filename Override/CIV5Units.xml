@@ -46469,48 +46469,6 @@ Fruitstrike
 	<Building_SpecialistYieldChanges>
 		<Delete />
 		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_INTERNATIONAL_SPACE_STATION</BuildingType>
 			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -310111,14 +310069,6 @@ Fruitstrike
 			<Yield>20</Yield>
 		</Row>
 	</Building_YieldChangesPerPop>
-	<Building_SpecialistYieldChanges>
-		<!-- <Row>
-			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
-			<SpecialistType>SPECIALIST_FARMER</SpecialistType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row> -->
-	</Building_SpecialistYieldChanges>
 	<Trait_SpecialistYieldChanges>
 		<Row>
 			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
