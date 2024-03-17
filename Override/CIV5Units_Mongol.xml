@@ -18171,12 +18171,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_BRAZILWOOD_CAMP_HELP"> 
 			<Text>
-				Constructs a Brazilwood Camp, which increases the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Machinery has been researched and [ICON_CULTURE] Culture once Acoustics has been researched.
+				Constructs a Brazilwood Camp, which increases the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Guilds has been researched, [ICON_PRODUCTION] Production once Machinery has been researched, and [ICON_CULTURE] Culture once Acoustics has been researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_BRAZILWOOD_CAMP_REC"> 
 			<Text>
-				It will increase the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Machinery has been researched and [ICON_CULTURE] Culture once Acoustics has been researched.
+				It will increase the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Guilds has been researched, [ICON_PRODUCTION] Production once Machinery has been researched, and [ICON_CULTURE] Culture once Acoustics has been researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_CAMP"> 
@@ -41142,12 +41142,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 
 			<Text>
-				A Brazilwood Camp can only be built on a Jungle tile.  It provides additional [ICON_PRODUCTION] Production. After the Machinery technology is researched it also provides extra [ICON_GOLD] Gold, and after the Acoustics technology is researched it also provides extra [ICON_CULTURE] Culture.
+				A Brazilwood Camp can only be built on a Jungle tile. It provides additional [ICON_PRODUCTION] Production. Also provides +1 [ICON_GOLD] Gold once Guilds has been researched, +1 [ICON_PRODUCTION] Production once Machinery has been researched, and +2 [ICON_CULTURE] Culture once Acoustics has been researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_TEXT"> 
 			<Text>
-				Brazilwood is a tropical hardwood whose bark produces a bright crimson and deep purple extract used in dyes. Its wood is dense, and is prized for crafting stringed instruments (especially the bows) and cabinetry. The harvesting of brazilwood did not cease until 1875, by which time synthetic dyes dominated the textile industry and other hardwoods had been found to be better for musical instruments.[NEWLINE][NEWLINE]A Brazilwood Camp can only be built on a Jungle tile, and will also generate +2 [ICON_GOLD] once Machinery is researched and +2 [ICON_CULTURE] Gold Culture once Acoustics is researched.
+				Brazilwood is a tropical hardwood whose bark produces a bright crimson and deep purple extract used in dyes. Its wood is dense, and is prized for crafting stringed instruments (especially the bows) and cabinetry. The harvesting of brazilwood did not cease until 1875, by which time synthetic dyes dominated the textile industry and other hardwoods had been found to be better for musical instruments.[NEWLINE][NEWLINE]A Brazilwood Camp can only be built on a Jungle tile, and will also generate +1 [ICON_GOLD] once Guilds is researched, +1 [ICON_PRODUCTION] once Machinery is researched, and +2 [ICON_CULTURE] Gold Culture once Acoustics is researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CAMP"> 
@@ -113932,11 +113932,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Warrior Code
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free, and receive 2 Warriors immediately. Gain [ICON_GOLD] Gold for each enemy unit killed.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES"> 
 			<Text>
 				Workers' Faculties
@@ -134133,7 +134128,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Farms. All units move faster trough Roads and Railroads.
+				+1 [ICON_PEACE] Faith from Farms. All units move faster through Roads and Railroads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT"> 
@@ -142302,9 +142297,8 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist.
 			</Text>
 		</Replace>
-		<Delete Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
 		<Row Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
