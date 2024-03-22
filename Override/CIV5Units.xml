@@ -201555,10 +201555,6 @@ Fruitstrike
 			<LeaderType>LEADER_MC_AKBAR</LeaderType>
 			<TraitType>TRAIT_UNHAPPY_ELITE</TraitType>
 		</Row>
-		<Update>
-			<Where LeaderType="LEADER_MC_ASHOKA" />
-			<Set TraitType="TRAIT_INSCRIPTIONS2" /> <!-- this does literally nothing -->
-		</Update>
 		<Row> 
 			<LeaderType>LEADER_DUFOUR</LeaderType> 
 			<TraitType>TRAIT_SWISS_BANKS</TraitType> 
@@ -254175,71 +254171,6 @@ Fruitstrike
 			<TraitType>TRAIT_WAYFINDING</TraitType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<PromotionType>PROMOTION_WAR_CANOES</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_INSCRIPTIONS</TraitType>
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
-			<PromotionType>PROMOTION_INSCRIPTIONS</PromotionType>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_MC_CHAIN_OF_THE_EARTH</TraitType>
@@ -310451,11 +310382,5 @@ Fruitstrike
 			<Where Trait="TRAIT_PHOENICIAN_HERITAGE" />
 			<Set CrossesMountainsAfterGreatGeneral="false" />
 		</Update>
-
-		<Row>
-			<Type>TRAIT_INSCRIPTIONS2</Type>
-			<Description>KEKW</Description>
-			<ShortDescription>KEKW</ShortDescription>
-		</Row>
 	</Traits>
 </GameData>

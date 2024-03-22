@@ -305,7 +305,7 @@
 	</Row>
 	<!-- UA -->
 	<Row Tag="TXT_KEY_TRAIT_INSCRIPTIONS">
-			<Text>All units receive a 15% Combat Penalty for attacking and a 15% Combat Bonus for defending. Non-Air Units heal every turn in your own territory.
+			<Text>You already have a worker and a monument, what more do you want? A cookie?
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_INSCRIPTIONS_SHORT">
