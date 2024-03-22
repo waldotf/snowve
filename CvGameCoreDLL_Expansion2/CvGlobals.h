@@ -7693,6 +7693,15 @@ public:
 		return m_fLEAGUE_PROJECT_REWARD_TIER_2_THRESHOLD;
 	}
 
+	inline int getMAX_NUKE_DAMAGE()
+	{
+		return m_iMAX_NUKE_DAMAGE;
+	}
+
+	inline int getMAX_FALLOUT_DAMAGE()
+	{
+		return m_iMAX_FALLOUT_DAMAGE;
+	}
 	////////////// END DEFINES //////////////////
 
 	void setDLLIFace(ICvEngineUtility4* pDll)
@@ -9657,6 +9666,8 @@ protected:
 	int   m_iLEAGUE_MEMBER_VOTES_PER_CITY_STATE_ALLY;
 	float m_fLEAGUE_PROJECT_REWARD_TIER_1_THRESHOLD;
 	float m_fLEAGUE_PROJECT_REWARD_TIER_2_THRESHOLD;
+	int   m_iMAX_NUKE_DAMAGE;
+	int   m_iMAX_FALLOUT_DAMAGE;
 	int   m_iPROMOTION_GOODY_HUT_PICKER;
 	int   m_iIDEOLOGY_PERCENT_CLEAR_VICTORY_PREF;
 	int   m_iIDEOLOGY_SCORE_GRAND_STRATS;

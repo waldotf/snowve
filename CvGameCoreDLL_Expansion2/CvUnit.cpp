@@ -5982,7 +5982,7 @@ void CvUnit::DoAttrition()
 	if(getDomainType() == DOMAIN_LAND && pPlot->getFeatureType() == FEATURE_FALLOUT && !canMoveAllTerrain() && !isNukeImmune())
 	{
 		strAppendText =  GetLocalizedText("TXT_KEY_MISC_YOU_UNIT_WAS_DAMAGED_ATTRITION");
-		changeDamage(20, NO_PLAYER, 0.0, &strAppendText);
+		changeDamage(GC.getMAX_FALLOUT_DAMAGE(), NO_PLAYER, 0.0, &strAppendText);
 	}
 
 	if(getDamage() >= GC.getMAX_HIT_POINTS())

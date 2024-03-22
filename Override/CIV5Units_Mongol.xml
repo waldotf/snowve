@@ -142129,6 +142129,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_SERVANTS_SHORT">
 			<Text>Servants of God</Text>
 		</Row>
+		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
+		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
+			<Text>
+				+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+			</Text>
+		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
 			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Shrines and Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
@@ -142293,9 +142299,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist.
 			</Text>
 		</Replace>
-		<Row Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
+		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.</Text>
-		</Row>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production.

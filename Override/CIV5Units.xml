@@ -141030,6 +141030,14 @@ Fruitstrike
 			<Name>MPMP_MAKER_DLL</Name>
 			<Value>1</Value>
 		</Row>
+		<Row>
+			<Name>MAX_NUKE_DAMAGE</Name>
+			<Value>75</Value>
+		</Row>
+		<Row>
+			<Name>MAX_FALLOUT_DAMAGE</Name>
+			<Value>20</Value>
+		</Row>
 	</Defines>
 
 	<Table name="DenialInfos">
