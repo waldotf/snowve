@@ -27874,7 +27874,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27898,7 +27898,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27922,7 +27922,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27946,7 +27946,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27970,7 +27970,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
@@ -27994,7 +27994,7 @@ Fruitstrike
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_REFINED_CRAFTS</BeliefType>
