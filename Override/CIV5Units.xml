@@ -39788,7 +39788,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STAVE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STPETERS</BuildingType>
@@ -77884,11 +77884,11 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
 			<ArtDefineTag>SHRINE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
