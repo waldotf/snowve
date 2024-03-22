@@ -13384,7 +13384,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD"> 
 			<Text>
-				+1 [ICON_FOOD] Food from Shrines and +2 [ICON_FOOD] Food from Temples
+				+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT"> 
@@ -142106,10 +142106,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
-		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
-		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
-			<Text>+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
