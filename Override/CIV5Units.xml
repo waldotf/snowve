@@ -93011,7 +93011,7 @@ Fruitstrike
 			<Description>TXT_KEY_BUILDING_HUNTING_GROUNDS</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_GRANARY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GRANARY_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_GRANARY_HELP</Help>
+			<Help>TXT_KEY_BUILDING_HUNTING_GROUNDS_HELP</Help>
 			<GoldMaintenance>1</GoldMaintenance>
 			<Cost>60</Cost>
 			<MinAreaSize>-1</MinAreaSize>

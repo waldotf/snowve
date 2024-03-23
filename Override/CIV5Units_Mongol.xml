@@ -134068,7 +134068,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE"> 
 			<Text>
-				Founded cities start with 4 additional tiles. Units receive a 15% combat bonus when fighting within their own territory.
+				Founded cities start with 4 additional tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT"> 
@@ -142403,6 +142403,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BUILDING_HUNTING_GROUNDS"> 
 			<Text>
 				Hunting Grounds
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_HUNTING_GROUNDS_HELP"> 
+			<Text>
+				Unique Granary available only to Shoshone. In addition to the usual effects of a granary, provides +1 [ICON_PEACE] Faith, and +1 [ICON_PEACE] Faith on Bison, Deer, and Fur.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WORKSHOP_HELP"> 
