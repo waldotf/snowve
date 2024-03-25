@@ -134651,7 +134651,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NUKE_FALLOUT_PROB</Name>
-			<Value>50</Value>
+			<Value>100</Value>
 		</Row>
 		<Row>
 			<Name>NUKE_UNIT_DAMAGE_BASE</Name>
