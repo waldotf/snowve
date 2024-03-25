@@ -1843,6 +1843,7 @@ CvGlobals::CvGlobals() :
 	m_fLEAGUE_PROJECT_REWARD_TIER_2_THRESHOLD(1.0f),
 	m_iMAX_NUKE_DAMAGE(75),
 	m_iMAX_FALLOUT_DAMAGE(25),
+	m_iNUKE_FALLOUT_TURNS(2),
 
 // -- post defines --
 
@@ -6649,6 +6650,7 @@ void CvGlobals::cacheGlobals()
 	m_fLEAGUE_PROJECT_REWARD_TIER_2_THRESHOLD = getDefineFLOAT("LEAGUE_PROJECT_REWARD_TIER_2_THRESHOLD");
 	m_iMAX_NUKE_DAMAGE = getDefineINT("MAX_NUKE_DAMAGE");
 	m_iMAX_FALLOUT_DAMAGE = getDefineINT("MAX_FALLOUT_DAMAGE");
+	m_iNUKE_FALLOUT_TURNS = getDefineINT("NUKE_FALLOUT_TURNS");
 
 	// -- post defines --
 

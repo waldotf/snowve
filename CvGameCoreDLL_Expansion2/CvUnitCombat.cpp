@@ -2577,6 +2577,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 										pLoopPlot->SetImprovementPillaged(true);
 									}
 									pLoopPlot->setFeatureType((FeatureTypes)(GC.getNUKE_FEATURE()));
+									pLoopPlot->changeFalloutTurns(GC.getNUKE_FALLOUT_TURNS());
 								}
 							}
 						}
@@ -2589,6 +2590,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 									pLoopPlot->SetImprovementPillaged(true);
 								}
 								pLoopPlot->setFeatureType((FeatureTypes)(GC.getNUKE_FEATURE()));
+								pLoopPlot->changeFalloutTurns(GC.getNUKE_FALLOUT_TURNS());
 							}
 						}
 					}
