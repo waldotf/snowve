@@ -272680,7 +272680,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
-			<BuildType>BUILD_OFFSHORE_PLATFORM</BuildType>
+			<BuildType>BUILD_OFFSHORE_PLATFORM_WORKER</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKBOAT</UnitType>
