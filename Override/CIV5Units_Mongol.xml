@@ -142109,7 +142109,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Opera Houses</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Opera Houses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
