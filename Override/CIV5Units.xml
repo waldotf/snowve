@@ -28000,7 +28000,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
@@ -28012,7 +28012,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
