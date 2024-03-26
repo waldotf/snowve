@@ -307577,8 +307577,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BELIEF_FAITH_SITES</Type>
-			<Description>+1[ICON_PEACE] Faith and +1[ICON_CULTURE] Culture from Buildings purchased with
-				Faith</Description>
+			<Description>+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Buildings purchased with [ICON_PEACE] Faith</Description>
 			<ShortDescription>Faith Sites</ShortDescription>
 			<Enhancer>true</Enhancer>
 		</Row>
