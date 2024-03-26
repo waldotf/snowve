@@ -55,7 +55,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+2 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -70,7 +70,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_CULTURE] Culture from Circuses, +2 [ICON_CULTURE] Culture from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 4 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
+			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 4 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -305,7 +305,7 @@
 	</Row>
 	<!-- UA -->
 	<Row Tag="TXT_KEY_TRAIT_INSCRIPTIONS">
-			<Text>All units receive a 15% Combat Penalty for attacking and a 15% Combat Bonus for defending. Non-Air Units heal every turn in your own territory.
+			<Text>You already have a worker and a monument, what more do you want? A cookie?
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_INSCRIPTIONS_SHORT">
@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13279,7 +13279,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_REFINED_CRAFTS"> 
 			<Text>
-				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
+				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DAWAHH"> 
@@ -13384,7 +13384,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD"> 
 			<Text>
-				+1 [ICON_FOOD] Food from Shrines and +2 [ICON_FOOD] Food from Temples
+				+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT"> 
@@ -18171,12 +18171,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_BRAZILWOOD_CAMP_HELP"> 
 			<Text>
-				Constructs a Brazilwood Camp, which increases the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Machinery has been researched and [ICON_CULTURE] Culture once Acoustics has been researched.
+				Constructs a Brazilwood Camp, which increases the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Guilds has been researched, [ICON_PRODUCTION] Production once Machinery has been researched, and [ICON_CULTURE] Culture once Acoustics has been researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_BRAZILWOOD_CAMP_REC"> 
 			<Text>
-				It will increase the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Machinery has been researched and [ICON_CULTURE] Culture once Acoustics has been researched.
+				It will increase the amount of [ICON_PRODUCTION] Production provided by this tile, while keeping the Jungle intact. Also provides [ICON_GOLD] Gold once Guilds has been researched, [ICON_PRODUCTION] Production once Machinery has been researched, and [ICON_CULTURE] Culture once Acoustics has been researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_CAMP"> 
@@ -41142,12 +41142,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 
 			<Text>
-				A Brazilwood Camp can only be built on a Jungle tile.  It provides additional [ICON_PRODUCTION] Production. After the Machinery technology is researched it also provides extra [ICON_GOLD] Gold, and after the Acoustics technology is researched it also provides extra [ICON_CULTURE] Culture.
+				A Brazilwood Camp can only be built on a Jungle tile. It provides additional [ICON_PRODUCTION] Production. Also provides +1 [ICON_GOLD] Gold once Guilds has been researched, +1 [ICON_PRODUCTION] Production once Machinery has been researched, and +2 [ICON_CULTURE] Culture once Acoustics has been researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_TEXT"> 
 			<Text>
-				Brazilwood is a tropical hardwood whose bark produces a bright crimson and deep purple extract used in dyes. Its wood is dense, and is prized for crafting stringed instruments (especially the bows) and cabinetry. The harvesting of brazilwood did not cease until 1875, by which time synthetic dyes dominated the textile industry and other hardwoods had been found to be better for musical instruments.[NEWLINE][NEWLINE]A Brazilwood Camp can only be built on a Jungle tile, and will also generate +2 [ICON_GOLD] once Machinery is researched and +2 [ICON_CULTURE] Gold Culture once Acoustics is researched.
+				Brazilwood is a tropical hardwood whose bark produces a bright crimson and deep purple extract used in dyes. Its wood is dense, and is prized for crafting stringed instruments (especially the bows) and cabinetry. The harvesting of brazilwood did not cease until 1875, by which time synthetic dyes dominated the textile industry and other hardwoods had been found to be better for musical instruments.[NEWLINE][NEWLINE]A Brazilwood Camp can only be built on a Jungle tile, and will also generate +1 [ICON_GOLD] once Guilds is researched, +1 [ICON_PRODUCTION] once Machinery is researched, and +2 [ICON_CULTURE] Gold Culture once Acoustics is researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CAMP"> 
@@ -66326,7 +66326,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100981,7 +100981,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113930,11 +113930,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE"> 
 			<Text>
 				Warrior Code
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free, and receive 2 Warriors immediately. Gain [ICON_GOLD] Gold for each enemy unit killed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES"> 
@@ -134073,7 +134068,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE"> 
 			<Text>
-				Founded cities start with 4 additional tiles. Units receive a 15% combat bonus when fighting within their own territory.
+				Founded cities start with 4 additional tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT"> 
@@ -134133,7 +134128,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Farms. All units move faster trough Roads and Railroads.
+				+1 [ICON_PEACE] Faith from Farms. All units move faster through Roads and Railroads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT"> 
@@ -142073,7 +142068,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from buildings unlocked by Religious Beliefs.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold from buildings unlocked by Religious Beliefs (not Houses of Worship).</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -142112,13 +142107,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
-		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
-			<Text>+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] </Text>
-		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +3 [ICON_CULTURE] Culture from Opera Houses</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Opera Houses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
@@ -142138,9 +142129,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_SERVANTS_SHORT">
 			<Text>Servants of God</Text>
 		</Row>
+		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
+		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
+			<Text>
+				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+			</Text>
+		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Shrines and Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Shrines and Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -142302,10 +142299,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist.
 			</Text>
 		</Replace>
-		<Delete Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
-		<Row Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] and +1 [ICON_GOLD] Culture.</Text>
-		</Row>
+		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]4 units are maintenance free. Citadels provide +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production.
@@ -142407,6 +142403,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BUILDING_HUNTING_GROUNDS"> 
 			<Text>
 				Hunting Grounds
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_HUNTING_GROUNDS_HELP"> 
+			<Text>
+				Unique Granary available only to Shoshone. In addition to the usual effects of a granary, provides +1 [ICON_PEACE] Faith, and +1 [ICON_PEACE] Faith on Bison, Deer, and Fur.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WORKSHOP_HELP"> 
@@ -142552,7 +142553,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Zodiac</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith from Stoneworks, Circuses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT">
 			<Text>Hawk's Spirit</Text>
@@ -142576,7 +142577,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps, +1 [ICON_FAITH] from Granaries
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps, +1 [ICON_PEACE] Faith from Granaries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 

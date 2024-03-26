@@ -250,11 +250,12 @@ end
 
 
 -- Maurya UA
-
+--[[
 local iCiv = GameInfoTypes["CIVILIZATION_MC_MAURYA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 -- from JFD
+
 function MauryaHeal(playerID, unitID, unitX, unitY)
 	local player = Players[playerID]
 	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_MAURYA"] and player:IsAlive() then
@@ -279,8 +280,8 @@ function MauryaHeal(playerID, unitID, unitX, unitY)
 	end
 end
 if bIsActive then
-GameEvents.UnitSetXY.Add(MauryaHeal) 
-end
+GameEvents.UnitSetXmauY.Add(MauryaHeal) 
+end --]]
 
 -- Philippine ua
 local iCiv = GameInfoTypes["CIVILIZATION_CB_AGUINALDOPH"]

@@ -2577,6 +2577,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 										pLoopPlot->SetImprovementPillaged(true);
 									}
 									pLoopPlot->setFeatureType((FeatureTypes)(GC.getNUKE_FEATURE()));
+									pLoopPlot->changeFalloutTurns(GC.getNUKE_FALLOUT_TURNS());
 								}
 							}
 						}
@@ -2589,6 +2590,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 									pLoopPlot->SetImprovementPillaged(true);
 								}
 								pLoopPlot->setFeatureType((FeatureTypes)(GC.getNUKE_FEATURE()));
+								pLoopPlot->changeFalloutTurns(GC.getNUKE_FALLOUT_TURNS());
 							}
 						}
 					}
@@ -2734,15 +2736,14 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 									iNukeDamage = (/*3*/ GC.getNUKE_UNIT_DAMAGE_BASE() + /*4*/ GC.getGame().getJonRandNum(GC.getNUKE_UNIT_DAMAGE_RAND_1(), "Nuke Damage 1") + /*4*/ GC.getGame().getJonRandNum(GC.getNUKE_UNIT_DAMAGE_RAND_2(), "Nuke Damage 2"));
 								}
 								// Wipe everything out
+								// as long as it's less than 
 								else
 								{
-									iNukeDamage = GC.getMAX_HIT_POINTS();
+									iNukeDamage = GC.getMAX_NUKE_DAMAGE();
 								}
-								// only do 75% damage to units in cities, maximum: mostly to avoid air unit whining
 								if(pLoopCity != NULL)
 								{
-									iNukeDamage *= std::max(0, (pLoopCity->getNukeModifier() + 75));
-									iNukeDamage /= 100;
+									iNukeDamage += std::max(pLoopCity->getNukeModifier(), -1*GC.getMAX_NUKE_DAMAGE());
 								}
 
 								CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, piDamageMembers, iMaxDamageMembers, pLoopUnit);

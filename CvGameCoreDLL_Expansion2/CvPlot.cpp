@@ -219,6 +219,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iCityRadiusCount = 0;
 	m_iReconCount = 0;
 	m_iRiverCrossingCount = 0;
+	m_iFalloutTurns = 0;
 	m_iResourceNum = 0;
 	m_cContinentType = 0;
 
@@ -408,6 +409,15 @@ void CvPlot::doTurn()
 	}
 
 	verifyUnitValidPlot();
+
+	if(getFalloutTurns()>0)
+	{
+		changeFalloutTurns(-1);
+		if(getFalloutTurns()<=0)
+		{
+			setFeatureType(NO_FEATURE);
+		}
+	}
 
 	// Clear world anchor
 	SetWorldAnchor(NO_WORLD_ANCHOR);
@@ -10119,6 +10129,7 @@ void CvPlot::read(FDataStream& kStream)
 	kStream >> m_iCityRadiusCount;
 	kStream >> m_iReconCount;
 	kStream >> m_iRiverCrossingCount;
+	kStream >> m_iFalloutTurns;
 	kStream >> m_iResourceNum;
 	kStream >> m_cBuilderAIScratchPadPlayer;
 	kStream >> m_sBuilderAIScratchPadTurn;
@@ -10343,6 +10354,7 @@ void CvPlot::write(FDataStream& kStream) const
 	kStream << m_iCityRadiusCount;
 	kStream << m_iReconCount;
 	kStream << m_iRiverCrossingCount;
+	kStream << m_iFalloutTurns;
 	kStream << m_iResourceNum;
 	kStream << m_cBuilderAIScratchPadPlayer;
 	kStream << m_sBuilderAIScratchPadTurn;
@@ -11451,4 +11463,14 @@ void CvPlot::updateImpassable()
 				m_bIsImpassable = pkFeatureInfo->isImpassable();
 		}
 	}
+}
+
+int CvPlot::getFalloutTurns() const
+{
+	return m_iFalloutTurns;
+}
+
+void CvPlot::changeFalloutTurns(int iChange)
+{
+	m_iFalloutTurns += iChange;
 }
