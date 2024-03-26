@@ -55,7 +55,10 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+3 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an 
+			Art Hall (+2 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, 1 Artist Slot), 
+			Writing Auditorium (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and a 
+			Vocal Chamber (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
