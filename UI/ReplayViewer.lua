@@ -607,8 +607,9 @@ Panels = {
 						local r2 = pow((color1.Red - color2.Red)*255, 2);
 						local g2 = pow((color1.Green - color2.Green)*255, 2);
 						local b2 = pow((color1.Blue - color2.Blue)*255, 2);	
+						local a2 = pow((color1.Alpha - color2.Alpha)*255, 2);
 						
-						distance = r2 + g2 + b2;
+						distance = r2 + g2 + b2 + a2;
 						colorDistanceTable[color2.Type] = distance;
 					end
 					

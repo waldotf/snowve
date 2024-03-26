@@ -489,6 +489,9 @@ public:
 	bool IsImprovementPillaged() const;
 	void SetImprovementPillaged(bool bPillaged);
 
+	int getFalloutTurns() const;
+	void changeFalloutTurns(int iChange);
+
 	// Someone gifted an improvement in an owned plot? (major civ gift to city-state)
 	bool IsImprovedByGiftFromMajor() const;
 	void SetImprovedByGiftFromMajor(bool bValue);
@@ -951,6 +954,7 @@ protected:
 	char m_iCityRadiusCount;
 	char m_iReconCount;
 	char m_iRiverCrossingCount;
+	char m_iFalloutTurns;
 	char m_iResourceNum;
 	char m_cContinentType;
 	char m_cRiverCrossing;	// bit field
