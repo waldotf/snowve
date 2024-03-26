@@ -272662,10 +272662,10 @@ Fruitstrike
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -272943,10 +272943,10 @@ Fruitstrike
 			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -273024,10 +273024,10 @@ Fruitstrike
 			<UnitType>UNIT_AKKAD_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST_FOOD</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_AKKAD_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_AKKAD_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -273105,10 +273105,10 @@ Fruitstrike
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_PRUSSIAN_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -273189,10 +273189,10 @@ Fruitstrike
 			<UnitType>UNIT_NGANGKARI</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_NGANGKARI</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_NGANGKARI</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -273269,10 +273269,10 @@ Fruitstrike
 			<UnitType>UNIT_FAST_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_FAST_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_FAST_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -273350,10 +273350,10 @@ Fruitstrike
 			<UnitType>UNIT_FUNNY_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_FUNNY_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_FUNNY_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
@@ -273431,10 +273431,10 @@ Fruitstrike
 			<UnitType>UNIT_BOER_WORKER</UnitType>
 			<BuildType>BUILD_REMOVE_FOREST</BuildType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_BOER_WORKER</UnitType>
 			<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_BOER_WORKER</UnitType>
 			<BuildType>BUILD_REPAIR</BuildType>
