@@ -151845,7 +151845,7 @@
 			<Type>GAMEOPTION_NO_SCIENTIST_SAVING</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING_HELP</Help>
-			<Default>true</Default> 
+			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -316391,7 +316391,7 @@
 			<NeutralDamage>0</NeutralDamage> 
 			<CombatPercent>0</CombatPercent> 
 			<CityAttack>0</CityAttack>
-			<CityMovementPenalty>3</CityMovementPenalty>			
+			<CityMovementPenalty>2</CityMovementPenalty>			
 			<CityDefense>0</CityDefense> 
 			<RangedDefenseMod>0</RangedDefenseMod> 
 			<HillsAttack>0</HillsAttack> 
