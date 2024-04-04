@@ -451,6 +451,18 @@ int CvTreasury::GetGoldPerTurnFromTraits() const
 		bonus += m_pPlayer->GetPlayerTraits()->GetTradePartnerYieldFlatBonusPerEra() * m_pPlayer->GetCurrentEra();
 		bonus *= m_pPlayer->GetTrade()->GetNumDifferentTradingPartners();
 	}
+	// Ashwin: add gold per import/export
+	for (int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		ResourceTypes eResourceLoop = (ResourceTypes) iResourceLoop;
+		CvResourceInfo* pInfo = GC.getResourceInfo(eResourceLoop);
+		// Is it a luxury?
+		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
+		{
+			bonus += m_pPlayer->GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_GOLD) * m_pPlayer->getResourceImport(eResourceLoop);
+			bonus += m_pPlayer->GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_GOLD) * m_pPlayer->getResourceExport(eResourceLoop);
+		}
+	}
 	return bonus;
 	//return m_pPlayer->GetPlayerTraits()->GetYieldChangePerTradePartner(YIELD_GOLD) * m_pPlayer->GetTrade()->GetNumDifferentTradingPartners();
 	// NQMP GJS - Morocco UA Gateway To Africa now scales with era END
