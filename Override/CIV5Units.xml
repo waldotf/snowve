@@ -255290,6 +255290,37 @@ Fruitstrike
 		</Row>
 	</Trait_YieldChangesStrategicResources>
 
+	<Table name="Trait_YieldChangesPerImportedLuxury">
+		<Column name="TraitType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" />
+	</Table>
+
+	<Trait_YieldChangesPerImportedLuxury>
+		<Delete />
+
+		<Row>
+			<TraitType>TRAIT_VENEZ</TraitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+	</Trait_YieldChangesPerImportedLuxury>
+
+	<Table name="Trait_YieldChangesPerExportedLuxury">
+		<Column name="TraitType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" />
+	</Table>
+
+	<Trait_YieldChangesPerExportedLuxury>
+		<Delete />
+
+		<Row>
+			<TraitType>TRAIT_VENEZ</TraitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+	</Trait_YieldChangesPerExportedLuxury>	
 	<Table name="Trait_YieldModifiers">
 		<Column name="TraitType" type="text" />
 		<Column name="YieldType" type="text" />
