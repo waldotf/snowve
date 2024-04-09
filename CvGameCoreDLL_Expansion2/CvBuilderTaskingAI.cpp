@@ -1588,12 +1588,12 @@ void CvBuilderTaskingAI::AddImprovingPlotsDirectives(CvUnit* pUnit, CvPlot* pPlo
 		else if(pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
 		{
 			iWeight = GC.getBUILDER_TASKING_BASELINE_ADDS_CULTURE() * GC.getImprovementInfo(eImprovement)->GetYieldChange(YIELD_CULTURE);
-			int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
+			/* int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
 
 			if(iAdjacentCulture > 0)
 			{
 				iScore *= (1 + pPlot->ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement));
-			}
+			} */
 		}
 
 		iWeight = GetBuildCostWeight(iWeight, pPlot, eBuild);

@@ -18405,7 +18405,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_HELP"> 
 			<Text>
-				Adds a Moai (+1 [ICON_CULTURE] Culture) to the tile. Create a line of Moai along the coast for additional culture. Also provides +1 [ICON_GOLD] Gold after Flight is researched.
+				Adds a Moai (+1 [ICON_CULTURE] Culture) to the tile. Also provides +1 [ICON_GOLD] Gold after Flight is researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_REC"> 
@@ -41482,7 +41482,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP"> 
 			<Text>
-				Moai can only be built along rivers.  If built next to another Moai, it provides additional [ICON_CULTURE] Culture. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
+				Moai can only be built along rivers.  If built next to another Moai, it provides additional [ICON_CULTURE] Culture and [ICON_FOOD] Food. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT"> 

@@ -5462,10 +5462,10 @@ int CvCityCulture::GetCultureFromImprovements() const
 							CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
 							if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
 							{
-								int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
+								int iAdjacentCulture = pImprovement->GetAdjacentSameTypeYieldChange(YIELD_CULTURE);
 								if(iAdjacentCulture > 0)
 								{
-									iRtnValue += pLoopPlot->ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
+									iRtnValue += pLoopPlot->ComputeYieldFromAdjacentImprovement(*pImprovement, eImprovement, YIELD_CULTURE);
 								}
 							}
 						}

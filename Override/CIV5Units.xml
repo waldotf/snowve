@@ -168411,6 +168411,27 @@ Fruitstrike
 		</Row>
 	</Improvement_AdjacentCityYields>
 
+	<Table name="Improvement_AdjacentSameTypeYieldChanges">
+		<Column name="ImprovementType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table>
+	<Improvement_AdjacentSameTypeYieldChanges>
+		<Delete />
+
+		<Row>
+			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+
+		<Row>
+			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Improvement_AdjacentSameTypeYieldChanges>
+
 	<Table name="Improvement_AdjacentMountainYieldChanges">
 		<Column name="ImprovementType" type="text" />
 		<Column name="YieldType" type="text" />
@@ -172168,6 +172189,7 @@ Fruitstrike
 		<Column name="AdjacentLuxury" type="boolean" default="0" />
 		<Column name="AllowsWalkWater" type="boolean" default="0" />
 		<Column name="AllowsSailLand" type="boolean" default="0" />
+		<!-- cultureadjacentsametype: Deprecated, see Improvement_AdjacentSameTypeYieldChanges -->
 		<Column name="CultureAdjacentSameType" type="integer" default="0" />
 		<Column name="TilesPerGoody" type="integer" default="0" />
 		<Column name="GoodyRange" type="integer" default="0" />

@@ -68,7 +68,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_iCultureBombRadius(0),
 	m_iCultureBombRadiusNeutral(0),
 	m_iRequiresXAdjacentLand(-1),
-	m_iCultureAdjacentSameType(0),
+	// m_iCultureAdjacentSameType(0),
 	m_iTilesPerGoody(0),
 	m_iGoodyUniqueRange(0),
 	m_iFeatureGrowthProbability(0),
@@ -128,6 +128,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_piAdjacentCityYieldChange(NULL),
 	m_piAdjacentMountainYieldChange(NULL),
 	m_piFlavorValue(NULL),
+	m_piAdjacentSameTypeYieldChange(NULL),
 	m_pbTerrainMakesValid(NULL),
 	m_pbFeatureMakesValid(NULL),
 	m_pbImprovementMakesValid(NULL),
@@ -211,7 +212,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_iCultureBombRadius = kResults.GetInt("CultureBombRadius");
 	m_iCultureBombRadiusNeutral = kResults.GetInt("CultureBombRadiusNeutral");
 	m_iRequiresXAdjacentLand = kResults.GetInt("RequiresXAdjacentLand");
-	m_iCultureAdjacentSameType = kResults.GetInt("CultureAdjacentSameType");
+	//m_iCultureAdjacentSameType = kResults.GetInt("CultureAdjacentSameType");
 	m_bHillsMakesValid = kResults.GetBool("HillsMakesValid");
 	m_bWaterAdjacencyMakesValid = kResults.GetBool("WaterAdjacencyMakesValid");
 	m_bFreshWaterMakesValid = kResults.GetBool("FreshWaterMakesValid");
@@ -312,6 +313,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	kUtility.SetYields(m_piHillsYieldChange, "Improvement_HillsYields", "ImprovementType", szImprovementType);
 	kUtility.SetYields(m_piRiverSideYieldChange, "Improvement_RiverSideYields", "ImprovementType", szImprovementType);
 	kUtility.SetYields(m_piPrereqNatureYield, "Improvement_PrereqNatureYields", "ImprovementType", szImprovementType);
+	kUtility.SetYields(m_piAdjacentSameTypeYieldChange, "Improvement_AdjacentSameTypeYieldChanges", "ImprovementType", szImprovementType);
 
 	kUtility.SetFlavors(m_piFlavorValue, "Improvement_Flavors", "ImprovementType", szImprovementType);
 
@@ -555,10 +557,10 @@ int CvImprovementEntry::GetRequiresXAdjacentLand() const
 }
 
 /// Bonus culture if another Improvement of same type is adjacent
-int CvImprovementEntry::GetCultureAdjacentSameType() const
+/* int CvImprovementEntry::GetCultureAdjacentSameType() const
 {
 	return m_iCultureAdjacentSameType;
-}
+} */
 
 /// The number of tiles in an area needed for a goody hut to be placed by the map generator
 int CvImprovementEntry::GetTilesPerGoody() const
@@ -989,6 +991,18 @@ int CvImprovementEntry::GetAdjacentMountainYieldChange(int i) const
 int* CvImprovementEntry::GetAdjacentMountainYieldChangeArray()
 {
 	return m_piAdjacentMountainYieldChange;
+}
+
+int CvImprovementEntry::GetAdjacentSameTypeYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piAdjacentSameTypeYieldChange ? m_piAdjacentSameTypeYieldChange[i] : 0;
+}
+
+int* CvImprovementEntry::GetAdjacentSameTypeYieldChangeArray()
+{
+	return m_piAdjacentSameTypeYieldChange;
 }
 
 /// If this improvement requires a terrain type to be valid
