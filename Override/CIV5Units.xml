@@ -88,12 +88,12 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
@@ -142,12 +142,12 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>

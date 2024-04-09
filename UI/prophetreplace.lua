@@ -553,14 +553,10 @@ if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZAT
         local city = player:GetCityByID(cityID)
 		local currentBuildingClass = GameInfo.Buildings[buildingID].BuildingClass
 		local buildingClass = GameInfo.BuildingClasses[currentBuildingClass]
-		if (buildingClass.MaxGlobalInstances == 1) then
-		local goldBoost = 100 
-			player:ChangeGold(goldBoost)
-			city:ChangeWeLoveTheKingDayCounter(15)
-			if (player:IsHuman() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] and Game.GetActivePlayer() == playerID) then
-				local cityName = city:GetName()
-				Events.GameplayAlertMessage("The rich and famous have flocked to " .. cityName .. " following the unveiling of its latest wonder! Receive " .. goldBoost .. " [ICON_GOLD] Gold and the City enters a We Love the King Day!")
-			end
+		if (buildingClass.MaxPlayerInstances == 1 or buildingClass.MaxTeamInstances == 1) then
+			city:ChangeWeLoveTheKingDayCounter(6)
+			local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
+			city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
 		end
 	end
 end
