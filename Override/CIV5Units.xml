@@ -49102,12 +49102,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_FULL_DEGEN_TRAIT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>20</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FULL_DEGEN_TRAIT</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>10</Yield>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BYZANTIUM_TRAIT</BuildingType>
@@ -63048,36 +63048,15 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>96</ID>
-			<Type>BUILDING_BABYLON_DEGEN</Type>
-			<Description>TXT_KEY_BUILDING_DEGENCIA_DESC</Description>
-			<Civilopedia>TXT_KEY_CIV5_DEGENCIA_INFO</Civilopedia>
-			<Strategy>TXT_KEY_CIV5_DEGENCIA_TEXT</Strategy>
-			<Help>TXT_KEY_CIV5_DEGENCIA_TEXT</Help>
-			<GoldMaintenance>10</GoldMaintenance>
+			<Type>BUILDING_WALLS_OF_BABYLON</Type>
+			<Description>TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC</Description>
+			<Civilopedia>TXT_KEY_CIV5_BABYLON_WALLS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY</Strategy>
+			<Help>TXT_KEY_CIV5_BABYLON_WALLS_INFO</Help>
+			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
-			<Water>false</Water>
-			<River>false</River>
-			<FreshWater>false</FreshWater>
-			<Mountain>false</Mountain>
-			<NearbyMountainRequired>false</NearbyMountainRequired>
-			<Hill>false</Hill>
-			<Flat>false</Flat>
-			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
-			<BorderObstacle>false</BorderObstacle>
-			<PlayerBorderObstacle>false</PlayerBorderObstacle>
-			<Capital>false</Capital>
-			<GoldenAge>false</GoldenAge>
-			<MapCentering>false</MapCentering>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>false</NukeImmune>
-			<AllowsWaterRoutes>false</AllowsWaterRoutes>
-			<ExtraLuxuries>false</ExtraLuxuries>
-			<DiplomaticVoting>false</DiplomaticVoting>
-			<AffectSpiesNow>false</AffectSpiesNow>
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>65</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -63097,7 +63076,7 @@ Fruitstrike
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
+			<Experience>15</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>
 			<Airlift>false</Airlift>
@@ -63136,8 +63115,8 @@ Fruitstrike
 			<Espionage>false</Espionage>
 			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
 			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>0</Defense>
-			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<Defense>600</Defense>
+			<ExtraCityHitPoints>100</ExtraCityHitPoints>
 			<GlobalDefenseMod>0</GlobalDefenseMod>
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
@@ -63161,10 +63140,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_WALLS</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_WALLS_OF_BABYLON</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_CHEMISTRY</PrereqTech>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -95435,8 +95414,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BABYLON</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
-			<BuildingType>BUILDING_BABYLON_DEGEN</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<BuildingType>BUILDING_WALLS_OF_BABYLON</BuildingType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_SCOTLAND</CivilizationType>

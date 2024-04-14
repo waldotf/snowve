@@ -733,23 +733,24 @@ end
 local iCiv = GameInfoTypes["CIVILIZATION_BABYLON"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
-function BabyDegenBuildingKek(iPlayer)
-	local pPlayer = Players[iPlayer]
-	if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_BABYLON"] then
-		for pCity in pPlayer:Cities() do
-			local cityPopulation = pCity:GetPopulation()
-			if pCity:IsHasBuilding(GameInfoTypes.BUILDING_BABYLON_DEGEN) and cityPopulation <= 10 then
-					pCity:SetNumRealBuilding(GameInfoTypes.BUILDING_FULL_DEGEN_TRAIT, 1)
-			else
-				pCity:SetNumRealBuilding(GameInfoTypes.BUILDING_FULL_DEGEN_TRAIT, 0)
-			end
+
+function BabylonCityPopulationStarved(cityX, cityY, oldPopulation, newPopulation)
+	local plot = Map.GetPlot(cityX, cityY)
+	if plot:IsCity() then
+		local city = plot:GetPlotCity()
+
+		if (oldPopulation > newPopulation) then
+			print('city starved')
+			local numDegen = city:GetNumBuilding(GameInfoTypes["BUILDING_FULL_DEGEN_TRAIT"])
+			local degenToAdd = math.ceil(newPopulation / 4)
+			print(string.format('num degen: %d, degen to add: %d', numDegen, degenToAdd))
+			city:SetNumRealBuilding(GameInfoTypes["BUILDING_FULL_DEGEN_TRAIT"], numDegen + degenToAdd)
 		end
 	end
 end
 
 if bIsActive then
-	GameEvents.PlayerDoTurn.Add(BabyDegenBuildingKek)
-	GameEvents.CityConstructed.Add(BabyDegenBuildingKek)
+	GameEvents.SetPopulation.Add(BabylonCityPopulationStarved)
 end
 
 -- bolivia UA. Couldn't bother with the button UI, too much of a time sink ~EAP
