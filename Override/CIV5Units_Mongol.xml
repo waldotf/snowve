@@ -15714,13 +15714,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDCANAL"> 
 			<Text>
-				Grand Canal of Venice[COLOR_CULTURE_STORED]*[ENDCOLOR]
+				Tessitura
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDCANAL_HELP"> 
 			<Text>
-				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Gain 2 additional trade route slots and +25% [ICON_GOLD] Gold in the city in which it is built. Trade routes other players make to a city with the Grand Canal will generate an extra 4 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 2 [ICON_GOLD] Gold.
-			</Text>
+				Around the year 1500, this company employed about 6,000 looms in the city employing thousands of people and was a leader of european fashion.			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PORTO_INDIA"> 
 			<Text>
