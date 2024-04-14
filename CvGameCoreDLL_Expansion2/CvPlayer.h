@@ -520,6 +520,7 @@ public:
 	int GetFaithPerTurnFromMinorCivs() const;
 	int GetFaithPerTurnFromMinor(PlayerTypes eMinor) const;
 	int GetFaithPerTurnFromReligion() const;
+	int GetFaithPerTurnFromTraits() const;
 	int GetFaith() const;
 	void SetFaith(int iNewValue);
 	void ChangeFaith(int iChange);
@@ -1272,6 +1273,7 @@ public:
 #ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	int GetScienceFromGoldTimes100() const;
 #endif
+	int GetScienceFromTraitsTimes100() const;
 #ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	int GetMinorFriendshipGainBullyGoldSuccess() const;
 #endif

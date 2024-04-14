@@ -55,7 +55,6 @@ public:
 	int GetGoldMaintenance() const;
 	int GetCultureBombRadius() const;
 	int GetCultureBombRadiusNeutral() const;
-	int GetCultureAdjacentSameType() const;
 
 	int GetTilesPerGoody() const;
 	int GetGoodyUniqueRange() const;
@@ -140,6 +139,8 @@ public:
 	int* GetAdjacentCityYieldChangeArray();
 	int GetAdjacentMountainYieldChange(int i) const;
 	int* GetAdjacentMountainYieldChangeArray();
+	int GetAdjacentSameTypeYieldChange(int i) const;
+	int* GetAdjacentSameTypeYieldChangeArray();	
 
 	bool GetTerrainMakesValid(int i) const;
 	bool GetFeatureMakesValid(int i) const;
@@ -170,7 +171,6 @@ protected:
 	int m_iGoldMaintenance;
 	int m_iCultureBombRadius;
 	int m_iCultureBombRadiusNeutral;
-	int m_iCultureAdjacentSameType;
 
 	int m_iTilesPerGoody;
 	int m_iGoodyUniqueRange;
@@ -239,6 +239,7 @@ protected:
 	int* m_piAdjacentCityYieldChange;
 	int* m_piAdjacentMountainYieldChange;
 	int* m_piFlavorValue;
+	int* m_piAdjacentSameTypeYieldChange;
 
 	bool* m_pbTerrainMakesValid;
 	bool* m_pbFeatureMakesValid;

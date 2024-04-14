@@ -188,6 +188,8 @@ public:
 	int GetYieldChangeIncomingTradeRoute(int i) const;
 	int GetYieldModifier(int i) const;
 	int GetStrategicResourceQuantityModifier(int i) const;
+	int GetYieldChangePerImportedLuxury(int i) const;
+	int GetYieldChangePerExportedLuxury(int i) const;
 	int GetObsoleteTech() const;
 	int GetPrereqTech() const;
 	int GetResourceQuantityModifier(int i) const;
@@ -342,6 +344,8 @@ protected:
 	int* m_piResourceQuantityModifiers;
 	int* m_piMovesChangeUnitCombats;
 	int* m_piMaintenanceModifierUnitCombats;
+	int* m_paiYieldChangePerImportedLuxury;
+	int* m_paiYieldChangePerExportedLuxury;
 #ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
 	std::pair<int**, size_t> m_ppiImprovementYieldChanges;
 	std::pair<int**, size_t> m_ppiSpecialistYieldChanges;
@@ -863,6 +867,16 @@ public:
 	{
 		return m_iYieldChangeIncomingTradeRoute[(int)eYield];
 	};
+
+	int GetYieldChangePerImportedLuxury(YieldTypes eYield) const
+	{
+		return m_iYieldChangePerImportedLuxury[(int)eYield];
+	}
+
+	int GetYieldChangePerExportedLuxury(YieldTypes eYield) const
+	{
+		return m_iYieldChangePerExportedLuxury[(int)eYield];
+	}
 	int GetYieldRateModifier(YieldTypes eYield) const
 	{
 		return m_iYieldRateModifier[(int)eYield];
@@ -1072,6 +1086,8 @@ private:
 	int m_iYieldChangePerTradePartner[NUM_YIELD_TYPES];
 	int m_iYieldChangeIncomingTradeRoute[NUM_YIELD_TYPES];
 	int m_iYieldRateModifier[NUM_YIELD_TYPES];
+	int m_iYieldChangePerImportedLuxury[NUM_YIELD_TYPES];
+	int m_iYieldChangePerExportedLuxury[NUM_YIELD_TYPES];
 	int m_iStrategicResourceQuantityModifier[NUM_TERRAIN_TYPES];
 	std::vector<int> m_aiResourceQuantityModifier;
 	std::vector<bool> m_abNoTrain;

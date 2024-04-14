@@ -4814,19 +4814,19 @@ void CvPlot::changeUpgradeProgress(int iChange)
 }
 
 //	--------------------------------------------------------------------------------
-int CvPlot::ComputeCultureFromAdjacentImprovement(CvImprovementEntry& kImprovement, ImprovementTypes eValue) const
+int CvPlot::ComputeYieldFromAdjacentImprovement(CvImprovementEntry& kImprovement, ImprovementTypes eValue, YieldTypes eYield) const
 {
 	CvPlot* pAdjacentPlot;
 	int iRtnValue = 0;
 
-	if(kImprovement.GetCultureAdjacentSameType() > 0)
+	if(kImprovement.GetAdjacentSameTypeYieldChange(eYield) > 0)
 	{
 		for(int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 		{
 			pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
 			if(pAdjacentPlot && pAdjacentPlot->getImprovementType() == eValue)
 			{
-				iRtnValue += kImprovement.GetCultureAdjacentSameType();
+				iRtnValue += kImprovement.GetAdjacentSameTypeYieldChange(eYield);
 			}
 		}
 	}
@@ -6365,15 +6365,18 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 		{
 			CvImprovementEntry& oldImprovementEntry = *GC.getImprovementInfo(eOldImprovement);
 
-			// If this improvement can add culture to nearby improvements, update them as well
-			if(oldImprovementEntry.GetCultureAdjacentSameType() > 0)
+			// If this improvement can add yields to nearby improvements, update them as well
+			for(int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 			{
-				for(iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+				if(oldImprovementEntry.GetAdjacentSameTypeYieldChange((YieldTypes)iJ) > 0)
 				{
-					CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
-					if(pAdjacentPlot && pAdjacentPlot->getImprovementType() == eOldImprovement)
+					for(iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 					{
-						pAdjacentPlot->updateYield();
+						CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
+						if(pAdjacentPlot && pAdjacentPlot->getImprovementType() == eOldImprovement)
+						{
+							pAdjacentPlot->updateYield();
+						}
 					}
 				}
 			}
@@ -6476,14 +6479,17 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 			CvImprovementEntry& newImprovementEntry = *GC.getImprovementInfo(eNewValue);
 
 			// If this improvement can add culture to nearby improvements, update them as well
-			if(newImprovementEntry.GetCultureAdjacentSameType() > 0)
+			for(int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 			{
-				for(iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+				if(newImprovementEntry.GetAdjacentSameTypeYieldChange((YieldTypes)iJ) > 0)
 				{
-					CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
-					if(pAdjacentPlot && pAdjacentPlot->getImprovementType() == eNewValue)
+					for(iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 					{
-						pAdjacentPlot->updateYield();
+						CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
+						if(pAdjacentPlot && pAdjacentPlot->getImprovementType() == eNewValue)
+						{
+							pAdjacentPlot->updateYield();
+						}
 					}
 				}
 			}
@@ -7906,7 +7912,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		iYield += iCultureBoost;
 		if(eYield == YIELD_CULTURE)
 		{
-			CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
+			/* CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
 			if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
 			{
 				int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
@@ -7914,15 +7920,19 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 				{
 					iYield += ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
 				}
-			}
+			} */
 			if(getOwner() != NO_PLAYER)
 			{
 				iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_EXTRA_CULTURE_FROM_IMPROVEMENTS);
 				iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetImprovementCultureChange(eImprovement);
 			}
 		}
-
 		
+		CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
+		if(pImprovement && pImprovement->GetAdjacentSameTypeYieldChange(eYield) > 0)
+		{
+			iYield += ComputeYieldFromAdjacentImprovement(*pImprovement, eImprovement, eYield);
+		}
 	}
 
 	if(eRoute != NO_ROUTE && !IsRoutePillaged())
@@ -10831,7 +10841,7 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 
 		if (eYield == YIELD_CULTURE && getOwner() != NO_PLAYER)
 		{
-			CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
+			/* CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
 			if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
 			{
 				int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
@@ -10839,10 +10849,16 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 				{
 					iYield += ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
 				}
-			}
+			} */
 
 			iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_EXTRA_CULTURE_FROM_IMPROVEMENTS);
 			iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetImprovementCultureChange(eImprovement);
+		}
+
+		CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
+		if(pImprovement && pImprovement->GetAdjacentSameTypeYieldChange(eYield) > 0)
+		{
+			iYield += ComputeYieldFromAdjacentImprovement(*pImprovement, eImprovement, eYield);
 		}
 	}
 

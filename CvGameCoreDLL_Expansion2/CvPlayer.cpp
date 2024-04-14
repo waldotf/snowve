@@ -10774,6 +10774,19 @@ int CvPlayer::GetJONSCulturePerTurnFromTraits() const
 		bonus += GetPlayerTraits()->GetTradePartnerYieldFlatBonusPerEra() * GetCurrentEra();
 		bonus *= GetTrade()->GetNumDifferentTradingPartners();
 	}
+
+	// Ashwin: add yields for luxuries exported
+	for (int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		ResourceTypes eResourceLoop = (ResourceTypes) iResourceLoop;
+		CvResourceInfo* pInfo = GC.getResourceInfo(eResourceLoop);
+		// Is it a luxury?
+		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
+		{
+			bonus += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_CULTURE) * getResourceImport(eResourceLoop);
+			bonus += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_CULTURE) * getResourceExport(eResourceLoop);
+		}
+	}
 	return bonus;
 	//return GetPlayerTraits()->GetYieldChangePerTradePartner(YIELD_CULTURE) * GetTrade()->GetNumDifferentTradingPartners();
 	// NQMP GJS - Morocco UA Gateway To Africa now scales with era END
@@ -12026,6 +12039,9 @@ int CvPlayer::GetTotalFaithPerTurn() const
 	// Faith per turn from Religion (Founder beliefs)
 	iFaithPerTurn += GetFaithPerTurnFromReligion();
 
+	// Faith per turn from Traits
+	iFaithPerTurn += GetFaithPerTurnFromTraits();
+
 	return iFaithPerTurn;
 }
 
@@ -12146,6 +12162,25 @@ int CvPlayer::GetFaithPerTurnFromReligion() const
 		}
 	}
 
+	return iFaithPerTurn;
+}
+
+// --------------------------------------------------------------------------------
+
+int CvPlayer::GetFaithPerTurnFromTraits() const
+{
+	int iFaithPerTurn = 0;
+	for (int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		ResourceTypes eResourceLoop = (ResourceTypes) iResourceLoop;
+		CvResourceInfo* pInfo = GC.getResourceInfo(eResourceLoop);
+		// Is it a luxury?
+		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
+		{
+			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_FAITH) * getResourceImport(eResourceLoop);
+			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_FAITH) * getResourceExport(eResourceLoop);
+		}
+	}
 	return iFaithPerTurn;
 }
 
@@ -19337,6 +19372,9 @@ int CvPlayer::GetScienceTimes100() const
 	// Research Agreement bonuses
 	iValue += GetScienceFromResearchAgreementsTimes100();
 
+	// science from traits
+	iValue += GetScienceFromTraitsTimes100();
+
 	// If we have a negative Treasury + GPT then it gets removed from Science
 	iValue += GetScienceFromBudgetDeficitTimes100();
 
@@ -19509,6 +19547,24 @@ int CvPlayer::GetScienceFromGoldTimes100() const
 	return iScience;
 }
 #endif
+
+int CvPlayer::GetScienceFromTraitsTimes100() const
+{
+	int iScience = 0;
+	// Ashwin: add science per import/export
+	for (int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		ResourceTypes eResourceLoop = (ResourceTypes) iResourceLoop;
+		CvResourceInfo* pInfo = GC.getResourceInfo(eResourceLoop);
+		// Is it a luxury?
+		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
+		{
+			iScience += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_SCIENCE) * getResourceImport(eResourceLoop);
+			iScience += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_SCIENCE) * getResourceExport(eResourceLoop);
+		}
+	}
+	return iScience;
+}
 
 #ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 // Influence gain from tributing gold (instead of losing influence)

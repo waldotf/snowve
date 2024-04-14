@@ -88,12 +88,12 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
@@ -142,12 +142,12 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_BURJ</BuildingType>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>
@@ -39934,12 +39934,6 @@ Fruitstrike
 			<BuildingType>BUILDING_VILNIUS</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 		</Row>
-		<!--
-		<Row> 
-			<BuildingType>BUILDING_GRANDCANAL</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
-		</Row>
-		-->
 		<Row>
 			<BuildingType>BUILDING_TIMMYS</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
@@ -44397,13 +44391,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
-		<!--
-		<Row> 
-			<BuildingType>BUILDING_GRANDCANAL</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
-			<NumBuildingNeeded>-1</NumBuildingNeeded> 
-		</Row>
-		-->
 		<Row>
 			<BuildingType>BUILDING_STPETERS</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
@@ -46340,6 +46327,30 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>	
+		<Row>
 			<BuildingType>BUILDING_CENSER</BuildingType>
 			<ResourceType>RESOURCE_INCENSE</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -48060,6 +48071,11 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>		
+		<Row>
 			<BuildingType>BUILDING_GEMCUTTER</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
@@ -48691,11 +48707,6 @@ Fruitstrike
 			<Yield>8</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>4</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_MEADHALLL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
@@ -49102,12 +49113,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_FULL_DEGEN_TRAIT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>20</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FULL_DEGEN_TRAIT</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>10</Yield>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BYZANTIUM_TRAIT</BuildingType>
@@ -49745,7 +49756,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>25</Yield>
+			<Yield>10</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CONVICT_PENITENTIARY</BuildingType>
@@ -63048,36 +63059,15 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>96</ID>
-			<Type>BUILDING_BABYLON_DEGEN</Type>
-			<Description>TXT_KEY_BUILDING_DEGENCIA_DESC</Description>
-			<Civilopedia>TXT_KEY_CIV5_DEGENCIA_INFO</Civilopedia>
-			<Strategy>TXT_KEY_CIV5_DEGENCIA_TEXT</Strategy>
-			<Help>TXT_KEY_CIV5_DEGENCIA_TEXT</Help>
-			<GoldMaintenance>10</GoldMaintenance>
+			<Type>BUILDING_WALLS_OF_BABYLON</Type>
+			<Description>TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC</Description>
+			<Civilopedia>TXT_KEY_CIV5_BABYLON_WALLS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY</Strategy>
+			<Help>TXT_KEY_CIV5_BABYLON_WALLS_INFO</Help>
+			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
-			<Water>false</Water>
-			<River>false</River>
-			<FreshWater>false</FreshWater>
-			<Mountain>false</Mountain>
-			<NearbyMountainRequired>false</NearbyMountainRequired>
-			<Hill>false</Hill>
-			<Flat>false</Flat>
-			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
-			<BorderObstacle>false</BorderObstacle>
-			<PlayerBorderObstacle>false</PlayerBorderObstacle>
-			<Capital>false</Capital>
-			<GoldenAge>false</GoldenAge>
-			<MapCentering>false</MapCentering>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>false</NukeImmune>
-			<AllowsWaterRoutes>false</AllowsWaterRoutes>
-			<ExtraLuxuries>false</ExtraLuxuries>
-			<DiplomaticVoting>false</DiplomaticVoting>
-			<AffectSpiesNow>false</AffectSpiesNow>
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>65</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -63097,7 +63087,7 @@ Fruitstrike
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
+			<Experience>15</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>
 			<Airlift>false</Airlift>
@@ -63136,8 +63126,8 @@ Fruitstrike
 			<Espionage>false</Espionage>
 			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
 			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>0</Defense>
-			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<Defense>600</Defense>
+			<ExtraCityHitPoints>100</ExtraCityHitPoints>
 			<GlobalDefenseMod>0</GlobalDefenseMod>
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
@@ -63161,10 +63151,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_WALLS</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_WALLS_OF_BABYLON</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_CHEMISTRY</PrereqTech>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -74544,9 +74534,9 @@ Fruitstrike
 			<ID>201</ID>
 			<Type>BUILDING_GRANDCANAL</Type>
 			<Description>TXT_KEY_BUILDING_GRANDCANAL</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_EAST_INDIA_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_EAST_INDIA_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_GRANDCANAL_HELP</Help>
+			<Civilopedia>TXT_KEY_BUILDING_GRANDCANAL_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TEXTILE_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_TEXTILE_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
@@ -74571,13 +74561,13 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>125</Cost>
+			<Cost>75</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -74642,9 +74632,9 @@ Fruitstrike
 			<ExtraSpies>0</ExtraSpies>
 			<SpyRankChange>0</SpyRankChange>
 			<InstantSpyRankChange>0</InstantSpyRankChange>
-			<TradeRouteRecipientBonus>8</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>4</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>2</NumTradeRouteBonus>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
@@ -74655,7 +74645,7 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_TEXTILE</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_TREASURY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<PrereqTech>TECH_CURRENCY</PrereqTech>
@@ -95435,8 +95425,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BABYLON</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
-			<BuildingType>BUILDING_BABYLON_DEGEN</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<BuildingType>BUILDING_WALLS_OF_BABYLON</BuildingType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_SCOTLAND</CivilizationType>
@@ -95573,7 +95563,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_VENEZ</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
 			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
 		</Row>
 		<Row>
@@ -117643,11 +117633,6 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_VENICE</CivilizationType>
 			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
 			<UnitType>UNIT_VENETIAN_MERCHANT</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_VENICE</CivilizationType>
-			<UnitClassType>UNITCLASS_GALLEASS</UnitClassType>
-			<UnitType>UNIT_VENETIAN_GALLEASS</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ZULU</CivilizationType>
@@ -168411,6 +168396,21 @@ Fruitstrike
 		</Row>
 	</Improvement_AdjacentCityYields>
 
+	<Table name="Improvement_AdjacentSameTypeYieldChanges">
+		<Column name="ImprovementType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table>
+	<Improvement_AdjacentSameTypeYieldChanges>
+		<Delete />
+
+		<Row>
+			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Improvement_AdjacentSameTypeYieldChanges>
+
 	<Table name="Improvement_AdjacentMountainYieldChanges">
 		<Column name="ImprovementType" type="text" />
 		<Column name="YieldType" type="text" />
@@ -170969,6 +170969,12 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
+			<TechType>TECH_CIVIL_SERVICE</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<ImprovementType>IMPROVEMENT_POLDER</ImprovementType>
 			<TechType>TECH_ECONOMICS</TechType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -171942,7 +171948,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -172168,6 +172174,7 @@ Fruitstrike
 		<Column name="AdjacentLuxury" type="boolean" default="0" />
 		<Column name="AllowsWalkWater" type="boolean" default="0" />
 		<Column name="AllowsSailLand" type="boolean" default="0" />
+		<!-- cultureadjacentsametype: Deprecated, see Improvement_AdjacentSameTypeYieldChanges -->
 		<Column name="CultureAdjacentSameType" type="integer" default="0" />
 		<Column name="TilesPerGoody" type="integer" default="0" />
 		<Column name="GoodyRange" type="integer" default="0" />
@@ -255290,6 +255297,37 @@ Fruitstrike
 		</Row>
 	</Trait_YieldChangesStrategicResources>
 
+	<Table name="Trait_YieldChangesPerImportedLuxury">
+		<Column name="TraitType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" />
+	</Table>
+
+	<Trait_YieldChangesPerImportedLuxury>
+		<Delete />
+
+		<Row>
+			<TraitType>TRAIT_VENEZ</TraitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+	</Trait_YieldChangesPerImportedLuxury>
+
+	<Table name="Trait_YieldChangesPerExportedLuxury">
+		<Column name="TraitType" type="text" />
+		<Column name="YieldType" type="text" />
+		<Column name="Yield" type="integer" />
+	</Table>
+
+	<Trait_YieldChangesPerExportedLuxury>
+		<Delete />
+
+		<Row>
+			<TraitType>TRAIT_VENEZ</TraitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+	</Trait_YieldChangesPerExportedLuxury>	
 	<Table name="Trait_YieldModifiers">
 		<Column name="TraitType" type="text" />
 		<Column name="YieldType" type="text" />

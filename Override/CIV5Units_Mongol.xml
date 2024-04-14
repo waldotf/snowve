@@ -1389,10 +1389,10 @@
 			<Text>Burj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_HELP">
-			<Text>Cheaper unique Opera replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Cheaper unique Opera replacement for the U.A.E. Every non-Citadel Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_STRATEGY">
-			<Text>Cheaper unique Opera replacement for the U.A.E. Every Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Cheaper unique Opera replacement for the U.A.E. Every non-Citadel Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_PEDIA">
 			<Text>The glimmering towers of the Abu Dhabi and Dubai skylines have come to define the nation and its otherwordly extravegance. Starting in the late 20th century, as wealth flooded into the UAE from the increasing value of oil, businesses flocked to the fledgling nation. Nonexistent tax rates, a cooperative government and a fantastic climate turned the barren desert into a haven for the rich and famous and within mere decades some of the most incredible feats of modern engineering began to spring up across the nation. [NEWLINE] [NEWLINE] Some of the most famous towers are the mega-skyscrapers of Dubai, the nations most populous and important city. The Burj Al-Arab, an enormous mega-hotel in the cities prestigious coastal Jumeirah district, boasts an alleged 7 star rating, invidiual rooms spanning nearly 800 square metres, an underwater restaurant and prices of up to 24,000 USD per night! The Burj-Khalifa, constructed in 2010 after six years of construction and costing over 1.5 billion USD (Which is roughly the entire annual GDP of Belize) is the worlds tallest building at over 800m (nearly 3000ft) tall. That's taller than 18 Statue of Liberties! Besides its size, the tower also boasts a 200 million dollar fountain which hosts shows every 30 minutes, in which water is projected 150m into the air (Roughly the height of the Great Pyramid of Giza.) The megacities boast dozens of these megaskyscrapers, from a replica giant big ben to a rotating hotel, each more opulent than the last. All this in one of the the driest most inhospitable places in the world.</Text>
@@ -1423,7 +1423,7 @@
 			<Text>Yallah Habibi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_YALLAH_HABIBI">
-			<Text>Upon completing a World Wonder, receive 100 [ICON_GOLD] Gold and start a We Love The King Day in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
+			<Text>Upon completing a World Wonder, start a We Love The King Day and get +3 [ICON_CULTURE] Culture in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
 		</Row>
 		<!--Spy Names-->
 		<Row Tag="TXT_KEY_SPY_NAME_UAE_0">
@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.7[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.8[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15714,13 +15714,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDCANAL"> 
 			<Text>
-				Grand Canal of Venice[COLOR_CULTURE_STORED]*[ENDCOLOR]
+				Tessitura
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDCANAL_HELP"> 
 			<Text>
-				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Gain 2 additional trade route slots and +25% [ICON_GOLD] Gold in the city in which it is built. Trade routes other players make to a city with the Grand Canal will generate an extra 4 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 2 [ICON_GOLD] Gold.
-			</Text>
+				Around the year 1500, this company employed about 6,000 looms in the city employing thousands of people and was a leader of european fashion.			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PORTO_INDIA"> 
 			<Text>
@@ -17943,7 +17942,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC"> 
 			<Text>
-				Degencia
+				Walls of Babylon
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_STRATEGY"> 
@@ -18405,7 +18404,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_HELP"> 
 			<Text>
-				Adds a Moai (+1 [ICON_CULTURE] Culture) to the tile. Create a line of Moai along the coast for additional culture. Also provides +1 [ICON_GOLD] Gold after Flight is researched.
+				Adds a Moai (+1 [ICON_CULTURE] Culture) to the tile. Also provides +1 [ICON_GOLD] Gold after Flight is researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_REC"> 
@@ -37165,37 +37164,22 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_HEADING"> 
 			<Text>
-				The Degencia
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DEGENCIA_DESC"> 
-			<Text>
-				The Degencia
+				Walls of Babylon
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_INFO"> 
 			<Text>
-				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
+				The Walls of Babylon increase the damage output of all the city's ranged attacks and increase the city's defense. It also provides +15 experience to units trained in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY"> 
 			<Text>
-				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
+				The Walls of Babylon are a Babylonian Unique Building, replacing the standard city Walls. The Walls of Babylon increases a city's Defense Strength by 6 and Hit Points by 100 (both significantly more than standard Walls).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_TEXT"> 
 			<Text>
 				The degencia attempts to bring the skirmish experience to wve.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_DEGENCIA_INFO"> 
-			<Text>
-				The degencia attempts to bring the glory of skirmish experience to wve.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_DEGENCIA_TEXT"> 
-			<Text>
-				The Degencia is a unique military academy which provides massive production and science boosts for cities no more than 10 population. The degencia provides 30 exp (vs 15xp) to trained units and also costs 4 happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BARBARIANS_HEADING"> 
@@ -41482,7 +41466,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP"> 
 			<Text>
-				Moai can only be built along rivers.  If built next to another Moai, it provides additional [ICON_CULTURE] Culture. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
+				Moai can only be built along rivers. Provides +1 [ICON_FOOD], and +1 [ICON_FOOD] at Civil Service. If built next to another Moai, it provides additional [ICON_CULTURE] Culture. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT"> 
@@ -66326,7 +66310,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.7[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.8[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100981,7 +100965,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.7[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.8[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -134168,7 +134152,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS"> 
 			<Text>
-				Receive free [ICON_GREAT_PEOPLE] Great Patron when you discover Philosophy. Earn Great Scientists 25% faster.
+				Earn Great Scientists 25% faster. Cities which starve receive a permanant bonus to [ICON_PRODUCTION] production and [ICON_CULTURE] culture; each yield will be one fourth of the new population (rounded up).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS_SHORT"> 
@@ -134693,7 +134677,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ"> 
 			<Text>
-				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital.
+				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital. Gain +4 [ICON_GOLD] Gold for each exported Luxury Resource, and +2 [ICON_CULTURE] Culture for each imported Luxury Resource.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ_SHORT"> 

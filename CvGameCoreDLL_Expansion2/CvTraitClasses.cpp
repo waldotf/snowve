@@ -141,6 +141,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiYieldModifier(NULL),
 	m_piStrategicResourceQuantityModifier(NULL),
 	m_piResourceQuantityModifiers(NULL),
+	m_paiYieldChangePerImportedLuxury(NULL),
+	m_paiYieldChangePerExportedLuxury(NULL),
 #ifdef AUI_WARNING_FIXES
 	m_piMovesChangeUnitCombats(NULL),
 	m_piMaintenanceModifierUnitCombats(NULL),
@@ -899,6 +901,22 @@ int CvTraitEntry::GetResourceQuantityModifier(int i) const
 	return m_piResourceQuantityModifiers ? m_piResourceQuantityModifiers[i] : -1;
 }
 
+/// Accessor:: Yields from imported luxuries
+int CvTraitEntry::GetYieldChangePerImportedLuxury(int i) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of b ounds");
+	return m_paiYieldChangePerImportedLuxury ? m_paiYieldChangePerImportedLuxury[i] : -1;
+}
+
+/// Accessor:: Yields from exported luxuries
+int CvTraitEntry::GetYieldChangePerExportedLuxury(int i) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of b ounds");
+	return m_paiYieldChangePerExportedLuxury ? m_paiYieldChangePerExportedLuxury[i] : -1;
+}
+
 /// Accessor:: Extra yield from an improvement
 int CvTraitEntry::GetImprovementYieldChanges(ImprovementTypes eIndex1, YieldTypes eIndex2) const
 {
@@ -1228,6 +1246,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeIncomingTradeRoute, "Trait_YieldChangesIncomingTradeRoute", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldModifier, "Trait_YieldModifiers", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiYieldChangePerImportedLuxury, "Trait_YieldChangesPerImportedLuxury", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiYieldChangePerExportedLuxury, "Trait_YieldChangesPerExportedLuxury", "TraitType", szTraitType);
 
 	const int iNumTerrains = GC.getNumTerrainInfos();
 
@@ -1789,6 +1809,8 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
 				m_iYieldChangeIncomingTradeRoute[iYield] = trait->GetYieldChangeIncomingTradeRoute(iYield);
 				m_iYieldRateModifier[iYield] = trait->GetYieldModifier(iYield);
+				m_iYieldChangePerImportedLuxury[iYield] = trait->GetYieldChangePerImportedLuxury(iYield);
+				m_iYieldChangePerExportedLuxury[iYield] = trait->GetYieldChangePerExportedLuxury(iYield);
 
 #ifdef AUI_WARNING_FIXES
 				for (uint iFeatureLoop = 0; iFeatureLoop < GC.getNumFeatureInfos(); iFeatureLoop++)
@@ -2061,6 +2083,8 @@ void CvPlayerTraits::Reset()
 		m_iYieldChangePerTradePartner[iYield] = 0;
 		m_iYieldChangeIncomingTradeRoute[iYield] = 0;
 		m_iYieldRateModifier[iYield] = 0;
+		m_iYieldChangePerImportedLuxury[iYield] = 0;
+		m_iYieldChangePerExportedLuxury[iYield] = 0;
 
 #ifdef AUI_WARNING_FIXES
 		for (uint iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); iImprovement++)
@@ -3310,6 +3334,12 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 
 		ArrayWrapper<int> kYieldChangeIncomingTradeRouteWrapper(NUM_YIELD_TYPES, m_iYieldChangeIncomingTradeRoute);
 		kStream >> kYieldChangeIncomingTradeRouteWrapper;
+
+		ArrayWrapper<int> kYieldChangePerImportedLuxuryWrapper(NUM_YIELD_TYPES, m_iYieldChangePerImportedLuxury);
+		kStream >> kYieldChangePerImportedLuxuryWrapper;
+
+		ArrayWrapper<int> kYieldChangePerExportedLuxuryWrapper(NUM_YIELD_TYPES, m_iYieldChangePerExportedLuxury);
+		kStream >> kYieldChangePerExportedLuxuryWrapper;		
 	}
 	else
 	{
@@ -3317,6 +3347,8 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		{
 			m_iYieldChangePerTradePartner[iYield] = 0;
 			m_iYieldChangeIncomingTradeRoute[iYield] = 0;
+			m_iYieldChangePerImportedLuxury[iYield] = 0;
+			m_iYieldChangePerExportedLuxury[iYield] = 0;
 		}
 	}
 
@@ -3534,6 +3566,8 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeNaturalWonder);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangePerTradePartner);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeIncomingTradeRoute);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangePerImportedLuxury);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangePerExportedLuxury);
 	
 	CvInfosSerializationHelper::WriteHashedDataArray<TerrainTypes>(kStream, &m_iStrategicResourceQuantityModifier[0], GC.getNumTerrainInfos());
 	CvInfosSerializationHelper::WriteHashedDataArray<ResourceTypes>(kStream, m_aiResourceQuantityModifier);
