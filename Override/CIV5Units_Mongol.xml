@@ -14087,7 +14087,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS"> 
 			<Text>
-				Use 100 [ICON_PEACE] Faith to purchase Cathedrals (+1 [ICON_PEACE] Faith, +4 [ICON_CULTURE] Culture)
+				Use 100 [ICON_PEACE] Faith to purchase Cathedrals (+4 [ICON_PEACE] Faith, +4 [ICON_CULTURE] Culture)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS_SHORT"> 
@@ -14512,7 +14512,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TROUBADOURS"> 
 			<Text>
-				+3 [ICON_PEACE] Faith for every [ICON_INTERNATIONAL_TRADE] Trade Route sent to Foreign Cities. +1 [ICON_INTERNATIONAL_TRADE] Trade Route
+				+3 [ICON_PEACE] Faith for every [ICON_INTERNATIONAL_TRADE] Trade Route sent to Foreign Cities. +50 Pressure to your Cities and Friendly CS. +1 [ICON_INTERNATIONAL_TRADE] Trade Route
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TROUBADOURS_SHORT"> 
@@ -14682,7 +14682,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LOVE"> 
 			<Text>
-				+1 Happiness and +1 Food and 25% faster border growth in cities with 1 or more [ICON_CITIZEN] Population
+				+1 Happiness and +1 Food and 25% faster border growth in cities with 2 or more [ICON_CITIZEN] Population
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LOVE_SHORT"> 
@@ -14762,12 +14762,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS"> 
 			<Text>
-				+20% [ICON_PRODUCTION] Production towards Ancient, Classical, and Medieval Wonders
+				+2 Culture from Libraries +2 Science from Amphitheaters
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS_SHORT"> 
 			<Text>
-				Altars of Worship
+				Anthropology
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES"> 
@@ -14847,7 +14847,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ORAL_TRADITION"> 
 			<Text>
-				+1 Food from Plantations
+				+1 Food from Plantations, +1 Faith from Banana
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ORAL_TRADITION_NWS"> 
@@ -14892,7 +14892,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PEACE_GARDENZ"> 
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness from Gardens, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Water Mills
+				+1 [ICON_HAPPINESS_1] Happiness from Gardens, +2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Gardens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PEACE_GARDENZ_SHORT"> 
@@ -14977,7 +14977,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_FART"> 
 			<Text>
-				+5 [ICON_CULTURE] Culture and +10 [ICON_TOURISM] Tourism from Hermitage
+				+30 [ICON_CULTURE] Culture from Hermitage
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_FART_SHORT"> 
@@ -15067,7 +15067,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Rubber and Hardwood
+				Buildings, National Wonders and Wonders lose their default values for Faith and gain that value as Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS_SHORT"> 
@@ -15087,7 +15087,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_SHORT"> 
 			<Text>
-				Sacred Path
+				Corrupt Papacy
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_SITES"> 
@@ -15102,7 +15102,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_WATERS"> 
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness in cities on rivers. +2 [ICON_PEACE] Faith and +1 [ICON_FOOD] Food from Gardens
+				+1 [ICON_HAPPINESS_1] Happiness in cities on rivers. +1 Happiness from Huey Teocalli. +2 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food from Watermills
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_WATERS_NWS"> 
@@ -15247,12 +15247,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
 			<Text>
-				+1 [ICON_GOLD] Gold for every 4 followers of this religion
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Marshes, Snow and Ice.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE_SHORT"> 
 			<Text>
-				Tithe
+				Hidden Treasures
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TOTEMISM"> 
@@ -15362,7 +15362,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture for every 7 followers of this religion.
+				+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every 6 followers of this religion. +1 [ICON_GOLD] Gold per City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH_SHORT"> 
@@ -16191,6 +16191,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_LAKE_WONDER"> 
 			<Text>
 				Huey Teocalli
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_ROSETTA"> 
+			<Text>
+				Rosetta Stone
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CIRCUS"> 
@@ -113275,7 +113280,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COVERT_ACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Covert Action[ENDCOLOR][NEWLINE]Chance of rigging election in City-States and influence change from doing so doubled. Gain 1 additional Spy.
+				[COLOR_POSITIVE_TEXT]Covert Action[ENDCOLOR][NEWLINE] Does nothing
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COVERT_ACTION_TEXT"> 
@@ -113415,7 +113420,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_AGENTS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Double Agents[ENDCOLOR][NEWLINE]Spies twice as likely to capture enemy spies attempting to steal a technology.
+				[COLOR_POSITIVE_TEXT]Double Agents[ENDCOLOR][NEWLINE] Does nothing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_AGENTS_TEXT"> 
@@ -113765,7 +113770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Industrial Espionage[ENDCOLOR][NEWLINE]Spies steal technologies at twice the normal rate.
+				[COLOR_POSITIVE_TEXT]Industrial Espionage[ENDCOLOR][NEWLINE]Does nothing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE_TEXT"> 
@@ -114031,7 +114036,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills and 50% more Experience from Combat.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn 100% [ICON_GOLD] Gold, [ICON_CULTURE] Culture and 200% [ICON_RESEARCH] Science from Kills and 50% more Experience from Combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
