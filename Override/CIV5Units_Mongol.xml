@@ -133867,7 +133867,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CULTURE_FROM_KILLS"> 
 			<Text>
-				Gains [ICON_CULTURE] Culture for the empire from each enemy unit killed.
+				Gains [ICON_CULTURE] Culture for the empire from each enemy unit killed. Whenever a unit is trained in a city, the borders of the city will grow. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CULTURE_FROM_KILLS_SHORT"> 
