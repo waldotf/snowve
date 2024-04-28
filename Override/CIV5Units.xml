@@ -39912,11 +39912,12 @@ Fruitstrike
 			<BuildingType>BUILDING_BASIL</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+		<!--
+		<Row> 
+			<BuildingType>BUILDING_VOKHI</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 		</Row>
-
+-->
 		<Row>
 			<BuildingType>BUILDING_FALU_GRUVA</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
@@ -41247,37 +41248,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_SRI_PADA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_MT_SINAI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
 			<FeatureType>FEATURE_ULURU</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
@@ -48632,11 +48602,6 @@ Fruitstrike
 			<Yield>4</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_LIONS_GATE</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
@@ -49740,7 +49705,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
@@ -70902,7 +70867,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>100</Cost>
+			<Cost>85</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -70986,7 +70951,7 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_LIBRARY</BuildingClass>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
@@ -95525,7 +95490,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_SUMER</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
 		</Row>
 		<Row>

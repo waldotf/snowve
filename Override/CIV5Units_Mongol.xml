@@ -18070,7 +18070,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ZIGGURAT_STRATEGY"> 
 			<Text>
-				The Ziggurat is the Sumerian unique building, replacing the Temple. The Ziggurat increases the Culture of a city, speeding the growth of its borders and the civilization's acquisition of Social Policies. The Ziggurat also provides a Science bonus to the city.
+				The Ziggurat is the Sumerian unique building, replacing the Library. The Ziggurat increases the Production of a city by 5% but is more expensive. The Ziggurat also provides a Science bonus to the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_ACADEMY"> 

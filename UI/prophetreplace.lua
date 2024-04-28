@@ -2630,6 +2630,20 @@ if bIsActive then
 GameEvents.PlayerAdoptPolicy.Add(Italy_OnPolicyAdopted);
 end
 
+function OnCityTrained(playerID, cityID, unitID, isGold, isFaithOrCulture)
+	print('City Trained')
+	local player = Players[playerID]
+	local city = player:GetCityByID(cityID)
+	if city then
+			-- Add culture to the city to cause a border expansion
+			local cultureNeeded = city:GetJONSCultureThreshold() - city:GetJONSCultureStored()
+			if cultureNeeded > 0 then
+					city:ChangeJONSCultureStored(cultureNeeded)
+			end
+	end
+end
+GameEvents.CityTrained.Add(OnCityTrained)
+
 function Italy_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
