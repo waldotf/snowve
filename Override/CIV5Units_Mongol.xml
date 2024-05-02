@@ -142027,7 +142027,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR">
 			<Text>
-				+5 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
+				+4 [ICON_FOOD] food from Palace, +5 [ICON_PRODUCTION] Production from the Ironworks, +5 [ICON_CULTURE] Culture from the National Epic, +5 [ICON_RESEARCH] Science from the National College, +5 [ICON_PEACE] Faith from the Grand Temple, +5 [ICON_GOLD] Gold from East India Company
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ALAMR_SHORT">
