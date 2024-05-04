@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.9[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -17926,7 +17926,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI_HELP"> 
 			<Text>
-				In addition to the regular effects of an Armory, this building provides +1 [ICON_CULTURE] Culture from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
+				In addition to the regular effects of an Workshop, this building provides 15 Experience to all units, and +1 [ICON_CULTURE] Culture from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS"> 
@@ -18070,7 +18070,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ZIGGURAT_STRATEGY"> 
 			<Text>
-				The Ziggurat is the Sumerian unique building, replacing the Temple. The Ziggurat increases the Culture of a city, speeding the growth of its borders and the civilization's acquisition of Social Policies. The Ziggurat also provides a Science bonus to the city.
+				The Ziggurat is the Sumerian unique building, replacing the Library. The Ziggurat increases the Production of a city by 5% but is more expensive. The Ziggurat also provides a Science bonus to the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_ACADEMY"> 
@@ -66310,7 +66310,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.9[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100965,7 +100965,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.0.9[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -133867,7 +133867,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CULTURE_FROM_KILLS"> 
 			<Text>
-				Gains [ICON_CULTURE] Culture for the empire from each enemy unit killed.
+				Gains [ICON_CULTURE] Culture for the empire from each enemy unit killed. Whenever a unit is trained in a city, the borders of the city will grow. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CULTURE_FROM_KILLS_SHORT"> 
@@ -140991,7 +140991,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_SISTINE_CHAPEL_HELP"> 
 			<Text>
-				+25% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
+				+20% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUEOFLIBERTY_DESC"> 
@@ -141011,7 +141011,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_OF_LIBERTY_HELP"> 
 			<Text>
-				Requires Freedom. +5 [ICON_HAPPINESS_1] and +5 [ICON_CITIZEN] population in the city in was built. +2 [ICON_PRODUCTION] from Specialists worked in this city..
+				Requires Freedom. +5 [ICON_HAPPINESS_1] and +5 [ICON_CITIZEN] population in the city in was built. +2 [ICON_PRODUCTION] from Specialists worked in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_DESC"> 
