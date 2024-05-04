@@ -142086,7 +142086,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- Followers -->
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
-			<Text>Barracks provide +3 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Barracks provide +3 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
