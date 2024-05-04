@@ -70732,7 +70732,7 @@ Fruitstrike
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<PrereqTech>TECH_WRITING</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -170477,6 +170477,12 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<ImprovementType>IMPROVEMENT_POLDER</ImprovementType>
 			<TechType>TECH_ECONOMICS</TechType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -171427,11 +171433,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
