@@ -2032,7 +2032,25 @@ end
 
 
 
+local iCiv = GameInfoTypes["CIVILIZATION_AZTEC"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
+
+function AztecBorderExpandOnTrain(playerID, cityID)
+	print('City Trained')
+	local player = Players[playerID]
+	local city = player:GetCityByID(cityID)
+	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AZTEC"] and city then
+			-- Add culture to the city to cause a border expansion
+			local cultureNeeded = city:GetJONSCultureThreshold() - city:GetJONSCultureStored()
+			if cultureNeeded > 0 then
+					city:ChangeJONSCultureStored(cultureNeeded)
+			end
+	end
+end
+if bIsActive then
+	GameEvents.CityTrained.Add(AztecBorderExpandOnTrain)
+end
 
 
 -- ProphetReplacer
@@ -2630,6 +2648,7 @@ if bIsActive then
 GameEvents.PlayerAdoptPolicy.Add(Italy_OnPolicyAdopted);
 end
 
+
 function Italy_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
@@ -2675,6 +2694,8 @@ function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
 	end
 end
 GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
+
+
 
 -- Cultural Centers Updates
 -- Author: Glossen
