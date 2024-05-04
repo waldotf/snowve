@@ -249090,7 +249090,7 @@ Fruitstrike
 			<Help>TXT_KEY_TECH_FERTILIZER_HELP</Help>
 			<AIWeight>0</AIWeight>
 			<AITradeModifier>0</AITradeModifier>
-			<Cost>115-</Cost>
+			<Cost>1150</Cost>
 			<AdvancedStartCost>-1</AdvancedStartCost>
 			<Era>ERA_RENAISSANCE</Era>
 			<FeatureProductionModifier>0</FeatureProductionModifier>
