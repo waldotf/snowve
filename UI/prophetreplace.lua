@@ -549,14 +549,18 @@ end
 
 function UAEWonderBuilt(playerID, cityID, buildingID)
 local player = Players[playerID]
+local nationalWonders = {47, 48, 49, 50, 51, 52, 53, 54, 113, 114, 124}
 if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then 
         local city = player:GetCityByID(cityID)
 		local currentBuildingClass = GameInfo.Buildings[buildingID].BuildingClass
 		local buildingClass = GameInfo.BuildingClasses[currentBuildingClass]
-		if (buildingClass.MaxPlayerInstances == 1 or buildingClass.MaxTeamInstances == 1) then
-			city:ChangeWeLoveTheKingDayCounter(6)
-			local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
-			city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
+		local id = buildingClass.ID
+		for i=1,11 do 
+			if (id == nationalWonders[i]) then
+				city:ChangeWeLoveTheKingDayCounter(6)
+				local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
+				city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
+			end
 		end
 	end
 end

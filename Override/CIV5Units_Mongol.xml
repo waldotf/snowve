@@ -1423,7 +1423,7 @@
 			<Text>Yallah Habibi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_YALLAH_HABIBI">
-			<Text>Upon completing a World Wonder, start a We Love The King Day and get +3 [ICON_CULTURE] Culture in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
+			<Text>Upon completing a National or Team Wonder, start a We Love The King Day and get +3 [ICON_CULTURE] Culture in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
 		</Row>
 		<!--Spy Names-->
 		<Row Tag="TXT_KEY_SPY_NAME_UAE_0">
