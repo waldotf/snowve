@@ -771,8 +771,9 @@ function IsPersonExpended(iPlayer, iUnit)
         if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"] then
 			print("found Bolivia")
 			local ArtUnitID = GameInfoTypes["UNIT_ARTIST"]
-			if (iUnit == ArtUnitID) then
-				print("found the Unit -> Artist")
+			local iMusician = GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"]
+			if (iUnit == ArtUnitID or iUnit == iMusician) then
+				print("found the Unit -> Artist or Musician")
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 1);
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 0);
 				if pPlayer:IsHuman() and pPlayer:GetCivilizationType() == iCiv and Game.GetActivePlayer() == iPlayer then
@@ -780,8 +781,7 @@ function IsPersonExpended(iPlayer, iUnit)
 				end
 			end
 			local iWriter = GameInfoTypes["UNIT_WRITER"]
-			local iMusician = GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"]
-			if (iUnit == iWriter or iUnit == iMusician) then
+			if (iUnit == iWriter) then
 				print("found the Unit -> Writer")
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 1);
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 0);
