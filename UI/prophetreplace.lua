@@ -1479,6 +1479,28 @@ if koreaIsActive then
 	GameEvents.TeamSetHasTech.Add(KoreaUA)
 end 
 
+-- Mysore free building 
+
+local iCiv = GameInfoTypes["CIVILIZATION_MYSORE"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+if bIsActive then
+print("loaded mysore ua")
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: mysore UA")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MYSORE"] then
+			if player:GetTeam() == iTeam then
+				if (iTech == GameInfoTypes["TECH_MASONRY"]) then
+					local pCity = player:GetCapitalCity();
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MYSORE_WALLS"], 1);
+				end
+			end
+		end
+	end
+end)
+end
 ----------------------------------------------------------
 -------------------- DUMMY POLICIES ----------------------
 ----------------------------------------------------------
@@ -1531,28 +1553,6 @@ if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
 
--- Mysore dummy Policy
-local iCiv = GameInfoTypes["CIVILIZATION_MYSORE"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-print("dummy policy loaded - Vietnam")
-function DummyPolicy(player)
-	print("working - Vietnam")
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID];
-		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MYSORE"] then
-			if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_MYSORE"]) then
-				
-				player:SetNumFreePolicies(1)
-				player:SetNumFreePolicies(0)
-				player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_MYSORE"], true)	
-			end
-		end
-	end 
-end
-if bIsActive then
-Events.SequenceGameInitComplete.Add(DummyPolicy)
-end
 -- Cuba dummy policy
 
 --local iCiv = GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"]

@@ -312,7 +312,7 @@
 			<Text>Inscriptions of the Dharma</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_UNHAPPY_ELITE">
-			<Text>Specialists provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food, but also 50% more [ICON_HAPPINESS_4] Unhappiness.
+			<Text>Recieve a free Mysore Walls in the [ICON_CAPITAL] Capital at the discovery of Masonry.
 	</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_UNHAPPY_ELITE_SHORT">
@@ -16019,7 +16019,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MYSORE_HELP"> 
 			<Text>
-				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Hermitage. Only the Mysore may build it. +50% [ICON_CULTURE] Culture in this City. [NEWLINE][NEWLINE]Must have built Walls in all Cities instead of Opera Houses. Provides more yields similar to the Palace in the [ICON_CAPITAL] Capital. Starts a [ICON_GOLDEN_AGE] Golden Age. The cost goes up the more cities there are in the empire.
+				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Hermitage. Only the Mysore may build it. +50% [ICON_CULTURE] Culture in this City. [NEWLINE][NEWLINE]Must have built Walls in all Cities instead of Opera Houses. Provides more yields similar to the Palace in the [ICON_CAPITAL] Capital. Gives +1 [ICON_PRODUCTION] Production to each specialist worked in the city. Starts a [ICON_GOLDEN_AGE] Golden Age. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		
@@ -17953,6 +17953,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				2
 			</Plurality>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_MYSORE_WALLS"> 
+			<Text>
+				Mysore Walls
+			</Text>
+			<Gender>
+				neuter:no_article
+			</Gender>
+			<Plurality>
+				2
+			</Plurality>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC"> 
 			<Text>
 				Walls of Babylon
@@ -17961,6 +17972,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_STRATEGY"> 
 			<Text>
 				Walls increase a city's Defense Strength by 5 and Hit Points by 50, making the city more difficult to capture. Walls are quite useful for cities located along a civilization's frontier.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_MYSORE_WALLS_STRATEGY"> 
+			<Text>
+				In addition to the effects of normal Walls, Mysore Walls provide +1 [ICON_CULTURE] Culture and give +1 [ICON_FOOD] Food for each specialist worked in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WATCH_TOWER"> 
