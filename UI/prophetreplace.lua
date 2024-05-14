@@ -2833,9 +2833,7 @@ function Honor_AddGlobalHappinessToNationalWonders_PlayerDoTurn(iPlayer)
 	local player = Players[iPlayer]
 	local cities = player:Cities();
 
-	if (player:IsEverAlive() and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) and
-		player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID) and
-		player:HasPolicy(GameInfo.Policies["POLICY_DISCIPLINE"].ID)) then
+	if (player:IsEverAlive() and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)) then
 		local nwCount = 0;
 		
 		for i=1, 11, 1 do
