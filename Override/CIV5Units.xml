@@ -26969,6 +26969,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_ARTIST</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_ARTIST</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ARTIST</BuildingClassType>
 		</Row>
@@ -27009,6 +27013,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_WRITER</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_WRITER</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_WRITER</BuildingClassType>
 		</Row>
@@ -27046,6 +27054,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_MUSICIAN</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MUSICIAN</BuildingClassType>
 		</Row>
 		<Row>
@@ -27083,6 +27095,10 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType> 
+			<BuildingClassType>BUILDINGCLASS_PIETY_SCIENTIST</BuildingClassType> 
+		</Row>
+		<Row> 
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType> 
 			<BuildingClassType>BUILDINGCLASS_PIETY_SCIENTIST</BuildingClassType> 
 		</Row>
 		<Row> 
@@ -27128,6 +27144,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_ENGINEER</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_ENGINEER</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ENGINEER</BuildingClassType>
 		</Row>
@@ -27168,6 +27188,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
@@ -27208,6 +27232,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
 		</Row>
@@ -27245,6 +27273,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PIETY_ADMIRAL</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ADMIRAL</BuildingClassType>
 		</Row>
 		<Row>
@@ -27458,7 +27490,12 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<Happiness>6</Happiness>
+			<Happiness>3</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<Happiness>3</Happiness>
 		</Row>
 	</Belief_BuildingClassHappiness>
 
@@ -27713,37 +27750,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HAJJJJ</BeliefType>
@@ -28624,13 +28630,13 @@ Fruitstrike
 			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>6</YieldChange>
@@ -28639,6 +28645,12 @@ Fruitstrike
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>6</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
@@ -306503,6 +306515,12 @@ Fruitstrike
 			<Type>BELIEF_KABBALAH</Type>
 			<Description>TXT_KEY_BELIEF_KABBALAH</Description>
 			<ShortDescription>TXT_KEY_BELIEF_KABBALAH_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_ECUMENICAL_PATRIARCHATE</Type>
+			<Description>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
 		</Row>
 	</Beliefs>

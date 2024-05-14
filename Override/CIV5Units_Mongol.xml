@@ -142060,11 +142060,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE">
-			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_GOLD] Gold, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +6 [ICON_FOOD] Food, +6 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +3 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT">
 			<Text>Apostolic Palace</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE">
+			<Text>The Grand Temple provides +6 [ICON_FOOD] Food, +6 [ICON_SCIENCE] Science, +6 [ICON_GOLD] Gold, +3 [ICON_HAPPINESS_1] Happiness.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT">
+			<Text>Ecumenical Patriarchate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
