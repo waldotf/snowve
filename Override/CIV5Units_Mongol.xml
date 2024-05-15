@@ -119609,6 +119609,201 @@ The ship has weather'd every rack; the prize we sought is won."
 				Worked Tiles
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
+			<Text>
+				Faith Per Turn
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
+			<Text>
+				Total Faith
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
+			<Text>
+				Number of Born Scientists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
+			<Text>
+				Number of Bought Scientists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
+			<Text>
+				Total Number of Scientists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
+			<Text>
+				Number of Born Engineers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
+			<Text>
+				Number of Bought Engineers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
+			<Text>
+				Total Number of Engineers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
+			<Text>
+				Number of Born Merchants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
+			<Text>
+				Number of Bought Merchants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
+			<Text>
+				Total Number of Merchants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
+			<Text>
+				Number of Born Writers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
+			<Text>
+				Number of Bought Writers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
+			<Text>
+				Total Number of Writers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
+			<Text>
+				Number of Born Artists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
+			<Text>
+				Number of Bought Artists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
+			<Text>
+				Total Number of Artists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
+			<Text>
+				Number of Born Musicians
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
+			<Text>
+				Number of Bought Musicians
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
+			<Text>
+				Total Number of Musicians
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
+			<Text>
+				Number of Born Generals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
+			<Text>
+				Number of Bought Generals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
+			<Text>
+				Total Number of Generals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
+			<Text>
+				Number of Born Admirals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
+			<Text>
+				Number of Bought Admirals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
+			<Text>
+				Total Number of Admirals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
+			<Text>
+				Number of Bought Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
+			<Text>
+				Total Number of Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
+			<Text>
+				Number of Trained Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
+			<Text>
+				Number of Lost Units
+			</Text>
+		</Replace>	
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
+			<Text>
+				Number of Killed Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
+			<Text>
+				Number of Built Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
+			<Text>
+				Damage Dealt to Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
+			<Text>
+				Damage Dealt to Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
+			<Text>
+				Damage Taken By Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
+			<Text>
+				Damage Taken By Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
+			<Text>
+				Number of Chops
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
+			<Text>
+				Lost Hammers From Last Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
+			<Text>
+				Number of Times Opened Demographics
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data
