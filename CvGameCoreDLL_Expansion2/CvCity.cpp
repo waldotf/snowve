@@ -6697,8 +6697,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			}
 #endif
 
-#ifdef INDIA_COW_SPAWN
-			if (pBuildingInfo->IsCowSpawn())
+			if (pBuildingInfo->IsResourceSpawn())
 			{
 				bool bPlotFound = false;
 				CvPlot* pLoopPlot;
@@ -6728,159 +6727,23 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
 
 
-					ResourceTypes eResourceCow = (ResourceTypes)GC.getInfoTypeForString("RESOURCE_COW", true);
-					pPlot->setResourceType(eResourceCow, 1);
+					ResourceTypes eResource = pBuildingInfo->GetResourceToSpawn();
+					pPlot->setResourceType(eResource, 1);
 					const char* resourceName = "";
 					int resourceID;
-					resourceName = GC.getResourceInfo(eResourceCow)->GetTextKey();
-					resourceID = eResourceCow;
+					resourceName = GC.getResourceInfo(eResource)->GetTextKey();
+					resourceID = eResource;
 					// --- notification ---
 					Localization::String localizedText;
 					CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 					if(pNotifications)
 					{
-						localizedText = Localization::Lookup("TXT_KEY_COW_RESOURCE_FOUND");
+						localizedText = Localization::Lookup("TXT_KEY_RESOURCE_FOUND");
 						localizedText << resourceName << getNameKey();
 						pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
 					}
 				}
 			}
-#endif
-
-#ifdef NQ_MALI_TREASURY
-			// HACK: Mali Treasury needs to be here instead 
-			// New LEKMOD. Yoinking this code to make mongolia spicy ~EAP
-			if (pBuildingInfo->IsMalianTreasury())
-			{
-				int validPlotCount = 0;
-				int validPlotList[NUM_CITY_PLOTS];
-				CvPlot* pLoopPlot;
-				for (int iCityPlotLoop = 1; iCityPlotLoop < NUM_CITY_PLOTS; iCityPlotLoop++) // start loop skipping city plot
-				{
-					pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
-
-					// must have a valid plot
-					if(pLoopPlot == NULL)
-						continue;
-
-					// Must be owned by this player, not water, not mountain, and unimproved with no resources
-					if(pLoopPlot->getOwner() != getOwner() || pLoopPlot->isWater() || pLoopPlot->isMountain() || 
-						//pLoopPlot->getImprovementType() != NO_IMPROVEMENT || 
-						pLoopPlot->getResourceType() != NO_RESOURCE)
-						continue;
-
-					// must be, tundra, plains, or grassland -- Edit: Deleted desert as we do not want horses to spawn on desert
-					if (pLoopPlot->getTerrainType() != TERRAIN_PLAINS && pLoopPlot->getTerrainType() == TERRAIN_HILL &&
-						pLoopPlot->getTerrainType() != TERRAIN_TUNDRA && pLoopPlot->getTerrainType() != TERRAIN_GRASS)
-						continue;
-					
-					// cannot have any feature other than forest or jungle
-					if (pLoopPlot->getFeatureType() != NO_FEATURE) //&& pLoopPlot->getFeatureType() != FEATURE_FOREST && 
-						//pLoopPlot->getFeatureType() != FEATURE_JUNGLE  -- It now applies for horses, these shouldn't spawn on forest/jungle tiles.
-						continue;
-					
-					validPlotList[validPlotCount] = iCityPlotLoop;
-					validPlotCount++;
-				}
-
-				if (validPlotCount > 0)
-				{
-					int iIndex = GC.getGame().getJonRandNum(validPlotCount, "Mali Treasury random plot selection");
-					CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(validPlotList[iIndex]);
-					
-					ResourceTypes eResourceGold = (ResourceTypes)GC.getInfoTypeForString("RESOURCE_HORSE", true);
-					ResourceTypes eResourceSalt = (ResourceTypes)GC.getInfoTypeForString("RESOURCE_HORSE", true);
-					ResourceTypes eResourceCopper = (ResourceTypes)GC.getInfoTypeForString("RESOURCE_HORSE", true);
-					ResourceTypes eResourceSilver = (ResourceTypes)GC.getInfoTypeForString("RESOURCE_HORSE", true);
-					
-					int iGoldWeight = 0;
-					int iSaltWeight = 0;
-					int iCopperWeight = 0;
-					int iSilverWeight = 0;
-
-					if (pPlot->isHills())
-					{
-						iGoldWeight =   (eResourceGold != NO_RESOURCE)   ? 2 : 0;
-						iSaltWeight =   (eResourceSalt != NO_RESOURCE)   ? 0 : 0;
-						iCopperWeight = (eResourceCopper != NO_RESOURCE) ? 1 : 0;
-						iSilverWeight = (eResourceSilver != NO_RESOURCE) ? 1 : 0;
-					}
-					else
-					{
-						if (pPlot->getTerrainType() == TERRAIN_DESERT)
-						{
-							iGoldWeight =   (eResourceGold != NO_RESOURCE)   ? 4 : 0;
-							iSaltWeight =   (eResourceSalt != NO_RESOURCE)   ? 3 : 0;
-							iCopperWeight = (eResourceCopper != NO_RESOURCE) ? 2 : 0;
-							iSilverWeight = (eResourceSilver != NO_RESOURCE) ? 1 : 0;
-						}
-						if (pPlot->getTerrainType() == TERRAIN_GRASS)
-						{
-							iGoldWeight =   (eResourceGold != NO_RESOURCE)   ? 4 : 0;
-							iSaltWeight =   (eResourceSalt != NO_RESOURCE)   ? 1 : 0;
-							iCopperWeight = (eResourceCopper != NO_RESOURCE) ? 3 : 0;
-							iSilverWeight = (eResourceSilver != NO_RESOURCE) ? 1 : 0;
-						}
-						if (pPlot->getTerrainType() == TERRAIN_PLAINS)
-						{
-							iGoldWeight =   (eResourceGold != NO_RESOURCE)   ? 3 : 0;
-							iSaltWeight =   (eResourceSalt != NO_RESOURCE)   ? 3 : 0;
-							iCopperWeight = (eResourceCopper != NO_RESOURCE) ? 2 : 0;
-							iSilverWeight = (eResourceSilver != NO_RESOURCE) ? 1 : 0;
-						}
-						if (pPlot->getTerrainType() == TERRAIN_TUNDRA)
-						{
-							iGoldWeight =   (eResourceGold != NO_RESOURCE)   ? 1 : 0;
-							iSaltWeight =   (eResourceSalt != NO_RESOURCE)   ? 1 : 0;
-							iCopperWeight = (eResourceCopper != NO_RESOURCE) ? 1 : 0;
-							iSilverWeight = (eResourceSilver != NO_RESOURCE) ? 1 : 0;
-						}
-					}
-
-					int iTotalWeight = iGoldWeight + iSaltWeight + iCopperWeight + iSilverWeight;
-					if (iTotalWeight > 0)
-					{
-						const char* resourceName = "";
-						int resourceID;
-						int iRoll = GC.getGame().getJonRandNum(iTotalWeight, "Rolling for Mali Treasury resource type");
-						if (iRoll < iSilverWeight)
-						{
-							pPlot->setResourceType(eResourceSilver, 1);
-							resourceName = GC.getResourceInfo(eResourceSilver)->GetTextKey();
-							resourceID = eResourceSilver;
-						}
-						else if (iRoll < iSilverWeight + iCopperWeight)
-						{
-							pPlot->setResourceType(eResourceCopper, 1);
-							resourceName = GC.getResourceInfo(eResourceCopper)->GetTextKey();
-							resourceID = eResourceCopper;
-						}
-						else if (iRoll < iSilverWeight + iCopperWeight + iSaltWeight)
-						{
-							pPlot->setResourceType(eResourceSalt, 1);
-							resourceName = GC.getResourceInfo(eResourceSalt)->GetTextKey();
-							resourceID = eResourceSalt;
-						}
-						else
-						{
-							pPlot->setResourceType(eResourceGold, 1);
-							resourceName = GC.getResourceInfo(eResourceGold)->GetTextKey();
-							resourceID = eResourceGold;
-						}
-
-						// --- notification ---
-						Localization::String localizedText;
-						CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
-						if(pNotifications)
-						{
-							localizedText = Localization::Lookup("TXT_KEY_TREASURY_RESOURCE_FOUND");
-							localizedText << resourceName << getNameKey();
-							pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
-						}
-					}
-				}
-			}
-#endif
 
 			// Free Units
 			CvUnit* pFreeUnit;

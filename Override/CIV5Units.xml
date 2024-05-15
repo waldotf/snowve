@@ -49833,8 +49833,7 @@ Fruitstrike
 		<Column name="CityStateTradeRouteGoldModifier" type="INTEGER" default="0" />
 		<Column name="FreeFlatFaith" type="INTEGER" default="0" />
 		<Column name="LocalPopulationChange" type="INTEGER" default="0" />
-		<Column name="MaliTreasury" type="BOOLEAN" default="false" />
-		<Column name="CowSpawn" type="BOOLEAN" default="false" />
+		<Column name="ResourceSpawn" type="text" default="NO_RESOURCE" />
 	</Table>
 	<Buildings>
 		<Delete />
@@ -80319,6 +80318,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<ResourceSpawn>RESOURCE_IRON</ResourceSpawn>
 		</Row>
 		<Row>
 			<ID>244</ID>
@@ -88322,7 +88322,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<MaliTreasury>true</MaliTreasury>
+			<ResourceSpawn>RESOURCE_HORSE</ResourceSpawn>>
 		</Row>
 		<Row>
 			<ID>304</ID>
@@ -91979,7 +91979,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<CowSpawn>true</CowSpawn>
+			<ResourceSpawn>RESOURCE_COW</ResourceSpawn>
 		</Row>
 
 		<Row>
@@ -92116,7 +92116,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<CowSpawn>false</CowSpawn>
 			<LocalPopulationChange>0</LocalPopulationChange>
 		</Row>
 		<Row>
@@ -92253,7 +92252,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<CowSpawn>false</CowSpawn>
 			<LocalPopulationChange>0</LocalPopulationChange>
 		</Row>
 		<Row>

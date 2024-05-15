@@ -133734,9 +133734,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				A group of Horses has appeared!
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_COW_RESOURCE_FOUND">
+		<Replace Tag="TXT_KEY_RESOURCE_FOUND">
 			<Text>
-				A group of Cows has appeared!
+				Something has shown up in one of your cities!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 
