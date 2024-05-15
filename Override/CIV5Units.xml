@@ -241830,6 +241830,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

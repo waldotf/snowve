@@ -119804,6 +119804,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Number of Times Opened Demographics
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
+			<Text>
+				Number of Revealed Tiles
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data
