@@ -16009,6 +16009,21 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		
+
+		<Replace Tag="TXT_KEY_BUILDING_BAGHDAD_HOUSE_OF_WISDOM"> 
+			<Text>
+				Baghdad House of Wisdom [COLOR_CULTURE_STORED]*[ENDCOLOR]
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_BAGHDAD_HOUSE_OF_WISDOM_HELP"> 
+			<Text>
+				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the National College. Only Arabia may build it. In addition to the effects of a regular national college, also provides +50% [ICON_CULTURE] Culture in this City. 
+			</Text>
+		</Replace>
+
 		<Replace Tag="TXT_KEY_BUILDING_MYSORE_PALACE"> 
 			<Text>
 				Mysore Palace [COLOR_CULTURE_STORED]*[ENDCOLOR]
