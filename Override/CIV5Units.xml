@@ -27334,6 +27334,42 @@ Fruitstrike
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AUTOCRACY_GENERAL</BuildingClassType>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_INITIATION_RITES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_HEATHEN_CONVERSION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SALATT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TITHE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
+		</Row>
 	</Belief_BuildingClassFaithPurchase>
 
 	<Table name="Belief_BuildingClassHappiness">
@@ -39923,6 +39959,10 @@ Fruitstrike
 		<Row> 
 			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_HAMMAM</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_OTTO_TRAIT</BuildingClassType> 
 		</Row>
 	</Building_ClassesNeededInCity>
 
@@ -92910,7 +92950,8 @@ Fruitstrike
 			<Type>BUILDING_HAMMAM</Type>
 			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
 			<FreeStartEra>ERA_FUTURE</FreeStartEra>
-			<Cost>150</Cost>
+			<Cost>-1</Cost>
+			<FaithCost>260</FaithCost>
 			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
 			<Help>TXT_KEY_BUILDING_HAMMAM_HELP</Help>
 			<Description>TXT_KEY_BUILDING_HAMMAM</Description>
@@ -92920,9 +92961,10 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>66</ConquestProb>
 			<Happiness>2</Happiness>
-			<HurryCostModifier>10</HurryCostModifier>
+			<HurryCostModifier>30</HurryCostModifier>
 			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
 			<PortraitIndex>11</PortraitIndex>
+			<UnlockedByBelief>true</UnlockedByBelief>
 		</Row>
 		<Row>
 			<Type>BUILDING_HUNTING_GROUNDS</Type>
@@ -256836,6 +256878,8 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<FreeBuilding>BUILDING_OTTO_TRAIT</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_OTTO_TRAIT</FreeBuildingOnConquest>
 		</Row>
 		<Row>
 			<ID>14</ID>

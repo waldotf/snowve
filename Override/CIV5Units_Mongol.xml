@@ -142583,7 +142583,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hammam</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
-			<Text>The Hammam is cheaper than the Zoo it replaces and provides an additional +6 [ICON_GOLD].</Text>
+			<Text>Unique Zoo, only available to the Ottomans. It provides additional +6 [ICON_GOLD], but cannot be built; it must be bought with [ICON_PEACE] Faith or [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>
