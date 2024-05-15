@@ -39338,6 +39338,28 @@ Fruitstrike
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
+		<Row> 
+			<Type>BUILDINGCLASS_RIVER_HAMMERS</Type> 
+			<Description>TXT_KEY_BUILDING_TUNDRA_HAMMER_DESC</Description> 
+			<DefaultBuilding>BUILDING_RIVER_HAMMERS</DefaultBuilding> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
+		<Row> 
+			<Type>BUILDINGCLASS_RIVER_GOLD</Type> 
+			<Description>TXT_KEY_BUILDING_TUNDRA_HAMMER_DESC</Description> 
+			<DefaultBuilding>BUILDING_RIVER_GOLD</DefaultBuilding> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -46387,8 +46409,13 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_HYDRO_WONDER</BuildingType>
+			<BuildingType>BUILDING_RIVER_GOLD</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RIVER_HAMMERS</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Building_RiverPlotYieldChanges>
@@ -93122,6 +93149,7 @@ Fruitstrike
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
+<!-- four year plan buildings
 
 		<Row>
 			<Type>BUILDING_FOUR_YEAR_PLAN_ACTIVE</Type>
@@ -93167,6 +93195,7 @@ Fruitstrike
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas>
 			<GoldMaintenance>4</GoldMaintenance>
 		</Row>
+		-->
 		<!-- Huey from LEKMOD, thanks EAP!-->
 		<Row> 
 			<Type>BUILDING_LAKE_WONDER</Type> 
@@ -93838,6 +93867,48 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row> 
+			<Type>BUILDING_RIVER_HAMMERS</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>100</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_RIVER_HAMMERS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_RIVER_GOLD</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>100</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_RIVER_GOLD</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
 	</Buildings>
 

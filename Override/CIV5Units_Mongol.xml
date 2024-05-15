@@ -139840,7 +139840,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HYDRO_HELP"> 
 			<Text>
-				+4 [ICON_RESEARCH] Science in the city, and +1 [ICON_GOLD] Gold on River tiles worked in the city. Provides a free Hydro Plant.
+				+4 [ICON_RESEARCH] Science in the city. Provides a free Hydro Plant. Provides +1 [ICON_PRODUCTION] on river tiles on even turns after the wonder is constructed, and +1 [ICON_GOLD] on river tiles on odd turns.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
