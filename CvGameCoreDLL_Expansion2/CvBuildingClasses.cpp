@@ -133,6 +133,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iExtraLeagueVotes(0),
 	m_iPreferredDisplayPosition(0),
 	m_iPortraitIndex(-1),
+	m_eResourceToSpawn(NO_RESOURCE),
 	m_bTeamShare(false),
 	m_bWater(false),
 	m_bRiver(false),
@@ -159,12 +160,6 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_bRequiresHolyCity(false),
 	m_bAffectSpiesNow(false),
 	m_bEspionage(false),
-#ifdef NQ_MALI_TREASURY
-	m_bMalianTreasury(false),
-#endif
-#ifdef INDIA_COW_SPAWN
-	m_bCowSpawn(false),
-#endif
 	m_bAllowsFoodTradeRoutes(false),
 	m_bAllowsProductionTradeRoutes(false),
 	m_bNullifyInfluenceModifier(false),
@@ -332,12 +327,6 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_bRequiresHolyCity = kResults.GetBool("HolyCity");
 	m_bAffectSpiesNow = kResults.GetBool("AffectSpiesNow");
 	m_bEspionage = kResults.GetBool("Espionage");
-#ifdef NQ_MALI_TREASURY
-	m_bMalianTreasury = kResults.GetBool("MaliTreasury");
-#endif
-#ifdef INDIA_COW_SPAWN
-	m_bCowSpawn = kResults.GetBool("CowSpawn");
-#endif
 	m_bAllowsFoodTradeRoutes = kResults.GetBool("AllowsFoodTradeRoutes");
 	m_bAllowsProductionTradeRoutes = kResults.GetBool("AllowsProductionTradeRoutes");
 	m_bNullifyInfluenceModifier = kResults.GetBool("NullifyInfluenceModifier");
@@ -513,6 +502,9 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iGreatWorkCount = kResults.GetInt("GreatWorkCount");
 	szTextVal = kResults.GetText("FreeGreatWork");
 	m_eFreeGreatWork = (GreatWorkType)GC.getInfoTypeForString(szTextVal, true);
+
+	szTextVal = kResults.GetText("ResourceSpawn");
+	m_eResourceToSpawn = (ResourceTypes)GC.getInfoTypeForString(szTextVal, true);
 
 	//Arrays
 	const char* szBuildingType = GetType();
@@ -882,6 +874,14 @@ const CvBuildingClassInfo& CvBuildingEntry::GetBuildingClassInfo() const
 	return *m_pkBuildingClassInfo;
 #pragma warning ( pop )
 }
+
+
+/// Resource that this building spawns
+ResourceTypes CvBuildingEntry::GetResourceToSpawn() const
+{
+	return m_eResourceToSpawn;
+}
+
 
 /// Does this building require a city built on or next to a specific terrain type?
 int CvBuildingEntry::GetNearbyTerrainRequired() const
@@ -1683,20 +1683,11 @@ bool CvBuildingEntry::IsEspionage() const
 	return m_bEspionage;
 }
 
-#ifdef NQ_MALI_TREASURY
-// HACK: Is this a Malian Treasury?
-bool CvBuildingEntry::IsMalianTreasury() const
+/// Is this building supposed to spawn a resource?
+bool CvBuildingEntry::IsResourceSpawn() const
 {
-	return m_bMalianTreasury;
+	return (GetResourceToSpawn() != NO_RESOURCE);
 }
-#endif
-
-#ifdef INDIA_COW_SPAWN
-bool CvBuildingEntry::IsCowSpawn() const
-{
-	return m_bCowSpawn;
-}
-#endif
 
 bool CvBuildingEntry::AllowsFoodTradeRoutes() const
 {

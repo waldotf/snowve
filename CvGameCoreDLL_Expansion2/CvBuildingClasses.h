@@ -87,6 +87,7 @@ public:
 	int GetBuildingClassType() const;
 	const CvBuildingClassInfo& GetBuildingClassInfo() const;
 
+	ResourceTypes GetResourceToSpawn() const;
 	int GetNearbyTerrainRequired() const;
 	int GetProhibitedCityTerrain() const;
 	int GetVictoryPrereq() const;
@@ -236,13 +237,7 @@ public:
 	bool IsRequiresHolyCity() const;
 	bool AffectSpiesNow() const;
 	bool IsEspionage() const;
-#ifdef NQ_MALI_TREASURY
-	bool IsMalianTreasury() const;
-#endif
-
-#ifdef INDIA_COW_SPAWN
-	bool IsCowSpawn() const;
-#endif
+	bool IsResourceSpawn() const;
 	bool AllowsFoodTradeRoutes() const;
 	bool AllowsProductionTradeRoutes() const;
 	bool NullifyInfluenceModifier() const;
@@ -460,6 +455,8 @@ private:
 	int m_iPreferredDisplayPosition;
 	int m_iPortraitIndex;
 
+	ResourceTypes m_eResourceToSpawn;
+
 	bool m_bTeamShare;
 	bool m_bWater;
 	bool m_bRiver;
@@ -486,12 +483,6 @@ private:
 	bool m_bRequiresHolyCity;
 	bool m_bAffectSpiesNow;
 	bool m_bEspionage;
-#ifdef NQ_MALI_TREASURY
-	bool m_bMalianTreasury;
-#endif
-#ifdef INDIA_COW_SPAWN
-	bool m_bCowSpawn;
-#endif
 	bool m_bAllowsFoodTradeRoutes;
 	bool m_bAllowsProductionTradeRoutes;
 	bool m_bNullifyInfluenceModifier;

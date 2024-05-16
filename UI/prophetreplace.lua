@@ -549,14 +549,18 @@ end
 
 function UAEWonderBuilt(playerID, cityID, buildingID)
 local player = Players[playerID]
+local nationalWonders = {47, 48, 49, 50, 51, 52, 53, 54, 113, 114, 124}
 if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then 
         local city = player:GetCityByID(cityID)
 		local currentBuildingClass = GameInfo.Buildings[buildingID].BuildingClass
 		local buildingClass = GameInfo.BuildingClasses[currentBuildingClass]
-		if (buildingClass.MaxPlayerInstances == 1 or buildingClass.MaxTeamInstances == 1) then
-			city:ChangeWeLoveTheKingDayCounter(6)
-			local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
-			city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
+		local id = buildingClass.ID
+		for i=1,11 do 
+			if (id == nationalWonders[i]) then
+				city:ChangeWeLoveTheKingDayCounter(6)
+				local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
+				city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
+			end
 		end
 	end
 end
@@ -767,8 +771,9 @@ function IsPersonExpended(iPlayer, iUnit)
         if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"] then
 			print("found Bolivia")
 			local ArtUnitID = GameInfoTypes["UNIT_ARTIST"]
-			if (iUnit == ArtUnitID) then
-				print("found the Unit -> Artist")
+			local iMusician = GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"]
+			if (iUnit == ArtUnitID or iUnit == iMusician) then
+				print("found the Unit -> Artist or Musician")
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 1);
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 0);
 				if pPlayer:IsHuman() and pPlayer:GetCivilizationType() == iCiv and Game.GetActivePlayer() == iPlayer then
@@ -776,8 +781,7 @@ function IsPersonExpended(iPlayer, iUnit)
 				end
 			end
 			local iWriter = GameInfoTypes["UNIT_WRITER"]
-			local iMusician = GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"]
-			if (iUnit == iWriter or iUnit == iMusician) then
+			if (iUnit == iWriter) then
 				print("found the Unit -> Writer")
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_FOOD"], 1);
 				pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BOLIVIA_TRAIT_PRODUCTION"], 0);
@@ -1475,6 +1479,28 @@ if koreaIsActive then
 	GameEvents.TeamSetHasTech.Add(KoreaUA)
 end 
 
+-- Mysore free building 
+
+local iCiv = GameInfoTypes["CIVILIZATION_MYSORE"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+if bIsActive then
+print("loaded mysore ua")
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	print("working: mysore UA")
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MYSORE"] then
+			if player:GetTeam() == iTeam then
+				if (iTech == GameInfoTypes["TECH_MASONRY"]) then
+					local pCity = player:GetCapitalCity();
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MYSORE_WALLS"], 1);
+				end
+			end
+		end
+	end
+end)
+end
 ----------------------------------------------------------
 -------------------- DUMMY POLICIES ----------------------
 ----------------------------------------------------------
@@ -1527,28 +1553,6 @@ if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
 
--- Mysore dummy Policy
-local iCiv = GameInfoTypes["CIVILIZATION_MYSORE"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-print("dummy policy loaded - Vietnam")
-function DummyPolicy(player)
-	print("working - Vietnam")
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID];
-		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MYSORE"] then
-			if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_MYSORE"]) then
-				
-				player:SetNumFreePolicies(1)
-				player:SetNumFreePolicies(0)
-				player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_MYSORE"], true)	
-			end
-		end
-	end 
-end
-if bIsActive then
-Events.SequenceGameInitComplete.Add(DummyPolicy)
-end
 -- Cuba dummy policy
 
 --local iCiv = GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"]
@@ -2829,9 +2833,7 @@ function Honor_AddGlobalHappinessToNationalWonders_PlayerDoTurn(iPlayer)
 	local player = Players[iPlayer]
 	local cities = player:Cities();
 
-	if (player:IsEverAlive() and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) and
-		player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID) and
-		player:HasPolicy(GameInfo.Policies["POLICY_DISCIPLINE"].ID)) then
+	if (player:IsEverAlive() and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)) then
 		local nwCount = 0;
 		
 		for i=1, 11, 1 do
@@ -3017,6 +3019,48 @@ if swissIsActive then
 GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
+
+local riverHammers = GameInfoTypes["BUILDING_RIVER_HAMMERS"]
+local riverGold = GameInfoTypes["BUILDING_RIVER_GOLD"]
+
+local buildingHoover = GameInfoTypes["BUILDING_HYDRO_WONDER"];
+hooverCities = {};
+function addHoover(playerID, cityID, buildingID)
+
+	local building = GameInfo.Buildings[buildingID]
+	print(string.format('buildingType: %s', building.Type))
+    if building.Type == "BUILDING_HYDRO_WONDER" then
+		local player = Players[playerID]
+		local city = player:GetCityByID(cityID)
+		local plotX = city:GetX()
+		local plotY = city:GetY()
+		city:SetNumRealBuilding(riverHammers, 1)
+		table.insert(hooverCities, {plotX, plotY})
+		print(string.format('added to hoover table at x: %d, y: %d', plotX, plotY))
+	end
+end
+
+GameEvents.CityConstructed.Add(addHoover)
+
+
+
+-- hoover dam alternates river hammers and river gold
+function HooverHammerSwitch(playerID)
+	for i, v in ipairs(hooverCities) do
+		local plot = Map.GetPlot(v[1], v[2])
+		local city = plot:GetPlotCity()
+		local player = Players[playerID]
+		if player:GetCityByID(city:GetID()) == city then
+			--print("running hoover switch at " plot.getX() " and " plot.getY())
+			local countHammerBuilding = city:GetNumBuilding(riverHammers)
+			local countGoldBuilding = city:GetNumBuilding(riverGold)
+			city:SetNumRealBuilding(riverHammers, countGoldBuilding)
+			city:SetNumRealBuilding(riverGold, countHammerBuilding)
+		end
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
 
 -- japan gdr give range promo to nukes based in them
 

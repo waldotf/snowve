@@ -1905,7 +1905,7 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>false</Water>
 			<CanBeEmbarked>false</CanBeEmbarked>
-			<PrereqTech>TECH_ENGINEERING</PrereqTech>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
 			<ImprovementType>IMPROVEMENT_FORT</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>30</IconIndex>
