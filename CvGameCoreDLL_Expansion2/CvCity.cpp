@@ -5407,18 +5407,29 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER", true /*bHideAssert*/))
 					{
-						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
-						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && !kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
-						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_HONOR", true /*bHideAssert*/);
-						bPolicyCanBuy = (bPolicyCanBuy || kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && !kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
 						iNum = kPlayer.getEngineersFromFaith();
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
+						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
+										iNum == 0);
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_HONOR", true /*bHideAssert*/);
+						bPolicyCanBuy = (bPolicyCanBuy || 
+										kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
+										iNum == 0);
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true /*bHideAssert*/))
 					{
-						// no more general purchasing! we have evolved past the need to purchase generals! 
-						// eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_HONOR", true /*bHideAssert*/);
-						// bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && !kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
-						// iNum = kPlayer.getGeneralsFromFaith();
+						iNum = kPlayer.getGeneralsFromFaith();
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
+						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
+										iNum == 0);
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_HONOR", true /*bHideAssert*/);
+						bPolicyCanBuy = (bPolicyCanBuy || 
+										kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
+										iNum == 0);
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_ADMIRAL", true /*bHideAssert*/))
 					{
@@ -6943,9 +6954,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							else if (pkUnitInfo->GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PATRON"))
 							{
 								// Ashwin - make the patron actually count
-#ifdef ENHANCED_GRAPHS
-								owningPlayer.ChangeNumProphetsTotal(1);
-#endif
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false); // Could not find a valid spot! why am I duplicating comments I don't understand?
 							}
@@ -6953,6 +6961,9 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Prophet is now actually free
 								//owningPlayer.incrementGreatProphetsCreated();
+#ifdef ENHANCED_GRAPHS
+								owningPlayer.ChangeNumProphetsTotal(1);
+#endif
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}
