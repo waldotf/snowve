@@ -40272,7 +40272,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_VOKHI</BuildingType>
 			<DomainType>DOMAIN_LAND</DomainType>
-			<Modifier>15</Modifier>
+			<Modifier>10</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FEITORIA</BuildingType>
