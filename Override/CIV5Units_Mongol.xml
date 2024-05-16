@@ -312,7 +312,7 @@
 			<Text>Inscriptions of the Dharma</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_UNHAPPY_ELITE">
-			<Text>Specialists provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food, but also 50% more [ICON_HAPPINESS_4] Unhappiness.
+			<Text>Recieve a free Mysore Walls in the [ICON_CAPITAL] Capital at the discovery of Masonry.
 	</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_UNHAPPY_ELITE_SHORT">
@@ -1423,7 +1423,7 @@
 			<Text>Yallah Habibi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_YALLAH_HABIBI">
-			<Text>Upon completing a World Wonder, start a We Love The King Day and get +3 [ICON_CULTURE] Culture in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
+			<Text>Upon completing a National or Team Wonder, start a We Love The King Day and get +3 [ICON_CULTURE] Culture in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
 		</Row>
 		<!--Spy Names-->
 		<Row Tag="TXT_KEY_SPY_NAME_UAE_0">
@@ -2320,7 +2320,7 @@
 			<Text>Revolución Nacional</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BELZU">
-			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer or unique Bolivian Great Musician improves them with +1 [ICON_FOOD] Food instead.</Text>
+			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist or unique Bolivian Great Musician improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT">
 			<Text>You nationalized the Mines! They now yield +1 [ICON_FOOD] Food</Text>
@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.10[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13199,7 +13199,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from each city following this religion. +4 [ICON_CULTURE] Culture from the Palace. 
+				+1 [ICON_GOLD] Gold from each city following this religion. +4 [ICON_CULTURE] Culture and +2 [ICON_GOLD] from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -14962,7 +14962,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_HELP"> 
 			<Text>
-				Replaces the Forge. +2 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] from [ICON_RES_IRON] Iron. Does not require Iron nearby to be built. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
+				Replaces the Forge. +2 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] from [ICON_RES_IRON] Iron. Spawns an [ICON_RES_IRON] Iron tile in the city. Does not require Iron nearby to be built. +15% [ICON_PRODUCTION] Production towards land units and units trained in this city receive the Accuracy I promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BLAST_FURNACE_STRATEGY"> 
@@ -15019,6 +15019,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_WONDER_LAKE_QUOTE"> 
 			<Text>
 				[NEWLINE][TAB][TAB]"What's a lake?"[NEWLINE][TAB][TAB] - Anonymous Californian[NEWLINE][TAB]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_HYDRO_WONDER"> 
+			<Text>
+				Hoover Dam
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_HYDRO_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]"The creation of huge reservoirs allows some control over the flow of the river itself. . . . But the [river] is not just a machine. It is an organic machine. . . . For no matter how much we have created many of its spaces and altered its behavior, it is still tied to larger organic cycles beyond our control." Richard White[NEWLINE][TAB]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BRANDENBURG_GATE"> 
@@ -15996,6 +16009,21 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		
+
+		<Replace Tag="TXT_KEY_BUILDING_BAGHDAD_HOUSE_OF_WISDOM"> 
+			<Text>
+				Baghdad House of Wisdom [COLOR_CULTURE_STORED]*[ENDCOLOR]
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_BAGHDAD_HOUSE_OF_WISDOM_HELP"> 
+			<Text>
+				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the National College. Only Arabia may build it. In addition to the effects of a regular national college, also provides +50% [ICON_CULTURE] Culture in this City. 
+			</Text>
+		</Replace>
+
 		<Replace Tag="TXT_KEY_BUILDING_MYSORE_PALACE"> 
 			<Text>
 				Mysore Palace [COLOR_CULTURE_STORED]*[ENDCOLOR]
@@ -16006,7 +16034,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MYSORE_HELP"> 
 			<Text>
-				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Hermitage. Only the Mysore may build it. +50% [ICON_CULTURE] Culture in this City. [NEWLINE][NEWLINE]Must have built Walls in all Cities instead of Opera Houses. Provides more yields similar to the Palace in the [ICON_CAPITAL] Capital. Starts a [ICON_GOLDEN_AGE] Golden Age. The cost goes up the more cities there are in the empire.
+				[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Hermitage. Only the Mysore may build it. +50% [ICON_CULTURE] Culture in this City. [NEWLINE][NEWLINE]Must have built Walls in all Cities instead of Opera Houses. Provides more yields similar to the Palace in the [ICON_CAPITAL] Capital. Gives +1 [ICON_PRODUCTION] Production to each specialist worked in the city. Starts a [ICON_GOLDEN_AGE] Golden Age. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		
@@ -17926,12 +17954,23 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI_HELP"> 
 			<Text>
-				In addition to the regular effects of an Workshop, this building provides 15 Experience to all units, and +1 [ICON_CULTURE] Culture from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
+				In addition to the regular effects of an Workshop, this building provides 10% Production to all Land military units, and +1 [ICON_CULTURE] Culture from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS"> 
 			<Text>
 				Walls
+			</Text>
+			<Gender>
+				neuter:no_article
+			</Gender>
+			<Plurality>
+				2
+			</Plurality>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_MYSORE_WALLS"> 
+			<Text>
+				Mysore Walls
 			</Text>
 			<Gender>
 				neuter:no_article
@@ -17948,6 +17987,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_STRATEGY"> 
 			<Text>
 				Walls increase a city's Defense Strength by 5 and Hit Points by 50, making the city more difficult to capture. Walls are quite useful for cities located along a civilization's frontier.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_MYSORE_WALLS_STRATEGY"> 
+			<Text>
+				In addition to the effects of normal Walls, Mysore Walls provide +1 [ICON_CULTURE] Culture and give +1 [ICON_FOOD] Food for each specialist worked in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WATCH_TOWER"> 
@@ -66310,7 +66354,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.10[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -100965,7 +101009,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.0.10[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112133,7 +112177,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition  grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition  grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of one [ICON_GREAT_ENGINEER] Great Engineer and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -113043,7 +113087,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units cost no maintenance and provide the city with +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Courthouses provide +2 [ICON_HAPPINESS_1] Happiness.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units cost no maintenance and provide the city with +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Courthouses provide +2 [ICON_HAPPINESS_1] Happiness. Each National Wonder provides +4 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -113093,7 +113137,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Allows the purchase of one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
@@ -119578,6 +119622,206 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_WORKEDTILES"> 
 			<Text>
 				Worked Tiles
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
+			<Text>
+				Faith Per Turn
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
+			<Text>
+				Total Faith
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
+			<Text>
+				Number of Born Scientists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
+			<Text>
+				Number of Bought Scientists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
+			<Text>
+				Total Number of Scientists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
+			<Text>
+				Number of Born Engineers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
+			<Text>
+				Number of Bought Engineers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
+			<Text>
+				Total Number of Engineers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
+			<Text>
+				Number of Born Merchants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
+			<Text>
+				Number of Bought Merchants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
+			<Text>
+				Total Number of Merchants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
+			<Text>
+				Number of Born Writers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
+			<Text>
+				Number of Bought Writers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
+			<Text>
+				Total Number of Writers
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
+			<Text>
+				Number of Born Artists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
+			<Text>
+				Number of Bought Artists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
+			<Text>
+				Total Number of Artists
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
+			<Text>
+				Number of Born Musicians
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
+			<Text>
+				Number of Bought Musicians
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
+			<Text>
+				Total Number of Musicians
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
+			<Text>
+				Number of Born Generals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
+			<Text>
+				Number of Bought Generals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
+			<Text>
+				Total Number of Generals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
+			<Text>
+				Number of Born Admirals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
+			<Text>
+				Number of Bought Admirals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
+			<Text>
+				Total Number of Admirals
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
+			<Text>
+				Number of Bought Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
+			<Text>
+				Total Number of Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
+			<Text>
+				Number of Trained Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
+			<Text>
+				Number of Lost Units
+			</Text>
+		</Replace>	
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
+			<Text>
+				Number of Killed Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
+			<Text>
+				Number of Built Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
+			<Text>
+				Damage Dealt to Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
+			<Text>
+				Damage Dealt to Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
+			<Text>
+				Damage Taken By Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
+			<Text>
+				Damage Taken By Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
+			<Text>
+				Number of Chops
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
+			<Text>
+				Lost Hammers From Last Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
+			<Text>
+				Number of Times Opened Demographics
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
+			<Text>
+				Number of Revealed Tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -133705,9 +133949,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				A group of Horses has appeared!
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_COW_RESOURCE_FOUND">
+		<Replace Tag="TXT_KEY_RESOURCE_FOUND">
 			<Text>
-				A group of Cows has appeared!
+				Something has shown up in one of your cities!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 
@@ -139809,6 +140053,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lakes. +1 [ICON_PEACE] Faith from River tiles worked in the city. Requires Fresh Water. All units recieve faith from kills.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_HYDRO_HELP"> 
+			<Text>
+				+4 [ICON_RESEARCH] Science in the city. Provides a free Hydro Plant. Provides +1 [ICON_PRODUCTION] on river tiles on even turns after the wonder is constructed, and +1 [ICON_GOLD] on river tiles on odd turns.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
 			<Text>
 				The Brandenburg Gate is the only surviving town gate of the city of Berlin. A beautiful "triumphal arch" constructed in the Greek style in 1788-91, it features many columns and is surmounted by the "Quadriga of Victory," a statue of a chariot drawn by four horses. It stands at the end of the avenue Unter den Linden.[NEWLINE][NEWLINE]After World War II, Berlin was partitioned between sections controlled by the Soviet Union and its allies and the United States and its allies, and the Berlin Wall was constructed by the Soviets to keep the two parts of the city separated. The Brandenburg Gate was in a sort of a "no-man's land" between the two factions, and from 1961-1989 neither side had access. The Gate was reopened in 1989 as part of the reunification of Berlin and Germany.[NEWLINE][NEWLINE]Today it stands as a proud symbol of the reunified city and country, and it is visited by tens of thousands of tourists from both east and west.
@@ -142060,11 +142309,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE">
-			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_GOLD] Gold, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +6 [ICON_FOOD] Food, +6 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +3 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT">
 			<Text>Apostolic Palace</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE">
+			<Text>The Grand Temple provides +6 [ICON_FOOD] Food, +6 [ICON_SCIENCE] Science, +6 [ICON_GOLD] Gold, +3 [ICON_HAPPINESS_1] Happiness.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT">
+			<Text>Ecumenical Patriarchate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
@@ -142328,7 +142583,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hammam</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
-			<Text>The Hammam is cheaper than the Zoo it replaces and provides an additional +6 [ICON_GOLD].</Text>
+			<Text>Unique Zoo, only available to the Ottomans. It provides additional +6 [ICON_GOLD], but cannot be built; it must be bought with [ICON_PEACE] Faith.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>
@@ -142401,7 +142656,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of one [ICON_GREAT_ENGINEER] Great Engineer and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
@@ -142591,12 +142846,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor grants +1 [ICON_CULTURE] Culture in the capital. +1 [ICON_PRODUCTION] Production from Citadels, and a free [ICON_GREAT_GENERAL] Great General. Newly founded cities start with a [ICON_GREAT_GENERAL] Great General. Gain [ICON_CULTURE] Culture for the empire for each enemy unit killed. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [ICON_RESEARCH] Science for each enemy unit killed, +4 [ICON_HAPPINESS_1] Happiness from National Wonders, Citadels provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. [ICON_GREAT_GENERAL] Great Generals can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor grants +1 [ICON_CULTURE] Culture in the capital. +1 [ICON_PRODUCTION] Production from Citadels, and a free [ICON_GREAT_GENERAL] Great General. Newly founded cities start with a [ICON_GREAT_GENERAL] Great General. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will cause Citadels provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. One [ICON_GREAT_ENGINEER] Great Engineer and one [ICON_GREAT_GENERAL] Great General can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks; 50% Production Towards Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Towards Barracks; 50% Production Towards Armories and Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture. 
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BUILDING_HONOR_GENERAL_DESC">
