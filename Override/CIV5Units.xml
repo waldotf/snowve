@@ -39861,6 +39861,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BAGHDAD_HOUSE_OF_WISDOM</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_OXFORD_UNIVERSITY</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 		</Row>
