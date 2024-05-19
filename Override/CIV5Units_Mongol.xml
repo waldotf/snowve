@@ -119586,7 +119586,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
 			<Text>
-				Number of known Techs
+				Number of Known Techs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCULTURE"> 
@@ -119626,132 +119626,132 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
 			<Text>
-				Faith Per Turn
+				Faith [ICON_PEACE] Per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
 			<Text>
-				Total Faith
+				Total Faith [ICON_PEACE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
 			<Text>
-				Number of Born Scientists
+				Number of Born Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
 			<Text>
-				Number of Bought Scientists
+				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
 			<Text>
-				Total Number of Scientists
+				Total Number of Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
 			<Text>
-				Number of Born Engineers
+				Number of Born Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
 			<Text>
-				Number of Bought Engineers
+				Number of Bought Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
 			<Text>
-				Total Number of Engineers
+				Total Number of Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
 			<Text>
-				Number of Born Merchants
+				Number of Born Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
 			<Text>
-				Number of Bought Merchants
+				Number of Bought Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
 			<Text>
-				Total Number of Merchants
+				Total Number of Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
 			<Text>
-				Number of Born Writers
+				Number of Born Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
 			<Text>
-				Number of Bought Writers
+				Number of Bought Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
 			<Text>
-				Total Number of Writers
+				Total Number of Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
 			<Text>
-				Number of Born Artists
+				Number of Born Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
 			<Text>
-				Number of Bought Artists
+				Number of Bought Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
 			<Text>
-				Total Number of Artists
+				Total Number of Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
 			<Text>
-				Number of Born Musicians
+				Number of Born Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
 			<Text>
-				Number of Bought Musicians
+				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
 			<Text>
-				Total Number of Musicians
+				Total Number of Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
 			<Text>
-				Number of Born Generals
+				Number of Born Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
 			<Text>
-				Number of Bought Generals
+				Number of Bought Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
 			<Text>
-				Total Number of Generals
+				Total Number of Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
 			<Text>
-				Number of Born Admirals
+				Number of Born Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
 			<Text>
-				Number of Bought Admirals
+				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
 			<Text>
-				Total Number of Admirals
+				Total Number of Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
@@ -119811,7 +119811,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
 			<Text>
-				Lost Hammers From Last Wonders
+				Lost Hammers From Lost Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
