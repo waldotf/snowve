@@ -141467,6 +141467,10 @@ Fruitstrike
 			<Name>NUKE_FALLOUT_TURNS</Name>
 			<Value>2</Value>
 		</Row>
+		<Row>
+			<Name>NATURAL_WONDER_HAPPINESS_TURN</Name>
+			<Value>5</Value>
+		</Row>
 	</Defines>
 
 	<Table name="DenialInfos">
