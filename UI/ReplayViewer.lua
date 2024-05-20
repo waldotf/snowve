@@ -654,14 +654,8 @@ Panels = {
 					end--]]
 				function DetermineGraphColor(i)
 					local playernum = i;
-					print(string.format('player number %d', playernum))
-					local redNumber = playernum % 2;
-					print(string.format('red color %d', redNumber))
-					playernum = (playernum - playernum % 2) / 2;
-					local blueNumber = playernum % 2;
-					playernum = (playernum - playernum % 2) / 2;
-					local greenNumber = playernum % 2;
-					return {Type = i, Red = redNumber, Green = greenNumber, Blue = blueNumber, Alpha = 1,};				
+					local hue = ((45 * i ) % 360)/360;
+					return ColorFromHSL(hue, 1, .6);
 				end
 
 				panel.PlayerGraphColors = {};
