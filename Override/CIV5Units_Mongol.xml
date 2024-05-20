@@ -113085,11 +113085,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Military Caste
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units cost no maintenance and provide the city with +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Courthouses provide +2 [ICON_HAPPINESS_1] Happiness. Each National Wonder provides +4 [ICON_HAPPINESS_1] Happiness.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
 			<Text>
 				Military Tradition
@@ -142543,7 +142538,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production. Each National Wonder provides +4 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_DISCIPLINE_HELP" />
