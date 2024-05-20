@@ -300266,7 +300266,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_CHIVALRY</PrereqTech>
-			<ObsoleteTech>TECH_RIFLING</ObsoleteTech>
+			<ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
