@@ -649,15 +649,9 @@ Panels = {
 					elseif(IsUniqueColor(GameInfo.Colors[playerColor.SecondaryColor])) then
 						return GameInfo.Colors[playerColor.SecondaryColor];
 					else
-						for color in GameInfo.Colors() do
-							if(IsUniqueColor(color)) then
-								return color;
-							end
-						end
+						--error("Could not find a unique color");
+						return {Type = "COLOR_GREEN", Red = 0, Green = 1, Blue = 0, Alpha = 1,};
 					end
-										
-					--error("Could not find a unique color");
-					return {Type = "COLOR_GREEN", Red = 0, Green = 1, Blue = 0, Alpha = 1,};
 				end
 
 				panel.PlayerGraphColors = {};
