@@ -643,7 +643,7 @@ Panels = {
 					return false;
 				end
 					
-				function DetermineGraphColor(playerColor)
+				--[[function DetermineGraphColor(playerColor)
 					if(IsUniqueColor(GameInfo.Colors[playerColor.PrimaryColor])) then
 						return GameInfo.Colors[playerColor.PrimaryColor];
 					elseif(IsUniqueColor(GameInfo.Colors[playerColor.SecondaryColor])) then
@@ -651,7 +651,17 @@ Panels = {
 					else
 						--error("Could not find a unique color");
 						return {Type = "COLOR_GREEN", Red = 0, Green = 1, Blue = 0, Alpha = 1,};
-					end
+					end--]]
+				function DetermineGraphColor(i)
+					local playernum = i;
+					print(string.format('player number %d', playernum))
+					local redNumber = playernum % 2;
+					print(string.format('red color %d', redNumber))
+					playernum = (playernum - playernum % 2) / 2;
+					local blueNumber = playernum % 2;
+					playernum = (playernum - playernum % 2) / 2;
+					local greenNumber = playernum % 2;
+					return {Type = i, Red = redNumber, Green = greenNumber, Blue = blueNumber, Alpha = 1,};				
 				end
 
 				panel.PlayerGraphColors = {};
@@ -664,7 +674,8 @@ Panels = {
 					
 					IconHookup( civ.PortraitIndex, 32, civ.IconAtlas, graphLegendInstance.LegendIcon );
 					
-					local color = DetermineGraphColor(GameInfo.PlayerColors[player.PlayerColor]);
+					--local color = DetermineGraphColor(GameInfo.PlayerColors[player.PlayerColor]);
+					local color = DetermineGraphColor(i);
 					panel.PlayerGraphColors[i] = color;
 									
 					graphLegendInstance.LegendLine:SetColorVal(color.Red, color.Green, color.Blue, color.Alpha);
