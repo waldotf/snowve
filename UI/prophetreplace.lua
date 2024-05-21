@@ -548,19 +548,13 @@ end
 
 
 function UAEWonderBuilt(playerID, cityID, buildingID)
-local player = Players[playerID]
-local nationalWonders = {47, 48, 49, 50, 51, 52, 53, 54, 113, 114, 124}
-if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then 
-        local city = player:GetCityByID(cityID)
-		local currentBuildingClass = GameInfo.Buildings[buildingID].BuildingClass
-		local buildingClass = GameInfo.BuildingClasses[currentBuildingClass]
-		local id = buildingClass.ID
-		for i=1,11 do 
-			if (id == nationalWonders[i]) then
-				city:ChangeWeLoveTheKingDayCounter(6)
-				local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
-				city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
-			end
+	local player = Players[playerID]
+	if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then 
+    local city = player:GetCityByID(cityID)
+		if (isNationalWonder(buildingID)) then
+			city:ChangeWeLoveTheKingDayCounter(6)
+			local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
+			city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
 		end
 	end
 end
@@ -2827,28 +2821,66 @@ function Honor_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Honor_OnPolicyAdopted);
 
-function Honor_AddGlobalHappinessToNationalWonders_PlayerDoTurn(iPlayer)
-	local nationalWonders = {47, 48, 49, 50, 51, 52, 53, 54, 113, 114, 124};
+local NATIONAL_WONDER_CLASSES = {
+	'BUILDINGCLASS_HEROIC_EPIC',
+	'BUILDINGCLASS_NATIONAL_EPIC',
+	'BUILDINGCLASS_CIRCUS_MAXIMUS',
+	'BUILDINGCLASS_NATIONAL_TREASURY',
+	'BUILDINGCLASS_NATIONAL_COLLEGE',
+	'BUILDINGCLASS_GRAND_TEMPLE',
+	'BUILDINGCLASS_IRONWORKS',
+	'BUILDINGCLASS_OXFORD_UNIVERSITY',
+	'BUILDINGCLASS_HERMITAGE',
+	'BUILDINGCLASS_INTELLIGENCE_AGENCY',
+	'BUILDINGCLASS_TOURIST_CENTER'
+}
 
-	local player = Players[iPlayer]
-	local cities = player:Cities();
-
-	if (player:IsEverAlive() and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)) then
-		local nwCount = 0;
-		
-		for i=1, 11, 1 do
-			if(player:GetBuildingClassCount(nationalWonders[i]) == 1) then
-				nwCount = nwCount + 1;
+local function array_has_value(tab, val)
+	for index, value in ipairs(tab) do
+			if value == val then
+					return true
 			end
-		end
-		local pCity = player:GetCapitalCity();
-		if nwCount>player:GetBuildingClassCount(9999) then
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"], nwCount)
-		end		
 	end
-	
+	return false
 end
-GameEvents.PlayerDoTurn.Add(Honor_AddGlobalHappinessToNationalWonders_PlayerDoTurn);
+
+local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
+
+function isNationalWonder(buildingID)
+	local buildingClass = GameInfo.Buildings[buildingID].BuildingClass
+	local isNational = array_has_value(NATIONAL_WONDER_CLASSES, buildingClass)
+	return isNational
+end
+
+function Honor_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
+	local player = Players[playerID]
+	if (player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)) then
+		if (isNationalWonder(buildingID)) then
+			print('National Wonder constructed, applying honor happiness')
+			local city = player:GetCityByID(cityID)
+			local iNumToSet = city:GetNumBuilding(HONOR_HAPPY_BUILDING) + 1
+			city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, iNumToSet)
+		end
+	end
+end
+GameEvents.CityConstructed.Add(Honor_CheckBuiltBuildingIsNationalWonder);
+
+function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
+	local player = Players[playerID]
+	if (player:IsEverAlive() and policyId == GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) then
+		for city in player:Cities() do
+			local numNationalWonders = 0
+			for building in GameInfo.Buildings() do
+				if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
+					numNationalWonders = numNationalWonders + 1
+				end
+			end
+      city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, numNationalWonders)
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Honor_AddGlobalHappinessFromWondersOnPolicy);
+
 
 function Patronage_MC_OnPolicyAdopted(playerID, policyID)
 	

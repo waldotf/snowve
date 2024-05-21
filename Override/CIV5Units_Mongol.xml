@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66354,7 +66354,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101009,7 +101009,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112177,7 +112177,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition  grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of one [ICON_GREAT_ENGINEER] Great Engineer and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition  grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -113083,11 +113083,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE"> 
 			<Text>
 				Military Caste
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units cost no maintenance and provide the city with +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Courthouses provide +2 [ICON_HAPPINESS_1] Happiness. Each National Wonder provides +4 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -119586,7 +119581,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
 			<Text>
-				Number of known Techs
+				Number of Known Techs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCULTURE"> 
@@ -119626,132 +119621,132 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
 			<Text>
-				Faith Per Turn
+				Faith [ICON_PEACE] Per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
 			<Text>
-				Total Faith
+				Total Faith [ICON_PEACE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
 			<Text>
-				Number of Born Scientists
+				Number of Born Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
 			<Text>
-				Number of Bought Scientists
+				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
 			<Text>
-				Total Number of Scientists
+				Total Number of Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
 			<Text>
-				Number of Born Engineers
+				Number of Born Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
 			<Text>
-				Number of Bought Engineers
+				Number of Bought Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
 			<Text>
-				Total Number of Engineers
+				Total Number of Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
 			<Text>
-				Number of Born Merchants
+				Number of Born Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
 			<Text>
-				Number of Bought Merchants
+				Number of Bought Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
 			<Text>
-				Total Number of Merchants
+				Total Number of Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
 			<Text>
-				Number of Born Writers
+				Number of Born Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
 			<Text>
-				Number of Bought Writers
+				Number of Bought Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
 			<Text>
-				Total Number of Writers
+				Total Number of Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
 			<Text>
-				Number of Born Artists
+				Number of Born Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
 			<Text>
-				Number of Bought Artists
+				Number of Bought Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
 			<Text>
-				Total Number of Artists
+				Total Number of Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
 			<Text>
-				Number of Born Musicians
+				Number of Born Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
 			<Text>
-				Number of Bought Musicians
+				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
 			<Text>
-				Total Number of Musicians
+				Total Number of Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
 			<Text>
-				Number of Born Generals
+				Number of Born Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
 			<Text>
-				Number of Bought Generals
+				Number of Bought Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
 			<Text>
-				Total Number of Generals
+				Total Number of Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
 			<Text>
-				Number of Born Admirals
+				Number of Born Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
 			<Text>
-				Number of Bought Admirals
+				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
 			<Text>
-				Total Number of Admirals
+				Total Number of Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
@@ -119811,7 +119806,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
 			<Text>
-				Lost Hammers From Last Wonders
+				Lost Hammers From Lost Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
@@ -142543,7 +142538,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] towards building Heroic Epic and Circus Maximus and each provide +4 [ICON_GOLD] Gold, +4 [ICON_CULTURE] Culture, and +4 [ICON_PRODUCTION] Production. Each National Wonder provides +4 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_DISCIPLINE_HELP" />
@@ -142656,7 +142651,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of one [ICON_GREAT_ENGINEER] Great Engineer and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
@@ -142846,7 +142841,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor grants +1 [ICON_CULTURE] Culture in the capital. +1 [ICON_PRODUCTION] Production from Citadels, and a free [ICON_GREAT_GENERAL] Great General. Newly founded cities start with a [ICON_GREAT_GENERAL] Great General. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will cause Citadels provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. One [ICON_GREAT_ENGINEER] Great Engineer and one [ICON_GREAT_GENERAL] Great General can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor grants +1 [ICON_CULTURE] Culture in the capital. +1 [ICON_PRODUCTION] Production from Citadels, and a free [ICON_GREAT_GENERAL] Great General. Newly founded cities start with a [ICON_GREAT_GENERAL] Great General. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will cause Citadels provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. One [ICON_GREAT_GENERAL] Great General can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 

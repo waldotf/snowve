@@ -13072,6 +13072,11 @@ int CvPlayer::GetHappinessFromReligion()
 // Happiness from finding Natural Wonders
 int CvPlayer::GetHappinessFromNaturalWonders() const
 {
+	// is it too early for us to have natural wonder happiness?
+	if (GC.getGame().getGameTurn() < GC.getNW_HAPPINESS_TURN())
+	{
+		return 0;
+	}
 	int iNumWonders = GET_TEAM(getTeam()).GetNumNaturalWondersDiscovered();
 
 	int iHappiness = iNumWonders* /*1*/ GC.getHAPPINESS_PER_NATURAL_WONDER();

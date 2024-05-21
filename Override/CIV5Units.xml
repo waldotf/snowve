@@ -39861,6 +39861,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BAGHDAD_HOUSE_OF_WISDOM</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_OXFORD_UNIVERSITY</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 		</Row>
@@ -141462,6 +141466,10 @@ Fruitstrike
 		<Row>
 			<Name>NUKE_FALLOUT_TURNS</Name>
 			<Value>2</Value>
+		</Row>
+		<Row>
+			<Name>NATURAL_WONDER_HAPPINESS_TURN</Name>
+			<Value>5</Value>
 		</Row>
 	</Defines>
 
@@ -300258,7 +300266,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_CHIVALRY</PrereqTech>
-			<ObsoleteTech>TECH_RIFLING</ObsoleteTech>
+			<ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>

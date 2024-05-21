@@ -7707,6 +7707,11 @@ public:
 	{
 		return m_iNUKE_FALLOUT_TURNS;
 	}
+
+	inline int getNW_HAPPINESS_TURN()
+	{
+		return m_iNATURAL_WONDER_HAPPINESS_TURN;
+	}
 	////////////// END DEFINES //////////////////
 
 	void setDLLIFace(ICvEngineUtility4* pDll)
@@ -9674,6 +9679,7 @@ protected:
 	int   m_iMAX_NUKE_DAMAGE;
 	int   m_iMAX_FALLOUT_DAMAGE;
 	int   m_iNUKE_FALLOUT_TURNS;
+	int   m_iNATURAL_WONDER_HAPPINESS_TURN;
 	int   m_iPROMOTION_GOODY_HUT_PICKER;
 	int   m_iIDEOLOGY_PERCENT_CLEAR_VICTORY_PREF;
 	int   m_iIDEOLOGY_SCORE_GRAND_STRATS;

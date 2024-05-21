@@ -5410,13 +5410,7 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 						iNum = kPlayer.getEngineersFromFaith();
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
-										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
-										iNum == 0);
-						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_HONOR", true /*bHideAssert*/);
-						bPolicyCanBuy = (bPolicyCanBuy || 
-										kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
-										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
-										iNum == 0);
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true /*bHideAssert*/))
 					{
