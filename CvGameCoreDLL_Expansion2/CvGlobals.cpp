@@ -1844,6 +1844,7 @@ CvGlobals::CvGlobals() :
 	m_iMAX_NUKE_DAMAGE(75),
 	m_iMAX_FALLOUT_DAMAGE(25),
 	m_iNUKE_FALLOUT_TURNS(2),
+	m_iNATURAL_WONDER_HAPPINESS_TURN(0),
 
 // -- post defines --
 
@@ -6651,6 +6652,7 @@ void CvGlobals::cacheGlobals()
 	m_iMAX_NUKE_DAMAGE = getDefineINT("MAX_NUKE_DAMAGE");
 	m_iMAX_FALLOUT_DAMAGE = getDefineINT("MAX_FALLOUT_DAMAGE");
 	m_iNUKE_FALLOUT_TURNS = getDefineINT("NUKE_FALLOUT_TURNS");
+	m_iNATURAL_WONDER_HAPPINESS_TURN = getDefineINT("NATURAL_WONDER_HAPPINESS_TURN");
 
 	// -- post defines --
 
