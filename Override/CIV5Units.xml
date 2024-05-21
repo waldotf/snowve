@@ -39018,8 +39018,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>221</ID>
-			<Type>BUILDINGCLASS_CUBA_TRAIT_UB2</Type>
-			<DefaultBuilding>BUILDING_CUBA_TRAIT_UB2</DefaultBuilding>
+			<Type>BUILDINGCLASS_DUMMY_CULTURE</Type>
+			<DefaultBuilding>BUILDING_DUMMY_CULTURE</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
@@ -49019,7 +49019,7 @@ Fruitstrike
 			<Yield>4</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_CUBA_TRAIT_UB2</BuildingType>
+			<BuildingType>BUILDING_DUMMY_CULTURE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -89184,7 +89184,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>310</ID>
-			<Type>BUILDING_CUBA_TRAIT_UB2</Type>
+			<Type>BUILDING_DUMMY_CULTURE</Type>
 			<Description>Trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
@@ -89297,7 +89297,7 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_CUBA_TRAIT_UB2</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_DUMMY_CULTURE</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>

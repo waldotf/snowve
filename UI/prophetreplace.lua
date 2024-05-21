@@ -549,12 +549,13 @@ end
 
 function UAEWonderBuilt(playerID, cityID, buildingID)
 	local player = Players[playerID]
+	local cultureBuilding = GameInfoTypes["BUILDING_DUMMY_CULTURE"];
 	if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then 
     local city = player:GetCityByID(cityID)
 		if (isNationalWonder(buildingID)) then
 			city:ChangeWeLoveTheKingDayCounter(6)
-			local iNumToSet = city:GetNumBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"])+3
-			city:SetNumRealBuilding(GameInfoTypes["BUILDING_CUBA_TRAIT_UB2"], iNumToSet)
+			local iNumToSet = city:GetNumBuilding(cultureBuilding)+3
+			city:SetNumRealBuilding(cultureBuilding, iNumToSet)
 		end
 	end
 end
@@ -717,7 +718,7 @@ function CubaCultureYoink(iPlayer) --- Fixed my original broken code by LeeS(Mas
                     end
                 end
             end
-            capital:SetNumRealBuilding(GameInfoTypes.BUILDING_CUBA_TRAIT_UB2, iNumToSet)
+            capital:SetNumRealBuilding(GameInfoTypes.BUILDING_DUMMY_CULTURE, iNumToSet)
         end
     end
 end
