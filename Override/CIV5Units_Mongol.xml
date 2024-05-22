@@ -142564,7 +142564,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital. 3 [ICON_PRODUCTION] Production from National Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
@@ -142651,12 +142651,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth in all cities and +1 [ICON_FOOD] Food from Specialists. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Specialists. Garrisoned units cost no maintenance and cities with a garrison gain +50% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]Grants a free Aqueduct in your first 5 cities. Garrisoned units cost no maintenance and cities with a garrison gain +50% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
