@@ -49454,6 +49454,11 @@ Fruitstrike
 			<Yield>50</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_ZIGGGURAT</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>50</Yield>
