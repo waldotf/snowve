@@ -5357,12 +5357,12 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 
 				if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET", true /*bHideAssert*/)) //here
 				{
-					// Can't be bought if didn't start religion
+					/* allowing late prophet purchases
 					if (eReligion == NO_RELIGION)
 					{
 						iCost = -1;
-					}
-					else
+					} 
+					else */
 					{
 						iCost = kPlayer.GetReligions()->GetCostNextProphet(true /*bIncludeBeliefDiscounts*/, false /*bAdjustForSpeedDifficulty*/);
 					}
