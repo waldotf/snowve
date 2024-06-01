@@ -117869,11 +117869,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
 			<UnitType>UNIT_RANCHERO</UnitType>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_HORDE</CivilizationType>
-			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_ANTI_TANK_GUN</UnitClassType>
 			<UnitType>UNIT_ULAN</UnitType>
-		</Row> -->
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JER</CivilizationType>
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
@@ -274321,7 +274321,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ULAN</UnitType>
-			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
+			<UnitClassType>UNITCLASS_HELICOPTER_GUNSHIP</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CRUSADER</UnitType>
@@ -278771,7 +278771,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ULAN</UnitType>
-			<PromotionType>PROMOTION_CHARGE</PromotionType>
+			<PromotionType>PROMOTION_ANTI_TANK_WEAK</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CRUSADER</UnitType>
@@ -279452,7 +279452,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ULAN</UnitType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
 		<Row>
@@ -298659,9 +298659,9 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_PIKEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ULAN</Help>
-			<Combat>16</Combat>
+			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>90</Cost>
+			<Cost>525</Cost>
 			<FaithCost>180</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -298671,7 +298671,7 @@ Fruitstrike
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_PIKEMAN</Class>
-			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass>
+			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
 			<Food>false</Food>
@@ -298692,8 +298692,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech>
-			<ObsoleteTech>TECH_METALLURGY</ObsoleteTech>
+			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>20</AdvancedStartCost>

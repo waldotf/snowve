@@ -137345,7 +137345,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
 			<Text>
-				Unique unit which replaces the Pikeman. Only the Golden Horde may build it. Behaves like a regular mounted unit but has no combat penalty against cities.
+				Unique unit for the Golden Horde. Unlike the Anti-Tank Gun it replaces, it is an Armor unit with 50 strength and 100% bonus vs Armor units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VANDAL_AXEMAN"> 
