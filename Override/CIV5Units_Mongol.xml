@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14202,11 +14202,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Work Spirituals
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
-			<Text>
-				+1 [ICON_PEACE] Faith for each Horse, Deer and Bison
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS_SHORT"> 
 			<Text>
 				Spirit Animals
@@ -16276,7 +16271,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JARLIQ_HELP">
 			<Text>
-				Unique Caravansary. Yields 2 [ICON_GOLD] Gold, 1 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food on each Pasture.
+				Unique Market. Yields 2 [ICON_GOLD] Gold, 25% [ICON_GOLD]. Also gives +1 [ICON_FOOD] Food on each Pasture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KAUPSTAD"> 
@@ -66354,7 +66349,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101009,7 +101004,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -137345,7 +137340,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
 			<Text>
-				Unique unit which replaces the Pikeman. Only the Golden Horde may build it. Behaves like a regular mounted unit but has no combat penalty against cities.
+				Unique unit for the Golden Horde. Unlike the Anti-Tank Gun it replaces, it is an Armor unit with 50 strength and 100% bonus vs Armor units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VANDAL_AXEMAN"> 
@@ -142296,7 +142291,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold from buildings unlocked by Religious Beliefs (not Houses of Worship).</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building; +3 of each of those yields for each city with two.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -142304,14 +142299,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE">
-			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +3 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +3 [ICON_HAPPINESS_1] Happiness. The Ironworks provides +4 [ICON_FOOD] Food, +4 [ICON_RESEARCH] Science, +4 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT">
 			<Text>Apostolic Palace</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE">
-			<Text>The Grand Temple provides +6 [ICON_FOOD] Food, +6 [ICON_SCIENCE] Science, +6 [ICON_GOLD] Gold, +3 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>The Grand Temple provides +6 [ICON_FOOD] Food, +6 [ICON_RESEARCH] Science, +6 [ICON_GOLD] Gold, +3 [ICON_HAPPINESS_1] Happiness. The Ironworks provides +4 [ICON_PRODUCTION] PRoduction, +4 [ICON_PEACE] Faith, +4 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT">
 			<Text>Ecumenical Patriarchate</Text>
@@ -142564,7 +142559,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_POLICY_LANDED_ELITE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Landed Elite[ENDCOLOR][NEWLINE]+15% [ICON_FOOD] Growth and +2 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital. 3 [ICON_PRODUCTION] Production from National Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
@@ -142651,12 +142646,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth in all cities and +1 [ICON_FOOD] Food from Specialists. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Specialists. Garrisoned units cost no maintenance and cities with a garrison gain +50% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]Grants a free Aqueduct in your first 5 cities. Garrisoned units cost no maintenance and cities with a garrison gain +50% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
@@ -142816,7 +142811,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Sheep, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
