@@ -118,6 +118,7 @@ CvBeliefEntry::CvBeliefEntry() :
 #else
 	m_ppiImprovementYieldChanges(NULL),
 	m_ppiBuildingClassYieldChanges(NULL),
+	m_ppiFaithBuildingYieldChanges(NULL),
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	m_ppiBuildingClassFlavorChanges(NULL),
 #endif
@@ -160,6 +161,7 @@ CvBeliefEntry::~CvBeliefEntry()
 #else
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
+	CvDatabaseUtility::SafeDelete2DArray(m_ppiFaithBuildingYieldChanges);
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassFlavorChanges);
 #endif
@@ -633,6 +635,14 @@ int CvBeliefEntry::GetBuildingClassYieldChange(int i, int j) const
 #endif
 }
 
+
+/// Yield change for faith buildings by number 
+int CvBeliefEntry::GetFaithBuildingYieldChange(int i, int j) const
+{
+	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
+	return m_ppiFaithBuildingYieldChanges[i][j];
+}
+
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 /// Yield change for a specific BuildingClass by yield type
 int CvBeliefEntry::GetBuildingClassFlavorChange(int i, int j) const
@@ -962,6 +972,26 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		}
 	}
 
+	/// faithbuildingyieldchanges (for new sacred sites)
+	{
+		kUtility.Initialize2DArray(m_ppiFaithBuildingYieldChanges, "BuildingClasses", "Yields");
+		std::string strKey("Belief_FaithBuildingYieldChanges");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select NumBuildings, Yields.ID as YieldID, YieldChange from Belief_FaithBuildingYieldChanges inner join Yields on Yields.Type = YieldType where BeliefType = ?");
+		}
+
+		pResults->Bind(1, szBeliefType);
+
+		while(pResults->Step())
+		{
+			const int iCount = pResults->GetInt(0);
+			const int iYieldID = pResults->GetInt(1);
+			const int iYieldChange = pResults->GetInt(2);
+			m_ppiFaithBuildingYieldChanges[iCount][iYieldID] = iYieldChange;
+		}
+	}
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	//BuildingClassFlavorChanges
 	{
@@ -1821,6 +1851,25 @@ int CvReligionBeliefs::GetBuildingClassYieldChange(BuildingClassTypes eBuildingC
 		}
 	}
 
+	return rtnValue;
+}
+
+/// Get yield change for multiple faith buildings (for sacred sites)
+int CvReligionBeliefs::GetFaithBuildingYieldChange(int iCount, YieldTypes eYieldType, int iFollowers) const
+{
+	CvBeliefXMLEntries* pBeliefs = GC.GetGameBeliefs();
+	int rtnValue = 0;
+
+	for(int i = 0; i < pBeliefs->GetNumBeliefs(); i++)
+	{
+		if(HasBelief((BeliefTypes)i))
+		{
+			if(iFollowers >= pBeliefs->GetEntry(i)->GetMinFollowers())
+			{
+				rtnValue += pBeliefs->GetEntry(i)->GetFaithBuildingYieldChange(iCount, eYieldType);
+			}
+		}
+	}
 	return rtnValue;
 }
 
