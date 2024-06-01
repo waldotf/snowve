@@ -29858,6 +29858,12 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_SPIRIT_ANIMALS</BeliefType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SUN_GOD</BeliefType>
 			<ResourceType>RESOURCE_COCOA</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>

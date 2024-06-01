@@ -14202,11 +14202,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Work Spirituals
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
-			<Text>
-				+1 [ICON_PEACE] Faith for each Horse, Deer and Bison
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS_SHORT"> 
 			<Text>
 				Spirit Animals
@@ -142816,7 +142811,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Sheep, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
