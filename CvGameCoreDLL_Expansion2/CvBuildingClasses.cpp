@@ -69,6 +69,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iGlobalFreeExperience(0),
 	m_iFoodKept(0),
 	m_bAirlift(false),
+	m_bFaithBuilding(false),
 	m_iAirModifier(0),
 	m_iNukeModifier(0),
 	m_iNukeExplosionRand(0),
@@ -348,6 +349,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iGlobalFreeExperience = kResults.GetInt("GlobalExperience");
 	m_iFoodKept = kResults.GetInt("FoodKept");
 	m_bAirlift = kResults.GetBool("Airlift");
+	m_bFaithBuilding = kResults.GetBool("FaithBuilding");
 	m_iAirModifier = kResults.GetInt("AirModifier");
 	m_iNukeModifier = kResults.GetInt("NukeModifier");
 	m_iNukeExplosionRand = kResults.GetInt("NukeExplosionRand");
@@ -1168,6 +1170,12 @@ int CvBuildingEntry::GetFoodKept() const
 bool CvBuildingEntry::IsAirlift() const
 {
 	return m_bAirlift;
+}
+
+/// Is this building a faith building (should Sacred Sites apply to it)?
+bool CvBuildingEntry::IsFaithBuilding() const
+{
+	return m_bFaithBuilding;
 }
 
 /// Modifier to city air defense

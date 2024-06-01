@@ -125,6 +125,7 @@ public:
 	int GetResourceQuantityModifier(int i) const;
 	int GetImprovementYieldChange(ImprovementTypes eIndex1, YieldTypes eIndex2) const;
 	int GetBuildingClassYieldChange(int i, int j) const;
+	int GetFaithBuildingYieldChange(int i, int j) const;
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	int GetBuildingClassFlavorChange(int i, int j) const;
 #endif
@@ -244,12 +245,14 @@ protected:
 #ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
 	std::pair<int**, size_t> m_ppiImprovementYieldChanges;
 	std::pair<int**, size_t> m_ppiBuildingClassYieldChanges;
+	std::pair<int**, size_t> m_ppiFaithBuildingYieldChanges;
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	std::pair<int**, size_t> m_ppiBuildingClassFlavorChanges;
 #endif
 #else
 	int** m_ppiImprovementYieldChanges;
 	int** m_ppiBuildingClassYieldChanges;
+	int** m_ppiFaithBuildingYieldChanges;
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	int** m_ppiBuildingClassFlavorChanges;
 #endif
@@ -506,6 +509,7 @@ public:
 	int GetResourceQuantityModifier(ResourceTypes eResource) const;
 	int GetImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield) const;
 	int GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType, int iFollowers) const;
+	int GetFaithBuildingYieldChange(int iCount, YieldTypes eYieldType, int iFollowers) const;
 #ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
 	int GetBuildingClassFlavorChange(BuildingClassTypes eBuildingClass, FlavorTypes eFlavorType) const;
 #endif

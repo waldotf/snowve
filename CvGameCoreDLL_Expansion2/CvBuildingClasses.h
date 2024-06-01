@@ -138,6 +138,7 @@ public:
 	int GetGlobalFreeExperience() const;
 	int GetFoodKept() const;
 	bool IsAirlift() const;
+	bool IsFaithBuilding() const;
 	int GetAirModifier() const;
 	int GetNukeModifier() const;
 	int GetNukeExplosionRand() const;
@@ -381,6 +382,7 @@ private:
 	int m_iGlobalFreeExperience;
 	int m_iFoodKept;
 	bool m_bAirlift;
+	bool m_bFaithBuilding;
 	int m_iAirModifier;
 	int m_iNukeModifier;
 	int m_iNukeExplosionRand;

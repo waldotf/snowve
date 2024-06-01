@@ -174,6 +174,7 @@ CvCity::CvCity() :
 	, m_iNumGreatPeople("CvCity::m_iNumGreatPeople", m_syncArchive)
 	, m_iBaseGreatPeopleRate("CvCity::m_iBaseGreatPeopleRate", m_syncArchive)
 	, m_iGreatPeopleRateModifier("CvCity::m_iGreatPeopleRateModifier", m_syncArchive)
+	, m_iNumFaithBuilding("CvCity::m_iNumFaithBuilding", m_syncArchive)
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	, m_iJONSCultureStoredT100("CvCity::m_iJONSCultureT100Stored", m_syncArchive, true)
 #else
@@ -905,6 +906,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iNumGreatPeople = 0;
 	m_iBaseGreatPeopleRate = 0;
 	m_iGreatPeopleRateModifier = 0;
+	m_iNumFaithBuilding = 0;
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	m_iJONSCultureStoredT100 = 0;
 #else
@@ -7133,6 +7135,10 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 		}
 
 		changeGreatPeopleRateModifier(pBuildingInfo->GetGreatPeopleRateModifier() * iChange);
+		if(pBuildingInfo->IsFaithBuilding())
+		{
+			changeNumFaithBuilding(1);
+		}
 		changeFreeExperience(pBuildingInfo->GetFreeExperience() * iChange);
 		ChangeMaxAirUnits(pBuildingInfo->GetAirModifier() * iChange);
 		changeNukeModifier(pBuildingInfo->GetNukeModifier() * iChange);
@@ -7575,7 +7581,11 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 				{
 					iReligionYieldChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetCityYieldChange((YieldTypes)iYield);
 				}
-
+				int iNumFaithBuilding = getNumFaithBuilding();
+				if(pReligion->m_Beliefs.GetFaithBuildingYieldChange(iNumFaithBuilding, (YieldTypes)iYield, iFollowers) > 0)
+				{
+					iReligionYieldChange += pReligion->m_Beliefs.GetFaithBuildingYieldChange(iNumFaithBuilding, (YieldTypes)iYield, iFollowers);
+				}
 				switch(iYield)
 				{
 				case YIELD_CULTURE:
@@ -7656,17 +7666,6 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 							{
 								iYieldFromBuilding += pReligion->m_Beliefs.GetYieldChangeWorldWonder((YieldTypes)iYield);
 							}
-
-#ifdef NQ_CHEAT_SACRED_SITES_AFFECTS_GOLD
-							if (iYield == YIELD_GOLD || iYield == YIELD_FAITH) // and now also faith ... man this is getting ugly
-							{
-								CvBuildingEntry *pkEntry = GC.getBuildingInfo(eBuilding);
-								if (pkEntry && pkEntry->GetFaithCost() > 0 && pkEntry->IsUnlockedByBelief() && pkEntry->GetProductionCost() == -1)
-								{
-									iYieldFromBuilding += pReligion->m_Beliefs.GetFaithBuildingTourism(); // ... super ugly...
-								}
-							} // ... may Google forgive my eSoul...
-#endif
 							switch(iYield)
 							{
 							case YIELD_CULTURE:
@@ -8677,6 +8676,19 @@ void CvCity::changeGreatPeopleRateModifier(int iChange)
 {
 	VALIDATE_OBJECT
 	m_iGreatPeopleRateModifier = (m_iGreatPeopleRateModifier + iChange);
+}
+
+// faith building count
+int CvCity::getNumFaithBuilding() const
+{
+	VALIDATE_OBJECT
+	return m_iNumFaithBuilding;
+}
+
+void CvCity::changeNumFaithBuilding(int iChange)
+{
+	VALIDATE_OBJECT
+	m_iNumFaithBuilding += iChange;
 }
 
 
@@ -15855,6 +15867,7 @@ void CvCity::read(FDataStream& kStream)
 	kStream >> m_iNumGreatPeople;
 	kStream >> m_iBaseGreatPeopleRate;
 	kStream >> m_iGreatPeopleRateModifier;
+	kStream >> m_iNumFaithBuilding;
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	kStream >> m_iJONSCultureStoredT100;
 #else
@@ -16220,6 +16233,7 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_iNumGreatPeople;
 	kStream << m_iBaseGreatPeopleRate;
 	kStream << m_iGreatPeopleRateModifier;
+	kStream << m_iNumFaithBuilding;
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	kStream << m_iJONSCultureStoredT100;
 #else

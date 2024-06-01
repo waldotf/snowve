@@ -386,6 +386,9 @@ public:
 	int getGreatPeopleRateModifier() const;
 	void changeGreatPeopleRateModifier(int iChange);
 
+	int getNumFaithBuilding() const;
+	void changeNumFaithBuilding(int iChange);
+
 	// Culture stuff
 
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
@@ -966,6 +969,7 @@ protected:
 	FAutoVariable<int, CvCity> m_iNumGreatPeople;
 	FAutoVariable<int, CvCity> m_iBaseGreatPeopleRate;
 	FAutoVariable<int, CvCity> m_iGreatPeopleRateModifier;
+	FAutoVariable<int, CvCity> m_iNumFaithBuilding;
 #ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	FAutoVariable<int, CvCity> m_iJONSCultureStoredT100;
 #else
