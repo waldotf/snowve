@@ -77387,7 +77387,6 @@ Fruitstrike
 			<ArtDefineTag>COURTHOUSE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<PrereqTech>TECH_CURRENCY</PrereqTech>
-			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
@@ -77403,6 +77402,8 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
 		</Row>
 		<Row>
 			<ID>224</ID>
@@ -298717,7 +298718,7 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_PIKEMAN</Class>
+			<Class>UNITCLASS_ANTI_TANK_GUN</Class>
 			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
