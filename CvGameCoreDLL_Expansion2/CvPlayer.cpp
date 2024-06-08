@@ -15153,7 +15153,7 @@ void CvPlayer::DoGreatPersonExpended(UnitTypes eGreatPersonUnit)
 #else
 				int iHalicarnassusGold = pHalicarnassusInfo->GetGreatPersonExpendGold();
 #endif
-
+#ifdef STEAM_REPORTING
 				int32 iTotalHalicarnassusGold = 0;
 				if(gDLL->GetSteamStat(ESTEAMSTAT_HALICARNASSUSGOLDEARNED, &iTotalHalicarnassusGold))
 				{
@@ -15164,6 +15164,7 @@ void CvPlayer::DoGreatPersonExpended(UnitTypes eGreatPersonUnit)
 						gDLL->UnlockAchievement(ACHIEVEMENT_SPECIAL_HALICARNASSUS_GOLD);
 					}
 				}
+#endif
 			}
 		}
 	}
@@ -28170,6 +28171,7 @@ void CvPlayer::doArmySize()
 			numUnits += GetNumUnitsWithUnitAI((UnitAITypes)iI, false, true);
 		}
 	}
+#ifdef STEAM_REPORTING
 	gDLL->GetSteamStat(ESTEAMSTAT_STANDINGARMY, &nLargestArmy);
 
 	if(nLargestArmy < numUnits)
@@ -28178,6 +28180,7 @@ void CvPlayer::doArmySize()
 
 		CvAchievementUnlocker::Check_PSG();
 	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------

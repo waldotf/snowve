@@ -6543,7 +6543,9 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 					const HandicapTypes eHandicapDeity = static_cast<HandicapTypes>(7);
 
 					//Games Won Stat
+#ifdef STEAM_REPORTING
 					gDLL->IncrementSteamStat(ESTEAMSTAT_TOTAL_WINS);
+#endif
 
 					//Victory on Map Sizes
 					WorldSizeTypes	winnerMapSize = GC.getMap().getWorldSize();

@@ -6864,8 +6864,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #else
 								owningPlayer.incrementGreatGeneralsCreated();
 #endif
-								if (!pFreeUnit->jumpToNearestValidPlot())
-									pFreeUnit->kill(false);	// Could not find a valid spot!
 #ifdef NQ_WAR_HERO
 								if (owningPlayer.IsWarHero())
 								{
@@ -13214,10 +13212,12 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	}
 
 	//Achievement test for purchasing 1000 tiles
+#ifdef STEAM_REPORTING
 	if(thisPlayer.isHuman() && !GC.getGame().isGameMultiPlayer())
 	{
 		gDLL->IncrementSteamStatAndUnlock(ESTEAMSTAT_TILESPURCHASED, 1000, ACHIEVEMENT_PURCHASE_1000TILES);
 	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -14346,10 +14346,12 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		}
 	}
 	//Increment for stat tracking and achievements
+#ifdef STEAM_REPORTING
 	if(pUnit->isHuman())
 	{
 		IncrementUnitStatCount(pUnit);
 	}
+#endif
 #ifdef ENHANCED_GRAPHS
 	if (GC.getUnitInfo(eUnitType)->GetUnitCombatType() != NO_UNITCOMBAT)
 	{
@@ -15388,7 +15390,9 @@ bool CvCity::doCheckProduction()
 						auto_ptr<ICvCity1> pDllCity(new CvDllCity(this));
 						DLLUI->AddDeferredWonderCommand(WONDER_REMOVED, pDllCity.get(), (BuildingTypes) eExpiredBuilding, 0);
 						//Add "achievement" for sucking it up
+#ifdef STEAM_REPORTING
 						gDLL->IncrementSteamStatAndUnlock(ESTEAMSTAT_BEATWONDERS, 10, ACHIEVEMENT_SUCK_AT_WONDERS);
+#endif
 					}
 
 					iProductionGold = ((iBuildingProduction * iMaxedBuildingGoldPercent) / 100);
@@ -17266,6 +17270,7 @@ void CvCity::CheckForAchievementBuilding(BuildingTypes eBuilding)
 //	--------------------------------------------------------------------------------
 void CvCity::IncrementUnitStatCount(CvUnit* pUnit)
 {
+#ifdef STEAM_REPORTING
 	CvString szUnitType = pUnit->getUnitInfo().GetType();
 
 	if(szUnitType == "UNIT_WARRIOR")
@@ -17604,6 +17609,7 @@ void CvCity::IncrementUnitStatCount(CvUnit* pUnit)
 	{
 		gDLL->UnlockAchievement(ACHIEVEMENT_ALL_UNITS);
 	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -17618,6 +17624,7 @@ bool CvCity::AreAllUnitsBuilt()
 	int iUnitStatStart = 1;   //As they're defined on the backend
 	int iUnitStatEnd = 79;
 	int32 nStat = 0;
+#ifdef STEAM_REPORTING
 
 	for(iI = iUnitStatStart; iI < iUnitStatEnd; iI++)
 	{
@@ -17638,6 +17645,8 @@ bool CvCity::AreAllUnitsBuilt()
 		}
 	}
 	return true;
+#endif STEAM_REPORTING
+	return false;
 
 }
 

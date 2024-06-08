@@ -3009,6 +3009,7 @@ void CvCityBuildings::SetNumRealBuildingTimed(BuildingTypes eIndex, int iNewValu
 		}
 
 		//Achievement for Temples
+#ifdef STEAM_REPORTING
 		const char* szBuildingTypeC = buildingEntry->GetType();
 		CvString szBuildingType = szBuildingTypeC;
 		if(szBuildingType == "BUILDING_TEMPLE")
@@ -3018,6 +3019,7 @@ void CvCityBuildings::SetNumRealBuildingTimed(BuildingTypes eIndex, int iNewValu
 				gDLL->IncrementSteamStatAndUnlock(ESTEAMSTAT_TEMPLES, 1000, ACHIEVEMENT_1000TEMPLES);
 			}
 		}
+#endif
 
 		if(buildingEntry->GetPreferredDisplayPosition() > 0)
 		{
@@ -3984,6 +3986,7 @@ void CvCityBuildings::IncrementWonderStats(BuildingClassTypes eIndex)
 	if(pkBuildingClassInfo == NULL)
 		return;
 
+#ifdef STEAM_REPORTING
 	const char* szWonderTypeChar = pkBuildingClassInfo->GetType();
 	CvString szWonderType = szWonderTypeChar;
 
@@ -4156,6 +4159,7 @@ void CvCityBuildings::IncrementWonderStats(BuildingClassTypes eIndex)
 	{
 		gDLL->UnlockAchievement(ACHIEVEMENT_SPECIAL_ANCIENT_WONDERS);
 	}
+#endif
 
 }
 bool CvCityBuildings::CheckForAllWondersBuilt()
@@ -4164,7 +4168,7 @@ bool CvCityBuildings::CheckForAllWondersBuilt()
 	int iStartStatWonder = ESTEAMSTAT_ANGKORWAT;
 	int iEndStatWonder = ESTEAMSTAT_PYRAMIDS;		//Don't include the united nations because it was removed in BNW.
 	int32 nStat;
-
+#ifdef STEAM_REPORTING
 	for(iI = iStartStatWonder; iI < iEndStatWonder; iI++)
 	{
 		if(gDLL->GetSteamStat((ESteamStat)iI, &nStat))
@@ -4175,6 +4179,7 @@ bool CvCityBuildings::CheckForAllWondersBuilt()
 			}
 		}
 	}
+#endif
 	return true;
 }
 
@@ -4182,6 +4187,8 @@ bool CvCityBuildings::CheckForSevenAncientWondersBuilt()
 {
 	GUID guid;
 	ExtractGUID(CIV5_DLC_06_PACKAGEID, guid);
+
+#ifdef STEAM_REPORTING
 
 	if(gDLL->IsDLCValid(guid))
 	{
@@ -4213,6 +4220,7 @@ bool CvCityBuildings::CheckForSevenAncientWondersBuilt()
 		}
 		return true;
 	}
+#endif
 	return false;
 }
 

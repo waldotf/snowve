@@ -36,6 +36,7 @@ bool CvAchievementUnlocker::Check_PSG()
 	int32 iGeneralsStat = 0;
 	int32 iWinsStat = 0;
 	int32 iArmyStat = 0;
+#ifdef STEAM_REPORTING
 	if(gDLL->GetSteamStat(ESTEAMSTAT_GREATGENERALS, &iGeneralsStat) &&
 	        gDLL->GetSteamStat(ESTEAMSTAT_TOTAL_WINS, &iWinsStat) &&
 	        gDLL->GetSteamStat(ESTEAMSTAT_STANDINGARMY, &iArmyStat))
@@ -46,6 +47,7 @@ bool CvAchievementUnlocker::Check_PSG()
 			return true;
 		}
 	}
+#endif
 	return false;
 }
 //------------------------------------------------------------------------------
