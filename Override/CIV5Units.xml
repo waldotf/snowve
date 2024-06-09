@@ -149114,7 +149114,7 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_LEAGUES</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_LEAGUES</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_LEAGUES_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>

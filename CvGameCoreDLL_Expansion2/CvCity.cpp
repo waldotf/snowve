@@ -285,6 +285,7 @@ CvCity::CvCity() :
 	, m_iUnmoddedHappinessFromBuildings(0)
 	, m_bRouteToCapitalConnectedLastTurn(false)
 	, m_bRouteToCapitalConnectedThisTurn(false)
+	, m_bFinishedOrderThisTurn(false)
 	, m_strName("")
 	, m_orderQueue()
 	, m_yieldChanges( NUM_YIELD_TYPES )
@@ -2209,6 +2210,17 @@ bool CvCity::IsRouteToCapitalConnected(void)
 	return m_bRouteToCapitalConnectedThisTurn;
 }
 
+// ---------------------------------------------------------------------------------
+
+bool CvCity::IsFinishedOrderThisTurn() const
+{
+	return m_bFinishedOrderThisTurn;
+}
+
+void CvCity::SetFinishedOrderThisTurn(bool bFinished)
+{
+	m_bFinishedOrderThisTurn = bFinished;
+}
 
 //	--------------------------------------------------------------------------------
 void CvCity::createGreatGeneral(UnitTypes eGreatPersonUnit)
@@ -11042,7 +11054,7 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 
 	int iProcessYield = 0;
 
-	if(getProductionToYieldModifier(eIndex) != 0)
+	if(getProductionToYieldModifier(eIndex) != 0 && !IsFinishedOrderThisTurn())
 	{
 		CvAssertMsg(eIndex != YIELD_PRODUCTION, "GAMEPLAY: should not be trying to convert Production into Production via process.");
 
@@ -15593,7 +15605,7 @@ void CvCity::doProduction(bool bAllowNoProduction)
 		}
 	}
 #endif
-
+	SetFinishedOrderThisTurn(false);
 	if(!bAllowNoProduction && !isProduction())
 	{
 		return;
@@ -15643,6 +15655,7 @@ void CvCity::doProduction(bool bAllowNoProduction)
 			int iOldProdDiff = getRawProductionDifferenceTimes100(bIsFoodProd, false);
 #endif
 			popOrder(0, true, true);
+			SetFinishedOrderThisTurn(true);
 #ifdef AUI_CITY_FIX_DO_PRODUCTION_CONSIDER_FOOD_HAMMERS_FROM_NEW_BUILDING
 			if (!bIsFoodProd && !isFoodProduction())
 			{
@@ -16165,6 +16178,7 @@ void CvCity::read(FDataStream& kStream)
 
 	kStream >> m_bRouteToCapitalConnectedLastTurn;
 	kStream >> m_bRouteToCapitalConnectedThisTurn;
+	kStream >> m_bFinishedOrderThisTurn;
 	kStream >> m_strName;
 
 	kStream >> m_bOwedCultureBuilding;
@@ -16428,6 +16442,7 @@ void CvCity::write(FDataStream& kStream) const
 
 	kStream << m_bRouteToCapitalConnectedLastTurn;
 	kStream << m_bRouteToCapitalConnectedThisTurn;
+	kStream << m_bFinishedOrderThisTurn;
 	kStream << m_strName;
 	kStream << m_bOwedCultureBuilding;
 
