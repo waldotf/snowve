@@ -119814,6 +119814,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Number of Revealed Tiles
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
+			<Text>
+				Turns of Cities Stagnated
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
+			<Text>
+				Damage Healed
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data

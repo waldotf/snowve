@@ -15224,6 +15224,9 @@ void CvCity::doGrowth()
 		if(GetCityCitizens()->IsForcedAvoidGrowth())  // don't grow a city if we are at avoid growth
 		{
 			setFood(growthThreshold());
+#ifdef ENHANCED_GRAPHS
+			GetPlayer()->ChangeTurnsStagnated(1);
+#endif
 		}
 		else
 		{

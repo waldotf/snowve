@@ -241932,6 +241932,14 @@ Fruitstrike
 			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNSSTAGNATED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNSSTAGNATED</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

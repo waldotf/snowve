@@ -189,6 +189,8 @@ CvPlayer::CvPlayer() :
 	, m_iProductionGoldFromWonders(0)
 	, m_iNumChops(0)
 	, m_iNumTimesOpenedDemographics(0)
+	, m_iUnitsDamageHealed(0)
+	, m_iTurnsStagnated(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -909,6 +911,8 @@ void CvPlayer::uninit()
 	m_iProductionGoldFromWonders = 0;
 	m_iNumChops = 0;
 	m_iNumTimesOpenedDemographics = 0;
+	m_iUnitsDamageHealed = 0;
+	m_iTurnsStagnated = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -10023,6 +10027,27 @@ void CvPlayer::ChangeNumTimesOpenedDemographics(int iChange)
 {
 	m_iNumTimesOpenedDemographics = (m_iNumTimesOpenedDemographics + iChange);
 }
+
+int CvPlayer::GetUnitsDamageHealed() const
+{
+	return m_iUnitsDamageHealed;
+}
+
+void CvPlayer::ChangeUnitsDamageHealed(int iChange)
+{
+	m_iUnitsDamageHealed += iChange;
+}
+
+int CvPlayer::GetTurnsStagnated() const
+{
+	return m_iTurnsStagnated;
+}
+
+void CvPlayer::ChangeTurnsStagnated(int iChange)
+{
+	m_iTurnsStagnated += iChange;
+}
+
 bool CvPlayer::GetMayaBoostScientist() const
 {
 	return m_bMayaBoostScientist;
@@ -25083,6 +25108,8 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iProductionGoldFromWonders;
 		kStream >> m_iNumChops;
 		kStream >> m_iNumTimesOpenedDemographics;
+		kStream >> m_iUnitsDamageHealed;
+		kStream >> m_iTurnsStagnated;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25734,6 +25761,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iProductionGoldFromWonders;
 	kStream << m_iNumChops;
 	kStream << m_iNumTimesOpenedDemographics;
+	kStream << m_iUnitsDamageHealed;
+	kStream << m_iTurnsStagnated;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28434,6 +28463,10 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS"), iGameTurn, GetProductionGoldFromWonders());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS"), iGameTurn, GetNumTimesOpenedDemographics());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITSDAMAGEHEALED"), iGameTurn, GetUnitsDamageHealed());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)
