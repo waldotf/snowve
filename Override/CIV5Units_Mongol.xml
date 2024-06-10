@@ -2687,7 +2687,7 @@
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_HELP">
-		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, you only need 1 Cooperative building to unlock your Ideology. Requires 1 [ICON_RES_COAL] Coal. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
+		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, you only need 1 Cooperative building to unlock your Ideology. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_STRATEGY">
 		<Text>Unique Chilean Replacement for the Factory. As a normal Factory, it provides +4 Production, +10% Production and 2 Engineer Specialists. Unlike a normal Factory however, only 1 is needed to choose an Ideology. Requires 1 Coal.</Text>
@@ -15521,7 +15521,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PRUSSIAN_FACTORY_HELP"> 
 			<Text>
-				Unique Building replacing the Factory. This building is cheaper and does not require [ICON_RES_COAL] Coal.[NEWLINE]Provides +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.[NEWLINE][NEWLINE]City must have a workshop.
+				Unique Building replacing the Factory. This building is cheaper; building three unlocks Ideology. City must have a Workshop.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ZAVOD"> 
@@ -15541,12 +15541,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FACTORY_HELP"> 
 			<Text>
-				Requires 1 [ICON_RES_COAL] Coal.[NEWLINE]Additionally provides +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.[NEWLINE][NEWLINE]City must have a workshop
+				City must have a Workshop.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FACTORY_STRATEGY"> 
 			<Text>
-				The Factory is an Industrial-era building which greatly increases a city's [ICON_PRODUCTION] Production. The city must already possess a Workshop (or Longhouse). 1 [ICON_RES_COAL] Coal is consumed when a Factory is created.
+				The Factory is an Industrial-era building which greatly increases a city's [ICON_PRODUCTION] Production. The city must already possess a Workshop.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FALU_GRUVA"> 
