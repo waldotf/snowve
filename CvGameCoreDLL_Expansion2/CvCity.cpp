@@ -13151,7 +13151,7 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	iCost /= iDivisor;
 	iCost *= iDivisor;
 
-	return iCost;
+	return max(iCost, 15);
 }
 
 //	--------------------------------------------------------------------------------
