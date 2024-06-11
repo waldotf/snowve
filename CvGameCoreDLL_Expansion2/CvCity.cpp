@@ -5909,8 +5909,8 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 	// same type production malus
 	if(thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
 	{
-		iTempMod = thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() * thisPlayer.GetNumUnitClassesBeingBuilt(eUnit);
-		iMultiplier += iTempMod;
+		iTempMod = thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() * (thisPlayer.GetNumUnitClassesBeingBuilt(eUnit) - 1);
+		iMultiplier -= iTempMod;
 	}
 
 	// City Space mod
@@ -6082,8 +6082,8 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 
 	if(GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
 	{
-		iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() * GET_PLAYER(getOwner()).GetNumBuildingClassesBeingBuilt(eBuilding);
-		iMultiplier -= iTempMod;
+		iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() * (GET_PLAYER(getOwner()).GetNumBuildingClassesBeingBuilt(eBuilding) -1);
+		iMultiplier += iTempMod;
 	}
 
 	return iMultiplier;

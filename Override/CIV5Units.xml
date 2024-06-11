@@ -255393,6 +255393,7 @@ Fruitstrike
 		<Column name="FreeCapitalBuilding" type="text" default="NULL" />
 		<!-- Ashwin: edit kill yield caps here-->
 		<Column name="KillYieldCap" type="int" default="30"/> 
+		<Column name="SameTypeProductionModifier" type="int" default="0"/>
 	</Table>
 	<Traits>
 		<Delete />
@@ -265126,6 +265127,7 @@ Fruitstrike
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
 			<FreeBuildingOnConquest>BUILDING_SEAPORT</FreeBuildingOnConquest>
+			<SameTypeProductionModifier>5</SameTypeProductionModifier>
 		</Row>
 		<Row>
 			<ID>105</ID>

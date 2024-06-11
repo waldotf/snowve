@@ -1695,7 +1695,7 @@
 			<Text>Chain of the Earth</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_MC_CHAIN_OF_THE_EARTH">
-			<Text>All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport.
+			<Text>All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport. Cities get +5% [ICON_PRODUCTION] Production for each other city building the same building; they get -5% [ICON_PRODUCTION] for each other city building the same unit.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_JFD_GOLD_FROM_DTRS">
