@@ -5906,6 +5906,13 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		}
 	}
 
+	// same type production malus
+	if(thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
+	{
+		iTempMod = thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() * thisPlayer.GetNumUnitClassesBeingBuilt(eUnit);
+		iMultiplier += iTempMod;
+	}
+
 	// City Space mod
 	if(pkUnitInfo->GetSpaceshipProject() != NO_PROJECT)
 	{
@@ -6071,6 +6078,12 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 		{
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CAPITAL_BUILDING_TRAIT", iTempMod);
 		}
+	}
+
+	if(GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
+	{
+		iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() * GET_PLAYER(getOwner()).GetNumBuildingClassesBeingBuilt(eBuilding);
+		iMultiplier -= iTempMod;
 	}
 
 	return iMultiplier;

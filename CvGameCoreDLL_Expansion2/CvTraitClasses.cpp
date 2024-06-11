@@ -93,6 +93,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_iTradeRouteResourceModifier(0),
 	m_iUniqueLuxuryCities(0),
 	m_iUniqueLuxuryQuantity(0),
+	m_iSameTypeProductionModifier(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
@@ -624,6 +625,11 @@ int CvTraitEntry::GetKillYieldCap() const
 	return m_iKillYieldCap;
 }
 
+int CvTraitEntry::GetSameTypeProductionModifier() const
+{
+	return m_iSameTypeProductionModifier;
+}
+
 // CMP DLL Table inserts ~EAP
 
 TechTypes CvTraitEntry::GetFreeBuildingPrereqTech() const
@@ -1145,6 +1151,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iTradeBuildingModifier				= kResults.GetInt("TradeBuildingModifier");
 	// Ashwin: getting kill yield cap
 	m_iKillYieldCap							= kResults.GetInt("KillYieldCap");
+	m_iSameTypeProductionModifier			= kResults.GetInt("SameTypeProductionModifier");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1703,6 +1710,7 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iTradeReligionModifier += trait->GetTradeReligionModifier();
 			m_iTradeBuildingModifier += trait->GetTradeBuildingModifier();
 			m_iKillYieldCap += trait->GetKillYieldCap();
+			m_iSameTypeProductionModifier += trait->GetSameTypeProductionModifier();
 
 			if(trait->IsFightWellDamaged())
 			{
@@ -2025,6 +2033,7 @@ void CvPlayerTraits::Reset()
 	m_iTradeReligionModifier = 0;
 	m_iTradeBuildingModifier = 0;
 	m_iKillYieldCap = 0;
+	m_iSameTypeProductionModifier = 0;
 
 	m_bFightWellDamaged = false;
 	m_bMoveFriendlyWoodsAsRoad = false;
@@ -2644,7 +2653,6 @@ bool CvPlayerTraits::NoTrain(UnitClassTypes eUnitClassType)
 	}
 }
 
-
 // MAYA TRAIT SPECIAL METHODS
 
 const float CALENDAR_START = -3112.3973f;  // Actual date is August 11, 3114 BCE.  This float is reversed engineered to come out to Dec 21, 2012 as 13.0.0.0.0
@@ -3220,6 +3228,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	}
 
 	kStream >> m_iKillYieldCap;
+	kStream >> m_iSameTypeProductionModifier;
 
 	kStream >> m_bFightWellDamaged;
 	kStream >> m_bMoveFriendlyWoodsAsRoad;
@@ -3508,6 +3517,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iTradeReligionModifier;
 	kStream << m_iTradeBuildingModifier;
 	kStream << m_iKillYieldCap;
+	kStream << m_iSameTypeProductionModifier;
 
 	kStream << m_bFightWellDamaged;
 	kStream << m_bMoveFriendlyWoodsAsRoad;

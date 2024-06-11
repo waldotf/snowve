@@ -1735,6 +1735,12 @@ public:
 
 	bool HasBuildingClass(BuildingClassTypes iBuildingClassType);
 
+	int GetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding) const;
+	void SetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding, int iNum);
+
+	int GetNumUnitClassesBeingBuilt(UnitTypes eUnitType) const;
+	void SetNumUnitClassesBeingBuilt(UnitTypes eUnitType, int iNum);
+
 	// for serialization
 	virtual void Read(FDataStream& kStream);
 	virtual void Write(FDataStream& kStream) const;
@@ -2195,7 +2201,9 @@ protected:
 	FAutoVariable<CvString, CvPlayer> m_strScriptData;
 
 	CvString m_strEmbarkedGraphicOverride;
-
+	
+	FAutoVariable<std::vector<int>, CvPlayer> m_paiBuildingClassesBeingBuilt;
+	FAutoVariable<std::vector<int>, CvPlayer> m_paiUnitClassesBeingBuilt;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiNumResourceUsed;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiNumResourceTotal;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiResourceGiftedToMinors;
