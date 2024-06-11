@@ -89174,7 +89174,7 @@ Fruitstrike
 			<GoldMaintenance>2</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
-			<Water>true</Water>
+			<Water>false</Water>
 			<River>false</River>
 			<FreshWater>false</FreshWater>
 			<Mountain>false</Mountain>
@@ -89223,7 +89223,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
+			<Happiness>1</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
