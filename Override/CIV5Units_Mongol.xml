@@ -142309,14 +142309,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE">
-			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +3 [ICON_HAPPINESS_1] Happiness. The Ironworks provides +4 [ICON_FOOD] Food, +4 [ICON_RESEARCH] Science, +4 [ICON_GOLD] Gold.</Text>
+			<Text>The Grand Temple provides +6 [ICON_PRODUCTION] Production, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture, +3 [ICON_HAPPINESS_1] Happiness. The Ironworks provides +6 [ICON_FOOD] Food, +6 [ICON_RESEARCH] Science, +6 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT">
 			<Text>Apostolic Palace</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE">
-			<Text>The Grand Temple provides +6 [ICON_FOOD] Food, +6 [ICON_RESEARCH] Science, +6 [ICON_GOLD] Gold, +3 [ICON_HAPPINESS_1] Happiness. The Ironworks provides +4 [ICON_PRODUCTION] PRoduction, +4 [ICON_PEACE] Faith, +4 [ICON_CULTURE] Culture.</Text>
+			<Text>The Grand Temple provides +6 [ICON_FOOD] Food, +6 [ICON_RESEARCH] Science, +6 [ICON_GOLD] Gold, +3 [ICON_HAPPINESS_1] Happiness. The Ironworks provides +6 [ICON_PRODUCTION] PRoduction, +6 [ICON_PEACE] Faith, +6 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT">
 			<Text>Ecumenical Patriarchate</Text>
