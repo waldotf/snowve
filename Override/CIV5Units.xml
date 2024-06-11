@@ -307076,13 +307076,12 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_ZACRED_SITES_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
 		</Row>
-		<!-- removing faith sites so that sacred sites may flourish
 		<Row>
 			<Type>BELIEF_FAITH_SITES</Type>
 			<Description>+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Buildings purchased with [ICON_PEACE] Faith</Description>
 			<ShortDescription>Faith Sites</ShortDescription>
 			<Enhancer>true</Enhancer>
-		</Row> -->
+		</Row> 
 		<Row>
 			<Type>BELIEF_WALAYAH</Type>
 			<Description>TXT_KEY_BELIEF_WALAYAH</Description>
