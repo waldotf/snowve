@@ -5904,13 +5904,12 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		{
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_MILITARY", iTempMod);
 		}
-	}
 
-	// same type production malus
-	if(thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
-	{
-		iTempMod = thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() * (thisPlayer.GetNumUnitClassesBeingBuilt(eUnit) - 1);
-		iMultiplier -= iTempMod;
+		if(thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
+		{
+			iTempMod = thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() * (thisPlayer.GetNumUnitClassesBeingBuilt(eUnit) -1);
+			iMultiplier -= iTempMod;
+		}
 	}
 
 	// City Space mod
