@@ -654,7 +654,12 @@ Panels = {
 					end--]]
 				function DetermineGraphColor(i)
 					local playernum = i;
-					local hue = ((45 * i ) % 360)/360;
+					local hue = 0;
+					if i % 2 == 0 then
+						hue = ((45 * i/2 ) % 360)/360;
+					else
+						hue = ((180 + 45 * (i-1)/2) % 360) / 360;
+					end
 					return ColorFromHSL(hue, 1, .6);
 				end
 

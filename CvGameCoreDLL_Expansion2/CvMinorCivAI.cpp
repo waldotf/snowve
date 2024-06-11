@@ -8569,11 +8569,15 @@ void CvMinorCivAI::DoMajorBullyGold(PlayerTypes eBully, int iGold)
 		if(GC.getGame().getActivePlayer() == eBully)
 		{
 			int iBullyGold = 0;
+#ifdef STEAM_REPORTING
 			gDLL->GetSteamStat(ESTEAMSTAT_BULLIEDGOLD, &iBullyGold);
+#endif
 
 			iBullyGold += iGold;
 
+#ifdef STEAM_REPORTING
 			gDLL->SetSteamStat(ESTEAMSTAT_BULLIEDGOLD, iBullyGold);
+#endif
 		}
 
 		GET_PLAYER(eBully).GetTreasury()->ChangeGold(iGold);

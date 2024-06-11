@@ -285,6 +285,7 @@ CvCity::CvCity() :
 	, m_iUnmoddedHappinessFromBuildings(0)
 	, m_bRouteToCapitalConnectedLastTurn(false)
 	, m_bRouteToCapitalConnectedThisTurn(false)
+	, m_bFinishedOrderThisTurn(false)
 	, m_strName("")
 	, m_orderQueue()
 	, m_yieldChanges( NUM_YIELD_TYPES )
@@ -2209,6 +2210,17 @@ bool CvCity::IsRouteToCapitalConnected(void)
 	return m_bRouteToCapitalConnectedThisTurn;
 }
 
+// ---------------------------------------------------------------------------------
+
+bool CvCity::IsFinishedOrderThisTurn() const
+{
+	return m_bFinishedOrderThisTurn;
+}
+
+void CvCity::SetFinishedOrderThisTurn(bool bFinished)
+{
+	m_bFinishedOrderThisTurn = bFinished;
+}
 
 //	--------------------------------------------------------------------------------
 void CvCity::createGreatGeneral(UnitTypes eGreatPersonUnit)
@@ -5892,6 +5904,12 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		{
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_MILITARY", iTempMod);
 		}
+
+		if(thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
+		{
+			iTempMod = thisPlayer.GetPlayerTraits()->GetSameTypeProductionModifier() * (thisPlayer.GetNumUnitClassesBeingBuilt(eUnit) -1);
+			iMultiplier -= iTempMod;
+		}
 	}
 
 	// City Space mod
@@ -6059,6 +6077,12 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 		{
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CAPITAL_BUILDING_TRAIT", iTempMod);
 		}
+	}
+
+	if(GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
+	{
+		iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetSameTypeProductionModifier() * (GET_PLAYER(getOwner()).GetNumBuildingClassesBeingBuilt(eBuilding) -1);
+		iMultiplier += iTempMod;
 	}
 
 	return iMultiplier;
@@ -6864,8 +6888,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #else
 								owningPlayer.incrementGreatGeneralsCreated();
 #endif
-								if (!pFreeUnit->jumpToNearestValidPlot())
-									pFreeUnit->kill(false);	// Could not find a valid spot!
 #ifdef NQ_WAR_HERO
 								if (owningPlayer.IsWarHero())
 								{
@@ -11044,7 +11066,7 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 
 	int iProcessYield = 0;
 
-	if(getProductionToYieldModifier(eIndex) != 0)
+	if(getProductionToYieldModifier(eIndex) != 0 && !IsFinishedOrderThisTurn())
 	{
 		CvAssertMsg(eIndex != YIELD_PRODUCTION, "GAMEPLAY: should not be trying to convert Production into Production via process.");
 
@@ -13141,7 +13163,7 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	iCost /= iDivisor;
 	iCost *= iDivisor;
 
-	return iCost;
+	return max(iCost, 15);
 }
 
 //	--------------------------------------------------------------------------------
@@ -13214,10 +13236,12 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	}
 
 	//Achievement test for purchasing 1000 tiles
+#ifdef STEAM_REPORTING
 	if(thisPlayer.isHuman() && !GC.getGame().isGameMultiPlayer())
 	{
 		gDLL->IncrementSteamStatAndUnlock(ESTEAMSTAT_TILESPURCHASED, 1000, ACHIEVEMENT_PURCHASE_1000TILES);
 	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -14346,10 +14370,12 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		}
 	}
 	//Increment for stat tracking and achievements
+#ifdef STEAM_REPORTING
 	if(pUnit->isHuman())
 	{
 		IncrementUnitStatCount(pUnit);
 	}
+#endif
 #ifdef ENHANCED_GRAPHS
 	if (GC.getUnitInfo(eUnitType)->GetUnitCombatType() != NO_UNITCOMBAT)
 	{
@@ -15210,6 +15236,9 @@ void CvCity::doGrowth()
 		if(GetCityCitizens()->IsForcedAvoidGrowth())  // don't grow a city if we are at avoid growth
 		{
 			setFood(growthThreshold());
+#ifdef ENHANCED_GRAPHS
+			GetPlayer()->ChangeTurnsStagnated(1);
+#endif
 		}
 		else
 		{
@@ -15388,7 +15417,9 @@ bool CvCity::doCheckProduction()
 						auto_ptr<ICvCity1> pDllCity(new CvDllCity(this));
 						DLLUI->AddDeferredWonderCommand(WONDER_REMOVED, pDllCity.get(), (BuildingTypes) eExpiredBuilding, 0);
 						//Add "achievement" for sucking it up
+#ifdef STEAM_REPORTING
 						gDLL->IncrementSteamStatAndUnlock(ESTEAMSTAT_BEATWONDERS, 10, ACHIEVEMENT_SUCK_AT_WONDERS);
+#endif
 					}
 
 					iProductionGold = ((iBuildingProduction * iMaxedBuildingGoldPercent) / 100);
@@ -15589,7 +15620,7 @@ void CvCity::doProduction(bool bAllowNoProduction)
 		}
 	}
 #endif
-
+	SetFinishedOrderThisTurn(false);
 	if(!bAllowNoProduction && !isProduction())
 	{
 		return;
@@ -15639,6 +15670,7 @@ void CvCity::doProduction(bool bAllowNoProduction)
 			int iOldProdDiff = getRawProductionDifferenceTimes100(bIsFoodProd, false);
 #endif
 			popOrder(0, true, true);
+			SetFinishedOrderThisTurn(true);
 #ifdef AUI_CITY_FIX_DO_PRODUCTION_CONSIDER_FOOD_HAMMERS_FROM_NEW_BUILDING
 			if (!bIsFoodProd && !isFoodProduction())
 			{
@@ -16161,6 +16193,7 @@ void CvCity::read(FDataStream& kStream)
 
 	kStream >> m_bRouteToCapitalConnectedLastTurn;
 	kStream >> m_bRouteToCapitalConnectedThisTurn;
+	kStream >> m_bFinishedOrderThisTurn;
 	kStream >> m_strName;
 
 	kStream >> m_bOwedCultureBuilding;
@@ -16424,6 +16457,7 @@ void CvCity::write(FDataStream& kStream) const
 
 	kStream << m_bRouteToCapitalConnectedLastTurn;
 	kStream << m_bRouteToCapitalConnectedThisTurn;
+	kStream << m_bFinishedOrderThisTurn;
 	kStream << m_strName;
 	kStream << m_bOwedCultureBuilding;
 
@@ -17266,6 +17300,7 @@ void CvCity::CheckForAchievementBuilding(BuildingTypes eBuilding)
 //	--------------------------------------------------------------------------------
 void CvCity::IncrementUnitStatCount(CvUnit* pUnit)
 {
+#ifdef STEAM_REPORTING
 	CvString szUnitType = pUnit->getUnitInfo().GetType();
 
 	if(szUnitType == "UNIT_WARRIOR")
@@ -17604,6 +17639,7 @@ void CvCity::IncrementUnitStatCount(CvUnit* pUnit)
 	{
 		gDLL->UnlockAchievement(ACHIEVEMENT_ALL_UNITS);
 	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -17618,6 +17654,7 @@ bool CvCity::AreAllUnitsBuilt()
 	int iUnitStatStart = 1;   //As they're defined on the backend
 	int iUnitStatEnd = 79;
 	int32 nStat = 0;
+#ifdef STEAM_REPORTING
 
 	for(iI = iUnitStatStart; iI < iUnitStatEnd; iI++)
 	{
@@ -17638,6 +17675,8 @@ bool CvCity::AreAllUnitsBuilt()
 		}
 	}
 	return true;
+#endif STEAM_REPORTING
+	return false;
 
 }
 

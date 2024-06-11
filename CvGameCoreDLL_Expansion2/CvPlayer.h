@@ -329,6 +329,10 @@ public:
 	void ChangeNumChops(int iChange);
 	int GetNumTimesOpenedDemographics() const;
 	void ChangeNumTimesOpenedDemographics(int Change);
+	int GetUnitsDamageHealed() const;
+	void ChangeUnitsDamageHealed(int iChange);
+	int GetTurnsStagnated() const;
+	void ChangeTurnsStagnated(int iChange);
 	bool GetMayaBoostScientist() const;
 	void SetMayaBoostScientist(bool bValue);
 	bool GetMayaBoostEngineers() const;
@@ -1731,6 +1735,12 @@ public:
 
 	bool HasBuildingClass(BuildingClassTypes iBuildingClassType);
 
+	int GetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding) const;
+	void SetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding, int iNum);
+
+	int GetNumUnitClassesBeingBuilt(UnitTypes eUnitType) const;
+	void SetNumUnitClassesBeingBuilt(UnitTypes eUnitType, int iNum);
+
 	// for serialization
 	virtual void Read(FDataStream& kStream);
 	virtual void Write(FDataStream& kStream) const;
@@ -1912,6 +1922,8 @@ protected:
 	int m_iProductionGoldFromWonders;
 	int m_iNumChops;
 	int m_iNumTimesOpenedDemographics;
+	int m_iUnitsDamageHealed;
+	int m_iTurnsStagnated;
 	int m_bMayaBoostScientist;
 	int m_bMayaBoostEngineers;
 	int m_bMayaBoostMerchants;
@@ -2189,7 +2201,9 @@ protected:
 	FAutoVariable<CvString, CvPlayer> m_strScriptData;
 
 	CvString m_strEmbarkedGraphicOverride;
-
+	
+	FAutoVariable<std::vector<int>, CvPlayer> m_paiBuildingClassesBeingBuilt;
+	FAutoVariable<std::vector<int>, CvPlayer> m_paiUnitClassesBeingBuilt;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiNumResourceUsed;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiNumResourceTotal;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiResourceGiftedToMinors;

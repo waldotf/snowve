@@ -130,6 +130,7 @@ public:
 	int GetTradeReligionModifier() const;
 	int GetTradeBuildingModifier() const;
 	int GetKillYieldCap() const;
+	int GetSameTypeProductionModifier() const;
 	
 	// Here we insert usefull new table entries to smooth out existing code (From the Community-Patch DLL) ~EAP
 	TechTypes GetFreeBuildingPrereqTech() const; 
@@ -289,6 +290,7 @@ protected:
 	int m_iTradeReligionModifier;
 	int m_iTradeBuildingModifier;
 	int m_iKillYieldCap;
+	int m_iSameTypeProductionModifier;
 
 	TechTypes m_eFreeUnitPrereqTech;
 	ImprovementTypes m_eCombatBonusImprovement;
@@ -718,6 +720,11 @@ public:
 		return m_iKillYieldCap;
 	}
 
+	int GetSameTypeProductionModifier() const
+	{
+		return m_iSameTypeProductionModifier;
+	}
+
 	bool IsFightWellDamaged() const
 	{
 		return m_bFightWellDamaged;
@@ -1035,6 +1042,7 @@ private:
 	int m_iTradeReligionModifier;
 	int m_iTradeBuildingModifier;
 	int m_iKillYieldCap;
+	int m_iSameTypeProductionModifier;
 	// Saved
 
 	bool m_bFightWellDamaged;

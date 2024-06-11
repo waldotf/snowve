@@ -6543,7 +6543,9 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 					const HandicapTypes eHandicapDeity = static_cast<HandicapTypes>(7);
 
 					//Games Won Stat
+#ifdef STEAM_REPORTING
 					gDLL->IncrementSteamStat(ESTEAMSTAT_TOTAL_WINS);
+#endif
 
 					//Victory on Map Sizes
 					WorldSizeTypes	winnerMapSize = GC.getMap().getWorldSize();
@@ -8315,6 +8317,7 @@ void CvGame::doTurn()
 	GetGameTrade()->DoTurn();
 #endif
 	GetGameLeagues()->DoTurn();
+	RevealCapitals();
 #ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	GetGameCulture()->DoTurn();
 #endif
@@ -12501,6 +12504,61 @@ int CvGame::GetNumHiddenArchaeologySites() const
 		}
 	}
 	return iRtnValue;
+}
+
+void CvGame::RevealCapitals()
+{
+	bool bTeamsMet = false;
+	for (int iCiv = 0; iCiv < MAX_MAJOR_CIVS; iCiv++)
+	{
+		PlayerTypes eCiv = (PlayerTypes) iCiv;
+		if (GET_PLAYER(eCiv).isAlive())
+		{
+			// met every other civ?
+			bool bMetEveryone = true;
+			for (int iOtherCiv = 0; iOtherCiv < MAX_MAJOR_CIVS; iOtherCiv++)
+			{
+				PlayerTypes eOtherCiv = (PlayerTypes) iOtherCiv;
+				if (eCiv != eOtherCiv && GET_PLAYER(eOtherCiv).isAlive())
+				{
+					if(!GET_TEAM(GET_PLAYER(eCiv).getTeam()).isHasMet(GET_PLAYER(eOtherCiv).getTeam()))
+					{
+						bMetEveryone = false;
+						break;
+					}
+				}
+			}
+			bTeamsMet = bMetEveryone;
+			if (bTeamsMet)
+			{
+				break;
+			}
+		}
+	}
+
+	if(bTeamsMet)
+	{
+		for (int iCiv = 0; iCiv < MAX_MAJOR_CIVS; iCiv++)
+		{
+			PlayerTypes ePlayer = (PlayerTypes) iCiv;
+			TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+			if (GET_PLAYER(ePlayer).isAlive())
+			{
+				for (int iOtherCiv = 0; iOtherCiv < MAX_MAJOR_CIVS; iOtherCiv++)
+				{
+					PlayerTypes eOtherPlayer = (PlayerTypes) iOtherCiv;
+					if(eOtherPlayer != NO_PLAYER && GET_PLAYER(eOtherPlayer).isAlive() && !GET_PLAYER(eOtherPlayer).isMinorCiv())
+					{
+						CvCity* pCapital = GET_PLAYER(eOtherPlayer).getCapitalCity();
+						if(pCapital && pCapital->plot() && !pCapital->plot()->isRevealed(eTeam))
+						{
+							pCapital->plot()->setRevealed(eTeam, true);
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
