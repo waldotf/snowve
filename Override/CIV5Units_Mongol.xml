@@ -142301,7 +142301,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building; +3 of each of those yields for each city with two.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold for each city with one faith building; +3 of each of those yields for each city with two.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
