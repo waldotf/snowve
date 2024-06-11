@@ -28707,19 +28707,19 @@ Fruitstrike
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
@@ -28749,19 +28749,19 @@ Fruitstrike
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
@@ -28786,150 +28786,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_HOF</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_HOF</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_KIVA</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_KIVA</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MOSQUE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MOSQUE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GUG</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GUG</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SYNAGOGUE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SYNAGOGUE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CHURCH</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MAN</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MAN</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MONA</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MONA</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_STUPA</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_STUPA</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
@@ -28992,26 +28848,63 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>	
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<!-- faith sites yields -->
+		<Row>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>1</NumBuildings>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>1</NumBuildings>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>2</NumBuildings>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>2</NumBuildings>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
 		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>2</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
+			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>4</YieldChange>
 		</Row>
 	</Belief_FaithBuildingYieldChanges>
 
@@ -47902,17 +47795,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_OPERA_HOUSE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_DANCE_HALL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BURJ</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MUSEUM</BuildingType>
@@ -77387,7 +77275,6 @@ Fruitstrike
 			<ArtDefineTag>COURTHOUSE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<PrereqTech>TECH_CURRENCY</PrereqTech>
-			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
@@ -77403,6 +77290,8 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
 		</Row>
 		<Row>
 			<ID>224</ID>
@@ -89285,7 +89174,7 @@ Fruitstrike
 			<GoldMaintenance>2</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
-			<Water>true</Water>
+			<Water>false</Water>
 			<River>false</River>
 			<FreshWater>false</FreshWater>
 			<Mountain>false</Mountain>
@@ -89334,7 +89223,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
+			<Happiness>1</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -149113,7 +149002,7 @@ Fruitstrike
 			<Type>GAMEOPTION_NO_LEAGUES</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_LEAGUES</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_LEAGUES_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -216637,8 +216526,8 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>4</GridX>
-			<GridY>3</GridY>
+			<GridX>5</GridX>
+			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
@@ -216728,7 +216617,7 @@ Fruitstrike
 			<HappinessToCulture>0</HappinessToCulture>
 			<HappinessToScience>0</HappinessToScience>
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
-			<NumCitiesFreeFoodBuilding>5</NumCitiesFreeFoodBuilding>
+			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
 			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness>
 			<HalfSpecialistFood>false</HalfSpecialistFood>
 			<MaxConscript>0</MaxConscript>
@@ -216798,7 +216687,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>4</GridX>
+			<GridX>3</GridX>
 			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -216959,7 +216848,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
+			<GridX>2</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -217120,7 +217009,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_TRADITION</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>5</GridX>
+			<GridX>4</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -222194,7 +222083,7 @@ Fruitstrike
 			<HappinessToCulture>0</HappinessToCulture>
 			<HappinessToScience>0</HappinessToScience>
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
-			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
+			<NumCitiesFreeFoodBuilding>5</NumCitiesFreeFoodBuilding>
 			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness>
 			<HalfSpecialistFood>false</HalfSpecialistFood>
 			<MaxConscript>0</MaxConscript>
@@ -237492,74 +237381,6 @@ Fruitstrike
 	</Table>
 	<Policy_BuildingClassYieldChanges>
 		<Delete />
-
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_INTELLIGENCE_AGENCY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LANDED_ELITE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-
 		<Row>
 			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
@@ -240534,14 +240355,6 @@ Fruitstrike
 			<PrereqPolicy>POLICY_LEGALISM</PrereqPolicy>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_OLIGARCHY</PolicyType>
-			<PrereqPolicy>POLICY_MONARCHY</PrereqPolicy>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_OLIGARCHY</PolicyType>
-			<PrereqPolicy>POLICY_LANDED_ELITE</PrereqPolicy>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
 			<PrereqPolicy>POLICY_PROFESSIONAL_ARMY</PrereqPolicy>
 		</Row>
@@ -241930,6 +241743,14 @@ Fruitstrike
 		<Row>
 			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNSSTAGNATED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNSSTAGNATED</Description>
 		</Row>
 	</ReplayDataSets>
 
@@ -255479,6 +255300,7 @@ Fruitstrike
 		<Column name="FreeCapitalBuilding" type="text" default="NULL" />
 		<!-- Ashwin: edit kill yield caps here-->
 		<Column name="KillYieldCap" type="int" default="30"/> 
+		<Column name="SameTypeProductionModifier" type="int" default="0"/>
 	</Table>
 	<Traits>
 		<Delete />
@@ -265212,6 +265034,7 @@ Fruitstrike
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
 			<FreeBuildingOnConquest>BUILDING_SEAPORT</FreeBuildingOnConquest>
+			<SameTypeProductionModifier>5</SameTypeProductionModifier>
 		</Row>
 		<Row>
 			<ID>105</ID>
@@ -298717,7 +298540,7 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_PIKEMAN</Class>
+			<Class>UNITCLASS_ANTI_TANK_GUN</Class>
 			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
@@ -304920,7 +304743,7 @@ Fruitstrike
 	</Policies>
 	<Policy_SpecialistExtraYields>
 		<Row>
-			<PolicyType>POLICY_TRADITION_FINISHER</PolicyType>
+			<PolicyType>POLICY_OLIGARCHY</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -307253,7 +307076,7 @@ Fruitstrike
 			<Description>+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Buildings purchased with [ICON_PEACE] Faith</Description>
 			<ShortDescription>Faith Sites</ShortDescription>
 			<Enhancer>true</Enhancer>
-		</Row>
+		</Row> 
 		<Row>
 			<Type>BELIEF_WALAYAH</Type>
 			<Description>TXT_KEY_BELIEF_WALAYAH</Description>

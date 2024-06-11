@@ -189,6 +189,8 @@ CvPlayer::CvPlayer() :
 	, m_iProductionGoldFromWonders(0)
 	, m_iNumChops(0)
 	, m_iNumTimesOpenedDemographics(0)
+	, m_iUnitsDamageHealed(0)
+	, m_iTurnsStagnated(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -497,6 +499,8 @@ CvPlayer::CvPlayer() :
 	, m_pabNewFoundCityFreeUnit("CvPlayer::m_pabNewFoundCityFreeUnit", m_syncArchive)
 	, m_pabNewFoundCityFreeBuilding("CvPlayer::m_pabNewFoundCityFreeBuilding", m_syncArchive)
 
+	, m_paiBuildingClassesBeingBuilt("CvPlayer::m_paiBuildingClassesBeingBuilt", m_syncArchive)
+	, m_paiUnitClassesBeingBuilt("CvPlayer::m_paiUnitClassesBeingBuilt", m_syncArchive)
 {
 	m_pPlayerPolicies = FNEW(CvPlayerPolicies, c_eCiv5GameplayDLL, 0);
 	m_pEconomicAI = FNEW(CvEconomicAI, c_eCiv5GameplayDLL, 0);
@@ -772,6 +776,9 @@ void CvPlayer::uninit()
 	m_pabNewFoundCityFreeUnit.clear();
 	m_pabNewFoundCityFreeBuilding.clear();
 
+	m_paiBuildingClassesBeingBuilt.clear();
+	m_paiUnitClassesBeingBuilt.clear();
+
 	//
 
 	m_pabLoyalMember.clear();
@@ -909,6 +916,8 @@ void CvPlayer::uninit()
 	m_iProductionGoldFromWonders = 0;
 	m_iNumChops = 0;
 	m_iNumTimesOpenedDemographics = 0;
+	m_iUnitsDamageHealed = 0;
+	m_iTurnsStagnated = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -1252,6 +1261,12 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		CvAssertMsg(0 < GC.getNumResourceInfos(), "GC.getNumResourceInfos() is not greater than zero but it is used to allocate memory in CvPlayer::reset");
 		m_paiNumResourceUsed.clear();
 		m_paiNumResourceUsed.resize(GC.getNumResourceInfos(), 0);
+
+		m_paiBuildingClassesBeingBuilt.clear();
+		m_paiBuildingClassesBeingBuilt.resize(GC.getNumBuildingInfos(), 0);
+
+		m_paiUnitClassesBeingBuilt.clear();
+		m_paiUnitClassesBeingBuilt.resize(GC.getNumUnitInfos(), 0);
 
 		m_paiNumResourceTotal.clear();
 		m_paiNumResourceTotal.resize(GC.getNumResourceInfos(), 0);
@@ -4721,6 +4736,43 @@ void CvPlayer::doTurnPostDiplomacy()
 		AI_PERF_FORMAT("AI-perf.csv", ("Do City Turns, Turn %03d, %s", GC.getGame().getElapsedGameTurns(), getCivilizationShortDescription()) );
 		if(getNumCities() > 0)
 		{
+			if (GetPlayerTraits()->GetSameTypeProductionModifier() > 0)
+			{
+				for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
+				{
+					SetNumBuildingClassesBeingBuilt((BuildingTypes)iBuildingLoop, 0);
+				}
+				for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
+				{
+					SetNumUnitClassesBeingBuilt((UnitTypes)iUnitLoop, 0);
+				}
+				int iLoop = 0;
+				for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+				{
+					const OrderData* pOrderNode = pLoopCity->headOrderQueueNode();
+					int iData1 = -1;
+					if(pLoopCity->isProductionBuilding())
+					{
+						if(pOrderNode != NULL)
+						{
+							iData1 = pOrderNode->iData1;
+						}
+
+					const BuildingTypes eBuilding = (BuildingTypes)iData1;
+					SetNumBuildingClassesBeingBuilt(eBuilding, GetNumBuildingClassesBeingBuilt(eBuilding)+1);
+					}
+
+					if(pOrderNode->eOrderType == ORDER_TRAIN)
+					{
+						if(pOrderNode != NULL)
+						{
+							iData1 = pOrderNode->iData1;
+						}
+						const UnitTypes eUnit = (UnitTypes)iData1;
+						SetNumUnitClassesBeingBuilt(eUnit, GetNumUnitClassesBeingBuilt(eUnit)+1);
+					}
+				}
+			}
 			int iLoop = 0;
 			for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
@@ -10023,6 +10075,27 @@ void CvPlayer::ChangeNumTimesOpenedDemographics(int iChange)
 {
 	m_iNumTimesOpenedDemographics = (m_iNumTimesOpenedDemographics + iChange);
 }
+
+int CvPlayer::GetUnitsDamageHealed() const
+{
+	return m_iUnitsDamageHealed;
+}
+
+void CvPlayer::ChangeUnitsDamageHealed(int iChange)
+{
+	m_iUnitsDamageHealed += iChange;
+}
+
+int CvPlayer::GetTurnsStagnated() const
+{
+	return m_iTurnsStagnated;
+}
+
+void CvPlayer::ChangeTurnsStagnated(int iChange)
+{
+	m_iTurnsStagnated += iChange;
+}
+
 bool CvPlayer::GetMayaBoostScientist() const
 {
 	return m_bMayaBoostScientist;
@@ -15153,7 +15226,7 @@ void CvPlayer::DoGreatPersonExpended(UnitTypes eGreatPersonUnit)
 #else
 				int iHalicarnassusGold = pHalicarnassusInfo->GetGreatPersonExpendGold();
 #endif
-
+#ifdef STEAM_REPORTING
 				int32 iTotalHalicarnassusGold = 0;
 				if(gDLL->GetSteamStat(ESTEAMSTAT_HALICARNASSUSGOLDEARNED, &iTotalHalicarnassusGold))
 				{
@@ -15164,6 +15237,7 @@ void CvPlayer::DoGreatPersonExpended(UnitTypes eGreatPersonUnit)
 						gDLL->UnlockAchievement(ACHIEVEMENT_SPECIAL_HALICARNASSUS_GOLD);
 					}
 				}
+#endif
 			}
 		}
 	}
@@ -25082,6 +25156,8 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iProductionGoldFromWonders;
 		kStream >> m_iNumChops;
 		kStream >> m_iNumTimesOpenedDemographics;
+		kStream >> m_iUnitsDamageHealed;
+		kStream >> m_iTurnsStagnated;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25448,6 +25524,8 @@ void CvPlayer::Read(FDataStream& kStream)
 	}
 	
 	kStream >> m_aiMinorFriendshipAnchors;
+	kStream >> m_paiBuildingClassesBeingBuilt;
+	kStream >> m_paiUnitClassesBeingBuilt;
 	if (uiVersion >= 7)
 	{
 		kStream >> m_aiSiphonLuxuryCount;
@@ -25733,6 +25811,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iProductionGoldFromWonders;
 	kStream << m_iNumChops;
 	kStream << m_iNumTimesOpenedDemographics;
+	kStream << m_iUnitsDamageHealed;
+	kStream << m_iTurnsStagnated;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -26003,6 +26083,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_aiIncomingUnitTypes;
 	kStream << m_aiIncomingUnitCountdowns;
 	kStream << m_aiMinorFriendshipAnchors; // Version 38
+	kStream << m_paiBuildingClassesBeingBuilt;
+	kStream << m_paiUnitClassesBeingBuilt;
 	kStream << m_aiSiphonLuxuryCount;
 
 	//kStream << m_abOptions;
@@ -28170,6 +28252,7 @@ void CvPlayer::doArmySize()
 			numUnits += GetNumUnitsWithUnitAI((UnitAITypes)iI, false, true);
 		}
 	}
+#ifdef STEAM_REPORTING
 	gDLL->GetSteamStat(ESTEAMSTAT_STANDINGARMY, &nLargestArmy);
 
 	if(nLargestArmy < numUnits)
@@ -28178,6 +28261,7 @@ void CvPlayer::doArmySize()
 
 		CvAchievementUnlocker::Check_PSG();
 	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -28432,6 +28516,10 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS"), iGameTurn, GetNumTimesOpenedDemographics());
 
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITSDAMAGEHEALED"), iGameTurn, GetUnitsDamageHealed());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
+
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)
 		{
@@ -28521,3 +28609,23 @@ bool CvPlayer::HasBuildingClass(BuildingClassTypes iBuildingClassType)
 	return false;
 }
 */
+
+int CvPlayer::GetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding) const
+{
+	return m_paiBuildingClassesBeingBuilt[(static_cast<int>(eBuilding))];
+}
+
+void CvPlayer::SetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding, int iNum)
+{
+	m_paiBuildingClassesBeingBuilt.setAt(eBuilding, iNum);
+}
+
+int CvPlayer::GetNumUnitClassesBeingBuilt(UnitTypes eUnitType) const
+{
+	return m_paiUnitClassesBeingBuilt[(static_cast<int>(eUnitType))];
+}
+
+void CvPlayer::SetNumUnitClassesBeingBuilt(UnitTypes eUnitType, int iNum)
+{
+	m_paiUnitClassesBeingBuilt.setAt(eUnitType, iNum);
+}

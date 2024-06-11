@@ -94,6 +94,9 @@ public:
 	bool IsRouteToCapitalConnected(void);
 #endif
 
+	bool IsFinishedOrderThisTurn() const;
+	void SetFinishedOrderThisTurn(bool bFinished);
+
 	void createGreatGeneral(UnitTypes eGreatPersonUnit);
 	void createGreatAdmiral(UnitTypes eGreatPersonUnit);
 
@@ -1097,6 +1100,7 @@ protected:
 
 	bool m_bRouteToCapitalConnectedLastTurn;
 	bool m_bRouteToCapitalConnectedThisTurn;
+	bool m_bFinishedOrderThisTurn;
 	CvString m_strName;
 
 	bool m_bOwedCultureBuilding;

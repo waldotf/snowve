@@ -5953,10 +5953,18 @@ int CvUnit::healTurns(const CvPlot* pPlot) const
 void CvUnit::doHeal()
 {
 	VALIDATE_OBJECT
+#ifdef ENHANCED_GRAPHS
+	int	iHealth = GetCurrHitPoints();
+#endif
 	if(!isBarbarian())
 	{
 		changeDamage(-(healRate(plot())));
 	}
+#ifdef ENHANCED_GRAPHS
+	int iHealed = GetCurrHitPoints() - iHealth;
+	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
+	thisPlayer.ChangeUnitsDamageHealed(iHealed);
+#endif
 }
 
 //	--------------------------------------------------------------------------------
