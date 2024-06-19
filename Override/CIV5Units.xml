@@ -162304,6 +162304,7 @@
 		<Column name="ExtraHappinessPerLuxury" type="INTEGER"  default="0"/>
 		<Column name="HappinessPerReligion" type="INTEGER"  default="0"/>
 		<Column name="SciencePerGreatPersonBorn" type="INTEGER"  default="0"/>
+		<Column name="KillYieldCap" type="INTEGER" default="30"/>
 	</Table> 
 	<Traits>
 		<Delete />
