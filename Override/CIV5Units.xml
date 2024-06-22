@@ -27487,11 +27487,6 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<Happiness>1</Happiness>
