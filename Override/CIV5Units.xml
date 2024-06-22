@@ -39022,11 +39022,6 @@ Fruitstrike
 			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
 		</Row>
 		<Row>
-			<Type>BUILDINGCLASS_CULTURAL_CENTERS</Type>
-			<DefaultBuilding>BUILDING_CULTURAL_CENTERS</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
-		</Row>
-		<Row>
 			<Type>BUILDINGCLASS_HONOR_GENERAL</Type>
 			<DefaultBuilding>BUILDING_HONOR_GENERAL</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
@@ -46308,24 +46303,6 @@ Fruitstrike
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType>
-			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType>
-			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType>
-			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
@@ -92574,25 +92551,6 @@ Fruitstrike
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_ARSENAL_DEMOCRACY</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<PortraitIndex>2</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_CULTURAL_CENTERS</Type>
-			<Description>AD_Policy</Description>
-			<Civilopedia>AD_Policy</Civilopedia>
-			<Strategy>AD_Policy</Strategy>
-			<Help>AD_POLICY</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_CULTURAL_CENTERS</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<PortraitIndex>2</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
@@ -238189,6 +238147,24 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
 		</Row>
 	</Policy_BuildingClassYieldChanges>
 
