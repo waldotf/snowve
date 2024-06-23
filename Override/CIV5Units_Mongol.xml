@@ -11,6 +11,66 @@
 	
 	<Language_en_US>
 		
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_1">
+			<Text>Naval Interception I</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_2">
+			<Text>Naval Interception II</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_3">
+			<Text>Naval Interception III</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_1_HELP">
+			<Text>+25% [ICON_STRENGTH] Combat Strength when intercepting enemy aircraft.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_2_HELP">
+			<Text>+25% [ICON_STRENGTH] Combat Strength when intercepting enemy aircraft.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_3_HELP">
+			<Text>+100% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Fighter[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Bomber[ENDCOLOR] units</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_HALF_STRENGTH">
+			<Text>Intercepts at Half Strength</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_HALF_STRENGTH_HELP">
+			<Text>-50% Interception [ICON_STRENGTH] Strength</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_TRAIT_ITALY_POLICY_BRANCH_FINISHED_EXTENDED">
+			<Text>Your people become inspired by your political prowess! {1_Num} turn(s) have been added to your [ICON_GOLDEN_AGE] Golden Age!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_ITALY_POLICY_BRANCH_FINISHED">
+			<Text>Your people become inspired by your political prowess! {1_Num} [ICON_GOLDEN_AGE] Golden Age points have been added to your [ICON_GOLDEN_AGE] Golden Age progress!</Text>
+		</Row>
+	
+		<Row Tag="TXT_KEY_TECH_GLOBALIZATION_EXTRA_VOTES">
+			<Text>Gain {1_Num} additional Delegate(s) in the World Congress</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_CITY_MOVEMENT_PENALTY">
+			<Text>Movement Penalty Attacking Cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_CITY_MOVEMENT_PENALTY_HELP">
+			<Text>Unit spends 2 additional [ICON_MOVEMENT] Moves attacking a City (total 3).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING">
+			<Text>[COLOR_CYAN]No Scientist Saving[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING_HELP">
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If enabled, the amount of science a scientist can bulb will start to decrease every turn after the first turn it spawns until the amount reaches 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_TECH_SAVING">
+			<Text>[COLOR_CYAN]Disable Tech Saving[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_TECH_SAVING_HELP">
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If enabled, the game will automatically spend any free technology a player may have at the end of their turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_AI_TECH_DISCOUNT">
+			<Text>[COLOR_CYAN]No AI Tech Discount[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_AI_TECH_DISCOUNT_HELP">
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If Known Tech Discount is enabled, AI will no longer reduce the research cost of technologies they have researched for other players.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS">
 			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]</Text>
 		</Row>
@@ -24,19 +84,19 @@
 			<Text>Divine Judgement</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_AI_XP_CAP">
-			<Text>[COLOR_CYAN]No XP from AI[ENDCOLOR]</Text>
+			<Text>No XP from AI</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_AI_XP_CAP_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If enabled, units will no longer be able to gain above 30 xp when in combat with major civilizations controlled by AI</Text>
+			<Text>If enabled, units will no longer be able to gain above 30 xp when in combat with major civilizations controlled by AI</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ANTI_GUNPOWDER_NON_IMPI_DESC">
-			<Text>Anti Gunpowder (25)</Text>
+			<Text>Anti Gunpowder (33)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ANTI_GUNPOWDER_NON_IMPI_HELP">
-			<Text>+25% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units</Text>
+			<Text>+33% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units</Text>
 		</Row>
 		<Row Tag="TXT_KEY_ANTINAVAL_PROMO_HELI_HELP">
-			<Text>+25% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Naval[ENDCOLOR] units</Text>
+			<Text>+33% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Naval[ENDCOLOR] units</Text>
 		</Row>
 		<Row Tag="TXT_KEY_ANTINAVAL_PROMO_HELI_1">
 			<Text>Naval Targeting I (25)</Text>
@@ -525,7 +585,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
-		<Text>Merchant Specialists yield +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
+		<Text>Merchant Specialists yield +2 [ICON_PRODUCTION] Production and +2 [ICON_RESEARCH] Science.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
 		<Text>Swiss Banking</Text>
@@ -551,7 +611,7 @@
 		<Text>Tourists are drawn to Switzerland's diverse landscape as well as the available activities, which take advantage of the Alpine climate and landscapes, in particular for skiing and mountaineering. Tourism began in Switzerland with British mountaineers climbing the main peaks of the Bernese Alps in the early 19th century. The Alpine Club in London was founded in 1857. Reconvalescence in the Alpine climate, in particular from tuberculosis, was another important branch of tourism in the 19th and early 20th centuries: for example in Davos, Graubünden. Due to the prominence of the Bernese Alps in British mountaineering, the Bernese Oberland was long especially known as a tourist destination. Meiringen's Reichenbach Falls achieved literary fame as the site of the fictional death of Sir Arthur Conan Doyle's Sherlock Holmes. The first organised tourist holidays to Switzerland were offered during the 19th century by the Thomas Cook and Lunn Travel companies. Tourism in Switzerland had been exclusively for the rich until the 20th century. It started to become more popular and accessible to others from the early 1900s. (Wikipedia)</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_HELP">			
-		<Text>Unique building for Switzerland. Replaces the Stadium. Available at Electricity (instead of Refrigeration). In addition to the typical perks, provides an additional +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Provides an additional +2 [ICON_GOLD] Gold and +5 [ICON_TOURISM] Tourism for every Mountain tile within 3 tiles of the City (up to 5 times). Costs less to construct, costs no [ICON_GOLD] Gold maintenance, and may be built without a Colosseum or Zoo in the City.</Text>
+		<Text>Unique building for Switzerland. Replaces the Stadium. Available at Electricity (instead of Refrigeration). In addition to the typical perks, provides an additional +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Provides an additional +2 [ICON_GOLD] Gold and +5 [ICON_TOURISM] Tourism for every Mountain tile within 3 tiles of the City. Costs less to construct, costs no [ICON_GOLD] Gold maintenance, and may be built without a Colosseum or Zoo in the City.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_STRATEGY">			
 		<Text>Available significantly earlier, the Ski Resort most notably provides a significant [ICON_HAPPINESS_1] Happiness injection upon its arrival, and, without building prerequisites, can be constructed immediately if you skimped on earlier [ICON_HAPPINESS_1] Happiness buildings. Combined with its halved [ICON_PRODUCTION] Production cost, the Ski Resort becomes significantly easier to justify building sooner rather than later.</Text>
@@ -1183,7 +1243,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	</Row>
 	
 	<Row Tag="TXT_KEY_TRAIT_INDEPENDENCE">
-			<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Lumbermills, gaining an additional +1 [ICON_RESEARCH] Science upon the discovery of Chemistry. Gain a burst of [ICON_GOLDEN_AGE] Golden Age Points when capturing or liberating Cities.</Text>
+			<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from [ICON_BUILD_LUMBERMILL] Lumbermills. This bonus is increased by an additional +1 [ICON_RESEARCH] Science upon the discovery of [ICON_TECH_CHEMISTRY] Chemistry.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_INDEPENDENCE_SHORT">
 			<Text>Independence of the People</Text>
@@ -1789,6 +1849,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<Row Tag="TXT_KEY_PROMOTION_GOOD_FIGHT">
 		<Text>A Good Fight</Text>
 	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_GOOD_FIGHT_HELP">
+		<Text>+2 [ICON_MOVES] Movement inside owned territory</Text>
+	</Row>
 	<Row Tag="TXT_KEY_UNIT_PHILIPINO_MARINE">
 		<Text>Gerilya</Text>
 	</Row>
@@ -1813,7 +1876,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Text>The Good Fight</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_GOOD_FIGHT">
-		<Text>All Workers, Settlers and Naval units have +2 [ICON_MOVES] Movement in your own Territory. Your first 2 Expands Receive +1 [ICON_CITIZEN] Population</Text>
+		<Text>All Civilian units have +2 [ICON_MOVES] Movement in your own Territory. Your first 2 Expands Receive +1 [ICON_CITIZEN] Population</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CIV_PHILIPPINES_DESC">
 			<Text>Philippine Empire</Text>
@@ -2191,6 +2254,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_UNIT_MC_ZABONAH">
 			<Text>Zabonah</Text>
 		</Row>
+		<Row Tag="TXT_KEY_ZABONAH_DISCOVERED_CITY">
+			<Text>[COLOR_POSITIVE_TEXT]+{1_Num} [ICON_GOLD] Gold[ENDCOLOR] from discovering {2_City} with a Zabonah</Text>
+		</Row>
 		<Row Tag="TXT_KEY_CIV5_MC_ZABONAH_TEXT">
 			<Text>The Nabataeans were exceptionally skilled traders, facilitating commerce between China, India, the Far East, Egypt, Syria, Greece and Rome. They dealt in such goods as spices, incense, gold, animals, iron, copper, sugar, medicines, ivory, perfumes and fabrics, just to name a few. From its origins as a fortress city, Petra became a wealthy commercial crossroads between the Arabian, Assyrian, Egyptian, Greek and Roman cultures. Control of this crucial trade route between the upland areas of Jordan, the Red Sea, Damascus and southern Arabia was the lifeblood of the Nabataean Empire.</Text>
 		</Row>
@@ -2435,6 +2501,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Double gold from pillaging trade routes</Text>
 		</Row>
 		<!--Unique Ability-->
+		<Row Tag="TXT_KEY_TRAIT_UAE_WONDER_BUILT">
+			<Text>"You have constructed a [COLOR_POSITIVE_TEXT]World Wonder[ENDCOLOR] in [COLOR_POSITIVE_TEXT] {1_CityName}[ENDCOLOR]! Receive {2_Num} [ICON_GOLD] Gold and the city starts a [COLOR_YELLOW]We Love The King Day[ENDCOLOR] for {3_Num} turns!</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TRAIT_YALLAH_HABIBI_SHORT">
 			<Text>Yallah Habibi</Text>
 		</Row>
@@ -3260,10 +3329,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Cuba’s tradition of popular music began with musical theatre and the “zarzuela” operetta form, a light, satirical opera originally from Spain that turned into a kind of running commentary on Cuban current events. This gave rise to the “bufo” style of musical comedy, which itself spawned the still-practiced guaracha movement. However, the biggest and most important aspect of Cuban music is son, which filled the dance halls and the airwaves alike with Afro-Cuban rhythms. However, the party couldn’t last; it was eventually superseded by jazz and swing, with Arsenio Rodriguez and Beny More the last of the great son artists. It lost its controversial edge, and that would never do in Cuba.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_STRATEGY">
-			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. When a=the Great Work of Music slot is filled, this building yields an additional +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production.</Text>
+			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. When a Great Work of Music slot is filled, this building yields an additional +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. When a=the Great Work of Music slot is filled, this building yields an additional +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production.</Text>
+			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. When a Great Work of Music slot is filled, this building yields an additional +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DAWN_OF_MAN_CL_UC_CUBA">
 			<Text>
@@ -4839,6 +4908,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	
 	<!-- New Zealand Civ v26 -->
 		<!-- Units -->
+		<Row Tag="TEXT_KEY_NZ_MEET_BONUS">
+			<Text>You receive [COLOR_POSITIVE_TEXT]{1_Num} {2_Type}[ENDCOLOR] from meeting [COLOR_POSITIVE_TEXT]{3_CivName}[ENDCOLOR]</Text>
+		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION">
 			<Text>Maori Battalion</Text>
 		</Row>
@@ -4862,14 +4934,15 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Ake! Ake! Kia Kaha E!</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_MC_NEW_ZEALAND_MAORI_BATTALION_HELP">
-			<Text>40% stronger while fighting far away from the Capital; bonus falls off as the unit gets closer to the Capital.</Text>
+			<Text>Stronger while fighting far away from the Capital; bonus falls off as the unit gets closer to the Capital.</Text>
 		</Row>
 		
 		<Row Tag="TXT_KEY_UNIT_JFD_DEFENDER">
 			<Text>Defender</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_JFD_DEFENDER">
-			<Text>A powerful, Industrial Era Naval Melee Unit, the Defender is much stronger and resists ranged attacks better and has a combat bonus inside friendly lands. Ignores enemy Zone of Control when it starts its turn within 2 tiles of a friendly city. </Text>
+			<Text>Replaces the Ironclad. May only be trained by New Zealand. 50 Strength (vs. 45). Earns a +15% [ICON_STRENGTH] Combat bonus inside [COLOR_POSITIVE_TEXT] Friendly[ENDCOLOR] territory and ignores [COLOR_POSITIVE_TEXT]Zone of Control[ENDCOLOR] [ICON_MOVEMENT] Movement penalties when within 2 tiles of an owned City or a City from a player whom you have an active [COLOR_POSITIVE_TEXT]Declaration of Friendship[ENDCOLOR] with. In addition to the typical traits, arrives with [COLOR_POSITIVE_TEXT]Cover I[ENDCOLOR] (gain a +33% [ICON_STRENGTH] Combat bonus defending against Ranged attacks).[NEWLINE][NEWLINE]Does not require [ICON_RES_COAL] Coal.
+		</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_DEFENDER_STRATEGY">
 			<Text>A powerful, Industrial Era Naval Melee Unit, the Defender is much stronger and resists ranged attacks better and has a combat bonus inside friendly lands. Ignores enemy Zone of Control when it starts its turn within 2 tiles of a friendly city. </Text>
@@ -5189,7 +5262,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v32[ENDCOLOR] [ICON_WORKER][COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR][ICON_WORKER]  </Text>
+			<Text>[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]   </Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -5443,19 +5516,19 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>King Ezana's Stele[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_ASKUM_NATIONAL_EPIC_HELP">
-			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Must have built a Shrine in all Cities. Provides +2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from every Shrine in the Empire.</Text>
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Unique to Aksum. The cost goes up the more cities there are in the empire. Must have built a [ICON_BUILDING_MONUMENT] Monument in all cities. Provides +3 [ICON_CULTURE] Culture and +4 [ICON_PEACE] Faith in addition to its base yields. All [ICON_BUILDING_MONUMENT] Monuments in the empire provide an additional +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith, and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_AKSUM_HELP">
-			<Text>Can only be built on Quarry resources. Provides extra [ICON_PRODUCTION] Production and [ICON_PEACE] Faith.</Text>
+			<Text>Unique to Aksum. May be built on any terrain. May not be built on resources and may not be built next to another Rock-Hewn Church. Yields +2 [ICON_PEACE] Faith and an additional +1 [ICON_PEACE] Faith at [COLOR_CYAN]Theology[ENDCOLOR]. [ICON_QUARRY] Quarries yield +1 [ICON_PEACE] Faith for every adjacent Rock-Hewn Church. [COLOR_POSITIVE_TEXT]Land[ENDCOLOR] units next to a Rock-Hewn Church yield +2 [ICON_PEACE] Faith to the unit owner whenever one heals hitpoints for any amount.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_AKSUM">
 			<Text>Rock-Hewn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_AKSUM_BUILD_HELP">
-			<Text>Build a Rock-Hewn</Text>
+			<Text>[ICON_QUARRY] Quarries yield +1 [ICON_PEACE] Faith for every adjacent Rock-Hewn Church. [COLOR_POSITIVE_TEXT]Land[ENDCOLOR] units next to a Rock-Hewn Church yield +2 [ICON_PEACE] Faith for the unit owner whenever one heals hitpoints for any amount.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_AKSUM">
-			<Text>Religious pressure to foreign cities is reduced by 100%. Upon founding your [ICON_RELIGION] Religion, all owned cities instantly follow your [ICON_RELIGION] Religion.</Text>
+			<Text>Religious pressure exerted to [COLOR_POSITIVE_TEXT]Foreign[ENDCOLOR] cities is reduced by 100%. All your cities instantly follow your [ICON_RELIGION] Religion upon founding one.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_AKSUM_SHORT">
 			<Text>Saint Elesbaan's Blessing</Text>
@@ -5519,9 +5592,6 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_AKSUM_PEDIA">
 			<Text>An Improvement Unique to Aksum. It is available at Mining and yields +1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith. It can only be built on Quarry Resources ( [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian, [ICON_RES_STONE] Stone). +1 [ICON_PEACE] Faith at the Theology technology.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_ASKUM_NATIONAL_EPIC_STRATEGY">
-			<Text>Unlike the National Epic which this building replaces, it requires Shrines to be built in all Cities instead of Monuments and gives extra [ICON_GOLD] Gold, [ICON_PRODUCTION] Production, [ICON_FOOD] Food and [ICON_PEACE] Faith. King Ezana's Stele also yields additional Culture and Faith. Besides this it has the usual effects of a National Epic.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_AKSUM_NAME">
 			<Text>Ezana of Axum</Text>
@@ -7952,7 +8022,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Oppidum of Bibracte</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_VERCINGETORIX">
-			<Text>Receive a Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
+			<Text>Receive a permanent Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_VERCINGETORIX_FIRSTGREETING_1">
@@ -8206,7 +8276,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Skillful Traders</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
-			<Text>Upon the discovery of Sailing, receive a free Square Sail Ship. After the Discovery of Optics, newly found Cities start with 1 additional [ICON_CITIZEN] Population.</Text>
+			<Text>Upon the discovery of Sailing, receive a free Square Sail Ship. After the Discovery of Optics, newly found Cities start with +1 [ICON_CITIZEN] Population, +1 [ICON_HAPPINESS_1] Happiness, and award 40 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_HIRAM_FIRSTGREETING_1">
@@ -8542,7 +8612,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Nihil Sine Deo</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MC_NIHIL_SINE_DEO">
-			<Text>All units have a +10% [ICON_STRENGTH] Combat bonus against wounded units. Cities generate 25% [ICON_CULTURE] more Culture during [ICON_GOLDEN_AGE] Golden Ages.</Text>
+			<Text>All units have a +10% [ICON_STRENGTH] Combat bonus against wounded units. Cities generate 25% [ICON_CULTURE] more Culture during [ICON_GOLDEN_AGE] Golden Ages. Gain a burst of [ICON_GOLDEN_AGE] Golden Age Points when capturing or liberating cities.</Text>
 		</Replace>
 		<!--City State Changes-->
 		<Replace Tag="TXT_KEY_CITYSTATE_MC_SUCEAVA">
@@ -9098,11 +9168,11 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>A Great Person of your Choice!</Text>
 		</Replace>
 		<!-- Israel Text -->
-		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE_HELP">
-			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production, but is more expensive to construct.</Text>
+		<Replace Tag="TEXT_KEY_ISRAEL_NATIONAL_COLLEGE_HELP">
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Unique to Israel. Replaces the [ICON_BUILDING_NATIONAL_COLLEGE] National College. In addition, this building yields an additional +3 [ICON_PEACE] Faith. Upon expending a [ICON_GREAT_PEOPLE] Great Person, receive 50 [ICON_RESEARCH] Science and 50 [ICON_PEACE] Faith instantly. This building may not be built with [ICON_PRODUCTION] Production, instead it can be bought with either [ICON_GOLD] Gold or [ICON_PEACE] Faith</Text>
 		</Replace>
-		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE">
-			<Text>Yeshiva</Text>
+		<Replace Tag="TEXT_KEY_ISRAEL_NATIONAL_COLLEGE">
+			<Text>King Solomon's Temple[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_ISRAEL_01">
 			<Text>Yerushalayim</Text>
@@ -9342,18 +9412,15 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Replace Tag="TXT_KEY_CIVLOPEDIA_AKKAD_LAPUTTU_TEXT">
 			<Text>One of the most remarkable qualities of the Akkadian Empire was its level of organization. The empire was bound together by roads and cadastral surveys, while the year was measured with advanced astronomical observations and calendric systems. This organization extended to both Akkad's military and domestic workforce. The term "laputtu" was used to designate the position of overseer, both in regard to civilian work projects and military campaigns. The laputtu, then, represented an experienced military captain that would command a company of "redu" (soldiers). In fact, the Akkadian Empire was amongst the first to organize military expeditions (both on land and sea) in history. The end result was one of the most well trained armies of the period, ready to support Akkad's campaigns of expansion.</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_AKKAD_SPEARMAN_STRATEGY">
-			<Text>Stronger than the Spearmen it replaces, the Laputtu can be exploited to invade and improve as well. Its ability to increase improvement speed can easily improve or repair newly acquired tiles.</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AKKAD_SPEARMAN_HELP">
-			<Text>Unique Unit for Akkad. Replaces the Spearmen. Has 1 additional [ICON_MOVES] Movement. Transfers its [ICON_MOVES] Movement to civilian units stationed on the same tile.</Text>
+			<Text>Replaces the [COLOR_YELLOW]Spearmen[ENDCOLOR]. Unique to Akkad. In addition to the usual properties of a [COLOR_YELLOW]Spearmen[ENDCOLOR], this unit has 1 additional [ICON_MOVES] Movement and transfers its [ICON_MOVES] Movement to [COLOR_POSITIVE_TEXT]Civilian[ENDCOLOR] units stationed on the same tile.</Text>
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_TRAIT_AKKAD_SHORT">
 			<Text>The Great Unification</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AKKAD">
-			<Text>+3 [ICON_CULTURE] Culture, +2 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from conquered cities. [ICON_GREAT_GENERAL] Great Generals grant nearby units +15% combat strength against Cities.</Text>
+			<Text>+3 [ICON_CULTURE] Culture, +2 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from [ICON_OCCUPIED] Conquered cities. [ICON_GREAT_GENERAL] Great Generals grant nearby [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units from any domain a +15% [ICON_STRENGTH] combat bonus when initiating combat with enemy cities.</Text>
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_LITE_AKKAD_DESC">
@@ -9875,10 +9942,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Sissi is a Finnish term for light infantry which conducts reconnaissance, sabotage and guerrilla warfare operations behind enemy lines. The word sissi, first attested in the modern meaning "patrolman, partisan, spy" in 1787, comes to Finnish from Slavic and refers either to a forest bandit or his yew bow.[NEWLINE][NEWLINE]The Finnish Army Sissi units are trained to conduct long range reconnaissance patrols, gather intelligence from concealed observation posts, raid enemy installations (especially supply depots), conduct road side ambushes and pursue and destroy enemy special forces units.[NEWLINE][NEWLINE]In wartime, the unknown number of reservists assigned to Sissi battalions would deploy and operate as small groups up to company size. They are meant to stay behind and covertly operate against enemy forces in their area of responsibility even if regular friendly troops have been forced to retreat. Sissi battalions are part of Finnish Army local troops, unlike the jäger and armored brigades meant for operational use. Sissi units are considered as the elites of the Army conscripts, and many of the units, such as the Paratroopers or Border Jaegers, are formed of volunteers.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_FINNISH_FOREST_PATROL_STRATEGY">
-			<Text>The Sissi is a fast late-game unit best used to wreak havoc behind enemy borders and destroying their armor units. It operates as a ranged unit with a range of 1 tile.</Text>
+			<Text>The Sissi is a fast late-game unit best used to wreak havoc behind enemy borders and destroying their armor units. It operates as a ranged unit with a range of 2 tiles.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_FINNISH_FOREST_PATROL_HELP">
-			<Text>A Finnish Machine Gun replacement that ignores terrain cost and may pillage with no movement penalty. In addition, it gets +33% strength fighting against armor units.</Text>
+			<Text>A Finnish Machine Gun replacement that ignores terrain cost and may pillage with no movement penalty. In addition, it gets a combat bonus fighting against armored units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_FINLAND_TEXT">
 			<Text>Honor and glory be yours, Baron Carl Gustaf Emil Mannerheim, Marshal of Finland. Your nation lies in the vast, cold North, surrounded by the great wilderness of forests and thousands of lakes. After being under Swedish rule, then Russian rule, Finland declared its independence in 1917 but was soon embroiled in a bloody civil war. Two decades later you united your war-torn nation to protect its independence against overwhelming Soviet attack. Despite all the odds, Finland remained independent in the torments of World War II by its stalwart united spirit, and from ashes of war your small agrarian country developed into a modern industrious welfare state the quality of life of which now stands on the top of the world.[NEWLINE][NEWLINE]Honoured marshal Mannerheim, your people calls for you once more time! You are called to unite Finland once again standing strong against her enemies! Will you lead your nation to greatness? Will you build a civilization to stand the test of time?</Text>
@@ -12641,7 +12708,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32[ENDCOLOR] [ICON_WORKER][COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR][ICON_WORKER]  
+				[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]   
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14091,7 +14158,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP"> 
 			<Text>
-				+2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Monuments[ENDCOLOR]
+				+2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP_SHORT"> 
@@ -14176,7 +14243,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold and +1 [ICON_PEACE] Faith from each city following this [ICON_RELIGION] Religion
+				+2 [ICON_GOLD] Gold from each city and +1 [ICON_PEACE] Faith in each city following this [ICON_RELIGION] Religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -14331,7 +14398,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_EARTH_MOTHER"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Mining Luxuries[ENDCOLOR]. +2 [ICON_PEACE] Faith from [ICON_RES_IRON] Iron
+				+1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Mines[ENDCOLOR]. +2 [ICON_PEACE] Faith from [ICON_RES_IRON] Iron
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_EARTH_MOTHER_SHORT"> 
@@ -15401,7 +15468,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture for every 5 followers of this [ICON_RELIGION] Religion.
+				+1 [ICON_CULTURE] Culture for every 6 followers of this [ICON_RELIGION] Religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH_SHORT"> 
@@ -17312,9 +17379,14 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_AKKAD_LIBRARY"> 
+			<Text>
+				Akkadian Library
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AKKAD_LIBRARY_HELP"> 
 			<Text>
-				Replaces the Library. Provides +1 additional [ICON_RESEARCH] Science and does not require [ICON_GOLD] Gold maintenance. Costs less to produce
+				Replaces the [COLOR_POSITIVE_TEXT]Library[ENDCOLOR]. Unique to Akkad. Provides an additional +1 [ICON_RESEARCH] Science and does not require [ICON_GOLD] Gold maintenance. Costs 20% less [ICON_PRODUCTION] Production to construct.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_LIBRARY_STRATEGY"> 
@@ -17492,7 +17564,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEAD_HALL_HELP"> 
 			<Text>
-				Replaces the Colosseum. Recieves extra [ICON_HAPPINESS_1] Happiness and [ICON_CULTURE] Culture. Cannot provide more [ICON_HAPPINESS_1] than there are [ICON_CITIZEN] Citizens in a city.
+				Replaces the [ICON_BUILDING_COLOSSEUM] Colosseum. Unique to Franks. Yields an additional +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture and does not require [ICON_GOLD] Gold maintenance. Costs 25% less [ICON_PRODUCTION] Production to construct.[NEWLINE][NEWLINE]Cannot provide more [ICON_HAPPINESS_1] Happiness than there are [ICON_CITIZEN] Citizens in a city
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEAD_HALL_STRATEGY"> 
@@ -67222,7 +67294,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32[ENDCOLOR] [ICON_WORKER][COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR][ICON_WORKER]  
+				[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]   
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101872,7 +101944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32[ENDCOLOR] [ICON_WORKER][COLOR_YIELD_FOOD]Beta Patch[ENDCOLOR][ICON_WORKER]  
+				[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112777,7 +112849,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Bombers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Fighters[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Nuclear Missiles[ENDCOLOR]. +25% City Strength.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Bombers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Fighters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Helicopters[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Nuclear Missiles[ENDCOLOR]. +25% City [ICON_STRENGTH] Strength. All [COLOR_POSITIVE_TEXT]Fighter[ENDCOLOR] units receive the [ICON_PROMOTION_DOGFIGHTING_1] Dog Fighting I promotion (+33% [ICON_STRENGTH] Combat Bonus when performing an [COLOR_POSITIVE_TEXT]Air Sweep[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -112922,7 +112994,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement for Naval units and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR] and unlocks building the [COLOR_POSITIVE_TEXT]Louvre[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a Great Admiral to appear. Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [ICON_WONDER_LOUVRE] Louvre.[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_GREAT_ADMIRAL] Great Admiral to appear. [ICON_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -113077,7 +113149,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production bonus towards [COLOR_POSITIVE_TEXT]Markets[ENDCOLOR], [COLOR_POSITIVE_TEXT]Banks[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Stock Exchanges[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production bonus towards [COLOR_POSITIVE_TEXT]Markets[ENDCOLOR], [COLOR_POSITIVE_TEXT]Banks[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Stock Exchanges[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_TEXT"> 
@@ -113442,7 +113514,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units have +10% [ICON_STRENGTH] increased Combat Strength and gain an extra 10 HP when healing.
+				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units have a +10% [ICON_STRENGTH] Combat Strength in [COLOR_POSITIVE_TEXT]Foreign[ENDCOLOR] territory and gain an extra 10 HP when healing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_TEXT"> 
@@ -113832,7 +113904,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production in all [COLOR_POSITIVE_TEXT]Coastal[ENDCOLOR] Cities. +50% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Lighthouses[ENDCOLOR], [COLOR_POSITIVE_TEXT]Harbors[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Seaports[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production in all [COLOR_POSITIVE_TEXT]Coastal[ENDCOLOR] Cities. +50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_LIGHTHOUSE] Lighthouses, [ICON_BUILDING_HARBOR] Harbors, and [ICON_BUILDING_SEAPORT] Seaports.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -114028,7 +114100,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture from each [COLOR_POSITIVE_TEXT]Harbor[ENDCOLOR], [COLOR_POSITIVE_TEXT]Seaport[ENDCOLOR], or [COLOR_POSITIVE_TEXT]Lighthouse[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture from each [ICON_BUILDING_LIGHTHOUSE] Lighthouse, [ICON_BUILDING_HARBOR] Harbor, and [ICON_BUILDING_SEAPORT] Seaport.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -114173,7 +114245,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]All Non-Air [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn 50% more [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR] during Combat. +15% attack bonus when fighting in [COLOR_POSITIVE_TEXT]Friendly[ENDCOLOR] territory.
+				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]All Non-Air [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn 50% more [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR] during combat and a +10% [ICON_STRENGTH] Combat Bonus when fighting in [COLOR_POSITIVE_TEXT]Friendly[ENDCOLOR] territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_TEXT"> 
@@ -114803,7 +114875,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_VOLUNTEER_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Volunteer Army[ENDCOLOR][NEWLINE]6 units are maintenance free. Receive 6 [COLOR_YELLOW]Foreign Legions[ENDCOLOR] immediately.
+				[COLOR_POSITIVE_TEXT]Volunteer Army[ENDCOLOR][NEWLINE]3 units are maintenance free. Receive 3 [ICON_UNIT_FRENCH_FOREIGNLEGION] Foreign Legions immediately. All [COLOR_POSITIVE_TEXT]Melee[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units receive the [COLOR_POSITIVE_TEXT]Morale[ENDCOLOR] promotion (+15% [ICON_STRENGTH] Combat Bonus) for free
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_VOLUNTEER_ARMY_TEXT"> 
@@ -118027,7 +118099,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COASTAL_RAIDER_1_HELP"> 
 			<Text>
-				+25% [ICON_STRENGTH] Combat Strength when attacking [COLOR_POSITIVE_TEXT]Wounded[ENDCOLOR] units
+				+15% [ICON_STRENGTH] Combat Strength when attacking [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR]. Steal gold equal to 33% of the damage inflicted on a city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COASTAL_RAIDER_DOUBLE_HELP"> 
@@ -118047,7 +118119,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COASTAL_RAIDER_2_HELP"> 
 			<Text>
-				+25% [ICON_STRENGTH] Combat Strength when attacking [COLOR_POSITIVE_TEXT]Wounded[ENDCOLOR] units
+				+15% [ICON_STRENGTH] Combat Strength when attacking [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR]. Steal gold equal to 33% of the damage inflicted on a city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COASTAL_RAIDER_3"> 
@@ -118057,7 +118129,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COASTAL_RAIDER_3_HELP"> 
 			<Text>
-				Heal 25 HP upon Killing a unit.
+				+20% [ICON_STRENGTH] Combat Strength when attacking [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR]. Steal gold equal to 34% of the damage inflicted on a city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COMBAT1"> 
@@ -118237,7 +118309,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ELITE_FORCES_HELP"> 
 			<Text>
-				+10% [ICON_STRENGTH] Combat Strength and gains an extra 10 HP when healing.
+				+10% [ICON_STRENGTH] Combat Strength in [COLOR_POSITIVE_TEXT]Enemy[ENDCOLOR] territory and gains an extra 10 HP when healing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_EMBARKATION"> 
@@ -119047,7 +119119,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_NATIONALISM_HELP"> 
 			<Text>
-				+15% attack bonus in friendly territory.
+				+10% [ICON_STRENGTH] Combat Bonus in [COLOR_POSITIVE_TEXT]Friendly[ENDCOLOR] territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_NAVAL_BONUS"> 
@@ -131523,7 +131595,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_GLOBALIZATION_HELP"> 
 			<Text>
-				With Globalization, each Spy you send to another Civilization as a [ICON_DIPLOMAT] Diplomat will increase the number of Delegates you control in the World Congress, bringing you closer to [COLOR_POSITIVE_TEXT]Diplomatic Victory[ENDCOLOR].
+				With Globalization, you gain +1 Delegate in the World congress, and each Spy you send to another Civilization as a [ICON_DIPLOMAT] Diplomat will further increase the number of Delegates you control in the World Congress, bringing you closer to [COLOR_POSITIVE_TEXT]Diplomatic Victory[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_GLOBALIZATION_QUOTE"> 
@@ -134642,7 +134714,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS"> 
 			<Text>
-				+1 [ICON_FOOD] Food from non-fresh water Farms. +1 [ICON_CULTURE] Culture from Farms upon the discovery of Fertilizer.
+				[ICON_BUILD_FARM] Farms yield +1 [ICON_FOOD] Food when adjacent to at least 3 other [ICON_BUILD_FARM] Farms. This bonus increases by +1 [ICON_GOLD] Gold at 4, +1 [ICON_PRODUCTION] Production at 5, and +1 [ICON_RESEARCH] Science and [ICON_CULTURE] Culture at 6 adjacent [ICON_BUILD_FARM] Farms.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS_SHORT"> 
@@ -134692,7 +134764,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL"> 
 			<Text>
-				+100% [ICON_TOURISM] Tourism and +100% [ICON_GREAT_PEOPLE] Great Artist, Writer and Musician rates during a Golden Age.
+				All cities in the empire receive a +50% [ICON_TOURISM] Tourism bonus and a +100% [ICON_GREAT_PEOPLE] Great People generation rate bonus towards Great [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians during a [ICON_GOLDEN_AGE] Golden Age. All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn [ICON_GOLDEN_AGE] Golden Age points upon killing an [COLOR_POSITIVE_TEXT]Enemy[ENDCOLOR] unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL_SHORT"> 
@@ -134742,7 +134814,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BELGIUM"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production from Plantations. +1 [ICON_GOLD] Gold from Strategic Resources.
+				+1 [ICON_PRODUCTION] Production from [ICON_PLANTATION] Plantations. +1 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Strategic[ENDCOLOR] Resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BELGIUM_SHORT"> 
@@ -135137,7 +135209,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
 			<Text>
-				Melee and gunpowder units have +1 [ICON_MOVES] Movement and heal 25 HP upon killing a unit.
+				[COLOR_POSITIVE_TEXT]Melee[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units have an additional +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK_SHORT"> 
@@ -135187,7 +135259,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY"> 
 			<Text>
-				+6 [ICON_CULTURE] Culture and +6 [ICON_PEACE] Faith from Holy Sites.
+				[ICON_PEACE] Faith cost of purchasing [COLOR_POSITIVE_TEXT]Units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] is reduced by 20%. [ICON_BUILD_HOLY_SITE] Holy Sites yield +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith, which increases by +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith for every adjacent [ICON_BUILD_HOLY_SITE] Holy Site.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY_SHORT"> 
@@ -135207,7 +135279,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MASTERS_OF_IRON_DESC"> 
 			<Text>
-				+1 [ICON_GOLD] Gold from mines. Starts with mining technology.
+				+1 [ICON_GOLD] Gold from [ICON_BUILD_MINE] Mines, increasing by +2 [ICON_GOLD] when adjacent to at least 3 other [ICON_BUILD_MINE] Mines. Starts with [ICON_TECH_MINING] Mining.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MASTERS_OF_IRON_SHORT"> 
@@ -135307,7 +135379,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POTALA"> 
 			<Text>
-				Upon the Discovery of Drama and Poetry, receive a free stupa in the [ICON_CAPITAL] Capital that provides[NEWLINE]+2 [ICON_CULTURE] Culture, [ICON_RESEARCH] Science, [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold and [ICON_PEACE] Faith.[NEWLINE]Receive +1 of those yields at Education, Acoustics, Industrialization, Radio, Radar and Globalization
+				Receive +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold, and +2 [ICON_PEACE] Faith upon the discovery of Drama and Poetry. Receive +1 of those yields for every Era you advance to after the Classical Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POTALA_SHORT"> 
@@ -135357,7 +135429,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RIVER_EXPANSION"> 
 			<Text>
-				All land military units have +1 sight. 50% discount when purchasing tiles.
+				All [COLOR_POSITIVE_TEXT]Military Land[ENDCOLOR] units have +1 sight. Cost of purchasing tiles with [ICON_GOLD] Gold is reduced by 50%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RIVER_EXPANSION_SHORT"> 
@@ -135487,7 +135559,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR"> 
 			<Text>
-				Upon discovering Chivalry, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food in your current Cities. +30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State and all mounted and armor units receive +1 [ICON_MOVES] Movement.
+				Upon discovering Chivalry, in each owned City, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food. +30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State and all mounted and armor units receive +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT"> 
@@ -137408,7 +137480,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BRAZILIAN_PRACINHA"> 
 			<Text>
-				Modern Era infantry unit that earns points toward a [ICON_GOLDEN_AGE] Golden Age when it defeats an enemy and has a combat bonus outside of friendly territory. May only be built by Brazil.
+				Replaces the [ICON_UNIT_INFANTRY] Infantry. Unique to Brazil. In addition, this unit has a much higher [ICON_STRENGTH] Combat Strength, may move after attacking, and has a 20% [ICON_STRENGTH] Combat Bonus outside of [COLOR_POSITIVE_TEXT]Friendly[ENDCOLOR] territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BYZANTINE_CATAPHRACT"> 
@@ -137428,7 +137500,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CAMEL_ARCHER"> 
 			<Text>
-				Fast Medieval ranged Unit, weak to Pikemen. Only the Arabians may build it. Has a lower defence, but a high [ICON_RANGE_STRENGTH] Ranged strength, unlike the Knight which it replaces.
+				Replaces the [COLOR_YELLOW]Knight[ENDCOLOR]. Unique to Arabia. Besides the usual properties of a [COLOR_YELLOW]Knight[ENDCOLOR], this unit is considered a [COLOR_POSITIVE_TEXT]Mounted Ranged[ENDCOLOR] unit, with similar [ICON_RANGE_STRENGTH] Ranged Strength, but much lower [ICON_STRENGTH] Melee Strength and receives no penalty when initiating combat with an enemy city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CANNON"> 
@@ -137586,9 +137658,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Ranged infantry Unit of the mid-game that must be adjacent to an enemy to strike.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_HELP_GOTH_GADRAUHT"> 
+		<Replace Tag="TXT_KEY_UNIT_HELP_GOTH_GADRAUGHT"> 
 			<Text>
-				Unique Unit for Goths. Replaces the Longswordsmen. Slightly stronger. May move along enemy roads as if they were friendly roads.
+				Replaces the [ICON_UNIT_LONGSWORDSMAN] Longswordsman. Unique to [ICON_CIVILIZATION_GOTH] Goths. Has a slightly higher [ICON_STRENGTH] Combat Strength. In addition, this unit heals 25 HP upon killing an enemy unit. Costs 10% less [ICON_PRODUCTION] Production and no [ICON_RES_IRON] Iron resources to train
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_GREAT_WAR_INFANTRY"> 
@@ -137738,7 +137810,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MINUTEMAN"> 
 			<Text>
-				One of the first gunpowder units of the game. Only the Americans may build it. Replaces the Musketman. This Unit may move through rough ground as though it were flat, receives a bonus when fighting in rough terrain, and earns points toward a [ICON_GOLDEN_AGE] Golden Age when it defeats an enemy.
+				Replaces the [ICON_UNIT_MUSKETMAN] Musketman. Unique to [ICON_CIV_AMERICA] America. Ignores terrain cost. Arrives trained with the [ICON_PROMOTION_DRILL_1] Drill I promotion (+15% [ICON_STRENGTH] Combat bonus fighting in [COLOR_POSITIVE_TEXT]Rough[ENDCOLOR] terrain). Earns 100% of a foe's [ICON_STRENGTH] Combat Strength towards a [ICON_GOLDEN_AGE] Golden Age on kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MISSILE_CRUISER"> 
@@ -137823,7 +137895,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_PIONEER"> 
 			<Text>
-				Unique Settler replacement. Only The United States may build it. Ignores terrain costs and can't be taken like a civilian unit.
+				Replaces the [COLOR_YELLOW]Settler[ENDCOLOR]. Unique to America. In addition to the regular properties of a [COLOR_YELLOW]Settler[ENDCOLOR], this unit ignores terrain cost and is considered a [COLOR_POSITIVE_TEXT]Melee[ENDCOLOR] unit with low [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_PORTUGUESE_NAU"> 
