@@ -241798,6 +241798,14 @@ Fruitstrike
 			<Type>REPLAYDATASET_TURNSSTAGNATED</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNSSTAGNATED</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_GOLDSPENTBUYS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_GOLDSPENTUPGRADES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
