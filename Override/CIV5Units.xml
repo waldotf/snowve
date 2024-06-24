@@ -241532,11 +241532,11 @@ Fruitstrike
 			<Type>REPLAYDATASET_SCIENCEPERTURN</Type>
 			<Description>TXT_KEY_REPLAY_DATA_SCIENCEPERTURN</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>8</ID>
 			<Type>REPLAYDATASET_TOTALCULTURE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALCULTURE</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>9</ID>
 			<Type>REPLAYDATASET_CULTUREPERTURN</Type>
@@ -241637,7 +241637,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALFAITH</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALFAITH</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>29</ID>
 			<Type>REPLAYDATASET_NUMOFBORNSCIENTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS</Description>
@@ -241645,99 +241645,99 @@ Fruitstrike
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTSCIENTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS</Description>
-		</Row>	
+		</Row> -->	
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFSCIENTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNENGINEERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS</Description>
 		</Row>		
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTENGINEERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS</Description>
-		</Row>	
+		</Row> -->	
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFENGINEERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNMERCHANTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTMERCHANTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFMERCHANTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNWRITERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTWRITERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFWRITERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNARTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTARTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFARTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNMUSICIANS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTMUSICIANS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFMUSICIANS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNGENERALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTGENERALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFGENERALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNADMIRALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTADMIRALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFADMIRALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTPROPHETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFPROPHETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS</Description>
@@ -241786,10 +241786,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
 			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
