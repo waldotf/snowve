@@ -239692,24 +239692,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
-			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
-			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
-			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>-1</Yield>
@@ -239730,13 +239712,13 @@ Fruitstrike
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>4</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>4</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
