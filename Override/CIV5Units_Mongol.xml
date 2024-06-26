@@ -112512,7 +112512,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +3 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] Production from Plantations.
+				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Pastures and Plantations LOSE 1 [ICON_FOOD] Food and get +3 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_TEXT"> 
