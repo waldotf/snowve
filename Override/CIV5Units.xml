@@ -217610,7 +217610,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>5</GridX>
+			<GridX>1</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -217771,7 +217771,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>1</GridX>
+			<GridX>5</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -237294,81 +237294,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
-			<ProductionModifier>20</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<ProductionModifier>20</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<ProductionModifier>20</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
-			<ProductionModifier>15</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
-			<ProductionModifier>15</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
-			<ProductionModifier>15</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
-			<ProductionModifier>15</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
-			<ProductionModifier>15</ProductionModifier>
-		</Row> 
 	</Policy_BuildingClassProductionModifiers>
 
 	<Table name="Policy_BuildingClassTourismModifiers">
@@ -240407,11 +240332,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
-			<PrereqPolicy>POLICY_WARRIOR_CODE</PrereqPolicy>
+			<PrereqPolicy>POLICY_PROFESSIONAL_ARMY</PrereqPolicy>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
-			<PrereqPolicy>POLICY_PROFESSIONAL_ARMY</PrereqPolicy>
+			<PrereqPolicy>POLICY_WARRIOR_CODE</PrereqPolicy>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DISCIPLINE</PolicyType>
@@ -304964,6 +304889,78 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Policy_ImprovementYieldChanges>
+	<Policy_BuildingClassProductionModifiers>
+		<Row>
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<ProductionModifier>20</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<ProductionModifier>20</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<ProductionModifier>20</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row> 
+	</Policy_BuildingClassProductionModifiers>
 	<Policy_BuildingClassCultureChanges>
 		<Row>
 			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
