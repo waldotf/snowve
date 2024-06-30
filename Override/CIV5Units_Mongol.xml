@@ -143148,5 +143148,15 @@ The ship has weather'd every rack; the prize we sought is won."
 				Free Uranium
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
+			<Text>
+				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
+			<Text>
+				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
+			</Text>
+		</Replace>
 	</Language_en_US>
 </GameData>

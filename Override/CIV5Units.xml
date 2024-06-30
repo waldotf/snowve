@@ -28861,7 +28861,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -28873,7 +28873,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
@@ -28885,7 +28885,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
@@ -28897,7 +28897,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
@@ -28906,6 +28906,31 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
+	<!-- prayer sites yields -->
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>1</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>2</YieldChange>
+	</Row>
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>2</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>4</YieldChange>
+	</Row>
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>3</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>6</YieldChange>
+	</Row>
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>4</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>8</YieldChange>
+	</Row>
 	</Belief_FaithBuildingYieldChanges>
 
 	<Table name="Belief_CityYieldChanges">
@@ -307044,10 +307069,16 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BELIEF_FAITH_SITES</Type>
-			<Description>+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Buildings purchased with [ICON_PEACE] Faith</Description>
+			<Description>TXT_KEY_BELIEF_FAITH_SITES</Description>
 			<ShortDescription>Faith Sites</ShortDescription>
 			<Enhancer>true</Enhancer>
-		</Row> 
+		</Row>
+		<Row>
+			<Type>BELIEF_PRAYER_SITES</Type>
+			<Description>TXT_KEY_BELIEF_PRAYER_SITES</Description>
+			<ShortDescription>Prayer Sites</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>  
 		<Row>
 			<Type>BELIEF_WALAYAH</Type>
 			<Description>TXT_KEY_BELIEF_WALAYAH</Description>
