@@ -113375,14 +113375,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				Any government - whether left- or right-wing - that exercises rigid and repressive control over the social, economic, cultural and political life of its citizens can be said to be a Police State. A Police State is often characterized by totalitarianism and militarism, with civil liberties limited and a large internal security system in place to monitor personal activities. The term, according to the Oxford Dictionary, was first used in 1851 in several obscure German tracts; in the 1930s it came to be used in the press to describe the totalitarian and communistic governments of the time.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_POLICE_STATE"> 
+		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM"> 
 			<Text>
-				Police State
+				Expansionism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_POLICE_STATE_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Police State[ENDCOLOR][NEWLINE]+3 [ICON_HAPPINESS_1] Local Happiness from every Courthouse. Build Courthouses in half the usual time.
+				[COLOR_POSITIVE_TEXT]Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_POPULISM"> 
@@ -113772,7 +113772,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TOTAL_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Total War[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production when building Military Units and new Military Units start with +15 Experience.
+				[COLOR_POSITIVE_TEXT]Total War[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production when building Military Units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADEUNIONS_TEXT"> 

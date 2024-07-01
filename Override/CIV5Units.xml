@@ -231268,10 +231268,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>101</ID>
-			<Type>POLICY_POLICE_STATE</Type>
-			<Description>TXT_KEY_POLICY_POLICE_STATE</Description>
+			<Type>POLICY_EXPANSIONISM</Type>
+			<Description>TXT_KEY_POLICY_EXPANSIONISM</Description>
 			<Civilopedia>TXT_KEY_POLICY_POLICESTATE_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_POLICE_STATE_HELP</Help>
+			<Help>TXT_KEY_POLICY_EXPANSIONISM_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -231314,7 +231314,7 @@ Fruitstrike
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod>
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod>
-			<FreeExperience>0</FreeExperience>
+			<FreeExperience>15</FreeExperience>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
 			<AllFeatureProduction>0</AllFeatureProduction>
 			<ImprovementCostModifier>0</ImprovementCostModifier>
@@ -231797,7 +231797,7 @@ Fruitstrike
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod>
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod>
-			<FreeExperience>15</FreeExperience>
+			<FreeExperience>0</FreeExperience>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
 			<AllFeatureProduction>0</AllFeatureProduction>
 			<ImprovementCostModifier>0</ImprovementCostModifier>
@@ -236656,11 +236656,6 @@ Fruitstrike
 			<Happiness>2</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<Happiness>3</Happiness>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<Happiness>2</Happiness>
@@ -236990,11 +236985,6 @@ Fruitstrike
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
 			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType>
@@ -239113,16 +239103,6 @@ Fruitstrike
 			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType>
 			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
 			<Flavor>25</Flavor>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<FlavorType>FLAVOR_OFFENSE</FlavorType>
-			<Flavor>22</Flavor>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
-			<Flavor>22</Flavor>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_NATIONALISM</PolicyType>
