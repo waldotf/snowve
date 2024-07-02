@@ -149019,7 +149019,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149029,7 +149029,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149039,7 +149039,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149049,7 +149049,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149089,7 +149089,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149099,7 +149099,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149109,7 +149109,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_HANDICAP_START</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
