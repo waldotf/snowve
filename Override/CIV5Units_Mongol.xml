@@ -142407,7 +142407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PROTECC" />
 		<Row Tag="TXT_KEY_BELIEF_PROTECC">
-			<Text>+1 [ICON_CULTURE] Culture and [ICON_FOOD] Food from Barracks</Text>
+			<Text>+2 [ICON_CULTURE] Culture and [ICON_FOOD] Food from Barracks</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PROTECC_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
