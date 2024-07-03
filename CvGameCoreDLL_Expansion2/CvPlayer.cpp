@@ -191,6 +191,8 @@ CvPlayer::CvPlayer() :
 	, m_iNumTimesOpenedDemographics(0)
 	, m_iUnitsDamageHealed(0)
 	, m_iTurnsStagnated(0)
+	, m_iGoldSpentBuys(0)
+	, m_iGoldSpentUpgrades(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -918,6 +920,8 @@ void CvPlayer::uninit()
 	m_iNumTimesOpenedDemographics = 0;
 	m_iUnitsDamageHealed = 0;
 	m_iTurnsStagnated = 0;
+	m_iGoldSpentBuys = 0;
+	m_iGoldSpentUpgrades = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -10094,6 +10098,26 @@ int CvPlayer::GetTurnsStagnated() const
 void CvPlayer::ChangeTurnsStagnated(int iChange)
 {
 	m_iTurnsStagnated += iChange;
+}
+
+int CvPlayer::GetGoldSpentBuys() const
+{
+	return m_iGoldSpentBuys;
+}
+
+void CvPlayer::ChangeGoldSpentBuys(int iChange)
+{
+	m_iGoldSpentBuys += iChange;
+}
+
+int CvPlayer::GetGoldSpentUpgrades() const
+{
+	return m_iGoldSpentUpgrades;
+}
+
+void CvPlayer::ChangeGoldSpentUpgrades(int iChange)
+{
+	m_iGoldSpentUpgrades += iChange;
 }
 
 bool CvPlayer::GetMayaBoostScientist() const
@@ -25158,6 +25182,8 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iNumTimesOpenedDemographics;
 		kStream >> m_iUnitsDamageHealed;
 		kStream >> m_iTurnsStagnated;
+		kStream >> m_iGoldSpentBuys;
+		kStream >> m_iGoldSpentUpgrades;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25813,6 +25839,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iNumTimesOpenedDemographics;
 	kStream << m_iUnitsDamageHealed;
 	kStream << m_iTurnsStagnated;
+	kStream << m_iGoldSpentBuys;
+	kStream << m_iGoldSpentUpgrades;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28519,6 +28547,10 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITSDAMAGEHEALED"), iGameTurn, GetUnitsDamageHealed());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTBUYS"), iGameTurn, GetGoldSpentBuys());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)
