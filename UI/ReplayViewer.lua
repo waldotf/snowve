@@ -656,7 +656,7 @@ Panels = {
 					local playernum = i;
 					local hue = 0;
 					if i % 2 == 0 then
-						hue = ((45 * i/2 ) % 360)/360;
+						hue = ((30 * i/2 ) % 360)/360;
 					else
 						hue = ((180 + 45 * (i-1)/2) % 360) / 360;
 					end

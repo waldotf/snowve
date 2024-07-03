@@ -10942,6 +10942,9 @@ CvUnit* CvUnit::DoUpgrade()
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
 	thisPlayer.GetTreasury()->LogExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
 	thisPlayer.GetTreasury()->ChangeGold(-iUpgradeCost);
+#ifdef ENHANCED_GRAPHS
+	thisPlayer.ChangeGoldSpentUpgrades(iUpgradeCost);
+#endif
 
 	// Add newly upgraded Unit & kill the old one
 	CvUnit* pNewUnit = thisPlayer.initUnit(eUnitType, getX(), getY(), NO_UNITAI, NO_DIRECTION, false, false);

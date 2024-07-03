@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 7 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 4 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66349,7 +66349,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101004,7 +101004,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112407,7 +112407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster. Writer, Artist, and Musician Specialist slots yield 1 [ICON_FOOD] Food.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster. Writer's, Artist's, and Musician's Guilds each provide +3 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 
@@ -112512,7 +112512,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Farms, Pastures and Plantations LOSE 1 [ICON_FOOD] Food. +3 [ICON_PRODUCTION] Production from Pastures. +4 [ICON_PRODUCTION] Production from Plantations.
+				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Pastures and Plantations LOSE 1 [ICON_FOOD] Food and get +3 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_TEXT"> 
@@ -113375,14 +113375,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				Any government - whether left- or right-wing - that exercises rigid and repressive control over the social, economic, cultural and political life of its citizens can be said to be a Police State. A Police State is often characterized by totalitarianism and militarism, with civil liberties limited and a large internal security system in place to monitor personal activities. The term, according to the Oxford Dictionary, was first used in 1851 in several obscure German tracts; in the 1930s it came to be used in the press to describe the totalitarian and communistic governments of the time.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_POLICE_STATE"> 
+		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM"> 
 			<Text>
-				Police State
+				Military Expansionism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_POLICE_STATE_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Police State[ENDCOLOR][NEWLINE]+3 [ICON_HAPPINESS_1] Local Happiness from every Courthouse. Build Courthouses in half the usual time.
+				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_POPULISM"> 
@@ -113772,7 +113772,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TOTAL_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Total War[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production when building Military Units and new Military Units start with +15 Experience.
+				[COLOR_POSITIVE_TEXT]Total War[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production when building Military Units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADEUNIONS_TEXT"> 
@@ -119822,6 +119822,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
 			<Text>
 				Damage Healed
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS"> 
+			<Text>
+				Gold [ICON_GOLD] Spent on Buys
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
+			<Text>
+				Gold [ICON_GOLD] Spent on Upgrades
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -142348,7 +142358,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Opera Houses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Opera Houses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
@@ -142397,7 +142407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PROTECC" />
 		<Row Tag="TXT_KEY_BELIEF_PROTECC">
-			<Text>+1 [ICON_CULTURE] Culture and [ICON_FOOD] Food from Barracks</Text>
+			<Text>+2 [ICON_CULTURE] Culture and [ICON_FOOD] Food from Barracks</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PROTECC_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
@@ -142774,7 +142784,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fukujin</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN">
-			<Text>+2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] and +1 [ICON_HAPPINESS_1] Happiness from Caravansaries</Text>
+			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN_SHORT">
 			<Text>Xian</Text>
@@ -143136,6 +143146,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BUILDING_ALTERNATIVE_URANIUM">
 			<Text>
 				Free Uranium
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
+			<Text>
+				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
+			<Text>
+				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
 			</Text>
 		</Replace>
 	</Language_en_US>

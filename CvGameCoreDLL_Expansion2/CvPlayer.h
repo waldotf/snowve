@@ -333,6 +333,10 @@ public:
 	void ChangeUnitsDamageHealed(int iChange);
 	int GetTurnsStagnated() const;
 	void ChangeTurnsStagnated(int iChange);
+	int GetGoldSpentBuys() const;
+	void ChangeGoldSpentBuys(int iChange);
+	int GetGoldSpentUpgrades() const;
+	void ChangeGoldSpentUpgrades(int iChange);
 	bool GetMayaBoostScientist() const;
 	void SetMayaBoostScientist(bool bValue);
 	bool GetMayaBoostEngineers() const;
@@ -1924,6 +1928,8 @@ protected:
 	int m_iNumTimesOpenedDemographics;
 	int m_iUnitsDamageHealed;
 	int m_iTurnsStagnated;
+	int m_iGoldSpentBuys;
+	int m_iGoldSpentUpgrades;
 	int m_bMayaBoostScientist;
 	int m_bMayaBoostEngineers;
 	int m_bMayaBoostMerchants;

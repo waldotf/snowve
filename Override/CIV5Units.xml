@@ -27499,7 +27499,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<Happiness>1</Happiness>
+			<Happiness>2</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
@@ -27619,7 +27619,7 @@ Fruitstrike
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
@@ -28662,18 +28662,6 @@ Fruitstrike
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_FUKUJIN</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FUKUJIN</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_TITHE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
@@ -28683,7 +28671,7 @@ Fruitstrike
 			<BeliefType>BELIEF_PROTECC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PROTECC</BeliefType>
@@ -28861,7 +28849,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -28873,7 +28861,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
@@ -28885,7 +28873,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
@@ -28897,7 +28885,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
@@ -28906,6 +28894,31 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
+	<!-- prayer sites yields -->
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>1</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>2</YieldChange>
+	</Row>
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>2</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>4</YieldChange>
+	</Row>
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>3</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>6</YieldChange>
+	</Row>
+	<Row>
+		<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
+		<NumBuildings>4</NumBuildings>
+		<YieldType>YIELD_FAITH</YieldType>
+		<YieldChange>8</YieldChange>
+	</Row>
 	</Belief_FaithBuildingYieldChanges>
 
 	<Table name="Belief_CityYieldChanges">
@@ -35296,7 +35309,7 @@ Fruitstrike
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>7</MinPopulation>
+			<MinPopulation>4</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -39019,11 +39032,6 @@ Fruitstrike
 		<Row>
 			<Type>BUILDINGCLASS_ARSENAL_DEMOCRACY</Type>
 			<DefaultBuilding>BUILDING_ARSENAL_DEMOCRACY</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_CULTURAL_CENTERS</Type>
-			<DefaultBuilding>BUILDING_CULTURAL_CENTERS</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_TIBET_DESC</Description>
 		</Row>
 		<Row>
@@ -46310,24 +46318,6 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType>
-			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType>
-			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CULTURAL_CENTERS</BuildingType>
-			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<YieldType>YIELD_SCIENCE</YieldType>
@@ -47795,12 +47785,17 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_OPERA_HOUSE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_DANCE_HALL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BURJ</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MUSEUM</BuildingType>
@@ -92574,25 +92569,6 @@ Fruitstrike
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_ARSENAL_DEMOCRACY</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<PortraitIndex>2</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_CULTURAL_CENTERS</Type>
-			<Description>AD_Policy</Description>
-			<Civilopedia>AD_Policy</Civilopedia>
-			<Strategy>AD_Policy</Strategy>
-			<Help>AD_POLICY</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_CULTURAL_CENTERS</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<PortraitIndex>2</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
@@ -149043,7 +149019,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149053,7 +149029,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149063,7 +149039,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149073,7 +149049,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149113,7 +149089,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149123,7 +149099,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -149133,7 +149109,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_AI_HANDICAP_START</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP</Help>
 			<Default>false</Default>
-			<Visible>false</Visible>
+			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -225744,7 +225720,7 @@ Fruitstrike
 			<HappinessToScience>0</HappinessToScience>
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
 			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
-			<HalfSpecialistUnhappiness>true</HalfSpecialistUnhappiness>
+			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness>
 			<HalfSpecialistFood>false</HalfSpecialistFood>
 			<MaxConscript>0</MaxConscript>
 			<UnitSightRangeChange>0</UnitSightRangeChange>
@@ -226620,7 +226596,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -231280,10 +231256,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>101</ID>
-			<Type>POLICY_POLICE_STATE</Type>
-			<Description>TXT_KEY_POLICY_POLICE_STATE</Description>
+			<Type>POLICY_EXPANSIONISM</Type>
+			<Description>TXT_KEY_POLICY_EXPANSIONISM</Description>
 			<Civilopedia>TXT_KEY_POLICY_POLICESTATE_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_POLICE_STATE_HELP</Help>
+			<Help>TXT_KEY_POLICY_EXPANSIONISM_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -231326,7 +231302,7 @@ Fruitstrike
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod>
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod>
-			<FreeExperience>0</FreeExperience>
+			<FreeExperience>15</FreeExperience>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
 			<AllFeatureProduction>0</AllFeatureProduction>
 			<ImprovementCostModifier>0</ImprovementCostModifier>
@@ -231809,7 +231785,7 @@ Fruitstrike
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod>
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod>
-			<FreeExperience>15</FreeExperience>
+			<FreeExperience>0</FreeExperience>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
 			<AllFeatureProduction>0</AllFeatureProduction>
 			<ImprovementCostModifier>0</ImprovementCostModifier>
@@ -232416,7 +232392,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -236668,11 +236644,6 @@ Fruitstrike
 			<Happiness>2</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<Happiness>3</Happiness>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<Happiness>2</Happiness>
@@ -237002,11 +236973,6 @@ Fruitstrike
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
 			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType>
@@ -238115,6 +238081,24 @@ Fruitstrike
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
 	</Policy_BuildingClassYieldChanges>
 
 	<Table name="Policy_BuildingClassYieldModifiers">
@@ -239109,16 +239093,6 @@ Fruitstrike
 			<Flavor>25</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<FlavorType>FLAVOR_OFFENSE</FlavorType>
-			<Flavor>22</Flavor>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_POLICE_STATE</PolicyType>
-			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
-			<Flavor>22</Flavor>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_NATIONALISM</PolicyType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>44</Flavor>
@@ -239641,24 +239615,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
-			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
-			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
-			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>-1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>-1</Yield>
@@ -239679,13 +239635,13 @@ Fruitstrike
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>4</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_GREAT_LEAP</PolicyType>
 			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>4</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
@@ -240442,11 +240398,6 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields>
@@ -241486,11 +241437,11 @@ Fruitstrike
 			<Type>REPLAYDATASET_SCIENCEPERTURN</Type>
 			<Description>TXT_KEY_REPLAY_DATA_SCIENCEPERTURN</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>8</ID>
 			<Type>REPLAYDATASET_TOTALCULTURE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALCULTURE</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>9</ID>
 			<Type>REPLAYDATASET_CULTUREPERTURN</Type>
@@ -241591,7 +241542,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALFAITH</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALFAITH</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>29</ID>
 			<Type>REPLAYDATASET_NUMOFBORNSCIENTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS</Description>
@@ -241599,99 +241550,99 @@ Fruitstrike
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTSCIENTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS</Description>
-		</Row>	
+		</Row> -->	
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFSCIENTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNENGINEERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS</Description>
 		</Row>		
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTENGINEERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS</Description>
-		</Row>	
+		</Row> -->	
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFENGINEERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNMERCHANTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTMERCHANTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFMERCHANTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNWRITERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTWRITERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFWRITERS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNARTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTARTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFARTISTS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNMUSICIANS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTMUSICIANS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFMUSICIANS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNGENERALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTGENERALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFGENERALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBORNADMIRALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTADMIRALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFADMIRALS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMOFBOUGHTPROPHETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_TOTALNUMOFPROPHETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS</Description>
@@ -241740,10 +241691,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
 			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
@@ -241751,6 +241702,14 @@ Fruitstrike
 		<Row>
 			<Type>REPLAYDATASET_TURNSSTAGNATED</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNSSTAGNATED</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_GOLDSPENTBUYS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_GOLDSPENTUPGRADES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
 		</Row>
 	</ReplayDataSets>
 
@@ -307073,10 +307032,16 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BELIEF_FAITH_SITES</Type>
-			<Description>+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Buildings purchased with [ICON_PEACE] Faith</Description>
+			<Description>TXT_KEY_BELIEF_FAITH_SITES</Description>
 			<ShortDescription>Faith Sites</ShortDescription>
 			<Enhancer>true</Enhancer>
-		</Row> 
+		</Row>
+		<Row>
+			<Type>BELIEF_PRAYER_SITES</Type>
+			<Description>TXT_KEY_BELIEF_PRAYER_SITES</Description>
+			<ShortDescription>Prayer Sites</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>  
 		<Row>
 			<Type>BELIEF_WALAYAH</Type>
 			<Description>TXT_KEY_BELIEF_WALAYAH</Description>

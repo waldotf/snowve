@@ -13181,6 +13181,9 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
 	thisPlayer.GetTreasury()->LogExpenditure("", iCost, 1);
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
+#ifdef ENHANCED_GRAPHS
+	thisPlayer.ChangeGoldSpentBuys(iCost);
+#endif
 	thisPlayer.ChangeNumPlotsBought(1);
 
 	// See if there's anyone else nearby that could get upset by this action
@@ -14896,6 +14899,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 		}
 
 		GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-iGoldCost);
+#ifdef ENHANCED_GRAPHS
+		GET_PLAYER(getOwner()).ChangeGoldSpentBuys(iGoldCost);
+#endif
 
 		bool bResult = false;
 		if(eUnitType >= 0)
