@@ -26,12 +26,16 @@ local function embark_fix(player_id)
 	local player = Players[player_id]
 	if not player:IsAlive() then return end
 	for unit in player:Units() do
+
 		if unit:IsHasPromotion(hover_promotion) then
 			unit:SetHasPromotion(embark_promotion, false)
 		end
+
 	end
 
 end
 ------------------------------------------------------------------------------------------------------------------------
+-- Note: UnitCreated is a Lekmod Event! Not available in the base game
+GameEvents.UnitCreated.Add(embark_fix)
 GameEvents.PlayerDoTurn.Add(embark_fix)
 

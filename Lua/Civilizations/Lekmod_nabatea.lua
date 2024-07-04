@@ -11,7 +11,7 @@ local is_active = LekmodUtilities:is_civilization_active(this_civ)
 local function nabatea_ua_farm_food(player_id)
 
 	local player = Players[player_id]
-	if not player:GetCivilizationType() == this_civ then return end
+	if not player:IsAlive() or player:GetCivilizationType() ~= this_civ then return end
 
    local team = Teams[player:GetTeam()]
    if team:IsHasTech(GameInfoTypes["TECH_CIVIL_SERVICE"]) then

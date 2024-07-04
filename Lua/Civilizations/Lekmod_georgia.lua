@@ -57,20 +57,16 @@ end
 
 local function georgia_disable_normal_faith_buildings(playerID, cityID, buildingType)
 
-	local player = Players[playerID]
+	local player = Players[playerID];
 	if player:GetCivilizationType() == this_civ then
-		if buildingType == GameInfoTypes["BUILDING_CATHEDRAL"]
-        or buildingType == GameInfoTypes["BUILDING_MOSQUE"]
-        or buildingType == GameInfoTypes["BUILDING_PAGODA"]
-        or buildingType == GameInfoTypes["BUILDING_GURDWARA"]
-        or buildingType == GameInfoTypes["BUILDING_SYNAGOGUE"]
-        or buildingType == GameInfoTypes["BUILDING_VIHARA"]
-        or buildingType == GameInfoTypes["BUILDING_MANDIR"] then
+		if buildingType == GameInfoTypes["BUILDING_CATHEDRAL"] or buildingType == GameInfoTypes["BUILDING_MOSQUE"] or buildingType == GameInfoTypes["BUILDING_PAGODA"] or buildingType == GameInfoTypes["BUILDING_GURDWARA"] or buildingType == GameInfoTypes["BUILDING_SYNAGOGUE"] or buildingType == GameInfoTypes["BUILDING_VIHARA"] or buildingType == GameInfoTypes["BUILDING_MANDIR"] then
 			return false
 		end
 	end
+	return true
+	
 
-return true end
+end
 ------------------------------------------------------------------------------------------------------------------------
 -- Georgia UU. Give Khevsur the Golden Age promotion if the player is in a Golden Age.
 ------------------------------------------------------------------------------------------------------------------------
@@ -92,11 +88,11 @@ local function georgia_uu_golden_age(player_id)
 end
 ------------------------------------------------------------------------------------------------------------------------
 if is_active then
-    GameEvents.PlayerDoTurn.Add(georgia_uu_golden_age)
-    GameEvents.GreatPersonExpended.Add(georgia_uu_golden_age)
-    GameEvents.ReligionFounded.Add(georgia_ua)
-    GameEvents.ReligionEnhanced.Add(georgia_ua)
-    GameEvents.CityAdoptReligion.Add(georgia_ua_on_convert)
-    GameEvents.CityConvertsReligion.Add(georgia_ua_on_convert)
-    GameEvents.CityCanConstruct.Add(georgia_disable_normal_faith_buildings)
+   GameEvents.PlayerDoTurn.Add(georgia_uu_golden_age)
+   GameEvents.GreatPersonExpended.Add(georgia_uu_golden_age)
+   GameEvents.ReligionFounded.Add(georgia_ua)
+   GameEvents.ReligionEnhanced.Add(georgia_ua)
+   GameEvents.CityAdoptReligion.Add(georgia_ua_on_convert)
+   GameEvents.CityConvertsReligion.Add(georgia_ua_on_convert)
+   GameEvents.CityCanConstruct.Add(georgia_disable_normal_faith_buildings)
 end

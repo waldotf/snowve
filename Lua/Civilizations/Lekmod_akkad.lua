@@ -17,7 +17,7 @@ local function akkad_general_city_bonus(player_id)
     local needs_same_player = true
 
     for unit in player:Units() do
-        if not unit:IsCombatUnit() then -- skip
+        if not unit:IsCombatUnit() and unit:GetDomainType() ~= GameInfoTypes["DOMAIN_AIR"] then -- skip
         -- Note: IsNearUnitWithPromotion is a Lekmod method. It is not available in the base game
         elseif unit:IsNearUnitWithPromotion(GameInfoTypes["PROMOTION_GREAT_GENERAL"], range, needs_same_domain, needs_same_player) then
             unit:SetHasPromotion(GameInfoTypes["PROMOTION_LITE_AKKAD_CITY_BONUS"], true)

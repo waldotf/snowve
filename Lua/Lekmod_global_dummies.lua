@@ -6,16 +6,6 @@
 ------------------------------------------------------------------------------------------------------------------------
 local function add_buildings(player_or_team_id)
 
-   for _, player in ipairs(Players) do
-      if player == player_or_team_id or player:GetTeam() == player_or_team_id then
-         if not player:IsAlive()
-         or player:IsBarbarian()
-         or player:IsMinorCiv() then
-            return
-         end
-      end
-   end
-
    local valid_buildings = {}
 
    if GameInfo.Global_Dummy_Buildings == nil then print("dummy table does not exist, check the xml!") return end
@@ -32,7 +22,8 @@ local function add_buildings(player_or_team_id)
 
       for _, player in ipairs(Players) do
 
-         if player == player_or_team_id or player:GetTeam() == player_or_team_id then
+         if player:IsAlive() and not player:IsBarbarian() and not player:IsMinorCiv() and
+         (player == player_or_team_id or player:GetTeam() == player_or_team_id) then
 
             -- first delete all instances of the building, then check if we can re-add it anywhere
             for city in player:Cities() do
@@ -58,6 +49,7 @@ local function add_buildings(player_or_team_id)
                         valid_buildings[player:GetID()] = valid_buildings[player:GetID()] or {}
                         -- Collect all building we can add, then add them later.
                         -- This is to avoid potential conflicts with multiple building entries of the same type.
+                        print("Adding building: " .. building_type .. " to player: " .. player:GetID())
                         table.insert(valid_buildings[player:GetID()], {building_type, is_capital_only})
                      end
                   end
@@ -91,8 +83,14 @@ local function add_buildings(player_or_team_id)
    end
 
 end
+local function add_buildings_on_capture(old_owner_id, _,_,_, new_owner_id)
+
+   add_buildings(old_owner_id)
+   add_buildings(new_owner_id)
+
+end
 GameEvents.PlayerCityFounded.Add(add_buildings)
-GameEvents.CityCaptureComplete.Add(add_buildings)
+GameEvents.CityCaptureComplete.Add(add_buildings_on_capture)
 GameEvents.TeamSetHasTech.Add(add_buildings)
 GameEvents.PlayerAdoptPolicy.Add(add_buildings)
 GameEvents.PlayerAdoptPolicyBranch.Add(add_buildings)

@@ -10,7 +10,7 @@ local is_active = LekmodUtilities:is_civilization_active(this_civ)
 local function ua_new_city_bonus(player_id, x, y)
 
    local player = Players[player_id]
-   if not player:IsAlive() and player:GetCivilizationType() ~= this_civ or
+   if not player:IsAlive() or player:GetCivilizationType() ~= this_civ or
    not Teams[player:GetTeam()]:IsHasTech(GameInfoTypes["TECH_OPTICS"]) then return end
 
    local plot = Map.GetPlot(x, y)

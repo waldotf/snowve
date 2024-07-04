@@ -21,12 +21,12 @@
 		<Row>
 			<BuildingType>BUILDING_ISRAEL_NATIONAL_COLLEGE</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</YieldType>
+			<Yield>75</YieldType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ISRAEL_NATIONAL_COLLEGE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>50</YieldType>
+			<Yield>75</YieldType>
 		</Row>
 	
 	</Building_GreatPersonExpendedYields>
@@ -296,12 +296,6 @@
 			<CivilizationType>CIVILIZATION_ROMANIA</CivilizationType> 
 			<IsCapitalOnly>true</IsCapitalOnly>
 			<RequiresGoldenAge>true</RequiresGoldenAge>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MURUS_GALLICUS</BuildingType>
-			<CivilizationType>CIVILIZATION_GAUL</CivilizationType> 
-			<IsCapitalOnly>true</IsCapitalOnly>
-			<TechType>TECH_MINING</TechType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TIBET</BuildingType>
@@ -47586,6 +47580,11 @@
 		<!-- Israel Temple -->
 		<Row>
 			<BuildingType>BUILDING_ISRAEL_NATIONAL_COLLEGE</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_NATIONAL_COLLEGE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
@@ -82176,8 +82175,8 @@
 			<Capital>false</Capital> 
 			<GoldenAge>false</GoldenAge> 
 			<MapCentering>false</MapCentering> 
-			<NeverCapture>false</NeverCapture> 
-			<NukeImmune>false</NukeImmune> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
 			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
 			<ExtraLuxuries>false</ExtraLuxuries> 
 			<DiplomaticVoting>false</DiplomaticVoting> 
@@ -82191,9 +82190,9 @@
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
-			<HurryCostModifier>25</HurryCostModifier> 
+			<HurryCostModifier>0</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
-			<ConquestProb>66</ConquestProb> 
+			<ConquestProb>0</ConquestProb> 
 			<CitiesPrereq>0</CitiesPrereq> 
 			<LevelPrereq>0</LevelPrereq> 
 			<CultureRateModifier>0</CultureRateModifier> 
@@ -83436,7 +83435,7 @@
 			<NukeModifier>0</NukeModifier> 
 			<NukeExplosionRand>0</NukeExplosionRand> 
 			<HealRateChange>0</HealRateChange> 
-			<Happiness>1</Happiness> 
+			<Happiness>0</Happiness> 
 			<UnmoddedHappiness>0</UnmoddedHappiness> 
 			<UnhappinessModifier>0</UnhappinessModifier> 
 			<HappinessPerCity>0</HappinessPerCity> 
@@ -275665,6 +275664,9 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<HappinessPerReligion>0</HappinessPerReligion> 
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<FreeCapitalBuilding>BUILDING_MURUS_GALLICUS</FreeCapitalBuilding>
+			<CapitalFreeBuildingPrereqTech>TECH_MINING</CapitalFreeBuildingPrereqTech>
+			
 		</Row>
 		<Row> 
 			<ID>90</ID> 
@@ -331726,11 +331728,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_MC_ZABONAH</UnitType> 
-			<PromotionType>PROMOTION_NGAO</PromotionType> 
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_AIRSHIP</UnitType> 
-			<PromotionType>PROMOTION_NGAO</PromotionType> 
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CARDOEN</UnitType> 
@@ -357059,7 +357061,7 @@
 			Rebase no longer requires alt
 
 		File is MISSING: hotkey for musician bulb, hotkey for great people plants,  hotkey for Prussia unique promos. See Bardak's hotkey file on his Twitch (outdated).-->
-	<Missions>
+		<Missions>
 		<Update>
 			<Where Type="MISSION_PILLAGE" />
 			<Set HotKey="KB_Q" ShiftDown="false" />

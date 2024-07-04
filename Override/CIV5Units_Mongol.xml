@@ -11,6 +11,10 @@
 	
 	<Language_en_US>
 		
+		<Row Tag="TXT_KEY_LEKMOD_VERSION">
+			<Text>Lekmod v32.5</Text>
+		</Row>
+		
 		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_1">
 			<Text>Naval Interception I</Text>
 		</Row>
@@ -5262,7 +5266,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]   </Text>
+			<Text>[COLOR_POSITIVE_TEXT]Lekmod v32.5[ENDCOLOR]   </Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -8022,7 +8026,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Oppidum of Bibracte</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_VERCINGETORIX">
-			<Text>Receive a permanent Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
+			<Text>Receive a Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_VERCINGETORIX_FIRSTGREETING_1">
@@ -8276,7 +8280,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Skillful Traders</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
-			<Text>Upon the discovery of Sailing, receive a free Square Sail Ship. After the Discovery of Optics, newly found Cities start with +1 [ICON_CITIZEN] Population, +1 [ICON_HAPPINESS_1] Happiness, and award 40 [ICON_GOLD] Gold.</Text>
+			<Text>Upon the discovery of [ICON_TECH_SAILING] Sailing, receive a free Square Sail Ship. After the Discovery of [ICON_TECH_OPTICS] Optics, newly found cities start with +1 [ICON_CITIZEN] Population and award 50 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_HIRAM_FIRSTGREETING_1">
@@ -12708,7 +12712,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]   
+				[COLOR_POSITIVE_TEXT]Lekmod v32.5[ENDCOLOR]   
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -67294,7 +67298,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]   
+				[COLOR_POSITIVE_TEXT]Lekmod v32.5[ENDCOLOR]   
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101944,7 +101948,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32.3[ENDCOLOR] [COLOR_FOOD]Beta Patch[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Lekmod v32.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 

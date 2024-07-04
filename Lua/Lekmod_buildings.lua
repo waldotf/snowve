@@ -30,6 +30,6 @@ local function huey_lake_check(player_id, city_id, building_id)
 
    end
 
-end
+return true end
 GameEvents.CityCanConstruct.Add(huey_lake_check)
 ------------------------------------------------------------------------------------------------------------------------

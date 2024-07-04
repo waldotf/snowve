@@ -72,16 +72,10 @@ local function count_coastal_tiles(city)
 
 return count end
 
-local function tonga_ub_food_bonus(player_id, ...)
+local function tonga_ub_food_bonus(player_id)
 
-   local player
-   -- CityCaptureComplete has a different argument structure
-   if arg["eNewPlayer"] ~= nil then
-      if Players[arg["eNewPlayer"]]:GetCivilizationType() ~= this_civ then return end
-      player = Players[arg["eNewPlayer"]]
-   else
-      player = Players[player_id]
-   end
+   local player = Players[player_id]
+  
    if not player:IsAlive() or player:GetCivilizationType() ~= this_civ then return end
 
    for city in player:Cities() do
@@ -93,6 +87,13 @@ local function tonga_ub_food_bonus(player_id, ...)
    end
 
 end
+
+local function tonga_ub_food_bonus_on_capture(player_id, city_id, _, _, new_player_id)
+
+   if Players[new_player_id]:GetCivilizationType() ~= this_civ then return end
+   tonga_ub_food_bonus(new_player_id)
+
+end
 ------------------------------------------------------------------------------------------------------------------------
 if is_active then
    Events.SequenceGameInitComplete.Add(tonga_ua)
@@ -100,6 +101,6 @@ if is_active then
    -- Note: BuildingSold is a Lekmod event! Not available in the base game
    GameEvents.BuildingSold.Add(tonga_ub_food_bonus)
    GameEvents.PlayerCityFounded.Add(tonga_ub_food_bonus)
-   GameEvents.CityCaptureComplete.Add(tonga_ub_food_bonus)
+   GameEvents.CityCaptureComplete.Add(tonga_ub_food_bonus_on_capture)
    GameEvents.CityConstructed.Add(tonga_ub_food_bonus)
 end

@@ -11,6 +11,8 @@ local is_active = LekmodUtilities:is_civilization_active(this_civ)
 ------------------------------------------------------------------------------------------------------------------------
 local function new_zealand_ua_award_bonus(player, other_player)
 
+   if not player:IsAlive() or player:GetCivilizationType() ~= this_civ then return end
+
    local rewards = {
       [1] = {reward = 10, type = "Faith", string = "[ICON_PEACE] Faith", method = "ChangeFaith"},
       [2] = {reward = 6, type = "Culture", string = "[ICON_CULTURE] Culture", method = "ChangeJONSCulture"},
@@ -43,36 +45,12 @@ local function new_zealand_ua_on_meet(team_met_id, player_team_id)
 
 	local player_team = Teams[player_team_id]
 	local team_met = Teams[team_met_id]
-	local player_id = 0
-	for player_loop_id = 0, GameDefines.MAX_MAJOR_CIVS-1, 1 do
-		local player = Players[player_loop_id]
-		if player:GetCivilizationType() == this_civ
-      and (player:GetTeam() == player_team_id or player:GetTeam() == team_met_id) then
-			player_id = player:GetID()
-         break
-		end
-	end
+	
+	local player_id = player_team:GetLeaderID()
+	local met_player_id = team_met:GetLeaderID()
 
-   local other_team
-	local new_zealand_player = Players[player_id]
-	if new_zealand_player:GetTeam() == player_team_id then
-		other_team = team_met
-	elseif new_zealand_player:GetTeam() == team_met_id then
-		other_team = player_team
-	else
-		return
-	end
-	if other_team:IsMinorCiv() then
-		new_zealand_ua_award_bonus(new_zealand_player, other_team)
-	else
-		for player_loop_id = 0, GameDefines.MAX_MAJOR_CIVS -1, 1 do
-			local player = Players[player_loop_id]
-			if player:GetTeam() == team_met_id then
-				new_zealand_ua_award_bonus(new_zealand_player, player)
-            break
-         end
-		end
-	end
+	new_zealand_ua_award_bonus(Players[player_id], Players[met_player_id])
+	new_zealand_ua_award_bonus(Players[met_player_id], Players[player_id])
 
 end
 ------------------------------------------------------------------------------------------------------------------------
