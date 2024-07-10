@@ -113662,7 +113662,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
+				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from [ICON_RESEARCH] Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_TEXT"> 
@@ -142541,7 +142541,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION_HELP" />
 		<Row Tag="TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Scientific Revolution[ENDCOLOR][NEWLINE]+10% [ICON_RESEARCH] Science while the empire is [ICON_HAPPINESS_1] Happy.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Scientific Revolution[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from National Wonders.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
@@ -143110,7 +143110,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Kasbah, Entrepot, Caer, Motte and Bailey, and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [ICON_RESEARCH] Science from non-Citadel Great People Improvements and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Kasbah, Entrepot, Caer, Motte and Bailey, and Chateau.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
