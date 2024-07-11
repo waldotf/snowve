@@ -27385,11 +27385,6 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<Happiness>4</Happiness>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_STARLIGHT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -28070,12 +28065,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>2</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DEVOUT_PERFORMERS</BeliefType>
@@ -28793,12 +28782,7 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
-		<Row>
-			<BeliefType>BELIEF_GODDESS_HUNT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
+
 	</Belief_BuildingClassYieldChanges>
 
 	<Table name="Belief_FaithBuildingYieldChanges">
@@ -29783,7 +29767,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SPIRIT_ANIMALS</BeliefType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<ResourceType>RESOURCE_COW</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -35309,7 +35293,7 @@ Fruitstrike
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>4</MinPopulation>
+			<MinPopulation>6</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -225630,7 +225614,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -240504,6 +240488,11 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields>

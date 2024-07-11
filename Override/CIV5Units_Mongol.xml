@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 4 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -70,7 +70,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. 4 [ICON_HAPPINESS_1] Happiness and 4 [ICON_CULTURE] Culture from the Circus Maximus. </Text>
+			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -112257,7 +112257,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CIVIL_SOCIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE]Each specialist yields +1 [ICON_FOOD] Food, and each specialist costs half of the usual [ICON_HAPPINESS_4] Unhappiness.
+				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE]Each specialist yields +1 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE"> 
@@ -142826,12 +142826,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps, +1 [ICON_PEACE] Faith from Granaries
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Sheep, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Cattle, Deer, Bison, Sheep, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
