@@ -142541,7 +142541,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Delete Tag="TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION_HELP" />
 		<Row Tag="TXT_KEY_POLICY_SCIENTIFIC_REVOLUTION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Scientific Revolution[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from National Wonders.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Scientific Revolution[ENDCOLOR][NEWLINE]+4 [ICON_PRODUCTION] Production and +4 [ICON_CULTURE] Culture from National College and Oxford University. +4 [ICON_RESEARCH] Science from all National Wonders.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
