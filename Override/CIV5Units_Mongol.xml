@@ -138621,7 +138621,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TRIREME_STRATEGY"> 
 			<Text>
-				The Trireme is the first naval unit available to civilizations in the game. It is a melee attack unit, engaging units at sea or cities (but it has no ranged attack). The Trireme is useful for clearing barbarian ships out of home waters and for limited exploration (it cannot enter Deep Ocean hexes outside of the city borders unless it is from Polynesia).
+				The Trireme is the first naval unit available to civilizations in the game. It is a melee attack unit, engaging units at sea or cities (but it has no ranged attack). The Trireme is useful for escorting embarked units and improving sea tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ULAN"> 
