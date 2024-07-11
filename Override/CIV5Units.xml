@@ -277835,7 +277835,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType>
-			<PromotionType>PROMOTION_MARCH</PromotionType>
+			<PromotionType>PROMOTION_DRILL_1</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType>
+			<PromotionType>PROMOTION_CHARGE</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_SWEDISH_HAKKAPELIITTA</UnitType>

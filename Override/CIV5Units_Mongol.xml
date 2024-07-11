@@ -138531,7 +138531,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_SWEDISH_CAROLEAN_STRATEGY"> 
 			<Text>
-				Swedish replacement for the Rifleman, with one additional movement and the March promotion.
+				Swedish replacement for the Rifleman, with one additional movement and the Drill and Charge promotions.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_SWEDISH_HAKKAPELIITTA"> 
