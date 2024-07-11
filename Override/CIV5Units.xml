@@ -247594,7 +247594,7 @@ Fruitstrike
 			<InfluenceSpreadModifier>0</InfluenceSpreadModifier>
 			<ExtraVotesPerDiplomat>0</ExtraVotesPerDiplomat>
 			<EndsGame>false</EndsGame>
-			<AllowsEmbarking>false</AllowsEmbarking>
+			<AllowsEmbarking>true</AllowsEmbarking>
 			<AllowsDefensiveEmbarking>false</AllowsDefensiveEmbarking>
 			<EmbarkedAllWaterPassage>false</EmbarkedAllWaterPassage>
 			<AllowsBarbarianBoats>false</AllowsBarbarianBoats>
@@ -247979,7 +247979,7 @@ Fruitstrike
 			<InfluenceSpreadModifier>0</InfluenceSpreadModifier>
 			<ExtraVotesPerDiplomat>0</ExtraVotesPerDiplomat>
 			<EndsGame>false</EndsGame>
-			<AllowsEmbarking>true</AllowsEmbarking>
+			<AllowsEmbarking>false</AllowsEmbarking>
 			<AllowsDefensiveEmbarking>false</AllowsDefensiveEmbarking>
 			<EmbarkedAllWaterPassage>false</EmbarkedAllWaterPassage>
 			<AllowsBarbarianBoats>false</AllowsBarbarianBoats>
@@ -272983,6 +272983,10 @@ Fruitstrike
 			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_TRIREME</UnitType>
+			<BuildType>BUILD_NELA</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_VOORTREKKER</UnitType>
 			<BuildType>BUILD_FARM</BuildType>
 		</Row>
@@ -278365,6 +278369,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_DANISH_LONGSHIP</UnitType>
+			<PromotionType>PROMOTION_MOVEMENT_TO_EMBARKED</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIREME</UnitType>
 			<PromotionType>PROMOTION_MOVEMENT_TO_EMBARKED</PromotionType>
 		</Row>
 		<Row>
@@ -284634,7 +284642,7 @@ Fruitstrike
 			<AirInterceptRange>0</AirInterceptRange>
 			<AirUnitCap>0</AirUnitCap>
 			<NukeDamageLevel>-1</NukeDamageLevel>
-			<WorkRate>0</WorkRate>
+			<WorkRate>100</WorkRate>
 			<NumFreeTechs>0</NumFreeTechs>
 			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
 			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>

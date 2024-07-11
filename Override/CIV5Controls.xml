@@ -2846,13 +2846,13 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>true</Water>
 			<CanBeEmbarked>true</CanBeEmbarked>
-			<PrereqTech>TECH_SAILING</PrereqTech>
 			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>35</IconIndex>
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
 			<ShowInPedia>false</ShowInPedia>
 			<ShowInTechTree>false</ShowInTechTree>
+			<PrereqTech>TECH_OPTICS</PrereqTech>
 		</Row>
 		<Row>
 			<ID>45</ID>
