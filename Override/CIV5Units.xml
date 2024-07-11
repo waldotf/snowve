@@ -236939,6 +236939,16 @@ Fruitstrike
 			<ProductionModifier>50</ProductionModifier>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
