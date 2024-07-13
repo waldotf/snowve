@@ -3043,7 +3043,6 @@ hooverCities = {};
 function addHoover(playerID, cityID, buildingID)
 
 	local building = GameInfo.Buildings[buildingID]
-	print(string.format('buildingType: %s', building.Type))
     if building.Type == "BUILDING_HYDRO_WONDER" then
 		local player = Players[playerID]
 		local city = player:GetCityByID(cityID)
@@ -3056,6 +3055,19 @@ function addHoover(playerID, cityID, buildingID)
 end
 
 GameEvents.CityConstructed.Add(addHoover)
+
+function fillHooverTable()
+	for playerID, player in pairs(Players) do
+		for city in player:Cities() do
+			if city:GetNumBuilding(buildingHoover) > 0 then
+				table.insert(hooverCities, {city:GetX(), city:GetY()})
+				print(string.format('added to hoover table at x: %d, y: %d', city:GetX(), city:GetY()))
+			end
+		end
+	end
+end
+
+Events.SequenceGameInitComplete.Add(fillHooverTable)
 
 
 
@@ -3155,7 +3167,6 @@ function RevealSides()
 			if pPlot then
 				local resourceID = pPlot:GetResourceType(-1)
 				if array_has_value(luxIDs, resourceID) then
-					print(resourceID)
 					luxCount[resourceID] = luxCount[resourceID] + 1
 				end
 				if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
