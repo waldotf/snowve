@@ -112772,7 +112772,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
