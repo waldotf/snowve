@@ -83137,7 +83137,7 @@ Fruitstrike
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
 			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>33</ReligiousPressureModifier>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
 			<EspionageModifier>0</EspionageModifier>
 			<GlobalEspionageModifier>0</GlobalEspionageModifier>
 			<ExtraSpies>0</ExtraSpies>
