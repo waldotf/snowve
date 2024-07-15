@@ -83149,7 +83149,7 @@ Fruitstrike
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
 			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>33</ReligiousPressureModifier>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
 			<EspionageModifier>0</EspionageModifier>
 			<GlobalEspionageModifier>0</GlobalEspionageModifier>
 			<ExtraSpies>0</ExtraSpies>
@@ -240102,6 +240102,12 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_FREE_THOUGHT</PolicyType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
