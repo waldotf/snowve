@@ -268610,6 +268610,36 @@ Fruitstrike
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_HELI_AMBUSH_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>25</Modifier>
