@@ -39206,25 +39206,25 @@ Fruitstrike
 		<Delete />
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
@@ -39555,7 +39555,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CIRCUS_MAXIMUS</BuildingType>
@@ -43967,7 +43967,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
 		<Row>
