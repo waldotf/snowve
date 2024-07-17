@@ -246696,7 +246696,7 @@ Fruitstrike
 		<Row>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>4</Yield>
 		</Row>
 		<Row>
 			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
