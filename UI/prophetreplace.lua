@@ -1218,7 +1218,7 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 		local player = Players[playerID];
 		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UKRAINE"] then
 			if player:GetTeam() == iTeam then
-				if (iTech == GameInfoTypes["TECH_THE_WHEEL"]) then
+				if (iTech == GameInfoTypes["TECH_ARCHERY"]) then
 					local pCity = player:GetCapitalCity();
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_UKRAINE_TRAIT"], 1);
 				end

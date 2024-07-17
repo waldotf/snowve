@@ -134706,7 +134706,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RUS"> 
 			<Text>
-				Upon the discovery of The Wheel, your Cities will receive +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_MAIZE] Maize and [ICON_RES_SALT] Salt. +2 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.
+				Upon the discovery of Archery, your Cities will receive +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_MAIZE] Maize and [ICON_RES_SALT] Salt. +2 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RUS_SHORT"> 
