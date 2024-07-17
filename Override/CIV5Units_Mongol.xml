@@ -112937,7 +112937,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement and +10% attack bonus for Great Generals, Armored Units, Gunpowder Units and Workers.
+				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement and +10% attack bonus for Great Generals, Mounted Units, Armored Units, Gunpowder Units and Workers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT"> 
