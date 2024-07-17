@@ -46317,19 +46317,37 @@ Fruitstrike
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_SpecialistYieldChanges>
 
@@ -274424,11 +274442,6 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 		</Row>
-		<!-- Ashwin: don't know why I thought this was a good idea 
-		<Row>
-			<UnitType>UNIT_MODERN_ARMOR</UnitType>
-			<UnitClassType>UNITCLASS_MECH</UnitClassType>
-		</Row> -->
 	</Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">

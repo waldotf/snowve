@@ -117,7 +117,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
-		<Text>Merchant Specialists provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
+		<Text>Merchant specialists provide +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science. Engineer specialists provide +1 [ICON_GOLD] Gold and +1 [ICON_RESEARCH] Science. Scientist specialists provide +1 [ICON_GOLD] Gold and +1 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
 		<Text>Swiss Banking</Text>
