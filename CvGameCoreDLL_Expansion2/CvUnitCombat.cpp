@@ -779,26 +779,6 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvUnit& kAttacker, CvUnit* pkDefende
 #ifdef DEL_RANGED_COUNTERATTACKS
 	pkCombatInfo->setDefenderRetaliates(iDamageToAttacker > 0);
 #else
-	if(kAttacker.IsPillageRangedAttack())
-	{
-		ImprovementTypes eTempImprovement = NO_IMPROVEMENT;
-		eTempImprovement = plot.getImprovementType();
-		CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eTempImprovement);
-		if(pkImprovement)
-		{
-			if( plot.getTeam() != kAttacker.getTeam())
-			{
-				if(pkImprovement->IsDestroyedWhenPillaged())
-				{
-					plot.setImprovementType(NO_IMPROVEMENT);
-				}
-				else
-				{
-					plot.SetImprovementPillaged(true);
-				}
-			}
-		}
-	}
 	// Defender doesn't retaliate.  We'll keep this separate from the ranged attack flag in case something changes to allow
 	// some units to retaliate on a ranged attack (Archer vs. Archers maybe?)
 	pkCombatInfo->setDefenderRetaliates(false);
