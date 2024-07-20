@@ -336,6 +336,7 @@ CvUnit::CvUnit() :
 	, m_eConvertDomain("CvUnit::m_eConvertDomain", m_syncArchive)
 	, m_eConvertDomainUnit("CvUnit::m_eConvertDomainUnit", m_syncArchive)
 	, m_iLastGameTurnAtFullHealth(-1)
+	, m_bIsPillageRangedAttack(false)
 {
 	initPromotions();
 	OBJECT_ALLOCATED
@@ -1051,6 +1052,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bNotConverting = false;
 	m_bAirCombat = false;
 	m_bSetUpForRangedAttack = false;
+	m_bIsPillageRangedAttack = false;
 	m_bEmbarked = false;
 	m_bAITurnProcessed = false;
 	m_bWaitingForMove = false;
@@ -11664,6 +11666,18 @@ void CvUnit::changeMustSetUpToRangedAttackCount(int iChange)
 	CvAssert(getMustSetUpToRangedAttackCount() >= 0);
 }
 
+//----------------------------------------------------------------------------------
+bool CvUnit::IsPillageRangedAttack() const
+{
+	VALIDATE_OBJECT
+	return m_bIsPillageRangedAttack;
+}
+
+void CvUnit::SetIsPillageRangedAttack(bool bValue)
+{
+	VALIDATE_OBJECT
+	m_bIsPillageRangedAttack = bValue;
+}
 
 //	--------------------------------------------------------------------------------
 int CvUnit::getRangedSupportFireCount() const
@@ -19991,6 +20005,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeUpgradeDiscount(thisPromotion.GetUpgradeDiscount() * iChange);
 		changeExperiencePercent(thisPromotion.GetExperiencePercent() * iChange);
 		changeCargoSpace(thisPromotion.GetCargoChange() * iChange);
+		SetIsPillageRangedAttack(thisPromotion.IsPillageRangedAttack());
 
 		for(iI = 0; iI < GC.getNumTerrainInfos(); iI++)
 		{
