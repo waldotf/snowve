@@ -279130,6 +279130,10 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
 		</Row>
+		<Row> 
+			<UnitType>UNIT_BAZOOKA</UnitType> 
+			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
+		</Row>
 	</Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
