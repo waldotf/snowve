@@ -11,6 +11,8 @@ print("NQMP_Exploration_Colonialism_OnFoundCity");
 			end
 		end
 	end
+	--[[
+	exploration late settle code
 	if (player:HasPolicy(GameInfo.Policies["POLICY_MERCHANT_NAVY"].ID)) then
 		for loopCity in player:Cities() do
 			if (loopCity:GetX() == iCityX) then
@@ -20,5 +22,6 @@ print("NQMP_Exploration_Colonialism_OnFoundCity");
 			end
 		end
 	end
+	--]]
 end
 GameEvents.PlayerCityFounded.Add(NQMP_Exploration_Colonialism_OnFoundCity)

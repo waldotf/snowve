@@ -27507,6 +27507,11 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -27614,7 +27619,7 @@ Fruitstrike
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
@@ -27793,8 +27798,8 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
@@ -28815,6 +28820,18 @@ Fruitstrike
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>1</NumBuildings>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>	
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>2</NumBuildings>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
@@ -39194,25 +39211,25 @@ Fruitstrike
 		<Delete />
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
@@ -39543,7 +39560,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CIRCUS_MAXIMUS</BuildingType>
@@ -43955,7 +43972,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EZANA_EPIC</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
 		<Row>
@@ -46305,19 +46322,37 @@ Fruitstrike
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_TRAIT</BuildingType>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_SpecialistYieldChanges>
 
@@ -83137,7 +83172,7 @@ Fruitstrike
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
 			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>33</ReligiousPressureModifier>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
 			<EspionageModifier>0</EspionageModifier>
 			<GlobalEspionageModifier>0</GlobalEspionageModifier>
 			<ExtraSpies>0</ExtraSpies>
@@ -225614,7 +225649,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -225704,7 +225739,7 @@ Fruitstrike
 			<HappinessToScience>0</HappinessToScience>
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
 			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
-			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness>
+			<HalfSpecialistUnhappiness>true</HalfSpecialistUnhappiness>
 			<HalfSpecialistFood>false</HalfSpecialistFood>
 			<MaxConscript>0</MaxConscript>
 			<UnitSightRangeChange>0</UnitSightRangeChange>
@@ -240094,6 +240129,12 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<PolicyType>POLICY_FREE_THOUGHT</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
@@ -247594,7 +247635,7 @@ Fruitstrike
 			<InfluenceSpreadModifier>0</InfluenceSpreadModifier>
 			<ExtraVotesPerDiplomat>0</ExtraVotesPerDiplomat>
 			<EndsGame>false</EndsGame>
-			<AllowsEmbarking>false</AllowsEmbarking>
+			<AllowsEmbarking>true</AllowsEmbarking>
 			<AllowsDefensiveEmbarking>false</AllowsDefensiveEmbarking>
 			<EmbarkedAllWaterPassage>false</EmbarkedAllWaterPassage>
 			<AllowsBarbarianBoats>false</AllowsBarbarianBoats>
@@ -247979,7 +248020,7 @@ Fruitstrike
 			<InfluenceSpreadModifier>0</InfluenceSpreadModifier>
 			<ExtraVotesPerDiplomat>0</ExtraVotesPerDiplomat>
 			<EndsGame>false</EndsGame>
-			<AllowsEmbarking>true</AllowsEmbarking>
+			<AllowsEmbarking>false</AllowsEmbarking>
 			<AllowsDefensiveEmbarking>false</AllowsDefensiveEmbarking>
 			<EmbarkedAllWaterPassage>false</EmbarkedAllWaterPassage>
 			<AllowsBarbarianBoats>false</AllowsBarbarianBoats>
@@ -268592,6 +268633,36 @@ Fruitstrike
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AIR_AMBUSH_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_HELI_AMBUSH_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>25</Modifier>
@@ -270083,6 +270154,14 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_LIGHTNING_WARFARE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_LIGHTNING_WARFARE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_LIGHTNING_WARFARE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType>
@@ -272983,6 +273062,10 @@ Fruitstrike
 			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_TRIREME</UnitType>
+			<BuildType>BUILD_NELA</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_VOORTREKKER</UnitType>
 			<BuildType>BUILD_FARM</BuildType>
 		</Row>
@@ -274364,11 +274447,6 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 		</Row>
-		<!-- Ashwin: don't know why I thought this was a good idea 
-		<Row>
-			<UnitType>UNIT_MODERN_ARMOR</UnitType>
-			<UnitClassType>UNITCLASS_MECH</UnitClassType>
-		</Row> -->
 	</Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -278368,6 +278446,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_MOVEMENT_TO_EMBARKED</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_TRIREME</UnitType>
+			<PromotionType>PROMOTION_MOVEMENT_TO_EMBARKED</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_DANISH_LONGSHIP</UnitType>
 			<PromotionType>PROMOTION_OCEAN_IMPASSABLE</PromotionType>
 		</Row>
@@ -279047,6 +279129,10 @@ Fruitstrike
 		<Row> 
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BAZOOKA</UnitType> 
+			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
 		</Row>
 	</Unit_FreePromotions>
 
@@ -284634,7 +284720,7 @@ Fruitstrike
 			<AirInterceptRange>0</AirInterceptRange>
 			<AirUnitCap>0</AirUnitCap>
 			<NukeDamageLevel>-1</NukeDamageLevel>
-			<WorkRate>0</WorkRate>
+			<WorkRate>100</WorkRate>
 			<NumFreeTechs>0</NumFreeTechs>
 			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
 			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>

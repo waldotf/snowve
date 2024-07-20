@@ -117,7 +117,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
-		<Text>Merchant Specialists provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science.</Text>
+		<Text>Merchant specialists provide +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science. Engineer specialists provide +1 [ICON_GOLD] Gold and +1 [ICON_RESEARCH] Science. Scientist specialists provide +1 [ICON_GOLD] Gold and +1 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
 		<Text>Swiss Banking</Text>
@@ -4466,7 +4466,7 @@
 			<Text>King Ezana's Stele[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_EZANA_EPIC_HELP">
-			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Must have built a Shrine in all Cities. Upon Completion, every Shrine receives +2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_ROCK_HEWN_HELP">
 			<Text>Can only be built on Hills or on Quarry resources. Provides extra [ICON_PRODUCTION] Production and [ICON_PEACE] Faith.</Text>
@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66349,7 +66349,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101004,7 +101004,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112257,7 +112257,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CIVIL_SOCIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE]Each specialist yields +1 [ICON_FOOD] Food.
+				[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE]Each specialist yields +1 [ICON_FOOD] Food and half [ICON_HAPPINESS_3] Unhappiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE"> 
@@ -112772,7 +112772,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
@@ -112937,7 +112937,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement and +10% attack bonus for Great Generals, Armored Units, Gunpowder Units and Workers.
+				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement and +10% attack bonus for Great Generals, Mounted Units, Armored Units, Gunpowder Units and Workers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT"> 
@@ -116561,7 +116561,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_AMBUSH_1_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Armor[ENDCOLOR] units.
+				+33% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Armor[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Mounted[ENDCOLOR] units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_AMBUSH_2"> 
@@ -116576,7 +116576,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_AMBUSH_3_HELP"> 
 			<Text>
-				+34% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Armor[ENDCOLOR] units.
+				+34% [ICON_STRENGTH] Combat Strength VS [COLOR_POSITIVE_TEXT]Armor[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Mounted[ENDCOLOR] units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_RANGE"> 
@@ -134706,7 +134706,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RUS"> 
 			<Text>
-				Upon the discovery of The Wheel, your Cities will receive +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_MAIZE] Maize and [ICON_RES_SALT] Salt. +2 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.
+				Upon the discovery of Archery, your Cities will receive +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_MAIZE] Maize and [ICON_RES_SALT] Salt. +2 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RUS_SHORT"> 
@@ -136760,7 +136760,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BAZOOKA"> 
 			<Text>
-				Atomic era ranged Unit. Has two range, but slightly weaker combat strength. 
+				Atomic era ranged Unit. Has two range, but slightly weaker combat strength. Pillages Forts and non-road tile improvements with its ranged attack.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BERBER_CAVALRY"> 
@@ -138621,7 +138621,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TRIREME_STRATEGY"> 
 			<Text>
-				The Trireme is the first naval unit available to civilizations in the game. It is a melee attack unit, engaging units at sea or cities (but it has no ranged attack). The Trireme is useful for clearing barbarian ships out of home waters and for limited exploration (it cannot enter Deep Ocean hexes outside of the city borders unless it is from Polynesia).
+				The Trireme is the first naval unit available to civilizations in the game. It is a melee attack unit, engaging units at sea or cities (but it has no ranged attack). The Trireme is useful for escorting embarked units and improving sea tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ULAN"> 
@@ -142311,7 +142311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold for each city with one faith building; +3 of each of those yields for each city with two.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with exactly one faith building and +3 of each of those yields for each city with exactly two. </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -142358,7 +142358,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters. +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture from Opera Houses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters and Opera Houses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
@@ -142407,7 +142407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PROTECC" />
 		<Row Tag="TXT_KEY_BELIEF_PROTECC">
-			<Text>+2 [ICON_CULTURE] Culture and [ICON_FOOD] Food from Barracks</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from Barracks</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PROTECC_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
@@ -143156,6 +143156,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
 			<Text>
 				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER">
+			<Text>
+				Bunker Buster
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER_HELP">
+			<Text>
+				Pillages enemy improvements upon performing a ranged strike.
 			</Text>
 		</Replace>
 	</Language_en_US>
