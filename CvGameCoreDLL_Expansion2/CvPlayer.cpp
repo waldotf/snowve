@@ -1881,7 +1881,7 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 	{
 		pBestPlot = NULL;
 
-		if(isHuman())
+		/* if(isHuman())
 		{
 			if(!(pkUnitInfo->IsFound()))
 			{
@@ -1923,7 +1923,7 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 				}
 				while(iCount < 1000);
 			}
-		}
+		} */
 
 		if(pBestPlot == NULL)
 		{
