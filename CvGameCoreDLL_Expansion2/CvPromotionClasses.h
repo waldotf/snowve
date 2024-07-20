@@ -178,12 +178,15 @@ public:
 	bool IsIgnoreGreatGeneralBenefit() const;
 	bool IsIgnoreZOC() const;
 	bool IsSapper() const;
+	bool IsPillageRangedAttack() const;
 
 	// CMP
 	int GetConvertDomainUnit() const;
 	int GetConvertDomain() const;
 	int GetGiveDomain() const;
 	//
+
+
 
 	bool IsCanHeavyCharge() const;
 #ifdef NQ_HEAVY_CHARGE_DOWNHILL
@@ -376,6 +379,7 @@ protected:
 	bool m_bHasPostCombatPromotions;
 	bool m_bPostCombatPromotionsExclusive;
 	bool m_bSapper;
+	bool m_bIsPillageRangedAttack;
 
 	int m_iGiveDomain;
 	int m_iConvertDomainUnit;

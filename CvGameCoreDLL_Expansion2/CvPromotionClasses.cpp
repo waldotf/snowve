@@ -150,6 +150,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bHasPostCombatPromotions(false),
 	m_bPostCombatPromotionsExclusive(false),
 	m_bSapper(false),
+	m_bIsPillageRangedAttack(false),
 
 	// CMP
 	m_iGiveDomain(NO_DOMAIN),
@@ -257,6 +258,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bHasPostCombatPromotions = kResults.GetBool("HasPostCombatPromotions");
 	m_bPostCombatPromotionsExclusive = kResults.GetBool("PostCombatPromotionsExclusive");
 	m_bSapper = kResults.GetBool("Sapper");
+	m_bIsPillageRangedAttack = kResults.GetBool("PillageRangedAttack");
 
 	// CMP
 	const char* szGiveDomain = kResults.GetText("GiveDomain");
@@ -1487,6 +1489,12 @@ bool CvPromotionEntry::IsIgnoreZOC() const
 bool CvPromotionEntry::IsSapper() const
 {
 	return m_bSapper;
+}
+
+/// Accessor: Does this unit pillage upon performing a ranged attack?
+bool CvPromotionEntry::IsPillageRangedAttack() const
+{
+	return m_bIsPillageRangedAttack;
 }
 
 /// EAP: From CMP

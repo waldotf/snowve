@@ -136760,7 +136760,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BAZOOKA"> 
 			<Text>
-				Atomic era ranged Unit. Has two range, but slightly weaker combat strength. 
+				Atomic era ranged Unit. Has two range, but slightly weaker combat strength. Pillages Forts and non-road tile improvements with its ranged attack.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BERBER_CAVALRY"> 
@@ -143156,6 +143156,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
 			<Text>
 				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER">
+			<Text>
+				Bunker Buster
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER_HELP">
+			<Text>
+				Pillages enemy improvements upon performing a ranged strike.
 			</Text>
 		</Replace>
 	</Language_en_US>
