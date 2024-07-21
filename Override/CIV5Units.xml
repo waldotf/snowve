@@ -135279,7 +135279,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>EMBARKED_UNIT_MOVEMENT</Name>
-			<Value>2</Value>
+			<Value>1</Value>
 		</Row>
 		<Row>
 			<Name>EMBARKED_VISIBILITY_RANGE</Name>
@@ -248015,7 +248015,7 @@ Fruitstrike
 			<UnitBaseHealModifier>0</UnitBaseHealModifier>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
 			<FirstFreeTechs>0</FirstFreeTechs>
-			<EmbarkedMoveChange>0</EmbarkedMoveChange>
+			<EmbarkedMoveChange>1</EmbarkedMoveChange>
 			<InternationalTradeRoutesChange>0</InternationalTradeRoutesChange>
 			<InfluenceSpreadModifier>0</InfluenceSpreadModifier>
 			<ExtraVotesPerDiplomat>0</ExtraVotesPerDiplomat>
