@@ -34,7 +34,7 @@ local function add_buildings(player_or_team_id)
             if civilization_type ~= nil and player:GetCivilizationType() ~= GameInfoTypes[civilization_type] then -- skip
             elseif technology_type ~= nil
             and (not Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[technology_type])) then -- skip
-            elseif is_golden_age and player:IsGoldenAge() then -- skip
+            elseif is_golden_age and (not player:IsGoldenAge()) then -- skip
             elseif policy_type ~= nil and not player:HasPolicy(GameInfoTypes[policy_type]) then -- skip
             elseif policy_branch_finished ~= nil
             and not player:IsPolicyBranchFinished(GameInfoTypes[policy_branch_finished]) then -- skip

@@ -13,9 +13,9 @@ local function aksum_ua_follow_religion(player_id, founded_city, religion_id)
 
    --local religion_id = arg["eReligion"]
    local player = Players[player_id]
-   if player:GetCivilizationType() ~= this_civ then return end
+   if not player:IsAlive() or player:GetCivilizationType() ~= this_civ then return end
    for city in player:Cities() do
-      if city ~= founded_city then
+      if city and city:GetID() ~= founded_city then
             city:AdoptReligionFully(religion_id)
       end
    end
