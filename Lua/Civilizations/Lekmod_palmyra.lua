@@ -31,8 +31,11 @@ local function ua_add_fresh_water(player_id, x, y, new_player_id)
    end
 
    for loop_plot in PlotAreaSweepIterator(plot, 1, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
+
       if is_owned then
-         loop_plot:SetFreshWater(true)
+         if not loop_plot:IsWater() then
+            loop_plot:SetFreshWater(true)
+         end
       else
          loop_plot:SetFreshWater(false)
       end
