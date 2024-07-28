@@ -143108,11 +143108,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears. +1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [ICON_RESEARCH] Science from non-Citadel Great People Improvements and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Kasbah, Entrepot, Caer, Motte and Bailey, and Chateau.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE]Provides a free Scriptorium, Gallery, and Conservatory in all cities. Amphitheaters, Opera Houses, Museums, and Broadcast Towers increase city [ICON_TOURISM] Tourism output by 20%.
