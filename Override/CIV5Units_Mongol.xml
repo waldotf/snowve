@@ -138088,7 +138088,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NUCLEAR_MISSILE_STRATEGY"> 
 			<Text>
-				The Nuclear Missile is an upgraded, more powerful Atomic Bomb. The Nuclear Missile can be based in any city you own or aboard a Nuclear Submarine or Missile Cruiser. It can move from base to base or attack a target within its range of "12." When it detonates, a Nuclear Missile will damage (and possibly destroy) cities and destroy all units within its blast radius of 2 tiles. It is automatically destroyed when it attacks. See the rules on Nuclear Weapons for more details.
+				The Nuclear Missile may only be unlocked by building the Manhattan Project. It deals 75 damage to each unit in a 1 tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NUCLEAR_SUBMARINE"> 
@@ -142831,7 +142831,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Cattle, Deer, Bison, Sheep, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Sheep, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 

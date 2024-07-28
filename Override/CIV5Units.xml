@@ -29916,7 +29916,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SPIRIT_ANIMALS</BeliefType>
-			<ResourceType>RESOURCE_COW</ResourceType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
