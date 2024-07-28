@@ -223241,9 +223241,9 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier>
-			<GreatWriterRateModifier>0</GreatWriterRateModifier>
-			<GreatArtistRateModifier>0</GreatArtistRateModifier>
-			<GreatMusicianRateModifier>0</GreatMusicianRateModifier>
+			<GreatWriterRateModifier>25</GreatWriterRateModifier>
+			<GreatArtistRateModifier>25</GreatArtistRateModifier>
+			<GreatMusicianRateModifier>25</GreatMusicianRateModifier>
 			<GreatMerchantRateModifier>0</GreatMerchantRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier>
@@ -223402,9 +223402,9 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier>
-			<GreatWriterRateModifier>25</GreatWriterRateModifier>
-			<GreatArtistRateModifier>25</GreatArtistRateModifier>
-			<GreatMusicianRateModifier>25</GreatMusicianRateModifier>
+			<GreatWriterRateModifier>0</GreatWriterRateModifier>
+			<GreatArtistRateModifier>0</GreatArtistRateModifier>
+			<GreatMusicianRateModifier>0</GreatMusicianRateModifier>
 			<GreatMerchantRateModifier>0</GreatMerchantRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier>
@@ -237071,22 +237071,22 @@ Fruitstrike
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
@@ -238326,19 +238326,19 @@ Fruitstrike
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
