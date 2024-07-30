@@ -238052,6 +238052,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
@@ -238072,6 +238078,12 @@ Fruitstrike
 			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>

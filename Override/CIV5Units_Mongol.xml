@@ -134081,7 +134081,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Workshops, Windmills, Factories and Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
+				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Water Mills, Workshops, Windmills, Factories and Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT"> 
