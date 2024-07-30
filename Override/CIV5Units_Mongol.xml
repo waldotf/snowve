@@ -16708,7 +16708,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MUD_PYRAMID_MOSQUE_STRATEGY"> 
 			<Text>
-				The Mud Pyramid Mosque is a Songhai unique building, replacing the Temple. The Mud Pyramid Mosque greatly increases the city's [ICON_CULTURE] Culture, speeding the growth of the city's territory and the civilization's acquisition of Social Policies. The Mud Pyramid Mosque has no maintenance costs.
+				The Mud Pyramid Mosque is a Songhai unique building, replacing the Temple. It provides +2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith. It may not be built, but may be purchased for 100 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MUGHAL_FORT_DESC"> 
