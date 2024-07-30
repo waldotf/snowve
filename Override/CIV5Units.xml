@@ -255357,103 +255357,103 @@ Fruitstrike
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_CRATER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_GEYSER</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_REEF</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_VOLCANO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_GIBRALTAR</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_FOUNTAIN_YOUTH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_POTOSI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_EL_DORADO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_SRI_PADA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_MT_SINAI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_KILIMANJARO</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_SOLOMONS_MINES</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
 		</Row>
 	</Trait_UnimprovedFeatureYieldChanges>

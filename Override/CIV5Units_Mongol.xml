@@ -134151,7 +134151,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DREAMTIME"> 
 			<Text>
-				+5 [ICON_PEACE] Faith from Natural Wonders.
+				+5 [ICON_CULTURE] Culture from Natural Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DREAMTIME_SHORT"> 
