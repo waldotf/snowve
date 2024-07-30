@@ -142568,7 +142568,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR]
 				[NEWLINE]+1 [ICON_FOOD] Food and [NEWLINE]+1 [ICON_PRODUCTION] Production from Temples.
-				[NEWLINE]+3 [ICON_FOOD] Food from the Palace and [NEWLINE]+6 [ICON_PRODUCTION] Production from the Grand Temple. If you founded a religion, gain a bonus Reformation belief.
+				[NEWLINE]+1 [ICON_FOOD] Food from the Palace, +2 [ICON_FOOD] from the Holy City, and [NEWLINE]+6 [ICON_PRODUCTION] Production from the Grand Temple. If you founded a religion, gain a bonus Reformation belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP">
