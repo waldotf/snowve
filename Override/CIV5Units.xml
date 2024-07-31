@@ -28147,7 +28147,7 @@ Fruitstrike
 			<BeliefType>BELIEF_DHARMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>20</YieldChange>
+			<YieldChange>12</YieldChange>
 		</Row>
 
 		<!-- Circus Maximus -->
@@ -28725,19 +28725,19 @@ Fruitstrike
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
@@ -28767,19 +28767,19 @@ Fruitstrike
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
