@@ -40841,7 +40841,7 @@ Fruitstrike
 			<Yield>0</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<BuildingType>BUILDING_VOKHI</BuildingType>
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>

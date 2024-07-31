@@ -17949,7 +17949,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI_HELP"> 
 			<Text>
-				In addition to the regular effects of an Workshop, this building provides 10% Production to all Land military units, and +1 [ICON_CULTURE] Culture from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
+				In addition to the regular effects of an Workshop, this building provides 10% Production to all Land military units, and +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS"> 
@@ -142732,7 +142732,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_TAMGIAO"/>
 		<Replace Tag="TXT_KEY_TRAIT_TAMGIAO"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Jungle.
+				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food from Jungle.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"/>
