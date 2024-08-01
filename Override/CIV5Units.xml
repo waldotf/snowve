@@ -28147,7 +28147,7 @@ Fruitstrike
 			<BeliefType>BELIEF_DHARMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>20</YieldChange>
+			<YieldChange>16</YieldChange>
 		</Row>
 
 		<!-- Circus Maximus -->

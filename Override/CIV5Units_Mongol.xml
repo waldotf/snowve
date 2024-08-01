@@ -142252,7 +142252,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA">
-			<Text>+10 [ICON_FOOD] Food and +20 [ICON_GOLD] Gold from the Grand Temple</Text>
+			<Text>+10 [ICON_FOOD] Food and +16 [ICON_GOLD] Gold from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA_SHORT">
