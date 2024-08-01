@@ -39657,10 +39657,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
@@ -41054,7 +41050,7 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
-
+<!-- mud pyramid mosque no longer a temple
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
@@ -41086,6 +41082,7 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+	--> 
 
 		<Row>
 			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
@@ -46685,6 +46682,11 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_SONGHAI</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_TechEnhancedYieldChanges>
 
 	<Table name="Building_LocalSpecialistExtraYield">
@@ -48165,6 +48167,11 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
@@ -49132,6 +49139,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CHINA</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SONGHAI</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -50990,7 +51002,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_BUILDING_MUD_PYRAMID_MOSQUE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MUD_PYRAMID_MOSQUE_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_MUD_PYRAMID_MOSQUE_HELP</Help>
-			<GoldMaintenance>0</GoldMaintenance>
+			<GoldMaintenance>1</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
 			<Water>false</Water>
@@ -51021,9 +51033,9 @@ Fruitstrike
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>25</HurryCostModifier>
+			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
+			<ConquestProb>0</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
@@ -51098,16 +51110,15 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_WRITERS_GUILD</BuildingClass>
 			<ArtDefineTag>MUD_PYRAMID_MOSQUE</ArtDefineTag>
-			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
-			<SpecialistCount>0</SpecialistCount>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
+			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<CityWall>false</CityWall>
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>60</PortraitIndex>
@@ -92797,6 +92808,23 @@ Fruitstrike
 			<River>true</River>
 		</Row>
 		<Row>
+			<Type>BUILDING_SONGHAI</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<EnhancedYieldTech>TECH_THEOLOGY</EnhancedYieldTech>
+			<GreatWorkCount>-1</GreatWorkCount>
+		</Row>
+		<Row>
 			<Type>BUILDING_HAMMAM</Type>
 			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
 			<FreeStartEra>ERA_FUTURE</FreeStartEra>
@@ -95686,7 +95714,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_SONGHAI</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
 		</Row>
 		<Row>
@@ -257758,6 +257786,8 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<FreeBuilding>BUILDING_SONGHAI</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_SONGHAI</FreeBuildingOnConquest>
 		</Row>
 		<Row>
 			<ID>22</ID>
