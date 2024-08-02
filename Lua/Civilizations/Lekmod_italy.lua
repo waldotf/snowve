@@ -8,7 +8,7 @@ local is_active = LekmodUtilities:is_civilization_active(this_civ)
 ------------------------------------------------------------------------------------------------------------------------
 -- Italy UA: Enter a golden age or extend one whenever a player finishes a policy tree
 ------------------------------------------------------------------------------------------------------------------------
-local function ua_on_policy_adopt(player_id, policy_id)
+function lekmod_italy_ua_on_policy_adopt(player_id, policy_id)
 
    print("Italy UA: Policy Adopted")
 	local player = Players[player_id]
@@ -37,5 +37,5 @@ local function ua_on_policy_adopt(player_id, policy_id)
 end
 ------------------------------------------------------------------------------------------------------------------------
 if is_active then
-   GameEvents.PlayerAdoptPolicy.Add(ua_on_policy_adopt)
+   GameEvents.PlayerAdoptPolicy.Add(lekmod_italy_ua_on_policy_adopt)
 end
