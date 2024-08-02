@@ -16708,7 +16708,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MUD_PYRAMID_MOSQUE_STRATEGY"> 
 			<Text>
-				The Mud Pyramid Mosque is a Songhai unique building, replacing the Writer's Guild. In addition to the normal effects of a Writer's Guild, it provides +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +2 [ICON_CULTURE] Culture.
+				The Mud Pyramid Mosque is a Songhai unique building, replacing the Writer's Guild. In addition to the normal effects of a Writer's Guild, it provides +1 [ICON_FOOD] Food from River tiles and +1 [ICON_PRODUCTION] from Specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MUGHAL_FORT_DESC"> 
@@ -133900,7 +133900,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD"> 
 			<Text>
-				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers. Cities on River get +1 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith at Theology.
+				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers. Cities on River get +1 [ICON_CULTURE] Culture, and +1 [ICON_FOOD] and +2 [ICON_PEACE] Faith at Theology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT"> 
