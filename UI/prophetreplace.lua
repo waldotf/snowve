@@ -1116,7 +1116,6 @@ end
 
 -- Aksum UA function 
 function GetTradeRoutesNumberAksum(player, city)
-	print("working: aksum 1")
 	local tradeRoutes = player:GetTradeRoutes()
 	local numRoutesAksum = 0
 	for i, v in ipairs(tradeRoutes) do
@@ -1132,7 +1131,6 @@ end
 
 local buildingTraitAksumID = GameInfoTypes["BUILDING_AKSUM_TRAIT"]
 function AksumTrait(playerID)
-	print("working: aksum 2")
 	local player = Players[playerID]
     if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AKSUM"] then 
 		for city in player:Cities() do
@@ -2865,6 +2863,35 @@ end
 GameEvents.PlayerAdoptPolicy.Add(Honor_AddGlobalHappinessFromWondersOnPolicy);
 
 
+-- piety reformation food changes
+-- author: Ashwin
+
+function Piety_AddHolyCityFoodOnPolicy(playerID, policyID)
+	local player = Players[playerID]
+	local foodBuilding = GameInfoTypes["BUILDING_DUMMY_FOOD"]
+	if (player:IsEverAlive() and policyID == GameInfo.Policies["POLICY_REFORMATION"].ID) then
+		for city in player:Cities() do
+			if city:IsHolyCityAnyReligion() then
+				local iNumToSet = city:GetNumBuilding(foodBuilding) + 2
+				city:SetNumRealBuilding(foodBuilding, iNumToSet)
+			end
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Piety_AddHolyCityFoodOnPolicy)
+
+function Piety_AddHolyCityFoodOnFound(playerID, holyCityID, belief1, belief2, belief3, belief4)
+	local player = Players[playerID]
+	local foodBuilding = GameInfoTypes["BUILDING_DUMMY_FOOD"]
+	if (player:IsEverAlive() and player:HasPolicy(GameInfoTypes["POLICY_REFORMATION"])) then
+		city = player:GetCityByID(holyCityID)
+		local iNumToSet = city:GetNumBuilding(foodBuilding) + 2
+		city:SetNumRealBuilding(foodBuilding, iNumToSet)
+	end
+end
+GameEvents.ReligionFounded.Add(Piety_AddHolyCityFoodOnFound)
+
+
 function Patronage_MC_OnPolicyAdopted(playerID, policyID)
 	
 	local player = Players[playerID];
@@ -3119,6 +3146,28 @@ if bIsActive then
 	GameEvents.RebaseTo.Add(OnUnitRebased)
 end
 
+-- songhai food yield at theo
+local iCiv = GameInfoTypes["CIVILIZATION_SONGHAI"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+if bIsActive then
+	GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+		for playerID, player in pairs(Players) do
+			local player = Players[playerID];
+			if player:GetCivilizationType() == iCiv then
+				if player:GetTeam() == iTeam then 
+					if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
+						for city in player:Cities() do
+							if city:IsHasBuilding(GameInfoTypes["BUILDING_SONGHAI"]) then 
+								iNumToSet = city:GetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_FOOD"]) + 1
+								city:SetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_FOOD"], iNumToSet)
+							end
+						end
+					end
+				end
+			end
+		end
+	end);
+end
 -- map reveal options 
 -- Author: Ashwin
 -- Date: 2/7/24

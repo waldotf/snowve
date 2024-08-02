@@ -2665,7 +2665,7 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>false</Water>
 			<CanBeEmbarked>false</CanBeEmbarked>
-			<PrereqTech>TECH_SAILING</PrereqTech>
+			<PrereqTech>TECH_OPTICS</PrereqTech>
 			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>35</IconIndex>
