@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -16708,7 +16708,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MUD_PYRAMID_MOSQUE_STRATEGY"> 
 			<Text>
-				The Mud Pyramid Mosque is a Songhai unique building, replacing the Temple. The Mud Pyramid Mosque greatly increases the city's [ICON_CULTURE] Culture, speeding the growth of the city's territory and the civilization's acquisition of Social Policies. The Mud Pyramid Mosque has no maintenance costs.
+				The Mud Pyramid Mosque is a Songhai unique building, replacing the Writer's Guild. In addition to the normal effects of a Writer's Guild, it provides +1 [ICON_FOOD] Food from River tiles and +1 [ICON_PRODUCTION] from Specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MUGHAL_FORT_DESC"> 
@@ -17949,7 +17949,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI_HELP"> 
 			<Text>
-				In addition to the regular effects of an Workshop, this building provides 10% Production to all Land military units, and +1 [ICON_CULTURE] Culture from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
+				In addition to the regular effects of an Workshop, this building provides 10% Production to all Land military units, and +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Jungle and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS"> 
@@ -66349,7 +66349,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101004,7 +101004,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.1.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.1.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112407,7 +112407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster. Writer's, Artist's, and Musician's Guilds each provide +3 [ICON_FOOD] Food.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE] + 100% [ICON_PRODUCTION] Production towards Amphiteaters, Opera Houses, Museums, and Broadcast Towers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 
@@ -133900,7 +133900,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD"> 
 			<Text>
-				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion and ignore terrain costs when traveling along or across rivers.
+				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers. Cities on River get +1 [ICON_CULTURE] Culture, and +1 [ICON_FOOD] and +2 [ICON_PEACE] Faith at Theology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT"> 
@@ -134081,7 +134081,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Workshops, Windmills, Factories and Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
+				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Water Mills, Workshops, Windmills, Factories and Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT"> 
@@ -134151,7 +134151,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DREAMTIME"> 
 			<Text>
-				+5 [ICON_PEACE] Faith from Natural Wonders.
+				+5 [ICON_CULTURE] Culture from Natural Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DREAMTIME_SHORT"> 
@@ -137355,7 +137355,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TRIREME"> 
 			<Text>
-				Ancient Era Naval Unit used to wrest control of the seas through melee attacks on naval units and cities.
+				Ancient Era Naval Unit used to escort land units and improve sea tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
@@ -138088,7 +138088,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NUCLEAR_MISSILE_STRATEGY"> 
 			<Text>
-				The Nuclear Missile is an upgraded, more powerful Atomic Bomb. The Nuclear Missile can be based in any city you own or aboard a Nuclear Submarine or Missile Cruiser. It can move from base to base or attack a target within its range of "12." When it detonates, a Nuclear Missile will damage (and possibly destroy) cities and destroy all units within its blast radius of 2 tiles. It is automatically destroyed when it attacks. See the rules on Nuclear Weapons for more details.
+				The Nuclear Missile may only be unlocked by building the Manhattan Project. It deals 75 damage to each unit in a 1 tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NUCLEAR_SUBMARINE"> 
@@ -138621,7 +138621,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TRIREME_STRATEGY"> 
 			<Text>
-				The Trireme is the first naval unit available to civilizations in the game. It is a melee attack unit, engaging units at sea or cities (but it has no ranged attack). The Trireme is useful for escorting embarked units and improving sea tiles.
+				The Trireme is the first naval unit available to civilizations in the game. The Trireme is useful for escorting embarked units and improving sea tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ULAN"> 
@@ -142252,7 +142252,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA">
-			<Text>+10 [ICON_FOOD] Food and +20 [ICON_GOLD] Gold from the Grand Temple</Text>
+			<Text>+10 [ICON_FOOD] Food and +16 [ICON_GOLD] Gold from the Grand Temple</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DHARMA_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_DHARMA_SHORT">
@@ -142311,7 +142311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with exactly one faith building and +3 of each of those yields for each city with exactly two. </Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building and +3 of each of those yields for each city with two or more. </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -142568,7 +142568,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR]
 				[NEWLINE]+1 [ICON_FOOD] Food and [NEWLINE]+1 [ICON_PRODUCTION] Production from Temples.
-				[NEWLINE]+3 [ICON_FOOD] Food from the Palace and [NEWLINE]+6 [ICON_PRODUCTION] Production from the Grand Temple. If you founded a religion, gain a bonus Reformation belief.
+				[NEWLINE]+1 [ICON_FOOD] Food from the Palace, +2 [ICON_FOOD] from the Holy City, and [NEWLINE]+6 [ICON_PRODUCTION] Production from the Grand Temple. If you founded a religion, gain a bonus Reformation belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP">
@@ -142593,7 +142593,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hammam</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
-			<Text>Unique Zoo, only available to the Ottomans. It provides additional +6 [ICON_GOLD], but cannot be built; it must be bought with [ICON_PEACE] Faith.</Text>
+			<Text>Unique Zoo, only available to the Ottomans. It provides additional +4 [ICON_GOLD], but is much more expensive; it may be bought with 130 [ICON_PEACE] Faith or 250 [ICON_GOLD].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>
@@ -142732,7 +142732,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_TAMGIAO"/>
 		<Replace Tag="TXT_KEY_TRAIT_TAMGIAO"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Jungle.
+				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food from Jungle.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"/>
@@ -142831,7 +142831,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Cattle, Deer, Bison, Sheep, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Sheep, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
@@ -143075,7 +143075,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]Adopting Aesthetics gives +100% [ICON_PRODUCTION] Production towards Amphitheaters, Opera Houses, Museums and Broadcast Towers. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [ICON_PEACE] Faith starting in the Industrial Era. Grants 1 free Social Policy upon completing the tree.
+				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]Adopting Aesthetics allows you to earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster; additionally, Writer's, Artist's, and Musician's Guilds each provide +3 [ICON_FOOD] Food. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [ICON_PEACE] Faith starting in the Industrial Era. Grants 1 free Social Policy upon completing the tree.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
@@ -143106,11 +143106,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears. +1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+1 [ICON_RESEARCH] Science from non-Citadel Great People Improvements and +1 [ICON_RESEARCH] Science from every Trading Post, Brazilwood Camp, Kasbah, Entrepot, Caer, Motte and Bailey, and Chateau.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
