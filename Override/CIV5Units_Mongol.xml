@@ -5695,7 +5695,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_LIBRARY_STRATEGY"> 
 			<Text>
-				The Great Library provides +3 [COLOR_BLUEK][ICON_SCIENCE] Science[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] a free Library and +1 Great Scientist point. This Wonder can provide a big early-game tech boost at a fairly cheap production cost.
+				The Great Library provides +3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] a free Library and +1 Great Scientist point. This Wonder can provide a big early-game tech boost at a fairly cheap production cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_LIGHTHOUSE"> 
@@ -5736,7 +5736,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GROCKER_HELP"> 
 			<Text>
-				Requires an improved source of Sugar, Spices, Truffles, Citrus, Olives or Cocoa. Provides +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from those resources.
+				Requires an improved source of Sugar, Spices, Truffles, Citrus, Olives, Coconut or Cocoa. Provides +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from those resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GUG"> 
@@ -6777,7 +6777,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY"> 
 			<Text>
-				The Oxford University National Wonder provides +25% [COLOR_BLUEK][ICON_SCIENCE] Science [ENDCOLOR], +3 [COLOR_BLUEK][ICON_SCIENCE] Science [ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. The civilization must have a university in all cities before it can construct Oxford University.
+				The Oxford University National Wonder provides +25% [COLOR_BLUEK][ICON_RESEARCH] Science [ENDCOLOR], +3 [COLOR_BLUEK][ICON_RESEARCH] Science [ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. The civilization must have a university in all cities before it can construct Oxford University.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PAGODA"> 
@@ -7523,7 +7523,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TEXTILE_HELP"> 
 			<Text>
-				Requires an improved source of Silk, Cotton, Dyes or Furs. Provides +2 [ICON_PRODUCTION] from those resources.
+				Requires an improved source of Silk, Cotton, Dyes, Rubber, or Furs. Provides +2 [ICON_PRODUCTION] from those resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_THEATRE"> 
@@ -94877,7 +94877,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_UNIT_MAYAN_ATLATLIST_STRATEGY"> 
 			<Text>
-				The Atlatlist is the Mayan unique unit, replacing the Archer. Atlatlists are both cheaper than a traditional Archer, and available earlier without having to research Archery. This early game advantage allows other research priorities to come into play.
+				The Atlatlist is the Mayan unique unit, replacing the Composite Bowman. Atlatlists are 10% more expensive to produce than a standard Composite Bowman. They have extraordinary ranged combat strength at the expense of being extremely frail against melee attacks from even the weakest enemies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_UNIT_PRIVATEER"> 
@@ -101352,7 +101352,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities as well as making purchasing tiles with [ICON_GOLD] Gold 25% cheaper. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant a further +15% [ICON_FOOD] Growth in all your cities. It also spawns a free [ICON_GREAT_ENGINEER] Great Engineer in the [ICON_CAPITAL] Capital. Allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities. It also reduces the [ICON_GOLD] Gold cost of purchasing tiles by 25%. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant a further +15% [ICON_FOOD] Growth in all your cities. It also spawns a free [ICON_GREAT_ENGINEER] Great Engineer in the [ICON_CAPITAL] Capital. Allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -102627,7 +102627,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Armories, Barracks, and Military Academies. +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Armories and Military Academies.[NEWLINE][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Barracks.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Armories, Barracks, and Military Academies.[NEWLINE][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Barracks and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Armories and Military Academies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -126731,7 +126731,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MAYAN_ATLATLIST_STRATEGY"> 
 			<Text>
-				The Atlatlist is the Mayan unique unit, replacing the Archer. Atlatlists are both cheaper than a traditional Archer, and available earlier without having to research Archery. This early game advantage allows other research priorities to come into play.
+				The Atlatlist is the Mayan unique unit, replacing the Composite Bowman. Atlatlists are 10% more expensive to produce than a standard Composite Bowman. They have extraordinary ranged combat strength at the expense of being extremely frail against melee attacks from even the weakest enemies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MECH"> 
@@ -130942,7 +130942,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 9 [ICON_CITIZEN] Population
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [ICON_GOLD] Gold, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 6 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -131004,17 +131004,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Fat Clergy
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_FLOOD_OF_FLESH">
-			<Text>
-				Use 30 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Training Ground (+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units)[NEWLINE]This building is not buffed by any beliefs.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_FLOOD_OF_FLESH_SHORT">
-			<Text>
-				Flood of Flesh
-			</Text>
-		</Replace>
-
 
 
 
@@ -131045,7 +131034,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE">
 			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Farms and +1 [ICON_FOOD] from [ICON_RES_WHEAT] Wheat and Maize.
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from [ICON_RES_WHEAT] Wheat, [ICON_RES_BANANA] Bananas, and [ICON_RES_MAIZE] Maize.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE_SHORT">
@@ -131160,7 +131149,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA_SHORT">
 			<Text>
-				Blessing from the Heavens
+				Dalai Lama
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA">
@@ -131225,7 +131214,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National and World Wonders
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National, Natural, and World Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_SHORT">
@@ -131320,7 +131309,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Silk, Dyes, Perfume and Tobacco
+				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_SILK] Silk, [ICON_RES_DYES] Dyes, [ICON_RES_PERFUME] Perfume, [ICON_RES_RUBBER] Rubber, and  [ICON_RES_TOBACCO] Tobacco
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT">
@@ -131405,7 +131394,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_HAJJJJ">
 			<Text>
-				+6 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Palace
+				+7 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Palace
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH_HELP">
@@ -131531,7 +131520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] in cities with at least 3 [ICON_CITIZEN] Population following this religion.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -131561,7 +131550,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT">
 			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Luxury resources.
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [ICON_CULTURE] Culture from Luxury resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
@@ -131606,12 +131595,32 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JEZZA">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Libraries and Universities
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [ICON_PEACE] Faith from Libraries. +2 [ICON_PRODUCTION] Production and +4 [ICON_PEACE] Faith from Universities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JEZZA_SHORT">
 			<Text>
 				Jesuit Education
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_APO">
+			<Text>
+				The Grand Temple Provides +5 [ICON_FOOD] Food, +5 [ICON_PRODUCTION] Production, +5 [ICON_GOLD] Gold, +5 [ICON_PEACE] Faith, +5 [ICON_CULTURE] Culture, and +5 [ICON_RESEARCH] Science.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_APO_SHORT">
+			<Text>
+				Apostolic Palace
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_KABALLAH">
+			<Text>
+				+6 [ICON_CULTURE] Culture in cities as long as they have 7 [ICON_CITIZEN] Population.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_KABALLAH_SHORT">
+			<Text>
+				Kaballah
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JUST_WAR">
@@ -131626,7 +131635,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA">
 			<Text>
-				+8 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple
+				+12 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA_SHORT">
@@ -132076,7 +132085,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES_SHORT">
 			<Text>
-				Spirit trees
+				Spirit Trees
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS">
@@ -132091,7 +132100,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] for each [ICON_RES_HORSE] Horse, [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, [ICON_RES_SHEEP] Sheep, and [ICON_RES_COW] Cow
+				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] for each [ICON_RES_HORSE] Horse, [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, and [ICON_RES_COW] Cow
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS_SHORT">
@@ -132111,7 +132120,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Cocoa, Olives and Citrus. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Bananas.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Cocoa, Oliveselseif resource_ID == self.coconut_ID then
+		primary, secondary, tertiary, = 8, 6, 15; and Citrus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD_SHORT">
@@ -132121,7 +132131,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
 			<Text>
-				Use 40 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Swords Into Plowshares (+10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR])[NEWLINE]This building is not buffed by any beliefs.
+				+1 [ICON_FOOD] Food per city, as well as +25% excess [ICON_FOOD] growth.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT">
@@ -132131,7 +132141,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets and Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets and Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, and +3 [ICON_HAPPINESS] Happiness from the East India Company.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN_SHORT">
@@ -132294,16 +132304,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Kami
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SHAMAN">
-			<Text>
-				+35 HP healed per turn if adjacent to a friendly city.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SHAMAN_SHORT">
-			<Text>
-				Shaman Elders
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE">
 			<Text>
 				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges
@@ -132366,7 +132366,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZACRED_SITES">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from buildings unlocked by Religious Beliefs which cost greater than or equal to 100 [ICON_PEACE] Faith.
+				+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold from buildings unlocked by religious beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -133426,7 +133426,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Rhyfelgyrch Gwyr Harlech</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. All Units receive a 10% Combat Bonus on Hills.</Text>
+			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN">
 			<Text>Saethwyr</Text>
@@ -133435,7 +133435,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Though the Longbow is famous throughout the British Isles, many believe that the Welsh bowmen truly perfected or even invented the art. Records of Longbow use appear very early in Welsh history and proved a considerable obstacle to English attempts to subdue the small nation. Several invasions were stymied by Welsh longbowmen or Saethwyr (Marksmen specialised in taking out individual targets with incredible accuracy) in defensive positions. The hilly, wooded Welsh terrain proved a considerable boon to the marksmen who knew the lands well - as noted in the multiple crushing defeats of English hosts during Welsh rebellions such as Glyndwrs. Eventually, after the Welsh were conquered, the Welsh longbowman became a staple in English armies - multiple Welsh regiments were present at Agincourt and other notable English battles, and served across the kingdom from Scotland to Spain.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_HELP">
-			<Text>The Saethwyr replaces the Crossbowmen. It comes with the Indirect Fire promotion.</Text>
+			<Text>The Saethwyr replaces the Crossbowmen. It comes with the Indirect Fire promotion at the cost of 1 ranged combat strength and costing 15% more [ICON_PRODUCTION] Production to produce.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_STRATEGY">
 			<Text>The Saethwyr is the Welsh unique unit, replacing the Crossbowman. It is very flexible as it effectively ignores enemy terrain.</Text>
@@ -134874,7 +134874,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Legacy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JFD_GE_GEORGE_V_TEXT_2">
-			<Text>you know when you go down town with the lads and you all realize you’re hank marvin’ so you say “lads let’s go Maccers” but your mate Smithy a.k.a. The Bantersaurus Rex has some mula left on his nandos gift card and he’s like “mate let’s a have a cheeky nandos on me” and you go “Smithy my son you’re an absolute ledge” so you go have an extra cheeky nandos with a side order of Top Quality Banter</Text>
+			<Text>George V</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JFD_GE_GEORGE_V_NAME">
 			<Text>Elizabeth II</Text>
@@ -134889,7 +134889,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>1926 - 2100</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_DAWN_JFD_GE_UNITED_KINGDOM_TEXT">
-			<Text>Doesn't it look kinda nice without the big ass wall of text?</Text>
+			<Text>The United Kingdom is a country in Europe just west of Norway and south of Spain</Text>
 		</Row>
 		<!--RULE THE WAVES-->
 		<Row Tag="TXT_KEY_TRAIT_JFD_GE_UNITED_KINGDOM_SHORT">
@@ -135510,20 +135510,35 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 		
 		<!-------------------------------------------------->
+		<Row Tag="TXT_KEY_RESOURCE_OBSIDIAN">
+			<Text>Obsidian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_RESOURCE_OBSIDIAN_TEXT">
+			<Text>Cities with an improved source of [ICON_RES_OBSIDIAN] Obsidian construct melee units faster.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOURCE_COCONUT">
+			<Text>Coconut</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_RESOURCE_COCONUT_TEXT">
+			<Text>Coconuts. They're great!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOURCE_RUBBER">
+			<Text>Rubber</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANCESTOR_SHORT">
 			<Text>Ancestor Worship</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_ANCESTOR">
-			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Shrines.</Text>
+			<Text>+2 [ICON_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Monuments. +1 [ICON_PRODUCTION] Production from Shrines.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STONED">
-			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_FAITH] Faith [ENDCOLOR] from Quarries. </Text>
+			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Quarries. </Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_STONED_SHORT">
 			<Text>Stone Circles</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GOD_EFFICIENCY">
-			<Text>+2 [ICON_PEACE] Faith from Mines.</Text>
+			<Text>+1 [ICON_PEACE] Faith from Mines. +1 [ICON_PEACE] Faith from [ICON_RES_IRON] Iron and [ICON_RES_SALT] Salt.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_GOD_EFFICIENCY_SHORT">
 			<Text>God of Efficiency</Text>
@@ -135607,7 +135622,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kiva</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JIZYA">
-			<Text>+3 [ICON_RESEARCH] Science from the National College and Oxford University. +5 [ICON_PRODUCTION] Production from the Ironworks. +5 [ICON_GOLD] Gold from the East India Company. +5 [ICON_CULTURE] Culture from the National Epic. +5 [ICON_PEACE] Faith from the Grand Temple.</Text>
+			<Text>+3 [ICON_FOOD] Food from the Palace. +3 [ICON_RESEARCH] Science from the National College and Oxford University. +5 [ICON_PRODUCTION] Production from the Ironworks. +5 [ICON_GOLD] Gold from the East India Company. +5 [ICON_CULTURE] Culture from the National Epic. +5 [ICON_PEACE] Faith from the Grand Temple.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JIZYA_SHORT">
 			<Text>Jizya</Text>
