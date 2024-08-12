@@ -9,7 +9,7 @@ local is_active = LekmodUtilities:is_civilization_active(this_civ)
 ------------------------------------------------------------------------------------------------------------------------
 -- Palmyra UA: Add fresh water to cities settled
 ------------------------------------------------------------------------------------------------------------------------
-local function ua_add_fresh_water(player_id, x, y, new_player_id)
+function lekmod_ua_palmyra_add_fresh_water(player_id, x, y, new_player_id)
 
    local player = Players[player_id]
    local new_player = Players[new_player_id]
@@ -42,13 +42,13 @@ local function ua_add_fresh_water(player_id, x, y, new_player_id)
    end
 
 end
-local function ua_add_fresh_water_city_capture(player_id, _, x, y, new_player_id)
+function lekmod_ua_palmyra_add_fresh_water_city_capture(player_id, _, x, y, new_player_id)
 
-   ua_add_fresh_water(player_id, x, y, new_player_id)
+   lekmod_ua_palmyra_add_fresh_water(player_id, x, y, new_player_id)
 
 end
-------------------------------------------------------------------------------------------------------------------------
+
 if is_active then
-   GameEvents.PlayerCityFounded.Add(ua_add_fresh_water)
-   GameEvents.CityCaptureComplete.Add(ua_add_fresh_water_city_capture)
+   GameEvents.PlayerCityFounded.Add(lekmod_ua_palmyra_add_fresh_water)
+   GameEvents.CityCaptureComplete.Add(lekmod_ua_palmyra_add_fresh_water_city_capture)
 end
