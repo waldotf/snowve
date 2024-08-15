@@ -357328,4 +357328,279 @@
 			<MinCityOnHillsAdjust>0</MinCityOnHillsAdjust> 
 		</Row>
 	</Yields>
+	</Yields>
+	<!-- hotkey changes (Ashwin)
+
+		Install instructions: go to .../Sid Meier's Cilivization V/Assets/DLC/mod version/Override/Civ5Units.xml and open it in some text editor. Add this entire file to the bottom just before </GameData>. Save and run.
+	
+		General philosophy: remove all two-key hotkeys, remove anything that would require changing hand position. 
+		Worker changes: 
+			Mine, Pasture, Camp, Quarry, Plantation, Well are all on D 
+			All chops are now just C instead of Alt-C 
+			Farm on S 
+			Repair on A 
+			Railroad Z 
+			Trading post W
+			Lumber mill X
+			Automate worker on P instead of A 
+		Promotion changes: 
+			All Repair type promos on E, all Logistics  type promos on W (should this be flipped? E is still auto explore)
+			X for the scout survivalism promo, Z for the scout sight promo 
+		Unit command changes 
+			Pillage on Q 
+			Plane intercept on Q 
+			Paradrop on Q
+			Air sweep on E
+			Select next unit in city on T (this facilitates doing numpad*-type actions without moving the hand)
+			Rebase no longer requires alt
+
+		File is MISSING: hotkey for musician bulb, hotkey for great people plants,  hotkey for Prussia unique promos. See Bardak's hotkey file on his Twitch (outdated).-->
+		<Missions>
+		<Update>
+			<Where Type="MISSION_PILLAGE" />
+			<Set HotKey="KB_Q" ShiftDown="false" />
+		</Update>
+		
+		<Update>
+			<Where Type="MISSION_AIRPATROL" />
+			<Set HotKey="KB_Q" />
+		</Update>
+		
+		<Update>
+			<Where Type="MISSION_PARADROP" />
+			<Set HotKey="KB_Q" />
+		</Update>
+		
+		<Update> 
+			<Where Type="MISSION_AIR_SWEEP" />
+			<Set HotKey="KB_E" />
+		</Update>
+		
+		<Update>
+			<Where Type="MISSION_REBASE" />
+			<Set AltDown="false" />
+		</Update>
+	</Missions>
+		
+	<Builds>
+	
+		<Update>
+			<Where Type="BUILD_MINE" />
+			<Set HotKey="KB_D" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_LUMBERMILL" />
+			<Set HotKey="KB_X" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_PASTURE" />
+			<Set HotKey="KB_D" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_CAMP" />
+			<Set HotKey="KB_D" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_RAILROAD" />
+			<Set HotKey="KB_Z" AltDown="false" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_FARM" />
+			<Set HotKey="KB_S" />
+		</Update>
+		
+		<Update> 
+			<Where Type="BUILD_PLANTATION" />
+			<Set HotKey="KB_D" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_RUBBER_PLANTATION" />
+			<Set HotKey="KB_D" />
+		</Update> 
+		
+		<Update>
+			<Where Type="BUILD_QUARRY" />
+			<Set HotKey="KB_D" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_WELL" />
+			<Set HotKey="KB_D" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_OFFSHORE_PLATFORM" />
+			<Set HotKey="KB_F" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_REMOVE_JUNGLE" />
+			<Set AltDown="false" />
+		</Update>
+		
+		<Update> 
+			<Where Type="BUILD_REMOVE_FOREST" />
+			<Set AltDown="false" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_REMOVE_MARSH" />
+			<Set AltDown="false" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_SCRUB_FALLOUT" />
+			<Set HotKey="KB_C" />
+		</Update> 
+		
+		<Update>
+			<Where Type="BUILD_TRADING_POST" />
+			<Set HotKey="KB_W" />
+		</Update>
+		
+		<Update>
+			<Where Type="BUILD_REPAIR" />
+			<Set HotKey="KB_A" CtrlDown="false" />
+		</Update>
+		
+		<Update> 
+			<Where Type="BUILD_ARGENTINA_FARM" />
+			<Set HotKey="KB_S" />
+		</Update> 
+
+		<Update>
+			<Where Type="BUILD_ARGENTINA_PASTURE" />
+			<Set HotKey="KB_D" />
+		</Update> 
+
+		<Update>
+			<Where Type="BUILD_CITADEL" />
+			<Set CtrlDown="false" />
+		</Update>
+	</Builds>
+	
+	<Automates>
+		<Update>
+			<Where Type="AUTOMATE_BUILD" />
+			<Set HotKey="KB_P" />
+		</Update>
+	</Automates>
+	
+	<UnitPromotions>
+	
+		<Update>
+			<Where Type="PROMOTION_MARCH" />
+			<Set HotKey="KB_E" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_BLITZ" />
+			<Set HotKey="KB_W" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_LOGISTICS" />
+			<Set HotKey="KB_W" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_REPAIR" />
+			<Set HotKey="KB_E" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_AIR_REPAIR" />
+			<Set HotKey="KB_E" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_AIR_LOGISTICS" />
+			<Set HotKey="KB_W" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_SCOUTING_1" />
+			<Set HotKey="KB_Z" />
+		</Update>
+	
+		<Update>
+			<Where Type="PROMOTION_SCOUTING_2" />
+			<Set HotKey="KB_Z" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_SCOUTING_3" />
+			<Set HotKey="KB_Z" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_SURVIVALISM_1" />
+			<Set HotKey="KB_X" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_SURVIVALISM_2" />
+			<Set HotKey="KB_X" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_SURVIVALISM_3" />
+			<Set HotKey="KB_X" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_HELI_AMBUSH_1" />
+			<Set HotKey="KB_C" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_HELI_AMBUSH_2" />
+			<Set HotKey="KB_C" />
+		</Update>
+		
+		<Update> 
+			<Where Type="PROMOTION_HELI_MOBILITY_1" />
+			<Set HotKey="KB_X" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_HELI_MOBILITY_2" />
+			<Set HotKey="KB_X" />
+		</Update>
+		
+		<Update>
+			<Where Type="PROMOTION_HELI_REPAIR" />
+			<Set HotKey="KB_E" />
+		</Update>	
+	</UnitPromotions>
+	
+	<Controls>
+		<Update>
+			<Where Type="CONTROL_NEXTUNIT" />
+			<Set HotKeyAlt="KB_T" />
+		</Update>
+	</Controls>
+	
+	<InterfaceModes>
+		<Update>
+			<Where Type="INTERFACEMODE_PARADROP" />
+			<Set HotKey="KB_Q" />
+		</Update>
+		
+		<Update>
+			<Where Type="INTERFACEMODE_AIR_SWEEP" />
+			<Set HotKey="KB_E" AltDown="false" />
+		</Update>
+		
+		<Update>
+			<Where Type="INTERFACEMODE_REBASE" />
+			<Set AltDown="false" />
+		</Update>
+	</InterfaceModes>
 </GameData>
