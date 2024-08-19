@@ -120,13 +120,13 @@
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ENTREPRENEURSHIP</BuildingType>
-			<ResourceType>RESOURCE_GLASS</ResourceType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ENTREPRENEURSHIP</BuildingType>
-			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<ResourceType>RESOURCE_GLASS</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -5300,6 +5300,11 @@
 			<Type>ART_DEF_RESOURCE_COCONUT</Type> 
 			<LandmarkType>Resource</LandmarkType> 
 			<FriendlyName>Coconut</FriendlyName> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_IMPROVEMENT_JFD_SCHLOSS</Type> 
+			<LandmarkType>Improvement</LandmarkType> 
+			<FriendlyName>Schloss</FriendlyName> 
 		</Row>
 	</ArtDefine_LandmarkTypes> 
 
@@ -11352,6 +11357,36 @@
 			<Model>Plantation_MID_Rubbertrees_PIL.fxsxml</Model>
 			<TerrainContour>1</TerrainContour> 
 		</Row>
+		<Row> 
+			<Era>Any</Era> 
+			<State>Pillaged</State> 
+			<Scale>0.20</Scale> 
+			<ImprovementType>ART_DEF_IMPROVEMENT_JFD_SCHLOSS</ImprovementType> 
+			<LayoutHandler>SNAPSHOT</LayoutHandler> 
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>schloss_hb.fxsxml</Model>
+			<TerrainContour>1</TerrainContour> 
+		</Row>
+		<Row> 
+			<Era>Any</Era> 
+			<State>Constructed</State> 
+			<Scale>0.20</Scale> 
+			<ImprovementType>ART_DEF_IMPROVEMENT_JFD_SCHLOSS</ImprovementType> 
+			<LayoutHandler>SNAPSHOT</LayoutHandler> 
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>schloss_hb.fxsxml</Model>
+			<TerrainContour>1</TerrainContour> 
+		</Row>
+		<Row> 
+			<Era>Any</Era> 
+			<State>UnderConstruction</State> 
+			<Scale>0.20</Scale> 
+			<ImprovementType>ART_DEF_IMPROVEMENT_JFD_SCHLOSS</ImprovementType> 
+			<LayoutHandler>SNAPSHOT</LayoutHandler> 
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>schloss_hb.fxsxml</Model>
+			<TerrainContour>1</TerrainContour> 
+		</Row>
 	</ArtDefine_Landmarks> 
 
 	<ArtDefine_StrategicView>
@@ -12906,6 +12941,11 @@
 			<StrategicViewType>ART_DEF_RESOURCE_RUBBER</StrategicViewType>
 			<TileType>Resource</TileType>
 			<Asset>SV_Rubber.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_JFD_SCHLOSS</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>sv_Schloss.dds</Asset>
 		</Row>
 	</ArtDefine_StrategicView> 
 
@@ -26959,6 +26999,12 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GLASS</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_INCENSE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
@@ -27173,6 +27219,12 @@
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GLASS</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -33455,6 +33507,24 @@
 			<Remove>true</Remove> 
 		</Row>
 		<Row> 
+			<BuildType>BUILD_SCHLOSS</BuildType> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
+			<Time>550</Time> 
+			<Production>20</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove> 
+		</Row>
+		<Row> 
+			<BuildType>BUILD_SCHLOSS</BuildType> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<PrereqTech>TECH_MINING</PrereqTech> 
+			<Time>400</Time> 
+			<Production>20</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove> 
+		</Row>
+		<Row> 
 			<BuildType>BUILD_MOAI</BuildType> 
 			<FeatureType>FEATURE_JUNGLE</FeatureType> 
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
@@ -35840,6 +35910,18 @@
 			<Type>BUILDINGCLASS_SCOTLAND_UA</Type>
 			<Description>TXT_KEY_BUILDING_AUS</Description>
 			<DefaultBuilding>BUILDING_SCOTLAND_TRAIT</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
+		<Row>
+			<ID>517</ID>
+			<Type>BUILDINGCLASS_BOHEMIA</Type>
+			<Description>TXT_KEY_BUILDING_AUS</Description>
+			<DefaultBuilding>BUILDING_BOHEMIA</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
@@ -39965,6 +40047,18 @@
 			<Yield>3</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_PORCELAIN_TOWER</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_PORCELAIN_TOWER</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_KYAWWAT</BuildingType> 
 			<ResourceType>RESOURCE_MARBLE</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -39991,6 +40085,12 @@
 		<Row> 
 			<BuildingType>BUILDING_HACIENDA</BuildingType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_HACIENDA</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -40291,6 +40391,12 @@
 		<Row> 
 			<BuildingType>BUILDING_STAVE</BuildingType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_STAVE</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -40800,6 +40906,12 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_SEOWON</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_SEOWON</BuildingType> 
 			<ResourceType>RESOURCE_WHALE</ResourceType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<Yield>1</Yield> 
@@ -41215,6 +41327,18 @@
 		<Row> 
 			<BuildingType>BUILDING_GUG</BuildingType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GUG</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GUG</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -41502,6 +41626,12 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MANDIR</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_MANDIR</BuildingType> 
 			<ResourceType>RESOURCE_WHALE</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
@@ -41975,6 +42105,18 @@
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -43157,6 +43299,11 @@
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_GLASS_WORKSHOP</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
@@ -44254,6 +44401,11 @@
 			<Yield>10</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_GLASS_WORKSHOP</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>10</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>10</Yield> 
@@ -44626,7 +44778,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -44762,7 +44914,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -44898,7 +45050,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -45035,7 +45187,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>85</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -45172,7 +45324,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>120</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -45448,7 +45600,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -45586,7 +45738,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -45723,7 +45875,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>300</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
@@ -46270,7 +46422,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -46406,7 +46558,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -46542,7 +46694,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -46678,7 +46830,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>120</Cost> 
+			<Cost>135</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -46815,7 +46967,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>200</Cost> 
+			<Cost>220</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -46952,7 +47104,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>360</Cost> 
+			<Cost>400</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -47225,7 +47377,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -47361,7 +47513,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>200</Cost> 
+			<Cost>220</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -47632,7 +47784,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>80</Cost> 
+			<Cost>95</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -48041,7 +48193,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -48178,7 +48330,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>180</Cost> 
+			<Cost>200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -49110,7 +49262,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_BARRACKS_HELP</Help> 
-			<GoldMaintenance>2</GoldMaintenance> 
+			<GoldMaintenance>1</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
 			<TeamShare>false</TeamShare> 
 			<Water>false</Water> 
@@ -49134,7 +49286,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>85</Cost> 
+			<Cost>90</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -49271,7 +49423,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>184</Cost> 
+			<Cost>185</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -49679,7 +49831,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -49815,7 +49967,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -50224,7 +50376,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>360</Cost> 
+			<Cost>400</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -50496,7 +50648,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>120</Cost> 
+			<Cost>135</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -50634,7 +50786,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>300</Cost> 
+			<Cost>330</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -51456,7 +51608,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -51593,7 +51745,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>320</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
@@ -52140,13 +52292,13 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>125</Cost> 
+			<Cost>115</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>30</NumCityCostMod> 
+			<NumCityCostMod>25</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>0</ConquestProb> 
@@ -52278,13 +52430,13 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>125</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>15</NumCityCostMod> 
+			<NumCityCostMod>25</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>0</ConquestProb> 
@@ -52420,7 +52572,7 @@
 			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>30</NumCityCostMod> 
+			<NumCityCostMod>15</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>0</ConquestProb> 
@@ -52687,13 +52839,13 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>155</Cost> 
+			<Cost>125</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>25</NumCityCostMod> 
+			<NumCityCostMod>15</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>0</ConquestProb> 
@@ -52960,13 +53112,13 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>125</Cost> 
+			<Cost>100</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>30</NumCityCostMod> 
+			<NumCityCostMod>50</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>0</ConquestProb> 
@@ -53377,7 +53529,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -53518,7 +53670,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -53660,7 +53812,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -53941,7 +54093,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -54081,7 +54233,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -54504,7 +54656,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>300</Cost> 
+			<Cost>330</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -54644,7 +54796,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>300</Cost> 
+			<Cost>330</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -54783,7 +54935,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>400</Cost> 
+			<Cost>440</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -54923,7 +55075,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>625</Cost> 
+			<Cost>650</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55065,7 +55217,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>500</Cost> 
+			<Cost>550</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55205,7 +55357,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>1060</Cost> 
+			<Cost>1125</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55344,7 +55496,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>300</Cost> 
+			<Cost>330</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55484,7 +55636,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>625</Cost> 
+			<Cost>675</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55623,7 +55775,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>625</Cost> 
+			<Cost>675</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55765,7 +55917,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>625</Cost> 
+			<Cost>675</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -55905,7 +56057,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>750</Cost> 
+			<Cost>825</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -56045,7 +56197,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>1060</Cost> 
+			<Cost>1125</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -56184,7 +56336,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>1203</Cost> 
+			<Cost>1300</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -56322,7 +56474,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>1060</Cost> 
+			<Cost>1125</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -56463,7 +56615,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>750</Cost> 
+			<Cost>825</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -56742,7 +56894,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>80</Cost> 
+			<Cost>100</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -56764,7 +56916,7 @@
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
 			<Experience>0</Experience> 
 			<GlobalExperience>0</GlobalExperience> 
-			<FoodKept>30</FoodKept> 
+			<FoodKept>40</FoodKept> 
 			<Airlift>false</Airlift> 
 			<AirModifier>0</AirModifier> 
 			<NukeModifier>0</NukeModifier> 
@@ -56878,7 +57030,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57014,7 +57166,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57154,7 +57306,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57295,7 +57447,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57435,7 +57587,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>66</Cost> 
+			<Cost>75</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57571,7 +57723,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57708,7 +57860,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -57844,7 +57996,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>46</Cost> 
+			<Cost>40</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -58936,7 +59088,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>400</Cost> 
+			<Cost>450</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -59077,7 +59229,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>1203</Cost> 
+			<Cost>1300</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -59357,7 +59509,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>500</Cost> 
+			<Cost>550</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -59496,7 +59648,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -59777,7 +59929,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -59919,7 +60071,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -60336,7 +60488,7 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>-1</Cost> 
-			<FaithCost>180</FaithCost> 
+			<FaithCost>150</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
@@ -60740,13 +60892,13 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>175</Cost> 
+			<Cost>150</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>15</NumCityCostMod> 
+			<NumCityCostMod>20</NumCityCostMod> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>0</ConquestProb> 
@@ -61150,7 +61302,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -61286,7 +61438,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -61424,7 +61576,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>80</Cost> 
+			<Cost>95</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -61560,7 +61712,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>200</Cost> 
+			<Cost>220</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -62518,7 +62670,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>625</Cost> 
+			<Cost>675</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -62659,7 +62811,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>500</Cost> 
+			<Cost>550</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -62801,7 +62953,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>1060</Cost> 
+			<Cost>1200</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -62940,7 +63092,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>625</Cost> 
+			<Cost>675</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -63361,7 +63513,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -63639,8 +63791,8 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>128</Cost> 
-			<FaithCost>256</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
@@ -63776,7 +63928,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -64595,7 +64747,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -65274,7 +65426,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>92</Cost> 
+			<Cost>100</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -65411,7 +65563,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>148</Cost> 
+			<Cost>160</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -66229,7 +66381,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -67581,7 +67733,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>80</Cost> 
+			<Cost>95</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -67989,7 +68141,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -68397,7 +68549,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -69213,7 +69365,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>120</Cost> 
+			<Cost>135</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -70164,7 +70316,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>100</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -70300,7 +70452,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>200</Cost> 
+			<Cost>220</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -71251,7 +71403,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>70</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -71389,7 +71541,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>60</Cost> 
+			<Cost>65</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -71526,7 +71678,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -71662,7 +71814,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -71798,7 +71950,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>300</Cost> 
+			<Cost>330</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72075,7 +72227,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72211,7 +72363,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72347,7 +72499,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72483,7 +72635,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72619,7 +72771,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72755,7 +72907,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>200</Cost> 
+			<Cost>220</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -72891,7 +73043,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>108</Cost> 
+			<Cost>120</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -73300,7 +73452,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>240</Cost> 
+			<Cost>260</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -73571,7 +73723,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>46</Cost> 
+			<Cost>65</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -73709,7 +73861,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>160</Cost> 
+			<Cost>175</Cost> 
 			<FaithCost>300</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
@@ -74793,7 +74945,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>92</Cost> 
+			<Cost>115</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -76146,7 +76298,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>110</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -76958,7 +77110,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>150</Cost> 
+			<Cost>165</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -77062,8 +77214,7 @@
 			<MountainScienceYield>0</MountainScienceYield> 
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
-		</Row>
-		
+		</Row>	
 		<Row> 
 			<ID>274</ID> 
 			<Type>BUILDING_EXCHANGE_FINISHER</Type> 
@@ -77808,7 +77959,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>75</Cost>
+			<Cost>85</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -78047,6 +78198,279 @@
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row> 
+			<ID>514</ID> 
+			<Type>BUILDING_GLASS_WORKSHOP</Type> 
+			<Description>TXT_KEY_BUILDING_GLASS_WORKSHOP</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WORKSHOP_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_WORKSHOP_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_GLASS_WORKSHOP_HELP</Help> 
+			<GoldMaintenance>2</GoldMaintenance> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<TeamShare>false</TeamShare> 
+			<Water>false</Water> 
+			<River>false</River> 
+			<FreshWater>false</FreshWater> 
+			<Mountain>false</Mountain> 
+			<NearbyMountainRequired>false</NearbyMountainRequired> 
+			<Hill>false</Hill> 
+			<Flat>false</Flat> 
+			<FoundsReligion>false</FoundsReligion> 
+			<IsReligious>false</IsReligious> 
+			<BorderObstacle>false</BorderObstacle> 
+			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
+			<Capital>false</Capital> 
+			<GoldenAge>false</GoldenAge> 
+			<MapCentering>false</MapCentering> 
+			<NeverCapture>false</NeverCapture> 
+			<NukeImmune>false</NukeImmune> 
+			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
+			<ExtraLuxuries>false</ExtraLuxuries> 
+			<DiplomaticVoting>false</DiplomaticVoting> 
+			<AffectSpiesNow>false</AffectSpiesNow> 
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
+			<Cost>135</Cost> 
+			<FaithCost>0</FaithCost> 
+			<LeagueCost>0</LeagueCost> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
+			<UnlockedByLeague>false</UnlockedByLeague> 
+			<HolyCity>false</HolyCity> 
+			<NumCityCostMod>0</NumCityCostMod> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>66</ConquestProb> 
+			<CitiesPrereq>0</CitiesPrereq> 
+			<LevelPrereq>0</LevelPrereq> 
+			<CultureRateModifier>0</CultureRateModifier> 
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
+			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
+			<GoldenAgeModifier>0</GoldenAgeModifier> 
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
+			<Experience>0</Experience> 
+			<GlobalExperience>0</GlobalExperience> 
+			<FoodKept>0</FoodKept> 
+			<Airlift>false</Airlift> 
+			<AirModifier>0</AirModifier> 
+			<NukeModifier>0</NukeModifier> 
+			<NukeExplosionRand>0</NukeExplosionRand> 
+			<HealRateChange>0</HealRateChange> 
+			<Happiness>0</Happiness> 
+			<UnmoddedHappiness>0</UnmoddedHappiness> 
+			<UnhappinessModifier>0</UnhappinessModifier> 
+			<HappinessPerCity>0</HappinessPerCity> 
+			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
+			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
+			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
+			<SpaceProductionModifier>0</SpaceProductionModifier> 
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
+			<BuildingProductionModifier>0</BuildingProductionModifier> 
+			<WonderProductionModifier>0</WonderProductionModifier> 
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
+			<CapturePlunderModifier>0</CapturePlunderModifier> 
+			<PolicyCostModifier>0</PolicyCostModifier> 
+			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
+			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
+			<GlobalPopulationChange>0</GlobalPopulationChange> 
+			<TechShare>0</TechShare> 
+			<FreeTechs>0</FreeTechs> 
+			<FreePolicies>0</FreePolicies> 
+			<FreeGreatPeople>0</FreeGreatPeople> 
+			<MedianTechPercentChange>0</MedianTechPercentChange> 
+			<Gold>0</Gold> 
+			<AllowsRangeStrike>false</AllowsRangeStrike> 
+			<Espionage>false</Espionage> 
+			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes> 
+			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
+			<Defense>0</Defense> 
+			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
+			<GlobalDefenseMod>0</GlobalDefenseMod> 
+			<MinorFriendshipChange>0</MinorFriendshipChange> 
+			<VictoryPoints>0</VictoryPoints> 
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
+			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
+			<EspionageModifier>0</EspionageModifier> 
+			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
+			<ExtraSpies>0</ExtraSpies> 
+			<SpyRankChange>0</SpyRankChange> 
+			<InstantSpyRankChange>0</InstantSpyRankChange> 
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
+			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
+			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
+			<BuildingClass>BUILDINGCLASS_WORKSHOP</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
+			<TechEnhancedTourism>0</TechEnhancedTourism> 
+			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<SpecialistCount>1</SpecialistCount> 
+			<GreatWorkCount>0</GreatWorkCount> 
+			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
+			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
+			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
+			<CityWall>false</CityWall> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>JFD_BOHEMIA_VACLAV_II_ICON_ATLAS</IconAtlas> 
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
+			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
+			<MountainScienceYield>0</MountainScienceYield> 
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
+			<FreeFlatFaith>0</FreeFlatFaith> 
+		</Row>
+		<Row> 
+			<ID>515</ID> 
+			<Type>BUILDING_BOHEMIA</Type> 
+			<Description>trait</Description> 
+			<Civilopedia>trait</Civilopedia> 
+			<Strategy>trait</Strategy> 
+			<GoldMaintenance>0</GoldMaintenance> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<TeamShare>false</TeamShare> 
+			<Water>false</Water> 
+			<River>false</River> 
+			<FreshWater>false</FreshWater> 
+			<Mountain>false</Mountain> 
+			<NearbyMountainRequired>false</NearbyMountainRequired> 
+			<Hill>false</Hill> 
+			<Flat>false</Flat> 
+			<FoundsReligion>false</FoundsReligion> 
+			<IsReligious>false</IsReligious> 
+			<BorderObstacle>false</BorderObstacle> 
+			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
+			<Capital>false</Capital> 
+			<GoldenAge>false</GoldenAge> 
+			<MapCentering>false</MapCentering> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>false</NukeImmune> 
+			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
+			<ExtraLuxuries>false</ExtraLuxuries> 
+			<DiplomaticVoting>false</DiplomaticVoting> 
+			<AffectSpiesNow>false</AffectSpiesNow> 
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
+			<Cost>-1</Cost> 
+			<FaithCost>0</FaithCost> 
+			<LeagueCost>0</LeagueCost> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
+			<UnlockedByLeague>false</UnlockedByLeague> 
+			<HolyCity>false</HolyCity> 
+			<NumCityCostMod>0</NumCityCostMod> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb> 
+			<CitiesPrereq>0</CitiesPrereq> 
+			<LevelPrereq>0</LevelPrereq> 
+			<CultureRateModifier>0</CultureRateModifier> 
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
+			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
+			<GoldenAgeModifier>0</GoldenAgeModifier> 
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
+			<Experience>0</Experience> 
+			<GlobalExperience>0</GlobalExperience> 
+			<FoodKept>0</FoodKept> 
+			<Airlift>false</Airlift> 
+			<AirModifier>0</AirModifier> 
+			<NukeModifier>0</NukeModifier> 
+			<NukeExplosionRand>0</NukeExplosionRand> 
+			<HealRateChange>0</HealRateChange> 
+			<Happiness>0</Happiness> 
+			<UnmoddedHappiness>0</UnmoddedHappiness> 
+			<UnhappinessModifier>0</UnhappinessModifier> 
+			<HappinessPerCity>0</HappinessPerCity> 
+			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
+			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
+			<MilitaryProductionModifier>15</MilitaryProductionModifier> 
+			<SpaceProductionModifier>0</SpaceProductionModifier> 
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
+			<BuildingProductionModifier>0</BuildingProductionModifier> 
+			<WonderProductionModifier>0</WonderProductionModifier> 
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
+			<CapturePlunderModifier>0</CapturePlunderModifier> 
+			<PolicyCostModifier>0</PolicyCostModifier> 
+			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
+			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
+			<GlobalPopulationChange>0</GlobalPopulationChange> 
+			<TechShare>0</TechShare> 
+			<FreeTechs>0</FreeTechs> 
+			<FreePolicies>0</FreePolicies> 
+			<FreeGreatPeople>0</FreeGreatPeople> 
+			<MedianTechPercentChange>0</MedianTechPercentChange> 
+			<Gold>0</Gold> 
+			<AllowsRangeStrike>false</AllowsRangeStrike> 
+			<Espionage>false</Espionage> 
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
+			<Defense>0</Defense> 
+			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
+			<GlobalDefenseMod>0</GlobalDefenseMod> 
+			<MinorFriendshipChange>0</MinorFriendshipChange> 
+			<VictoryPoints>0</VictoryPoints> 
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
+			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
+			<EspionageModifier>0</EspionageModifier> 
+			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
+			<ExtraSpies>0</ExtraSpies> 
+			<SpyRankChange>0</SpyRankChange> 
+			<InstantSpyRankChange>0</InstantSpyRankChange> 
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
+			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
+			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
+			<BuildingClass>BUILDINGCLASS_BOHEMIA</BuildingClass> 
+			<ArtDefineTag>TEMPLE</ArtDefineTag> 
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra> 
+			<TechEnhancedTourism>0</TechEnhancedTourism> 
+			<SpecialistCount>0</SpecialistCount> 
+			<GreatWorkCount>0</GreatWorkCount> 
+			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
+			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
+			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
+			<CityWall>false</CityWall> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>0</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>EXPANSION_SCEN_BUILDING_ATLAS</IconAtlas> 
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
+			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
+			<MountainScienceYield>0</MountainScienceYield> 
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
+			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 	</Buildings> 
 
@@ -79468,6 +79892,38 @@
 			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
 			<IconIndex>1</IconIndex> 
 			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas> 
+			<ShowInPedia>true</ShowInPedia> 
+			<ShowInTechTree>true</ShowInTechTree> 
+		</Row>
+		<Row> 
+			<ID>47</ID> 
+			<Type>BUILD_SCHLOSS</Type> 
+			<Description>TXT_KEY_BUILD_SCHLOSS</Description> 
+			<Help>TXT_KEY_BUILD_SCHLOSS_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation> 
+			<HotKey>KB_E</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>96</OrderPriority> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Time>700</Time> 
+			<Cost>0</Cost> 
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
+			<Kill>false</Kill> 
+			<Repair>false</Repair> 
+			<RemoveRoute>false</RemoveRoute> 
+			<Water>false</Water> 
+			<CanBeEmbarked>false</CanBeEmbarked> 
+			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent> 
+			<IconIndex>1</IconIndex> 
+			<IconAtlas>JFD_BAVARIA_LUDWIG_II_BUILD_ATLAS</IconAtlas> 
 			<ShowInPedia>true</ShowInPedia> 
 			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
@@ -81153,6 +81609,11 @@
 			<CivilizationType>CIVILIZATION_SCOTLAND</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType> 
 			<BuildingType>BUILDING_CEILIDH_HALL</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_JFD_BOHEMIA_VACLAV_II</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<BuildingType>BUILDING_GLASS_WORKSHOP</BuildingType> 
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -93998,10 +94459,6 @@
 			<CivilizationType>CIVILIZATION_JFD_GE_UNITED_KINGDOM</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_JFD_BOHEMIA_VACLAV_II</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_BOHEMIA_CAP</BuildingClassType>
-		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -99935,6 +100392,11 @@
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_JFD_BOHEMIA_VACLAV_II</CivilizationType> 
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType> 
+			<UnitType>UNIT_TABOR</UnitType> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_MONGOL</CivilizationType> 
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType> 
 			<UnitType>UNIT_MONGOLIAN_KESHIK</UnitType> 
@@ -100325,26 +100787,6 @@
 			<UnitType>UNIT_MAYAN_ATLATLIST</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_JFD_BAVARIA_LUDWIG_II</CivilizationType>
-			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
-			<UnitType>UNIT_US_LONGBOWMAN</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_JFD_BAVARIA_LUDWIG_II</CivilizationType>
-			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType>
-			<UnitType>UNIT_MAYAN_ATLATLIST</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_JFD_BOHEMIA_VACLAV_II</CivilizationType>
-			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
-			<UnitType>UNIT_US_LONGBOWMAN</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_JFD_BOHEMIA_VACLAV_II</CivilizationType>
-			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType>
-			<UnitType>UNIT_MAYAN_ATLATLIST</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_JFD_GE_UNITED_KINGDOM</CivilizationType>
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
 			<UnitType>UNIT_US_LONGBOWMAN</UnitType>
@@ -100383,6 +100825,11 @@
 			<CivilizationType>CIVILIZATION_JFD_POLAND_LITHUANIA</CivilizationType>
 			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType>
 			<UnitType>UNIT_MAYAN_ATLATLIST</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_JFD_BAVARIA_LUDWIG_II</CivilizationType>
+			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
+			<UnitType>UNIT_HARTSCHIER</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -145957,6 +146404,13 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>BOHEMIA_UNIT_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>JFD_BohemiaVaclavII_UnitFlagAtlas_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 	<Table name="Improvement_AdjacentCityYields">
@@ -145995,6 +146449,11 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -146681,6 +147140,12 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_SILVER</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
@@ -146836,6 +147301,14 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
 			<ResourceType>RESOURCE_SILVER</ResourceType> 
 			<ResourceMakesValid>true</ResourceMakesValid> 
 			<ResourceTrade>true</ResourceTrade> 
@@ -146901,6 +147374,14 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<ResourceMakesValid>false</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
 			<ResourceMakesValid>false</ResourceMakesValid> 
 			<ResourceTrade>true</ResourceTrade> 
 			<DiscoveryRand>0</DiscoveryRand> 
@@ -147974,6 +148455,12 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<TechType>TECH_CHEMISTRY</TechType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType> 
 			<TechType>TECH_CHEMISTRY</TechType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -148639,6 +149126,10 @@
 			<TerrainType>TERRAIN_HILL</TerrainType> 
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType> 
+			<TerrainType>TERRAIN_HILL</TerrainType> 
+		</Row>
+		<Row> 
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
 			<TerrainType>TERRAIN_GRASS</TerrainType> 
 		</Row>
@@ -148910,6 +149401,11 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
 			<ImprovementType>IMPROVEMENT_POLDER</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>3</Yield> 
@@ -148927,7 +149423,7 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType> 
@@ -151268,6 +151764,20 @@
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>41</ID> 
+			<Type>IMPROVEMENT_SCHLOSS</Type> 
+			<Description>TXT_KEY_IMPROVEMENT_SCHLOSS</Description> 
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_SCHLOSS_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_JFD_SCHLOSS</ArtDefineTag> 
+			<SpecificCivRequired>true</SpecificCivRequired> 
+			<CivilizationType>CIVILIZATION_JFD_BAVARIA_LUDWIG_II</CivilizationType>
+			<HillsMakesValid>true</HillsMakesValid> 
+			<PillageGold>20</PillageGold>  
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>JFD_BAVARIA_LUDWIG_II_IMPROVEMENT_ATLAS</IconAtlas> 
 		</Row>
 	</Improvements> 
 
@@ -213056,11 +213566,6 @@
 			<Flavor>10</Flavor> 
 		</Row>
 		<Row> 
-			<ResourceType>RESOURCE_GLASS</ResourceType> 
-			<FlavorType>FLAVOR_HAPPINESS</FlavorType> 
-			<Flavor>10</Flavor> 
-		</Row>
-		<Row> 
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType> 
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
 			<Flavor>10</Flavor> 
@@ -213612,6 +214117,11 @@
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
+			<ResourceType>RESOURCE_GLASS</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
 			<ResourceType>RESOURCE_SILVER</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
@@ -213783,11 +214293,6 @@
 		</Row>
 		<Row> 
 			<ResourceType>RESOURCE_LAPIS</ResourceType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<ResourceType>RESOURCE_GLASS</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
@@ -215959,14 +216464,15 @@
 			<Help>TXT_KEY_RESOURCE_GLASS_HELP</Help> 
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType> 
 			<ArtDefineTag>ART_DEF_RESOURCE_MARBLE</ArtDefineTag> 
+			<TechCityTrade>TECH_MINING</TechCityTrade> 
 			<Happiness>4</Happiness> 
 			<WonderProductionMod>0</WonderProductionMod> 
 			<StartingResourceQuantity>0</StartingResourceQuantity> 
 			<AITradeModifier>0</AITradeModifier> 
-			<AIObjective>0</AIObjective> 
-			<PlacementOrder>3</PlacementOrder> 
+			<AIObjective>3</AIObjective> 
+			<PlacementOrder>4</PlacementOrder> 
 			<ConstAppearance>50</ConstAppearance> 
-			<MinAreaSize>1500</MinAreaSize> 
+			<MinAreaSize>3</MinAreaSize> 
 			<MinLatitude>0</MinLatitude> 
 			<MaxLatitude>90</MaxLatitude> 
 			<RandApp1>25</RandApp1> 
@@ -215976,17 +216482,17 @@
 			<Player>67</Player> 
 			<TilesPer>0</TilesPer> 
 			<MinLandPercent>0</MinLandPercent> 
-			<Unique>0</Unique> 
+			<Unique>3</Unique> 
 			<GroupRange>0</GroupRange> 
 			<GroupRand>0</GroupRand> 
 			<ResourceUsage>2</ResourceUsage> 
 			<PresentOnAllValidPlots>false</PresentOnAllValidPlots> 
 			<Area>false</Area> 
-			<Hills>false</Hills> 
+			<Hills>true</Hills> 
 			<Flatlands>true</Flatlands> 
 			<NoRiverSide>false</NoRiverSide> 
 			<Normalize>false</Normalize> 
-			<OnlyMinorCivs>true</OnlyMinorCivs> 
+			<OnlyMinorCivs>false</OnlyMinorCivs> 
 			<IconString>[ICON_RES_GLASS]</IconString> 
 			<PortraitIndex>10</PortraitIndex> 
 			<IconAtlas>NEWLUXURIES_RESOURCE_ATLAS</IconAtlas> 
@@ -217794,7 +218300,7 @@
 			<Help>TXT_KEY_TECH_HORSEBACK_RIDING_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>105</Cost> 
+			<Cost>95</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_CLASSICAL</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -217849,7 +218355,7 @@
 			<Help>TXT_KEY_TECH_MATHEMATICS_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>105</Cost> 
+			<Cost>95</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_CLASSICAL</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -217904,7 +218410,7 @@
 			<Help>TXT_KEY_TECH_CONSTRUCTION_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>105</Cost> 
+			<Cost>95</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_CLASSICAL</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -233656,8 +234162,6 @@
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings> 
 			<StaysAliveZeroCities>false</StaysAliveZeroCities> 
 			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest> 
-			<FreeBuilding>BUILDING_BOHEMIA</FreeBuilding>
-			<FreeBuildingOnConquest>BUILDING_BOHEMIA</FreeBuildingOnConquest>
 			<BonusReligiousBelief>false</BonusReligiousBelief> 
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates> 
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral> 
@@ -247323,7 +247827,7 @@
 			<NeutralDamageChance>0</NeutralDamageChance> 
 			<EnemyDamage>0</EnemyDamage> 
 			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>15</CombatPercent> 
+			<CombatPercent>10</CombatPercent> 
 			<CityAttack>0</CityAttack> 
 			<CityDefense>0</CityDefense> 
 			<RangedDefenseMod>0</RangedDefenseMod> 
@@ -272397,6 +272901,139 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
+		<Row> 
+			<ID>292</ID> 
+			<Type>PROMOTION_TABOR</Type> 
+			<Description>TXT_KEY_PROMOTION_TABOR</Description> 
+			<Help>TXT_KEY_PROMOTION_TABOR_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>0</OrderPriority> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>false</CannotBeChosen> 
+			<LostWithUpgrade>false</LostWithUpgrade> 
+			<NotWithUpgrade>false</NotWithUpgrade> 
+			<InstaHeal>false</InstaHeal> 
+			<Leader>false</Leader> 
+			<Blitz>false</Blitz> 
+			<Amphib>false</Amphib> 
+			<River>false</River> 
+			<EnemyRoute>false</EnemyRoute> 
+			<RivalTerritory>false</RivalTerritory> 
+			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
+			<RangedSupportFire>false</RangedSupportFire> 
+			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
+			<AlwaysHeal>false</AlwaysHeal> 
+			<HealOutsideFriendly>false</HealOutsideFriendly> 
+			<HillsDoubleMove>false</HillsDoubleMove> 
+			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
+			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
+			<HoveringUnit>false</HoveringUnit> 
+			<FlatMovementCost>false</FlatMovementCost> 
+			<CanMoveImpassable>false</CanMoveImpassable> 
+			<NoCapture>false</NoCapture> 
+			<OnlyDefensive>false</OnlyDefensive> 
+			<NoDefensiveBonus>false</NoDefensiveBonus> 
+			<NukeImmune>false</NukeImmune> 
+			<HiddenNationality>false</HiddenNationality> 
+			<AlwaysHostile>false</AlwaysHostile> 
+			<NoRevealMap>false</NoRevealMap> 
+			<Recon>false</Recon> 
+			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
+			<FreePillageMoves>false</FreePillageMoves> 
+			<AirSweepCapable>false</AirSweepCapable> 
+			<AllowsEmbarkation>false</AllowsEmbarkation> 
+			<EmbarkedAllWater>false</EmbarkedAllWater> 
+			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
+			<CityAttackOnly>false</CityAttackOnly> 
+			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
+			<HealOnPillage>false</HealOnPillage> 
+			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
+			<IgnoreZOC>false</IgnoreZOC> 
+			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
+			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
+			<RangedAttackModifier>0</RangedAttackModifier> 
+			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
+			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
+			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
+			<ExtraAttacks>0</ExtraAttacks> 
+			<ExtraNavalMovement>0</ExtraNavalMovement> 
+			<VisibilityChange>0</VisibilityChange> 
+			<MovesChange>0</MovesChange> 
+			<MoveDiscountChange>0</MoveDiscountChange> 
+			<RangeChange>0</RangeChange> 
+			<InterceptChanceChange>0</InterceptChanceChange> 
+			<NumInterceptionChange>0</NumInterceptionChange> 
+			<EvasionChange>0</EvasionChange> 
+			<CargoChange>0</CargoChange> 
+			<EnemyHealChange>0</EnemyHealChange> 
+			<NeutralHealChange>0</NeutralHealChange> 
+			<FriendlyHealChange>0</FriendlyHealChange> 
+			<SameTileHealChange>0</SameTileHealChange> 
+			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
+			<EnemyDamageChance>0</EnemyDamageChance> 
+			<NeutralDamageChance>0</NeutralDamageChance> 
+			<EnemyDamage>0</EnemyDamage> 
+			<NeutralDamage>0</NeutralDamage> 
+			<CombatPercent>0</CombatPercent> 
+			<CityAttack>0</CityAttack> 
+			<CityDefense>0</CityDefense> 
+			<RangedDefenseMod>0</RangedDefenseMod> 
+			<HillsAttack>0</HillsAttack> 
+			<HillsDefense>0</HillsDefense> 
+			<OpenAttack>0</OpenAttack> 
+			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
+			<OpenDefense>0</OpenDefense> 
+			<RoughAttack>0</RoughAttack> 
+			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
+			<RoughDefense>0</RoughDefense> 
+			<AttackFortifiedMod>0</AttackFortifiedMod> 
+			<AttackWoundedMod>0</AttackWoundedMod> 
+			<FlankAttackModifier>0</FlankAttackModifier> 
+			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
+			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
+			<UpgradeDiscount>0</UpgradeDiscount> 
+			<ExperiencePercent>0</ExperiencePercent> 
+			<AdjacentMod>0</AdjacentMod> 
+			<AttackMod>0</AttackMod> 
+			<DefenseMod>0</DefenseMod> 
+			<DropRange>0</DropRange> 
+			<GreatGeneral>false</GreatGeneral> 
+			<GreatAdmiral>false</GreatAdmiral> 
+			<GreatGeneralModifier>0</GreatGeneralModifier> 
+			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
+			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
+			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
+			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
+			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
+			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
+			<ExtraWithdrawal>0</ExtraWithdrawal> 
+			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
+			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
+			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
+			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
+			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
+			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
+			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
+			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
+			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
+			<Sapper>false</Sapper> 
+			<HeavyCharge>false</HeavyCharge> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_GREAT_GENERAL</PediaEntry> 
+			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
+			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
+			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -272417,6 +273054,10 @@
 		<Row> 
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
+			<UnitType>UNIT_TABOR</UnitType> 
 		</Row>
 	</UnitPromotions_CivilianUnitType> 
 
@@ -275587,6 +276228,10 @@
 			<UnitAIType>UNITAI_GENERAL</UnitAIType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_TABOR</UnitType> 
+			<UnitAIType>UNITAI_GENERAL</UnitAIType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_INCAN_SLINGER</UnitType> 
 			<UnitAIType>UNITAI_RANGED</UnitAIType> 
 		</Row>
@@ -276399,6 +277044,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
+			<BuildType>BUILD_SCHLOSS</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_MOAI</BuildType> 
 		</Row>
 		<Row> 
@@ -276588,6 +277237,10 @@
 		<Row> 
 			<UnitType>UNIT_NGANGKARI</UnitType> 
 			<BuildType>BUILD_TERRACE_FARM</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NGANGKARI</UnitType> 
+			<BuildType>BUILD_SCHLOSS</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_NGANGKARI</UnitType> 
@@ -276829,6 +277482,10 @@
 		<Row> 
 			<UnitType>UNIT_PIKEMAN</UnitType> 
 			<UnitClassType>UNITCLASS_LANCER</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_HARTSCHIER</UnitType> 
+			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_TREBUCHET</UnitType> 
@@ -279426,6 +280083,14 @@
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_HARTSCHIER</UnitType> 
+			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_HARTSCHIER</UnitType> 
+			<PromotionType>PROMOTION_SHOCK_1</PromotionType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_TREBUCHET</UnitType> 
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
@@ -279928,6 +280593,14 @@
 		<Row> 
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType> 
 			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TABOR</UnitType> 
+			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TABOR</UnitType> 
+			<PromotionType>PROMOTION_TABOR</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_INCAN_SLINGER</UnitType> 
@@ -284245,7 +284918,7 @@
 			<Help>TXT_KEY_UNIT_HELP_WORKER</Help> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>50</Cost> 
+			<Cost>53</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -287523,8 +288196,8 @@
 			<Help>TXT_KEY_UNIT_HELP_PANZER</Help> 
 			<Combat>60</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>360</Cost> 
-			<FaithCost>650</FaithCost> 
+			<Cost>450</Cost> 
+			<FaithCost>940</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -287612,8 +288285,8 @@
 			<Help>TXT_KEY_UNIT_HELP_ARTILLERY</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>28</RangedCombat> 
-			<Cost>275</Cost> 
-			<FaithCost>500</FaithCost> 
+			<Cost>300</Cost> 
+			<FaithCost>600</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -287791,8 +288464,8 @@
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_GUN</Help> 
 			<Combat>45</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>330</Cost> 
-			<FaithCost>600</FaithCost> 
+			<Cost>430</Cost> 
+			<FaithCost>860</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -287880,8 +288553,8 @@
 			<Help>TXT_KEY_UNIT_HELP_INFANTRY</Help> 
 			<Combat>65</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>375</Cost> 
-			<FaithCost>750</FaithCost> 
+			<Cost>500</Cost> 
+			<FaithCost>1000</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -287970,7 +288643,7 @@
 			<Help>TXT_KEY_UNIT_HELP_FOREIGN_LEGION</Help> 
 			<Combat>29</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>198</Cost> 
+			<Cost>310</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>true</PurchaseOnly> 
@@ -288060,8 +288733,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288150,8 +288823,8 @@
 			<Help>TXT_KEY_UNIT_HELP_COSSACK</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288240,8 +288913,8 @@
 			<Help>TXT_KEY_UNIT_HELP_RIFLEMAN</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288330,8 +289003,8 @@
 			<Help>TXT_KEY_UNIT_HELP_LANCER</Help> 
 			<Combat>26</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>205</Cost> 
-			<FaithCost>370</FaithCost> 
+			<Cost>215</Cost> 
+			<FaithCost>430</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288420,8 +289093,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SIPAHI</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>150</Cost> 
+			<FaithCost>300</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288510,8 +289183,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CANNON</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>22</RangedCombat> 
-			<Cost>205</Cost> 
-			<FaithCost>370</FaithCost> 
+			<Cost>220</Cost> 
+			<FaithCost>440</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288600,8 +289273,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MUSKETMAN</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>165</Cost> 
-			<FaithCost>300</FaithCost> 
+			<Cost>180</Cost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288690,8 +289363,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MINUTEMAN</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>165</Cost> 
-			<FaithCost>300</FaithCost> 
+			<Cost>180</Cost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288780,8 +289453,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MUSKETEER</Help> 
 			<Combat>28</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>165</Cost> 
-			<FaithCost>300</FaithCost> 
+			<Cost>180</Cost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288871,7 +289544,7 @@
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>180</Cost> 
-			<FaithCost>240</FaithCost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -288960,8 +289633,8 @@
 			<Help>TXT_KEY_UNIT_HELP_LONGSWORDSMAN</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289050,8 +289723,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SAMURAI</Help> 
 			<Combat>22</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289140,8 +289813,8 @@
 			<Help>TXT_KEY_UNIT_HELP_TREBUCHET</Help> 
 			<Combat>12</Combat> 
 			<RangedCombat>16</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289230,8 +289903,8 @@
 			<Help>TXT_KEY_UNIT_HELP_KNIGHT</Help> 
 			<Combat>20</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289320,8 +289993,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CAMEL_ARCHER</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>20</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289410,8 +290083,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SIAMESE_WARELEPHANT</Help> 
 			<Combat>23</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289500,8 +290173,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MUSLIM_CAVALRY</Help> 
 			<Combat>20</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>110</Cost> 
-			<FaithCost>204</FaithCost> 
+			<Cost>130</Cost> 
+			<FaithCost>260</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289590,8 +290263,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CROSSBOWMAN</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>18</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289680,8 +290353,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CHUKONU</Help> 
 			<Combat>12</Combat> 
 			<RangedCombat>14</RangedCombat> 
-			<Cost>145</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>155</Cost> 
+			<FaithCost>310</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289770,8 +290443,8 @@
 			<Help>TXT_KEY_UNIT_HELP_LONGBOWMAN</Help> 
 			<Combat>11</Combat> 
 			<RangedCombat>16</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289860,8 +290533,8 @@
 			<Help>TXT_KEY_UNIT_HELP_PIKEMAN</Help> 
 			<Combat>16</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>105</Cost> 
-			<FaithCost>180</FaithCost> 
+			<Cost>110</Cost> 
+			<FaithCost>220</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -289950,8 +290623,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CATAPULT</Help> 
 			<Combat>7</Combat> 
 			<RangedCombat>9</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290040,8 +290713,8 @@
 			<Help>TXT_KEY_UNIT_HELP_BALLISTA</Help> 
 			<Combat>8</Combat> 
 			<RangedCombat>11</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290130,8 +290803,8 @@
 			<Help>TXT_KEY_UNIT_HELP_HORSEMAN</Help> 
 			<Combat>12</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290220,8 +290893,8 @@
 			<Help>TXT_KEY_UNIT_HELP_COMPANION_CAVALRY</Help>
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290310,8 +290983,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SWORDSMAN</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290400,8 +291073,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MOHAWK_WARRIOR</Help> 
 			<Combat>15</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290490,8 +291163,8 @@
 			<Help>TXT_KEY_UNIT_HELP_ROMAN_LEGION</Help> 
 			<Combat>15</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290581,7 +291254,7 @@
 			<Combat>6</Combat> 
 			<RangedCombat>10</RangedCombat> 
 			<Cost>73</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>146</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290671,7 +291344,7 @@
 			<Combat>6</Combat> 
 			<RangedCombat>10</RangedCombat> 
 			<Cost>73</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>146</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290761,7 +291434,7 @@
 			<Combat>9</Combat> 
 			<RangedCombat>11</RangedCombat> 
 			<Cost>83</Cost> 
-			<FaithCost>140</FaithCost> 
+			<FaithCost>166</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290851,7 +291524,7 @@
 			<Combat>11</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>64</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>128</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -290941,7 +291614,7 @@
 			<Combat>13</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>64</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>128</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -291031,7 +291704,7 @@
 			<Combat>11</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>64</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>128</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -291210,8 +291883,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SCOUT</Help> 
 			<Combat>5</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>28</Cost> 
-			<FaithCost>50</FaithCost> 
+			<Cost>32</Cost> 
+			<FaithCost>64</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -291910,8 +292583,8 @@
 			<Help>TXT_KEY_CIV5_MONGOLIA_KESHIK_HELP</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>18</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292088,8 +292761,8 @@
 			<Help>TXT_KEY_CIV5_INCA_SLINGER_HELP</Help> 
 			<Combat>6</Combat> 
 			<RangedCombat>10</RangedCombat> 
-			<Cost>62</Cost> 
-			<FaithCost>112</FaithCost> 
+			<Cost>75</Cost> 
+			<FaithCost>150</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292178,8 +292851,8 @@
 			<Help>TXT_KEY_CIV5_SPAIN_TERCIO_HELP</Help> 
 			<Combat>26</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>175</Cost> 
-			<FaithCost>320</FaithCost> 
+			<Cost>190</Cost> 
+			<FaithCost>380</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292445,8 +293118,8 @@
 			<Help>TXT_KEY_CIV5_DENMARK_BERSERKER_HELP</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292535,8 +293208,8 @@
 			<Help>TXT_KEY_CIV5_DENMARK_SKI_INFANTRY_HELP</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292625,8 +293298,8 @@
 			<Help>TXT_KEY_CIV5_KOREA_HWACHA_HELP</Help> 
 			<Combat>12</Combat> 
 			<RangedCombat>26</RangedCombat> 
-			<Cost>148</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>150</Cost> 
+			<FaithCost>300</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292715,8 +293388,8 @@
 			<Help>TXT_KEY_CIV5_BABYLON_BOWMAN_HELP</Help> 
 			<Combat>6</Combat> 
 			<RangedCombat>10</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>112</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292805,8 +293478,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CELT_PICTISH_WARRIOR</Help> 
 			<Combat>11</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>62</Cost> 
-			<FaithCost>112</FaithCost> 
+			<Cost>64</Cost> 
+			<FaithCost>128</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -292985,8 +293658,8 @@
 			<Help>TXT_KEY_UNIT_HELP_BYZANTINE_CATAPHRACT</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -293075,8 +293748,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CARTHAGINIAN_FOREST_ELEPHANT</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -293166,7 +293839,7 @@
 			<Combat>6</Combat> 
 			<RangedCombat>10</RangedCombat> 
 			<Cost>73</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>146</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -293255,9 +293928,9 @@
 			<Help>TXT_KEY_UNIT_HELP_AUSTRIAN_HUSSAR</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>0</FaithCost> 
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
 			<Moves>4</Moves> 
@@ -293345,9 +294018,9 @@
 			<Help>TXT_KEY_UNIT_HELP_MEHAL_SEFARI</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>0</FaithCost> 
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
 			<Moves>2</Moves> 
@@ -293435,8 +294108,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SEA_BEGGAR</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>95</Cost> 
+			<FaithCost>190</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>true</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -293700,8 +294373,8 @@
 			<Help>TXT_KEY_UNIT_HELP_COMPOSITE_BOWMAN</Help> 
 			<Combat>7</Combat> 
 			<RangedCombat>11</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -294237,8 +294910,8 @@
 			<Help>TXT_KEY_UNIT_HELP_WWI_TANK</Help> 
 			<Combat>50</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>375</Cost> 
-			<FaithCost>700</FaithCost> 
+			<Cost>400</Cost> 
+			<FaithCost>800</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -294770,8 +295443,8 @@
 			<Help>TXT_KEY_UNIT_HELP_ZULU_IMPI</Help> 
 			<Combat>15</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>105</Cost> 
-			<FaithCost>180</FaithCost> 
+			<Cost>110</Cost> 
+			<FaithCost>220</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -294948,8 +295621,8 @@
 			<Help>TXT_KEY_UNIT_HELP_WINGED_HUSSAR</Help> 
 			<Combat>26</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>205</Cost> 
-			<FaithCost>370</FaithCost> 
+			<Cost>220</Cost> 
+			<FaithCost>440</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -295126,7 +295799,7 @@
 			<Help>TXT_KEY_UNIT_HELP_CARAVAN</Help> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>75</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -295480,7 +296153,7 @@
 			<Combat>11</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<FaithCost>166</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -295569,8 +296242,8 @@
 			<Help>TXT_KEY_UNIT_HELP_BRAZILIAN_PRACINHA</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -295748,8 +296421,8 @@
 			<Help>TXT_KEY_UNIT_HELP_BERBER_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -295927,8 +296600,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SHOSHONE_COMANCHE_RIDERS</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>200</Cost> 
-			<FaithCost>364</FaithCost> 
+			<Cost>225</Cost> 
+			<FaithCost>450</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296105,8 +296778,8 @@
 			<Help>TXT_KEY_UNIT_HELP_INDONESIAN_KRIS_SWORDSMAN</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296461,8 +297134,8 @@
 			<Help>TXT_KEY_UNIT_HELP_KNIGHT</Help> 
 			<Combat>20</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296551,8 +297224,8 @@
 			<Help>TXT_KEY_UNIT_HELP_FORCE_PUBLIQUE</Help> 
 			<Combat>38</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296641,8 +297314,8 @@
 			<Help>TXT_KEY_UNIT_HELP_GREAT_WAR_INFANTRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296731,8 +297404,8 @@
 			<Help>TXT_KEY_UNIT_HELP_KNIGHT</Help> 
 			<Combat>20</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296908,8 +297581,8 @@
 			<Help>TXT_KEY_UNIT_HELP_HORSEMAN</Help> 
 			<Combat>17</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>120</Cost> 
-			<FaithCost>250</FaithCost> 
+			<Cost>135</Cost> 
+			<FaithCost>270</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -296997,8 +297670,8 @@
 			<Help>TXT_KEY_UNIT_HELP_KNIGHT</Help> 
 			<Combat>0</Combat> 
 			<RangedCombat>20</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>175</Cost> 
+			<FaithCost>350</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297086,8 +297759,8 @@
 			<Help>TXT_KEY_UNIT_HELP_ROMAN_LEGION</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297176,8 +297849,8 @@
 			<Help>TXT_KEY_UNIT_HELP_COMPOSITE_BOWMAN</Help> 
 			<Combat>8</Combat> 
 			<RangedCombat>12</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297266,8 +297939,8 @@
 			<Help>TXT_KEY_UNIT_PHALANXX_HELP</Help> 
 			<Combat>11</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>62</Cost> 
-			<FaithCost>112</FaithCost> 
+			<Cost>65</Cost> 
+			<FaithCost>130</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297356,8 +298029,8 @@
 			<Help>TXT_KEY_UNIT_HELP_INFANTRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297447,7 +298120,7 @@
 			<Combat>7</Combat> 
 			<RangedCombat>10</RangedCombat> 
 			<Cost>73</Cost> 
-			<FaithCost>112</FaithCost> 
+			<FaithCost>146</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297624,8 +298297,8 @@
 			<Help>TXT_KEY_UNIT_HELP_PIKEMAN</Help> 
 			<Combat>16</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>87</Cost> 
-			<FaithCost>152</FaithCost> 
+			<Cost>95</Cost> 
+			<FaithCost>190</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297802,8 +298475,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CROSSBOWMAN</Help> 
 			<Combat>15</Combat> 
 			<RangedCombat>18</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -297981,8 +298654,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MUSKETMAN</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298160,8 +298833,8 @@
 			<Help>TXT_KEY_UNIT_HELP_FRANK_SEAXMAN</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298250,7 +298923,7 @@
 			<Help>TXT_KEY_UNIT_HELP_WORKER</Help> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>50</Cost> 
+			<Cost>53</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -298339,7 +299012,7 @@
 			<Combat>24</Combat> 
 			<RangedCombat>20</RangedCombat> 
 			<Cost>165</Cost> 
-			<FaithCost>270</FaithCost> 
+			<FaithCost>330</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298428,8 +299101,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CANNON</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>21</RangedCombat> 
-			<Cost>205</Cost> 
-			<FaithCost>370</FaithCost> 
+			<Cost>220</Cost> 
+			<FaithCost>440</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298518,8 +299191,8 @@
 			<Help>TXT_KEY_UNIT_HELP_GOTH_GADRAUHT</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>113</Cost> 
-			<FaithCost>204</FaithCost> 
+			<Cost>120</Cost> 
+			<FaithCost>240</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298697,8 +299370,8 @@
 			<Help>TXT_KEY_UNIT_HELP_RIFLEMAN</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298787,8 +299460,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SWORDSMAN</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -298965,8 +299638,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SARISSO</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>84</Cost> 
-			<FaithCost>162</FaithCost> 
+			<Cost>90</Cost> 
+			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299055,8 +299728,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299145,8 +299818,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MPIAMBINA</Help> 
 			<Combat>7</Combat> 
 			<RangedCombat>13</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299322,8 +299995,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CANNON</Help> 
 			<Combat>12</Combat> 
 			<RangedCombat>16</RangedCombat> 
-			<Cost>170</Cost> 
-			<FaithCost>370</FaithCost> 
+			<Cost>220</Cost> 
+			<FaithCost>440</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299501,8 +300174,8 @@
 			<Help>TXT_KEY_UNIT_HELP_ULAN</Help> 
 			<Combat>17</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>113</Cost> 
-			<FaithCost>204</FaithCost> 
+			<Cost>115</Cost> 
+			<FaithCost>230</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299591,8 +300264,8 @@
 			<Help>TXT_KEY_UNIT_HELP_LONGSWORDSMAN</Help> 
 			<Combat>21</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>135</Cost> 
-			<FaithCost>120</FaithCost> 
+			<Cost>145</Cost> 
+			<FaithCost>190</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299770,7 +300443,7 @@
 			<Help>TXT_KEY_UNIT_SWITZ_HELP</Help> 
 			<Combat>16</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>50</Cost> 
+			<Cost>70</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>true</PurchaseOnly> 
@@ -299859,8 +300532,8 @@
 			<Help>TXT_KEY_UNIT_HELP_MUSKETMAN</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>165</Cost> 
-			<FaithCost>300</FaithCost> 
+			<Cost>180</Cost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300214,8 +300887,8 @@
 			<Help>TXT_KEY_UNIT_HELP_TOTENKOPF</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300304,8 +300977,8 @@
 			<Help>TXT_KEY_UNIT_HELP_LANDWHER</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
-			<FaithCost>450</FaithCost> 
+			<Cost>270</Cost> 
+			<FaithCost>540</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300394,8 +301067,8 @@
 			<Help>TXT_KEY_UNIT_CB_KATIPUNERO_HELP</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>165</Cost> 
-			<FaithCost>300</FaithCost> 
+			<Cost>180</Cost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300484,8 +301157,8 @@
 			<Help>TXT_KEY_UNIT_HELP_HORSEMAN</Help> 
 			<Combat>12</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>83</Cost> 
-			<FaithCost>150</FaithCost> 
+			<Cost>85</Cost> 
+			<FaithCost>170</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300574,8 +301247,8 @@
 			<Help>TXT_KEY_UNIT_US_LONGBOWMAN_HELP</Help>
 			<Combat>13</Combat> 
 			<RangedCombat>17</RangedCombat> 
-			<Cost>155</Cost> 
-			<FaithCost>240</FaithCost> 
+			<Cost>165</Cost> 
+			<FaithCost>330</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300664,8 +301337,8 @@
 			<Help>TXT_KEY_UNIT_MC_SCOTTISH_GALLOWGLASS_HELP</Help> 
 			<Combat>24</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>165</Cost> 
-			<FaithCost>300</FaithCost> 
+			<Cost>180</Cost> 
+			<FaithCost>360</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -300832,6 +301505,184 @@
 			<PortraitIndex>16</PortraitIndex> 
 			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas> 
 			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas> 
+		</Row>
+		<Row> 
+			<ID>215</ID> 
+			<Type>UNIT_TABOR</Type> 
+			<Description>TXT_KEY_UNIT_TABOR</Description> 
+			<Civilopedia>TXT_KEY_CIV5_MONGOLIA_KHAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_CIV5_TABOR_HELP</Strategy> 
+			<Help>TXT_KEY_CIV5_TABOR_HELP</Help> 
+			<Combat>0</Combat> 
+			<RangedCombat>0</RangedCombat> 
+			<Cost>-1</Cost> 
+			<FaithCost>0</FaithCost> 
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
+			<PurchaseOnly>false</PurchaseOnly> 
+			<MoveAfterPurchase>false</MoveAfterPurchase> 
+			<Moves>4</Moves> 
+			<Immobile>false</Immobile> 
+			<Range>0</Range> 
+			<BaseSightRange>2</BaseSightRange> 
+			<Class>UNITCLASS_GREAT_GENERAL</Class> 
+			<Special>SPECIALUNIT_PEOPLE</Special> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority> 
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI> 
+			<Food>false</Food> 
+			<NoBadGoodies>false</NoBadGoodies> 
+			<RivalTerritory>false</RivalTerritory> 
+			<MilitarySupport>false</MilitarySupport> 
+			<MilitaryProduction>false</MilitaryProduction> 
+			<Pillage>false</Pillage> 
+			<Found>false</Found> 
+			<FoundAbroad>false</FoundAbroad> 
+			<CultureBombRadius>0</CultureBombRadius> 
+			<GoldenAgeTurns>0</GoldenAgeTurns> 
+			<FreePolicies>0</FreePolicies> 
+			<OneShotTourism>0</OneShotTourism> 
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers> 
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense> 
+			<PrereqResources>false</PrereqResources> 
+			<Mechanized>false</Mechanized> 
+			<Suicide>false</Suicide> 
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
+			<HurryCostModifier>0</HurryCostModifier> 
+			<AdvancedStartCost>-1</AdvancedStartCost> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<AirInterceptRange>0</AirInterceptRange> 
+			<AirUnitCap>0</AirUnitCap> 
+			<NukeDamageLevel>-1</NukeDamageLevel> 
+			<WorkRate>1</WorkRate> 
+			<NumFreeTechs>0</NumFreeTechs> 
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount> 
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount> 
+			<RushBuilding>false</RushBuilding> 
+			<BaseHurry>0</BaseHurry> 
+			<HurryMultiplier>0</HurryMultiplier> 
+			<BaseGold>0</BaseGold> 
+			<NumGoldPerEra>0</NumGoldPerEra> 
+			<SpreadReligion>false</SpreadReligion> 
+			<RemoveHeresy>false</RemoveHeresy> 
+			<ReligionSpreads>0</ReligionSpreads> 
+			<ReligiousStrength>0</ReligiousStrength> 
+			<FoundReligion>false</FoundReligion> 
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion> 
+			<ProhibitsSpread>false</ProhibitsSpread> 
+			<CanBuyCityState>false</CanBuyCityState> 
+			<CombatLimit>0</CombatLimit> 
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain> 
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
+			<Trade>false</Trade> 
+			<NumExoticGoods>0</NumExoticGoods> 
+			<RangedCombatLimit>0</RangedCombatLimit> 
+			<XPValueAttack>0</XPValueAttack> 
+			<XPValueDefense>0</XPValueDefense> 
+			<Conscription>0</Conscription> 
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost> 
+			<NoMaintenance>false</NoMaintenance> 
+			<Unhappiness>0</Unhappiness> 
+			<UnitArtInfo>ART_DEF_UNIT_GENERAL_KHAN</UnitArtInfo> 
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation> 
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
+			<LeaderExperience>0</LeaderExperience> 
+			<DontShowYields>true</DontShowYields> 
+			<ShowInPedia>true</ShowInPedia> 
+			<MoveRate>GREAT_PERSON</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>JFD_BOHEMIA_VACLAV_II_ICON_ATLAS</IconAtlas> 
+			<UnitFlagAtlas>BOHEMIA_UNIT_FLAG_ATLAS</UnitFlagAtlas> 
+		</Row>
+		<Row> 
+			<ID>216</ID> 
+			<Type>UNIT_HARTSCHIER</Type> 
+			<Description>TXT_KEY_UNIT_JFD_HARTSCHIER</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_LANCER_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_JFD_HARTSCHIER_HELP</Strategy> 
+			<Help>TXT_KEY_UNIT_JFD_HARTSCHIER_HELP</Help> 
+			<Combat>26</Combat> 
+			<RangedCombat>0</RangedCombat> 
+			<Cost>155</Cost> 
+			<FaithCost>310</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<PurchaseOnly>false</PurchaseOnly> 
+			<MoveAfterPurchase>false</MoveAfterPurchase> 
+			<Moves>2</Moves> 
+			<Immobile>false</Immobile> 
+			<Range>0</Range> 
+			<BaseSightRange>2</BaseSightRange> 
+			<Class>UNITCLASS_LANCER</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<Food>false</Food> 
+			<NoBadGoodies>false</NoBadGoodies> 
+			<RivalTerritory>false</RivalTerritory> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<Found>false</Found> 
+			<FoundAbroad>false</FoundAbroad> 
+			<CultureBombRadius>0</CultureBombRadius> 
+			<GoldenAgeTurns>0</GoldenAgeTurns> 
+			<FreePolicies>0</FreePolicies> 
+			<OneShotTourism>0</OneShotTourism> 
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers> 
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense> 
+			<PrereqResources>false</PrereqResources> 
+			<Mechanized>false</Mechanized> 
+			<Suicide>false</Suicide> 
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
+			<PrereqTech>TECH_METALLURGY</PrereqTech> 
+			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_ANTI_TANK_GUN</GoodyHutUpgradeUnitClass> 
+			<HurryCostModifier>0</HurryCostModifier> 
+			<AdvancedStartCost>30</AdvancedStartCost> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<AirInterceptRange>0</AirInterceptRange> 
+			<AirUnitCap>0</AirUnitCap> 
+			<NukeDamageLevel>-1</NukeDamageLevel> 
+			<WorkRate>0</WorkRate> 
+			<NumFreeTechs>0</NumFreeTechs> 
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount> 
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount> 
+			<RushBuilding>false</RushBuilding> 
+			<BaseHurry>0</BaseHurry> 
+			<HurryMultiplier>0</HurryMultiplier> 
+			<BaseGold>0</BaseGold> 
+			<NumGoldPerEra>0</NumGoldPerEra> 
+			<SpreadReligion>false</SpreadReligion> 
+			<RemoveHeresy>false</RemoveHeresy> 
+			<ReligionSpreads>0</ReligionSpreads> 
+			<ReligiousStrength>0</ReligiousStrength> 
+			<FoundReligion>false</FoundReligion> 
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion> 
+			<ProhibitsSpread>false</ProhibitsSpread> 
+			<CanBuyCityState>false</CanBuyCityState> 
+			<CombatLimit>100</CombatLimit> 
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain> 
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
+			<Trade>false</Trade> 
+			<NumExoticGoods>0</NumExoticGoods> 
+			<RangedCombatLimit>0</RangedCombatLimit> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<Conscription>0</Conscription> 
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost> 
+			<NoMaintenance>false</NoMaintenance> 
+			<Unhappiness>0</Unhappiness> 
+			<UnitArtInfo>ART_DEF_UNIT_PIKEMAN</UnitArtInfo> 
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation> 
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation> 
+			<LeaderExperience>0</LeaderExperience> 
+			<DontShowYields>false</DontShowYields> 
+			<ShowInPedia>true</ShowInPedia> 
+			<MoveRate>BIPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>JFD_BAVARIA_LUDWIG_II_ICON_ATLAS</IconAtlas> 
+			<UnitFlagAtlas>JFD_BAVARIA_LUDWIG_II_UNIT_FLAG_ATLAS</UnitFlagAtlas> 
 		</Row>
 	</Units> 
 
@@ -301132,7 +301983,7 @@
 			<MaxActiveReligions>2</MaxActiveReligions> 
 			<TerrainGrainChange>-1</TerrainGrainChange> 
 			<FeatureGrainChange>-1</FeatureGrainChange> 
-			<ResearchPercent>125</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -301160,7 +302011,7 @@
 			<MaxActiveReligions>3</MaxActiveReligions> 
 			<TerrainGrainChange>-1</TerrainGrainChange> 
 			<FeatureGrainChange>-1</FeatureGrainChange> 
-			<ResearchPercent>125</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -301188,7 +302039,7 @@
 			<MaxActiveReligions>4</MaxActiveReligions> 
 			<TerrainGrainChange>0</TerrainGrainChange> 
 			<FeatureGrainChange>0</FeatureGrainChange> 
-			<ResearchPercent>125</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -301216,7 +302067,7 @@
 			<MaxActiveReligions>5</MaxActiveReligions> 
 			<TerrainGrainChange>0</TerrainGrainChange> 
 			<FeatureGrainChange>0</FeatureGrainChange> 
-			<ResearchPercent>125</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -301244,7 +302095,7 @@
 			<MaxActiveReligions>6</MaxActiveReligions> 
 			<TerrainGrainChange>1</TerrainGrainChange> 
 			<FeatureGrainChange>1</FeatureGrainChange> 
-			<ResearchPercent>125</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>80</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>7.5</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -301272,7 +302123,7 @@
 			<MaxActiveReligions>7</MaxActiveReligions> 
 			<TerrainGrainChange>1</TerrainGrainChange> 
 			<FeatureGrainChange>1</FeatureGrainChange> 
-			<ResearchPercent>125</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>60</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>5</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
