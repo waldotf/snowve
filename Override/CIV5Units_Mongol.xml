@@ -4282,7 +4282,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AQUEDUCT_HELP"> 
 			<Text>
-				30% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
+				40% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AQUEDUCT_STRATEGY"> 
@@ -5873,7 +5873,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HEROIC_EPIC_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]All newly-trained non-air Units in this City receive the [COLOR_POSITIVE_TEXT]Morale[ENDCOLOR] Promotion, improving [ICON_STRENGTH] combat strength by 15%.[NEWLINE][NEWLINE]Must have built a Barracks in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]All newly-trained non-air Units in this City receive the [COLOR_POSITIVE_TEXT]Morale[ENDCOLOR] Promotion, improving [ICON_STRENGTH] combat strength by 10%.[NEWLINE][NEWLINE]Must have built a Barracks in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HEROIC_EPIC_PEDIA"> 
@@ -84054,11 +84054,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Display all yield icons.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_ABUNDANT"> 
-			<Text>
-				Abundant
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_AMOUNT_OF_TINY_ISLANDS"> 
 			<Text>
 				Amount of Tiny Islands
@@ -84534,11 +84529,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Rainfall
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_RANDOM"> 
-			<Text>
-				Random
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_RANGES"> 
 			<Text>
 				Ranges
@@ -84679,39 +84669,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Each civilization's landmass will be a solid blob.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_SPARSE"> 
-			<Text>
-				Sparse
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_SPOKE_WIDTH"> 
 			<Text>
 				Spoke Width
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_STANDARD"> 
-			<Text>
-				Standard
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_START_ANYWHERE"> 
-			<Text>
-				Start Anywhere
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_START_SEPERATED"> 
-			<Text>
-				Start Separated
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_START_TOGETHER"> 
-			<Text>
-				Start Together
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE"> 
-			<Text>
-				Strategic Balance
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_TEAM_PLACEMENT"> 
@@ -107267,7 +107227,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MORALE_HELP"> 
 			<Text>
-				+15% [ICON_STRENGTH] Combat Strength.
+				+10% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MOSASA"> 
@@ -126827,6 +126787,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Khan
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TABOR"> 
+			<Text>
+				Tabor
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TABOR_HELP"> 
+			<Text>
+				Unique Great General replacement for Bohemia. The Tabor grants the Logistics promotion to Ranged units it finishes the turn under for that turn only. The Tabor does not have the ability to construct citadels.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MONGOL_MERKITS"> 
 			<Text>
 				Merkits
@@ -133194,11 +133164,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_HILL_ATTACK_HELP">
 			<Text>+20% Combat Strength in Friendly Lands</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_URDNOT_SAETHWYR">
-			<Text>Red Dragon</Text>
+		<Replace Tag="TXT_KEY_PROMOTION_TABOR">
+			<Text>Tabor</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_URDNOT_SAETHWYR_HELP">
-			<Text>+15% Combat Strength on Hills</Text>
+		<Replace Tag="TXT_KEY_PROMOTION_TABOR_HELP">
+			<Text>Grants the Logistics promotion to ranged units ending their turn over the Tabor for 1 turn.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_US_WALES_ADJECTIVE">
 			<Text>Welsh</Text>
@@ -133780,7 +133750,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Bohemian Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_BOHEMIA_VACLAV_II_SHORT_DESC">
-			<Text>zzBohemia</Text>
+			<Text>Bohemia</Text>
 		</Row>
 		<!--TAL-->
 		<Replace Tag="TXT_KEY_JFD_TAL_BOHEMIA">
@@ -133982,18 +133952,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!--UNIQUE TRAIT-->
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II_SHORT">
-			<Text>Bohemian Glass</Text>
+			<Text>The Hussite Wars</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II">
-			<Text>May only purchase any items in cities with [ICON_GOLD] Gold.</Text>
+			<Text>Automatically expands to and constructs farms on farm resources within 2 tiles when a city is founded.</Text>
 		</Row>
 		<!--Alerts-->
 		<!--Dummies-->
 		<!--User Interface-->
-		<Update>
-			<Set Text="[NEWLINE][ICON_BULLET]{1_NumVotes} from Buildings and World Wonders."/>
-			<Where Tag="TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_WONDER_VOTES" />
-		</Update>
 		<!--UNIQUE 1-->
 		<Row Tag="TXT_KEY_UNIT_JFD_TABOR">
 			<Text>Tabor</Text>
@@ -134010,25 +133976,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<!--Promotions-->
 		<!--Dummies-->
 		<!--UNIQUE 2-->
-		<Row Tag="TXT_KEY_BUILDING_JFD_HRAD">
-			<Text>Hrad</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_JFD_HRAD_HELP">
-			<Text>+1 [ICON_GOLD] Gold on [ICON_RES_COW] [ICON_RES_SHEEP] [ICON_RES_STONE] and [ICON_RES_WHEAT]. Purchasing Tiles in this city is 25% cheaper if the city has at least one of these resources improved nearby.[NEWLINE][NEWLINE]City must have Walls.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_JFD_HRAD_STRATEGY">
-			<Text>The Hrad is the unique Bohemian replacement for the Castle. In addition to the defensive bonuses a Castle normally provides, the Hrad increases the [ICON_GOLD] Gold output of all sources of [ICON_RES_COW] [ICON_RES_SHEEP] [ICON_RES_STONE] and [ICON_RES_WHEAT] by +1. It also makes it cheaper for the city to purchase tiles with [ICON_GOLD] Gold so long as it has at least one of these resources improved nearby. Build Hrad in cities with these resources aplenty to claim dominance and wealth over the land.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_JFD_HRAD_TEXT">
-			<Text>Hrad is the Czech and Slovak word for Castle, which is often used to form the castle name - Prazsky hrad (Prague Castle) for instance. Bohemia is well known for its many castles. Among the most famous is the aforementioned Prague Castle; the largest castle in the world. Prague Castle has been home to Kings, Holy Roman Emperors and, underwhelmingly, Presidents. Presently, it is the official residence of the President of the Czech Republic. However, the castle is also home to the ancient Bohemian Crown Jewels, locked in secret, and held safe for the return of the Bohemian monarchy.</Text>
-		</Row>
-		<!--Dummies-->
-		<Row Tag="TXT_KEY_BUILDING_DUMMY_JFD_HRAD">
-			<Text>Dummy: Tabor</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_DUMMY_JFD_HRAD_HELP">
-			<Text>Purchasing Tiles in this city is 25% cheaper.</Text>
-		</Row>
 		<!--MOD-------------------------------------------------------------------------------------------------------------------------->
 		
 		<Row Tag="TXT_KEY_CIV_JFD_AFGHANISTAN_DURRANI_ADJECTIVE">
@@ -135210,7 +135157,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Bavarian Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_BAVARIA_LUDWIG_II_SHORT_DESC">
-			<Text>zzBavaria</Text>
+			<Text>Bavaria</Text>
 		</Row>
 		<!--TAL-->
 		<Replace Tag="TXT_KEY_JFD_TAL_BAVARIA">
@@ -135464,7 +135411,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The Swan King</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_BAVARIA_LUDWIG_II">
-			<Text>Triple the [ICON_CULTURE] Culture from World Wonders are added to the city during construction.</Text>
+			<Text>Receieve a [ICON_CULTURE] Culture boost equal to 25% of the production cost of a wonder upon its completion.</Text>
 		</Row>
 		<!--Dummies-->
 		<Row Tag="TXT_KEY_BUILDING_DUMMY_JFD_BAVARIA_LUDWIG_II">
@@ -135479,12 +135426,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_HARTSCHIER_HELP">
 			<Text>The Hartachier is the unique Lancer replacement for Bavaria. This unit does not operate like the standard Lancer. It is an unmounted anti-mounted unit like the Pikeman.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_JFD_HARTSCHIER_STRATEGY">
-			<Text>The Hartachier is the unique Lancer replacement for Bavaria. This unit does not operate like the standard Lancer. It is an unmounted anti-mounted unit like the Pikeman.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_JFD_HARTSCHIER_TEXT">
-			<Text>An elite palace guard troop, the Hartschiere served in the court of Bavaria since the Middle Ages till the end of the first World War. Their name was most probably derived from the Italian word for archer: arciere. Only soldiers of Immaculate conduct and prestige could be promoted to this exclusive band of soldiers, whose commander was appointed by the Monarch of Bavaria himself. The Hartschiere were lavishly outfitted with white supra vests and helmets fashioned from tin and brass with a lion on top. Armed with rapier-like swords and halberds, the role of the late Bavarian Hartschiere was mostly ceremonial and served no use on the war front. After the demise of the Empire of Germany, the Hartschiere were abolished in 1918.</Text>
 		</Row>
 		<!--Promotions-->
 		<!--UNIQUE 2-->
@@ -135668,6 +135609,28 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILD_THEOCRACY_HELP">
 			<Text>Unit will be consumed.[NEWLINE][NEWLINE]Will connect Strategic Resources on this tile to the trade network.</Text>
 		</Row>
+        
+		
+		<Row Tag="TXT_KEY_IMPROVEMENT_SCHLOSS">
+			<Text>Schloss</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_SCHLOSS">
+			<Text>Construct a Schloss</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_SCHLOSS_HELP">
+			<Text>+1 [ICON_PRODUCTION] Production for each adjacent mountain tile.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_SCHLOSS_TEXT">
+			<Text>The Schloss provides a large amount of [ICON_CULTURE] Culture at the expense of some [ICON_PRODUCTION] Production for the Bavarian Civilization. It gains that [ICON_PRODUCTION] Production back and potentially gains more when built adjacent to one or more mountains. +1 [ICON_PRODUCTION] Production at Chemistry</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_GLASS_WORKSHOP">
+			<Text>Crystal Forge</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_GLASS_WORKSHOP_HELP">
+			<Text>Spawns a [ICON_RES_GLASS] Glass resource, if available, on an unimproved tile within 2 tiles of the city.</Text>
+		</Row>
+
+
 
 
  
@@ -135677,7 +135640,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 	</Language_en_US>
 	
-	
+	<!---kend-->
 	
 	
 	
