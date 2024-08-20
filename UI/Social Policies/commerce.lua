@@ -21,10 +21,11 @@ end
 function NQMP_Horoscope_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
+	if (player:IsEverAlive()) then
 	if (policyID == GameInfo.Policies["POLICY_SILK"].ID) then
 		NQMP_UpdateGrandBazaar(playerID)
 	end
-
+    end
 end
 GameEvents.PlayerAdoptPolicy.Add(NQMP_Horoscope_OnPolicyAdopted)
 

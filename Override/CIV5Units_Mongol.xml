@@ -7007,7 +7007,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QARA_HELP"> 
 			<Text>
-				Hunnic replacement for the Stable. In addition to the regular effects of a stable, provides +4 [ICON_RES_HORSE] Horses and do not require improved pastures.
+				Hunnic replacement for the Stable. In addition to the regular effects of a stable, provides +2 [ICON_RES_HORSE] Horses and do not require improved pastures.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QARA_STRATEGY"> 
@@ -90124,7 +90124,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Skirmish Mod v5.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -99895,16 +99895,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Combat Bonus in Forest (20) / Jungle (35)
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_ARARAT"> 
-			<Text>
-				Ararat
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_ARARAT_HELP"> 
-			<Text>
-				+10% Defense Bonus in Hills
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_JURCHEN"> 
 			<Text>
 				Eight Banners
@@ -108788,6 +108778,227 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_WORKEDTILES"> 
 			<Text>
 				Worked Tiles
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
+			<Text>
+				Faith [ICON_PEACE] Per Turn
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
+			<Text>
+				Total Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
+			<Text>
+				Number of Born Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
+			<Text>
+				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
+			<Text>
+				Total Number of Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
+			<Text>
+				Number of Born Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
+			<Text>
+				Number of Bought Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
+			<Text>
+				Total Number of Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
+			<Text>
+				Number of Born Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
+			<Text>
+				Number of Bought Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
+			<Text>
+				Total Number of Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
+			<Text>
+				Number of Born Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
+			<Text>
+				Number of Bought Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
+			<Text>
+				Total Number of Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
+			<Text>
+				Number of Born Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
+			<Text>
+				Number of Bought Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
+			<Text>
+				Total Number of Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
+			<Text>
+				Number of Born Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
+			<Text>
+				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
+			<Text>
+				Total Number of Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
+			<Text>
+				Number of Born Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
+			<Text>
+				Number of Bought Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
+			<Text>
+				Total Number of Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
+			<Text>
+				Number of Born Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
+			<Text>
+				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
+			<Text>
+				Total Number of Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
+			<Text>
+				Number of Bought Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
+			<Text>
+				Total Number of Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
+			<Text>
+				Number of Trained Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
+			<Text>
+				Number of Lost Units
+			</Text>
+		</Replace>	
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
+			<Text>
+				Number of Killed Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
+			<Text>
+				Number of Built Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
+			<Text>
+				Damage Dealt to Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
+			<Text>
+				Damage Dealt to Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
+			<Text>
+				Damage Taken By Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
+			<Text>
+				Damage Taken By Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
+			<Text>
+				Number of Chops
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
+			<Text>
+				Lost Hammers From Lost Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
+			<Text>
+				Number of Times Opened Demographics
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
+			<Text>
+				Number of Revealed Tiles
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
+			<Text>
+				Turns of Cities Stagnated
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
+			<Text>
+				Damage Healed
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS"> 
+			<Text>
+				Gold [ICON_GOLD] Spent on Buys
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
+			<Text>
+				Gold [ICON_GOLD] Spent on Upgrades
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -122886,7 +123097,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ARARAT"> 
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mountains. +10% Defense Bonus in Hills.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ARARAT_SHORT"> 
@@ -123051,7 +123262,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION"> 
 			<Text>
-				2 additional [ICON_CITIZEN] Population when the [ICON_CAPITAL] Capital is founded. Receive a Free Monument in the [ICON_CAPITAL] Capital.
+				+2 [ICON_CULTURE] Culture in each city after researching Drama and Poetry.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION_SHORT"> 
@@ -123366,7 +123577,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS"> 
 			<Text>
-				Earn [ICON_GREAT_SCIENTIST] Great Scientists 30% faster. Receive an free [ICON_GREAT_ENGINEER] Great Engineer at Philosophy.
+				Earn [ICON_GREAT_SCIENTIST] Great Scientists 30% faster. Receive a free [ICON_GREAT_SCIENTIST] Great Scientist at Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS_SHORT"> 
@@ -123701,7 +123912,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SIEGE"> 
 			<Text>
-				[ICON_CAPITAL] Capital produce a free copy of [ICON_RES_PEPPER] Pepper. Siege units receive Mobility and Ranged units receive +15% [ICON_STRENGTH] bonus against Cities.
+				Siege units receive Mobility and Ranged units receive +25% [ICON_STRENGTH] bonus against Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SIEGE_SHORT"> 
@@ -126972,7 +127183,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PHALANXX_HELP"> 
 			<Text>
-				The Phalanx has a +50% combat bonus vs Mounted Units and a 50% bonus to flanking.
+				The Phalanx has a +50% combat bonus (instead of 25%) vs Mounted Units and a 50% bonus to flanking.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PIKEMAN"> 
@@ -130923,7 +131134,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_WARRIOR">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Barracks.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [ICON_PEACE] Faith from Barracks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WARRIOR_SHORT">
@@ -131269,7 +131480,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_CRAFTS">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from cities with at least 1 [ICON_CITIZEN] Population
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_CRAFTS_SHORT">
@@ -131279,7 +131490,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_SILK] Silk, [ICON_RES_DYES] Dyes, [ICON_RES_PERFUME] Perfume, [ICON_RES_RUBBER] Rubber, and  [ICON_RES_TOBACCO] Tobacco
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [ICON_PEACE] Faith, and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_SILK] Silk, [ICON_RES_DYE] Dyes, [ICON_RES_PERFUME] Perfume, [ICON_RES_RUBBER] Rubber, and  [ICON_RES_TOBACCO] Tobacco
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT">
@@ -131289,7 +131500,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_FESTIVALS">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Sugar, Wine and Spices
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [ICON_PEACE] Faith, and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Sugar, Wine and Spices
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_FESTIVALS_SHORT">
@@ -131585,7 +131796,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KABALLAH">
 			<Text>
-				+6 [ICON_CULTURE] Culture in cities as long as they have 7 [ICON_CITIZEN] Population.
+				+3 [ICON_CULTURE] Culture in each city. Additional +1 [ICON_CULTURE] Culture for each 3 [ICON_CITIZEN] Population in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KABALLAH_SHORT">
@@ -131635,7 +131846,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LOVE">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness in cities with 4 or more [ICON_CITIZEN] Population
+				+1 [ICON_HAPPINESS_1] Happiness in cities with 5 or more [ICON_CITIZEN] Population
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LOVE_SHORT">
@@ -131671,26 +131882,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE_SHORT">
 			<Text>
 				Obeisance
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_MESSIAH">
-			<Text>
-				Prophets 25% stronger and earned with 25% less [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_MESSIAH_SHORT">
-			<Text>
-				Messiah
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_MISSIONARY_ZEAL">
-			<Text>
-				Missionary conversion strength +25%
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_MISSIONARY_ZEAL_SHORT">
-			<Text>
-				Missionary Zeal
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS">
@@ -131888,56 +132079,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Religious Community
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_FERVOR">
-			<Text>
-				Use [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Industrial Era (and later) land units.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_FERVOR_SHORT">
-			<Text>
-				Religious Fervor
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_SETTLEMENTS">
-			<Text>
-				+15% faster border growth
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_SETTLEMENTS_SHORT">
-			<Text>
-				Religious Settlements
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_TEXTS">
-			<Text>
-				Religion spreads 25% faster (50% with Printing Press)
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_TEXTS_SHORT">
-			<Text>
-				Religious Texts
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_UNITY">
-			<Text>
-				Religion spreads to friendly city-states at double rate
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_UNITY_SHORT">
-			<Text>
-				Religious Unity
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
-			<Text>
-				Gain 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] each time a Great Person is expended
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY_SHORT">
-			<Text>
-				Reliquary
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET">
 			<Text>
 				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from cities and +20% border expansion rate
@@ -132090,8 +132231,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Cocoa, Oliveselseif resource_ID == self.coconut_ID then
-		primary, secondary, tertiary, = 8, 6, 15; and Citrus.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_COCOA] Cocoa, Olives and [ICON_RES_CITRUS] Citrus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD_SHORT">
@@ -132131,7 +132271,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS">
 			<Text>
-				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Gems, Amber, Jade and Lapis.
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PEACE] Faith from Gems, Amber, Jade and Lapis.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT">
@@ -132226,7 +132366,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Barracks
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_GOLD] Gold from Barracks
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR_SHORT">
@@ -132334,16 +132474,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Yeshivas
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>
-				+3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold from buildings unlocked by religious beliefs.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
-			<Text>
-				Sacred Sites
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT">
 			<Text>
 				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and 1% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] per Follower of this religion up to a maximum of 15% in cities following this religion. +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the Palace.
@@ -132363,16 +132493,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_SALATK_SHORT">
 			<Text>
 				Salat
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_WARRIOR">
-			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Barracks.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_WARRIOR_SHORT">
-			<Text>
-				Warriors from Birth
 			</Text>
 		</Replace>
 		
@@ -132500,7 +132620,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Republic of Turkey</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_TURKEY_SHORT_DESC">
-			<Text>zzTurkey</Text>
+			<Text>Turkey</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_TURKEY_ADJECTIVE">
 			<Text>Turkish</Text>
@@ -132512,7 +132632,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Westernization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
-			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
+			<Text>Amphitheaters and Opera Houses built 50% faster. These buildings provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production. [ICON_GREAT_WORK] Great Works provide +12 [ICON_PRODUCTION] Production.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
 			<Text>Ataturk</Text>
@@ -132558,7 +132678,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Irish Pub</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_IRISH_PUB_HELP">
-			<Text>Unique Irish Zoo replacement. Does not require any maintenance and provides +3 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from [ICON_RES_TEA] Tea, [ICON_RES_WINE] Wine, [ICON_RES_COFFEE] Coffee and [ICON_RES_TOBACCO] Tobacco</Text>
+			<Text>Unique Irish Zoo replacement. Does not require any maintenance and provides +3 [ICON_FOOD] Food. The Irish Pub is available earlier and is significantly cheaper to construct than the Zoo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_IRISH_RIFLEMAN">
 			<Text>Fenian</Text>
@@ -132705,7 +132825,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Irish Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILIZATION_US_IRELAND_SHORT">
-			<Text>zzIreland</Text>
+			<Text>Ireland</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILIZATION_US_IRELAND_ADJECTIVE">
 			<Text>Irish</Text>
@@ -133661,11 +133781,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 		<Row Tag="TXT_KEY_TRAIT_ARBOR">
 			<Text>
-				All newly founded cities spawn with a [ICON_RES_HORSE] Horse tile under the city tile.
+				Automatically expands to and constructs Homesteads on farm resources within 2 tiles when a city is founded.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_ARBOR_SHORT">
-			<Text>Unending Livestock</Text>
+			<Text>The Homestead Act.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_NEBRASKA_0">
@@ -133952,7 +134072,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!--UNIQUE TRAIT-->
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II_SHORT">
-			<Text>The Hussite Wars</Text>
+			<Text>The City of a Hundred Spires</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II">
 			<Text>Automatically expands to and constructs farms on farm resources within 2 tiles when a city is founded.</Text>
@@ -134267,7 +134387,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawaiian Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_HAWAII_SHORT_DESC">
-			<Text>zzHawai'i</Text>
+			<Text>Hawai'i</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_JFD_HAWAII_HEADING_1">
 			<Text>History</Text>
@@ -134878,7 +134998,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Polish-Lithuanian Commonwealth</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_POLAND_LITHUANIA_SHORT_DESC">
-			<Text>zzThe Commonwealth</Text>
+			<Text>The Commonwealth</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_JFD_POLAND_LITHUANIA_HEADING_1">
 			<Text>History</Text>
@@ -135043,11 +135163,11 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Noble Republic</Text>
 		</Row>
 		<!--ESTATE-->
-		<Row Tag="TXT_KEY_CIV5_JFD_ESTATE_TEXT">
-			<Text>An Estate is a type of rural residence, often big, expensive and lavishly decorated. As a seat of the local noble, an estate was a measure of his, or hers, personal wealth and social standing. In Poland-Lithuania, estates followed Western architectural trends, and were often small masterpieces of Renaissance, Mannerist and Baroque art. The further east - where lands were more sparsely populated - the bigger the estates were, and rivalled royal palaces in size and wealth. An estate would often also encompass large swathes of arable land, meadows and pastures. Produce and livestock from those lands was the primary source of income for the estate. The richest magnates often employed private armies to secure their possessions against Cossack and Tartar raids - or even against royal forces, if a noble was at odds with the king. [NEWLINE][NEWLINE]After World War I, noble titles in the Republic of Poland were abolished and by the end of World War II a large portion of the old nobility fled the country. A new communist government redistributed the remaining estates, but many of them fell into disrepair. In recent years, numerous old residences across the country were renovated and turned into museums, open to general public.</Text>
-		</Row>
 		<Row Tag="TXT_KEY_BUILDING_JFD_ESTATE">
 			<Text>Estate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_JFD_ESTATE_TEXT">
+			<Text>An Estate is a type of rural residence, often big, expensive and lavishly decorated. As a seat of the local noble, an estate was a measure of his, or hers, personal wealth and social standing. In Poland-Lithuania, estates followed Western architectural trends, and were often small masterpieces of Renaissance, Mannerist and Baroque art. The further east - where lands were more sparsely populated - the bigger the estates were, and rivalled royal palaces in size and wealth. An estate would often also encompass large swathes of arable land, meadows and pastures. Produce and livestock from those lands was the primary source of income for the estate. The richest magnates often employed private armies to secure their possessions against Cossack and Tartar raids - or even against royal forces, if a noble was at odds with the king. [NEWLINE][NEWLINE]After World War I, noble titles in the Republic of Poland were abolished and by the end of World War II a large portion of the old nobility fled the country. A new communist government redistributed the remaining estates, but many of them fell into disrepair. In recent years, numerous old residences across the country were renovated and turned into museums, open to general public.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_JFD_ESTATE_HELP">
 			<Text>Each source of [ICON_RES_HORSE] Horses [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produce +1 [ICON_GOLD] Gold. +1 [ICON_HAPPINESS_1] Local Happiness for each different type of these resources improved and worked by the city.[NEWLINE][NEWLINE]City must have a Market.</Text>
@@ -135085,9 +135205,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_JFD_VOIVODE_GROWTH_HELP">
 			<Text>Station this unit in an occupied city to increase the amount of [ICON_FOOD] Food stored after a new [ICON_CITIZEN] Citizen is born.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_JFD_VOIVODE_CITY_VIEW_HELP">
-			<Text>+20% [ICON_FOOD] Food is stored after a new [ICON_CITIZEN] Citizen is born from the Voivode stationed here.</Text>
 		</Row>
 		<!--Unique Names-->
 		<Row Tag="TXT_KEY_GREAT_PERSON_JFD_VOIVODE_01">
@@ -135506,7 +135623,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Knock Knock</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FAITHSITES">
-			<Text>+1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith from all buildings purchased with faith.</Text>
+			<Text>+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_FAITHSITES_SHORT">
 			<Text>Faith Sites</Text>
@@ -135628,6 +135745,71 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_GLASS_WORKSHOP_HELP">
 			<Text>Spawns a [ICON_RES_GLASS] Glass resource, if available, on an unimproved tile within 2 tiles of the city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_HAWAIIAN_KOA">
+			<Text>Koa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_HAWAIIAN_KOA_HELP">
+			<Text>Stronger Longswordsmen replacement. Does not require [ICON_RES_IRON] Iron. Begins with the Amphibious promotion. Only the Polynesians may build it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_HAWAIIAN_KOA_STRATEGY">
+			<Text>The Koa is a Hawaiian Unique Unit with an emphasis on amphibious warfare. In addition to this, it does not require Iron, unlike the Longswordsmen which it replaces.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MC_HAWAIIAN_KOA_PEDIA">
+			<Text>Taking their name from the tree from which they crafted their diverse weaponry, the koa were feared above all other warriors in Hawaii. Their rigorous training, undertaken secretly in the night, honed their skills against enemy formations. Each sought mastery of Kapu Ku'ialua, often known simply as lua. Hawaii's indigenous martial art, lua focuses on joint locks, pressure points, and bone-shattering techniques, with an emphasis on strategy to compliment its role in oceanic warfare. Armed with this style, the koa fought with spears, staffs, slings, daggers, and hoe leiomano--an iconic shark-toothed weapon. In order to preserve the traditions of the koa, Kamehameha formed the pa ku'ialua--schools where young men continued to be trained in lua for decades after. </Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
+			<Text>Reveal Wonders</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP">
+			<Text>With this option enabled, wonders on your side of the map are revealed turn 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES">
+			<Text>Reveal Sides</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP">
+			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
+		</Row>
+	    <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building; +3 of each of those yields for each city with two.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAWAII">
+			<Text>[COLOR_POSITIVE_TEXT]'Imiloa[ENDCOLOR]</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BUILDING_HAWAII_HELP">
+			<Text>Spawns a Settler. May only be constructed once per city and only one may be constructed at a time. Costs significantly less production, may be constructed at 1 [ICON_CITIZEN] Population, and does not pause growth. Receives the +50% [ICON_PRODUCTION] Production boost with Collective Rule.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HILO">
+			<Text>The Ever Giving Island of Hilo.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_TURKISH_GWI">
+			<Text>Mehmetçik Corps.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_TURKISH_GWI_HELP">
+			<Text>This Unit replaces the Musketman. It is weaker, but receives +1 [ICON_MOVES] Movement and a major combat bonus when near a [ICON_GREAT_GENERAL] Great General and when Attacking. May Upgrade for Free.</Text>
+		</Row>
+        <Row Tag="TXT_KEY_PROMOTION_UNIT_TURKISH_GWI">
+			<Text>Empowered (+25% Strength)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_FREE_UPGRADE">
+			<Text>No Gold Cost for Upgrading</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_FREE_UPGRADE_HELP">
+			<Text>Units with this promotion may upgrade for free</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_RANGED_DEBUFF">
+			<Text>Anti-Cover</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_RANGED_DEBUFF_HELP">
+			<Text>-20% [ICON_STRENGTH] Combat Strength against Ranged attacks</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BUILDING_TURKEY_CARAVANSARY">
+			<Text>Altin Yolu Kervansarayi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TURKEY_CARAVANSARY_HELP">
+			<Text>+10% [ICON_GREAT_PEOPLE] Great Person generation for each Caravan departing this city.</Text>
 		</Row>
 
 

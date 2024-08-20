@@ -6,7 +6,7 @@
 function NQMP_Aesthetics_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
-
+    if (player:IsEverAlive()) then
 	-- Aesthetics Finisher
 	if	(policyID == GameInfo.Policies["POLICY_FINE_ARTS"].ID and player:HasPolicy(GameInfo.Policies["POLICY_FLOURISHING_OF_ARTS"].ID)) or
 		(policyID == GameInfo.Policies["POLICY_FLOURISHING_OF_ARTS"].ID and player:HasPolicy(GameInfo.Policies["POLICY_FINE_ARTS"].ID)) then
@@ -16,6 +16,6 @@ function NQMP_Aesthetics_OnPolicyAdopted(playerID, policyID)
 		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GRAND_MONUMENT"], 1);
 
 	end
-
+    end
 end
 GameEvents.PlayerAdoptPolicy.Add(NQMP_Aesthetics_OnPolicyAdopted);
