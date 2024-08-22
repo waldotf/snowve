@@ -123242,7 +123242,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS"> 
 			<Text>
-				Luxury Resources provide +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].
+				Stoneworks, Workshops, Windmills, Factories, and Forges may be constructed in any city regardless of that building's requirements. These buildings grant a burst of [ICON_CULTURE] Culture when completed equal to half of their [ICON_PRODUCTION] Production cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT"> 
@@ -131123,7 +131123,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [ICON_GOLD] Gold, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 6 [ICON_CITIZEN] Population.
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [ICON_GOLD] Gold, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 5 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -131275,7 +131275,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion
+				+2 [ICON_GOLD] Gold from the Palace. +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT">
@@ -131291,26 +131291,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT">
 			<Text>
 				City Of God
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CLERICAL_MARRIAGE">
-			<Text>
-				+3 [ICON_HAPPINESS_1] Happiness from Shrines and Temples
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CLERICAL_MARRIAGE_SHORT">
-			<Text>
-				Clerical Marriage
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_COQUIHANI">
-			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Quarries, +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] of Wonders, and may build Workshops with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_COYOTE">
-			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Plantations, and may build Libraries with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CULT">
@@ -131385,7 +131365,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ">
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Great Person tile improvements
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_FOOD] Food, and +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Great Person tile improvements
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ_SHORT">
@@ -131395,7 +131375,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National, Natural, and World Wonders
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National, Natural, and World Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_SHORT">
@@ -131403,24 +131383,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Divine Inspiration
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_EARTHS_BOUNTY">
-			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from each Iron, Gems, Gold, Silver, Copper, and Salt resource
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_FAITH_HEALERS">
-			<Text>
-				+30 HP healed per turn if adjacent to a friendly city
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_FAITH_HEALERS_SHORT">
-			<Text>
-				Faith Healers
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines, +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Temples.
+				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and Temples.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT">
@@ -131440,7 +131405,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_IDOLS">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Gold, Silver and Copper.
+				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [ICON_PEACE] Faith from Gold, Silver and Copper.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_IDOLS_SHORT">
@@ -131450,7 +131415,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Camps
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Camps
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT">
@@ -131540,7 +131505,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG">
 			<Text>
-				Use 70 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdawaras (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
+				Use 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdawaras (+1 [ICON_FOOD] Food and [ICON_CULTURE] Culture. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG_SHORT">
@@ -131555,7 +131520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_FOOD] Food in cities working any Specialist
+				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold in cities working any Specialist
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
@@ -131836,7 +131801,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets and Amphitheaters.
+				+1 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold from Amphitheaters. +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold from Opera Houses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA_SHORT">
@@ -131876,7 +131841,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE">
 			<Text>
-				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Colosseums, Zoos and Circuses. +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_HAPPINESS_1] Happiness from the Circus Maximus.
+				+2 [ICON_FOOD] Food from Colosseums. +2 [ICON_PRODUCTION] Production from Circuses. +3 [ICON_CULTURE] Culture from Zoos. +4 [ICON_CULTURE] Culture, and +3 [ICON_HAPPINESS_1] Happiness from the Circus Maximus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE_SHORT">
@@ -131919,16 +131884,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				One with Nature
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY">
-			<Text>
-				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_HORSE] Horses and [ICON_RES_COW] Cow
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY_SHORT">
-			<Text>
-				God of the Open Sky
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWAMP">
 			<Text>
 				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Marshes, Oases and Floodplains. +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Marshes
@@ -131956,7 +131911,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PAGODAS">
 			<Text>
-				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] stored after growth)
+				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] stored after growth)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PAGODAS_SHORT">
@@ -132016,7 +131971,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Walls and +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness from Walls. +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
@@ -132109,44 +132064,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Ritual Sacrifice
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_ANIMALS">
-			<Text>
-				Placeholder
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_ANIMALS_SHORT">
 			<Text>
 				Sacred Animals
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH">
-			<Text>
-				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Jungles and Forests
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS">
-			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Jungle tiles
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_SHORT">
-			<Text>
-				Sacred Path
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_SITES">
-			<Text>
-				All buildings purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] provide 2 [ICON_TOURISM] Tourism each.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_SITES_SHORT">
-			<Text>
-				Sacred Sites
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SACRED_WATERS">
-			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness from cities on rivers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_WATERS_NWS">
@@ -132191,7 +132111,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Lumbermills
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +1 [ICON_CULTURE] Culture from Lumbermills. +1 [ICON_GOLD] Gold from [ICON_RES_HARDWOOD] Hardwood.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES_SHORT">
@@ -132201,7 +132121,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Plantations
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Plantations
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRITUALS_SHORT">
@@ -132251,7 +132171,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets and Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, and +3 [ICON_HAPPINESS] Happiness from the East India Company.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets and Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, and +3 [ICON_HAPPINESS_1] Happiness from the East India Company.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN_SHORT">
@@ -132326,7 +132246,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
 			<Text>
-				+6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Holy Sites, Prophets are generated 30% faster
+				+6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Holy Sites, Prophets are generated 30% faster
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS_SHORT">
@@ -132376,7 +132296,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANALECT">
 			<Text>
-				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Libraries
+				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_GOLD] Gold from Libraries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANALECT_SHORT">
@@ -132386,7 +132306,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC">
 			<Text>
-				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_FOOD] Food, and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Brewery, Censer, Gemcutter, Grocer, Mint, Stonework, and Textile Mill
+				+2 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production, and +1 [ICON_FOOD] Food from Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
@@ -132416,7 +132336,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Forges
+				+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production from Caravansaries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE_SHORT">
@@ -132466,7 +132386,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Yeshivas (+1 [ICON_HAPPINESS_1] Happiness, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR])
+				Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Yeshivas (+5 [ICON_PRODUCTION] Production)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -134072,10 +133992,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!--UNIQUE TRAIT-->
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II_SHORT">
-			<Text>The City of a Hundred Spires</Text>
+			<Text>The Hussite Wars</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II">
-			<Text>Automatically expands to and constructs farms on farm resources within 2 tiles when a city is founded.</Text>
+			<Text>Researching technologies that unlock a unit grants one of the unlocked unit in the [ICON_CAPITAL] Capital. Cities gain +5% [ICON_PRODUCTION] Production towards military units per [ICON_CITIZEN] Specialist being worked by that city.</Text>
 		</Row>
 		<!--Alerts-->
 		<!--Dummies-->
@@ -135587,7 +135507,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Ancestor Worship</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_ANCESTOR">
-			<Text>+2 [ICON_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Monuments. +1 [ICON_PRODUCTION] Production from Shrines.</Text>
+			<Text>+2 [ICON_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Monuments. +1 [ICON_CULTURE] Culture from Shrines.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STONED">
 			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Quarries. </Text>
@@ -135595,11 +135515,11 @@ The ship has weather'd every rack; the prize we sought is won."
         <Row Tag="TXT_KEY_BELIEF_STONED_SHORT">
 			<Text>Stone Circles</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_GOD_EFFICIENCY">
-			<Text>+1 [ICON_PEACE] Faith from Mines. +1 [ICON_PEACE] Faith from [ICON_RES_IRON] Iron and [ICON_RES_SALT] Salt.</Text>
+		<Row Tag="TXT_KEY_BELIEF_EFFICIENCY">
+			<Text>+2 [ICON_PEACE] Faith from improved Mining Resources</Text>
 		</Row>
-        <Row Tag="TXT_KEY_BELIEF_GOD_EFFICIENCY_SHORT">
-			<Text>God of Efficiency</Text>
+		<Row Tag="TXT_KEY_BELIEF_EFFICIENCY_SHORT">
+			<Text>Earth Mother</Text>
 		</Row>
       
 	    <Row Tag="TXT_KEY_BELIEF_STRATEGICS_SHORT">
@@ -135641,7 +135561,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jinja</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA">
-			<Text>Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Jinjas (+1 [ICON_PRODUCTION] Production, +15 XP to units trained in this city. +5% [ICON_PRODUCTION] Production towards military units)</Text>
+			<Text>Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Jinjas (+1 [ICON_PRODUCTION] Production, +15 XP to units trained in this city. +5% [ICON_PRODUCTION] Production towards military units)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
 			<Text>Jinjas</Text>
@@ -135662,13 +135582,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hof</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOFS">
-			<Text>Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Hofs (+5 [ICON_PRODUCTION] Production)</Text>
+			<Text>Use 80 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_HOFS_SHORT">
 			<Text>Hofs</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KIVAS">
-			<Text>Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Kivas (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 80 [ICON_PEACE] Faith to purchase Kivas (+3 [ICON_FOOD] Food, +3 [ICON_CULTURE] Culture)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_KIVAS_SHORT">
 			<Text>Kivas</Text>
@@ -135773,7 +135693,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
 		</Row>
 	    <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building; +3 of each of those yields for each city with two.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building; +2 of each of those yields for each city with two.</Text>
+		</Row>
+		 <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
+			<Text>Sacred Sites</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAWAII">
 			<Text>[COLOR_POSITIVE_TEXT]'Imiloa[ENDCOLOR]</Text>
@@ -135811,8 +135734,60 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_TURKEY_CARAVANSARY_HELP">
 			<Text>+10% [ICON_GREAT_PEOPLE] Great Person generation for each Caravan departing this city.</Text>
 		</Row>
-
-
+		<Row Tag="TXT_KEY_BELIEF_COUNCIL">
+			<Text>+1 [ICON_CULTURE] Culture from Pastures</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_COUNCIL_SHORT">
+			<Text>Council of Shephards</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_DOOMSDAY_SHORT">
+			<Text>Doomsday Preperation</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_DOOMSDAY">
+			<Text>+2 [ICON_PEACE] Faith, +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1 [ICON_FOOD] Food from Barracks. +1 [ICON_HAPPINESS_1] Happiness and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Armories</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BELIEF_CHURCH_SHORT">
+			<Text>Churches</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CHURCH">
+			<Text>Church</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BELIEF_CHURCH">
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
+			<Text>Stupas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_STUPA">
+			<Text>Stupa</Text>
+		</Row>
+        <Row Tag="TXT_KEY_BELIEF_STUPA">
+			<Text>Use 100 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
+			<Text>Creative Disciples</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production from Forges</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SCHOLARS_SHORT">
+			<Text>Scholars in Residence</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SCHOLARS">
+			<Text>+3 [ICON_RESEARCH] Science in cities with at least 3 [ICON_CITIZEN] Population</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_FLOOD_SHORT">
+			<Text>Flood of Flesh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_FLOOD">
+			<Text>+2 [ICON_PRODUCTION] Production from Barracks. +5 [ICON_PRODUCTION] Production from Citadels. +4 [ICON_CULTURE] Culture and +4 [ICON_HAPPINESS_1] Happiness from the Heroic Epic.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_JAEGER">
+			<Text>Jaeger</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_JAEGER">
+			<Text>Begins with Scouting 1 and Survivalism 1. May be upgraded with Recon promotions.</Text>
+		</Row>
 
 
  
