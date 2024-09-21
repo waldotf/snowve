@@ -40632,7 +40632,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_TAMGIAO</BuildingType>
+			<BuildingType>BUILDING_VOKHI</BuildingType>
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
@@ -40799,12 +40799,6 @@ Fruitstrike
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>0</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VOKHI</BuildingType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TAMGIAO</BuildingType>
@@ -278243,11 +278237,11 @@ Fruitstrike
 			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType>
+			<UnitType>UNIT_CAROL</UnitType>
 			<PromotionType>PROMOTION_DRILL_1</PromotionType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType>
+			<UnitType>UNIT_CAROL</UnitType>
 			<PromotionType>PROMOTION_CHARGE</PromotionType>
 		</Row>
 		<Row>
@@ -279211,10 +279205,6 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_SWITZ</UnitType>
 			<PromotionType>PROMOTION_MEDIC_II</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CAROL</UnitType>
-			<PromotionType>PROMOTION_MARCH</PromotionType>
 		</Row>
 		<!--
 		<Row> 
