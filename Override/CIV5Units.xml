@@ -49323,7 +49323,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_SERAI</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>33</Yield>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TONGA_TRAIT</BuildingType>
@@ -49467,7 +49467,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
@@ -49482,7 +49482,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType>
@@ -49507,7 +49507,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ULUG</BuildingType>
@@ -308712,7 +308712,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_VOLK</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>33</Yield>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STEAM</BuildingType>
