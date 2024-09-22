@@ -149475,7 +149475,7 @@ Fruitstrike
 			<Type>GAMEOPTION_REVEAL_SIDES</Type>
 			<Description>TXT_KEY_GAME_OPTION_REVEAL_SIDES</Description>
 			<Help>TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
