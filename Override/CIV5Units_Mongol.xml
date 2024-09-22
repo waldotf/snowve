@@ -13114,7 +13114,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Monuments
+				+2 [ICON_PEACE] Faith from Monuments, +1 culture from shrines.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP_SHORT"> 
@@ -142358,7 +142358,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters and Opera Houses.</Text>
+			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters and Opera Houses. +2 [ICON_HAPPINESS_1] Happiness from Opera Houses</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
@@ -142386,7 +142386,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Shrines and Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Shrines. +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
