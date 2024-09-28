@@ -46681,11 +46681,6 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_SONGHAI</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
 	</Building_TechEnhancedYieldChanges>
 
 	<Table name="Building_LocalSpecialistExtraYield">
@@ -47682,16 +47677,6 @@ Fruitstrike
 			<BuildingType>BUILDING_MC_TONGAN_MALAE</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HAMAM</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_HAMAM</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_IRISH_PUB</BuildingType>
@@ -49128,11 +49113,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CHINA</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SONGHAI</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -92795,23 +92775,6 @@ Fruitstrike
 			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
 			<PortraitIndex>11</PortraitIndex>
 			<River>true</River>
-		</Row>
-		<Row>
-			<Type>BUILDING_SONGHAI</Type>
-			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
-			<Cost>-1</Cost>
-			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
-			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
-			<ArtDefineTag>THEATRE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<HurryCostModifier>10</HurryCostModifier>
-			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
-			<PortraitIndex>11</PortraitIndex>
-			<River>true</River>
-			<EnhancedYieldTech>TECH_THEOLOGY</EnhancedYieldTech>
-			<GreatWorkCount>-1</GreatWorkCount>
 		</Row>
 		<Row>
 			<Type>BUILDING_HAMMAM</Type>
@@ -257775,8 +257738,6 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
-			<FreeBuilding>BUILDING_SONGHAI</FreeBuilding>
-			<FreeBuildingOnConquest>BUILDING_SONGHAI</FreeBuildingOnConquest>
 		</Row>
 		<Row>
 			<ID>22</ID>

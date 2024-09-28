@@ -3146,28 +3146,7 @@ if bIsActive then
 	GameEvents.RebaseTo.Add(OnUnitRebased)
 end
 
--- songhai food yield at theo
-local iCiv = GameInfoTypes["CIVILIZATION_SONGHAI"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-if bIsActive then
-	GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-		for playerID, player in pairs(Players) do
-			local player = Players[playerID];
-			if player:GetCivilizationType() == iCiv then
-				if player:GetTeam() == iTeam then 
-					if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
-						for city in player:Cities() do
-							if city:IsHasBuilding(GameInfoTypes["BUILDING_SONGHAI"]) then 
-								iNumToSet = city:GetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_FOOD"]) + 1
-								city:SetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_FOOD"], iNumToSet)
-							end
-						end
-					end
-				end
-			end
-		end
-	end);
-end
+
 -- map reveal options 
 -- Author: Ashwin
 -- Date: 2/7/24
