@@ -13114,7 +13114,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Monuments, +1 culture from shrines.
+				+2 [ICON_PEACE] Faith from Monuments, +1 [ICON_CULTURE] Culture from shrines.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP_SHORT"> 
