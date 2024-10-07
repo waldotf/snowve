@@ -27503,13 +27503,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
-			<Happiness>1</Happiness>
+			<Happiness>2</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
@@ -309003,6 +308998,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CORALSHOP</BuildingType>
+			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOKHI</BuildingType>
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
