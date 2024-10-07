@@ -66259,7 +66259,7 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>142</ID>
 			<Type>BUILDING_TOURIST_CENTER</Type>
 			<Description>TXT_KEY_BUILDING_TOURIST_CENTER</Description>
@@ -66394,7 +66394,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>143</ID>
 			<Type>BUILDING_IKANDA</Type>
@@ -117570,26 +117570,26 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_IRONCLAD</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_SUBMARINE</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_NUCLEAR_SUBMARINE</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_MISSILE_CRUISER</UnitClassType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
@@ -117630,10 +117630,10 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_NUCLEAR_MISSILE</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_CARGO_SHIP</UnitClassType>
@@ -118236,11 +118236,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType>
 			<UnitType>UNIT_GUERRILLERO</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MC_OMAN</CivilizationType>
 			<UnitClassType>UNITCLASS_DROMON</UnitClassType>
 			<UnitType>UNIT_MC_OMANI_BAGHLAH</UnitType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_UAE</CivilizationType>
 			<UnitClassType>UNITCLASS_PRIVATEER</UnitClassType>
@@ -250806,7 +250806,7 @@ Fruitstrike
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
 			<GridX>12</GridX>
-			<GridY>4</GridY>
+			<GridY>3</GridY>
 			<Quote>TXT_KEY_TECH_ELECTRONICS_QUOTE</Quote>
 			<PortraitIndex>60</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -251365,7 +251365,7 @@ Fruitstrike
 			<AudioIntroHeader>AS2D_HEADING_TECH_COMPUTERS</AudioIntroHeader>
 			<PolicyDiscountPercent>10</PolicyDiscountPercent>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>68</ID>
 			<Type>TECH_TELECOM</Type>
 			<Description>TXT_KEY_TECH_TELECOM_TITLE</Description>
@@ -251419,7 +251419,7 @@ Fruitstrike
 			<AudioIntro>AS2D_TECH_TELECOM</AudioIntro>
 			<AudioIntroHeader>AS2D_HEADING_TECH_TELECOM</AudioIntroHeader>
 			<PolicyDiscountPercent>10</PolicyDiscountPercent>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>69</ID>
 			<Type>TECH_MOBILE_TACTICS</Type>
@@ -251466,7 +251466,7 @@ Fruitstrike
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
 			<GridX>15</GridX>
-			<GridY>2</GridY>
+			<GridY>1</GridY>
 			<Quote>TXT_KEY_TECH_MOBILE_TACTICS_QUOTE</Quote>
 			<PortraitIndex>6</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -251521,7 +251521,7 @@ Fruitstrike
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
 			<GridX>15</GridX>
-			<GridY>4</GridY>
+			<GridY>3</GridY>
 			<Quote>TXT_KEY_TECH_ADVANCED_BALLISTICS_QUOTE</Quote>
 			<PortraitIndex>11</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -251538,7 +251538,7 @@ Fruitstrike
 			<Help>TXT_KEY_TECH_SATELLITES_HELP</Help>
 			<AIWeight>0</AIWeight>
 			<AITradeModifier>0</AITradeModifier>
-			<Cost>7700</Cost>
+			<Cost>8800</Cost>
 			<AdvancedStartCost>-1</AdvancedStartCost>
 			<Era>ERA_FUTURE</Era>
 			<FeatureProductionModifier>0</FeatureProductionModifier>
@@ -251575,8 +251575,8 @@ Fruitstrike
 			<WaterWork>false</WaterWork>
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
-			<GridX>15</GridX>
-			<GridY>5</GridY>
+			<GridX>16</GridX>
+			<GridY>0</GridY>
 			<Quote>TXT_KEY_TECH_SATELLITES_QUOTE</Quote>
 			<PortraitIndex>2</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -251631,7 +251631,7 @@ Fruitstrike
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
 			<GridX>15</GridX>
-			<GridY>6</GridY>
+			<GridY>5</GridY>
 			<Quote>TXT_KEY_TECH_ROBOTICS_QUOTE</Quote>
 			<PortraitIndex>5</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -251695,7 +251695,7 @@ Fruitstrike
 			<AudioIntroHeader>AS2D_HEADING_TECH_LASERS</AudioIntroHeader>
 			<PolicyDiscountPercent>10</PolicyDiscountPercent>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>74</ID>
 			<Type>TECH_INTERNET</Type>
 			<Description>TXT_KEY_TECH_INTERNET_TITLE</Description>
@@ -251749,7 +251749,7 @@ Fruitstrike
 			<AudioIntro>AS2D_TECH_INTERNET</AudioIntro>
 			<AudioIntroHeader>AS2D_HEADING_TECH_INTERNET</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
-		</Row>
+		</Row> 
 		<Row>
 			<ID>75</ID>
 			<Type>TECH_GLOBALIZATION</Type>
@@ -251804,7 +251804,7 @@ Fruitstrike
 			<AudioIntro>AS2D_TECH_GLOBALIZATION</AudioIntro>
 			<AudioIntroHeader>AS2D_HEADING_TECH_GLOBALIZATION</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>76</ID>
 			<Type>TECH_PARTICLE_PHYSICS</Type>
@@ -251906,7 +251906,7 @@ Fruitstrike
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
 			<GridX>16</GridX>
-			<GridY>5</GridY>
+			<GridY>3</GridY>
 			<Quote>TXT_KEY_TECH_NUCLEAR_FUSION_QUOTE</Quote>
 			<PortraitIndex>9</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -251961,7 +251961,7 @@ Fruitstrike
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
 			<AllowsWorldCongress>false</AllowsWorldCongress>
 			<GridX>16</GridX>
-			<GridY>6</GridY>
+			<GridY>5</GridY>
 			<Quote>TXT_KEY_TECH_NANOTECHNOLOGY_QUOTE</Quote>
 			<PortraitIndex>8</PortraitIndex>
 			<ScenarioTechButton>-1</ScenarioTechButton>
@@ -253867,10 +253867,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<TechType>TECH_ATOMIC_THEORY</TechType>
-			<PrereqTech>TECH_PLASTIC</PrereqTech>
-		</Row>
-		<Row>
-			<TechType>TECH_ATOMIC_THEORY</TechType>
 			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
 		</Row>
 		<Row>
@@ -253907,10 +253903,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<TechType>TECH_MOBILE_TACTICS</TechType>
-			<PrereqTech>TECH_ECOLOGY</PrereqTech>
-		</Row>
-		<Row>
-			<TechType>TECH_MOBILE_TACTICS</TechType>
 			<PrereqTech>TECH_NUCLEAR_FISSION</PrereqTech>
 		</Row>
 		<Row>
@@ -253922,16 +253914,8 @@ Fruitstrike
 			<PrereqTech>TECH_ROCKETRY</PrereqTech>
 		</Row>
 		<Row>
-			<TechType>TECH_SATELLITES</TechType>
-			<PrereqTech>TECH_ROCKETRY</PrereqTech>
-		</Row>
-		<Row>
 			<TechType>TECH_ROBOTICS</TechType>
 			<PrereqTech>TECH_ROCKETRY</PrereqTech>
-		</Row>
-		<Row>
-			<TechType>TECH_ROBOTICS</TechType>
-			<PrereqTech>TECH_COMPUTERS</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_LASERS</TechType>
@@ -253945,10 +253929,10 @@ Fruitstrike
 			<TechType>TECH_GLOBALIZATION</TechType>
 			<PrereqTech>TECH_TELECOM</PrereqTech>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<PrereqTech>TECH_TELECOM</PrereqTech>
-		</Row>
+		</Row> -->
 		<Row>
 			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<PrereqTech>TECH_MOBILE_TACTICS</PrereqTech>
@@ -253958,12 +253942,16 @@ Fruitstrike
 			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
 		</Row>
 		<Row>
+			<TechType>TECH_SATELLITES</TechType>
+			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
+		</Row>
+		<Row>
 			<TechType>TECH_NUCLEAR_FUSION</TechType>
 			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_NUCLEAR_FUSION</TechType>
-			<PrereqTech>TECH_SATELLITES</PrereqTech>
+			<PrereqTech>TECH_MOBILE_TACTICS</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_NUCLEAR_FUSION</TechType>
@@ -253971,6 +253959,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<TechType>TECH_STEALTH</TechType>
+			<PrereqTech>TECH_ROBOTICS</PrereqTech>
+		</Row>
+		<Row>
+			<TechType>TECH_SATELLITES</TechType>
 			<PrereqTech>TECH_ROBOTICS</PrereqTech>
 		</Row>
 		<Row>
@@ -253981,14 +253973,14 @@ Fruitstrike
 			<TechType>TECH_NANOTECHNOLOGY</TechType>
 			<PrereqTech>TECH_ROBOTICS</PrereqTech>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<TechType>TECH_FUTURE_TECH</TechType>
 			<PrereqTech>TECH_INTERNET</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_FUTURE_TECH</TechType>
 			<PrereqTech>TECH_GLOBALIZATION</PrereqTech>
-		</Row>
+		</Row> -->
 		<Row>
 			<TechType>TECH_FUTURE_TECH</TechType>
 			<PrereqTech>TECH_PARTICLE_PHYSICS</PrereqTech>
@@ -254004,6 +253996,10 @@ Fruitstrike
 		<Row>
 			<TechType>TECH_FUTURE_TECH</TechType>
 			<PrereqTech>TECH_STEALTH</PrereqTech>
+		</Row>
+		<Row>
+			<TechType>TECH_FUTURE_TECH</TechType>
+			<PrereqTech>TECH_SATELLITES</PrereqTech>
 		</Row>
 	</Technology_PrereqTechs>
 
@@ -266757,7 +266753,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_DESTROYER</DefaultUnit>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>46</ID>
 			<Type>UNITCLASS_BATTLESHIP</Type>
 			<Description>TXT_KEY_UNIT_BATTLESHIP</Description>
@@ -266766,7 +266762,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_BATTLESHIP</DefaultUnit>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>47</ID>
 			<Type>UNITCLASS_SUBMARINE</Type>
@@ -266777,7 +266773,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_SUBMARINE</DefaultUnit>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>48</ID>
 			<Type>UNITCLASS_CARRIER</Type>
 			<Description>TXT_KEY_UNIT_CARRIER</Description>
@@ -266786,7 +266782,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_CARRIER</DefaultUnit>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>49</ID>
 			<Type>UNITCLASS_NUCLEAR_SUBMARINE</Type>
@@ -266797,7 +266793,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_NUCLEAR_SUBMARINE</DefaultUnit>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>50</ID>
 			<Type>UNITCLASS_MISSILE_CRUISER</Type>
 			<Description>TXT_KEY_UNIT_MISSILE_CRUISER</Description>
@@ -266806,7 +266802,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_MISSILE_CRUISER</DefaultUnit>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>51</ID>
 			<Type>UNITCLASS_ARTIST</Type>
@@ -267217,7 +267213,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_ORTHODEW</DefaultUnit>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>106</ID>
 			<Type>UNITCLASS_DROMON</Type>
 			<Description>TXT_KEY_UNIT_BYZANTINE_DROMON</Description>
@@ -267226,7 +267222,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_BYZANTINE_DROMON</DefaultUnit>
-		</Row>
+		</Row> -->
 
 		<Row>
 			<ID>107</ID>
@@ -269282,6 +269278,11 @@ Fruitstrike
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<Modifier>33</Modifier>
 		</Row>
 	</UnitPromotions_UnitCombatMods>
 
@@ -274052,14 +274053,14 @@ Fruitstrike
 	<Unit_ClassUpgrades>
 		<Delete />
 
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_ENGLISH_SHIPOFTHELINE</UnitType>
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_FRIGATE</UnitType>
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
-		</Row>
+		</Row> -->
 		<!-- Lekmod v27 reverts 
 		<Row> 
 			<UnitType>UNIT_BATTLESHIP</UnitType> 
@@ -279194,16 +279195,22 @@ Fruitstrike
 			<UnitType>UNIT_MAORI_PIONEER</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
 		</Row>
-		<!--
-		<Row> 
-			<UnitType>UNIT_MACHINE_GUN</UnitType> 
-			<PromotionType>PROMOTION_LOGISTICS</PromotionType> 
+		<Row>
+			<UnitType>UNIT_MACHINE_GUN</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
 		</Row>
-		<Row> 
-			<UnitType>UNIT_BAZOOKA</UnitType> 
-			<PromotionType>PROMOTION_LOGISTICS</PromotionType> 
+		<Row>
+			<UnitType>UNIT_MACHINE_GUN</UnitType>
+			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
 		</Row>
-		-->
+		<Row>
+			<UnitType>UNIT_BAZOOKA</UnitType>
+			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BAZOOKA</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
+		</Row>
 		<Row>
 			<UnitType>UNIT_NUBIAN_BOW</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
@@ -279611,6 +279618,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MECH</UnitType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BAZOOKA</UnitType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -284063,7 +284075,7 @@ Fruitstrike
 			<IconAtlas>BW_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>12</ID>
 			<Type>UNIT_MISSILE_CRUISER</Type>
 			<Description>TXT_KEY_UNIT_MISSILE_CRUISER</Description>
@@ -284152,8 +284164,8 @@ Fruitstrike
 			<PortraitIndex>33</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Row>
+		</Row> -->
+		<!-- <Row>
 			<ID>13</ID>
 			<Type>UNIT_NUCLEAR_SUBMARINE</Type>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE</Description>
@@ -284242,8 +284254,8 @@ Fruitstrike
 			<PortraitIndex>34</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Row>
+		</Row> -->
+		<!-- <Row>
 			<ID>14</ID>
 			<Type>UNIT_CARRIER</Type>
 			<Description>TXT_KEY_UNIT_CARRIER</Description>
@@ -284332,8 +284344,8 @@ Fruitstrike
 			<PortraitIndex>23</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Row>
+		</Row> -->
+		<!-- <Row>
 			<ID>15</ID>
 			<Type>UNIT_BATTLESHIP</Type>
 			<Description>TXT_KEY_UNIT_BATTLESHIP</Description>
@@ -284420,8 +284432,8 @@ Fruitstrike
 			<PortraitIndex>21</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Row>
+		</Row> -->
+		<!-- <Row>
 			<ID>16</ID>
 			<Type>UNIT_SUBMARINE</Type>
 			<Description>TXT_KEY_UNIT_SUBMARINE</Description>
@@ -284509,7 +284521,7 @@ Fruitstrike
 			<PortraitIndex>22</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>17</ID>
 			<Type>UNIT_DESTROYER</Type>
@@ -285354,7 +285366,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_LASERS</PrereqTech>
+			<PrereqTech>TECH_ROBOTICS</PrereqTech>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>70</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -293489,7 +293501,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
 			<ObsoleteTech>TECH_NUCLEAR_FISSION</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_BAZOOKA</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
@@ -295235,7 +295247,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_BAZOOKA_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_BAZOOKA</Help>
 			<Combat>60</Combat>
-			<RangedCombat>70</RangedCombat>
+			<RangedCombat>90</RangedCombat>
 			<Cost>610</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -302276,7 +302288,7 @@ Fruitstrike
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>234</ID>
 			<Type>UNIT_BYZANTINE_DROMON</Type>
 			<Description>TXT_KEY_UNIT_BYZANTINE_DROMON</Description>
@@ -302364,7 +302376,7 @@ Fruitstrike
 			<PortraitIndex>5</PortraitIndex>
 			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>235</ID>
 			<Type>UNIT_CARDOEN</Type>
@@ -302896,7 +302908,7 @@ Fruitstrike
 			<UnitFlagAtlas>CL_UC_GUERRILLERO_FLAG_ATLAS</UnitFlagAtlas>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>241</ID>
 			<Type>UNIT_MC_OMANI_BAGHLAH</Type>
 			<Description>TXT_KEY_UNIT_MC_OMANI_BAGHLAH</Description>
@@ -302984,7 +302996,7 @@ Fruitstrike
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>MC_OMAN_ATLAS</IconAtlas>
 			<UnitFlagAtlas>MC_OMANI_BAGHLAH_FLAG</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>242</ID>
 			<Type>UNIT_QASIMI_RAIDER</Type>

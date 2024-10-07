@@ -118094,6 +118094,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				+15% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_SHOOTS_GUNPOWDER"> 
+			<Text>
+				Anti Gunpowder
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_SHOOTS_GUNPOWDER_HELP"> 
+			<Text>
+				+33% [ICON_STRENGTH] Combat Strength versus Gunpowder.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MOSASA"> 
 			<Text>
 				Mosasa
