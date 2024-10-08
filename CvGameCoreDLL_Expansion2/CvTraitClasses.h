@@ -131,6 +131,8 @@ public:
 	int GetTradeBuildingModifier() const;
 	int GetKillYieldCap() const;
 	int GetSameTypeProductionModifier() const;
+	int GetFoodFromChops() const;
+	int GetProdFromChops() const;
 	
 	// Here we insert usefull new table entries to smooth out existing code (From the Community-Patch DLL) ~EAP
 	TechTypes GetFreeBuildingPrereqTech() const; 
@@ -291,6 +293,8 @@ protected:
 	int m_iTradeBuildingModifier;
 	int m_iKillYieldCap;
 	int m_iSameTypeProductionModifier;
+	int m_iFoodFromChops;
+	int m_iProdFromChops;
 
 	TechTypes m_eFreeUnitPrereqTech;
 	ImprovementTypes m_eCombatBonusImprovement;
@@ -725,6 +729,16 @@ public:
 		return m_iSameTypeProductionModifier;
 	}
 
+	int GetFoodFromChops() const
+	{
+		return m_iFoodFromChops;
+	}
+
+	int GetProdFromChops() const
+	{
+		return m_iProdFromChops;
+	}
+
 	bool IsFightWellDamaged() const
 	{
 		return m_bFightWellDamaged;
@@ -1043,6 +1057,8 @@ private:
 	int m_iTradeBuildingModifier;
 	int m_iKillYieldCap;
 	int m_iSameTypeProductionModifier;
+	int m_iFoodFromChops;
+	int m_iProdFromChops;
 	// Saved
 
 	bool m_bFightWellDamaged;

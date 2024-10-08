@@ -255701,6 +255701,8 @@ Fruitstrike
 		<!-- Ashwin: edit kill yield caps here-->
 		<Column name="KillYieldCap" type="int" default="30"/> 
 		<Column name="SameTypeProductionModifier" type="int" default="0"/>
+		<Column name="FoodFromChops" type="int" default="0"/>
+		<Column name="ProdFromChops" type="int" default="0"/>
 	</Table>
 	<Traits>
 		<Delete />
@@ -263655,10 +263657,8 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
-			<!--
-			<FreeUnitPrereqTech>TECH_BRONZE_WORKING</FreeUnitPrereqTech>
-			<FreeUnit>UNITCLASS_GREAT_GENERAL</FreeUnit>
-			-->
+			<FoodFromChops>15</FoodFromChops>
+			<ProdFromChops>-5</ProdFromChops>
 		</Row>
 		<Row>
 			<ID>86</ID>
@@ -301844,7 +301844,7 @@ Fruitstrike
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas> 
 		</Row>
 		-->
-		<Row>
+		<!-- <Row>
 			<ID>229</ID>
 			<Type>UNIT_AKKAD_WORKER</Type>
 			<Description>TXT_KEY_UNIT_WORKER</Description>
@@ -301931,7 +301931,7 @@ Fruitstrike
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>230</ID>
 			<Type>UNIT_MC_RAPA_NUI_MATATOA</Type>

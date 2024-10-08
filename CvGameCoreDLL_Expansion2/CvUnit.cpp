@@ -3996,6 +3996,11 @@ bool CvUnit::CanAutomate(AutomateTypes eAutomate, bool bTestVisibility) const
 		return false;
 	}
 
+	if (isHuman())
+	{
+		return false;
+	}
+
 	switch(eAutomate)
 	{
 	case AUTOMATE_BUILD:

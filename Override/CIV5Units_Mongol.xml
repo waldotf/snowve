@@ -8376,7 +8376,7 @@
 			<Text>The Great Unfication</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE">
-			<Text>Chops with workers yield both [ICON_PRODUCTION] production and [ICON_FOOD] food.</Text>
+			<Text>Chops yield both [ICON_PRODUCTION] Production and [ICON_FOOD] Food.</Text>
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_LITE_AKKAD_DESC">
