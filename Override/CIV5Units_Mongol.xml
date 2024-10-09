@@ -112901,7 +112901,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist appears. [COLOR_POSITIVE_TEXT]Amphitheaters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Opera Houses[ENDCOLOR], [COLOR_POSITIVE_TEXT]Museums[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Broadcast Towers[ENDCOLOR] provide +1 [ICON_RESEARCH] Science. [COLOR_POSITIVE_TEXT]Great Works[ENDCOLOR] provide +3 [ICON_RESEARCH] Science and every [COLOR_POSITIVE_TEXT]Festival[ENDCOLOR] yields +2 [ICON_RESEARCH] Science.
+				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist appears. [COLOR_POSITIVE_TEXT]Amphitheaters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Opera Houses[ENDCOLOR], [COLOR_POSITIVE_TEXT]Museums[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Broadcast Towers[ENDCOLOR] provide +1 [ICON_RESEARCH] Science. [COLOR_POSITIVE_TEXT]Great Works[ENDCOLOR] provide +1 [ICON_RESEARCH] Science and every [COLOR_POSITIVE_TEXT]Festival[ENDCOLOR] yields +2 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_TEXT"> 
@@ -113366,7 +113366,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CREATIVE_EXPRESSION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Creative Expression[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture and +3 [ICON_TOURISM] Tourism from each [COLOR_POSITIVE_TEXT]Great Work[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Creative Expression[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism from each [COLOR_POSITIVE_TEXT]Great Work[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CREATIVE_EXPRESSION_TEXT"> 
@@ -114107,7 +114107,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn 75% [ICON_GOLD] Gold and [ICON_CULTURE] Culture from Kills. 50% [ICON_RESEARCH] Science from Kills.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn 50% [ICON_GOLD] Gold and [ICON_CULTURE] Culture from Kills. 33% [ICON_RESEARCH] Science from Kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
@@ -114737,7 +114737,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THIRD_ALTERNATIVE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Third Alternative[ENDCOLOR][NEWLINE]Quantity of [COLOR_POSITIVE_TEXT]Strategic[ENDCOLOR] Resources produced is increased by 100%. +5 [ICON_FOOD] Food and +5 [ICON_RESEARCH] Science in [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Third Alternative[ENDCOLOR][NEWLINE]Quantity of [COLOR_POSITIVE_TEXT]Strategic[ENDCOLOR] Resources produced is increased by 100%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THIRD_ALTERNATIVE_TEXT"> 
@@ -114757,7 +114757,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TOTAL_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Total War[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production when building [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units and new [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units start with +15 [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Total War[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units start with +15 [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADEUNIONS_TEXT"> 
