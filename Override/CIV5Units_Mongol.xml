@@ -143173,5 +143173,72 @@ The ship has weather'd every rack; the prize we sought is won."
 				Pillages enemy improvements upon performing a ranged strike.
 			</Text>
 		</Replace>
+	<!-- new nuke fields-->
+		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE">
+			<Text>
+				Tactical Nuke
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY">
+			<Text>
+				The Tactical Nuke is the spot removal of the Information Era. Use it to annihilate a particular unit to get past it.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
+			<Text>
+				The Tactical Nuke deals 100 damage to one tile outside of a city, or 20 damage to each unit inside of a city. It also lays down two turns of fallout.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
+			<Text>
+				A tactical nuclear weapon (TNW) or non-strategic nuclear weapon (NSNW) is a nuclear weapon that is designed to be used on a battlefield in military situations, mostly with friendly forces in proximity and perhaps even on contested friendly territory. Generally smaller in explosive power, they are defined in contrast to strategic nuclear weapons, which are designed mostly to be targeted at the enemy interior far away from the war front against military bases, cities, towns, arms industries, and other hardened or larger-area targets to damage the enemy's ability to wage war. As of 2024, no tactical nuclear weapons have ever been used in combat.
+
+				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE">
+			<Text>
+				Dirty Nuke
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE_STRATEGY">
+			<Text>
+				The Dirty Nuke is an area-denial weapon. Use it to poison the land and make it so your opponent doesn't want to stand there.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
+			<Text>
+				The Dirty Nuke deals 10 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
+			<Text>
+				A dirty bomb or radiological dispersal device is a radiological weapon that combines radioactive material with conventional explosives. The purpose of the weapon is to contaminate the area around the dispersal agent/conventional explosion with radioactive material, serving primarily as an area denial device against civilians.
+
+				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE">
+			<Text>
+				ICBM
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE_STRATEGY">
+			<Text>
+				The ICBM is the last word in nuclear units.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
+			<Text>
+				The ICBM deals 100 damage to each unit in a 2 tile radius.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
+			<Text>
+				An intercontinental ballistic missile (ICBM) is a ballistic missile with a range greater than 5,500 kilometres (3,400 mi),[1] primarily designed for nuclear weapons delivery (delivering one or more thermonuclear warheads). Conventional, chemical, and biological weapons can also be delivered with varying effectiveness, but have never been deployed on ICBMs. Most modern designs support multiple independently targetable reentry vehicle (MIRVs), allowing a single missile to carry several warheads, each of which can strike a different target. The United States, Russia, China, France, India, the United Kingdom, Israel, and North Korea are the only countries known to have operational ICBMs. Incidentally, Pakistan is the only nuclear-armed state that does not possess ICBMs.
+
+				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
 	</Language_en_US>
 </GameData>

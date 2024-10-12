@@ -117539,10 +117539,10 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_MOBILE_SAM</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_GUIDED_MISSILE</UnitClassType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_JET_FIGHTER</UnitClassType>
@@ -117551,10 +117551,10 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_STEALTH_BOMBER</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_NUCLEAR_MISSILE</UnitClassType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_WORKBOAT</UnitClassType>
@@ -117626,10 +117626,10 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_ATOMIC_BOMB</UnitClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_NUCLEAR_MISSILE</UnitClassType>
-		</Row>
+		</Row> -->
 		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
@@ -135072,56 +135072,76 @@ Fruitstrike
 			<Value>100</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_UNIT_DAMAGE_BASE</Name>
-			<Value>40</Value>
+			<Name>NUKE_LEVEL1_RADIUS</Name>
+			<Value>0</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_UNIT_DAMAGE_RAND_1</Name>
+			<Name>NUKE_LEVEL2_RADIUS</Name>
+			<Value>1</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL3_RADIUS</Name>
+			<Value>2</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL1_DAMAGE</Name>
+			<Value>100</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_DAMAGE</Name>
+			<Value>10</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL3_DAMAGE</Name>
+			<Value>100</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_ELIM_POPULATION_THRESHOLD</Name>
+			<Value>5</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL1_FALLOUT_TURNS</Name>
+			<Value>2</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_FALLOUT_TURNS</Name>
+			<Value>3</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL3_FALLOUT_TURNS</Name>
+			<Value>2</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL1_POPULATION_DEATH</Name>
+			<Value>10</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_POPULATION_DEATH</Name>
+			<Value>10</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL3_POPULATION_DEATH</Name>
 			<Value>30</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_UNIT_DAMAGE_RAND_2</Name>
-			<Value>30</Value>
+			<Name>NUKE_LEVEL1_CITY_DAMAGE_REDUCTION</Name>
+			<Value>-80</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_CITY_DAMAGE_REDUCTION</Name>
+			<Value>-10</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL3_CITY_DAMAGE_REDUCTION</Name>
+			<Value>-10</Value>
 		</Row>
 		<Row>
 			<Name>NUKE_NON_COMBAT_DEATH_THRESHOLD</Name>
 			<Value>6</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL1_POPULATION_DEATH_BASE</Name>
-			<Value>30</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_POPULATION_DEATH_RAND_1</Name>
-			<Value>20</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_POPULATION_DEATH_RAND_2</Name>
-			<Value>20</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_POPULATION_DEATH_BASE</Name>
-			<Value>20</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_POPULATION_DEATH_RAND_1</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_POPULATION_DEATH_RAND_2</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_ELIM_POPULATION_THRESHOLD</Name>
-			<Value>5</Value>
-		</Row>
-		<Row>
 			<Name>NUKE_CITY_HIT_POINT_DAMAGE</Name>
 			<Value>50</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_BLAST_RADIUS</Name>
-			<Value>1</Value>
 		</Row>
 		<Row>
 			<Name>TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER</Name>
@@ -141449,11 +141469,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>MAX_FALLOUT_DAMAGE</Name>
-			<Value>20</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_FALLOUT_TURNS</Name>
-			<Value>2</Value>
+			<Value>10</Value>
 		</Row>
 		<Row>
 			<Name>NATURAL_WONDER_HAPPINESS_TURN</Name>
@@ -266632,7 +266648,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_MOBILE_SAM</DefaultUnit>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>34</ID>
 			<Type>UNITCLASS_GUIDED_MISSILE</Type>
 			<Description>TXT_KEY_UNIT_GUIDED_MISSILE</Description>
@@ -266641,7 +266657,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_GUIDED_MISSILE</DefaultUnit>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>35</ID>
 			<Type>UNITCLASS_JET_FIGHTER</Type>
@@ -266662,7 +266678,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_STEALTH_BOMBER</DefaultUnit>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>37</ID>
 			<Type>UNITCLASS_NUCLEAR_MISSILE</Type>
 			<Description>TXT_KEY_UNIT_NUCLEAR_MISSILE</Description>
@@ -266671,7 +266687,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_NUCLEAR_MISSILE</DefaultUnit>
-		</Row>
+		</Row> -->
 		<!-- GDR Giant Death Robot-->
 		<Row>
 			<ID>38</ID>
@@ -267253,6 +267269,33 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_HEAVY_ARTILLERY</DefaultUnit>
+		</Row>
+		<Row>
+			<Type>UNITCLASS_TACTICAL_NUKE</Type>
+			<Description>TXT_KEY_UNIT_TACTICAL_NUKE</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_TACTICAL_NUKE</DefaultUnit>
+		</Row>
+		<Row>
+			<Type>UNITCLASS_DIRTY_NUKE</Type>
+			<Description>TXT_KEY_UNIT_DIRTY_NUKE</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_DIRTY_NUKE</DefaultUnit>
+		</Row>
+		<Row>
+			<Type>UNITCLASS_ICBM_NUKE</Type>
+			<Description>TXT_KEY_UNIT_ICBM_NUKE</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_ICBM_NUKE</DefaultUnit>
 		</Row>
 	</UnitClasses>
 
@@ -279612,7 +279655,17 @@ Fruitstrike
 			<Cost>1</Cost>
 		</Row>
 		<Row>
-			<UnitType>UNIT_NUCLEAR_MISSILE</UnitType>
+			<UnitType>UNIT_TACTICAL_NUKE</UnitType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Cost>2</Cost>
+		</Row>
+		<Row>
+			<UnitType>UNIT_DIRTY_NUKE</UnitType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Cost>2</Cost>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ICBM_NUKE</UnitType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Cost>2</Cost>
 		</Row>
@@ -285146,7 +285199,7 @@ Fruitstrike
 			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
 			<DomainCargo>DOMAIN_AIR</DomainCargo>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>24</ID>
 			<Type>UNIT_NUCLEAR_MISSILE</Type>
 			<Description>TXT_KEY_UNIT_NUCLEAR_MISSILE</Description>
@@ -285235,7 +285288,7 @@ Fruitstrike
 			<PortraitIndex>35</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>25</ID>
 			<Type>UNIT_STEALTH_BOMBER</Type>
@@ -285414,7 +285467,7 @@ Fruitstrike
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>27</ID>
 			<Type>UNIT_GUIDED_MISSILE</Type>
 			<Description>TXT_KEY_UNIT_GUIDED_MISSILE</Description>
@@ -285501,7 +285554,7 @@ Fruitstrike
 			<PortraitIndex>30</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>28</ID>
 			<Type>UNIT_MODERN_ARMOR</Type>
@@ -304536,6 +304589,273 @@ Fruitstrike
 			<UnitFlagIconOffset>39</UnitFlagIconOffset>
 			<PortraitIndex>40</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_TACTICAL_NUKE</Type>
+			<Description>TXT_KEY_UNIT_TACTICAL_NUKE</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_TACTICAL_NUKE</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>730</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>true</Immobile>
+			<Range>6</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_TACTICAL_NUKE</Class>
+			<Special>SPECIALUNIT_MISSILE</Special>
+			<CombatClass>UNITCOMBAT_NUKE</CombatClass>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ICBM</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>true</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<AdvancedStartCost>80</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>1</AirUnitCap>
+			<NukeDamageLevel>1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>100</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>2</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_NUCLEAR_MISSILE</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<ProjectPrereq>PROJECT_MANHATTAN_PROJECT</ProjectPrereq>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>AIR_REBASE</MoveRate>
+			<UnitFlagIconOffset>82</UnitFlagIconOffset>
+			<PortraitIndex>35</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_DIRTY_NUKE</Type>
+			<Description>TXT_KEY_UNIT_DIRTY_NUKE</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_DIRTY_NUKE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_DIRTY_NUKE</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>730</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>true</Immobile>
+			<Range>6</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_DIRTY_NUKE</Class>
+			<Special>SPECIALUNIT_MISSILE</Special>
+			<CombatClass>UNITCOMBAT_NUKE</CombatClass>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ICBM</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>true</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<AdvancedStartCost>80</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>1</AirUnitCap>
+			<NukeDamageLevel>2</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>100</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>2</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_NUCLEAR_MISSILE</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<ProjectPrereq>PROJECT_MANHATTAN_PROJECT</ProjectPrereq>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>AIR_REBASE</MoveRate>
+			<UnitFlagIconOffset>82</UnitFlagIconOffset>
+			<PortraitIndex>35</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_ICBM_NUKE</Type>
+			<Description>TXT_KEY_UNIT_ICBM_NUKE</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_ICBM_NUKE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_ICBM_NUKE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_ICBM_NUKE</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>1500</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>true</Immobile>
+			<Range>12</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_ICBM_NUKE</Class>
+			<Special>SPECIALUNIT_MISSILE</Special>
+			<CombatClass>UNITCOMBAT_NUKE</CombatClass>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ICBM</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>true</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_SATELLITES</PrereqTech>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<AdvancedStartCost>80</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>1</AirUnitCap>
+			<NukeDamageLevel>3</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>100</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>2</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_NUCLEAR_MISSILE</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<ProjectPrereq>PROJECT_MANHATTAN_PROJECT</ProjectPrereq>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>AIR_REBASE</MoveRate>
+			<UnitFlagIconOffset>82</UnitFlagIconOffset>
+			<PortraitIndex>35</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units>
