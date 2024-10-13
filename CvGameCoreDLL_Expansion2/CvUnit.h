@@ -278,7 +278,7 @@ public:
 	bool canAirliftAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool airlift(int iX, int iY);
 
-	bool isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam) const;
+	bool isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam, int iDamageLevel) const;
 	bool canNuke(const CvPlot* pPlot) const;
 	bool canNukeAt(const CvPlot* pPlot, int iX, int iY) const;
 

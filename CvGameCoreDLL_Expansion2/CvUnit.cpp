@@ -3996,6 +3996,11 @@ bool CvUnit::CanAutomate(AutomateTypes eAutomate, bool bTestVisibility) const
 		return false;
 	}
 
+	if (isHuman())
+	{
+		return false;
+	}
+
 	switch(eAutomate)
 	{
 	case AUTOMATE_BUILD:
@@ -6259,7 +6264,7 @@ bool CvUnit::airlift(int iX, int iY)
 
 
 //	--------------------------------------------------------------------------------
-bool CvUnit::isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam) const
+bool CvUnit::isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam, int iDamageLevel) const
 {
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot;
@@ -6275,7 +6280,19 @@ bool CvUnit::isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam) const
 		return false;
 	}
 
-	int iBlastRadius = /*2*/ GC.getNUKE_BLAST_RADIUS();
+	int iBlastRadius = 0;
+	if(iDamageLevel == 1)
+	{
+		iBlastRadius = GC.getNUKE_LEVEL1_RADIUS();
+	}
+	else if(iDamageLevel == 2) 
+	{
+		iBlastRadius = GC.getNUKE_LEVEL2_RADIUS();
+	}
+	else if(iDamageLevel == 3)
+	{
+		iBlastRadius = GC.getNUKE_LEVEL3_RADIUS();
+	}
 
 #ifdef AUI_HEXSPACE_DX_LOOPS
 	int iMaxDX;
@@ -6346,6 +6363,7 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 	{
 		return false;
 	}
+	int iDamageLevel = GetNukeDamageLevel();
 
 	for(int iI = 0; iI < MAX_TEAMS; iI++)
 	{
@@ -6355,7 +6373,7 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 			if(pTargetPlot)
 			{
 				TeamTypes eTheirTeam = (TeamTypes)iI;
-				if(isNukeVictim(pTargetPlot, eTheirTeam))
+				if(isNukeVictim(pTargetPlot, eTheirTeam, iDamageLevel))
 				{
 					CvTeam& myTeam = GET_TEAM(getTeam());
 					if(!myTeam.isAtWar(eTheirTeam) && !myTeam.canDeclareWar(eTheirTeam))

@@ -1389,10 +1389,10 @@
 			<Text>Burj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_HELP">
-			<Text>Cheaper unique Opera replacement for the U.A.E. Every non-Citadel Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Cheaper unique Opera replacement for the U.A.E. Every non-Citadel Great Person Tile Improvement and Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_STRATEGY">
-			<Text>Cheaper unique Opera replacement for the U.A.E. Every non-Citadel Great Person Tile Improvement and (non Flood Plains) Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
+			<Text>Cheaper unique Opera replacement for the U.A.E. Every non-Citadel Great Person Tile Improvement and Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BURJ_PEDIA">
 			<Text>The glimmering towers of the Abu Dhabi and Dubai skylines have come to define the nation and its otherwordly extravegance. Starting in the late 20th century, as wealth flooded into the UAE from the increasing value of oil, businesses flocked to the fledgling nation. Nonexistent tax rates, a cooperative government and a fantastic climate turned the barren desert into a haven for the rich and famous and within mere decades some of the most incredible feats of modern engineering began to spring up across the nation. [NEWLINE] [NEWLINE] Some of the most famous towers are the mega-skyscrapers of Dubai, the nations most populous and important city. The Burj Al-Arab, an enormous mega-hotel in the cities prestigious coastal Jumeirah district, boasts an alleged 7 star rating, invidiual rooms spanning nearly 800 square metres, an underwater restaurant and prices of up to 24,000 USD per night! The Burj-Khalifa, constructed in 2010 after six years of construction and costing over 1.5 billion USD (Which is roughly the entire annual GDP of Belize) is the worlds tallest building at over 800m (nearly 3000ft) tall. That's taller than 18 Statue of Liberties! Besides its size, the tower also boasts a 200 million dollar fountain which hosts shows every 30 minutes, in which water is projected 150m into the air (Roughly the height of the Great Pyramid of Giza.) The megacities boast dozens of these megaskyscrapers, from a replica giant big ben to a rotating hotel, each more opulent than the last. All this in one of the the driest most inhospitable places in the world.</Text>
@@ -8376,7 +8376,7 @@
 			<Text>The Great Unfication</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE">
-			<Text>Chops with workers yield both [ICON_PRODUCTION] production and [ICON_FOOD] food.</Text>
+			<Text>Chops yield both [ICON_PRODUCTION] Production and [ICON_FOOD] Food.</Text>
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_LITE_AKKAD_DESC">
@@ -13114,7 +13114,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Monuments, +1 culture from shrines.
+				+2 [ICON_PEACE] Faith from Monuments, +1 [ICON_CULTURE] Culture from Granaries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP_SHORT"> 
@@ -16271,7 +16271,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JARLIQ_HELP">
 			<Text>
-				Unique Market. Yields 2 [ICON_GOLD] Gold, 25% [ICON_GOLD]. Also gives +1 [ICON_FOOD] Food on each Pasture.
+				Unique Market, available only to the Golden Horde. Yields 2 [ICON_GOLD] Gold, 25% [ICON_GOLD]. Also gives +1 [ICON_FOOD] Food on each Pasture, +1 [ICON_PRODUCTION] Production on each Plantation, and +1 [ICON_CULTURE] Culture on each Camp.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KAUPSTAD"> 
@@ -118094,6 +118094,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				+15% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_SHOOTS_GUNPOWDER"> 
+			<Text>
+				Anti Gunpowder
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_SHOOTS_GUNPOWDER_HELP"> 
+			<Text>
+				+33% [ICON_STRENGTH] Combat Strength versus Gunpowder.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MOSASA"> 
 			<Text>
 				Mosasa
@@ -133900,7 +133910,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD"> 
 			<Text>
-				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers. Cities on River get +1 [ICON_CULTURE] Culture, and +1 [ICON_FOOD] and +2 [ICON_PEACE] Faith at Theology.
+				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT"> 
@@ -133961,7 +133971,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_RESOURCE_FOUND">
 			<Text>
-				Something has shown up in one of your cities!
+				A new resource has shown up in one of your cities!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 
@@ -142381,7 +142391,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Shrines, +3 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
@@ -143161,6 +143171,73 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER_HELP">
 			<Text>
 				Pillages enemy improvements upon performing a ranged strike.
+			</Text>
+		</Replace>
+	<!-- new nuke fields-->
+		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE">
+			<Text>
+				Tactical Nuke
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY">
+			<Text>
+				The Tactical Nuke is the spot removal of the Information Era. Use it to annihilate a particular unit to get past it.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
+			<Text>
+				The Tactical Nuke deals 100 damage to one tile outside of a city, or 20 damage to each unit inside of a city. It also lays down two turns of fallout.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
+			<Text>
+				A tactical nuclear weapon (TNW) or non-strategic nuclear weapon (NSNW) is a nuclear weapon that is designed to be used on a battlefield in military situations, mostly with friendly forces in proximity and perhaps even on contested friendly territory. Generally smaller in explosive power, they are defined in contrast to strategic nuclear weapons, which are designed mostly to be targeted at the enemy interior far away from the war front against military bases, cities, towns, arms industries, and other hardened or larger-area targets to damage the enemy's ability to wage war. As of 2024, no tactical nuclear weapons have ever been used in combat.
+
+				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE">
+			<Text>
+				Dirty Nuke
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE_STRATEGY">
+			<Text>
+				The Dirty Nuke is an area-denial weapon. Use it to poison the land and make it so your opponent doesn't want to stand there.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
+			<Text>
+				The Dirty Nuke deals 10 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
+			<Text>
+				A dirty bomb or radiological dispersal device is a radiological weapon that combines radioactive material with conventional explosives. The purpose of the weapon is to contaminate the area around the dispersal agent/conventional explosion with radioactive material, serving primarily as an area denial device against civilians.
+
+				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE">
+			<Text>
+				ICBM
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE_STRATEGY">
+			<Text>
+				The ICBM is the last word in nuclear units.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
+			<Text>
+				The ICBM deals 100 damage to each unit in a 2 tile radius.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
+			<Text>
+				An intercontinental ballistic missile (ICBM) is a ballistic missile with a range greater than 5,500 kilometres (3,400 mi),[1] primarily designed for nuclear weapons delivery (delivering one or more thermonuclear warheads). Conventional, chemical, and biological weapons can also be delivered with varying effectiveness, but have never been deployed on ICBMs. Most modern designs support multiple independently targetable reentry vehicle (MIRVs), allowing a single missile to carry several warheads, each of which can strike a different target. The United States, Russia, China, France, India, the United Kingdom, Israel, and North Korea are the only countries known to have operational ICBMs. Incidentally, Pakistan is the only nuclear-armed state that does not possess ICBMs.
+
+				Taken from Wikipedia, 2024
 			</Text>
 		</Replace>
 	</Language_en_US>
