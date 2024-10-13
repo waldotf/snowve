@@ -2851,6 +2851,8 @@ int CvPlot::getFeatureProduction(BuildTypes eBuild, PlayerTypes ePlayer, CvCity*
 		iProduction = GC.getBuildInfo(eBuild)->getFeatureProduction(getFeatureType());
 	}
 
+	iProduction += GET_PLAYER(ePlayer).GetPlayerTraits()->GetProdFromChops();
+
 	// Distance mod
 	iProduction -= (std::max(0, (plotDistance(getX(), getY(), (*ppCity)->getX(), (*ppCity)->getY()) - 2)) * 5);
 
@@ -2903,6 +2905,9 @@ int CvPlot::getFeatureFood(BuildTypes eBuild, PlayerTypes ePlayer, CvCity** ppCi
 	//{
 	iFood = GC.getBuildInfo(eBuild)->getFeatureFood(getFeatureType());
 	//}
+
+	// food from player traits
+	iFood += GET_PLAYER(ePlayer).GetPlayerTraits()->GetFoodFromChops();
 
 	// Distance mod
 	iFood -= (std::max(0, (plotDistance(getX(), getY(), (*ppCity)->getX(), (*ppCity)->getY()) - 2)) * 5);

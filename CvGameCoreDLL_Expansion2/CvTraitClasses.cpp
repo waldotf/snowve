@@ -94,6 +94,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_iUniqueLuxuryCities(0),
 	m_iUniqueLuxuryQuantity(0),
 	m_iSameTypeProductionModifier(0),
+	m_iFoodFromChops(0),
+	m_iProdFromChops(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
@@ -630,6 +632,16 @@ int CvTraitEntry::GetSameTypeProductionModifier() const
 	return m_iSameTypeProductionModifier;
 }
 
+int CvTraitEntry::GetFoodFromChops() const
+{
+	return m_iFoodFromChops;
+}
+
+int CvTraitEntry::GetProdFromChops() const
+{
+	return m_iProdFromChops;
+}
+
 // CMP DLL Table inserts ~EAP
 
 TechTypes CvTraitEntry::GetFreeBuildingPrereqTech() const
@@ -1152,6 +1164,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	// Ashwin: getting kill yield cap
 	m_iKillYieldCap							= kResults.GetInt("KillYieldCap");
 	m_iSameTypeProductionModifier			= kResults.GetInt("SameTypeProductionModifier");
+	m_iFoodFromChops						= kResults.GetInt("FoodFromChops");
+	m_iProdFromChops						= kResults.GetInt("ProdFromChops");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1711,6 +1725,8 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iTradeBuildingModifier += trait->GetTradeBuildingModifier();
 			m_iKillYieldCap += trait->GetKillYieldCap();
 			m_iSameTypeProductionModifier += trait->GetSameTypeProductionModifier();
+			m_iFoodFromChops += trait->GetFoodFromChops();
+			m_iProdFromChops += trait->GetProdFromChops();
 
 			if(trait->IsFightWellDamaged())
 			{
@@ -2034,6 +2050,8 @@ void CvPlayerTraits::Reset()
 	m_iTradeBuildingModifier = 0;
 	m_iKillYieldCap = 0;
 	m_iSameTypeProductionModifier = 0;
+	m_iFoodFromChops = 0;
+	m_iProdFromChops = 0;
 
 	m_bFightWellDamaged = false;
 	m_bMoveFriendlyWoodsAsRoad = false;
@@ -3229,6 +3247,8 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 
 	kStream >> m_iKillYieldCap;
 	kStream >> m_iSameTypeProductionModifier;
+	kStream >> m_iFoodFromChops;
+	kStream >> m_iProdFromChops;
 
 	kStream >> m_bFightWellDamaged;
 	kStream >> m_bMoveFriendlyWoodsAsRoad;
@@ -3518,6 +3538,8 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iTradeBuildingModifier;
 	kStream << m_iKillYieldCap;
 	kStream << m_iSameTypeProductionModifier;
+	kStream << m_iFoodFromChops;
+	kStream << m_iProdFromChops;
 
 	kStream << m_bFightWellDamaged;
 	kStream << m_bMoveFriendlyWoodsAsRoad;

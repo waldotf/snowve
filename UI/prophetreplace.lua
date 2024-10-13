@@ -2132,59 +2132,6 @@ end
 Events.SerialEventUnitCreated.Add(MadaOverride)
 
 
-
---[[--////--------------------------------------------------
-				--- NABATEA WORKER ---
-----////--------------------------------------------------
-
-local OldUnitType = "UNIT_WORKER"
-local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_NABATEA_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_MC_NABATEA"].ID
-
-function NabaTeaWorkerOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-Events.SerialEventUnitCreated.Add(NabaTeaWorkerOverride)
-
-
--- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
-
-local OldUnitType = "UNIT_NABATEA_WORKER"
-local oldUnitID = GameInfo.Units.UNIT_NABATEA_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_MC_NABATEA"].ID
-
-function NabaTeaWorkerROverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (not pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-Events.SerialEventUnitCreated.Add(NabaTeaWorkerROverride)
-
---]]
 ----////--------------------------------------------------
 				--- ARGENTINA WORKER ---
 ----////--------------------------------------------------
@@ -2235,112 +2182,6 @@ function ArgentinaWorkerROverride(iPlayer, iUnit)
 end
 
 Events.SerialEventUnitCreated.Add(ArgentinaWorkerROverride)
-
-----////--------------------------------------------------
---- AKKAD WORKER ---
-----////--------------------------------------------------
-
-local OldUnitType = "UNIT_WORKER"
-local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_AKKAD_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_LITE_AKKAD"].ID
-
-function AkkadWorkerOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-Events.SerialEventUnitCreated.Add(AkkadWorkerOverride)
-
-
--- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
-
-local OldUnitType = "UNIT_AKKAD_WORKER"
-local oldUnitID = GameInfo.Units.UNIT_AKKAD_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_LITE_AKKAD"].ID
-
-function AkkadWorkerROverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (not pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-Events.SerialEventUnitCreated.Add(AkkadWorkerROverride)
-
-----////--------------------------------------------------
-				--- EXPLO WORKBOAT ---
---- This replaces your newly created workboats with Chile workboats if you have exploration opened. ---
-----////--------------------------------------------------
-
---[[ Ashwin: removing this whole workboat conversion thing
-
-local OldUnitType = "UNIT_WORKBOAT"
-local oldUnitID = GameInfo.Units.UNIT_WORKBOAT.ID
-local newUnitID = GameInfo.Units.UNIT_CHILE_WORKBOAT.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_CHILE"].ID
-
-function ChileWorkBoatOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:HasPolicy(GameInfo.Policies["POLICY_EXPLORATION"].ID)) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-				pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-Events.SerialEventUnitCreated.Add(ChileWorkBoatOverride)
-
--- Now reverse it so other civ cant get it by various means
-
-local OldUnitType = "UNIT_CHILE_WORKBOAT"
-local oldUnitID = GameInfo.Units.UNIT_CHILE_WORKBOAT.ID
-local newUnitID = GameInfo.Units.UNIT_WORKBOAT.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_CHILE"].ID
-
-function ChileWorkBoatROverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (not pPlayer:HasPolicy(GameInfo.Policies["POLICY_EXPLORATION"].ID)) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-Events.SerialEventUnitCreated.Add(ChileWorkBoatROverride) ]]--
-
-
 
 ----////--------------------------------------------------
 				--- CHILE ADMIRAL ---
@@ -3146,28 +2987,7 @@ if bIsActive then
 	GameEvents.RebaseTo.Add(OnUnitRebased)
 end
 
--- songhai food yield at theo
-local iCiv = GameInfoTypes["CIVILIZATION_SONGHAI"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-if bIsActive then
-	GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-		for playerID, player in pairs(Players) do
-			local player = Players[playerID];
-			if player:GetCivilizationType() == iCiv then
-				if player:GetTeam() == iTeam then 
-					if (iTech == GameInfoTypes["TECH_THEOLOGY"]) then 
-						for city in player:Cities() do
-							if city:IsHasBuilding(GameInfoTypes["BUILDING_SONGHAI"]) then 
-								iNumToSet = city:GetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_FOOD"]) + 1
-								city:SetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_FOOD"], iNumToSet)
-							end
-						end
-					end
-				end
-			end
-		end
-	end);
-end
+
 -- map reveal options 
 -- Author: Ashwin
 -- Date: 2/7/24
@@ -3175,22 +2995,25 @@ end
 local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
 function RevealWonders()
-	iMaxX = Map.GetWidth()
-	iMaxY = Map.GetHeight()
-	iTeam1 = Players[0]:GetTeam()
-	iTeam2 = Players[1]:GetTeam()
+	turn = Game.GetGameTurn()
+	if turn < 10 then
+		iMaxX = Map.GetWidth()
+		iMaxY = Map.GetHeight()
+		iTeam1 = Players[0]:GetTeam()
+		iTeam2 = Players[1]:GetTeam()
 	
-	local pPlot
-	for x = 0, iMaxX-1 do
-		for y = 0, iMaxY-1 do
-			pPlot = Map.GetPlot(x, y)
-			if pPlot then
-				for i = 1, 17 do 
-					if pPlot:GetFeatureType() == worldWonders[i] then 
-						if pPlot:GetX() <= iMaxX / 2 then
-							pPlot:SetRevealed(iTeam1, true)
-						elseif pPlot:GetX() >= iMaxX / 2 then 
-							pPlot:SetRevealed(iTeam2, true)
+		local pPlot
+		for x = 0, iMaxX-1 do
+			for y = 0, iMaxY-1 do
+				pPlot = Map.GetPlot(x, y)
+				if pPlot then
+					for i = 1, 17 do 
+						if pPlot:GetFeatureType() == worldWonders[i] then 
+							if pPlot:GetX() <= iMaxX / 2 then
+								pPlot:SetRevealed(iTeam1, true)
+							elseif pPlot:GetX() >= iMaxX / 2 then 
+								pPlot:SetRevealed(iTeam2, true)
+							end
 						end
 					end
 				end
@@ -3200,53 +3023,57 @@ function RevealWonders()
 end
 
 function RevealSides()
-	iMaxX = Map.GetWidth()
-	iMaxY = Map.GetHeight()
-	iTeam1 = Players[0]:GetTeam()
-	iTeam2 = Players[1]:GetTeam()
-	local pPlot
-	local luxIDs = {13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 53, 56, 57,}
-	local luxCount = {}
-	for i=1, 57 do
-		luxCount[i] = 0
-	end
-	for x = 0, iMaxX-1 do
-		for y = 0, iMaxY-1 do
-			pPlot = Map.GetPlot(x, y)
-			if pPlot then
-				local resourceID = pPlot:GetResourceType(-1)
-				if array_has_value(luxIDs, resourceID) then
-					luxCount[resourceID] = luxCount[resourceID] + 1
-				end
-				if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
-					pPlot:SetRevealed(iTeam1, true)
-				elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
-					pPlot:SetRevealed(iTeam2, true)
+	turn = Game.GetGameTurn()
+	if turn < 10 then
+		iMaxX = Map.GetWidth()
+		iMaxY = Map.GetHeight()
+		iTeam1 = Players[0]:GetTeam()
+		iTeam2 = Players[1]:GetTeam()
+		local pPlot
+		local luxIDs = {13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 53, 56, 57,}
+		local luxCount = {}
+		for i=1, 57 do
+			luxCount[i] = 0
+		end
+		for x = 0, iMaxX-1 do
+			for y = 0, iMaxY-1 do
+				pPlot = Map.GetPlot(x, y)
+				if pPlot then
+					local resourceID = pPlot:GetResourceType(-1)
+					if array_has_value(luxIDs, resourceID) then
+						luxCount[resourceID] = luxCount[resourceID] + 1
+					end
+					if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
+						pPlot:SetRevealed(iTeam1, true)
+					elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
+						pPlot:SetRevealed(iTeam2, true)
+					end
 				end
 			end
 		end
-	end
-	local numLuxes = 0
-	local numDupes = 0
-	local numTrips = 0
-	for lux, count in pairs(luxCount) do
-		if count ~= 0 then 
-			numLuxes = numLuxes + 1
+		local numLuxes = 0
+		local numDupes = 0
+		local numTrips = 0
+		for lux, count in pairs(luxCount) do
+			if count ~= 0 then 
+				numLuxes = numLuxes + 1
+			end
+			if count == 4 then
+				numDupes = numDupes + 1
+			end
+			if count >= 6 then
+				numTrips = numTrips + 1
+			end 
 		end
-		if count == 4 then
-			numDupes = numDupes + 1
-		end
-		if count >= 6 then
-			numTrips = numTrips + 1
-		end 
-	end
 
-	for playerID, player in pairs(Players) do
-		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, %d duplicate luxuries, and %d (at least) triplicate luxuries.", numLuxes, numDupes, numTrips), "Luxury Count", -1, -1, -1)
+		for playerID, player in pairs(Players) do
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, %d duplicate luxuries, and %d (at least) triplicate luxuries.", numLuxes, numDupes, numTrips), "Luxury Count", -1, -1, -1)
+		end
 	end
 end
 
 if Game.IsOption("GAMEOPTION_REVEAL_WONDERS") then 
+
 	Events.SequenceGameInitComplete.Add(RevealWonders)
 end
 

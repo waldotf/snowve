@@ -5686,8 +5686,9 @@ CvPlot* CvAIOperationNukeAttack::FindBestTarget()
 	TeamTypes eTeam = ownerPlayer.getTeam();
 	CvTeam& ourTeam = GET_TEAM(eTeam);
 	CvPlayerAI& enemyPlayer = GET_PLAYER(m_eEnemy);
-
-	int iBlastRadius = GC.getNUKE_BLAST_RADIUS();
+	
+	// laziest possible radius check
+	int iBlastRadius = 1;
 
 	// check all of our units to find the nukes
 	for(pLoopUnit = ownerPlayer.firstUnit(&iUnitLoop); pLoopUnit != NULL; pLoopUnit = ownerPlayer.nextUnit(&iUnitLoop))

@@ -1037,7 +1037,7 @@ int CvLuaUnit::lIsNukeVictim(lua_State* L)
 	CvUnit* pkUnit = GetInstance(L);
 	CvPlot* pkPlot = CvLuaPlot::GetInstance(L, 2);
 	const TeamTypes eTeam = (TeamTypes)lua_tointeger(L, 3);
-	const bool bResult = pkUnit->isNukeVictim(pkPlot, eTeam);
+	const bool bResult = pkUnit->isNukeVictim(pkPlot, eTeam, 1);
 
 	lua_pushboolean(L, bResult);
 	return 1;
