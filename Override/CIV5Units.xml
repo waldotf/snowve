@@ -304815,7 +304815,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>true</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_SATELLITES</PrereqTech>
+			<PrereqTech>TECH_PARTICLE_PHYSICS</PrereqTech>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<AdvancedStartCost>80</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
