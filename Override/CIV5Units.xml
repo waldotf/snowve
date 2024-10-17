@@ -36117,6 +36117,27 @@ Fruitstrike
 			<Remove>true</Remove>
 		</Row>
 		<Row>
+			<BuildType>BUILD_AKKAD_CITADEL</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Cost>0</Cost>
+			<Remove>false</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_AKKAD_CITADEL</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Cost>0</Cost>
+			<Remove>false</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_AKKAD_CITADEL</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Cost>0</Cost>
+			<Remove>false</Remove>
+		</Row>
+		<Row>
 			<BuildType>BUILD_WELL</BuildType>
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
@@ -117776,6 +117797,11 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MONGOL</CivilizationType>
 			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LITE_AKKAD</CivilizationType>
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+			<UnitType>UNIT_AKKAD_GENERAL</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_INCA</CivilizationType>
@@ -273314,6 +273340,10 @@ Fruitstrike
 			<BuildType>BUILD_CITADEL</BuildType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_AKKAD_GENERAL</UnitType>
+			<BuildType>BUILD_AKKAD_CITADEL</BuildType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_TERRACE_FARM</BuildType>
 		</Row>
@@ -278059,6 +278089,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_AKKAD_GENERAL</UnitType>
+			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_INCAN_SLINGER</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
 		</Row>
@@ -279462,6 +279496,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_AKKAD_GENERAL</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
 		</Row>
 		<Row> 
@@ -304861,6 +304899,92 @@ Fruitstrike
 			<MoveRate>AIR_REBASE</MoveRate>
 			<UnitFlagIconOffset>82</UnitFlagIconOffset>
 			<PortraitIndex>35</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_AKKAD_GENERAL</Type>
+			<Description>TXT_KEY_UNIT_GREAT_GENERAL</Description>
+			<Civilopedia>TXT_KEY_CIV5_GREATGENERALS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GREAT_GENERAL_STRATEGY</Strategy>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>4</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_GREAT_GENERAL</Class>
+			<Special>SPECIALUNIT_PEOPLE</Special>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>1</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>true</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>GREAT_PERSON</MoveRate>
+			<UnitFlagIconOffset>90</UnitFlagIconOffset>
+			<PortraitIndex>48</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
