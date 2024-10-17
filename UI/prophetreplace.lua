@@ -65,29 +65,6 @@ function JFD_GetNumDomesticRoutesFromThisCity(player, city) -- for both Sea and 
 	return numDomesticRoutes
 end
 
-function PlaceExtraJuiceResource(startingPlot, resourceID)
-    local plots = {}
-    for loopPlot in PlotAreaSweepIterator(startingPlot, 3, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
-        table.insert(plots, loopPlot)
-    end
-	
-    for iVal = 1, 1 do
-		local isPlaced = false
-		while (not isPlaced) and #plots > 0 do
-			local randomNumber = GetRandom(1, #plots)
-			local plot = plots[randomNumber]
-			if (plot:IsWater() and plot:GetNumResource() == 0 and not plot:IsLake()) then
-				plot:SetResourceType(resourceID, 1)
-				plot:SetFeatureType(-1)
-				isPlaced = true
-				print("placed some fish")
-			end
-			
-			table.remove(plots, randomNumber)
-		end
-	end
-end
-
 
 --=================================================================================================================
 --=================================================================================================================
@@ -248,41 +225,6 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 end);
 end
 
-
--- Maurya UA
---[[
-local iCiv = GameInfoTypes["CIVILIZATION_MC_MAURYA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
--- from JFD
-
-function MauryaHeal(playerID, unitID, unitX, unitY)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_MAURYA"] and player:IsAlive() then
-		local inFriendlyTerritory = false
-		local unit = player:GetUnitByID(unitID)
-		if ( not unit:IsDead() ) then
-			if unit:GetDomainType() == GameInfoTypes["DOMAIN_AIR"] then return end
-				if Map.GetPlot(unit:GetX(), unit:GetY()):GetOwner() == playerID then
-					inFriendlyTerritory = true
-				end
-		end
-		
-		if inFriendlyTerritory then
-			if not unit:IsHasPromotion(GameInfoTypes["PROMOTION_INSCRIPTIONS_HEAL"]) then
-				unit:SetHasPromotion(GameInfoTypes["PROMOTION_INSCRIPTIONS_HEAL"], true)
-			end
-		else
-			if unit:IsHasPromotion(GameInfoTypes["PROMOTION_INSCRIPTIONS_HEAL"]) then
-				unit:SetHasPromotion(GameInfoTypes["PROMOTION_INSCRIPTIONS_HEAL"], false)
-			end
-		end
-	end
-end
-if bIsActive then
-GameEvents.UnitSetXmauY.Add(MauryaHeal) 
-end --]]
-
 -- Philippine ua
 local iCiv = GameInfoTypes["CIVILIZATION_CB_AGUINALDOPH"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
@@ -340,37 +282,6 @@ local iCiv = GameInfoTypes["CIVILIZATION_MC_NABATEA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 local iZabonah = GameInfoTypes.UNIT_MC_ZABONAH
 
-function ZabonahDiscovery(iPlayer, iUnit, iX, iY) -- from Sukritact
-	
-	local pPlayer = Players[iPlayer]
-	local pUnit = pPlayer:GetUnitByID(iUnit)
-	if pUnit:GetUnitType() ~= iZabonah then return end
-
-	local iTeam = pUnit:GetTeam()
-	
-	-- Iterate to find cities
-	local pPlot = Map.GetPlot(iX, iY)
-	for pAdjacentPlot in PlotAreaSweepIterator(pPlot, pUnit:VisibilityRange() + 3, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
-		local pCity = pAdjacentPlot:GetPlotCity()
-		if pCity then
-			if not(pCity:IsRevealed(iTeam)) then
-				pAdjacentPlot:SetRevealed(iTeam, true);
-
-				local iReward = 0
-				local iRewardExp = 0
-				if pCity:IsCapital() then iReward = 15 end
-				if pCity:IsCapital() then iRewardExp = 5 end
-
-				pPlayer:ChangeGold(iReward)
-				pUnit:ChangeExperience(iRewardExp)
-
-				if (pPlayer:IsHuman() and pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NABATEA"] and Game.GetActivePlayer() == iPlayer and iReward > 0 ) then
-					Events.GameplayAlertMessage(Locale.ConvertTextKey("[COLOR_POSITIVE_TEXT]+{1_Num} [ICON_GOLD] Gold[ENDCOLOR] from discovering {2_City} with a Zabonah", iReward, pCity:GetName()))
-				end				
-			end
-		end
-	end
-end
 -- Nabatea UB
 
 function JFD_TombProduction(playerID)
@@ -389,7 +300,6 @@ end
 
 if bIsActive then
 	GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
-	GameEvents.UnitSetXY.Add(ZabonahDiscovery)
 end
 
 ---- Portogual UB
@@ -575,55 +485,6 @@ end
 local iCiv = GameInfoTypes["CIVILIZATION_MC_OMAN"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
---[[
-function JFD_GetGoldFromDomesticTradeRoutes(player)
-	local numDomesticTRSToConqueredCities = 0
-	local goldFromDomesticTRS = 0
-	local goldFromTradeBuildings = 0
-	local tradeRoutes = player:GetTradeRoutes()
-	for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
-		local domain = tradeRoute.Domain
-		local originatingCity = tradeRoute.FromCity
-		local targetCity = tradeRoute.ToCity
-		if tradeRoute.FromID == tradeRoute.ToID then
-			if targetCity:IsPuppet() or targetCity:IsOccupied() or targetCity:IsHasBuilding(GameInfoTypes["BUILDING_COURTHOUSE"]) then
-				numDomesticTRSToConqueredCities = numDomesticTRSToConqueredCities + 1
-				
-				goldFromDomesticTRS = 8
-			end
-		end
-		
-		for row in GameInfo.Buildings() do
-			local seaGoldBonus = (row.TradeRouteSeaGoldBonus / 100)
-			local recipientBonus = row.TradeRouteRecipientBonus
-			if seaGoldBonus > 0 or recipientBonus > 0 then
-				if originatingCity:IsHasBuilding(row.ID) then
-					goldFromTradeBuildings = goldFromTradeBuildings + seaGoldBonus + recipientBonus 
-				end
-			end
-		end
-	end
-	
-	return (numDomesticTRSToConqueredCities * goldFromDomesticTRS) + (goldFromTradeBuildings / 2)
-end
-
-
-function JFD_DomesticTRGold(playerID)
-	local player = Players[playerID]
-	if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_OMAN"] then
-		local tradeRoutes = player:GetTradeRoutes()
-		local goldFromDomesticTradeRoutes = JFD_GetGoldFromDomesticTradeRoutes(player)
-		if goldFromDomesticTradeRoutes > 0 then
-			player:ChangeGold(goldFromDomesticTradeRoutes -1)
-		end
-	end
-end
-
-
-if bIsActive then
-	GameEvents.PlayerDoTurn.Add(JFD_DomesticTRGold)
-end
---]]
 --- Oman UB
 
 local direction_types = {
@@ -912,23 +773,7 @@ function EAP_Embark_Fix(playerID)
 end
 GameEvents.PlayerDoTurn.Add(EAP_Embark_Fix)
 
-
---local iairgunID = GameInfo.Units.UNIT_HELICOPTER_GUNSHIP
---local iairshipID = GameInfo.Units.UNIT_AIRSHIP
-
---function EAP_EMBARK_FIX(iPlayer, iUnit, iNewUnit)
-    --local pPlayer = Players[iPlayer];
-    --if (pPlayer:IsEverAlive()) then
-		--pUnit = pPlayer:GetUnitByID(iNewUnit);
-        --if (pUnit:GetUnitType() == iairshipID) or (pUnit:GetUnitType() == iairgunID) then
-           -- pUnit:SetHasPromotion(unitEmbarkPromotionID, false)
-			--print("embarkation removed")
-		--end
-   -- end
---end
---GameEvents.UnitUpgraded.Add(EAP_EMBARK_FIX)
-
-
+--[[
 -- New Zealand UA 
 -- Original code by JDF
 
@@ -1059,7 +904,7 @@ if bIsActive then
 	GameEvents.TeamMeet.Add(NZMeetBonus)
 	GameEvents.PlayerDoTurn.Add(MC_MaoriBattalion)
 	GameEvents.PlayerDoTurn.Add(JFD_NewZealand_Defender_PlayerDoTurn)
-end
+end --]]
 
 	-- Tongo UB food
 	-- Code by JFD
@@ -1546,43 +1391,6 @@ if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
 
--- Cuba dummy policy
-
---local iCiv = GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"]
---local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-print("dummy policy loaded - Cuba")
-function DummyPolicyCuba(player)
-	print("working - Cuba")
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID];
-		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
-			if not player:HasPolicy(GameInfoTypes["POLICY_DUMMY_CUBA"]) then
-				if player:GetNumFreePolicies() == 0 then
-					player:SetNumFreePolicies(1)
-					player:SetNumFreePolicies(0)
-					player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_CUBA"], true)
-				elseif player:GetNumFreePolicies() == 1 then
-					player:SetNumFreePolicies(2)
-					player:SetNumFreePolicies(1)
-					player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_CUBA"], true)
-				elseif player:GetNumFreePolicies() == 2 then
-					player:SetNumFreePolicies(3)
-					player:SetNumFreePolicies(2)
-					player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_CUBA"], true)
-				elseif player:GetNumFreePolicies() == 3 then
-					player:SetNumFreePolicies(4)
-					player:SetNumFreePolicies(3)
-					player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_CUBA"], true)
-				elseif player:GetNumFreePolicies() >= 4 then
-					player:SetNumFreePolicies(5)
-					player:SetNumFreePolicies(4)
-					player:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_CUBA"], true)
-				end
-			end
-		end
-	end 
-end
 
 -- 'Nam dummy policy
 
@@ -1678,7 +1486,7 @@ end
 if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
-
+--[[
 -- New zealand dummy policy
 local iCiv = GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
@@ -1698,7 +1506,7 @@ function DummyPolicy(player)
 end
 if bIsActive then
 Events.SequenceGameInitComplete.Add(DummyPolicy)
-end
+end --]]
 -- Kilwa Dummy policy
 local iCiv = GameInfoTypes["CIVILIZATION_MC_KILWA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
@@ -3029,6 +2837,13 @@ function RevealSides()
 		iMaxY = Map.GetHeight()
 		iTeam1 = Players[0]:GetTeam()
 		iTeam2 = Players[1]:GetTeam()
+		local teamSize = 0
+		for playerID, player in pairs(Players) do
+			local player = Players[playerID]
+			if player:GetTeam() == iTeam1 then
+				teamSize = teamSize + 1
+			end
+		end
 		local pPlot
 		local luxIDs = {13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 53, 56, 57,}
 		local luxCount = {}
@@ -3052,22 +2867,35 @@ function RevealSides()
 			end
 		end
 		local numLuxes = 0
+		local numSingles = 0
 		local numDupes = 0
 		local numTrips = 0
+		local numQuads = 0
 		for lux, count in pairs(luxCount) do
 			if count ~= 0 then 
 				numLuxes = numLuxes + 1
+				if count == 2 then
+					numSingles = numSingles + 1
+				elseif count == 4 then
+					numDupes = numDupes + 1
+				elseif count == 6 then 
+					numTrips = numTrips + 1
+				elseif count >= 8 then 
+					numQuads = numQuads + 1
+				end
 			end
-			if count == 4 then
-				numDupes = numDupes + 1
-			end
-			if count >= 6 then
-				numTrips = numTrips + 1
-			end 
 		end
 
 		for playerID, player in pairs(Players) do
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, %d duplicate luxuries, and %d (at least) triplicate luxuries.", numLuxes, numDupes, numTrips), "Luxury Count", -1, -1, -1)
+			if teamSize == 1 then
+				player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map.", numLuxes), "Luxury Count", -1, -1, -1)
+			elseif teamSize == 2 then
+				player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons and %d (at least) duplicates.", numLuxes, numSingles, numDupes + numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			elseif teamSize == 3 then
+				player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons, %d duplicates, and %d (at least) triplicates.", numLuxes, numSingles, numDupes, numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			else
+				player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons, %d duplicates, and %d triplicates, and %d (at least) quadruplicates.", numLuxes, numSingles, numDupes, numTrips, numQuads), "Luxury Count", -1, -1, -1)
+			end
 		end
 	end
 end
