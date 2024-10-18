@@ -452,7 +452,7 @@ function ZabonahRouteGold(iPlayer)
 
 				if (bIsRoute and pUnit:GetCombatLimit() > 0) then
 					pPlayer:ChangeGold(3)
-					pUnit:ChangeExperience(1)
+					pUnit:ChangeExperience(2)
 
 					-- Fancy Notification
 					if iPlayer == Game.GetActivePlayer() then
@@ -863,8 +863,8 @@ local bIsActive = JFD_IsCivilisationActive(iCiv)
 function GiveBonus(nzPlayer, oPlayer)
 	print("[GiveBonus] A meeting bonus has been granted")
         local rewardCulture = 6
-        local rewardScience = 12
-        local rewardGold = 40
+        local rewardScience = 10
+        local rewardGold = 20
         local rewardFaith = 10
 	local random = GetRandom(1, 4)
         if random == 1 then

@@ -14414,12 +14414,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Luxuries[ENDCOLOR]
+				+1 [ICON_PEACE] Faith and +1 [ICON_RESEARCH] Science from [COLOR_POSITIVE_TEXT]Luxuries[ENDCOLOR]. -1 [ICON_HAPPINESS_1] Happiness per City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY_SHORT"> 
 			<Text>
-				Religious Idols
+				Profane Research
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
@@ -14929,7 +14929,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ORAL_TRADITION"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Plantations[ENDCOLOR] +1 [ICON_FOOD] Food from [ICON_RES_BANANA]  [COLOR_POSITIVE_TEXT]Bananas[ENDCOLOR]
+				+1 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Plantations[ENDCOLOR] +1 [ICON_FOOD] Food from [ICON_RES_BANANA]  [COLOR_POSITIVE_TEXT]Bananas[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ORAL_TRADITION_NWS"> 
@@ -15394,7 +15394,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WALLS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] from [COLOR_POSITIVE_TEXT]Walls[ENDCOLOR], +50% City Bombardment Strength. -3 [ICON_HAPPINESS_1] Happiness, +3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food per City.
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] from [COLOR_POSITIVE_TEXT]Walls[ENDCOLOR], +50% City Bombardment Strength. -4 [ICON_HAPPINESS_1] Happiness, +3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food per City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WALLS_SHORT"> 
@@ -16674,6 +16674,16 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_GARDEN_STRATEGY"> 
 			<Text>
 				The Garden increases the speed at which [ICON_GREAT_PEOPLE] Great People are generated in the city by 25%. Gardens can be constructed only in cities next to a river or lake.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COMPANY_TOWN"> 
+			<Text>
+				Company Town
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_COMPANY_TOWN_HELP"> 
+			<Text>
+				-250 Food. +2 Production per Tile.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GEMCUTTER"> 
@@ -113121,7 +113131,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +3 [ICON_CULTURE] Culture and +3 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital +150% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Temples[ENDCOLOR]. Unlocks building the [COLOR_POSITIVE_TEXT]Great Mosque of Djenne[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Piety tree causes a [ICON_PROPHET] Great Prophet to appear. [COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free [COLOR_POSITIVE_TEXT]Garden[ENDCOLOR] in your first 4 cities and allows [ICON_PEACE] Faith purchasing of 1 [ICON_GREAT_PEOPLE] Great Person of every kind with exception to a [ICON_GREAT_SCIENTIST] Great Scientist starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +3 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital +150% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Temples[ENDCOLOR]. Unlocks building the [COLOR_POSITIVE_TEXT]Great Mosque of Djenne[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Piety tree causes a [ICON_PROPHET] Great Prophet to appear. [COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free [COLOR_POSITIVE_TEXT]Garden[ENDCOLOR] in your first 4 cities and allows [ICON_PEACE] Faith purchasing of 1 [ICON_GREAT_PEOPLE] Great Person of every kind with exception to a [ICON_GREAT_SCIENTIST] Great Scientist starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -141202,7 +141212,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CAMELOT_HELP"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Mountains.[NEWLINE][NEWLINE]City must be built within 2 tiles of a Mountain that is inside your territory.
+				+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Mountains in this city.[NEWLINE][NEWLINE]City must be built within 2 tiles of a Mountain that is inside your territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CAMELOT_QUOTE"> 
