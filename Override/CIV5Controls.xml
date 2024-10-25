@@ -44827,5 +44827,16 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
 		</Row>
+		<Row>
+			<Type>PROMOTION_TOTAL_AGRO</Type>
+			<Description>TXT_KEY_PROMOTION_TOTAL_AGRO</Description>
+			<Help>TXT_KEY_PROMOTION_TOTAL_AGRO_HELP</Help>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>KRIS_SWORDSMAN_PROMOTION_ATLAS</IconAtlas>
+			<OpenDefense>-30</OpenDefense>
+			<RoughDefense>-30</RoughDefense>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TOTAL_AGRO</PediaEntry>
+		</Row>
 	</UnitPromotions>
 </GameData>

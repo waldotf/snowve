@@ -279455,6 +279455,11 @@ Fruitstrike
 			<UnitType>UNIT_SWITZ</UnitType>
 			<PromotionType>PROMOTION_MEDIC_II</PromotionType>
 		</Row>
+		<Row>
+			<UnitType>UNIT_SWITZ</UnitType>
+			<PromotionType>PROMOTION_TOTAL_AGRO</PromotionType>
+		</Row>
+
 		<!--
 		<Row> 
 			<UnitType>UNIT_CELT_PICTISH_WARRIOR</UnitType> 

@@ -118094,6 +118094,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				+15% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TOTAL_AGRO"> 
+			<Text>
+				Non Defensive
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TOTAL_AGRO_HELP"> 
+			<Text>
+				-30% [ICON_STRENGTH] Combat Strength when defending.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SHOOTS_GUNPOWDER"> 
 			<Text>
 				Anti Gunpowder
