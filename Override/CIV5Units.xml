@@ -39101,6 +39101,18 @@ Fruitstrike
 			<Description>TXT_KEY_BUILDING_EU_PROD</Description>
 			<DefaultBuilding>BUILDING_EU_PROD</DefaultBuilding>
 		</Row>
+
+		<Row> 
+			<Type>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</Type> 
+			<DefaultBuilding>BUILDING_VATICAN_TRAIT_PROPHET</DefaultBuilding> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
+
 		<Delete Type="BUILDINGCLASS_SYNAGOGUE" />
 		<Delete Type="BUILDINGCLASS_VIHARA" />
 		<Delete Type="BUILDINGCLASS_PAGODA" />
@@ -43722,11 +43734,6 @@ Fruitstrike
 		</Row>
 		-->
 		<Row>
-			<BuildingType>BUILDING_STPETERS</BuildingType>
-			<UnitType>UNIT_PROPHET</UnitType>
-			<NumUnits>1</NumUnits>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_GREAT_LIGHTHOUSE</BuildingType>
 			<UnitType>UNIT_QUINQ</UnitType>
 			<NumUnits>1</NumUnits>
@@ -44178,11 +44185,11 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_STPETERS</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
-		</Row>
+		</Row> -->
 	</Building_PrereqBuildingClasses>
 
 	<Table name="Building_ResourceCultureChanges">
@@ -48894,6 +48901,41 @@ Fruitstrike
 			<BuildingType>BUILDING_BYZANTIUM_TRAIT</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_PROPHET</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_SCIENTIST</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_MERCHANT</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_ENGINEER</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_WRITER</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_ARTIST</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VATICAN_TRAIT_MUSICIAN</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PANAMA</BuildingType>
@@ -78013,7 +78055,7 @@ Fruitstrike
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>true</HolyCity>
+			<HolyCity>false</HolyCity>
 			<NumCityCostMod>30</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
@@ -92500,6 +92542,155 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_PROD</BuildingClass>
 		</Row>
+
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_PROPHET</Type> 
+			<Description>VaticanFaithTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_SCIENTIST</Type> 
+			<Description>VaticanFaithTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_MERCHANT</Type> 
+			<Description>VaticanGoldTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_ENGINEER</Type> 
+			<Description>VaticanFaithTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_WRITER</Type> 
+			<Description>VaticanFaithTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_ARTIST</Type> 
+			<Description>VaticanFaithTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_VATICAN_TRAIT_MUSICIAN</Type> 
+			<Description>VaticanFaithTrait</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_VATICAN_TRAIT_YIELDS</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+
 		<Delete Type="BUILDING_SYNAGOGUE" />
 		<Delete Type="BUILDING_VIHARA" />
 		<Delete Type="BUILDING_PAGODA" />

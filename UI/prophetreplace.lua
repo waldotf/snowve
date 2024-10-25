@@ -1167,6 +1167,53 @@ if bIsActive then
 	GameEvents.GreatPersonExpended.Add(ByzantiumGreatPeopleTrait)
 end
 
+-- Vatican UA 
+local iCiv = GameInfoTypes["CIVILIZATION_VATICAN"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+function VaticanGreatLeachTrait(playerID, unitID)
+	print("working vatican trait")
+	local player = Players[playerID]
+	local civ = player:GetCivilizationType()
+	if civ ~= GameInfoTypes["CIVILIZATION_VATICAN"] then
+		for otherPlayerID, otherPlayer in pairs(Players) do
+			-- Find the Vatican player on the same team
+			if otherPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_VATICAN"] and otherPlayer:GetTeam() == player:GetTeam() then
+				local buildingType = nil
+
+				-- Determine the building type to add
+				if unitID == GameInfoTypes["UNIT_PROPHET"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_PROPHET"
+				elseif unitID == GameInfoTypes["UNIT_SCIENTIST"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_SCIENTIST"
+				elseif unitID == GameInfoTypes["UNIT_MERCHANT"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_MERCHANT"
+				elseif unitID == GameInfoTypes["UNIT_ENGINEER"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_ENGINEER"
+				elseif unitID == GameInfoTypes["UNIT_WRITER"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_WRITER"
+				elseif unitID == GameInfoTypes["UNIT_ARTIST"] or unitID == GameInfoTypes["UNIT_ITALARTIST"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_ARTIST"
+				elseif unitID == GameInfoTypes["UNIT_MUSICIAN"] or unitID == GameInfoTypes["UNIT_LEU_COMPARSA_FOLKLORICA"] then
+					buildingType = "BUILDING_VATICAN_TRAIT_MUSICIAN"
+				end
+			
+				if buildingType ~= nil then
+					print(string.format("Adding building: %s", buildingType))
+					for pCity in otherPlayer:Cities() do
+						local numBuildings = pCity:GetNumBuilding(GameInfoTypes[buildingType])
+						pCity:SetNumRealBuilding(GameInfoTypes[buildingType], numBuildings + 1)
+					end
+				end
+			end 
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.GreatPersonExpended.Add(VaticanGreatLeachTrait)
+end
+
 -- Kilwa UA 
 -- Ah, Optimization! Thanks JFD!
 local iCiv = GameInfoTypes["CIVILIZATION_MC_KILWA"]
