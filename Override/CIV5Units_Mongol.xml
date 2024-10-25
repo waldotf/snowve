@@ -11664,7 +11664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -17579,7 +17579,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STPETERS_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral and Great Prophet.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral and Great Prophet.[NEWLINE][NEWLINE]Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SUBTERRANEAN_COLONY"> 
@@ -55200,17 +55200,17 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_VATICAN_ADJECTIVE"> 
 			<Text>
-				Vatican
+				Papal States
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_VATICAN_DESC"> 
 			<Text>
-				Vatican Empire
+				The Papal States
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_VATICAN_SHORT_DESC"> 
 			<Text>
-				Vatican
+				Papal States
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_VENICE_ADJECTIVE"> 
@@ -66349,7 +66349,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101004,7 +101004,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -118094,6 +118094,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				+15% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TOTAL_AGRO"> 
+			<Text>
+				Non Defensive
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TOTAL_AGRO_HELP"> 
+			<Text>
+				-30% [ICON_STRENGTH] Combat Strength when defending.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SHOOTS_GUNPOWDER"> 
 			<Text>
 				Anti Gunpowder
@@ -134931,12 +134941,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Receive +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_CULTURE] Culture, [ICON_PEACE] Faith, and [ICON_RESEARCH] Science from every Holy Site. Receives 2 free World Congress Delegates.
+				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
 			<Text>
-				The Holy See
+				The Sacred Levy
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ"> 
