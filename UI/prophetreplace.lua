@@ -2817,6 +2817,11 @@ end
 
 GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
 
+-- japan gdr launch
+-- currently removed, i don't want nukes getting air range from lockheed
+
+--[[
+
 local nuclearMissileID = GameInfoTypes["UNIT_NUCLEAR_MISSILE"]
 local metalGearID = GameInfoTypes["UNIT_METAL_GEAR"]
 local rangePromotionID = GameInfoTypes["PROMOTION_AIR_RANGE"]
@@ -2844,7 +2849,7 @@ local bIsActive = JFD_IsCivilisationActive(GameInfoTypes["CIVILIZATION_JAPAN"])
 if bIsActive then
 	GameEvents.RebaseTo.Add(OnUnitRebased)
 end
-
+--]]
 
 -- map reveal options 
 -- Author: Ashwin

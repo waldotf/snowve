@@ -270333,10 +270333,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_AIR_RANGE</PromotionType>
-			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_SORTIE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
 		</Row>
