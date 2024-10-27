@@ -2947,8 +2947,7 @@ function RevealSides()
 	end
 end
 
-if Game.IsOption("GAMEOPTION_REVEAL_WONDERS") then 
-
+if Game.IsOption("GAMEOPTION_REVEAL_WONDERS") then
 	Events.SequenceGameInitComplete.Add(RevealWonders)
 end
 
