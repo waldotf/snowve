@@ -39369,6 +39369,16 @@ Fruitstrike
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
+		<Row> 
+			<Type>BUILDINGCLASS_LOCKHEED</Type> 
+			<DefaultBuilding>BUILDING_LOCKHEED</DefaultBuilding> 
+			<MaxGlobalInstances>1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -47655,6 +47665,26 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_NATANZ</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_LOCKHEED</BuildingType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_LOCKHEED</BuildingType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_AIRPORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_AIRPORT</BuildingType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
 			<Modifier>10</Modifier>
 		</Row>
 	</Building_UnitCombatProductionModifiers>
@@ -94534,6 +94564,30 @@ Fruitstrike
 			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
 			<FreeBuildingThisCity>BUILDINGCLASS_NUCLEAR_PLANT</FreeBuildingThisCity>
 			<ResourceSpawn>RESOURCE_URANIUM</ResourceSpawn>
+		</Row>
+		<Row> 
+			<Type>BUILDING_LOCKHEED</Type> 
+			<Description>TXT_KEY_BUILDING_LOCKHEED</Description>
+			<Civilopedia>TXT_KEY_BUILDING_LOCKHEED</Civilopedia> 
+			<Help>TXT_KEY_WONDER_LOCKHEED_HELP</Help>
+			<Quote>TXT_KEY_WONDER_LOCKHEED_QUOTE</Quote> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>1250</Cost> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>100</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_LOCKHEED</BuildingClass> 
+			<MaxStartEra>ERA_ATOMIC</MaxStartEra> 
+			<PrereqTech>TECH_ROCKETRY</PrereqTech> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<SpecialistCount>2</SpecialistCount> 
+			<GreatPeopleRateChange>2</GreatPeopleRateChange> 
+			<ArtDefineTag>ART_DEF_BUILDING_AIRPORT</ArtDefineTag>
+			<PortraitIndex>4</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
+			<FreePromotion>PROMOTION_AIR_RANGE</FreePromotion>
 		</Row>
 	</Buildings>
 
@@ -278056,6 +278110,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_VIETCONG</UnitType>
+			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_GUIDED_MISSILE</UnitType>
 			<PromotionType>PROMOTION_EVASION_II</PromotionType>
 		</Row>
@@ -279025,14 +279083,6 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_VIETCONG</UnitType>
-			<PromotionType>PROMOTION_INVISIBLE_SUBMARINE</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_VIETCONG</UnitType>
-			<PromotionType>PROMOTION_HOVERING_UNIT</PromotionType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_HITTITE_CHARIOT</UnitType>
 			<PromotionType>PROMOTION_DEFENDING_BONUS</PromotionType>
 		</Row>
@@ -279683,7 +279733,6 @@ Fruitstrike
 			<UnitType>UNIT_NUCLEAR_SUBMARINE</UnitType>
 			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
 		</Row>
-		<Delete UnitType="UNIT_VIETCONG" />
 		<Row>
 			<UnitType>UNIT_RIFLEMAN</UnitType>
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
@@ -285940,7 +285989,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MODERN_HELICOPTERGUNSHIP_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HELICOPTER_GUNSHIP_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_HELICOPTER_GUNSHIP</Help>
-			<Combat>65</Combat>
+			<Combat>70</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>680</Cost>
 			<FaithCost>1020</FaithCost>
@@ -296926,9 +296975,9 @@ Fruitstrike
 			<Type>UNIT_VIETCONG</Type>
 			<Description>TXT_KEY_UNIT_VIETCONG</Description>
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_INFANTRY_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_INFANTRY</Help>
-			<Combat>75</Combat>
+			<Strategy>TXT_KEY_UNIT_VIETCONG_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_VIETCONG_HELP</Help>
+			<Combat>80</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>750</FaithCost>

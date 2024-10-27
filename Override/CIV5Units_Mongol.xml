@@ -14679,7 +14679,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AIRPORT_HELP"> 
 			<Text>
-				Allows airlifts to or from this city. [COLOR_POSITIVE_TEXT]Increases air unit capacity of the city from 6 to 10.[ENDCOLOR] 50% of the [ICON_CULTURE] Culture from World Wonders, Natural Wonders, and Improvements (Landmarks, Moai, Chateau) is added to the [ICON_TOURISM] Tourism output of the city. [ICON_TOURISM] Tourism output from Great Works +50%.
+				Allows airlifts to or from this city. [COLOR_POSITIVE_TEXT]Increases air unit capacity of the city from 6 to 10.[ENDCOLOR] 50% of the [ICON_CULTURE] Culture from World Wonders, Natural Wonders, and Improvements (Landmarks, Moai, Chateau) is added to the [ICON_TOURISM] Tourism output of the city. [ICON_TOURISM] Tourism output from Great Works +50%. Additional +10% Production bonus towards Fighter and Bomber class units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AIRPORT_STRATEGY"> 
@@ -15040,6 +15040,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_WONDER_NATANZ_QUOTE"> 
 			<Text>
 				[NEWLINE][TAB][TAB]"We believe that adding to nuclear weapons and other types of weapons of mass destruction, such as chemical weapons and biological weapons, are a serious threat to humanity. The Iranian nation, which itself is a victim of the use of chemical weapons, feels more than other nations the danger of the production and accumulation of such weapons and is ready to put all its resources in the way of dealing with it. We consider the use of these weapons to be haram (forbidden), and the effort to protect mankind from this great disaster is everyone's duty." Iranian Diplomatic Mission[NEWLINE][TAB]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_LOCKHEED"> 
+			<Text>
+				Lockheed Martin
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LOCKHEED_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]The world's largest defense contractor.[NEWLINE][TAB]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BRANDENBURG_GATE"> 
@@ -138710,6 +138723,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Viet Cong
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_HELP_VIETCONG"> 
+			<Text>
+				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and has a bonus aginst Aircraft.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_VIETCONG_STRATEGY"> 
+			<Text>
+				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and has a bonus aginst Aircraft.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VOORTREKKER"> 
 			<Text>
 				Unique unit for the Boers Republic. Replaces the Great War Infantry. Marginally cheaper and can build farms fast. Has a combat bonus when defending and heals completely upon killing a unit.
@@ -140103,7 +140126,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NATANZ_HELP"> 
 			<Text>
-				Provides 2 Great Engineer slots, a free Nuclear Plant, and a spawns a Uranium tile in the city. It also provides a 10% Porduction modifier towards building Nuclear Missile units.
+				Provides 2 Great Engineer slots, a free Nuclear Plant, and a spawns a Uranium tile in the city. It also provides a 10% Production modifier towards building Nuclear Missile units.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LOCKHEED_HELP"> 
+			<Text>
+				Provides 2 Great Merchant slots, gives 25% Production towards Plane units in the city, and gives all Air units Range.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
