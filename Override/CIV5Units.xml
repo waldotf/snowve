@@ -44323,6 +44323,11 @@ Fruitstrike
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_NATANZ</BuildingType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
 	</Building_ResourceQuantity>
 
 	<Table name="Building_ResourceQuantityRequirements">
@@ -47645,6 +47650,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_ZAVOD</BuildingType>
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NATANZ</BuildingType>
+			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
 			<Modifier>10</Modifier>
 		</Row>
 	</Building_UnitCombatProductionModifiers>
@@ -94500,6 +94510,30 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row> 
+			<Type>BUILDING_NATANZ</Type> 
+			<Description>TXT_KEY_BUILDING_NATANZ</Description>
+			<Civilopedia>TXT_KEY_BUILDING_NATANZ</Civilopedia> 
+			<Help>TXT_KEY_WONDER_NATANZ_HELP</Help>
+			<Quote>TXT_KEY_WONDER_NATANZ_QUOTE</Quote> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>1203</Cost> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>100</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_NATANZ</BuildingClass> 
+			<MaxStartEra>ERA_ATOMIC</MaxStartEra> 
+			<PrereqTech>TECH_ATOMIC_THEORY</PrereqTech> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<SpecialistCount>2</SpecialistCount> 
+			<GreatPeopleRateChange>2</GreatPeopleRateChange> 
+			<PortraitIndex>43</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
+			<FreeBuildingThisCity>BUILDINGCLASS_NUCLEAR_PLANT</FreeBuildingThisCity>
+			<ResourceSpawn>RESOURCE_URANIUM</ResourceSpawn>
 		</Row>
 	</Buildings>
 
@@ -304862,7 +304896,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>4</Range>
+			<Range>8</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_TACTICAL_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -304951,7 +304985,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>6</Range>
+			<Range>8</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_DIRTY_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>

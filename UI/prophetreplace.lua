@@ -2397,8 +2397,10 @@ function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
 
 	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
+		local UraniumBuilding = GameInfoTypes["BUILDING_ALTERNATIVE_URANIUM"];
 		local pCity = player:GetCapitalCity(); 
-		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ALTERNATIVE_URANIUM"], 1);
+		local iNumToSet = pCity:GetNumBuilding(UraniumBuilding) + 1
+		pCity:SetNumRealBuilding(UraniumBuilding, iNumToSet)
 	end
 end
 
@@ -2758,6 +2760,9 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
+-- Hoover Dam 
+-- Author: Ashwin
+
 local riverHammers = GameInfoTypes["BUILDING_RIVER_HAMMERS"]
 local riverGold = GameInfoTypes["BUILDING_RIVER_GOLD"]
 
@@ -2811,8 +2816,6 @@ function HooverHammerSwitch(playerID)
 end
 
 GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
-
--- japan gdr give range promo to nukes based in them
 
 local nuclearMissileID = GameInfoTypes["UNIT_NUCLEAR_MISSILE"]
 local metalGearID = GameInfoTypes["UNIT_METAL_GEAR"]
