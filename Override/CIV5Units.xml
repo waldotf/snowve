@@ -285985,7 +285985,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MODERN_HELICOPTERGUNSHIP_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HELICOPTER_GUNSHIP_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_HELICOPTER_GUNSHIP</Help>
-			<Combat>70</Combat>
+			<Combat>65</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>680</Cost>
 			<FaithCost>1020</FaithCost>
