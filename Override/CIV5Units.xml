@@ -39391,6 +39391,16 @@ Fruitstrike
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
+		<Row> 
+			<Type>BUILDINGCLASS_CERN</Type> 
+			<DefaultBuilding>BUILDING_CERN</DefaultBuilding> 
+			<MaxGlobalInstances>1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -94600,6 +94610,30 @@ Fruitstrike
 			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
 			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
 			<FreePromotion>PROMOTION_AIR_RANGE</FreePromotion>
+		</Row>
+		<Row> 
+			<Type>BUILDING_CERN</Type> 
+			<Description>TXT_KEY_BUILDING_CERN</Description>
+			<Civilopedia>TXT_KEY_BUILDING_CERN</Civilopedia> 
+			<Help>TXT_KEY_WONDER_CERN_HELP</Help>
+			<Quote>TXT_KEY_WONDER_CERN_QUOTE</Quote> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>1250</Cost> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>100</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_CERN</BuildingClass> 
+			<MaxStartEra>ERA_ATOMIC</MaxStartEra> 
+			<PrereqTech>TECH_PARTICLE_PHYSICS</PrereqTech> 
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
+			<SpecialistCount>2</SpecialistCount> 
+			<GreatPeopleRateChange>2</GreatPeopleRateChange> 
+			<ArtDefineTag>ART_DEF_BUILDING_AIRPORT</ArtDefineTag>
+			<PortraitIndex>4</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
+			<FreePromotion>PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</FreePromotion>
 		</Row>
 	</Buildings>
 

@@ -15055,6 +15055,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[NEWLINE][TAB][TAB]The world's largest defense contractor.[NEWLINE][TAB]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_CERN"> 
+			<Text>
+				Large Hadron Collider
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_CERN_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]"We have made the discovery of a new particle - a completely new particle - which is most probably very different from all the other particles. It's nearly a once in a lifetime experience, I would say." - Rolf-Dieter Heuer, director of CERN[NEWLINE][TAB]
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BRANDENBURG_GATE"> 
 			<Text>
 				Brandenburg Gate
@@ -140137,6 +140150,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_LOCKHEED_HELP"> 
 			<Text>
 				Provides 2 Great Merchant slots, gives 25% Production towards Plane units in the city, and gives all Air units Range.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_CERN_HELP"> 
+			<Text>
+				Provides 2 Great Scientist slots. Gives all non-Air units 25 HP healed on kill.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
