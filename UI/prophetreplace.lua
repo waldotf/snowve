@@ -1913,6 +1913,8 @@ local sUnitType = "UNIT_PROPHET"
 local iProphetID = GameInfo.Units.UNIT_PROPHET.ID
 local iProphetOverride = GameInfo.Units.UNIT_DALAILAMA.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_TIBET"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_TIBET"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function TibetOverride(iPlayer, iUnit)
     local pPlayer = Players[iPlayer];
@@ -1929,7 +1931,9 @@ function TibetOverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(TibetOverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(TibetOverride)
+end
 
 
 -- krivis
@@ -1941,6 +1945,8 @@ local sUnitType = "UNIT_PROPHET"
 local iProphetID = GameInfo.Units.UNIT_PROPHET.ID
 local iProphetOverride = GameInfo.Units.UNIT_KRIVIS.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_LITHUANIA"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_LITHUANIA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function KriviOverride(iPlayer, iUnit)
     local pPlayer = Players[iPlayer];
@@ -1957,7 +1963,9 @@ function KriviOverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(KriviOverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(KriviOverride)
+end
 
 
 -- mpiambina
@@ -1968,6 +1976,8 @@ local sUnitType = "UNIT_INQUISITOR"
 local iProphetID = GameInfo.Units.UNIT_INQUISITOR.ID
 local iProphetOverride = GameInfo.Units.UNIT_MPIAMBINA.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_MALAGASY"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function MadaOverride(iPlayer, iUnit)
     local pPlayer = Players[iPlayer];
@@ -1984,7 +1994,9 @@ function MadaOverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(MadaOverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(MadaOverride)
+end
 
 
 ----////--------------------------------------------------
@@ -1995,6 +2007,8 @@ local OldUnitType = "UNIT_WORKER"
 local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
 local newUnitID = GameInfo.Units.UNIT_ARGENTINA_WORKER.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_ARGENTINA"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_ARGENTINA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function ArgentinaWorkerOverride(iPlayer, iUnit)
     local pPlayer = Players[iPlayer];
@@ -2011,7 +2025,9 @@ function ArgentinaWorkerOverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(ArgentinaWorkerOverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(ArgentinaWorkerOverride)
+end
 
 
 -- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
@@ -2036,7 +2052,9 @@ function ArgentinaWorkerROverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(ArgentinaWorkerROverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(ArgentinaWorkerROverride)
+end
 
 ----////--------------------------------------------------
 				--- CHILE ADMIRAL ---
@@ -2046,6 +2064,8 @@ local OldUnitType = "UNIT_GREAT_ADMIRAL"
 local oldUnitID = GameInfo.Units.UNIT_GREAT_ADMIRAL.ID
 local newUnitID = GameInfo.Units.UNIT_CHILE_GREAT_ADMIRAL.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_CHILE"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_CHILE"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function ChileAdmiralOverride(iPlayer, iUnit)
     local pPlayer = Players[iPlayer];
@@ -2062,7 +2082,9 @@ function ChileAdmiralOverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(ChileAdmiralOverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(ChileAdmiralOverride)
+end
 
 --- Now reverse it so other civs wont get it by various means
 local OldUnitType = "UNIT_CHILE_GREAT_ADMIRAL"
@@ -2085,34 +2107,66 @@ function ChileAdmiralROverride(iPlayer, iUnit)
     end
 end
 
-Events.SerialEventUnitCreated.Add(ChileAdmiralROverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(ChileAdmiralROverride)
+end
 
 ----////--------------------------------------------------
-
+				--- VIETNAM WORKER ---
 ----////--------------------------------------------------
 
---local OldUnitType = "UNIT_WORKER"
---local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
---local newUnitID = GameInfo.Units.UNIT_ARGENTINA_WORKER.ID
---local iCivType = GameInfo.Civilizations["CIVILIZATION_AYYUBID"].ID
+local OldUnitType = "UNIT_WORKER"
+local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_VIETNAM_WORKER.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_VIET"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_VIET"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 
---function AyyuOverride(iPlayer, iUnit)
-  --  local pPlayer = Players[iPlayer];
-  --  if (pPlayer:IsEverAlive()) then
-    --    if (pPlayer:GetCivilizationType() == iCivType) then
-     --  	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-	--	pUnit = pPlayer:GetUnitByID(iUnit);
-           --     if (pUnit:GetUnitType() == oldUnitID) then
-            --        local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-              --      newUnit:Convert(pUnit);
-			--		newUnit:SetMoves(pUnit:MaxMoves())
-               -- end
-           -- end
-       -- end
-    --end
---end
+function VietnamWorkerOverride(iPlayer, iUnit)
+    local pPlayer = Players[iPlayer];
+    if (pPlayer:IsEverAlive()) then
+        if (pPlayer:GetCivilizationType() == iCivType) then
+       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
+		pUnit = pPlayer:GetUnitByID(iUnit);
+                if (pUnit:GetUnitType() == oldUnitID) then
+                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
+                    newUnit:Convert(pUnit);
+                end
+            end
+        end
+    end
+end
 
---Events.SerialEventUnitCreated.Add(AyyuOverride)
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(VietnamWorkerOverride)
+end
+
+
+-- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
+
+local OldUnitType = "UNIT_VIETNAM_WORKER"
+local oldUnitID = GameInfo.Units.UNIT_VIETNAM_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_WORKER.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_VIETNAM"].ID
+
+function ArgentinaWorkerROverride(iPlayer, iUnit)
+    local pPlayer = Players[iPlayer];
+    if (pPlayer:IsEverAlive()) then
+        if (not pPlayer:GetCivilizationType() == iCivType) then
+       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
+		pUnit = pPlayer:GetUnitByID(iUnit);
+                if (pUnit:GetUnitType() == oldUnitID) then
+                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
+                    newUnit:Convert(pUnit);
+                end
+            end
+        end
+    end
+end
+
+if bIsActive then
+	Events.SerialEventUnitCreated.Add(VietnamWorkerROverride)
+end
 
 
 
