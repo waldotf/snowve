@@ -93456,7 +93456,7 @@ Fruitstrike
 			<Type>BUILDING_JINJA</Type>
 			<BuildingClass>BUILDINGCLASS_JINJA</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>225</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_JINJA</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
