@@ -721,27 +721,37 @@ if bIsActive then
 GameEvents.PlayerDoTurn.Add(RomaniaGACulture)
 end
 
--- California UA, food carryover during Golden Age
+-- California UA, food carryover during Golden Age and ga points from growing
 
 local iCiv = GameInfoTypes["CIVILIZATION_CALI"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
+local caliFoodBuilding = GameInfoTypes["BUILDING_CALIFORNIA_TRAIT"]
 
 function CaliforniaGAFood(playerID)
 	local player = Players[playerID]
 	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_CALI"] and player:IsAlive() then
-		for city in player:Cities() do
-			if (city:GetNumBuilding(GameInfoTypes["BUILDING_CALIFORNIA_TRAIT"]) > 0 ) then 
-				city:SetNumRealBuilding(GameInfoTypes["BUILDING_CALIFORNIA_TRAIT"], 0)
-			end
-			if player:IsGoldenAge() then
-				city:SetNumRealBuilding(GameInfoTypes["BUILDING_CALIFORNIA_TRAIT"], 1)
-			end
+		local city = player:GetCapitalCity();
+		if (city:GetNumBuilding(caliFoodBuilding) > 0) then 
+			city:SetNumRealBuilding(caliFoodBuilding, 0)
 		end
+		if player:IsGoldenAge() then
+			city:SetNumRealBuilding(caliFoodBuilding, 1)
+		end
+	end
+end
+
+function CaliforniaGAPoints(iX, iY, oldPopulation, newPopulation)
+	local plot = Map.GetPlot(iX, iY)
+	local city = plot:GetPlotCity();
+	local player = Players[city:GetOwner()];
+	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_CALI"] and player:IsAlive() and city == player:GetCapitalCity() then
+		player:ChangeGoldenAgeProgressMeter(newPopulation)
 	end
 end
 
 if bIsActive then
 	GameEvents.PlayerDoTurn.Add(CaliforniaGAFood)
+	GameEvents.SetPopulation.Add(CaliforniaGAPoints)
 end
 
 -- Maori Promotion (UA) 

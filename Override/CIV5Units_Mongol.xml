@@ -318,7 +318,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC">			
-		<Text>Cities get an additional 10% Food carryover during Golden Ages.</Text>
+		<Text>Each time the Capital grows, gain Golden Age points equal to its population. The Capital recieves an additional 10% Food carryover during Golden Ages.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC">			
 		<Text>Gold Rush</Text>
