@@ -318,7 +318,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC">			
-		<Text>Cities get an additional 10% food carryover during Golden Ages.</Text>
+		<Text>Cities get an additional 10% Food carryover during Golden Ages.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC">			
 		<Text>Gold Rush</Text>
@@ -143226,6 +143226,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HOF">
 			<Text>Hof</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_JINJA">
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Jinjas (+1 [ICON_CULTURE] Culture, 15 Experience, 1 Engineer Slot)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
+			<Text>Jinjas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_JINJA">
+			<Text>Jinja</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_FARMERS_MARKET"> 
 			<Text>Farmer's Market</Text>

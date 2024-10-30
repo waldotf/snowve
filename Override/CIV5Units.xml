@@ -26913,6 +26913,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_JINJAS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_JINJA</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_MOSQUES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MOSQUE</BuildingClassType>
 		</Row>
@@ -35682,6 +35686,348 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
+		<Delete Type="BELIEF_SYNAGOGUES" />
+		<Delete Type="BELIEF_VIHARAS" />
+		<Delete Type="BELIEF_PAGODAS" />
+		<Delete Type="BELIEF_MONASTERIES" />
+		<Delete Type="BELIEF_MANDIRS" />
+		<Delete Type="BELIEF_GURDWARAS" />
+		<Row>
+			<Type>BELIEF_SYNAGOGUES</Type>
+			<Description>TXT_KEY_BELIEF_SYNAGOGUES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SYNAGOGUES_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_VIHARAS</Type>
+			<Description>TXT_KEY_BELIEF_VIHARAS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_VIHARAS_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_CHURCH</Type>
+			<Description>TXT_KEY_BELIEF_CHURCH</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CHURCH_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_PAGODA</Type>
+			<Description>TXT_KEY_BELIEF_PAGODA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_PAGODA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_MAN</Type>
+			<Description>TXT_KEY_BELIEF_MAN</Description>
+			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_MONA</Type>
+			<Description>TXT_KEY_BELIEF_MONA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_MONA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_GUG</Type>
+			<Description>TXT_KEY_BELIEF_GUG</Description>
+			<ShortDescription>TXT_KEY_BELIEF_GUG_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_STUPA</Type>
+			<Description>TXT_KEY_BELIEF_STUPA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_STUPA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_KIVA</Type>
+			<Description>TXT_KEY_BELIEF_KIVA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_KIVA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_HOF</Type>
+			<Description>TXT_KEY_BELIEF_HOF</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HOF_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_JINJAS</Type>
+			<Description>TXT_KEY_BELIEF_JINJA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_JINJA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Delete Type="BELIEF_HOLY_ORDER" />
+		<Delete Type="BELIEF_ITINERANT_PREACHERS" />
+		<Delete Type="BELIEF_MESSIAH" />
+		<Delete Type="BELIEF_MISSIONARY_ZEAL" />
+		<Delete Type="BELIEF_RELIGIOUS_TEXTS" />
+		<Delete Type="BELIEF_RELIGIOUS_UNITY" />
+		<Delete Type="BELIEF_JUST_WAR" />
+		<Delete Type="BELIEF_KARMA" />
+		<Delete Type="BELIEF_KOTEL" />
+		<Delete Type="BELIEF_HAJJJJ" />
+		<Delete Type="BELIEF_DARMA" />
+		<Delete Type="BELIEF_DISCIPLEZ" />
+		<Delete Type="BELIEF_DALAI_LAMA" />
+		<Delete Type="BELIEF_PROMISED_LAND" />
+		<Delete Type="BELIEF_DIVINE_INSPIRATION" />
+		<Delete Type="BELIEF_CRAFTWORKS" />
+		<Row>
+			<Type>BELIEF_DIVINE_INSPIRATION_WVE</Type>
+			<Description>TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE</Description>
+			<ShortDescription>TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_KARMA</Type>
+			<Description>TXT_KEY_BELIEF_KARMA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_KARMA_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_DHARMA</Type>
+			<Description>TXT_KEY_BELIEF_DHARMA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_DHARMA_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_HAJJ</Type>
+			<Description>TXT_KEY_BELIEF_HAJJ</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HAJJ_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_CHRISTMAS</Type>
+			<Description>TXT_KEY_BELIEF_CHRISTMAS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CHRISTMAS_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_RAMADAN</Type>
+			<Description>TXT_KEY_BELIEF_RAMADAN</Description>
+			<ShortDescription>TXT_KEY_BELIEF_RAMADAN_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_KOTEL</Type>
+			<Description>TXT_KEY_BELIEF_KOTEL</Description>
+			<ShortDescription>TXT_KEY_BELIEF_KOTEL_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_ALAMR</Type>
+			<Description>TXT_KEY_BELIEF_ALAMR</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ALAMR_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Delete Type="BELIEF_CHORAL_MUSIC" />
+		<Delete Type="BELIEF_MONASTERIES" />
+		<Delete Type="BELIEF_PEACE_GARDENS" />
+		<Delete Type="BELIEF_RELIGIOUS_FART" />
+		<Delete Type="BELIEF_GURUSHIP" />
+		<Delete Type="BELIEF_SERVANTS" />
+		<Delete Type="BELIEF_FAITH_HEALERS" />
+		<Delete Type="BELIEF_HOLY_WARRIORS" />
+		<Delete Type="BELIEF_RELIGIOUS_FERVOR" />
+		<Delete Type="BELIEF_SACRED_SITES" />
+		<Delete Type="BELIEF_PEACE_GARDEN" />
+		<Delete Type="BELIEF_PEACE_GARDENZ" />
+		<Row>
+			<Type>BELIEF_XIAN</Type>
+			<Description>TXT_KEY_BELIEF_XIAN</Description>
+			<ShortDescription>TXT_KEY_BELIEF_XIAN_SHORT</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_CLERGY</Type>
+			<Description>TXT_KEY_BELIEF_CLERGY</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CLERGY_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_ANOINTED_DEFENDERS</Type>
+			<Description>TXT_KEY_BELIEF_ANOINTED_DEFENDERS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ANOINTED_DEFENDERS_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_CREATIVE_DISCIPLES</Type>
+			<Description>TXT_KEY_BELIEF_CREATIVE_DISCIPLES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_PEACE_GARDEN</Type>
+			<Description>TXT_KEY_BELIEF_PEACE_GARDEN</Description>
+			<ShortDescription>TXT_KEY_BELIEF_PEACE_GARDEN_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_SERVANTS</Type>
+			<Description>TXT_KEY_BELIEF_SERVANTS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SERVANTS_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_CHORAL_MUSIQ</Type>
+			<Description>TXT_KEY_BELIEF_CHORAL_MUSIQ</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_BLESSED_ARM</Type>
+			<Description>TXT_KEY_BELIEF_BLESSED_ARM</Description>
+			<ShortDescription>TXT_KEY_BELIEF_BLESSED_ARM_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_ZODIAC</Type>
+			<Description>TXT_KEY_BELIEF_ZODIAC</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ZODIAC_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_FUKUJIN</Type>
+			<Description>TXT_KEY_BELIEF_FUKUJIN</Description>
+			<ShortDescription>TXT_KEY_BELIEF_FUKUJIN_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_GREED</Type>
+			<Description>TXT_KEY_BELIEF_GREED</Description>
+			<ShortDescription>TXT_KEY_BELIEF_GREED_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_HAWKS_SPIRIT</Type>
+			<Description>TXT_KEY_BELIEF_HAWKS_SPIRIT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Delete Type="BELIEF_INTERFAITH_DIALOGUE" />
+		<Delete Type="BELIEF_PAPAL_PRIMACY" />
+		<Delete Type="BELIEF_PEACE_LOVING" />
+		<Delete Type="BELIEF_PILGRIMAGE" />
+		<Delete Type="BELIEF_CHARITABLE_MISSIONS" />
+		<Delete Type="BELIEF_RELIQUARY" />
+		<Delete Type="BELIEF_DAWAHH" />
+		<Delete Type="BELIEF_ZAKATT" />
+		<Delete Type="BELIEF_MITHRAEA" />
+		<Delete Type="BELIEF_HOLY_WARRIORS" />
+		<Delete Type="BELIEF_ONE_WITH_NATURE" />
+		<Delete Type="BELIEF_LOVE" />
+		<Delete Type="BELIEF_TEARS_OF_GODS" />
+		<Delete Type="BELIEF_MESSENGER_GODS" />
+		<Delete Type="BELIEF_FAITH_HEALERS" />
+		<Delete Type="BELIEF_SPIRITUALS" />
+		<Delete Type="BELIEF_WALLS" />
+		<Row>
+			<Type>BELIEF_ANALECT</Type>
+			<Description>TXT_KEY_BELIEF_ANALECT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ANALECT_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
+		<Row>
+			<Type>BELIEF_WORK_SPIRITUALS</Type>
+			<Description>TXT_KEY_BELIEF_SPIRITUALS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SPIRITUALS_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
+		<Row>
+			<Type>BELIEF_PROTECC</Type>
+			<Description>TXT_KEY_BELIEF_PROTECC</Description>
+			<ShortDescription>TXT_KEY_BELIEF_PROTECC_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
+		<Row>
+			<Type>BELIEF_COUNCIL_OF_SHEPHERDS</Type>
+			<Description>TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
+		<Row>
+			<Type>BELIEF_ALT</Type>
+			<Description>TXT_KEY_BELIEF_ALT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ALT_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
+		<Row>
+			<Type>BELIEF_GODDESS_LOVE</Type>
+			<Description>TXT_KEY_BELIEF_GODDESS_LOVE</Description>
+			<ShortDescription>TXT_KEY_BELIEF_GODDESS_LOVE_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+			<HappinessPerCity>1</HappinessPerCity>
+			<MinPopulation>6</MinPopulation>
+		</Row>
+		<Delete Type="BELIEF_EVANGELISM" />
+		<Delete Type="BELIEF_APOSTOLIC_PALACE" />
+		<Delete Type="BELIEF_CITY_OF_GOD" />
+		<Delete Type="BELIEF_JESUIT_EDUCATION" />
+		<Delete Type="BELIEF_TO_GLORY_OF_GOD" />
+		<Delete Type="BELIEF_ZACRED_SITES" />
+		<Delete Type="BELIEF_WORK_ETHIQ" />
+		<Row>
+			<Type>BELIEF_COVENANT</Type>
+			<Description>TXT_KEY_BELIEF_COVENANT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_COVENANT_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_APOSTOLIC_PALACE</Type>
+			<Description>TXT_KEY_BELIEF_APOSTOLIC_PALACE</Description>
+			<ShortDescription>TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_CITY_OF_GOD</Type>
+			<Description>TXT_KEY_BELIEF_CITY_OF_GOD</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CITY_OF_GOD_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_ZACRED_SITES</Type>
+			<Description>TXT_KEY_BELIEF_ZACRED_SITES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ZACRED_SITES_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_FAITH_SITES</Type>
+			<Description>TXT_KEY_BELIEF_FAITH_SITES</Description>
+			<ShortDescription>Faith Sites</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>
+		<Row>
+			<Type>BELIEF_PRAYER_SITES</Type>
+			<Description>TXT_KEY_BELIEF_PRAYER_SITES</Description>
+			<ShortDescription>Prayer Sites</ShortDescription>
+			<Enhancer>true</Enhancer>
+		</Row>  
+		<Row>
+			<Type>BELIEF_WALAYAH</Type>
+			<Description>TXT_KEY_BELIEF_WALAYAH</Description>
+			<ShortDescription>TXT_KEY_BELIEF_WALAYAH_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_JESUIT</Type>
+			<Description>TXT_KEY_BELIEF_JESUIT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_JESUIT_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_KABBALAH</Type>
+			<Description>TXT_KEY_BELIEF_KABBALAH</Description>
+			<ShortDescription>TXT_KEY_BELIEF_KABBALAH_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<Type>BELIEF_ECUMENICAL_PATRIARCHATE</Type>
+			<Description>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT</ShortDescription>
+			<Reformation>true</Reformation>
+		</Row>
 	</Beliefs>
 
 	<Table name="BuildFeatures">
@@ -39226,6 +39572,11 @@ Fruitstrike
 			<Type>BUILDINGCLASS_HOF</Type>
 			<DefaultBuilding>BUILDING_HOF</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_HOF</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_JINJA</Type>
+			<DefaultBuilding>BUILDING_JINJA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_JINJA</Description>
 		</Row>
 		<Row>
 			<Type>BUILDINGCLASS_SIAM_TRAIT</Type>
@@ -49289,6 +49640,11 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_JINJA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>4</Yield>
@@ -49811,6 +50167,41 @@ Fruitstrike
 			<BuildingType>BUILDING_ALCAZABA</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_OXFORD_UNIVERSITY</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STEAM</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MCD</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>25</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PORTO_INDIA</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VIHARA</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>15</Yield>
 		</Row>
 	</Building_YieldModifiers>
 
@@ -93060,6 +93451,27 @@ Fruitstrike
 			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>0</PortraitIndex>
 			<FaithBuilding>true</FaithBuilding>
+		</Row>
+		<Row>
+			<Type>BUILDING_JINJA</Type>
+			<BuildingClass>BUILDINGCLASS_JINJA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>200</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Description>TXT_KEY_BUILDING_JINJA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<FaithBuilding>true</FaithBuilding>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<SpecialistCount>1</SpecialistCount>
+			<Experience>15</Experience>
 		</Row>
 		<Row>
 			<Type>BUILDING_STUPA</Type>
@@ -307112,75 +307524,6 @@ Fruitstrike
 
 	<!-- Religion -->
 	<!-- Buildings -->
-
-	<Beliefs>
-		<Delete Type="BELIEF_SYNAGOGUES" />
-		<Delete Type="BELIEF_VIHARAS" />
-		<Delete Type="BELIEF_PAGODAS" />
-		<Delete Type="BELIEF_MONASTERIES" />
-		<Delete Type="BELIEF_MANDIRS" />
-		<Delete Type="BELIEF_GURDWARAS" />
-		<Row>
-			<Type>BELIEF_SYNAGOGUES</Type>
-			<Description>TXT_KEY_BELIEF_SYNAGOGUES</Description>
-			<ShortDescription>TXT_KEY_BELIEF_SYNAGOGUES_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_VIHARAS</Type>
-			<Description>TXT_KEY_BELIEF_VIHARAS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_VIHARAS_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_CHURCH</Type>
-			<Description>TXT_KEY_BELIEF_CHURCH</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CHURCH_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_PAGODA</Type>
-			<Description>TXT_KEY_BELIEF_PAGODA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_PAGODA_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_MAN</Type>
-			<Description>TXT_KEY_BELIEF_MAN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_MONA</Type>
-			<Description>TXT_KEY_BELIEF_MONA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_MONA_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_GUG</Type>
-			<Description>TXT_KEY_BELIEF_GUG</Description>
-			<ShortDescription>TXT_KEY_BELIEF_GUG_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_STUPA</Type>
-			<Description>TXT_KEY_BELIEF_STUPA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_STUPA_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_KIVA</Type>
-			<Description>TXT_KEY_BELIEF_KIVA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_KIVA_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_HOF</Type>
-			<Description>TXT_KEY_BELIEF_HOF</Description>
-			<ShortDescription>TXT_KEY_BELIEF_HOF_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-	</Beliefs>
 	<Belief_BuildingClassFaithPurchase>
 		<Row>
 			<BeliefType>BELIEF_SYNAGOGUES</BeliefType>
@@ -307221,6 +307564,10 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_HOF</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HOF</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JINJAS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_JINJA</BuildingClassType>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
@@ -307504,18 +307851,6 @@ Fruitstrike
 		</Row>
 	</Belief_BuildingClassFaithPurchase>
 
-	<Building_YieldModifiers>
-		<Row>
-			<BuildingType>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>10</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>10</Yield>
-		</Row>
-	</Building_YieldModifiers>
 	<Building_ResourceYieldChanges>
 		<Row>
 			<BuildingType>BUILDING_GUG</BuildingType>
@@ -308384,72 +308719,6 @@ Fruitstrike
 	</Building_ResourceYieldChanges>
 
 	<!-- Enhancers -->
-	<Beliefs>
-		<Delete Type="BELIEF_HOLY_ORDER" />
-		<Delete Type="BELIEF_ITINERANT_PREACHERS" />
-		<Delete Type="BELIEF_MESSIAH" />
-		<Delete Type="BELIEF_MISSIONARY_ZEAL" />
-		<Delete Type="BELIEF_RELIGIOUS_TEXTS" />
-		<Delete Type="BELIEF_RELIGIOUS_UNITY" />
-		<Delete Type="BELIEF_JUST_WAR" />
-		<Delete Type="BELIEF_KARMA" />
-		<Delete Type="BELIEF_KOTEL" />
-		<Delete Type="BELIEF_HAJJJJ" />
-		<Delete Type="BELIEF_DARMA" />
-		<Delete Type="BELIEF_DISCIPLEZ" />
-		<Delete Type="BELIEF_DALAI_LAMA" />
-		<Delete Type="BELIEF_PROMISED_LAND" />
-		<Delete Type="BELIEF_DIVINE_INSPIRATION" />
-		<Delete Type="BELIEF_CRAFTWORKS" />
-		<Row>
-			<Type>BELIEF_DIVINE_INSPIRATION_WVE</Type>
-			<Description>TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE</Description>
-			<ShortDescription>TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_KARMA</Type>
-			<Description>TXT_KEY_BELIEF_KARMA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_KARMA_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_DHARMA</Type>
-			<Description>TXT_KEY_BELIEF_DHARMA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_DHARMA_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_HAJJ</Type>
-			<Description>TXT_KEY_BELIEF_HAJJ</Description>
-			<ShortDescription>TXT_KEY_BELIEF_HAJJ_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_CHRISTMAS</Type>
-			<Description>TXT_KEY_BELIEF_CHRISTMAS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CHRISTMAS_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_RAMADAN</Type>
-			<Description>TXT_KEY_BELIEF_RAMADAN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_RAMADAN_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_KOTEL</Type>
-			<Description>TXT_KEY_BELIEF_KOTEL</Description>
-			<ShortDescription>TXT_KEY_BELIEF_KOTEL_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_ALAMR</Type>
-			<Description>TXT_KEY_BELIEF_ALAMR</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ALAMR_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-	</Beliefs>
 	<Belief_YieldChangeWorldWonder>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION_WVE</BeliefType>
@@ -308695,92 +308964,6 @@ Fruitstrike
 	</Belief_ImprovementYieldChanges>
 
 	<!-- Followers -->
-	<Beliefs>
-		<Delete Type="BELIEF_CHORAL_MUSIC" />
-		<Delete Type="BELIEF_MONASTERIES" />
-		<Delete Type="BELIEF_PEACE_GARDENS" />
-		<Delete Type="BELIEF_RELIGIOUS_FART" />
-		<Delete Type="BELIEF_GURUSHIP" />
-		<Delete Type="BELIEF_SERVANTS" />
-		<Delete Type="BELIEF_FAITH_HEALERS" />
-		<Delete Type="BELIEF_HOLY_WARRIORS" />
-		<Delete Type="BELIEF_RELIGIOUS_FERVOR" />
-		<Delete Type="BELIEF_SACRED_SITES" />
-		<Delete Type="BELIEF_PEACE_GARDEN" />
-		<Delete Type="BELIEF_PEACE_GARDENZ" />
-		<Row>
-			<Type>BELIEF_XIAN</Type>
-			<Description>TXT_KEY_BELIEF_XIAN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_XIAN_SHORT</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_CLERGY</Type>
-			<Description>TXT_KEY_BELIEF_CLERGY</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CLERGY_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_ANOINTED_DEFENDERS</Type>
-			<Description>TXT_KEY_BELIEF_ANOINTED_DEFENDERS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ANOINTED_DEFENDERS_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_CREATIVE_DISCIPLES</Type>
-			<Description>TXT_KEY_BELIEF_CREATIVE_DISCIPLES</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_PEACE_GARDEN</Type>
-			<Description>TXT_KEY_BELIEF_PEACE_GARDEN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_PEACE_GARDEN_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_SERVANTS</Type>
-			<Description>TXT_KEY_BELIEF_SERVANTS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_SERVANTS_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_CHORAL_MUSIQ</Type>
-			<Description>TXT_KEY_BELIEF_CHORAL_MUSIQ</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_BLESSED_ARM</Type>
-			<Description>TXT_KEY_BELIEF_BLESSED_ARM</Description>
-			<ShortDescription>TXT_KEY_BELIEF_BLESSED_ARM_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_ZODIAC</Type>
-			<Description>TXT_KEY_BELIEF_ZODIAC</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ZODIAC_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_FUKUJIN</Type>
-			<Description>TXT_KEY_BELIEF_FUKUJIN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_FUKUJIN_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_GREED</Type>
-			<Description>TXT_KEY_BELIEF_GREED</Description>
-			<ShortDescription>TXT_KEY_BELIEF_GREED_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_HAWKS_SPIRIT</Type>
-			<Description>TXT_KEY_BELIEF_HAWKS_SPIRIT</Description>
-			<ShortDescription>TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-	</Beliefs>
 	<Belief_ResourceYieldChanges>
 		<Row>
 			<BeliefType>BELIEF_XIAN</BeliefType>
@@ -308878,18 +309061,6 @@ Fruitstrike
 
 
 	<!-- Founders -->
-	<Beliefs>
-		<Delete Type="BELIEF_INTERFAITH_DIALOGUE" />
-		<Delete Type="BELIEF_PAPAL_PRIMACY" />
-		<Delete Type="BELIEF_PEACE_LOVING" />
-		<Delete Type="BELIEF_PILGRIMAGE" />
-		<Delete Type="BELIEF_CHARITABLE_MISSIONS" />
-		<Delete Type="BELIEF_RELIQUARY" />
-		<Delete Type="BELIEF_DAWAHH" />
-		<Delete Type="BELIEF_ZAKATT" />
-		<Delete Type="BELIEF_MITHRAEA" />
-		<Delete Type="BELIEF_HOLY_WARRIORS" />
-	</Beliefs>
 
 	<Belief_YieldChangePerForeignCity>
 		<Row>
@@ -308934,53 +309105,6 @@ Fruitstrike
 	</Belief_CityYieldChanges>
 
 	<!-- Pantheons -->
-	<Beliefs>
-		<Delete Type="BELIEF_ONE_WITH_NATURE" />
-		<Delete Type="BELIEF_LOVE" />
-		<Delete Type="BELIEF_TEARS_OF_GODS" />
-		<Delete Type="BELIEF_MESSENGER_GODS" />
-		<Delete Type="BELIEF_FAITH_HEALERS" />
-		<Delete Type="BELIEF_SPIRITUALS" />
-		<Delete Type="BELIEF_WALLS" />
-		<Row>
-			<Type>BELIEF_ANALECT</Type>
-			<Description>TXT_KEY_BELIEF_ANALECT</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ANALECT_SHORT</ShortDescription>
-			<Pantheon>true</Pantheon>
-		</Row>
-		<Row>
-			<Type>BELIEF_WORK_SPIRITUALS</Type>
-			<Description>TXT_KEY_BELIEF_SPIRITUALS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_SPIRITUALS_SHORT</ShortDescription>
-			<Pantheon>true</Pantheon>
-		</Row>
-		<Row>
-			<Type>BELIEF_PROTECC</Type>
-			<Description>TXT_KEY_BELIEF_PROTECC</Description>
-			<ShortDescription>TXT_KEY_BELIEF_PROTECC_SHORT</ShortDescription>
-			<Pantheon>true</Pantheon>
-		</Row>
-		<Row>
-			<Type>BELIEF_COUNCIL_OF_SHEPHERDS</Type>
-			<Description>TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_COUNCIL_OF_SHEPHERDS_SHORT</ShortDescription>
-			<Pantheon>true</Pantheon>
-		</Row>
-		<Row>
-			<Type>BELIEF_ALT</Type>
-			<Description>TXT_KEY_BELIEF_ALT</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ALT_SHORT</ShortDescription>
-			<Pantheon>true</Pantheon>
-		</Row>
-		<Row>
-			<Type>BELIEF_GODDESS_LOVE</Type>
-			<Description>TXT_KEY_BELIEF_GODDESS_LOVE</Description>
-			<ShortDescription>TXT_KEY_BELIEF_GODDESS_LOVE_SHORT</ShortDescription>
-			<Pantheon>true</Pantheon>
-			<HappinessPerCity>1</HappinessPerCity>
-			<MinPopulation>6</MinPopulation>
-		</Row>
-	</Beliefs>
 
 	<Belief_FeatureYieldChanges>
 		<Row>
@@ -309085,75 +309209,6 @@ Fruitstrike
 
 	<!-- Reformations -->
 
-	<Beliefs>
-		<Delete Type="BELIEF_EVANGELISM" />
-		<Delete Type="BELIEF_APOSTOLIC_PALACE" />
-		<Delete Type="BELIEF_CITY_OF_GOD" />
-		<Delete Type="BELIEF_JESUIT_EDUCATION" />
-		<Delete Type="BELIEF_TO_GLORY_OF_GOD" />
-		<Delete Type="BELIEF_ZACRED_SITES" />
-		<Delete Type="BELIEF_WORK_ETHIQ" />
-		<Row>
-			<Type>BELIEF_COVENANT</Type>
-			<Description>TXT_KEY_BELIEF_COVENANT</Description>
-			<ShortDescription>TXT_KEY_BELIEF_COVENANT_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_APOSTOLIC_PALACE</Type>
-			<Description>TXT_KEY_BELIEF_APOSTOLIC_PALACE</Description>
-			<ShortDescription>TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_CITY_OF_GOD</Type>
-			<Description>TXT_KEY_BELIEF_CITY_OF_GOD</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CITY_OF_GOD_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_ZACRED_SITES</Type>
-			<Description>TXT_KEY_BELIEF_ZACRED_SITES</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ZACRED_SITES_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_FAITH_SITES</Type>
-			<Description>TXT_KEY_BELIEF_FAITH_SITES</Description>
-			<ShortDescription>Faith Sites</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>
-		<Row>
-			<Type>BELIEF_PRAYER_SITES</Type>
-			<Description>TXT_KEY_BELIEF_PRAYER_SITES</Description>
-			<ShortDescription>Prayer Sites</ShortDescription>
-			<Enhancer>true</Enhancer>
-		</Row>  
-		<Row>
-			<Type>BELIEF_WALAYAH</Type>
-			<Description>TXT_KEY_BELIEF_WALAYAH</Description>
-			<ShortDescription>TXT_KEY_BELIEF_WALAYAH_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_JESUIT</Type>
-			<Description>TXT_KEY_BELIEF_JESUIT</Description>
-			<ShortDescription>TXT_KEY_BELIEF_JESUIT_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_KABBALAH</Type>
-			<Description>TXT_KEY_BELIEF_KABBALAH</Description>
-			<ShortDescription>TXT_KEY_BELIEF_KABBALAH_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-		<Row>
-			<Type>BELIEF_ECUMENICAL_PATRIARCHATE</Type>
-			<Description>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT</ShortDescription>
-			<Reformation>true</Reformation>
-		</Row>
-	</Beliefs>
 	<Belief_MaxYieldModifierPerFollower>
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_COMMUNITY</BeliefType>
@@ -309602,14 +309657,6 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 	</Building_BuildingClassHappiness>
-
-	<Building_YieldModifiers>
-		<Row>
-			<BuildingType>BUILDING_OXFORD_UNIVERSITY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>20</Yield>
-		</Row>
-	</Building_YieldModifiers>
 
 	<Technology_PrereqTechs>
 		<Row>
@@ -310252,28 +310299,6 @@ Fruitstrike
 		</Row>
 	</Improvement_TechYieldChanges>
 
-	<Building_YieldModifiers>
-		<Row>
-			<BuildingType>BUILDING_STEAM</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>10</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MCD</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PORTO_INDIA</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>10</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VIHARA</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>15</Yield>
-		</Row>
-	</Building_YieldModifiers>
 	<Building_YieldChangesPerPop>
 		<Row>
 			<BuildingType>BUILDING_VOLK</BuildingType>
