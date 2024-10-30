@@ -118979,7 +118979,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_HORDE</CivilizationType>
-			<UnitClassType>UNITCLASS_ANTI_TANK_GUN</UnitClassType>
+			<UnitClassType>UNITCLASS_TANK</UnitClassType>
 			<UnitType>UNIT_ULAN</UnitType>
 		</Row>
 		<Row>
@@ -275753,7 +275753,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ULAN</UnitType>
-			<UnitClassType>UNITCLASS_HELICOPTER_GUNSHIP</UnitClassType>
+			<UnitClassType>UNITCLASS_MODERN_ARMOR</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CRUSADER</UnitType>
@@ -300123,18 +300123,18 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_PIKEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ULAN</Help>
-			<Combat>50</Combat>
+			<Combat>60</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>180</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>4</Moves>
+			<Moves>5</Moves>
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_ANTI_TANK_GUN</Class>
+			<Class>UNITCLASS_TANK</Class>
 			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
