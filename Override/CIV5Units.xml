@@ -39809,6 +39809,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
@@ -44219,6 +44223,11 @@ Fruitstrike
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<NumBuildingNeeded>-1</NumBuildingNeeded>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
@@ -44619,6 +44628,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_GROCER</BuildingType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
 			<ResourceType>RESOURCE_COCONUT</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -46324,6 +46339,54 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_BREWERY</BuildingType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
@@ -47839,6 +47902,11 @@ Fruitstrike
 			<Yield>4</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_IRONWORKS</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>8</Yield>
@@ -48016,6 +48084,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_GROCER</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -49678,6 +49751,21 @@ Fruitstrike
 			<BuildingType>BUILDING_NATIONAL_TREASURY</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
@@ -93086,6 +93174,23 @@ Fruitstrike
 			<River>true</River>
 		</Row>
 		<Row>
+			<Type>BUILDING_CALIFORNIA_TRAIT</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<FoodKept>10</FoodKept>
+		</Row>
+		<Row>
 			<Type>BUILDING_HAMMAM</Type>
 			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
 			<FreeStartEra>ERA_FUTURE</FreeStartEra>
@@ -94634,6 +94739,276 @@ Fruitstrike
 			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
 			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
 			<FreePromotion>PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</FreePromotion>
+		</Row>
+		<Row>
+			<Type>BUILDING_CALIFORNIA_GROCER</Type>
+			<Description>TXT_KEY_BUILDING_CALIFORNIA_GROCER</Description>
+			<Civilopedia>TXT_KEY_BUILDING_CALIFORNIA_GROCER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_CALIFORNIA_GROCER_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_CALIFORNIA_GROCER_HELP</Help>
+			<GoldMaintenance>1</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>false</NeverCapture>
+			<NukeImmune>false</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>75</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>25</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>1</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_GROCER</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>0</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>CLHUDSONSBAY_ICON</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row>
+			<Type>BUILDING_SILICON_VALLEY</Type>
+			<Description>TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY</Description>
+			<Civilopedia>TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_HELP</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>125</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>30</NumCityCostMod>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>4</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>2</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>1</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_TREASURY</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<PrereqTech>TECH_COMPUTERS</PrereqTech>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>0</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
 	</Buildings>
 
@@ -96511,7 +96886,16 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
 			<BuildingType>BUILDING_MYSORE_WALLS</BuildingType> 
 		</Row>
-		
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType> 
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType> 
+		</Row>
 	</Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -110665,6 +111049,90 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_SWISS_20</CityName> 
 		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_0</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_1</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_2</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_3</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_4</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_5</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_6</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_7</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_8</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_9</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_10</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_11</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_12</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_13</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_14</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_15</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_16</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_17</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_18</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_19</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_20</CityName> 
+		</Row>
 	</Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -111186,6 +111654,10 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_SWISS_TRAIT</BuildingClassType>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -111637,6 +112109,10 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
 			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
 	</Civilization_FreeTechs>
@@ -112313,6 +112789,12 @@ Fruitstrike
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
 			<Count>1</Count> 
 		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
 	</Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -112753,6 +113235,10 @@ Fruitstrike
 		<Row> 
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
 			<LeaderheadType>LEADER_DUFOUR</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<LeaderheadType>LEADER_BROWN</LeaderheadType> 
 		</Row>
 	</Civilization_Leaders>
 
@@ -117422,6 +117908,46 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
 			<SpyName>TXT_KEY_SPY_NAME_SWISS_9</SpyName> 
 		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_0</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_1</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_2</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_3</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_4</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_5</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_6</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_7</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_8</SpyName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<SpyName>TXT_KEY_SPY_NAME_CALI_9</SpyName> 
+		</Row>
 	</Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -117792,6 +118318,10 @@ Fruitstrike
 		<Row> 
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
 			<RegionType>REGION_HILLS</RegionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<RegionType>REGION_DESERT</RegionType> 
 		</Row>
 	</Civilization_Start_Region_Priority>
 
@@ -121114,6 +121644,27 @@ Fruitstrike
 			<DawnOfManQuote>TXT_KEY_CIV_SWISS_PEDIA_TEXT_1</DawnOfManQuote> 
 			<DawnOfManImage>DufourSwissDOM.dds</DawnOfManImage> 
 		</Row>
+		<Row>
+			<ID>108</ID>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<Type>CIVILIZATION_CALI</Type>
+			<Description>TXT_KEY_CIV_CALI_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_CALI_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_CALI_ADJECTIVE</Adjective>
+			<CivilopediaTag>TXT_KEY_CIV_CALI_PEDIA</CivilopediaTag>
+			<DefaultPlayerColor>PLAYERCOLOR_CALI</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>MapAmerica512.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_UNITEDSTATES_TEXT</DawnOfManQuote>
+			<DawnOfManImage>DOM_Washington.dds</DawnOfManImage>
+		</Row>
 	</Civilizations>
 
 	<Table name="Climates">
@@ -124056,6 +124607,22 @@ Fruitstrike
 			<Red>0.945</Red>
 			<Green>0.871</Green>
 			<Blue>0.871</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>367</ID>
+			<Type>COLOR_PLAYER_CALI_ICON</Type>
+			<Red>0.980</Red>
+			<Green>0.968</Green>
+			<Blue>0.064</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>368</ID>
+			<Type>COLOR_PLAYER_CALI_BACKGROUND</Type>
+			<Red>0.035</Red>
+			<Green>0.450</Green>
+			<Blue>0</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors>
@@ -202382,6 +202949,10 @@ Fruitstrike
 			<LeaderType>LEADER_DUFOUR</LeaderType> 
 			<TraitType>TRAIT_SWISS_BANKS</TraitType> 
 		</Row>
+		<Row> 
+			<LeaderType>LEADER_BROWN</LeaderType> 
+			<TraitType>TRAIT_CALIFORNIA_DREAMING</TraitType> 
+		</Row>
 	</Leader_Traits>
 
 	<Table name="Leaders">
@@ -205061,6 +205632,31 @@ Fruitstrike
 			<Meanness>7</Meanness>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas>
+		</Row>
+		<Row> 
+			<ID>107</ID> 
+			<Type>LEADER_BROWN</Type>
+			<Description>TXT_KEY_LEADER_BROWN</Description>
+			<Civilopedia>TXT_KEY_LEADER_BROWN_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BROWN</CivilopediaTag>
+			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>4</VictoryCompetitiveness>
+			<WonderCompetitiveness>3</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>7</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>7</WarmongerHate>
+			<WorkAgainstWillingness>0</WorkAgainstWillingness>
+			<WorkWithWillingness>0</WorkWithWillingness>
+			<DenounceWillingness>4</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>7</Neediness>
+			<Forgiveness>7</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>4</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>LEADER_ATLAS</IconAtlas>
 		</Row>
 	</Leaders>
 
@@ -215618,6 +216214,13 @@ Fruitstrike
 			<Type>PLAYERCOLOR_SWISS</Type>
 			<PrimaryColor>COLOR_PLAYER_SWISS_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_SWISS_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<ID>174</ID>
+			<Type>PLAYERCOLOR_CALI</Type>
+			<PrimaryColor>COLOR_PLAYER_CALI_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_CALI_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors>
@@ -266387,6 +266990,11 @@ Fruitstrike
 			<Type>TRAIT_SWISS_BANKS</Type> 
 			<Description>TXT_KEY_TRAIT_SWISS_BANKS_DESC</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC</ShortDescription> 
+		</Row>
+		<Row>
+			<Type>TRAIT_CALIFORNIA_DREAMING</Type> 
+			<Description>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC</Description> 
+			<ShortDescription>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC</ShortDescription> 
 		</Row>
 	</Traits>
 

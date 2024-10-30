@@ -275,6 +275,186 @@
 	<Row Tag="TXT_KEY_SPY_NAME_SWISS_9">			
 		<Text>Lukas</Text>
 	</Row>
+
+	<!-- california -->
+
+	<Row Tag="TXT_KEY_CIV_CALI_DESC">				
+		<Text>California State</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_SHORT_DESC">			
+		<Text>California</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_ADJECTIVE">			
+		<Text>Californian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_PEDIA_TEXT_1">			
+		<Text>In 1846, a group of American settlers in and around Sonoma rebelled against Mexican rule during the Bear Flag Revolt. Afterward, rebels raised the Bear Flag (featuring a bear, a star, a red stripe and the words "California Republic") at Sonoma. The Republic's only president was William B. Ide, who played a pivotal role during the Bear Flag Revolt. This revolt by American settlers served as a prelude to the later American military invasion of California and was closely coordinated with nearby American military commanders.
+
+		The California Republic was short-lived; the same year marked the outbreak of the Mexican-American War (1846-1848).
+			
+		Commodore John D. Sloat of the United States Navy sailed into Monterey Bay in 1846 and began the U.S. military invasion of California, with Northern California capitulating in less than a month to the United States forces. In Southern California, Californios continued to resist American forces. Notable military engagements of the conquest include the Battle of San Pasqual and the Battle of Dominguez Rancho in Southern California, as well as the Battle of Olómpali and the Battle of Santa Clara in Northern California. After a series of defensive battles in the south, the Treaty of Cahuenga was signed by the Californios on January 13, 1847, securing a censure and establishing de facto American control in California. (Wikipedia)</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_LEADER_BROWN">			
+		<Text>Jerry Brown</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_TEXT_1">			
+		<Text>Edmund Gerald Brown Jr. (born April 7, 1938) is an American lawyer, author, and politician who served as the 34th and 39th governor of California from 1975 to 1983 and 2011 to 2019. A member of the Democratic Party, he was elected secretary of state of California in 1970; Brown later served as mayor of Oakland from 1999 to 2007 and attorney general of California from 2007 to 2011. He was both the oldest and sixth-youngest governor of California due to the 28-year gap between his second and third terms. Upon completing his fourth term in office, Brown became the fourth longest-serving governor in U.S. history, serving 16 years and 5 days in office. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_NAME">			
+		<Text>Edmund Gerald Brown Jr.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_SUBTITLE">			
+		<Text>Governor of California</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_LIVED">			
+		<Text>1938 - </Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC">			
+		<Text>Cities get an additional 10% food carryover during Golden Ages.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC">			
+		<Text>Gold Rush</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER">			
+		<Text>Agricenter</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_PEDIA">			
+		<Text>California is the most productive agricultural state in the nation. Farmers and ranchers in California blend old-fashioned patience
+			and perseverance with cutting-edge technologies and advanced agricultural practices. The result is that California has been the nation's
+			No. 1 agricultural producer and exporter for 50 years. California's fertile and temperate growing regions are highly
+			productive. Actually, nine of the top 10 agricultural producing counties in the nation are located in California. Fresno County tops the
+			list with a total gross agricultural commodities production value of $5,347,398,000 in 2007. California is the nation's sole producer (99 percent or more) of a large number of specialty crops: Almonds, Artichokes, Clingstone Peaches, Dried Plums, Figs, Olives, Persimmons, Pomegranates, Raisins, Seed, Ladino, Clover, Sweet Rice, Walnuts. The Golden State's agricultural abundance includes 400 different
+			commodities. The state produces about half of U.S. - grown fruits, nuts and vegetables.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_HELP">			
+		<Text>Unique building for California. In addition to the usual effects of a Grocer, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives +2 [ICON_CULTURE] Culture to [ICON_RES_WINE] Wine and +1 [ICON_PRODUCTION] Production to [ICON_RES_CITRUS] Citrus and [ICON_RES_OLIVES] Olives. Does not require any nearby resources to build.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_STRATEGY">			
+		<Text>The Agricenter increases the Food and Happiness of a city.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY">			
+		<Text>Silicon Valley</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_PEDIA">			
+		<Text>Silicon Valley is a region in Northern California that is a global center for high technology and innovation. Located in the southern part of the San Francisco Bay Area, it corresponds roughly to the geographical area of the Santa Clara Valley. The term "Silicon Valley" refers to the area in which high-tech business has proliferated in Northern California, and it also serves as a general metonym for California's high-tech business sector. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_HELP">			
+		<Text>Unique building for California. Replaces the East India Company, but is available at Computers instead of the normal technology. In addition to the normal effects, provides +50% Science and +25% Production on the city.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_STRATEGY">			
+		<Text>Available much later than the usual East India Company, the Silicon Valley should be placed in an incredibly strong city so that you get any bonus out of it at all.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_0">			
+		<Text>Los Angeles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_1">			
+		<Text>San Diego</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_2">			
+		<Text>San Jose</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_3">			
+		<Text>San Francisco</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_4">			
+		<Text>Fresno</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_5">			
+		<Text>Sacramento</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_6">			
+		<Text>Long Beach</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_7">			
+		<Text>Oakland</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_8">			
+		<Text>Bakersfield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_9">			
+		<Text>Anaheim</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_10">			
+		<Text>Stockton</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_11">			
+		<Text>Riverside</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_12">			
+		<Text>Irvine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_13">			
+		<Text>Santa Ana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_14">			
+		<Text>Chula Vista</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_15">			
+		<Text>Fremont</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_16">			
+		<Text>Santa Clarita</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_17">			
+		<Text>San Bernardino</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_18">			
+		<Text>Modesto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_19">			
+		<Text>Fontana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_20">			
+		<Text>Oxnard</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_0">			
+		<Text>Daniel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_1">			
+		<Text>Jessica</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_2">			
+		<Text>Jose</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_3">			
+		<Text>Ashley</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_4">			
+		<Text>Michael</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_5">			
+		<Text>Stephanie</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_6">			
+		<Text>David</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_7">			
+		<Text>Christopher</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_8">			
+		<Text>Jennifer</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_9">			
+		<Text>Emily</Text>
+		<Gender>feminine</Gender>
+	</Row>
+
 	<!-- v29 Maurya and Mysore -->
 	<Row Tag="TXT_KEY_UNIT_FAST_WORKER_DESC">
 			<Text>Fast Worker</Text>
