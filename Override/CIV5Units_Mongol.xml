@@ -113329,6 +113329,22 @@ The ship has weather'd every rack; the prize we sought is won."
 				The term "Mobilization" was first used in military context in the 1850s to describe the assembling of troops and supplies in preparation for war by Tsarist Russia. Mobilization institutionalized the mass levy of soldiers from the citizenry that first occurred during the French Revolutionary Wars. The practice changed the nature of warfare, for new communication and transportation technologies, along with developments in military conscription, made the assembling of massive armies possible, ready to be hurled at an enemy's massive army.
 			</Text>
 		</Replace>
+		
+		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN"> 
+			<Text>
+				Four Year Plan
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN_HELP"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] production to building buildings, however all buildings constructed with this bonus cost an additional -2 [ICON_GOLD] Gold maintenance. Workers improve tiles 50% faster.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN_TEXT"> 
+			<Text>
+				The Four Year Plan was an economic program initiated by Nazi Germany in 1936, primarily aimed at preparing the country for war and achieving autarky (economic self-sufficiency). Spearheaded by Hermann Göring, the plan focused on rapid rearmament, the expansion of military production, and the development of synthetic alternatives for resources like oil and rubber. It sought to boost agriculture and reduce dependence on imports, while also promoting infrastructure projects to support the military-industrial complex. The plan was integral to the Nazi regime's aggressive expansionist policies leading up to World War II.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MONARCHY"> 
 			<Text>
 				Monarchy

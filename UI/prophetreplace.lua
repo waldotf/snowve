@@ -2885,7 +2885,6 @@ end
 Events.SequenceGameInitComplete.Add(fillHooverTable)
 
 
-
 -- hoover dam alternates river hammers and river gold
 function HooverHammerSwitch(playerID)
 	for i, v in ipairs(hooverCities) do
@@ -2903,6 +2902,19 @@ function HooverHammerSwitch(playerID)
 end
 
 GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
+
+function FourYearPlanBuildingConstructed(playerId, cityId)
+	local player = Players[playerId]
+	if player:HasPolicy(GameInfo.Policies["POLICY_FOUR_YEAR_PLAN"].ID) then
+		print('FourYearPlan: Building constructed, adding cost')
+		local city = player:GetCityByID(cityId)
+		local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"])
+		city:SetNumRealBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"], numBuildings + 1)
+	end
+end
+
+GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed)
+
 
 -- japan gdr launch
 -- currently removed, i don't want nukes getting air range from lockheed
