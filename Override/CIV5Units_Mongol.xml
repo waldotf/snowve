@@ -349,7 +349,7 @@
 		<Text>Silicon Valley is a region in Northern California that is a global center for high technology and innovation. Located in the southern part of the San Francisco Bay Area, it corresponds roughly to the geographical area of the Santa Clara Valley. The term "Silicon Valley" refers to the area in which high-tech business has proliferated in Northern California, and it also serves as a general metonym for California's high-tech business sector. (Wikipedia)</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_HELP">			
-		<Text>Unique building for California. Replaces the East India Company, but is available at Computers instead of the normal technology. In addition to the normal effects, provides +50% Science and +25% Production on the city.</Text>
+		<Text>Unique building for California. Replaces the East India Company, but is available at Computers instead of the normal technology. In addition to the normal effects, provides +50% Science and +50% Production on the city.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_STRATEGY">			
 		<Text>Available much later than the usual East India Company, the Silicon Valley should be placed in an incredibly strong city so that you get any bonus out of it at all.</Text>
