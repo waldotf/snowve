@@ -28865,18 +28865,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>2</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
@@ -28885,12 +28873,6 @@ Fruitstrike
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>3</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
@@ -28914,12 +28896,6 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
@@ -28938,12 +28914,6 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
@@ -28957,12 +28927,6 @@ Fruitstrike
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>6</NumBuildings>
-			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
