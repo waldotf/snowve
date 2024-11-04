@@ -275,6 +275,186 @@
 	<Row Tag="TXT_KEY_SPY_NAME_SWISS_9">			
 		<Text>Lukas</Text>
 	</Row>
+
+	<!-- california -->
+
+	<Row Tag="TXT_KEY_CIV_CALI_DESC">				
+		<Text>California State</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_SHORT_DESC">			
+		<Text>California</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_ADJECTIVE">			
+		<Text>Californian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CALI_PEDIA_TEXT_1">			
+		<Text>In 1846, a group of American settlers in and around Sonoma rebelled against Mexican rule during the Bear Flag Revolt. Afterward, rebels raised the Bear Flag (featuring a bear, a star, a red stripe and the words "California Republic") at Sonoma. The Republic's only president was William B. Ide, who played a pivotal role during the Bear Flag Revolt. This revolt by American settlers served as a prelude to the later American military invasion of California and was closely coordinated with nearby American military commanders.
+
+		The California Republic was short-lived; the same year marked the outbreak of the Mexican-American War (1846-1848).
+			
+		Commodore John D. Sloat of the United States Navy sailed into Monterey Bay in 1846 and began the U.S. military invasion of California, with Northern California capitulating in less than a month to the United States forces. In Southern California, Californios continued to resist American forces. Notable military engagements of the conquest include the Battle of San Pasqual and the Battle of Dominguez Rancho in Southern California, as well as the Battle of Olómpali and the Battle of Santa Clara in Northern California. After a series of defensive battles in the south, the Treaty of Cahuenga was signed by the Californios on January 13, 1847, securing a censure and establishing de facto American control in California. (Wikipedia)</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_LEADER_BROWN">			
+		<Text>Jerry Brown</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_TEXT_1">			
+		<Text>Edmund Gerald Brown Jr. (born April 7, 1938) is an American lawyer, author, and politician who served as the 34th and 39th governor of California from 1975 to 1983 and 2011 to 2019. A member of the Democratic Party, he was elected secretary of state of California in 1970; Brown later served as mayor of Oakland from 1999 to 2007 and attorney general of California from 2007 to 2011. He was both the oldest and sixth-youngest governor of California due to the 28-year gap between his second and third terms. Upon completing his fourth term in office, Brown became the fourth longest-serving governor in U.S. history, serving 16 years and 5 days in office. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_NAME">			
+		<Text>Edmund Gerald Brown Jr.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_SUBTITLE">			
+		<Text>Governor of California</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_LIVED">			
+		<Text>1938 - </Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC">			
+		<Text>Each time the Capital grows, gain Golden Age points equal to its population. The Capital recieves an additional 10% Food carryover during Golden Ages.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC">			
+		<Text>Gold Rush</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER">			
+		<Text>Agricenter</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_PEDIA">			
+		<Text>California is the most productive agricultural state in the nation. Farmers and ranchers in California blend old-fashioned patience
+			and perseverance with cutting-edge technologies and advanced agricultural practices. The result is that California has been the nation's
+			No. 1 agricultural producer and exporter for 50 years. California's fertile and temperate growing regions are highly
+			productive. Actually, nine of the top 10 agricultural producing counties in the nation are located in California. Fresno County tops the
+			list with a total gross agricultural commodities production value of $5,347,398,000 in 2007. California is the nation's sole producer (99 percent or more) of a large number of specialty crops: Almonds, Artichokes, Clingstone Peaches, Dried Plums, Figs, Olives, Persimmons, Pomegranates, Raisins, Seed, Ladino, Clover, Sweet Rice, Walnuts. The Golden State's agricultural abundance includes 400 different
+			commodities. The state produces about half of U.S. - grown fruits, nuts and vegetables.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_HELP">			
+		<Text>Unique building for California. In addition to the usual effects of a Grocer, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives +2 [ICON_CULTURE] Culture to [ICON_RES_WINE] Wine and +1 [ICON_PRODUCTION] Production to [ICON_RES_CITRUS] Citrus and [ICON_RES_OLIVES] Olives. Does not require any nearby resources to build.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_STRATEGY">			
+		<Text>The Agricenter increases the Food and Happiness of a city.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY">			
+		<Text>Silicon Valley</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_PEDIA">			
+		<Text>Silicon Valley is a region in Northern California that is a global center for high technology and innovation. Located in the southern part of the San Francisco Bay Area, it corresponds roughly to the geographical area of the Santa Clara Valley. The term "Silicon Valley" refers to the area in which high-tech business has proliferated in Northern California, and it also serves as a general metonym for California's high-tech business sector. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_HELP">			
+		<Text>Unique building for California. Replaces the East India Company, but is available at Computers instead of the normal technology. In addition to the normal effects, provides +50% Science and +50% Production on the city.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_STRATEGY">			
+		<Text>Available much later than the usual East India Company, the Silicon Valley should be placed in an incredibly strong city so that you get any bonus out of it at all.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_0">			
+		<Text>Los Angeles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_1">			
+		<Text>San Diego</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_2">			
+		<Text>San Jose</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_3">			
+		<Text>San Francisco</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_4">			
+		<Text>Fresno</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_5">			
+		<Text>Sacramento</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_6">			
+		<Text>Long Beach</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_7">			
+		<Text>Oakland</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_8">			
+		<Text>Bakersfield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_9">			
+		<Text>Anaheim</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_10">			
+		<Text>Stockton</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_11">			
+		<Text>Riverside</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_12">			
+		<Text>Irvine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_13">			
+		<Text>Santa Ana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_14">			
+		<Text>Chula Vista</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_15">			
+		<Text>Fremont</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_16">			
+		<Text>Santa Clarita</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_17">			
+		<Text>San Bernardino</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_18">			
+		<Text>Modesto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_19">			
+		<Text>Fontana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_20">			
+		<Text>Oxnard</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_0">			
+		<Text>Daniel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_1">			
+		<Text>Jessica</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_2">			
+		<Text>Jose</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_3">			
+		<Text>Ashley</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_4">			
+		<Text>Michael</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_5">			
+		<Text>Stephanie</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_6">			
+		<Text>David</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_7">			
+		<Text>Christopher</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_8">			
+		<Text>Jennifer</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CALI_9">			
+		<Text>Emily</Text>
+		<Gender>feminine</Gender>
+	</Row>
+
 	<!-- v29 Maurya and Mysore -->
 	<Row Tag="TXT_KEY_UNIT_FAST_WORKER_DESC">
 			<Text>Fast Worker</Text>
@@ -11664,7 +11844,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14679,7 +14859,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AIRPORT_HELP"> 
 			<Text>
-				Allows airlifts to or from this city. [COLOR_POSITIVE_TEXT]Increases air unit capacity of the city from 6 to 10.[ENDCOLOR] 50% of the [ICON_CULTURE] Culture from World Wonders, Natural Wonders, and Improvements (Landmarks, Moai, Chateau) is added to the [ICON_TOURISM] Tourism output of the city. [ICON_TOURISM] Tourism output from Great Works +50%.
+				Allows airlifts to or from this city. [COLOR_POSITIVE_TEXT]Increases air unit capacity of the city from 6 to 10.[ENDCOLOR] 50% of the [ICON_CULTURE] Culture from World Wonders, Natural Wonders, and Improvements (Landmarks, Moai, Chateau) is added to the [ICON_TOURISM] Tourism output of the city. [ICON_TOURISM] Tourism output from Great Works +50%. Additional +10% Production bonus towards Fighter and Bomber class units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AIRPORT_STRATEGY"> 
@@ -15027,6 +15207,45 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_WONDER_HYDRO_QUOTE"> 
 			<Text>
 				[NEWLINE][TAB][TAB]"The creation of huge reservoirs allows some control over the flow of the river itself. . . . But the [river] is not just a machine. It is an organic machine. . . . For no matter how much we have created many of its spaces and altered its behavior, it is still tied to larger organic cycles beyond our control." Richard White[NEWLINE][TAB]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_NUKE_WONDER"> 
+			<Text>
+				Natanz Nuclear Facility
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_NUKE_WONDER_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]"We believe that adding to nuclear weapons and other types of weapons of mass destruction, such as chemical weapons and biological weapons, are a serious threat to humanity. The Iranian nation, which itself is a victim of the use of chemical weapons, feels more than other nations the danger of the production and accumulation of such weapons and is ready to put all its resources in the way of dealing with it. We consider the use of these weapons to be haram (forbidden), and the effort to protect mankind from this great disaster is everyone's duty." Iranian Diplomatic Mission[NEWLINE][TAB]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_LOCKHEED"> 
+			<Text>
+				Lockheed Martin
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LOCKHEED_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]The world's largest defense contractor.[NEWLINE][TAB]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_CERN"> 
+			<Text>
+				Large Hadron Collider
+			</Text>
+			<Gender>
+				neuter:the
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_CERN_QUOTE"> 
+			<Text>
+				[NEWLINE][TAB][TAB]"We have made the discovery of a new particle - a completely new particle - which is most probably very different from all the other particles. It's nearly a once in a lifetime experience, I would say." - Rolf-Dieter Heuer, director of CERN[NEWLINE][TAB]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BRANDENBURG_GATE"> 
@@ -18494,6 +18713,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILD_PLANTATION"> 
 			<Text>
 				Construct a [LINK=IMPROVEMENT_PLANTATION]Plantation[\LINK]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_VIETNAM_PLANTATION"> 
+			<Text>
+				Construct a Rice Terrace
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_POLDER"> 
@@ -66349,7 +66573,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101004,7 +101228,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113103,6 +113327,22 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_TEXT"> 
 			<Text>
 				The term "Mobilization" was first used in military context in the 1850s to describe the assembling of troops and supplies in preparation for war by Tsarist Russia. Mobilization institutionalized the mass levy of soldiers from the citizenry that first occurred during the French Revolutionary Wars. The practice changed the nature of warfare, for new communication and transportation technologies, along with developments in military conscription, made the assembling of massive armies possible, ready to be hurled at an enemy's massive army.
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN"> 
+			<Text>
+				Four Year Plan
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN_HELP"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] production to building buildings, however all buildings constructed with this bonus cost an additional -2 [ICON_GOLD] Gold maintenance. Workers improve tiles 50% faster.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN_TEXT"> 
+			<Text>
+				The Four Year Plan was an economic program initiated by Nazi Germany in 1936, primarily aimed at preparing the country for war and achieving autarky (economic self-sufficiency). Spearheaded by Hermann Göring, the plan focused on rapid rearmament, the expansion of military production, and the development of synthetic alternatives for resources like oil and rubber. It sought to boost agriculture and reduce dependence on imports, while also promoting infrastructure projects to support the military-industrial complex. The plan was integral to the Nazi regime's aggressive expansionist policies leading up to World War II.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MONARCHY"> 
@@ -137380,7 +137620,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
 			<Text>
-				Unique unit for the Golden Horde. Unlike the Anti-Tank Gun it replaces, it is an Armor unit with 50 strength and 100% bonus vs Armor units.
+				Unique unit for the Golden Horde. It is much weaker than the Tank it replaces, but enjoys 100% bonus vs. Tank units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VANDAL_AXEMAN"> 
@@ -137893,7 +138133,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_METAL_GEAR_STRATEGY"> 
 			<Text>
-				Unlike the Giant Death Robot it replaces, the Metal Gear is available much earlier and is much weaker, but does not require [ICON_RES_URANIUM] Uranium. Due to the unique design of the bipedal tank, it is capable of launching the Nuclear Missiles it carries farther.
+				Unlike the Giant Death Robot it replaces, the Metal Gear is available much earlier and is much weaker, but does not require [ICON_RES_URANIUM] Uranium.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MEHAL_SEFARI"> 
@@ -138695,6 +138935,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_VIETCONG"> 
 			<Text>
 				Viet Cong
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HELP_VIETCONG"> 
+			<Text>
+				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and has a bonus aginst Aircraft.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_VIETCONG_STRATEGY"> 
+			<Text>
+				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and has a bonus aginst Aircraft.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VOORTREKKER"> 
@@ -140086,6 +140336,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_HYDRO_HELP"> 
 			<Text>
 				+4 [ICON_RESEARCH] Science in the city. Provides a free Hydro Plant. Provides +1 [ICON_PRODUCTION] on river tiles on even turns after the wonder is constructed, and +1 [ICON_GOLD] on river tiles on odd turns.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_NUKE_WONDER_HELP"> 
+			<Text>
+				Provides 2 Great Engineer slots, a free Nuclear Plant, and a spawns a Uranium tile in the city. It also provides a 10% Production modifier towards building Nuclear Missile units.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LOCKHEED_HELP"> 
+			<Text>
+				Provides 2 Great Merchant slots, gives 25% Production towards Plane units in the city, and gives all Air units Range.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_CERN_HELP"> 
+			<Text>
+				Provides 2 Great Scientist slots. Gives all non-Air units 25 HP healed on kill.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
@@ -142331,7 +142596,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for each city with one faith building and +3 of each of those yields for each city with two or more. </Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture for each city with one faith building and +3 of each of those yields for each city with two or more. </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -142752,7 +143017,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_TAMGIAO"/>
 		<Replace Tag="TXT_KEY_TRAIT_TAMGIAO"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food from Jungle.
+				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food from Jungle. Workers may improve Plantations without removing Jungle and Marsh; they improve Oil Wells without removing Jungle and Marsh.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"/>
@@ -142846,7 +143111,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Camps, and +1 [ICON_PEACE] Faith from Granaries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
@@ -142977,6 +143242,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HOF">
 			<Text>Hof</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_JINJA">
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Jinjas (+1 [ICON_CULTURE] Culture, 15 Experience, 1 Engineer Slot)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
+			<Text>Jinjas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_JINJA">
+			<Text>Jinja</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_FARMERS_MARKET"> 
 			<Text>Farmer's Market</Text>
@@ -143165,12 +143439,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
 			<Text>
-				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
 			<Text>
-				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
+				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER">
