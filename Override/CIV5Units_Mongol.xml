@@ -11844,7 +11844,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15209,7 +15209,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[NEWLINE][TAB][TAB]"The creation of huge reservoirs allows some control over the flow of the river itself. . . . But the [river] is not just a machine. It is an organic machine. . . . For no matter how much we have created many of its spaces and altered its behavior, it is still tied to larger organic cycles beyond our control." Richard White[NEWLINE][TAB]
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_NATANZ"> 
+		<Replace Tag="TXT_KEY_BUILDING_NUKE_WONDER"> 
 			<Text>
 				Natanz Nuclear Facility
 			</Text>
@@ -15217,7 +15217,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				neuter:the
 			</Gender>
 		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_NATANZ_QUOTE"> 
+		<Replace Tag="TXT_KEY_WONDER_NUKE_WONDER_QUOTE"> 
 			<Text>
 				[NEWLINE][TAB][TAB]"We believe that adding to nuclear weapons and other types of weapons of mass destruction, such as chemical weapons and biological weapons, are a serious threat to humanity. The Iranian nation, which itself is a victim of the use of chemical weapons, feels more than other nations the danger of the production and accumulation of such weapons and is ready to put all its resources in the way of dealing with it. We consider the use of these weapons to be haram (forbidden), and the effort to protect mankind from this great disaster is everyone's duty." Iranian Diplomatic Mission[NEWLINE][TAB]
 			</Text>
@@ -66573,7 +66573,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101228,7 +101228,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -140338,7 +140338,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				+4 [ICON_RESEARCH] Science in the city. Provides a free Hydro Plant. Provides +1 [ICON_PRODUCTION] on river tiles on even turns after the wonder is constructed, and +1 [ICON_GOLD] on river tiles on odd turns.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_NATANZ_HELP"> 
+		<Replace Tag="TXT_KEY_WONDER_NUKE_WONDER_HELP"> 
 			<Text>
 				Provides 2 Great Engineer slots, a free Nuclear Plant, and a spawns a Uranium tile in the city. It also provides a 10% Production modifier towards building Nuclear Missile units.
 			</Text>
@@ -143017,7 +143017,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_TAMGIAO"/>
 		<Replace Tag="TXT_KEY_TRAIT_TAMGIAO"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food from Jungle. Workers may improve Plantations without removing Jungle and Marsh at Construction; they improve Oil Wells without removing Jungle and Marsh.
+				+2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Marsh. +1 [ICON_FOOD] Food from Jungle. Workers may improve Plantations without removing Jungle and Marsh; they improve Oil Wells without removing Jungle and Marsh.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"/>

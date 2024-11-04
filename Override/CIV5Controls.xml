@@ -3482,7 +3482,7 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>false</Water>
 			<CanBeEmbarked>false</CanBeEmbarked>
-			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
+			<PrereqTech>TECH_CALENDAR</PrereqTech>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
 			<IconIndex>27</IconIndex>

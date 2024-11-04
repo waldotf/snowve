@@ -39687,8 +39687,8 @@ Fruitstrike
 			<Monument>false</Monument>
 		</Row>
 		<Row> 
-			<Type>BUILDINGCLASS_NATANZ</Type> 
-			<DefaultBuilding>BUILDING_NATANZ</DefaultBuilding> 
+			<Type>BUILDINGCLASS_NUKE_WONDER</Type> 
+			<DefaultBuilding>BUILDING_NUKE_WONDER</DefaultBuilding> 
 			<MaxGlobalInstances>1</MaxGlobalInstances> 
 			<MaxTeamInstances>-1</MaxTeamInstances> 
 			<MaxPlayerInstances>-1</MaxPlayerInstances> 
@@ -44680,7 +44680,7 @@ Fruitstrike
 			<Quantity>2</Quantity>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_NATANZ</BuildingType>
+			<BuildingType>BUILDING_NUKE_WONDER</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
@@ -48063,7 +48063,7 @@ Fruitstrike
 			<Modifier>10</Modifier>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_NATANZ</BuildingType>
+			<BuildingType>BUILDING_NUKE_WONDER</BuildingType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
 			<Modifier>10</Modifier>
 		</Row>
@@ -95021,17 +95021,17 @@ Fruitstrike
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
 		<Row> 
-			<Type>BUILDING_NATANZ</Type> 
-			<Description>TXT_KEY_BUILDING_NATANZ</Description>
-			<Civilopedia>TXT_KEY_BUILDING_NATANZ</Civilopedia> 
-			<Help>TXT_KEY_WONDER_NATANZ_HELP</Help>
-			<Quote>TXT_KEY_WONDER_NATANZ_QUOTE</Quote> 
+			<Type>BUILDING_NUKE_WONDER</Type> 
+			<Description>TXT_KEY_BUILDING_NUKE_WONDER</Description>
+			<Civilopedia>TXT_KEY_BUILDING_NUKE_WONDER</Civilopedia> 
+			<Help>TXT_KEY_WONDER_NUKE_WONDER_HELP</Help>
+			<Quote>TXT_KEY_WONDER_NUKE_WONDER_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>1203</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
-			<BuildingClass>BUILDINGCLASS_NATANZ</BuildingClass> 
+			<BuildingClass>BUILDINGCLASS_NUKE_WONDER</BuildingClass> 
 			<MaxStartEra>ERA_ATOMIC</MaxStartEra> 
 			<PrereqTech>TECH_ATOMIC_THEORY</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
