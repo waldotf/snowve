@@ -2180,7 +2180,7 @@ end
 local OldUnitType = "UNIT_VIETNAM_WORKER"
 local oldUnitID = GameInfo.Units.UNIT_VIETNAM_WORKER.ID
 local newUnitID = GameInfo.Units.UNIT_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_VIETNAM"].ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_VIET"].ID
 
 function ArgentinaWorkerROverride(iPlayer, iUnit)
     local pPlayer = Players[iPlayer];
