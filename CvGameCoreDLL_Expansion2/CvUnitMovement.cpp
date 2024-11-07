@@ -56,7 +56,7 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 
 	// Is a unit's movement consumed for entering rough terrain?
 #ifdef NQ_FIX_MOVES_THAT_CONSUME_ALL_MOVEMENT
-	if ((pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn()) || (!(bIgnoreTerrainCost || bFasterAlongRiver) && bRiverCrossing))
+	if ((pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn()) || (!(bIgnoreTerrainCost || bFasterAlongRiver && !pUnit->IsCombatUnit()) && bRiverCrossing))
 #else
 	if(pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn())
 #endif
