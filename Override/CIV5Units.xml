@@ -25027,18 +25027,6 @@
 			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_JESUIT_EDUCATION</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_JESUIT_EDUCATION</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_JESUIT_EDUCATION</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_SYNAGOGUES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SYNAGOGUE</BuildingClassType>
 		</Row>
@@ -25155,6 +25143,26 @@
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_WALAYAH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WALAYAH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FEED_WORLD</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_OBEISANCE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
 			<Happiness>3</Happiness>
@@ -25222,16 +25230,6 @@
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_QUQQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_QUQQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
@@ -25399,18 +25397,30 @@
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RELIGIOUS_CENTER</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -25440,6 +25450,12 @@
 		<Row>
 			<BeliefType>BELIEF_SALAT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SALAT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
@@ -25513,12 +25529,6 @@
 			<BeliefType>BELIEF_JIZYA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZAKAT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
@@ -25597,7 +25607,7 @@
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
@@ -25609,19 +25619,7 @@
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_QUQQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_QUQQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
@@ -25699,6 +25697,12 @@
 			<BeliefType>BELIEF_PROTECC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_PROTECC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -25861,13 +25865,13 @@
 			<BeliefType>BELIEF_JEZZA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JEZZA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JEZZA</BeliefType>
@@ -25879,7 +25883,7 @@
 			<BeliefType>BELIEF_JEZZA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_WAR</BeliefType>
@@ -26080,6 +26084,24 @@
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_WALAYAH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WALAYAH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_HAWKS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>8</YieldChange>
+		</Row>
 	</Belief_BuildingClassYieldChanges>
 	
 	
@@ -26220,7 +26242,7 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
@@ -26256,6 +26278,11 @@
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -26723,6 +26750,12 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>6</Yield>
@@ -27022,32 +27055,14 @@
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_COVENANT</BeliefType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_RUBBER</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_COVENANT</BeliefType>
-			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_COVENANT</BeliefType>
-			<ResourceType>RESOURCE_COCONUT</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -27093,7 +27108,26 @@
 		</Row>
 		
 		
-		
+
+
+        <Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_AMBER</ResourceType>
@@ -27278,6 +27312,215 @@
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WINE</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		
+		
+		
+		
+		
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_COFFEE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_CORAL</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_CRAB</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_GEMS</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_GLASS</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_IVORY</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_MARBLE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_PEARLS</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_SALT</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_TEA</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_TOBACCO</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_WHALE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -27920,7 +28163,12 @@
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<ForeignFollowers>4</ForeignFollowers>
+			<ForeignFollowers>5</ForeignFollowers>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<ForeignFollowers>5</ForeignFollowers>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ECCLES</BeliefType>
@@ -27946,6 +28194,11 @@
 			<BeliefType>BELIEF_MESSENGER</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SCHOLARS</BeliefType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 
@@ -29188,7 +29441,7 @@
 			<PlayerHappiness>0</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
 			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>4</GoldPerXFollowers>
+			<GoldPerXFollowers>0</GoldPerXFollowers>
 			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
 			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
 			<SpreadDistanceModifier>0</SpreadDistanceModifier>
@@ -29591,7 +29844,7 @@
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>5</MinPopulation>
+			<MinPopulation>4</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -30374,59 +30627,6 @@
 			<GoldenAgeTurns>0</GoldenAgeTurns>
 		</Row>
 		<Row>
-			<ID>90</ID>
-			<Type>BELIEF_QUQQ</Type>
-			<Description>TXT_KEY_BELIEF_QUQQ</Description>
-			<ShortDescription>TXT_KEY_BELIEF_QUQQ_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>true</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<GoldenAgeTurns>0</GoldenAgeTurns>
-		</Row>
-		<Row>
 			<ID>91</ID>
 			<Type>BELIEF_ZAKAT</Type>
 			<Description>TXT_KEY_BELIEF_ZAKAT</Description>
@@ -30863,7 +31063,7 @@
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
+			<MinPopulation>2</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -32925,7 +33125,6 @@
 			<Follower>false</Follower>
 			<Enhancer>false</Enhancer>
 			<Reformation>true</Reformation>
-			<MinPopulation>3</MinPopulation>
 		</Row>
 		<Row>
 			<ID>528</ID>
@@ -32938,6 +33137,28 @@
 			<Enhancer>false</Enhancer>
 			<Reformation>false</Reformation>
 			<MinPopulation>3</MinPopulation>
+		</Row>
+		<Row>
+			<ID>529</ID>
+			<Type>BELIEF_WALAYAH</Type>
+			<Description>TXT_KEY_BELIEF_WALAYAH</Description>
+			<ShortDescription>TXT_KEY_BELIEF_WALAYAH_SHORT</ShortDescription>
+			<Pantheon>false</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>false</Enhancer>
+			<Reformation>true</Reformation>
+		</Row>
+		<Row>
+			<ID>530</ID>
+			<Type>BELIEF_HAWKS</Type>
+			<Description>TXT_KEY_BELIEF_HAWKS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HAWKS_SHORT</ShortDescription>
+			<Pantheon>false</Pantheon>
+			<Founder>false</Founder>
+			<Follower>true</Follower>
+			<Enhancer>false</Enhancer>
+			<Reformation>false</Reformation>
 		</Row>
 	</Beliefs>
 
@@ -36607,6 +36828,48 @@
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_ARARAT_MOUNTAIN</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_FUJI</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_KILIMANJARO</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_SRI_PADA</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_MT_KAILASH</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_POTOSI</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAVARIA</BuildingType> 
+			<FeatureType>FEATURE_MT_SINAI</FeatureType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_ARARAT</BuildingType> 
 			<FeatureType>FEATURE_ARARAT_MOUNTAIN</FeatureType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -36856,7 +37119,7 @@
 			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
 			<FeatureType>FEATURE_LAKE_VICTORIA</FeatureType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LONGHOUSE</BuildingType> 
@@ -36878,12 +37141,6 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LIGHTHOUSE</BuildingType> 
-			<FeatureType>FEATURE_REEF</FeatureType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_COTHON</BuildingType> 
 			<FeatureType>FEATURE_REEF</FeatureType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
@@ -39060,7 +39317,7 @@
 		<Row> 
 			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 	</Building_LakePlotYieldChanges> 
 
@@ -40379,12 +40636,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_COTHON</BuildingType> 
-			<ResourceType>RESOURCE_FISH</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_SHEEP</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -41453,66 +41704,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
-			<ResourceType>RESOURCE_BISON</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
-			<ResourceType>RESOURCE_DEER</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
-			<ResourceType>RESOURCE_FUR</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
-			<ResourceType>RESOURCE_IVORY</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TRADINGPOST</BuildingType> 
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GAEL</BuildingType> 
-			<ResourceType>RESOURCE_BISON</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GAEL</BuildingType> 
-			<ResourceType>RESOURCE_DEER</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GAEL</BuildingType> 
-			<ResourceType>RESOURCE_FUR</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GAEL</BuildingType> 
-			<ResourceType>RESOURCE_IVORY</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GAEL</BuildingType> 
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_PRAIRIE</BuildingType> 
 			<ResourceType>RESOURCE_WHEAT</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -42334,11 +42525,6 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_COTHON</BuildingType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
 	</Building_SeaPlotYieldChanges> 
 
 	<Table name="Building_SeaResourceYieldChanges">
@@ -42361,11 +42547,6 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LIGHTHOUSE</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_COTHON</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -43277,6 +43458,11 @@
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ZHONG</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
 		<Row>
 			<BuildingType>BUILDING_IRISH_PUB</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -43360,12 +43546,12 @@
 		<Row>
 			<BuildingType>BUILDING_CHURCH</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
+			<Yield>4</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CHURCH</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_JINJA</BuildingType> 
@@ -44118,11 +44304,6 @@
 			<Yield>8</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_STONEHENGE</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
@@ -44323,12 +44504,12 @@
 		<Row>
 			<BuildingType>BUILDING_ART_HOUSE2</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>4</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ART_HOUSE2</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SILVERSMITH</BuildingType>
@@ -44427,11 +44608,6 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_FEITORIA</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>10</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_KYAWWAT</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>10</Yield> 
 		</Row>
@@ -45787,9 +45963,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>80</Cost> 
-			<FaithCost>60</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -45924,9 +46100,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>175</Cost> 
-			<FaithCost>300</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -51658,9 +51834,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>80</Cost> 
-			<FaithCost>60</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -51795,9 +51971,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>175</Cost> 
-			<FaithCost>320</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -51932,9 +52108,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>300</Cost> 
-			<FaithCost>533</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -52069,9 +52245,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>500</Cost> 
-			<FaithCost>667</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -61466,7 +61642,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_ROYAL_LIBRARY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_ROYAL_LIBRARY_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_ROYAL_LIBRARY_HELP</Help> 
-			<GoldMaintenance>1</GoldMaintenance> 
+			<GoldMaintenance>0</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
 			<TeamShare>false</TeamShare> 
 			<Water>false</Water> 
@@ -61490,10 +61666,10 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>80</Cost> 
-			<FaithCost>60</FaithCost> 
+			<Cost>72</Cost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -63844,9 +64020,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>145</Cost> 
-			<FaithCost>290</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -70368,7 +70544,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -73914,9 +74090,9 @@
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
 			<Cost>175</Cost> 
-			<FaithCost>300</FaithCost> 
+			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>true</UnlockedByBelief> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
 			<UnlockedByLeague>false</UnlockedByLeague> 
 			<HolyCity>false</HolyCity> 
 			<NumCityCostMod>0</NumCityCostMod> 
@@ -76460,141 +76636,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>268</ID> 
-			<Type>BUILDING_ZHONG</Type> 
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description> 
-			<Civilopedia>TXT_KEY_TRAIT_ART_OF_WAR</Civilopedia> 
-			<Strategy>TXT_KEY_TRAIT_ART_OF_WAR</Strategy> 
-			<Help>TXT_KEY_TRAIT_ART_OF_WAR</Help> 
-			<GoldMaintenance>0</GoldMaintenance> 
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
-			<TeamShare>false</TeamShare> 
-			<Water>false</Water> 
-			<River>true</River> 
-			<FreshWater>false</FreshWater> 
-			<Mountain>false</Mountain> 
-			<NearbyMountainRequired>false</NearbyMountainRequired> 
-			<Hill>false</Hill> 
-			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
-			<BorderObstacle>false</BorderObstacle> 
-			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
-			<Capital>false</Capital> 
-			<GoldenAge>false</GoldenAge> 
-			<MapCentering>false</MapCentering> 
-			<NeverCapture>true</NeverCapture> 
-			<NukeImmune>true</NukeImmune> 
-			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
-			<ExtraLuxuries>false</ExtraLuxuries> 
-			<DiplomaticVoting>false</DiplomaticVoting> 
-			<AffectSpiesNow>false</AffectSpiesNow> 
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>-1</Cost> 
-			<FaithCost>0</FaithCost> 
-			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>false</UnlockedByBelief> 
-			<UnlockedByLeague>false</UnlockedByLeague> 
-			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>0</NumCityCostMod> 
-			<HurryCostModifier>-1</HurryCostModifier> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<ConquestProb>0</ConquestProb> 
-			<CitiesPrereq>0</CitiesPrereq> 
-			<LevelPrereq>0</LevelPrereq> 
-			<CultureRateModifier>0</CultureRateModifier> 
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
-			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
-			<GoldenAgeModifier>0</GoldenAgeModifier> 
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<Experience>0</Experience> 
-			<GlobalExperience>0</GlobalExperience> 
-			<FoodKept>15</FoodKept> 
-			<Airlift>false</Airlift> 
-			<AirModifier>0</AirModifier> 
-			<NukeModifier>0</NukeModifier> 
-			<NukeExplosionRand>0</NukeExplosionRand> 
-			<HealRateChange>0</HealRateChange> 
-			<Happiness>0</Happiness> 
-			<UnmoddedHappiness>0</UnmoddedHappiness> 
-			<UnhappinessModifier>0</UnhappinessModifier> 
-			<HappinessPerCity>0</HappinessPerCity> 
-			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
-			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
-			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
-			<SpaceProductionModifier>0</SpaceProductionModifier> 
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
-			<BuildingProductionModifier>0</BuildingProductionModifier> 
-			<WonderProductionModifier>0</WonderProductionModifier> 
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
-			<CapturePlunderModifier>0</CapturePlunderModifier> 
-			<PolicyCostModifier>0</PolicyCostModifier> 
-			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
-			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
-			<GlobalPopulationChange>0</GlobalPopulationChange> 
-			<TechShare>0</TechShare> 
-			<FreeTechs>0</FreeTechs> 
-			<FreePolicies>0</FreePolicies> 
-			<FreeGreatPeople>0</FreeGreatPeople> 
-			<MedianTechPercentChange>0</MedianTechPercentChange> 
-			<Gold>0</Gold> 
-			<AllowsRangeStrike>false</AllowsRangeStrike> 
-			<Espionage>false</Espionage> 
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
-			<Defense>0</Defense> 
-			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
-			<GlobalDefenseMod>0</GlobalDefenseMod> 
-			<MinorFriendshipChange>0</MinorFriendshipChange> 
-			<VictoryPoints>0</VictoryPoints> 
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
-			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
-			<EspionageModifier>0</EspionageModifier> 
-			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
-			<ExtraSpies>0</ExtraSpies> 
-			<SpyRankChange>0</SpyRankChange> 
-			<InstantSpyRankChange>0</InstantSpyRankChange> 
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
-			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
-			<BuildingClass>BUILDINGCLASS_POTALA</BuildingClass> 
-			<ArtDefineTag>PALACE</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<SpecialistCount>0</SpecialistCount> 
-			<GreatWorkCount>0</GreatWorkCount> 
-			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
-			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
-			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
-			<CityWall>false</CityWall> 
-			<DisplayPosition>32</DisplayPosition> 
-			<PortraitIndex>19</PortraitIndex> 
-			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>BW_ATLAS_1</IconAtlas> 
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
-			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
-			<MountainScienceYield>0</MountainScienceYield> 
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
-			<FreeFlatFaith>0</FreeFlatFaith> 
-		</Row>
-		<Row> 
 			<ID>269</ID> 
 			<Type>BUILDING_ANDE</Type> 
 			<Description>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT</Description> 
@@ -76720,141 +76761,6 @@
 			<CityWall>false</CityWall> 
 			<DisplayPosition>0</DisplayPosition> 
 			<PortraitIndex>5</PortraitIndex> 
-			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
-			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
-			<MountainScienceYield>0</MountainScienceYield> 
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
-			<FreeFlatFaith>0</FreeFlatFaith> 
-		</Row>
-		<Row> 
-			<ID>270</ID> 
-			<Type>BUILDING_GAEL</Type> 
-			<Description>TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT</Description> 
-			<Civilopedia>TXT_KEY_TRAIT_FAITH_FROM_NATURE</Civilopedia> 
-			<Strategy>TXT_KEY_TRAIT_FAITH_FROM_NATURE</Strategy> 
-			<Help>TXT_KEY_TRAIT_FAITH_FROM_NATURE</Help> 
-			<GoldMaintenance>0</GoldMaintenance> 
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
-			<TeamShare>false</TeamShare> 
-			<Water>false</Water> 
-			<River>false</River> 
-			<FreshWater>false</FreshWater> 
-			<Mountain>false</Mountain> 
-			<NearbyMountainRequired>false</NearbyMountainRequired> 
-			<Hill>false</Hill> 
-			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
-			<BorderObstacle>false</BorderObstacle> 
-			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
-			<Capital>false</Capital> 
-			<GoldenAge>false</GoldenAge> 
-			<MapCentering>false</MapCentering> 
-			<NeverCapture>true</NeverCapture> 
-			<NukeImmune>true</NukeImmune> 
-			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
-			<ExtraLuxuries>false</ExtraLuxuries> 
-			<DiplomaticVoting>false</DiplomaticVoting> 
-			<AffectSpiesNow>false</AffectSpiesNow> 
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>-1</Cost> 
-			<FaithCost>0</FaithCost> 
-			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>false</UnlockedByBelief> 
-			<UnlockedByLeague>false</UnlockedByLeague> 
-			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>0</NumCityCostMod> 
-			<HurryCostModifier>-1</HurryCostModifier> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<ConquestProb>0</ConquestProb> 
-			<CitiesPrereq>0</CitiesPrereq> 
-			<LevelPrereq>0</LevelPrereq> 
-			<CultureRateModifier>0</CultureRateModifier> 
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
-			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
-			<GoldenAgeModifier>0</GoldenAgeModifier> 
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<Experience>0</Experience> 
-			<GlobalExperience>0</GlobalExperience> 
-			<FoodKept>0</FoodKept> 
-			<Airlift>false</Airlift> 
-			<AirModifier>0</AirModifier> 
-			<NukeModifier>0</NukeModifier> 
-			<NukeExplosionRand>0</NukeExplosionRand> 
-			<HealRateChange>0</HealRateChange> 
-			<Happiness>0</Happiness> 
-			<UnmoddedHappiness>0</UnmoddedHappiness> 
-			<UnhappinessModifier>0</UnhappinessModifier> 
-			<HappinessPerCity>0</HappinessPerCity> 
-			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
-			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
-			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
-			<SpaceProductionModifier>0</SpaceProductionModifier> 
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
-			<BuildingProductionModifier>0</BuildingProductionModifier> 
-			<WonderProductionModifier>0</WonderProductionModifier> 
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
-			<CapturePlunderModifier>0</CapturePlunderModifier> 
-			<PolicyCostModifier>0</PolicyCostModifier> 
-			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
-			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
-			<GlobalPopulationChange>0</GlobalPopulationChange> 
-			<TechShare>0</TechShare> 
-			<FreeTechs>0</FreeTechs> 
-			<FreePolicies>0</FreePolicies> 
-			<FreeGreatPeople>0</FreeGreatPeople> 
-			<MedianTechPercentChange>0</MedianTechPercentChange> 
-			<Gold>0</Gold> 
-			<AllowsRangeStrike>false</AllowsRangeStrike> 
-			<Espionage>false</Espionage> 
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
-			<Defense>0</Defense> 
-			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
-			<GlobalDefenseMod>0</GlobalDefenseMod> 
-			<MinorFriendshipChange>0</MinorFriendshipChange> 
-			<VictoryPoints>0</VictoryPoints> 
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
-			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
-			<EspionageModifier>0</EspionageModifier> 
-			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
-			<ExtraSpies>0</ExtraSpies> 
-			<SpyRankChange>0</SpyRankChange> 
-			<InstantSpyRankChange>0</InstantSpyRankChange> 
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
-			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
-			<BuildingClass>BUILDINGCLASS_TRADINGPOST</BuildingClass> 
-			<ArtDefineTag>MONUMENT</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<SpecialistCount>0</SpecialistCount> 
-			<GreatWorkCount>0</GreatWorkCount> 
-			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
-			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
-			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
-			<CityWall>false</CityWall> 
-			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>13</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
@@ -78563,7 +78469,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>80</Cost> 
+			<Cost>54</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -79756,7 +79662,7 @@
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<Cost>-1</Cost>
-			<FaithCost>180</FaithCost>
+			<FaithCost>150</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
@@ -80059,6 +79965,270 @@
 			<PortraitIndex>1</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>NEW_BLDG_ATLAS2_DLC</IconAtlas> 
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
+			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
+			<MountainScienceYield>0</MountainScienceYield> 
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
+			<FreeFlatFaith>0</FreeFlatFaith> 
+		</Row>
+		<Row> 
+			<ID>530</ID> 
+			<Type>BUILDING_BAVARIA</Type> 
+			<Description>dummy</Description> 
+			<GoldMaintenance>0</GoldMaintenance> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<TeamShare>false</TeamShare> 
+			<Water>false</Water> 
+			<River>false</River> 
+			<FreshWater>false</FreshWater> 
+			<Mountain>false</Mountain> 
+			<NearbyMountainRequired>false</NearbyMountainRequired> 
+			<Hill>false</Hill> 
+			<Flat>false</Flat> 
+			<FoundsReligion>false</FoundsReligion> 
+			<IsReligious>false</IsReligious> 
+			<BorderObstacle>false</BorderObstacle> 
+			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
+			<Capital>false</Capital> 
+			<GoldenAge>false</GoldenAge> 
+			<MapCentering>false</MapCentering> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
+			<ExtraLuxuries>false</ExtraLuxuries> 
+			<DiplomaticVoting>false</DiplomaticVoting> 
+			<AffectSpiesNow>false</AffectSpiesNow> 
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
+			<Cost>-1</Cost> 
+			<FaithCost>0</FaithCost> 
+			<LeagueCost>0</LeagueCost> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
+			<UnlockedByLeague>false</UnlockedByLeague> 
+			<HolyCity>false</HolyCity> 
+			<NumCityCostMod>0</NumCityCostMod> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb> 
+			<CitiesPrereq>0</CitiesPrereq> 
+			<LevelPrereq>0</LevelPrereq> 
+			<CultureRateModifier>0</CultureRateModifier> 
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
+			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
+			<GoldenAgeModifier>0</GoldenAgeModifier> 
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
+			<Experience>0</Experience> 
+			<GlobalExperience>0</GlobalExperience> 
+			<FoodKept>0</FoodKept> 
+			<Airlift>false</Airlift> 
+			<AirModifier>0</AirModifier> 
+			<NukeModifier>0</NukeModifier> 
+			<NukeExplosionRand>0</NukeExplosionRand> 
+			<HealRateChange>0</HealRateChange> 
+			<Happiness>0</Happiness> 
+			<UnmoddedHappiness>0</UnmoddedHappiness> 
+			<UnhappinessModifier>0</UnhappinessModifier> 
+			<HappinessPerCity>0</HappinessPerCity> 
+			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
+			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
+			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
+			<SpaceProductionModifier>0</SpaceProductionModifier> 
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
+			<BuildingProductionModifier>0</BuildingProductionModifier> 
+			<WonderProductionModifier>0</WonderProductionModifier> 
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
+			<CapturePlunderModifier>0</CapturePlunderModifier> 
+			<PolicyCostModifier>0</PolicyCostModifier> 
+			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
+			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
+			<GlobalPopulationChange>0</GlobalPopulationChange> 
+			<TechShare>0</TechShare> 
+			<FreeTechs>0</FreeTechs> 
+			<FreePolicies>0</FreePolicies> 
+			<FreeGreatPeople>0</FreeGreatPeople> 
+			<MedianTechPercentChange>0</MedianTechPercentChange> 
+			<Gold>0</Gold> 
+			<AllowsRangeStrike>false</AllowsRangeStrike> 
+			<Espionage>false</Espionage> 
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
+			<Defense>0</Defense> 
+			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
+			<GlobalDefenseMod>0</GlobalDefenseMod> 
+			<MinorFriendshipChange>0</MinorFriendshipChange> 
+			<VictoryPoints>0</VictoryPoints> 
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
+			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
+			<EspionageModifier>0</EspionageModifier> 
+			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
+			<ExtraSpies>0</ExtraSpies> 
+			<SpyRankChange>0</SpyRankChange> 
+			<InstantSpyRankChange>0</InstantSpyRankChange> 
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
+			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
+			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
+			<BuildingClass>BUILDINGCLASS_ARARAT</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<TechEnhancedTourism>0</TechEnhancedTourism> 
+			<SpecialistCount>0</SpecialistCount> 
+			<GreatWorkCount>0</GreatWorkCount> 
+			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
+			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
+			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
+			<CityWall>false</CityWall> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>1</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
+			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
+			<MountainScienceYield>0</MountainScienceYield> 
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
+			<FreeFlatFaith>0</FreeFlatFaith> 
+		</Row>
+		<Row> 
+			<ID>531</ID> 
+			<Type>BUILDING_ZHONG</Type> 
+			<Description>dummy</Description> 
+			<GoldMaintenance>0</GoldMaintenance> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<TeamShare>false</TeamShare> 
+			<Water>false</Water> 
+			<River>true</River> 
+			<FreshWater>false</FreshWater> 
+			<Mountain>false</Mountain> 
+			<NearbyMountainRequired>false</NearbyMountainRequired> 
+			<Hill>false</Hill> 
+			<Flat>false</Flat> 
+			<FoundsReligion>false</FoundsReligion> 
+			<IsReligious>false</IsReligious> 
+			<BorderObstacle>false</BorderObstacle> 
+			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
+			<Capital>false</Capital> 
+			<GoldenAge>false</GoldenAge> 
+			<MapCentering>false</MapCentering> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
+			<ExtraLuxuries>false</ExtraLuxuries> 
+			<DiplomaticVoting>false</DiplomaticVoting> 
+			<AffectSpiesNow>false</AffectSpiesNow> 
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
+			<Cost>-1</Cost> 
+			<FaithCost>0</FaithCost> 
+			<LeagueCost>0</LeagueCost> 
+			<UnlockedByBelief>false</UnlockedByBelief> 
+			<UnlockedByLeague>false</UnlockedByLeague> 
+			<HolyCity>false</HolyCity> 
+			<NumCityCostMod>0</NumCityCostMod> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb> 
+			<CitiesPrereq>0</CitiesPrereq> 
+			<LevelPrereq>0</LevelPrereq> 
+			<CultureRateModifier>0</CultureRateModifier> 
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
+			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
+			<GoldenAgeModifier>0</GoldenAgeModifier> 
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
+			<Experience>0</Experience> 
+			<GlobalExperience>0</GlobalExperience> 
+			<FoodKept>0</FoodKept> 
+			<Airlift>false</Airlift> 
+			<AirModifier>0</AirModifier> 
+			<NukeModifier>0</NukeModifier> 
+			<NukeExplosionRand>0</NukeExplosionRand> 
+			<HealRateChange>0</HealRateChange> 
+			<Happiness>0</Happiness> 
+			<UnmoddedHappiness>0</UnmoddedHappiness> 
+			<UnhappinessModifier>0</UnhappinessModifier> 
+			<HappinessPerCity>0</HappinessPerCity> 
+			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
+			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
+			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
+			<SpaceProductionModifier>0</SpaceProductionModifier> 
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
+			<BuildingProductionModifier>0</BuildingProductionModifier> 
+			<WonderProductionModifier>0</WonderProductionModifier> 
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
+			<CapturePlunderModifier>0</CapturePlunderModifier> 
+			<PolicyCostModifier>0</PolicyCostModifier> 
+			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
+			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
+			<GlobalPopulationChange>0</GlobalPopulationChange> 
+			<TechShare>0</TechShare> 
+			<FreeTechs>0</FreeTechs> 
+			<FreePolicies>0</FreePolicies> 
+			<FreeGreatPeople>0</FreeGreatPeople> 
+			<MedianTechPercentChange>0</MedianTechPercentChange> 
+			<Gold>0</Gold> 
+			<AllowsRangeStrike>false</AllowsRangeStrike> 
+			<Espionage>false</Espionage> 
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
+			<Defense>0</Defense> 
+			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
+			<GlobalDefenseMod>0</GlobalDefenseMod> 
+			<MinorFriendshipChange>0</MinorFriendshipChange> 
+			<VictoryPoints>0</VictoryPoints> 
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
+			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
+			<EspionageModifier>0</EspionageModifier> 
+			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
+			<ExtraSpies>0</ExtraSpies> 
+			<SpyRankChange>0</SpyRankChange> 
+			<InstantSpyRankChange>0</InstantSpyRankChange> 
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
+			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
+			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
+			<BuildingClass>BUILDINGCLASS_ARARAT</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<TechEnhancedTourism>0</TechEnhancedTourism> 
+			<SpecialistCount>0</SpecialistCount> 
+			<GreatWorkCount>0</GreatWorkCount> 
+			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
+			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
+			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
+			<CityWall>false</CityWall> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>1</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
 			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
@@ -148299,6 +148469,42 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_SILVER</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_GEMS</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_LAPIS</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_AMBER</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<ResourceType>RESOURCE_COPPER</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
@@ -150209,12 +150415,6 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
-			<TechType>TECH_CHEMISTRY</TechType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
 			<TechType>TECH_CHEMISTRY</TechType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
@@ -153074,7 +153274,7 @@
 			<ID>32</ID> 
 			<Type>IMPROVEMENT_AYER</Type> 
 			<Description>TXT_KEY_IMPROVEMENT_AYER</Description> 
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT</Civilopedia> 
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_AYER_HELP</Civilopedia> 
 			<Help>TXT_KEY_CIV5_IMPROVEMENTS_AYER_HELP</Help> 
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CL_KAMPUNG</ArtDefineTag> 
 			<SpecificCivRequired>true</SpecificCivRequired> 
@@ -178600,7 +178800,7 @@
 			<Type>LEADER_ASPARUKH</Type> 
 			<Description>TXT_KEY_LEADER_ASPARUKH</Description> 
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia> 
-			<CivilopediaTag>TXT_KEY_LEADER_ASPARUKH</CivilopediaTag> 
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASHURBANIPAL</CivilopediaTag> 
 			<ArtDefineTag>Poland_Casimir_Scene.xml</ArtDefineTag> 
 			<VictoryCompetitiveness>5</VictoryCompetitiveness> 
 			<WonderCompetitiveness>5</WonderCompetitiveness> 
@@ -198681,7 +198881,7 @@
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
 			<PortraitIndex>0</PortraitIndex>
 			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork>
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount>
@@ -211030,13 +211230,23 @@
 			<ProductionModifier>50</ProductionModifier> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_COMMERCE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
 			<ProductionModifier>50</ProductionModifier> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_COLLECTIVE_RULE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
 			<ProductionModifier>50</ProductionModifier> 
 		</Row>
 		<Row> 
@@ -211447,6 +211657,12 @@
 			<YieldChange>8</YieldChange> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_BETTER_STORAGE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -211634,6 +211850,11 @@
 		<Row> 
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
 			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR</PolicyType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -212786,11 +213007,6 @@
 			<Count>1</Count> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_TRADITION_FINISHER</PolicyType> 
-			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType> 
-			<Count>1</Count> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_CITIZENSHIP</PolicyType> 
 			<UnitClassType>UNITCLASS_WORKER</UnitClassType> 
 			<Count>1</Count> 
@@ -213151,6 +213367,60 @@
 			<PolicyType>POLICY_RATIONALISM_FINISHER</PolicyType> 
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_TRADITION_FINISHER_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PATRONAGE_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_RATIONALISM_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 	</Policy_ImprovementYieldChanges> 
@@ -226598,56 +226868,6 @@
 			<PromotionType>PROMOTION_OCEAN_MOVEMENT</PromotionType> 
 		</Row>
 		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_ART_OF_WAR</TraitType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE_HALF</PromotionType> 
-		</Row>
-		<Row> 
 			<TraitType>TRAIT_TAMGIAO</TraitType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 			<PromotionType>PROMOTION_DRILL_1</PromotionType> 
@@ -227149,12 +227369,6 @@
 			<NumCities>3</NumCities> 
 		</Row>
 		<Row> 
-			<TraitType>TRAIT_PHOENICIAN_HERITAGE</TraitType> 
-			<ResourceType>RESOURCE_JEWELRY</ResourceType> 
-			<ResourceQuantity>1</ResourceQuantity> 
-			<NumCities>1</NumCities> 
-		</Row>
-		<Row> 
 			<TraitType>TRAIT_JFD_POLAND_LITHUANIA</TraitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<ResourceQuantity>1</ResourceQuantity> 
@@ -227232,12 +227446,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<TraitType>TRAIT_IGNORE_TERRAIN_IN_FOREST</TraitType> 
-			<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<TraitType>TRAIT_COLONIALIST_RICHES</TraitType> 
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -227260,6 +227468,12 @@
 		<Row> 
 			<TraitType>TRAIT_MASTERS_OF_IRON</TraitType> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_FURTRADE</TraitType> 
+			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -227537,18 +227751,6 @@
 	<Trait_UnimprovedFeatureYieldChanges>
 		<Delete />
 		
-		<Row> 
-			<TraitType>TRAIT_IGNORE_TERRAIN_IN_FOREST</TraitType> 
-			<FeatureType>FEATURE_FOREST</FeatureType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_FAITH_FROM_NATURE</TraitType> 
-			<FeatureType>FEATURE_FOREST</FeatureType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
 	</Trait_UnimprovedFeatureYieldChanges> 
 
 	<Table name="Trait_YieldChanges">
@@ -227616,13 +227818,8 @@
 		<Delete />
 		<Row> 
 			<TraitType>TRAIT_DREAMTIME</TraitType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_DREAMTIME</TraitType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>6</Yield> 
+			<Yield>5</Yield> 
 		</Row>
 	</Trait_YieldChangesNaturalWonder> 
 
@@ -227796,6 +227993,8 @@
 		<Column name="ExtraHappinessPerLuxury" type="INTEGER"  default="0"/>
 		<Column name="HappinessPerReligion" type="INTEGER"  default="0"/>
 		<Column name="SciencePerGreatPersonBorn" type="INTEGER"  default="0"/>
+		<Column name="FoodFromChops" type="int" default="0"/>
+		<Column name="ProdFromChops" type="int" default="0"/>
 	</Table> 
 	<Traits>
 		<Delete />
@@ -230405,8 +230604,6 @@
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea> 
 			<RiverTradeRoad>false</RiverTradeRoad> 
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates> 
-			<FreeBuilding>BUILDING_GAEL</FreeBuilding> 
-			<FreeBuildingOnConquest>BUILDING_GAEL</FreeBuildingOnConquest> 
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<HappinessPerReligion>0</HappinessPerReligion> 
@@ -230772,7 +230969,7 @@
 			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest> 
 			<BonusReligiousBelief>false</BonusReligiousBelief> 
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates> 
-			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral> 
+			<CrossesMountainsAfterGreatGeneral>true</CrossesMountainsAfterGreatGeneral> 
 			<MayaCalendarBonuses>false</MayaCalendarBonuses> 
 			<NoAnnexing>false</NoAnnexing> 
 			<TechFromCityConquer>false</TechFromCityConquer> 
@@ -236204,6 +236401,8 @@
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral> 
 			<MayaCalendarBonuses>false</MayaCalendarBonuses>
 			<NoAnnexing>false</NoAnnexing> 
+			<FreeBuilding>BUILDING_BAVARIA</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_BAVARIA</FreeBuildingOnConquest>
 			<TechFromCityConquer>false</TechFromCityConquer> 
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea> 
 			<RiverTradeRoad>false</RiverTradeRoad>
@@ -283890,7 +284089,7 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_RCE</UnitType> 
-			<PromotionType>PROMOTION_COVER_2</PromotionType> 
+			<PromotionType>PROMOTION_COVER_1</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_TOTENKOPF</UnitType> 
@@ -292499,8 +292698,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CAMEL_ARCHER</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>20</RangedCombat> 
-			<Cost>145</Cost> 
-			<FaithCost>290</FaithCost> 
+			<Cost>157</Cost> 
+			<FaithCost>314</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -295894,8 +296093,8 @@
 			<Help>TXT_KEY_CIV5_BABYLON_BOWMAN_HELP</Help> 
 			<Combat>6</Combat> 
 			<RangedCombat>10</RangedCombat> 
-			<Cost>85</Cost> 
-			<FaithCost>170</FaithCost> 
+			<Cost>91</Cost> 
+			<FaithCost>182</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -301873,7 +302072,7 @@
 			<Description>TXT_KEY_UNIT_RCE</Description> 
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy> 
-			<Help>TXT_KEY_UNIT_HELP_RIFLEMAN</Help> 
+			<Help>TXT_KEY_UNIT_RCE_HELP</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>270</Cost> 
@@ -304197,10 +304396,10 @@
 			<Civilopedia>TXT_KEY_UNIT_MC_HAWAIIAN_KOA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MC_HAWAIIAN_KOA_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MC_HAWAIIAN_KOA_HELP</Help>
-			<Combat>23</Combat> 
+			<Combat>22</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>145</Cost> 
-			<FaithCost>240</FaithCost> 
+			<FaithCost>290</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 

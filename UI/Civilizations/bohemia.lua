@@ -51,8 +51,6 @@ function BohemiaUA(iTeam, iTech, bAdopted)
 				player:InitUnit(GameInfoTypes.UNIT_CROSSBOWMAN, pCity:GetX(), pCity:GetY())
 				elseif (iTech == GameInfoTypes["TECH_CONSTRUCTION"]) then
 				player:InitUnit(GameInfoTypes.UNIT_COMPOSITE_BOWMAN, pCity:GetX(), pCity:GetY())
-				elseif (iTech == GameInfoTypes["TECH_INDUSTRIALIZATION"]) then
-				player:InitUnit(GameInfoTypes.UNIT_GATLINGGUN, pCity:GetX(), pCity:GetY())
 				elseif (iTech == GameInfoTypes["TECH_CIVIL_SERVICE"]) then
 				player:InitUnit(GameInfoTypes.UNIT_PIKEMAN, pCity:GetX(), pCity:GetY())
 				elseif (iTech == GameInfoTypes["TECH_CHIVALRY"]) then
@@ -63,16 +61,10 @@ function BohemiaUA(iTeam, iTech, bAdopted)
 				player:InitUnit(GameInfoTypes.UNIT_TREBUCHET, pCity:GetX(), pCity:GetY())
 				elseif (iTech == GameInfoTypes["TECH_GUNPOWDER"]) then
 				player:InitUnit(GameInfoTypes.UNIT_MUSKETMAN, pCity:GetX(), pCity:GetY())
-				elseif (iTech == GameInfoTypes["TECH_RIFLING"]) then
-				player:InitUnit(GameInfoTypes.UNIT_RIFLEMAN, pCity:GetX(), pCity:GetY())
-				elseif (iTech == GameInfoTypes["TECH_MILITARY_SERVICE"]) then
-				player:InitUnit(GameInfoTypes.UNIT_CAVALRY, pCity:GetX(), pCity:GetY())
 				elseif (iTech == GameInfoTypes["TECH_METALLURGY"]) then
 				player:InitUnit(GameInfoTypes.UNIT_LANCER, pCity:GetX(), pCity:GetY())
 				elseif (iTech == GameInfoTypes["TECH_CHEMISTRY"]) then
 				player:InitUnit(GameInfoTypes.UNIT_CANNON, pCity:GetX(), pCity:GetY())
-				elseif (iTech == GameInfoTypes["TECH_DYNAMITE"]) then
-				player:InitUnit(GameInfoTypes.UNIT_ARILLERY, pCity:GetX(), pCity:GetY())
 				end
 			end
 		end
@@ -95,6 +87,7 @@ function UpdateSpecialistProductionBonus(iPlayer)
         -- Set the dummy building's production modifier
         city:SetNumRealBuilding(GameInfoTypes.BUILDING_BOHEMIA_MIL_PRODUCTION, iSpecialistCount)
     end
+end
 end
 
 -- Add the functions to the appropriate events
