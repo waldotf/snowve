@@ -356,28 +356,28 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_0">			
-		<Text>Los Angeles</Text>
+		<Text>Sacramento</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_1">			
-		<Text>San Diego</Text>
+		<Text>Los Angeles</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_2">			
-		<Text>San Jose</Text>
+		<Text>San Diego</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_3">			
-		<Text>San Francisco</Text>
+		<Text>San Jose</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_4">			
-		<Text>Fresno</Text>
+		<Text>San Francisco</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_5">			
-		<Text>Sacramento</Text>
+		<Text>Oakland</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_6">			
 		<Text>Long Beach</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_7">			
-		<Text>Oakland</Text>
+		<Text>Fresno</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_8">			
 		<Text>Bakersfield</Text>
@@ -417,6 +417,36 @@
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_20">			
 		<Text>Oxnard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_21">			
+		<Text>Salinas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_22">			
+		<Text>Santa Barbara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_23">			
+		<Text>Inglewood</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_24">			
+		<Text>Temecula</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_25">			
+		<Text>Rancho Cucamonga</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_26">			
+		<Text>Santa Clara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_27">			
+		<Text>Concord</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_28">			
+		<Text>Daly City</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_29">			
+		<Text>San Rafael</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_30">			
+		<Text>Huntington Beach</Text>
 	</Row>
 
 	<Row Tag="TXT_KEY_SPY_NAME_CALI_0">			

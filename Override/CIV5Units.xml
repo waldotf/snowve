@@ -111485,6 +111485,46 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_CALI_20</CityName> 
 		</Row>
+				<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_21</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_22</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_23</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_24</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_25</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_26</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_27</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_28</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_29</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_30</CityName> 
+		</Row>
 	</Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -118673,7 +118713,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
-			<RegionType>REGION_DESERT</RegionType> 
+			<RegionType>REGION_HILLS</RegionType> 
 		</Row>
 	</Civilization_Start_Region_Priority>
 
@@ -124964,17 +125004,17 @@ Fruitstrike
 		<Row>
 			<ID>367</ID>
 			<Type>COLOR_PLAYER_CALI_ICON</Type>
-			<Red>0.980</Red>
-			<Green>0.968</Green>
-			<Blue>0.064</Blue>
+			<Red>0.94</Red>
+			<Green>0.94</Green>
+			<Blue>0.0</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<ID>368</ID>
 			<Type>COLOR_PLAYER_CALI_BACKGROUND</Type>
-			<Red>0.035</Red>
-			<Green>0.450</Green>
-			<Blue>0</Blue>
+			<Red>0.241</Red>
+			<Green>0.241</Green>
+			<Blue>1.0</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors>
