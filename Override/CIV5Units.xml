@@ -25250,7 +25250,7 @@
 		<Row>
 			<BeliefType>BELIEF_FORTUNE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<Happiness>1</Happiness>
+			<Happiness>2</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DOOMSDAY</BeliefType>
@@ -25331,18 +25331,6 @@
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FORTUNE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FORTUNE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -25450,12 +25438,6 @@
 		<Row>
 			<BeliefType>BELIEF_SALAT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SALAT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>4</YieldChange>
 		</Row>
@@ -26242,7 +26224,7 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
@@ -31063,7 +31045,7 @@
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>2</MinPopulation>
+			<MinPopulation>3</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -35786,18 +35768,6 @@
 			<Monument>false</Monument> 
 		</Row>
 		<Row> 
-			<ID>195</ID> 
-			<Type>BUILDINGCLASS_AMPHIB_WAR</Type> 
-			<Description>TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT</Description> 
-			<DefaultBuilding>BUILDING_AMPHIB_WAR</DefaultBuilding> 
-			<MaxGlobalInstances>-1</MaxGlobalInstances> 
-			<MaxTeamInstances>-1</MaxTeamInstances> 
-			<MaxPlayerInstances>-1</MaxPlayerInstances> 
-			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
-			<NoLimit>false</NoLimit> 
-			<Monument>false</Monument> 
-		</Row>
-		<Row> 
 			<ID>196</ID> 
 			<Type>BUILDINGCLASS_RUS</Type> 
 			<Description>TXT_KEY_TRAIT_RUS_SHORT</Description> 
@@ -36570,6 +36540,21 @@
 			<BuildingType>BUILDING_BARRACKS</BuildingType> 
 			<DomainType>DOMAIN_AIR</DomainType> 
 			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GREECE_XP</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>1</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GREECE_XP</BuildingType> 
+			<DomainType>DOMAIN_SEA</DomainType> 
+			<Experience>1</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GREECE_XP</BuildingType> 
+			<DomainType>DOMAIN_AIR</DomainType> 
+			<Experience>1</Experience> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_ARMORY</BuildingType> 
@@ -40660,6 +40645,18 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_QARA</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_QARA</BuildingType> 
+			<ResourceType>RESOURCE_SHEEP</ResourceType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_GEMCUTTER</BuildingType> 
 			<ResourceType>RESOURCE_JADE</ResourceType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
@@ -43824,11 +43821,6 @@
 			<Yield>3</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_TEMPLE</BuildingType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>3</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_NATIONALCHURCH</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>3</Yield> 
@@ -44124,16 +44116,6 @@
 			<Yield>3</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_AMPHIB_WAR</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_ANDE</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_FALU_GRUVA</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>8</Yield> 
@@ -44199,13 +44181,8 @@
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_GRANDCANAL</BuildingType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>0</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_MEADHALLL</BuildingType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -45302,7 +45279,7 @@
 			<NukeModifier>0</NukeModifier> 
 			<NukeExplosionRand>0</NukeExplosionRand> 
 			<HealRateChange>0</HealRateChange> 
-			<Happiness>1</Happiness> 
+			<Happiness>2</Happiness> 
 			<UnmoddedHappiness>0</UnmoddedHappiness> 
 			<UnhappinessModifier>0</UnhappinessModifier> 
 			<HappinessPerCity>0</HappinessPerCity> 
@@ -61785,7 +61762,7 @@
 			<TeamShare>false</TeamShare> 
 			<Water>false</Water> 
 			<River>false</River> 
-			<FreshWater>false</FreshWater> 
+			<FreshWater>true</FreshWater> 
 			<Mountain>false</Mountain> 
 			<NearbyMountainRequired>false</NearbyMountainRequired> 
 			<Hill>false</Hill> 
@@ -61804,7 +61781,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>95</Cost> 
+			<Cost>85</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -66448,7 +66425,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_DOJO_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_DOJO_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_DOJO_HELP</Help> 
-			<GoldMaintenance>2</GoldMaintenance> 
+			<GoldMaintenance>1</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
 			<TeamShare>false</TeamShare> 
 			<Water>false</Water> 
@@ -75960,141 +75937,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>263</ID> 
-			<Type>BUILDING_AMPHIB_WAR</Type> 
-			<Description>TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT</Description> 
-			<Civilopedia>TXT_KEY_TRAIT_AMPHIB_WARLORD</Civilopedia> 
-			<Strategy>TXT_KEY_TRAIT_AMPHIB_WARLORD</Strategy> 
-			<Help>TXT_KEY_TRAIT_AMPHIB_WARLORD</Help> 
-			<GoldMaintenance>0</GoldMaintenance> 
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
-			<TeamShare>false</TeamShare> 
-			<Water>false</Water> 
-			<River>true</River> 
-			<FreshWater>false</FreshWater> 
-			<Mountain>false</Mountain> 
-			<NearbyMountainRequired>false</NearbyMountainRequired> 
-			<Hill>false</Hill> 
-			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
-			<BorderObstacle>false</BorderObstacle> 
-			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
-			<Capital>false</Capital> 
-			<GoldenAge>false</GoldenAge> 
-			<MapCentering>false</MapCentering> 
-			<NeverCapture>true</NeverCapture> 
-			<NukeImmune>true</NukeImmune> 
-			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
-			<ExtraLuxuries>false</ExtraLuxuries> 
-			<DiplomaticVoting>false</DiplomaticVoting> 
-			<AffectSpiesNow>false</AffectSpiesNow> 
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>-1</Cost> 
-			<FaithCost>0</FaithCost> 
-			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>false</UnlockedByBelief> 
-			<UnlockedByLeague>false</UnlockedByLeague> 
-			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>0</NumCityCostMod> 
-			<HurryCostModifier>-1</HurryCostModifier> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<ConquestProb>0</ConquestProb> 
-			<CitiesPrereq>0</CitiesPrereq> 
-			<LevelPrereq>0</LevelPrereq> 
-			<CultureRateModifier>0</CultureRateModifier> 
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
-			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
-			<GoldenAgeModifier>0</GoldenAgeModifier> 
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<Experience>0</Experience> 
-			<GlobalExperience>0</GlobalExperience> 
-			<FoodKept>0</FoodKept> 
-			<Airlift>false</Airlift> 
-			<AirModifier>0</AirModifier> 
-			<NukeModifier>0</NukeModifier> 
-			<NukeExplosionRand>0</NukeExplosionRand> 
-			<HealRateChange>0</HealRateChange> 
-			<Happiness>0</Happiness> 
-			<UnmoddedHappiness>0</UnmoddedHappiness> 
-			<UnhappinessModifier>0</UnhappinessModifier> 
-			<HappinessPerCity>0</HappinessPerCity> 
-			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
-			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
-			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
-			<SpaceProductionModifier>0</SpaceProductionModifier> 
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
-			<BuildingProductionModifier>0</BuildingProductionModifier> 
-			<WonderProductionModifier>0</WonderProductionModifier> 
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
-			<CapturePlunderModifier>0</CapturePlunderModifier> 
-			<PolicyCostModifier>0</PolicyCostModifier> 
-			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
-			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
-			<GlobalPopulationChange>0</GlobalPopulationChange> 
-			<TechShare>0</TechShare> 
-			<FreeTechs>0</FreeTechs> 
-			<FreePolicies>0</FreePolicies> 
-			<FreeGreatPeople>0</FreeGreatPeople> 
-			<MedianTechPercentChange>0</MedianTechPercentChange> 
-			<Gold>0</Gold> 
-			<AllowsRangeStrike>false</AllowsRangeStrike> 
-			<Espionage>false</Espionage> 
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
-			<Defense>0</Defense> 
-			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
-			<GlobalDefenseMod>0</GlobalDefenseMod> 
-			<MinorFriendshipChange>0</MinorFriendshipChange> 
-			<VictoryPoints>0</VictoryPoints> 
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
-			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
-			<EspionageModifier>0</EspionageModifier> 
-			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
-			<ExtraSpies>0</ExtraSpies> 
-			<SpyRankChange>0</SpyRankChange> 
-			<InstantSpyRankChange>0</InstantSpyRankChange> 
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
-			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
-			<BuildingClass>BUILDINGCLASS_AMPHIB_WAR</BuildingClass> 
-			<ArtDefineTag>MONUMENT</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<SpecialistCount>0</SpecialistCount> 
-			<GreatWorkCount>0</GreatWorkCount> 
-			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
-			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
-			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
-			<CityWall>false</CityWall> 
-			<DisplayPosition>2</DisplayPosition> 
-			<PortraitIndex>6</PortraitIndex> 
-			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>EXPANSION_BW_ATLAS_2</IconAtlas> 
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
-			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
-			<MountainScienceYield>0</MountainScienceYield> 
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
-			<FreeFlatFaith>0</FreeFlatFaith> 
-		</Row>
-		<Row> 
 			<ID>264</ID> 
 			<Type>BUILDING_RUS</Type> 
 			<Description>TXT_KEY_TRAIT_RUS_SHORT</Description> 
@@ -76628,141 +76470,6 @@
 			<PortraitIndex>16</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
-			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
-			<MountainScienceYield>0</MountainScienceYield> 
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
-			<FreeFlatFaith>0</FreeFlatFaith> 
-		</Row>
-		<Row> 
-			<ID>269</ID> 
-			<Type>BUILDING_ANDE</Type> 
-			<Description>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT</Description> 
-			<Civilopedia>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD</Civilopedia> 
-			<Strategy>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD</Strategy> 
-			<Help>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD</Help> 
-			<GoldMaintenance>0</GoldMaintenance> 
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
-			<TeamShare>false</TeamShare> 
-			<Water>false</Water> 
-			<River>false</River> 
-			<FreshWater>false</FreshWater> 
-			<Mountain>true</Mountain> 
-			<NearbyMountainRequired>false</NearbyMountainRequired> 
-			<Hill>false</Hill> 
-			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
-			<BorderObstacle>false</BorderObstacle> 
-			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
-			<Capital>false</Capital> 
-			<GoldenAge>false</GoldenAge> 
-			<MapCentering>false</MapCentering> 
-			<NeverCapture>true</NeverCapture> 
-			<NukeImmune>true</NukeImmune> 
-			<AllowsWaterRoutes>false</AllowsWaterRoutes> 
-			<ExtraLuxuries>false</ExtraLuxuries> 
-			<DiplomaticVoting>false</DiplomaticVoting> 
-			<AffectSpiesNow>false</AffectSpiesNow> 
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>-1</Cost> 
-			<FaithCost>0</FaithCost> 
-			<LeagueCost>0</LeagueCost> 
-			<UnlockedByBelief>false</UnlockedByBelief> 
-			<UnlockedByLeague>false</UnlockedByLeague> 
-			<HolyCity>false</HolyCity> 
-			<NumCityCostMod>0</NumCityCostMod> 
-			<HurryCostModifier>-1</HurryCostModifier> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<ConquestProb>0</ConquestProb> 
-			<CitiesPrereq>0</CitiesPrereq> 
-			<LevelPrereq>0</LevelPrereq> 
-			<CultureRateModifier>0</CultureRateModifier> 
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier> 
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
-			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
-			<GoldenAgeModifier>0</GoldenAgeModifier> 
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<Experience>0</Experience> 
-			<GlobalExperience>0</GlobalExperience> 
-			<FoodKept>0</FoodKept> 
-			<Airlift>false</Airlift> 
-			<AirModifier>0</AirModifier> 
-			<NukeModifier>0</NukeModifier> 
-			<NukeExplosionRand>0</NukeExplosionRand> 
-			<HealRateChange>0</HealRateChange> 
-			<Happiness>0</Happiness> 
-			<UnmoddedHappiness>0</UnmoddedHappiness> 
-			<UnhappinessModifier>0</UnhappinessModifier> 
-			<HappinessPerCity>0</HappinessPerCity> 
-			<HappinessPerXPolicies>0</HappinessPerXPolicies> 
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness> 
-			<WorkerSpeedModifier>0</WorkerSpeedModifier> 
-			<MilitaryProductionModifier>0</MilitaryProductionModifier> 
-			<SpaceProductionModifier>0</SpaceProductionModifier> 
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier> 
-			<BuildingProductionModifier>0</BuildingProductionModifier> 
-			<WonderProductionModifier>0</WonderProductionModifier> 
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier> 
-			<CapturePlunderModifier>0</CapturePlunderModifier> 
-			<PolicyCostModifier>0</PolicyCostModifier> 
-			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier> 
-			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier> 
-			<GlobalPopulationChange>0</GlobalPopulationChange> 
-			<TechShare>0</TechShare> 
-			<FreeTechs>0</FreeTechs> 
-			<FreePolicies>0</FreePolicies> 
-			<FreeGreatPeople>0</FreeGreatPeople> 
-			<MedianTechPercentChange>0</MedianTechPercentChange> 
-			<Gold>0</Gold> 
-			<AllowsRangeStrike>false</AllowsRangeStrike> 
-			<Espionage>false</Espionage> 
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
-			<Defense>0</Defense> 
-			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
-			<GlobalDefenseMod>0</GlobalDefenseMod> 
-			<MinorFriendshipChange>0</MinorFriendshipChange> 
-			<VictoryPoints>0</VictoryPoints> 
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads> 
-			<ReligiousPressureModifier>0</ReligiousPressureModifier> 
-			<EspionageModifier>0</EspionageModifier> 
-			<GlobalEspionageModifier>0</GlobalEspionageModifier> 
-			<ExtraSpies>0</ExtraSpies> 
-			<SpyRankChange>0</SpyRankChange> 
-			<InstantSpyRankChange>0</InstantSpyRankChange> 
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>0</NumTradeRouteBonus> 
-			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice> 
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier> 
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus> 
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier> 
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus> 
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier> 
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
-			<BuildingClass>BUILDINGCLASS_MEX</BuildingClass> 
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
-			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<SpecialistCount>0</SpecialistCount> 
-			<GreatWorkCount>0</GreatWorkCount> 
-			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
-			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
-			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
-			<CityWall>false</CityWall> 
-			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>5</PortraitIndex> 
-			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
 			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
@@ -80236,6 +79943,23 @@
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
+		<Row> 
+			<ID>532</ID> 
+			<Type>BUILDING_GREECE_XP</Type> 
+			<Description>dummy</Description> 
+			<GoldMaintenance>0</GoldMaintenance> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<BuildingClass>BUILDINGCLASS_ARARAT</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<PortraitIndex>1</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
+		</Row>
 	</Buildings> 
 
 	<Table name="Builds">
@@ -81627,35 +81351,6 @@
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
 			<IconIndex>4</IconIndex> 
 			<IconAtlas>MC_SCOTLAND_ATLAS</IconAtlas> 
-			<ShowInPedia>true</ShowInPedia> 
-			<ShowInTechTree>true</ShowInTechTree> 
-		</Row>
-		<Row> 
-			<ID>46</ID> 
-			<Type>BUILD_THEOCRACY</Type> 
-			<Description>TXT_KEY_BUILD_THEOCRACY</Description> 
-			<Help>TXT_KEY_BUILD_THEOCRACY_HELP</Help> 
-			<HotKey>KB_L</HotKey> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>96</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Cost>0</Cost> 
-			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
-			<Kill>true</Kill> 
-			<Repair>false</Repair> 
-			<RemoveRoute>false</RemoveRoute> 
-			<Water>false</Water> 
-			<CanBeEmbarked>false</CanBeEmbarked> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
-			<IconIndex>1</IconIndex> 
-			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas> 
 			<ShowInPedia>true</ShowInPedia> 
 			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
@@ -96407,10 +96102,6 @@
 			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
 		<Row> 
-			<CivilizationType>CIVILIZATION_HUNS</CivilizationType> 
-			<TechType>TECH_ANIMAL_HUSBANDRY</TechType> 
-		</Row>
-		<Row> 
 			<CivilizationType>CIVILIZATION_MAYA</CivilizationType> 
 			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
@@ -96513,10 +96204,6 @@
 		<Row> 
 			<CivilizationType>CIVILIZATION_HITTITE</CivilizationType> 
 			<TechType>TECH_AGRICULTURE</TechType> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_HITTITE</CivilizationType> 
-			<TechType>TECH_MINING</TechType> 
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType> 
@@ -148381,6 +148068,11 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
@@ -149865,54 +149557,6 @@
 			<QuantityRequirement>0</QuantityRequirement> 
 		</Row>
 		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<ResourceType>RESOURCE_HORSE</ResourceType> 
-			<ResourceMakesValid>true</ResourceMakesValid> 
-			<ResourceTrade>true</ResourceTrade> 
-			<DiscoveryRand>0</DiscoveryRand> 
-			<QuantityRequirement>0</QuantityRequirement> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<ResourceType>RESOURCE_IRON</ResourceType> 
-			<ResourceMakesValid>true</ResourceMakesValid> 
-			<ResourceTrade>true</ResourceTrade> 
-			<DiscoveryRand>0</DiscoveryRand> 
-			<QuantityRequirement>0</QuantityRequirement> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<ResourceType>RESOURCE_COAL</ResourceType> 
-			<ResourceMakesValid>true</ResourceMakesValid> 
-			<ResourceTrade>true</ResourceTrade> 
-			<DiscoveryRand>0</DiscoveryRand> 
-			<QuantityRequirement>0</QuantityRequirement> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<ResourceType>RESOURCE_OIL</ResourceType> 
-			<ResourceMakesValid>true</ResourceMakesValid> 
-			<ResourceTrade>true</ResourceTrade> 
-			<DiscoveryRand>0</DiscoveryRand> 
-			<QuantityRequirement>0</QuantityRequirement> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType> 
-			<ResourceMakesValid>true</ResourceMakesValid> 
-			<ResourceTrade>true</ResourceTrade> 
-			<DiscoveryRand>0</DiscoveryRand> 
-			<QuantityRequirement>0</QuantityRequirement> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<ResourceType>RESOURCE_URANIUM</ResourceType> 
-			<ResourceMakesValid>true</ResourceMakesValid> 
-			<ResourceTrade>true</ResourceTrade> 
-			<DiscoveryRand>0</DiscoveryRand> 
-			<QuantityRequirement>0</QuantityRequirement> 
-		</Row>
-		<Row> 
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType> 
 			<ResourceType>RESOURCE_COPPER</ResourceType> 
 			<ResourceMakesValid>true</ResourceMakesValid> 
@@ -150571,12 +150215,6 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType> 
-			<TechType>TECH_CIVIL_SERVICE</TechType>
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType> 
 			<TechType>TECH_CHIVALRY</TechType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
@@ -150616,18 +150254,6 @@
 			<TechType>TECH_THEOLOGY</TechType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>4</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<TechType>TECH_DRAMA</TechType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<TechType>TECH_THEOLOGY</TechType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType> 
@@ -150813,12 +150439,6 @@
 			<ImprovementType>IMPROVEMENT_GOTH</ImprovementType> 
 			<TechType>TECH_METAL_CASTING</TechType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType> 
-			<TechType>TECH_PRINTING_PRESS</TechType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -151085,10 +150705,6 @@
 			<TerrainType>TERRAIN_HILL</TerrainType> 
 		</Row>
 		<Row> 
-			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType> 
-			<TerrainType>TERRAIN_HILL</TerrainType> 
-		</Row>
-		<Row> 
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
 			<TerrainType>TERRAIN_GRASS</TerrainType> 
 		</Row>
@@ -151126,26 +150742,6 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
-			<TerrainType>TERRAIN_SNOW</TerrainType> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<TerrainType>TERRAIN_GRASS</TerrainType> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<TerrainType>TERRAIN_PLAINS</TerrainType> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<TerrainType>TERRAIN_DESERT</TerrainType> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
 			<TerrainType>TERRAIN_SNOW</TerrainType> 
 		</Row>
 		<Row> 
@@ -151377,11 +150973,6 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<ImprovementType>IMPROVEMENT_THEOCRACY</ImprovementType> 
-			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -153330,7 +152921,7 @@
 			<ID>33</ID> 
 			<Type>IMPROVEMENT_GOTH</Type> 
 			<Description>TXT_KEY_IMPROVEMENT_GOTH</Description> 
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_PLANTATION_TEXT</Civilopedia> 
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_GOTHS_TEXT</Civilopedia> 
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BARBARIAN_CAMP</ArtDefineTag> 
 			<SpecificCivRequired>true</SpecificCivRequired> 
 			<CivilizationType>CIVILIZATION_GOTH</CivilizationType> 
@@ -153669,60 +153260,6 @@
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>MC_SCOTLAND_ATLAS</IconAtlas>
-		</Row>
-		<Row> 
-			<ID>40</ID> 
-			<Type>IMPROVEMENT_THEOCRACY</Type> 
-			<Description>TXT_KEY_IMPROVEMENT_THEOCRACY</Description> 
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_HOLY_SITE_TEXT</Civilopedia> 
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_HOLY_SITE</ArtDefineTag> 
-			<SpecificCivRequired>false</SpecificCivRequired> 
-			<HillsMakesValid>false</HillsMakesValid> 
-			<FreshWaterMakesValid>false</FreshWaterMakesValid> 
-			<RiverSideMakesValid>false</RiverSideMakesValid> 
-			<NoFreshWater>false</NoFreshWater> 
-			<RequiresFlatlands>false</RequiresFlatlands> 
-			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater> 
-			<RequiresFeature>false</RequiresFeature> 
-			<RequiresImprovement>false</RequiresImprovement> 
-			<RemovesResource>false</RemovesResource> 
-			<PromptWhenComplete>false</PromptWhenComplete> 
-			<Coastal>false</Coastal> 
-			<Water>false</Water> 
-			<DestroyedWhenPillaged>false</DestroyedWhenPillaged> 
-			<DisplacePillager>false</DisplacePillager> 
-			<BuildableOnResources>true</BuildableOnResources> 
-			<BarbarianCamp>false</BarbarianCamp> 
-			<Goody>false</Goody> 
-			<Permanent>false</Permanent> 
-			<OutsideBorders>false</OutsideBorders> 
-			<InAdjacentFriendly>false</InAdjacentFriendly> 
-			<IgnoreOwnership>false</IgnoreOwnership> 
-			<OnlyCityStateTerritory>false</OnlyCityStateTerritory> 
-			<GraphicalOnly>false</GraphicalOnly> 
-			<CreatedByGreatPerson>true</CreatedByGreatPerson> 
-			<NoTwoAdjacent>false</NoTwoAdjacent> 
-			<AdjacentLuxury>false</AdjacentLuxury> 
-			<AllowsWalkWater>false</AllowsWalkWater> 
-			<CultureAdjacentSameType>0</CultureAdjacentSameType> 
-			<TilesPerGoody>0</TilesPerGoody> 
-			<GoodyRange>0</GoodyRange> 
-			<FeatureGrowth>0</FeatureGrowth> 
-			<UpgradeTime>0</UpgradeTime> 
-			<RiverSideUpgradeMod>0</RiverSideUpgradeMod> 
-			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod> 
-			<HillsUpgradeMod>0</HillsUpgradeMod> 
-			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod> 
-			<DefenseModifier>0</DefenseModifier> 
-			<NearbyEnemyDamage>0</NearbyEnemyDamage> 
-			<PillageGold>20</PillageGold> 
-			<ResourceExtractionMod>0</ResourceExtractionMod> 
-			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor> 
-			<GoldMaintenance>0</GoldMaintenance> 
-			<CultureBombRadius>0</CultureBombRadius> 
-			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
-			<PortraitIndex>1</PortraitIndex> 
-			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas> 
 		</Row>
 		<Row> 
 			<ID>41</ID> 
@@ -210460,7 +209997,7 @@
 			<Description>TXT_KEY_POLICY_BRANCH_RATIONALISM</Description> 
 			<Help>TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP</Help> 
 			<Title>TXT_KEY_RATIONALISM_TITLE</Title> 
-			<EraPrereq>ERA_MEDIEVAL</EraPrereq> 
+			<EraPrereq>ERA_RENAISSANCE</EraPrereq> 
 			<FreePolicy>POLICY_RATIONALISM</FreePolicy> 
 			<FreeFinishingPolicy>POLICY_RATIONALISM_FINISHER</FreeFinishingPolicy> 
 			<FirstAdopterFreePolicies>0</FirstAdopterFreePolicies> 
@@ -211609,6 +211146,12 @@
 			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
@@ -211817,6 +211360,12 @@
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldMod>15</YieldMod> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
 			<YieldMod>15</YieldMod> 
 		</Row>
 		<Row> 
@@ -213029,11 +212578,6 @@
 		<Row> 
 			<PolicyType>POLICY_WARRIOR_CODE</PolicyType> 
 			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType> 
-			<Count>1</Count> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_THEOCRACY</PolicyType> 
-			<UnitClassType>UNITCLASS_THEOCRACY</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
 		<Row>
@@ -226793,81 +226337,6 @@
 			<PromotionType>PROMOTION_MOBILITY</PromotionType> 
 		</Row>
 		<Row> 
-			<TraitType>TRAIT_CITY_STATE_FRIENDSHIP</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_PHALANX</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_CITY_STATE_FRIENDSHIP</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<PromotionType>PROMOTION_PHALANX</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_DEFEND_NEAR_CAPITAL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_OCEAN_MOVEMENT</PromotionType> 
-		</Row>
-		<Row> 
 			<TraitType>TRAIT_TAMGIAO</TraitType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 			<PromotionType>PROMOTION_DRILL_1</PromotionType> 
@@ -227056,46 +226525,6 @@
 			<TraitType>TRAIT_WAYFINDING</TraitType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 			<PromotionType>PROMOTION_ENEMY_ROUTE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_SKOL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_SKOL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<PromotionType>PROMOTION_SKOL</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_VIKING_FURY</TraitType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-			<PromotionType>PROMOTION_SKOL</PromotionType> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_HORDE</TraitType> 
@@ -227342,6 +226771,52 @@
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
 		</Row>
+		
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VIKING_FURY</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
 	</Trait_FreePromotionUnitCombats> 
 
 	<Table name="Trait_FreePromotions">
@@ -227350,7 +226825,7 @@
 	</Table> 
 	<Trait_FreePromotions>
 		<Delete />
-
+		
 	</Trait_FreePromotions> 
 
 	<Table name="Trait_FreeResourceFirstXCities">
@@ -227524,6 +226999,12 @@
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
+			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
 		</Row>
 	</Trait_ImprovementYieldChanges> 
 
@@ -227766,11 +227247,6 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<Row> 
-			<TraitType>TRAIT_CITY_STATE_FRIENDSHIP</TraitType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
 	</Trait_YieldChanges> 
 
 	<Table name="Trait_YieldChangesIncomingTradeRoute">
@@ -227850,17 +227326,6 @@
 	</Table> 
 	<Trait_YieldChangesStrategicResources>
 		<Delete />
-		
-		<Row> 
-			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
 		<Row> 
 			<TraitType>TRAIT_STRATEGIC_RICHES</TraitType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -229928,7 +229393,7 @@
 			<TradeBuildingModifier>0</TradeBuildingModifier> 
 			<FightWellDamaged>false</FightWellDamaged> 
 			<MoveFriendlyWoodsAsRoad>false</MoveFriendlyWoodsAsRoad> 
-			<FasterAlongRiver>false</FasterAlongRiver> 
+			<FasterAlongRiver>true</FasterAlongRiver> 
 			<FasterInHills>false</FasterInHills> 
 			<EmbarkedAllWater>false</EmbarkedAllWater> 
 			<EmbarkedToLandFlatCost>false</EmbarkedToLandFlatCost> 
@@ -229945,8 +229410,6 @@
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea> 
 			<RiverTradeRoad>false</RiverTradeRoad> 
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
-			<FreeBuilding>BUILDING_AMPHIB_WAR</FreeBuilding> 
-			<FreeBuildingOnConquest>BUILDING_AMPHIB_WAR</FreeBuildingOnConquest> 
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<HappinessPerReligion>0</HappinessPerReligion> 
@@ -230268,7 +229731,7 @@
 			<CityConnectionTradeRouteChange>0</CityConnectionTradeRouteChange> 
 			<WonderProductionModifier>0</WonderProductionModifier> 
 			<PlunderModifier>0</PlunderModifier> 
-			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier> 
+			<ImprovementMaintenanceModifier>0</ImprovementMaintenanceModifier> 
 			<GoldenAgeDurationModifier>0</GoldenAgeDurationModifier> 
 			<GoldenAgeMoveChange>0</GoldenAgeMoveChange> 
 			<GoldenAgeCombatModifier>0</GoldenAgeCombatModifier> 
@@ -230305,7 +229768,7 @@
 			<FightWellDamaged>false</FightWellDamaged> 
 			<MoveFriendlyWoodsAsRoad>false</MoveFriendlyWoodsAsRoad> 
 			<FasterAlongRiver>false</FasterAlongRiver> 
-			<FasterInHills>false</FasterInHills> 
+			<FasterInHills>true</FasterInHills> 
 			<EmbarkedAllWater>false</EmbarkedAllWater> 
 			<EmbarkedToLandFlatCost>false</EmbarkedToLandFlatCost> 
 			<NoHillsImprovementMaintenance>true</NoHillsImprovementMaintenance> 
@@ -230321,8 +229784,6 @@
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea> 
 			<RiverTradeRoad>false</RiverTradeRoad> 
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates> 
-			<FreeBuilding>BUILDING_ANDE</FreeBuilding>
-			<FreeBuildingOnConquest>BUILDING_ANDE</FreeBuildingOnConquest>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<HappinessPerReligion>0</HappinessPerReligion> 
@@ -235669,7 +235130,7 @@
 			<Type>TRAIT_VIKING_FURY</Type> 
 			<Description>TXT_KEY_TRAIT_SKOL</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_SKOL_SHORT</ShortDescription> 
-			<LevelExperienceModifier>0</LevelExperienceModifier> 
+			<LevelExperienceModifier>50</LevelExperienceModifier> 
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GreatScientistRateModifier>0</GreatScientistRateModifier> 
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
@@ -235686,7 +235147,7 @@
 			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent> 
 			<LandBarbarianConversionExtraUnits>0</LandBarbarianConversionExtraUnits> 
 			<SeaBarbarianConversionPercent>0</SeaBarbarianConversionPercent> 
-			<LandUnitMaintenanceModifier>-100</LandUnitMaintenanceModifier> 
+			<LandUnitMaintenanceModifier>0</LandUnitMaintenanceModifier> 
 			<NavalUnitMaintenanceModifier>0</NavalUnitMaintenanceModifier> 
 			<CapitalBuildingModifier>0</CapitalBuildingModifier> 
 			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
@@ -238116,16 +237577,6 @@
 			<MaxPlayerInstances>-1</MaxPlayerInstances> 
 			<InstanceCostModifier>0</InstanceCostModifier> 
 			<DefaultUnit>UNIT_QUINQ</DefaultUnit> 
-		</Row>
-		<Row> 
-			<ID>103</ID> 
-			<Type>UNITCLASS_THEOCRACY</Type> 
-			<Description>TXT_KEY_UNIT_CARTHAGINIAN_QUINQUEREME</Description> 
-			<MaxGlobalInstances>-1</MaxGlobalInstances> 
-			<MaxTeamInstances>-1</MaxTeamInstances> 
-			<MaxPlayerInstances>-1</MaxPlayerInstances> 
-			<InstanceCostModifier>0</InstanceCostModifier> 
-			<DefaultUnit>UNIT_THEOCRACY</DefaultUnit> 
 		</Row>
 	</UnitClasses> 
 
@@ -259215,139 +258666,6 @@
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
 		<Row> 
-			<ID>155</ID> 
-			<Type>PROMOTION_OCEAN_MOVEMENT</Type> 
-			<Description>TXT_KEY_PROMOTION_OCEAN_MOVEMENT</Description> 
-			<Help>TXT_KEY_PROMOTION_OCEAN_MOVEMENT_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
-			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>10</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_SHARED</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_OCEAN_MOVEMENT</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
 			<ID>156</ID> 
 			<Type>PROMOTION_GREAT_GENERAL</Type> 
 			<Description>TXT_KEY_PROMOTION_GREAT_GENERAL</Description> 
@@ -262136,139 +261454,6 @@
 			<HeavyCharge>false</HeavyCharge> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_FLANK_ATTACK_BONUS</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
-			<ID>189</ID> 
-			<Type>PROMOTION_DEFEND_NEAR_CAPITAL</Type> 
-			<Description>TXT_KEY_PROMOTION_DEFEND_NEAR_CAPITAL</Description> 
-			<Help>TXT_KEY_PROMOTION_DEFEND_NEAR_CAPITAL_HELP</Help> 
-			<PortraitIndex>10</PortraitIndex> 
-			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>20</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>-1</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_DEFEND_NEAR_CAPITAL</PediaEntry> 
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
@@ -266088,10 +265273,10 @@
 			<RangedDefenseMod>0</RangedDefenseMod> 
 			<HillsAttack>0</HillsAttack> 
 			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>50</OpenAttack> 
+			<OpenAttack>0</OpenAttack> 
 			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
 			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>50</RoughAttack> 
+			<RoughAttack>0</RoughAttack> 
 			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
 			<RoughDefense>0</RoughDefense> 
 			<AttackFortifiedMod>0</AttackFortifiedMod> 
@@ -266102,8 +265287,8 @@
 			<UpgradeDiscount>0</UpgradeDiscount> 
 			<ExperiencePercent>0</ExperiencePercent> 
 			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
+			<AttackMod>50</AttackMod> 
+			<DefenseMod>-50</DefenseMod> 
 			<DropRange>0</DropRange> 
 			<GreatGeneral>false</GreatGeneral> 
 			<GreatAdmiral>false</GreatAdmiral> 
@@ -266394,272 +265579,6 @@
 			<HeavyCharge>false</HeavyCharge> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_RECRUITMENT</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
-			<ID>221</ID> 
-			<Type>PROMOTION_ENEMY_BLADE</Type> 
-			<Description>TXT_KEY_PROMOTION_ENEMY_BLADE</Description> 
-			<Help>TXT_KEY_PROMOTION_ENEMY_BLADE_HELP</Help> 
-			<PortraitIndex>1</PortraitIndex> 
-			<IconAtlas>KRIS_SWORDSMAN_PROMOTION_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>100</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>20</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_ENEMY_BLADE</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
-			<ID>222</ID> 
-			<Type>PROMOTION_EVIL_SPIRITS</Type> 
-			<Description>TXT_KEY_PROMOTION_EVIL_SPIRITS</Description> 
-			<Help>TXT_KEY_PROMOTION_EVIL_SPIRITS_HELP</Help> 
-			<PortraitIndex>2</PortraitIndex> 
-			<IconAtlas>KRIS_SWORDSMAN_PROMOTION_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>-10</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>-30</OpenDefense> 
-			<RoughAttack>-10</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>-30</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_EVIL_SPIRITS</PediaEntry> 
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
@@ -273196,139 +272115,6 @@
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
 		<Row> 
-			<ID>274</ID> 
-			<Type>PROMOTION_PHALANX</Type> 
-			<Description>TXT_KEY_PROMOTION_PHALANX</Description> 
-			<Help>TXT_KEY_PROMOTION_PHALANX_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
-			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>50</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_SHARED</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_PHALANX</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
 			<ID>275</ID> 
 			<Type>PROMOTION_ASSYR</Type> 
 			<Description>TXT_KEY_PROMOTION_ASSYR</Description> 
@@ -274255,139 +273041,6 @@
 			<HeavyCharge>false</HeavyCharge> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_AGIMAT</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
-			<ID>285</ID> 
-			<Type>PROMOTION_SKOL</Type> 
-			<Description>TXT_KEY_PROMOTION_SKOL</Description> 
-			<Help>TXT_KEY_PROMOTION_SKOL_HELP</Help> 
-			<PortraitIndex>59</PortraitIndex> 
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>10</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_SHARED</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_SKOL</PediaEntry> 
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
@@ -275588,6 +274241,18 @@
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
+		</Row>
+		<Row> 
+			<ID>295</ID> 
+			<Type>PROMOTION_ETHIOPIA</Type> 
+			<Description>TXT_KEY_PROMOTION_ETHIOPIA</Description> 
+			<Help>TXT_KEY_PROMOTION_ETHIOPIA_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<CombatPercent>20</CombatPercent> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</PediaEntry> 
 		</Row>
 	</UnitPromotions> 
 
@@ -279634,10 +278299,6 @@
 			<BuildType>BUILD_HOLY_SITE</BuildType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_THEOCRACY</UnitType> 
-			<BuildType>BUILD_THEOCRACY</BuildType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_VENETIAN_MERCHANT</UnitType> 
 			<BuildType>BUILD_CUSTOMS_HOUSE</BuildType> 
 		</Row>
@@ -283229,10 +281890,6 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_DANISH_BERSERKER</UnitType> 
-			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_DANISH_BERSERKER</UnitType> 
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
 		</Row>
 		<Row> 
@@ -283312,10 +281969,6 @@
 		<Row>
 			<UnitType>UNIT_MC_HAWAIIAN_KOA</UnitType>
 			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
-		</Row>
-		<Row> 
-			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType> 
-			<PromotionType>PROMOTION_SHOCK_1</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType> 
@@ -283595,7 +282248,7 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_KRIS_SWORDSMAN</UnitType> 
-			<PromotionType>PROMOTION_AMBITION</PromotionType> 
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_BARBARIAN_HORSEMAN</UnitType> 
@@ -283893,11 +282546,7 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_SEAXMANN</UnitType> 
-			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SEAXMANN</UnitType> 
-			<PromotionType>PROMOTION_COVER_2</PromotionType> 
+			<PromotionType>PROMOTION_COVER_1</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_NGANGKARI</UnitType> 
@@ -293598,7 +292247,7 @@
 			<Help>TXT_KEY_UNIT_HELP_COMPANION_CAVALRY</Help>
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>90</Cost> 
+			<Cost>100</Cost> 
 			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -294318,7 +292967,7 @@
 			<Help>TXT_KEY_UNIT_HELP_HOPLITE</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>64</Cost> 
+			<Cost>70</Cost> 
 			<FaithCost>128</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -296453,8 +295102,8 @@
 			<Help>TXT_KEY_UNIT_HELP_CARTHAGINIAN_FOREST_ELEPHANT</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>90</Cost> 
-			<FaithCost>180</FaithCost> 
+			<Cost>100</Cost> 
+			<FaithCost>200</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -299481,7 +298130,7 @@
 			<Civilopedia>TXT_KEY_CIV5_INDONESIAN_KRIS_SWORDSMAN_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_INDONESIAN_KRIS_SWORDSMAN_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_INDONESIAN_KRIS_SWORDSMAN</Help> 
-			<Combat>13</Combat> 
+			<Combat>14</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>85</Cost> 
 			<FaithCost>170</FaithCost> 
@@ -301569,7 +300218,7 @@
 			<Mechanized>false</Mechanized> 
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
-			<PrereqTech>TECH_STEEL</PrereqTech> 
+			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
 			<ObsoleteTech>TECH_RIFLING</ObsoleteTech> 
 			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass> 
 			<HurryCostModifier>0</HurryCostModifier> 
@@ -304122,94 +302771,6 @@
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>MC_SCOTLAND_ATLAS</IconAtlas> 
 			<UnitFlagAtlas>MC_SCOTTISH_GALLOWGLASS_FLAG</UnitFlagAtlas> 
-		</Row>
-		<Row> 
-			<ID>214</ID> 
-			<Type>UNIT_THEOCRACY</Type> 
-			<Description>TXT_KEY_UNIT_THEOCRACY</Description> 
-			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_WORKER_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_UNIT_THEOCRACY_STRATEGY</Strategy> 
-			<Help>TXT_KEY_UNIT_THEOCRACY_STRATEGY</Help> 
-			<Combat>0</Combat> 
-			<RangedCombat>0</RangedCombat> 
-			<Cost>-1</Cost> 
-			<FaithCost>0</FaithCost> 
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
-			<PurchaseOnly>false</PurchaseOnly> 
-			<MoveAfterPurchase>false</MoveAfterPurchase> 
-			<Moves>4</Moves> 
-			<Immobile>false</Immobile> 
-			<Range>0</Range> 
-			<BaseSightRange>2</BaseSightRange> 
-			<Class>UNITCLASS_THEOCRACY</Class> 
-			<Capture>UNITCLASS_WORKER</Capture> 
-			<Domain>DOMAIN_LAND</Domain> 
-			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority> 
-			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI> 
-			<Food>false</Food> 
-			<NoBadGoodies>false</NoBadGoodies> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MilitarySupport>false</MilitarySupport> 
-			<MilitaryProduction>false</MilitaryProduction> 
-			<Pillage>false</Pillage> 
-			<Found>false</Found> 
-			<FoundAbroad>false</FoundAbroad> 
-			<CultureBombRadius>0</CultureBombRadius> 
-			<GoldenAgeTurns>0</GoldenAgeTurns> 
-			<FreePolicies>0</FreePolicies> 
-			<OneShotTourism>0</OneShotTourism> 
-			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers> 
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense> 
-			<PrereqResources>false</PrereqResources> 
-			<Mechanized>false</Mechanized> 
-			<Suicide>false</Suicide> 
-			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
-			<HurryCostModifier>0</HurryCostModifier> 
-			<AdvancedStartCost>20</AdvancedStartCost> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<AirInterceptRange>0</AirInterceptRange> 
-			<AirUnitCap>0</AirUnitCap> 
-			<NukeDamageLevel>-1</NukeDamageLevel> 
-			<WorkRate>1</WorkRate> 
-			<NumFreeTechs>0</NumFreeTechs> 
-			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount> 
-			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount> 
-			<RushBuilding>false</RushBuilding> 
-			<BaseHurry>0</BaseHurry> 
-			<HurryMultiplier>0</HurryMultiplier> 
-			<BaseGold>0</BaseGold> 
-			<NumGoldPerEra>0</NumGoldPerEra> 
-			<SpreadReligion>false</SpreadReligion> 
-			<RemoveHeresy>false</RemoveHeresy> 
-			<ReligionSpreads>0</ReligionSpreads> 
-			<ReligiousStrength>0</ReligiousStrength> 
-			<FoundReligion>false</FoundReligion> 
-			<RequiresEnhancedReligion>false</RequiresEnhancedReligion> 
-			<ProhibitsSpread>false</ProhibitsSpread> 
-			<CanBuyCityState>false</CanBuyCityState> 
-			<CombatLimit>0</CombatLimit> 
-			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<Trade>false</Trade> 
-			<NumExoticGoods>0</NumExoticGoods> 
-			<RangedCombatLimit>0</RangedCombatLimit> 
-			<XPValueAttack>0</XPValueAttack> 
-			<XPValueDefense>0</XPValueDefense> 
-			<Conscription>0</Conscription> 
-			<ExtraMaintenanceCost>0</ExtraMaintenanceCost> 
-			<NoMaintenance>false</NoMaintenance> 
-			<Unhappiness>0</Unhappiness> 
-			<UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo> 
-			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation> 
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
-			<LeaderExperience>0</LeaderExperience> 
-			<DontShowYields>false</DontShowYields> 
-			<ShowInPedia>true</ShowInPedia> 
-			<MoveRate>BIPED</MoveRate> 
-			<UnitFlagIconOffset>16</UnitFlagIconOffset> 
-			<PortraitIndex>16</PortraitIndex> 
-			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas> 
-			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas> 
 		</Row>
 		<Row> 
 			<ID>215</ID> 

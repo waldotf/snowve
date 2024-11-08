@@ -4592,7 +4592,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CANDI_HELP"> 
 			<Text>
-				Unique Indonesian Garden replacement. +25% [ICON_GREAT_PEOPLE] Great People generation in this City, +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].[NEWLINE][NEWLINE]Unlike the Garden the Candi does not have to be built next to a River or Lake.
+				Unique Indonesian Garden replacement. +25% [ICON_GREAT_PEOPLE] Great People generation in this City, 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CANDI_STRATEGY"> 
@@ -7007,7 +7007,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QARA_HELP"> 
 			<Text>
-				Hunnic replacement for the Stable. In addition to the regular effects of a stable, provides +2 [ICON_RES_HORSE] Horses and do not require improved pastures.
+				Hunnic replacement for the Stable. In addition to the regular effects of a stable, provides +2 [ICON_RES_HORSE] Horses and +1 [ICON_PEACE] Faith from Stable resources besides [ICON_RES_MAIZE] Maize.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QARA_STRATEGY"> 
@@ -30410,7 +30410,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CHATEAU_TEXT"> 
 			<Text>
-				A chateau is a manor house or country home of gentry, usually without fortifications. In the Middle Ages, a chateau was largely self-sufficient, being supported by the lord's demesne (hereditary lands). In the 1600s, the wealthy and aristocratic French lords dotted the countryside with elegant, luxuriant, architecturally refined mansions such as the Chateau de Maisons. Today, the term chateau is loosely used; for instance, it is common for any winery or inn, no matter how humble, to prefix its name with "Chateau."[NEWLINE][NEWLINE]A Chateau must be built adjacent to a Luxury resource.  It may not be adjacent to another Chateau. It provides one additional [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and 2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. It also provides the same +50% defense bonus as a Fort. When Flight is researched its [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] yield increases by 1 and its [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] output rises by 2. Must be built in French territory.
+				A chateau is a manor house or country home of gentry, usually without fortifications. In the Middle Ages, a chateau was largely self-sufficient, being supported by the lord's demesne (hereditary lands). In the 1600s, the wealthy and aristocratic French lords dotted the countryside with elegant, luxuriant, architecturally refined mansions such as the Chateau de Maisons. Today, the term chateau is loosely used; for instance, it is common for any winery or inn, no matter how humble, to prefix its name with "Chateau."[NEWLINE][NEWLINE]A Chateau must be built adjacent to a Luxury resource.  It may not be adjacent to another Chateau. Yields +1 [ICON_GOLD] Gold at Education and +1 [ICON_CULTURE] Culture at Acoustics. Provides a 30% [ICON_STRENGTH] Defense modifier. Must be built in French territory.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_GOTHS_TEXT"> 
+			<Text>
+				Must be built adjacent to Luxury Resources. No two Harjis may be built adjacent to eachother and they are buildable on resources. Yields an extra +1 [ICON_GOLD] Gold at Metal Casting and Steel, as well as +1 [ICON_PRODUCTION] Production at Chemistry and Iron Working.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CITADEL_TEXT"> 
@@ -30715,7 +30720,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_TEXT"> 
 			<Text>
-				A design first attributed to the Normans in the 10th century, the motte-and-bailey was a type of elevated castle built on top of a raised earthwork mound. The Motte was formed by digging a trench around the prospective castle site. The leftover fill-dirt was then used to construct an artificial hill or mound, upon which the castle itself was built. The "Bailey" refers to the lower courtyard, typically enclosed by a large wall, containing a barracks, servants' quarters, and storage buildings. Any unit stationed within a Motte and Bailey receives a 100% defensive strength bonus. Additionally, any enemy unit which ends its turn next to a Motte and Bailey takes 3 damage.
+			    Buildable on resources. May not be constructed next to eachother. 30% Defense Modifier. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Guilds. +1 [ICON_CULTURE] Culture at Chivalry
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OFFSHOREPLATFORM"> 
@@ -30950,7 +30955,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
 			<Text>
-				Terrace Farming developed in mountainous areas simultaneously around the world, including Bali, the Philippines, China and Peru.  These skinny, stepped fields are cut into hill and mountain sides, preventing the run off of irrigation water and providing space for arable land, usually where none previously was possible. The Incas in particular were masters of terrace farming, and erected large, drystone walls to hold their terraces in place.  After building the terrace's shape, the Incas then constructed systems of canals and aqueducts to provide the terraces with constant water, increasing the land's fertility.  The ancient Incan's terracing techniques were so successful that modern Peruvian farmers still employ them in their farms today.
+				Only buildable on Hills. +1 [ICON_FOOD] Food and +1 [ICON_CULTURE] Culture for each adjacent Mountain. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_HELP"> 
@@ -90124,7 +90129,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v5.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v5.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -101872,7 +101877,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [ICON_PRODUCTION] Production, and +1 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][NEWLINE]+15% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the Grand Temple. +4 [ICON_PRODUCTION] Production from the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, and +1 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][NEWLINE]+15% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and [ICON_RESEARCH] Science from the Grand Temple. +4 [ICON_PRODUCTION] Production from the Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -102892,7 +102897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Shrines and Temples.[NEWLINE][NEWLINE]Provides a Proselytizer, which can be expended to produce an improvement which provides a small amount of faith yield which increases with certain technologies.
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Shrines and Temples.[NEWLINE][NEWLINE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 
@@ -105837,7 +105842,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AMBITION_HELP"> 
 			<Text>
-				+50% Combat Bonus when attacking.
+				+50% Combat Bonus when attacking. -20% penalty when defending. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AMBOHIMANAMBOLA"> 
@@ -106340,14 +106345,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				20% Bonus Defending
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_DEFEND_NEAR_CAPITAL"> 
+		<Replace Tag="TXT_KEY_PROMOTION_ETHIOPIA"> 
 			<Text>
-				Near Capital Bonus
+				Weakest Player on Team Bonus
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_DEFEND_NEAR_CAPITAL_HELP"> 
+		<Replace Tag="TXT_KEY_PROMOTION_ETHIOPIA_HELP"> 
 			<Text>
-				20% stronger while fighting in the capital; bonus falls off as the unit gets further away.
+				20% Combat Bonus
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_DEFENSE_PENALTY"> 
@@ -106500,16 +106505,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				See further than a normal embarked unit.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_ENEMY_BLADE"> 
-			<Text>
-				Enemy Blade
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_ENEMY_BLADE_HELP"> 
-			<Text>
-				Takes 20 Damage If Ends Turn in Enemy Territory
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ENEMY_ROUTE"> 
 			<Text>
 				Vanguard
@@ -106538,16 +106533,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_EVASION_II"> 
 			<Text>
 				Evasion (100)
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_EVIL_SPIRITS"> 
-			<Text>
-				Evil Spirits
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_EVIL_SPIRITS_HELP"> 
-			<Text>
-				-10% penalty when attacking. -30% penalty when defending
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_EXTENDED_PARADROP"> 
@@ -108073,16 +108058,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_WAY_OF_THE_WARRIOR_HELP"> 
 			<Text>
 				+15% [ICON_STRENGTH] Strength when attacking.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_PHALANX"> 
-			<Text>
-				Greek Phalanx
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_PHALANX_HELP"> 
-			<Text>
-				50% increased flanking
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ASSYR"> 
@@ -123067,7 +123042,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD"> 
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from cities on rivers. Receive double the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from pillaging cities.
+				Civilian units may cross rivers without paying extra movement cost. Receive double the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from pillaging cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT"> 
@@ -123107,7 +123082,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production for cities on the river. 
+				+1 [ICON_PRODUCTION] Production for cities on river. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR_SHORT"> 
@@ -123137,7 +123112,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH"> 
 			<Text>
-				20% [ICON_STRENGTH] Stronger while fighting in capital, falling off by 1% as the unit gets further away
+				Military units receive a 20% [ICON_STRENGTH] Combat Strength bonus when Ethiopia has the least military strength on their team.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT"> 
@@ -123222,7 +123197,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP"> 
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in each City. Mounted and Melee units receive 50% increased flanking
+				Units receive +1 XP based off the [ICON_PEACE] Faith generation of the city in which they are trained.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT"> 
@@ -123467,7 +123442,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD"> 
 			<Text>
-				 +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to Cities next to Mountains, Tiles cost half maintenance.
+				Civilian Units pay no extra movement cost to cross hills. Pay no [ICON_GOLD] Gold maintenance for tiles constructed on hills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT"> 
@@ -123537,7 +123512,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE"> 
 			<Text>
-				Strategic Resources provide +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
+				+1 [ICON_PEACE] Faith from Farms.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT"> 
@@ -123717,7 +123692,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MASTERS_OF_IRON_DESC"> 
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from mines. Starts with mining technology.
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from mines.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MASTERS_OF_IRON_SHORT"> 
@@ -123757,7 +123732,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT"> 
 			<Text>
-				Gain additional [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] on tiles which has 4 of the yield. +10% [ICON_STRENGTH] Strength for trained Gunpowder Units.
+				Gain additional [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] on tiles which has 4 of the yield.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT"> 
@@ -123847,7 +123822,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RAZE_AND_HORSES"> 
 			<Text>
-				 +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] per Pasture. Raze Cities at double speed. Borrow City names from other in-game Civs. Start with Animal Husbandry technology.
+				 +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] per Pasture. Raze Cities at double speed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RAZE_AND_HORSES_SHORT"> 
@@ -123922,7 +123897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SKOL"> 
 			<Text>
-				Melee units receive gold for attacking Cities and +10% Attack Bonus in Open Terrain. Pay no maintenance for land units.
+				All units receive the Amphibious promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SKOL_SHORT"> 
@@ -124192,7 +124167,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WONDER_BUILDER"> 
 			<Text>
-				+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Wonder construction. +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.
+				+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Wonder construction.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WONDER_BUILDER_SHORT"> 
@@ -131128,7 +131103,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 6 [ICON_CITIZEN] Population.
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [ICON_CULTURE] Gold, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 5 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -131671,7 +131646,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion with at least 3 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -132331,7 +132306,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [ICON_PRODUCTION] Production from Caravansaries.
+				+2 [ICON_HAPPINESS_1] Happiness from Caravansaries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE_SHORT">
@@ -132402,7 +132377,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_SALATK">
 			<Text>
-				+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Palace and Grand Temple.
+				+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATK_SHORT">
@@ -135626,22 +135601,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_CIV5_RESOURCE_MAIZE_TEXT">
 			<Text>Maize, also known as corn, is a cereal grain first domesticated by indigenous peoples in southern Mexico about 10,000 years ago. Maize is widely cultivated throughout the world, and a greater weight of maize is produced each year than any other grain.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_UNIT_THEOCRACY_STRATEGY">
-			<Text>May be expended on a tile to construct a Mission, providing a base of 2 [ICON_PEACE] Faith, increasing by 2 at both Drama and Poetry and Theology.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_THEOCRACY">
-			<Text>Proselytizer</Text>
-		</Row>
-		<Row Tag="TXT_KEY_IMPROVEMENT_THEOCRACY">
-			<Text>Mission</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILD_THEOCRACY">
-			<Text>Construct a Mission</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILD_THEOCRACY_HELP">
-			<Text>Unit will be consumed.[NEWLINE][NEWLINE]Will connect Strategic Resources on this tile to the trade network.</Text>
-		</Row>
-        
+
 		
 		<Row Tag="TXT_KEY_IMPROVEMENT_SCHLOSS">
 			<Text>Schloss</Text>
