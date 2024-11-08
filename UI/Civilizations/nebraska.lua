@@ -32,7 +32,7 @@ local function NebraskaPlayerCityFounded(playerID, plotX, plotY)
 	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_S_NEBRASKA"] then
 	local city = player:GetCityByID(cityID)
 	local plot = g_MapGetPlot(plotX, plotY)
-	for adjacentPlot in PlotAreaSweepIterator(plot, 2, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
+	for adjacentPlot in PlotAreaSweepIterator(plot, 1, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
 		if (adjacentPlot:GetOwner() == -1 or adjacentPlot:GetOwner() == playerID) and adjacentPlot:GetImprovementType() == -1 then
 			local resourceID = adjacentPlot:GetResourceType()
 			if resourceID ~= -1 then
@@ -44,7 +44,6 @@ local function NebraskaPlayerCityFounded(playerID, plotX, plotY)
 					local row = improvementsTable[index]
 					if row.ResourceType == resourceType then
 						adjacentPlot:SetImprovementType(improvementFarmID)	
-						adjacentPlot:SetOwner(playerID)	
 						if playerIsHuman then
 							local hex = ToHexFromGrid(Vector2(adjacentPlot:GetX(), adjacentPlot:GetY()))
 							Events.GameplayFX(hex.x, hex.y, -1)

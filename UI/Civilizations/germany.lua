@@ -20,7 +20,7 @@ local function JFD_Germany_CityConstructed(playerID, cityID, buildingID, isGold,
 		 local city = player:GetCityByID(cityID)
             local buildingInfo = GameInfo.Buildings[buildingID]
             local productionCost = buildingInfo.Cost
-            local numCulture = math.ceil(productionCost / 4)
+            local numCulture = math.ceil(productionCost / 8)
             player:ChangeJONSCulture(numCulture)
 		end
 	end
