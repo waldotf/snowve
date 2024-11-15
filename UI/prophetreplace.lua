@@ -2973,13 +2973,6 @@ function MapReveals()
 		iMaxY = Map.GetHeight()
 		iTeam1 = Players[0]:GetTeam()
 		iTeam2 = Players[1]:GetTeam()
-		local teamSize = 0
-		for playerID, player in pairs(Players) do
-			local player = Players[playerID]
-			if player:GetTeam() == iTeam1 then
-				teamSize = teamSize + 1
-			end
-		end
 		local pPlot
 		for x = 0, iMaxX-1 do
 			for y = 0, iMaxY-1 do
