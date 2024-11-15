@@ -150799,6 +150799,26 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>46</ID>
+			<Type>GAMEOPTION_LUXURY_COUNT</Type>
+			<Description>TXT_KEY_GAME_OPTION_LUXURY_COUNT</Description>
+			<Help>TXT_KEY_GAME_OPTION_LUXURY_COUNT_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>47</ID>
+			<Type>GAMEOPTION_PANTHEON_COUNT</Type>
+			<Description>TXT_KEY_GAME_OPTION_PANTHEON_COUNT</Description>
+			<Help>TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

@@ -4417,6 +4417,20 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP">
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_LUXURY_COUNT">
+			<Text>Luxury Count</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_LUXURY_COUNT_HELP">
+			<Text>With this option enabled, the number of luxuries on the map is revealed turn 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT">
+			<Text>Pantheon Count</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP">
+			<Text>With this option enabled, the number of Harvest Festival and Goddess of the Hunt tiles on the map is revealed turn 0.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
