@@ -336,7 +336,7 @@
 			commodities. The state produces about half of U.S. - grown fruits, nuts and vegetables.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_HELP">			
-		<Text>Unique building for California. In addition to the usual effects of a Grocer, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives +2 [ICON_CULTURE] Culture to [ICON_RES_WINE] Wine and +1 [ICON_PRODUCTION] Production to [ICON_RES_CITRUS] Citrus and [ICON_RES_OLIVES] Olives. Does not require any nearby resources to build.</Text>
+		<Text>Unique building for California. In addition to the usual effects of a Grocer, it provides +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PRODUCTION] Production, and gives +2 [ICON_CULTURE] Culture to [ICON_RES_WINE] Wine and [ICON_RES_WHALE] Whales, +2 [ICON_GOLD] Gold to [ICON_RES_FUR] Furs, +2 [ICON_PRODUCTION] Production to [ICON_RES_GOLD] Gold, +2 [ICON_FOOD] Food to [ICON_RES_CRAB] Crabs, and +1 [ICON_PRODUCTION] Production to [ICON_RES_CITRUS] Citrus and [ICON_RES_OLIVES] Olives. Does not require any nearby resources to build.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_STRATEGY">			
 		<Text>The Agricenter increases the Food and Happiness of a city.</Text>
