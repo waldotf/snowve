@@ -143514,7 +143514,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
 			<Text>
-				The Tactical Nuke deals 100 damage to one tile outside of a city, or 20 damage to each unit inside of a city. It also lays down two turns of fallout.
+				The Tactical Nuke deals 100 damage to the target and 50 damage to a 1-tile radius, or 20 damage to each unit inside of a city. It creates 2 turns of fallout on the target and one turn of fallout in 1-tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
@@ -143536,7 +143536,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
 			<Text>
-				The Dirty Nuke deals 10 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
+				The Dirty Nuke deals 30 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">

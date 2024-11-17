@@ -306276,7 +306276,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_TACTICAL_NUKE</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>610</Cost>
+			<Cost>1000</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
