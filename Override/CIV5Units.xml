@@ -229416,7 +229416,7 @@ Fruitstrike
 			<SecondReligionPantheon>false</SecondReligionPantheon>
 			<AddReformationBelief>false</AddReformationBelief>
 			<EnablesSSPartHurry>false</EnablesSSPartHurry>
-			<EnablesSSPartPurchase>true</EnablesSSPartPurchase>
+			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
 			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
@@ -231830,7 +231830,7 @@ Fruitstrike
 			<GoldenAgeCultureBonusDisabled>false</GoldenAgeCultureBonusDisabled>
 			<SecondReligionPantheon>false</SecondReligionPantheon>
 			<AddReformationBelief>false</AddReformationBelief>
-			<EnablesSSPartHurry>true</EnablesSSPartHurry>
+			<EnablesSSPartHurry>false</EnablesSSPartHurry>
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
