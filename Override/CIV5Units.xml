@@ -12,6 +12,59 @@ Fruitstrike
 
 
 <GameData>
+	<!-- nukes to the front-->
+	<!-- manually set the damage and the fallout turns for each radius and each nuke level-->
+	<!-- why did I think this would be a good idea? - Ashwin-->
+	<Table name = "NukeDamage">
+		<Column name="DamageLevel" type="integer"/>
+		<Column name="Radius" type="integer" />
+		<Column name="Damage" type="integer" />
+		<Column name="Turns" type="integer" />
+	</Table>
+	<NukeDamage>
+		<Row>
+			<DamageLevel>1</DamageLevel>
+			<Radius>0</Radius>
+			<Damage>100</Damage>
+			<Turns>2</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>1</DamageLevel>
+			<Radius>1</Radius>
+			<Damage>50</Damage>
+			<Turns>1</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>2</DamageLevel>
+			<Radius>0</Radius>
+			<Damage>30</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>2</DamageLevel>
+			<Radius>1</Radius>
+			<Damage>30</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>3</DamageLevel>
+			<Radius>0</Radius>
+			<Damage>100</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>3</DamageLevel>
+			<Radius>1</Radius>
+			<Damage>100</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>3</DamageLevel>
+			<Radius>2</Radius>
+			<Damage>100</Damage>
+			<Turns>3</Turns>
+		</Row>
+	</NukeDamage>
 	<!-- new tables from the community patch dll -->
 	<Table name="Building_ImprovementYieldChanges">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
@@ -136428,68 +136481,16 @@ Fruitstrike
 			<Value>100</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL1_RADIUS</Name>
-			<Value>0</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_RADIUS</Name>
-			<Value>1</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_RADIUS</Name>
-			<Value>2</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_DAMAGE</Name>
-			<Value>100</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_DAMAGE</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_DAMAGE</Name>
-			<Value>100</Value>
-		</Row>
-		<Row>
 			<Name>NUKE_ELIM_POPULATION_THRESHOLD</Name>
 			<Value>5</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL1_FALLOUT_TURNS</Name>
-			<Value>2</Value>
+			<Name>NUKE_POPULATION_DEATH</Name>
+			<Value>20</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL2_FALLOUT_TURNS</Name>
-			<Value>3</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_FALLOUT_TURNS</Name>
-			<Value>2</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_POPULATION_DEATH</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_POPULATION_DEATH</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_POPULATION_DEATH</Name>
-			<Value>30</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_CITY_DAMAGE_REDUCTION</Name>
+			<Name>NUKE_CITY_DAMAGE_REDUCTION</Name>
 			<Value>-80</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_CITY_DAMAGE_REDUCTION</Name>
-			<Value>-10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_CITY_DAMAGE_REDUCTION</Name>
-			<Value>-10</Value>
 		</Row>
 		<Row>
 			<Name>NUKE_NON_COMBAT_DEATH_THRESHOLD</Name>

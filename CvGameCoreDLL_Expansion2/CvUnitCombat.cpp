@@ -2555,32 +2555,13 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 
 	// Then the terrain effects
 	int iBlastRadius = 0;
-
-	if(iDamageLevel == 1)
+	for(int iRadiusCheck = 3; iRadiusCheck >= 0; iRadiusCheck--)
 	{
-		iBlastRadius = GC.getNUKE_LEVEL1_RADIUS();
-	}
-	else if(iDamageLevel == 2) 
-	{
-		iBlastRadius = GC.getNUKE_LEVEL2_RADIUS();
-	}
-	else if(iDamageLevel == 3)
-	{
-		iBlastRadius = GC.getNUKE_LEVEL3_RADIUS();
-	}
-
-	int iFalloutTurns = 0;
-	if(iDamageLevel == 1)
-	{
-		iFalloutTurns = GC.getNUKE_LEVEL1_FALLOUT_TURNS();
-	}
-	else if(iDamageLevel == 2) 
-	{
-		iFalloutTurns = GC.getNUKE_LEVEL2_FALLOUT_TURNS();
-	}
-	else if(iDamageLevel == 3)
-	{
-		iFalloutTurns = GC.getNUKE_LEVEL3_FALLOUT_TURNS();
+		if(pkAttacker->getUnitInfo().GetNukeFallout(iRadiusCheck) > 0)
+		{
+			iBlastRadius = iRadiusCheck;
+			break;
+		}
 	}
 
 #ifdef AUI_HEXSPACE_DX_LOOPS
@@ -2617,7 +2598,9 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 							CvFeatureInfo* pkFeatureInfo = GC.getFeatureInfo(pLoopPlot->getFeatureType());
 							if(pkFeatureInfo && !pkFeatureInfo->isNukeImmune())
 							{
-								if(pLoopPlot == pkTargetPlot || GC.getGame().getJonRandNum(100, "Nuke Fallout") < GC.getNUKE_FALLOUT_PROB())
+								int iDistance = plotDistance(pkTargetPlot->getX(), pkTargetPlot->getY(), pLoopPlot->getX(), pLoopPlot->getY());
+								int iFalloutTurns = pkAttacker->getUnitInfo().GetNukeFallout(iDistance);
+								if(iFalloutTurns > 0)
 								{
 									if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
 									{
@@ -2630,7 +2613,9 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 						}
 						else
 						{
-							if(pLoopPlot == pkTargetPlot || GC.getGame().getJonRandNum(100, "Nuke Fallout") < GC.getNUKE_FALLOUT_PROB())
+							int iDistance = plotDistance(pkTargetPlot->getX(), pkTargetPlot->getY(), pLoopPlot->getX(), pLoopPlot->getY());
+							int iFalloutTurns = pkAttacker->getUnitInfo().GetNukeFallout(iDistance);
+							if(iFalloutTurns > 0)
 							{
 								if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
 								{
@@ -2685,19 +2670,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 					// It can be moved into the pre-calculated damage array if needed.
 					// int iBaseDamage, iRandDamage1, iRandDamage2;
 					// How much destruction is unleashed on nearby Cities?
-					int iDamage = 0;
-					if(iDamageLevel == 1)
-					{
-						iDamage = GC.getNUKE_LEVEL1_POPULATION_DEATH();
-					}
-					else if(iDamageLevel == 2)
-					{
-						iDamage = GC.getNUKE_LEVEL2_POPULATION_DEATH();
-					}
-					else if(iDamageLevel == 3)
-					{
-						iDamage = GC.getNUKE_LEVEL3_POPULATION_DEATH();
-					}
+					int iDamage = GC.getNUKE_POPULATION_DEATH();
 
 					int iNukedPopulation = pkCity->getPopulation() * (iDamage) / 100;
 
@@ -2730,18 +2703,13 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDamageLevel, CvUnit* pkAttacker, CvCombatMemberEntry* pkDamageArray, int* piDamageMembers, int iMaxDamageMembers)
 {
 	int iBlastRadius = 0;
-
-	if(iDamageLevel == 1)
+	for(int iRadiusCheck = 3; iRadiusCheck >= 0; iRadiusCheck--)
 	{
-		iBlastRadius = GC.getNUKE_LEVEL1_RADIUS();
-	}
-	else if(iDamageLevel == 2) 
-	{
-		iBlastRadius = GC.getNUKE_LEVEL2_RADIUS();
-	}
-	else if(iDamageLevel == 3)
-	{
-		iBlastRadius = GC.getNUKE_LEVEL3_RADIUS();
+		if(pkAttacker->getUnitInfo().GetNukeDamage(iRadiusCheck) > 0)
+		{
+			iBlastRadius = iRadiusCheck;
+			break;
+		}
 	}
 
 	*piDamageMembers = 0;
@@ -2778,6 +2746,7 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 				}
 
 				pUnitNode = oldUnits.head();
+				int iDistance = plotDistance(pkTargetPlot->getX(), pkTargetPlot->getY(), pLoopPlot->getX(), pLoopPlot->getY());
 
 				while(pUnitNode != NULL)
 				{
@@ -2790,34 +2759,11 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 						{
 							if(!pLoopUnit->isNukeImmune() && !pLoopUnit->isDelayedDeath())
 							{
-								int iNukeDamage = 0;
 								// How much destruction is unleashed on nearby Units?
-								if(iDamageLevel == 1)
-								{
-									iNukeDamage = GC.getNUKE_LEVEL1_DAMAGE();
-								}
-								else if(iDamageLevel == 2)
-								{
-									iNukeDamage = GC.getNUKE_LEVEL2_DAMAGE();
-								}
-								else if(iDamageLevel == 3)
-								{
-									iNukeDamage = GC.getNUKE_LEVEL3_DAMAGE();
-								}
+								int iNukeDamage = pkAttacker->getUnitInfo().GetNukeDamage(iDistance);
 								if(pLoopCity != NULL)
 								{
-									if(iDamageLevel == 1)
-									{
-										iNukeDamage += std::max((-1)*iNukeDamage, GC.getNUKE_LEVEL1_CITY_DAMAGE_REDUCTION());
-									}
-									else if(iDamageLevel == 2)
-									{
-										iNukeDamage += std::max((-1)*iNukeDamage, GC.getNUKE_LEVEL2_CITY_DAMAGE_REDUCTION());
-									}
-									else if(iDamageLevel == 3)
-									{
-										iNukeDamage += std::max((-1)*iNukeDamage, GC.getNUKE_LEVEL3_CITY_DAMAGE_REDUCTION());
-									}
+									iNukeDamage += std::max((-1)*iNukeDamage, GC.getNUKE_CITY_DAMAGE_REDUCTION());
 								}
 
 								CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, piDamageMembers, iMaxDamageMembers, pLoopUnit);
