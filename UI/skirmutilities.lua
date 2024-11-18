@@ -53,3 +53,8 @@ function JFD_IsCivilisationActive(civilizationID)
 end
 
 
+
+
+
+
+

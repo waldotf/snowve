@@ -42,7 +42,7 @@ local function NebraskaPlayerCityFounded(playerID, plotX, plotY)
 				local numImprovements = #improvementsTable
 				for index = 1, numImprovements do
 					local row = improvementsTable[index]
-					if row.ResourceType == resourceType and not adjacentPlot:IsHills() then 
+					if row.ResourceType == resourceType then
 						adjacentPlot:SetImprovementType(improvementFarmID)	
 						if playerIsHuman then
 							local hex = ToHexFromGrid(Vector2(adjacentPlot:GetX(), adjacentPlot:GetY()))
