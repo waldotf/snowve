@@ -1,17 +1,8 @@
 include("skirmutilities.lua")
 
--- include("PlotIterators.lua")
---include("UniqueDiplomacyUtilsV2.lua")
---==========================================================================================================================
--- GLOBALS
---==========================================================================================================================
-------------------------------------------------------------------------------------------------------------------------
-
-
 
 
 function DummyPolicy(player)
-	print("working - Turkey")
 	for playerID, player in pairs(Players) do
 		local player = Players[playerID];
 		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_TURKEY"] then
