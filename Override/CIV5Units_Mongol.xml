@@ -336,7 +336,7 @@
 			commodities. The state produces about half of U.S. - grown fruits, nuts and vegetables.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_HELP">			
-		<Text>Unique building for California. In addition to the usual effects of a Grocer, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives +2 [ICON_CULTURE] Culture to [ICON_RES_WINE] Wine and +1 [ICON_PRODUCTION] Production to [ICON_RES_CITRUS] Citrus and [ICON_RES_OLIVES] Olives. Does not require any nearby resources to build.</Text>
+		<Text>Unique building for California. In addition to the usual effects of a Grocer, it provides +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PRODUCTION] Production, and gives +2 [ICON_CULTURE] Culture to [ICON_RES_WINE] Wine and [ICON_RES_WHALE] Whales, +2 [ICON_GOLD] Gold to [ICON_RES_FUR] Furs, +2 [ICON_PRODUCTION] Production to [ICON_RES_GOLD] Gold, +2 [ICON_FOOD] Food to [ICON_RES_CRAB] Crabs, and +1 [ICON_PRODUCTION] Production to [ICON_RES_CITRUS] Citrus and [ICON_RES_OLIVES] Olives. Does not require any nearby resources to build.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_GROCER_STRATEGY">			
 		<Text>The Agricenter increases the Food and Happiness of a city.</Text>
@@ -356,28 +356,28 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_0">			
-		<Text>Los Angeles</Text>
+		<Text>Sacramento</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_1">			
-		<Text>San Diego</Text>
+		<Text>Los Angeles</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_2">			
-		<Text>San Jose</Text>
+		<Text>San Diego</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_3">			
-		<Text>San Francisco</Text>
+		<Text>San Jose</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_4">			
-		<Text>Fresno</Text>
+		<Text>San Francisco</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_5">			
-		<Text>Sacramento</Text>
+		<Text>Oakland</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_6">			
 		<Text>Long Beach</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_7">			
-		<Text>Oakland</Text>
+		<Text>Fresno</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_8">			
 		<Text>Bakersfield</Text>
@@ -417,6 +417,36 @@
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_20">			
 		<Text>Oxnard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_21">			
+		<Text>Salinas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_22">			
+		<Text>Santa Barbara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_23">			
+		<Text>Inglewood</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_24">			
+		<Text>Temecula</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_25">			
+		<Text>Rancho Cucamonga</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_26">			
+		<Text>Santa Clara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_27">			
+		<Text>Concord</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_28">			
+		<Text>Daly City</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_29">			
+		<Text>San Rafael</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CALI_30">			
+		<Text>Huntington Beach</Text>
 	</Row>
 
 	<Row Tag="TXT_KEY_SPY_NAME_CALI_0">			
@@ -4386,6 +4416,20 @@
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP">
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_LUXURY_COUNT">
+			<Text>Luxury Count</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_LUXURY_COUNT_HELP">
+			<Text>With this option enabled, the number of luxuries on the map is revealed turn 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT">
+			<Text>Pantheon Count</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP">
+			<Text>With this option enabled, the number of Harvest Festival and Goddess of the Hunt tiles on the map is revealed turn 0.</Text>
 		</Row>
 	<!-- --> 
 
@@ -11844,7 +11888,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66573,7 +66617,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101228,7 +101272,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.3.4[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113917,7 +113961,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Spaceflight Pioneers[ENDCOLOR][NEWLINE]May finish Spaceship parts with Great Engineers. A Great Engineer and a Great Scientist appear outside the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Spaceflight Pioneers[ENDCOLOR][NEWLINE]A Great Engineer and a Great Scientist appear outside the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_TEXT"> 
@@ -113932,7 +113976,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant. May buy Spaceship parts with [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPACE_PROCUREMENTS_TEXT"> 
@@ -143470,7 +143514,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
 			<Text>
-				The Tactical Nuke deals 100 damage to one tile outside of a city, or 20 damage to each unit inside of a city. It also lays down two turns of fallout.
+				The Tactical Nuke deals 100 damage to the target and 50 damage to a 1-tile radius, or 20 damage to each unit inside of a city. It creates 2 turns of fallout on the target and one turn of fallout in 1-tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
@@ -143492,7 +143536,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
 			<Text>
-				The Dirty Nuke deals 10 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
+				The Dirty Nuke deals 30 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">

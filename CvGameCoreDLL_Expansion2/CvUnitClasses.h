@@ -156,6 +156,8 @@ public:
 	bool GetBuildings(int i) const;
 	bool GetBuildingClassRequireds(int i) const;
 	bool GetFreePromotions(int i) const;
+	int GetNukeDamage(int i) const;
+	int GetNukeFallout(int i) const;
 
 	// Derived fields (not in XML)
 	int GetCargoSpace() const;  // (from free promotions)
@@ -280,6 +282,8 @@ private:
 	int* m_piUnitGroupRequired;
 	int* m_piProductionModifierBuildings;
 	int* m_piYieldFromKills;
+	int* m_piNukeDamage;
+	int* m_piNukeFallout;
 
 	bool* m_pbUpgradeUnitClass;
 	bool* m_pbUnitAIType;

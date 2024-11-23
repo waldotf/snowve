@@ -6281,17 +6281,13 @@ bool CvUnit::isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam, int iDamageLevel
 	}
 
 	int iBlastRadius = 0;
-	if(iDamageLevel == 1)
+	for(int iRadiusCheck = 3; iRadiusCheck >= 0; iRadiusCheck--)
 	{
-		iBlastRadius = GC.getNUKE_LEVEL1_RADIUS();
-	}
-	else if(iDamageLevel == 2) 
-	{
-		iBlastRadius = GC.getNUKE_LEVEL2_RADIUS();
-	}
-	else if(iDamageLevel == 3)
-	{
-		iBlastRadius = GC.getNUKE_LEVEL3_RADIUS();
+		if(getUnitInfo().GetNukeDamage(iRadiusCheck) > 0)
+		{
+			iBlastRadius = iRadiusCheck;
+			break;
+		}
 	}
 
 #ifdef AUI_HEXSPACE_DX_LOOPS

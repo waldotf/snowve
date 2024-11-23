@@ -106,6 +106,8 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_pbGreatPeoples(NULL),
 	m_pbBuildings(NULL),
 	m_pbBuildingClassRequireds(NULL),
+	m_piNukeDamage(NULL),
+	m_piNukeFallout(NULL),
 	m_piPrereqAndTechs(NULL),
 	m_piResourceQuantityRequirements(NULL),
 	m_piProductionTraits(NULL),
@@ -143,6 +145,8 @@ CvUnitEntry::~CvUnitEntry(void)
 	SAFE_DELETE_ARRAY(m_pbGreatPeoples);
 	SAFE_DELETE_ARRAY(m_pbBuildings);
 	SAFE_DELETE_ARRAY(m_pbBuildingClassRequireds);
+	SAFE_DELETE_ARRAY(m_piNukeDamage);
+	SAFE_DELETE_ARRAY(m_piNukeFallout);
 	SAFE_DELETE_ARRAY(m_piPrereqAndTechs);
 	SAFE_DELETE_ARRAY(m_piResourceQuantityRequirements);
 	SAFE_DELETE_ARRAY(m_piProductionTraits);
@@ -314,6 +318,54 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	kUtility.PopulateArrayByExistence(m_pbGreatPeoples, "Specialists", "Unit_GreatPersons", "GreatPersonType", "UnitType", szUnitType);
 	kUtility.PopulateArrayByExistence(m_pbBuildings, "Buildings", "Unit_Buildings", "BuildingType", "UnitType", szUnitType);
 	kUtility.PopulateArrayByExistence(m_pbBuildingClassRequireds, "BuildingClasses", "Unit_BuildingClassRequireds", "BuildingClassType", "UnitType", szUnitType);
+
+	// nuke entries
+
+	int szNukeDamageLevel = GetNukeDamageLevel();
+
+	// damage on tiles as a function of radius
+	{
+		kUtility.InitializeArray(m_piNukeDamage, 4, 0);
+		std::string strKey = "NukeDamage";
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select Radius, Damage from NukeDamage where DamageLevel = ?");
+		}
+
+		pResults->Bind(1, szNukeDamageLevel);
+
+		while(pResults->Step())
+		{
+			const int iRadius = pResults->GetInt(0);
+			const int iDamage = pResults->GetInt(1);
+			m_piNukeDamage[iRadius] = iDamage;
+		}
+
+		pResults->Reset();
+	}
+
+	// fallout on tiles as a function of radius
+	{
+		kUtility.InitializeArray(m_piNukeFallout, 4, 0);
+		std::string strKey = "NukeDamage";
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select Radius, Turns from NukeDamage where DamageLevel = ?");
+		}
+
+		pResults->Bind(1, szNukeDamageLevel);
+		while(pResults->Step())
+		{
+			const int iRadius = pResults->GetInt(0);
+			const int iFalloutTurns = pResults->GetInt(1);
+			m_piNukeFallout[iRadius] = iFalloutTurns;
+		}
+
+		pResults->Reset();
+	}
+
 
 	//TechTypes
 	{
@@ -1082,6 +1134,21 @@ bool CvUnitEntry::GetBuildingClassRequireds(int i) const
 	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_pbBuildingClassRequireds ? m_pbBuildingClassRequireds[i] : false;
+}
+
+/// how much damage should this Nuke unit do to a tile at this radius?
+int CvUnitEntry::GetNukeDamage(int i) const
+{
+	CvAssertMsg(i < 4, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piNukeDamage ? m_piNukeDamage[i] : 0;
+}
+
+/// How many turns of fallout should this Nuke unit do to a tile at this radius?
+int CvUnitEntry::GetNukeFallout(int i) const
+{
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piNukeFallout ? m_piNukeFallout[i] : 0;
 }
 
 /// Initial set of promotions for this unit

@@ -12,6 +12,59 @@ Fruitstrike
 
 
 <GameData>
+	<!-- nukes to the front-->
+	<!-- manually set the damage and the fallout turns for each radius and each nuke level-->
+	<!-- why did I think this would be a good idea? - Ashwin-->
+	<Table name = "NukeDamage">
+		<Column name="DamageLevel" type="integer"/>
+		<Column name="Radius" type="integer" />
+		<Column name="Damage" type="integer" />
+		<Column name="Turns" type="integer" />
+	</Table>
+	<NukeDamage>
+		<Row>
+			<DamageLevel>1</DamageLevel>
+			<Radius>0</Radius>
+			<Damage>100</Damage>
+			<Turns>2</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>1</DamageLevel>
+			<Radius>1</Radius>
+			<Damage>50</Damage>
+			<Turns>1</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>2</DamageLevel>
+			<Radius>0</Radius>
+			<Damage>30</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>2</DamageLevel>
+			<Radius>1</Radius>
+			<Damage>30</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>3</DamageLevel>
+			<Radius>0</Radius>
+			<Damage>100</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>3</DamageLevel>
+			<Radius>1</Radius>
+			<Damage>100</Damage>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<DamageLevel>3</DamageLevel>
+			<Radius>2</Radius>
+			<Damage>100</Damage>
+			<Turns>3</Turns>
+		</Row>
+	</NukeDamage>
 	<!-- new tables from the community patch dll -->
 	<Table name="Building_ImprovementYieldChanges">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" />
@@ -46702,6 +46755,30 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_WHALE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<ResourceType>RESOURCE_CRAB</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_BREWERY</BuildingType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
@@ -48408,6 +48485,11 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_BIG_BEN</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>12</Yield>
@@ -49040,11 +49122,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ORSZ</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MOSQUE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -71686,7 +71763,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>60</Cost>
+			<Cost>40</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -111485,6 +111562,46 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
 			<CityName>TXT_KEY_CITY_NAME_CALI_20</CityName> 
 		</Row>
+				<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_21</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_22</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_23</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_24</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_25</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_26</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_27</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_28</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_29</CityName> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<CityName>TXT_KEY_CITY_NAME_CALI_30</CityName> 
+		</Row>
 	</Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -118673,7 +118790,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
-			<RegionType>REGION_DESERT</RegionType> 
+			<RegionType>REGION_HILLS</RegionType> 
 		</Row>
 	</Civilization_Start_Region_Priority>
 
@@ -124964,17 +125081,17 @@ Fruitstrike
 		<Row>
 			<ID>367</ID>
 			<Type>COLOR_PLAYER_CALI_ICON</Type>
-			<Red>0.980</Red>
-			<Green>0.968</Green>
-			<Blue>0.064</Blue>
+			<Red>0.94</Red>
+			<Green>0.94</Green>
+			<Blue>0.0</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<ID>368</ID>
 			<Type>COLOR_PLAYER_CALI_BACKGROUND</Type>
-			<Red>0.035</Red>
-			<Green>0.450</Green>
-			<Blue>0</Blue>
+			<Red>0.241</Red>
+			<Green>0.241</Green>
+			<Blue>1.0</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors>
@@ -136364,68 +136481,16 @@ Fruitstrike
 			<Value>100</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL1_RADIUS</Name>
-			<Value>0</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_RADIUS</Name>
-			<Value>1</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_RADIUS</Name>
-			<Value>2</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_DAMAGE</Name>
-			<Value>100</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_DAMAGE</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_DAMAGE</Name>
-			<Value>100</Value>
-		</Row>
-		<Row>
 			<Name>NUKE_ELIM_POPULATION_THRESHOLD</Name>
 			<Value>5</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL1_FALLOUT_TURNS</Name>
-			<Value>2</Value>
+			<Name>NUKE_POPULATION_DEATH</Name>
+			<Value>20</Value>
 		</Row>
 		<Row>
-			<Name>NUKE_LEVEL2_FALLOUT_TURNS</Name>
-			<Value>3</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_FALLOUT_TURNS</Name>
-			<Value>2</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_POPULATION_DEATH</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_POPULATION_DEATH</Name>
-			<Value>10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_POPULATION_DEATH</Name>
-			<Value>30</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL1_CITY_DAMAGE_REDUCTION</Name>
+			<Name>NUKE_CITY_DAMAGE_REDUCTION</Name>
 			<Value>-80</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL2_CITY_DAMAGE_REDUCTION</Name>
-			<Value>-10</Value>
-		</Row>
-		<Row>
-			<Name>NUKE_LEVEL3_CITY_DAMAGE_REDUCTION</Name>
-			<Value>-10</Value>
 		</Row>
 		<Row>
 			<Name>NUKE_NON_COMBAT_DEATH_THRESHOLD</Name>
@@ -150759,6 +150824,26 @@ Fruitstrike
 			<Type>GAMEOPTION_REVEAL_SIDES</Type>
 			<Description>TXT_KEY_GAME_OPTION_REVEAL_SIDES</Description>
 			<Help>TXT_KEY_GAME_OPTION_REVEAL_SIDES_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>46</ID>
+			<Type>GAMEOPTION_LUXURY_COUNT</Type>
+			<Description>TXT_KEY_GAME_OPTION_LUXURY_COUNT</Description>
+			<Help>TXT_KEY_GAME_OPTION_LUXURY_COUNT_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>47</ID>
+			<Type>GAMEOPTION_PANTHEON_COUNT</Type>
+			<Description>TXT_KEY_GAME_OPTION_PANTHEON_COUNT</Description>
+			<Help>TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP</Help>
 			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
@@ -229331,7 +229416,7 @@ Fruitstrike
 			<SecondReligionPantheon>false</SecondReligionPantheon>
 			<AddReformationBelief>false</AddReformationBelief>
 			<EnablesSSPartHurry>false</EnablesSSPartHurry>
-			<EnablesSSPartPurchase>true</EnablesSSPartPurchase>
+			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
 			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
@@ -231745,7 +231830,7 @@ Fruitstrike
 			<GoldenAgeCultureBonusDisabled>false</GoldenAgeCultureBonusDisabled>
 			<SecondReligionPantheon>false</SecondReligionPantheon>
 			<AddReformationBelief>false</AddReformationBelief>
-			<EnablesSSPartHurry>true</EnablesSSPartHurry>
+			<EnablesSSPartHurry>false</EnablesSSPartHurry>
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
@@ -306191,7 +306276,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_TACTICAL_NUKE</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>610</Cost>
+			<Cost>1000</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
