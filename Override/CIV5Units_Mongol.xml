@@ -37,12 +37,12 @@
 
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_DESCRIPTION"> 
 			<Text>
-				Gods & Kings Expansion Pack
+				Gods and Kings Expansion Pack
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_NAME"> 
 			<Text>
-				Expansion: Gods & Kings
+				Expansion: Gods and Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_1066_SCENARIO_ALLY_GAINED"> 
@@ -34206,7 +34206,7 @@ Nebuchadnezzar II died in Babylon in 562 BC. He is remembered as a successful mi
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_PORTUGAL_HEADING_4"> 
 			<Text>
-				Muslim Iberia & Reconquista
+				Muslim Iberia and Reconquista
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_PORTUGAL_HEADING_5"> 
@@ -62452,7 +62452,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_AND_RESOURCES"> 
 			<Text>
-				Resources & Happiness
+				Resources and Happiness
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_CAUSESUNHAPPINESS_ADV_QUEST"> 
@@ -64143,7 +64143,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADERBOARD_CIV5EXP1_NAME"> 
 			<Text>
-				Gods & Kings
+				Gods and Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADERBOARD_CIV5EXP2_NAME"> 
@@ -90133,7 +90133,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v5.99[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v6tournament[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -99066,7 +99066,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_OPSCREEN_TUTORIAL_NEW_TO_XP"> 
 			<Text>
-				New to Gods & Kings
+				New to Gods and Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_OPSCREEN_TUTORIAL_NEW_TO_XP2"> 
@@ -101026,7 +101026,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+33% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building National Wonders. Provides free Aqueducts in your first 4 cities.
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+33% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building National Wonders. +2 [ICON_CULTURE] Culture from World Wonders. Provides free Aqueducts in your first 4 cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -101171,7 +101171,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Commerce allows you to build Markets, Banks, Caravansaries, Mints and Stock Exchanges with 50% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts as well as Maintenance paid on Buildings reduced by 25%. It also allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Adopting Commerce allows you to build Markets, Banks, Caravansaries, Mints and Stock Exchanges with 75% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts as well as Maintenance paid on Buildings reduced by 25%. It also allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EUROPEAN"> 
@@ -101191,7 +101191,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives a free Conquistador and allows you to train Conquistadors. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, [ICON_GOLDEN_AGE] Golden Ages last 50% longer. Receive a [ICON_GREAT_ARTIST] Great Artist. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives a free Conquistador and allows you to train Conquistadors and grants +50% [ICON_GOLDEN_AGE] Golden Age Duration. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, Receive a [ICON_GREAT_ARTIST] Great Artist. +5 [ICON_PRODUCTION] Production, +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, and +5 [ICON_CULTURE] Culture from Gover Mansions. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -101221,7 +101221,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the [ICON_CAPITAL] Capital. Adopting Honor gives[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for each enemy unit killed. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. +10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the [ICON_CAPITAL] Capital. +50% [ICON_PRODUCTION] Production towards Barracks. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_CULTURE] Culture from Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant (25)[COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. +10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101236,7 +101236,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE]Adopting Liberty will provide 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] per city. Unlocks building the Pyramids.[NEWLINE][NEWLINE]Adopting all policies in the Liberty tree will grant a free Great Person of your choice near the [ICON_CAPITAL] Capital and +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders. All cities gain +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
+				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE]Adopting Liberty will provide 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] per city. Unlocks building the Pyramids.[NEWLINE][NEWLINE]Adopting all policies in the Liberty tree will grant a free Great Person of your choice EXCEPT a [ICON_GREAT_GENERAL] Great General near the [ICON_CAPITAL] Capital and +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders. All cities gain +10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_ORDER"> 
@@ -101266,7 +101266,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +3 [ICON_INTERNATIONAL_TRADE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE]Adopting Exchange grants +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Exchange tree will grant +4 [ICON_INTERNATIONAL_TRADE] trade routes and +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101281,7 +101281,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and 1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Cities with a majority religion also get the Pantheon belief bonus of that city's second most popular religion. Unlocks building the Grand Temple and Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear. Holy Sites provide +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and 1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital and allows you to build Shrines and Temples in half the usual time. Cities with a majority religion also get the Pantheon belief bonus of that city's second most popular religion. Unlocks building the Grand Temple and Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear. Holy Sites provide +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. Provides a free Garden in all cities. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -101311,7 +101311,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities. It also reduces the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] cost of purchasing tiles by 25%. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant a further +15% [ICON_FOOD] Growth in all your cities. Allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE]Adopting Tradition greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities. It also reduces the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] cost of purchasing tiles by 25%. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant a further +15% [ICON_FOOD] Growth in all your cities.[NEWLINE][NEWLINE]+3 [ICON_HAPPINESS_1] Happiness from the National Epic as well as +3 [ICON_CULTURE] Culture from the Circus Maximus.[NEWLINE][NEWLINE]Allows the purchase of Great Engineers with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -101346,7 +101346,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, Caravansaries, Breweries, and Mints. +1 [ICON_HAPPINESS_1] Happiness from Markets.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, Caravansaries, Breweries, and Mints. +1 [ICON_HAPPINESS_1] Happiness from Markets and Caravansaries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_TEXT"> 
@@ -101636,7 +101636,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]All military units gain 50% more Experience from combat.[NEWLINE][NEWLINE]All military units gain +5% [ICON_STRENGTH] Combat Strength while in foreign territory.[NEWLINE][NEWLINE]+4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Courthouses and they are built in half the usual time.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]All military units gain 50% more Experience from combat.[NEWLINE][NEWLINE]The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Bonus to units trained in that city.[NEWLINE][NEWLINE]+4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Courthouses and they are built in half the usual time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -101881,7 +101881,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_RESEARCH] Science, and +1 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][NEWLINE]+15% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and [ICON_RESEARCH] Science from the Grand Temple. +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science from Temples.[NEWLINE][NEWLINE]+15% [ICON_RESEARCH] Science from the Grand Temple. Build Grand Temple in half the usual time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -101986,7 +101986,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+25% [ICON_RESEARCH] Science from National College and Oxford University. +4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National college and Oxford University. Build Oxford University in half the usual time. 
+				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]The [ICON_CAPITAL] Capital gains 1 Scientist Specialist slot. +25% [ICON_RESEARCH] Science from National College and Oxford University. +4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National college and Oxford University. Build Oxford University and the National College in half the usual time. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_TEXT"> 
@@ -102121,7 +102121,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Shrines. Receive a free [ICON_WORKER] Worker. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Shrines and Temples. Receive a free [ICON_WORKER] Worker. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -102161,7 +102161,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from [ICON_CITIZEN] Specialists. Earn Great Merchants 50% faster. Purchasing Buildings in Cities requires 40% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from [ICON_CITIZEN] Specialists. Earn Great Merchants 50% faster. Purchasing Buildings in Cities requires 30% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_TEXT"> 
@@ -102201,7 +102201,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_NAVY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Colonialism[ENDCOLOR][NEWLINE]Newly founded cities start with 2 extra [ICON_CITIZEN] Population, a free Worker, 4 additional tiles claimed, and a Governor's Mansion which provides 2 [ICON_HAPPINESS_1] Happiness.
+				[COLOR_POSITIVE_TEXT]Colonialism[ENDCOLOR][NEWLINE]Newly founded cities start with 2 extra [ICON_CITIZEN] Population, a free Worker, 4 additional tiles claimed, and a Governor's Mansion which provides 2 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY"> 
@@ -102246,7 +102246,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units provide +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and cost no maintenance.[NEWLINE][NEWLINE]Provides 1 free Scout and 1 free [ICON_TEAM_10] Settler.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, and cost no maintenance.[NEWLINE][NEWLINE]Provides 1 free Scout and 1 free [ICON_TEAM_10] Settler.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102256,7 +102256,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade. [ICON_GREAT_GENERAL] Great Generals spawn 20% faster.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]The Heroic Epic provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. Units cost 10% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to upgrade. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102316,7 +102316,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE]10% discount on all purchases of religious units and buildings with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]. +1 [ICON_PEACE] Faith from Aqueducts and Workshops. Allows for the purchase of [COLOR_POSITIVE_TEXT]Missions[ENDCOLOR] with [ICON_PEACE] Faith in cities with a [ICON_RELIGION] Religion for 100 [ICON_PEACE] Faith.
+				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE]May Construct a Water Sanctuary (Costs 56 [ICON_PRODUCTION] Production, grants +1 [ICON_FOOD] Food from river tiles)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -102421,7 +102421,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples. Cities receive increased border expansion.[NEWLINE][NEWLINE]Build Grand Temple in half the usual time.[NEWLINE][NEWLINE]Holy Sites Provide +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples. Cities receive increased border expansion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OVERSEAS_EMPIRE"> 
@@ -102586,7 +102586,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Armories, Barracks, and Military Academies.[NEWLINE][NEWLINE]+100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Barracks and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Armories and Military Academies.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Armories and Military Academies.[NEWLINE][NEWLINE]+50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards constructing Barracks, Armories, and Military Academies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -102671,7 +102671,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE]If you founded a religion, gain a bonus Reformation belief.
+				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE]+3 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital. If you founded a religion, gain a bonus Reformation belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 
@@ -102766,7 +102766,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Specialist.
+				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from every Specialist.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_TEXT"> 
@@ -102901,7 +102901,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and Temples.[NEWLINE][NEWLINE]
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_GOLD] Gold from Temples. +15% [ICON_GOLD] Gold from the Grand Temple. +2 [ICON_GOLD] Gold from Holy Sites.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 
@@ -102951,7 +102951,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Foreign Legions at Economics. [NEWLINE][NEWLINE]Purchasing Units in Cities requires 20% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Units cost 25% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] Maintenance.
+				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Foreign Legions at Economics. [NEWLINE][NEWLINE]Purchasing Units in Cities requires 15% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Units cost 50% less [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] Maintenance.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADITION"> 
@@ -102976,7 +102976,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Grand Canals[ENDCOLOR][NEWLINE]+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from river tiles. +20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from cities.
+				[COLOR_POSITIVE_TEXT]Grand Canals[ENDCOLOR][NEWLINE]May Construct an Industrial Park (Costs 76 [ICON_PRODUCTION] Production, Grants +20% [ICON_PRODUCTION] Production)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_TEXT"> 
@@ -103101,7 +103101,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]Gain [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each enemy unit killed and 2 units are maintenance free. Build Heroic Epic half the usual time. [NEWLINE][NEWLINE]Receive 1 Warrior immediately.
+				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]Gain (25) [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and (25) [ICON_CULTURE] Culture for each enemy unit killed and 2 units are maintenance free. Build Heroic Epic half the usual time. [NEWLINE][NEWLINE]Receive 1 Warrior immediately.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES"> 
@@ -106401,7 +106401,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_DISCIPLINE_HELP"> 
 			<Text>
-				+5% [ICON_STRENGTH] Combat Strength in foreign territory.
+				+10% [ICON_STRENGTH] Combat Strength 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_DISZIPLIN"> 
@@ -129086,7 +129086,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP"> 
 			<Text>
-				Requires Liberty. Provides 3 [ICON_HAPPINESS_1] Happiness and 1 Worker appear near the City.
+				Requires Liberty. Provides 3 [ICON_HAPPINESS_1] Happiness and 2 [ICON_WORKER] Workers appear near the City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CN_TOWER_DESC"> 
@@ -129181,7 +129181,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP"> 
 			<Text>
-				Requires Exchange. +15% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +15% [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in this City. Grants 2 additional Trade Route Slots and 2 free Caravans.
+				Requires Exchange. +25% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +25% [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in this City. Grants an additional [ICON_TRADE] Trade Route Slot.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GLOBE_THEATER_HELP"> 
@@ -130316,7 +130316,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
 			<Text>
-				Requires Honor. +10% food in this city. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building ranged units in this city.
+				Requires Honor. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building ranged units in this city.+15xp towards Ranged units trained in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE"> 
@@ -130336,7 +130336,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				+50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units in this city. Military units trained in this city start with 0xp and cannot gain experience from combat.
+				+30% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units in this city. Military units trained in this city start with -15xp and gain half experience from combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 
@@ -131112,7 +131112,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 6 [ICON_CITIZEN] Population.
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 8 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -131204,7 +131204,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [ICON_PEACE] Faith from [ICON_RES_WHEAT] Wheat, [ICON_RES_BANANA] Bananas, and [ICON_RES_MAIZE] Maize.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [ICON_PEACE] Faith from [ICON_RES_WHEAT] Wheat, [ICON_RES_BANANA] Bananas, and [ICON_RES_MAIZE] Maize in cities with 2 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE_SHORT">
@@ -131254,7 +131254,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
 			<Text>
-				+1 [ICON_PEACE] Faith and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines. +4 [ICON_PEACE] Faith, +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
+				+1 [ICON_PEACE] Faith and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines. +3 [ICON_PEACE] Faith, +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -131274,7 +131274,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD">
 			<Text>
-				Holy Sites provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR]
+				Holy Sites provide +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [ICON_CULTURE] Culture, and +1 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT">
@@ -131284,7 +131284,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CULT">
 			<Text>
-				+6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Holy City
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Holy City
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CULT_SHORT">
@@ -131294,7 +131294,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA">
 			<Text>
-				Starts a [ICON_GOLDEN_AGE] Golden Age
+				Starts a 6 turn [ICON_GOLDEN_AGE] Golden Age
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA_SHORT">
@@ -131319,7 +131319,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DARMA">
 			<Text>
-				+15 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the Grand Temple
+				+12 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the Grand Temple
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DARMA_SHORT">
@@ -131354,7 +131354,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ">
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Great Person tile improvements
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Great Person tile improvements
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ_SHORT">
@@ -131529,7 +131529,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_HAJJJJ">
 			<Text>
-				+7 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Palace
+				+5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Palace. +3 [ICON_PRODUCTION] Production from the Ironworks.
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH_HELP">
@@ -131730,7 +131730,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JEZZA">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_PEACE] Faith from Libraries. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [ICON_PEACE] Faith from Universities.
+				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_PEACE] Faith from Libraries. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +3 [ICON_PEACE] Faith from Universities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JEZZA_SHORT">
@@ -131740,7 +131740,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_APO">
 			<Text>
-				The Grand Temple Provides +5 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +5 [ICON_PEACE] Faith, +5[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +5 [ICON_RESEARCH] Science.
+				The Grand Temple Provides +5 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +3 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_APO_SHORT">
@@ -131770,7 +131770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA">
 			<Text>
-				+12 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple
+				+10 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA_SHORT">
@@ -131830,7 +131830,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE">
 			<Text>
-				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Colosseums. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Circuses. +3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Zoos. +4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +3 [ICON_HAPPINESS_1] Happiness from the Circus Maximus.
+				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Colosseums. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Circuses. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE_SHORT">
@@ -131920,7 +131920,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness from cities on rivers. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Water Mills.
+				+1 [ICON_HAPPINESS_1] Happiness from cities on rivers. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Water Mills. +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from Gardens.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PEACE_GARDENS">
@@ -131995,7 +131995,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Shrines. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [ICON_PEACE] Faith, and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_PEACE] Faith from Shrines. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [ICON_PEACE] Faith from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER_SHORT">
@@ -132035,7 +132035,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RITUAL_SACRIFICE">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food [ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold [ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Ivory, Furs and Truffles.
+				+1 [COLOR_GREENK][ICON_FOOD] Food [ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold [ENDCOLOR], and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_IVORY] Ivory, [ICON_RES_FURS] Furs and [ICON_RES_TRUFFLES] Truffles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RITUAL_SACRIFICE_SHORT">
@@ -132130,7 +132130,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_COCOA] Cocoa, [ICON_RES_OLIVE] Olives and [ICON_RES_CITRUS] Citrus.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_COCOA] Cocoa, [ICON_RES_COCONUT] Coconut, [ICON_RES_OLIVE] Olives and [ICON_RES_CITRUS] Citrus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD_SHORT">
@@ -132225,7 +132225,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
 			<Text>
-				+6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Holy Sites, Prophets are generated 30% faster
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Holy Sites, Prophets are generated 25% faster
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS_SHORT">
@@ -133761,7 +133761,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_PROMOTION_IGNORE_ZOC">
 			<Text>Ignores ZOC</Text>
 		</Row>
-		<!-------------------------------------------------->
 	<Row Tag="TXT_KEY_CIV_JFD_BOHEMIA_VACLAV_II_ADJECTIVE">
 			<Text>Bohemian</Text>
 		</Row>
@@ -133992,10 +133991,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_UNIT_JFD_TABOR_TEXT">
 			<Text>A Tabor is a kind of mobile fortification; a horse-drawn wagon composed of a mix of soldiers used to form an impenetrable square defense - practically invulnerable to cavalry charges. The Bohemian Hussites were famous for their use of tabors. In the 15th century, during the Hussite Wars, the Hussites first began using tabors in order to face numerically superior forces.</Text>
 		</Row>
-		<!--Promotions-->
-		<!--Dummies-->
-		<!--UNIQUE 2-->
-		<!--MOD-------------------------------------------------------------------------------------------------------------------------->
 		
 		<Row Tag="TXT_KEY_CIV_JFD_AFGHANISTAN_DURRANI_ADJECTIVE">
 			<Text>Afghan</Text>
@@ -134253,9 +134248,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_TRAIT_JFD_AFGHANISTAN_DURRANI">
 			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Luxury Resources.</Text>
 		</Row>
-<!--------------------------------------------------------------------------------------------------------------------------------------------------->
-
-<!------------------------------------------------------------------------------------------------------------------------------------------------------------------->
 		<!--HAWAII-->
 		<Row Tag="TXT_KEY_CIV_JFD_HAWAII_ADJECTIVE">
 			<Text>Hawaiian</Text>
@@ -134485,7 +134477,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Aloha 'Oe</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_HAWAII">
-			<Text>The [ICON_CAPITAL] Capital city begins with 3 [ICON_CITIZEN] Population and a Granary.</Text>
+			<Text>The [ICON_CAPITAL] Capital city begins with 3 [ICON_CITIZEN] Population and receives +2 [ICON_FOOD] Food.</Text>
 		</Row>
 		<!--JFD: Hawaii Culture-->
 		<!--HOUSE OF KINGS-->
@@ -134509,7 +134501,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_UNIT_JFD_KAIMILOA_TEXT">
 			<Text>HHMS Kaimiloa was the first and only ship of the Hawaiian Royal Navy. The ship was a 170-ton Explorer gunboat, made in Britain in 1871. King Kalakaua bought the ship for $20,000 and added the rigging. It sailed from Hawaii to Samoa and other Pacific islands in 1887 in an effort by Kalākaua to form a confederation of Polynesian states to counteract European imperialism. The instance nearly resulted in military conflict between Hawaii and the German Empire, who viewed Samoa as their possession in the Pacific. It was also used as a training ship. In the Hawaiian language, kaimiloa means "one who seeks afar".</Text>
 		</Row>
-<!---------------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
 <Row Tag="TXT_KEY_CIV_JFD_ICELAND_ARNARSON_ADJECTIVE">
 			<Text>Icelandic</Text>
 		</Row>
@@ -134657,11 +134649,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The Coming Storm</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_ICELAND_ARNARSON">
-			<Text>Cities get +5% Production for each other city building the same building; they get -5% Production for each other city building the same military unit. These values are determined at the start of production in the turn.</Text>
+			<Text>Cities get +5% Production for each other city building the same building; they get -5% Production for each other city building the same military unit. These values are determined at the start of production in the turn. Receive a free Skald when you research Guilds.</Text>
 		</Row>
 		<!--Alerts-->
 
-<!--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------->
         <Row Tag="TXT_KEY_CIV_JFD_GE_UNITED_KINGDOM_SHORT_DESC">
 			<Text>United Kingdom</Text>
 		</Row>
@@ -135398,8 +135389,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>BAVARIA (LUDWIG II)[NEWLINE][NEWLINE]UNIQUE TRAIT: SWAN KING[NEWLINE][ICON_CULTURE] Culture from World Wonders are added to the city during construction. Cities with a World Wonder receive a free [ICON_GREAT_WORK] Great Work of Music slot.[NEWLINE][NEWLINE]UNIQUE IMPROVEMENT: SCHLOSS[NEWLINE]A Schloss is a unique improvement available only to Bavaria. It may not be adjacent to another Schloss and can only be constructed on Hills. Whenever a Schloss is constructed, it yields [ICON_GREAT_PEOPLE] Great Musician points for the [ICON_CAPITAL] Capital equal to two times your current[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] output. It gains +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every adjacent Mountain tile. It cannot be removed.[NEWLINE][NEWLINE]UNIQUE UNIT: HARTSCHIER (LANCER/UHLAN)[NEWLINE]The Hartschier is the unique Uhlan replacement for Bavaria. This unit does not operate like the standard Uhlan. Instead, it is intended to be used defensively to protect your Schlosser and cities. When beginning its turn stationed on a Schloss or in a city, the Hartschier gains a 50% bonus to its [ICON_STRENGTH] Defense. This unit cannot upgrade. However, it does not obsolete and it gains additional [ICON_STRENGTH] Combat Strength with every new World Wonder that you construct (+2 each). This bonus applies to all existing Hartschier and is retroactive, regardless of when and where the Wonder was built. Use Hartschier to protect your territory from invasion so that you can focus on better affairs of state - like building Wonders!</Text>
 		</Row>
 		
-		
-		<!-------------------------------------------------->
+
 		<Row Tag="TXT_KEY_RESOURCE_OBSIDIAN">
 			<Text>Obsidian</Text>
 		</Row>
@@ -135419,7 +135409,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Ancestor Worship</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_ANCESTOR">
-			<Text>+2 [ICON_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Monuments. +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines.</Text>
+			<Text>+2 [ICON_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Monuments. +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Granaries.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STONED">
 			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith [ENDCOLOR] from Quarries. </Text>
@@ -135442,7 +135432,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		
 		<Row Tag="TXT_KEY_BELIEF_JUSTWAR">
-			<Text>+20% [ICON_STRENGTH] Combat Strength near enemy cities that follow this religion.</Text>
+			<Text>+15% [ICON_STRENGTH] Combat Strength near enemy cities that follow this religion.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JUSTWAR_SHORT">
 			<Text>Just War</Text>
@@ -135593,7 +135583,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[COLOR_POSITIVE_TEXT]'Imiloa[ENDCOLOR]</Text>
 		</Row>
         <Row Tag="TXT_KEY_BUILDING_HAWAII_HELP">
-			<Text>Spawns a Settler. May only be constructed once per city and only one may be constructed at a time. Costs significantly less production, may be constructed at 1 [ICON_CITIZEN] Population, and does not pause growth. Receives the +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] boost with Collective Rule.</Text>
+			<Text>Spawns a Settler. May only be constructed once per city and only one may be constructed at a time. Costs significantly less production, may be constructed at 1 [ICON_CITIZEN] Population, and does not pause growth. Receives a +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] boost with Collective Rule.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HILO">
 			<Text>The Ever Giving Island of Hilo.</Text>
@@ -135644,7 +135634,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Church</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_CHURCH">
-			<Text>Use 100 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Churches[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Churches[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
 			<Text>Stupas</Text>
@@ -135659,7 +135649,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Forges</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Forges</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SCHOLARS_SHORT">
 			<Text>Scholars in Residence</Text>
@@ -140786,6 +140776,18 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ENGLAND_HELP">
 			<Text>+1 [ICON_MOVES] Movement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_LUXURY_MANUFACTORY">
+			<Text>Water Sanctuary</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_LUXURY_MANUFACTORY_HELP">
+			<Text>+1 [ICON_FOOD] Food from river tiles.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TREASURE_FLEETS">
+			<Text>Industrial Park</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TREASURE_FLEETS_HELP">
+			<Text>+20% [ICON_PRODUCTION] Production.</Text>
 		</Row>
 	
 	

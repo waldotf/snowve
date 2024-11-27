@@ -1268,12 +1268,12 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
 ContextPtr:LoadNewContext("skirmutilities")
-ContextPtr:LoadNewContext("exploration")
 ContextPtr:LoadNewContext("aesthetics")
 ContextPtr:LoadNewContext("commerce")
 ContextPtr:LoadNewContext("mountain")
 ContextPtr:LoadNewContext("expansion")
 ContextPtr:LoadNewContext("exchange")
+ContextPtr:LoadNewContext("rationalism")
 ContextPtr:LoadNewContext("bavaria")
 ContextPtr:LoadNewContext("bohemia")
 ContextPtr:LoadNewContext("lithuania")
@@ -1303,5 +1303,6 @@ ContextPtr:LoadNewContext("argentina")
 ContextPtr:LoadNewContext("maori")
 ContextPtr:LoadNewContext("aksum")
 ContextPtr:LoadNewContext("england")
+ContextPtr:LoadNewContext("honor")
 
 

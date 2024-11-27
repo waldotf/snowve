@@ -2013,7 +2013,7 @@ end);
 -- Define a table with all available civilizations
 local civilizations = {
     "Afghanistan", "Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Ayyubids", "Aztecs", "Babylon", "Bavaria", "Belgium", "Blackfoot", "Boers", "Bohemia", "Bolivia", "Brazil", "Brunei", "Brunei", "Bulgaria", "Burma",
-	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Cuba", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
+	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
 	"Hawai'i", "Hittites", "Hungary", "Huns", "Iceland", "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy", "Japan", "Jerusalem", "Khmer", "Kongo", "Korea", "Lithuania", "Macedonia", "Madagascar", "Manchuria", "Maori", 
 	"Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
 	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus"

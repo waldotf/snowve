@@ -59,9 +59,9 @@ function RevealSides()
 					print(resourceID)
 					luxCount[resourceID] = luxCount[resourceID] + 1
 				end
-				if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
+				if (pPlot:GetX() <= math.floor(iMaxX /2) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
 					pPlot:SetRevealed(iTeam1, true)
-				elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
+				elseif (pPlot:GetX() >= math.ceil(iMaxX / 2) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
 					pPlot:SetRevealed(iTeam2, true)
 				end
 			end
