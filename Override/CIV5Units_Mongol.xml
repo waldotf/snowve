@@ -4690,7 +4690,7 @@
 			<Text>King Ezana's Stele[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_EZANA_EPIC_HELP">
-			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE] Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_ROCK_HEWN_HELP">
 			<Text>Can only be built on Hills or on Quarry resources. Provides extra [ICON_PRODUCTION] Production and [ICON_PEACE] Faith.</Text>
@@ -15650,6 +15650,15 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Replaces the Lighthouse. Cheaper to construct and provides an extra [ICON_PRODUCTION] Production, [ICON_FOOD] Food and [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_BUILDING_TEMPLE_BAAL">
+			<Text>Temple of Baal[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TEMPLE_BAAL_HELP">
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE] Must have built a Monument in all Cities. Units trained in this city gain Hannibal's Charge.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TEMPLE_BAAL_STRATEGY">
+			<Text>The Temple of Baal provides trained units with the Hannibal's Charge promotion, in addition to the normal effects of a National Epic. Must have built a Monument in all Cities.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BUILDING_COURTHOUSE"> 
 			<Text>
 				Courthouse
@@ -118075,12 +118084,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_CHARGE_DOWNHILL_HELP"> 
 			<Text>
-				If attacking from higher elevation into lower elevation, gains +20% Combat Strength and forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes 50% additional damage.
+				If attacking from higher elevation into lower elevation, gains +20% Combat Strength and forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes 50% additional damage. May cross Mountains, but cannot capture cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_CHARGE_HELP"> 
 			<Text>
-				Forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes extra damage.
+				Forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes extra damage. May cross Mountains, but cannot capture cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_PAYLOAD"> 

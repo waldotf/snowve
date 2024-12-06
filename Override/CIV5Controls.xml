@@ -5138,6 +5138,7 @@
 		<Column name="HeavyChargeDownhill" type="INTEGER" default="0" />
 		<Column name="GiveDomain" type="TEXT" default="0" reference="Domains(Type)" />
 		<Column name="PillageRangedAttack" type="boolean" default="0" />
+		<Column name="AllowsCrossMountains" type="boolean" default="0" />
 	</Table>
 	<UnitPromotions>
 		<Delete />
@@ -34355,7 +34356,7 @@
 			<HoveringUnit>false</HoveringUnit>
 			<FlatMovementCost>false</FlatMovementCost>
 			<CanMoveImpassable>false</CanMoveImpassable>
-			<NoCapture>false</NoCapture>
+			<NoCapture>true</NoCapture>
 			<OnlyDefensive>false</OnlyDefensive>
 			<NoDefensiveBonus>false</NoDefensiveBonus>
 			<NukeImmune>false</NukeImmune>
@@ -34449,6 +34450,7 @@
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>20</HeavyChargeDownhill>
+			<AllowsCrossMountains>true</AllowsCrossMountains>
 		</Row>
 		<Row>
 			<ID>237</ID>

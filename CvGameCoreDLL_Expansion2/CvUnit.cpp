@@ -337,6 +337,7 @@ CvUnit::CvUnit() :
 	, m_eConvertDomainUnit("CvUnit::m_eConvertDomainUnit", m_syncArchive)
 	, m_iLastGameTurnAtFullHealth(-1)
 	, m_bIsPillageRangedAttack(false)
+	, m_bIsAbleToCrossMountains(false)
 {
 	initPromotions();
 	OBJECT_ALLOCATED
@@ -1053,6 +1054,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bAirCombat = false;
 	m_bSetUpForRangedAttack = false;
 	m_bIsPillageRangedAttack = false;
+	m_bIsAbleToCrossMountains = false;
 	m_bEmbarked = false;
 	m_bAITurnProcessed = false;
 	m_bWaitingForMove = false;
@@ -2471,7 +2473,7 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 	if(enterPlot.isMountain())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-		if(!(kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsCombatUnit()) && !IsHoveringUnit() && !canMoveAllTerrain())
+		if(!(kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsCombatUnit()) && !IsAbleToCrossMountains() && !IsHoveringUnit() && !canMoveAllTerrain())
 		{
 			return false;
 		}
@@ -11694,6 +11696,20 @@ void CvUnit::SetIsPillageRangedAttack(bool bValue)
 }
 
 //	--------------------------------------------------------------------------------
+bool CvUnit::IsAbleToCrossMountains() const
+{
+	VALIDATE_OBJECT
+	return m_bIsAbleToCrossMountains;
+}
+
+void CvUnit::SetIsAbleToCrossMountains(bool bValue)
+{
+	VALIDATE_OBJECT
+	m_bIsAbleToCrossMountains = bValue;
+}
+
+
+//	--------------------------------------------------------------------------------
 int CvUnit::getRangedSupportFireCount() const
 {
 	VALIDATE_OBJECT
@@ -20019,7 +20035,14 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeUpgradeDiscount(thisPromotion.GetUpgradeDiscount() * iChange);
 		changeExperiencePercent(thisPromotion.GetExperiencePercent() * iChange);
 		changeCargoSpace(thisPromotion.GetCargoChange() * iChange);
-		SetIsPillageRangedAttack(thisPromotion.IsPillageRangedAttack());
+		if(thisPromotion.IsPillageRangedAttack())
+		{
+			SetIsPillageRangedAttack(thisPromotion.IsPillageRangedAttack());
+		}
+		if(thisPromotion.IsAbleToCrossMountains())
+		{
+			SetIsAbleToCrossMountains(thisPromotion.IsAbleToCrossMountains());
+		}
 
 		for(iI = 0; iI < GC.getNumTerrainInfos(); iI++)
 		{
@@ -23860,6 +23883,8 @@ bool CvUnit::IsHigherTechThan(UnitTypes otherUnit) const
 
 	return iMyTechCost > iOtherTechCost;
 }
+
+
 
 //	--------------------------------------------------------------------------------
 bool CvUnit::IsLargerCivThan(const CvUnit* pOtherUnit) const
