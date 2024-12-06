@@ -134529,7 +134529,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith per city with an adjacent unimproved Forest. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent unimproved Forest tiles.
+				+1 [ICON_PEACE] Faith per city with an adjacent Forest upon the discovery of Philosophy. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent Forest tiles. This bonus doubles at the discovery of Theology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT"> 

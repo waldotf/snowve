@@ -9163,7 +9163,7 @@ int CvCity::GetFaithPerTurnFromTraits() const
 	
 	if(GET_PLAYER(m_eOwner).GetPlayerTraits()->IsFaithFromUnimprovedForest())
 	{
-		// See how many tiles adjacent to city are unimproved forest
+		// See how many tiles adjacent to city are forest
 		int iAdjacentForests = 0;
 
 		for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; ++iDirectionLoop)
@@ -9171,7 +9171,7 @@ int CvCity::GetFaithPerTurnFromTraits() const
 			CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iDirectionLoop));
 			if(pAdjacentPlot != NULL)
 			{
-				if(pAdjacentPlot->getFeatureType() == FEATURE_FOREST && pAdjacentPlot->getImprovementType() == NO_IMPROVEMENT)
+				if(pAdjacentPlot->getFeatureType() == FEATURE_FOREST)
 				{
 					iAdjacentForests++;
 				}
@@ -9189,6 +9189,15 @@ int CvCity::GetFaithPerTurnFromTraits() const
 		}
 	}
 
+	if(!GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)16)) //philosophy is tech 16
+	{
+		iRtnValue == 0;
+	}
+
+	if(GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)21)) //theology is tech 21
+	{
+		iRtnValue = iRtnValue * 2;
+	}
 	return iRtnValue;
 }
 
