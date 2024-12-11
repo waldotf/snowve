@@ -95595,7 +95595,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<TrainedFreePromotion>PROMOTION_HEAVY_CHARGE_DOWNHILL</TrainedFreePromotion>
 		</Row>
 	</Buildings>
 
@@ -274837,6 +274836,10 @@ Fruitstrike
 			<UnitType>UNIT_ARCHAEOLOGIST</UnitType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 		</Row>
+		<Row>
+			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+		</Row>
 	</Unit_BuildingClassRequireds>
 
 	<Table name="Unit_Buildings">
@@ -276277,10 +276280,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_BYZANTINE_CATAPHRACT</UnitType>
-			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
 			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
 		</Row>
 		<Row>
@@ -280020,11 +280019,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
-			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
-			<PromotionType>PROMOTION_FEARED_ELEPHANT</PromotionType>
+			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
@@ -281601,6 +281596,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WWI_TANK</UnitType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<Row>
+			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -294019,21 +294019,21 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_CARTHAGINIAN_FOREST_ELEPHANT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARTHAGINIAN_FOREST_ELEPHANT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_CARTHAGINIAN_FOREST_ELEPHANT</Help>
-			<Combat>14</Combat>
+			<Combat>60</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>75</Cost>
-			<FaithCost>200</FaithCost>
+			<Cost>525</Cost>
+			<FaithCost>780</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>3</Moves>
+			<Moves>4</Moves>
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_HORSEMAN</Class>
-			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass>
+			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
 			<Food>false</Food>
 			<NoBadGoodies>false</NoBadGoodies>
 			<RivalTerritory>false</RivalTerritory>
@@ -294047,14 +294047,12 @@ Fruitstrike
 			<FreePolicies>0</FreePolicies>
 			<OneShotTourism>0</OneShotTourism>
 			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
 			<PrereqResources>false</PrereqResources>
-			<Mechanized>false</Mechanized>
+			<Mechanized>true</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
-			<ObsoleteTech>TECH_CHIVALRY</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_KNIGHT</GoodyHutUpgradeUnitClass>
+			<PrereqTech>TECH_COMBUSTION</PrereqTech>
 			<HurryCostModifier>20</HurryCostModifier>
 			<AdvancedStartCost>20</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>

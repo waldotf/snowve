@@ -134939,7 +134939,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE"> 
 			<Text>
-				All coastal Cities get a free Harbor. Civilian units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
+				All coastal Cities get a free Harbor.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT"> 
@@ -136479,7 +136479,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_FOREST_ELEPHANT_STRATEGY"> 
 			<Text>
-				The African Forest Elephant is a Carthaginian unique unit, replacing the Horseman. The Carthaginian Elephants are slower but more powerful than the Horseman. They can move after attacking. They also strike fear into nearby enemy units, giving them all a negative combat modifier. Success in combat with an Elephant has an increased chance of generating Great Generals.
+				The African Forest Elephant is a secondary Landship, which crosses mountains and deals more damage when attacking from higher elevations. However, it cannot capture cities, and may only be constructed in a city with the Temple of Baal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_QUINQUEREME"> 
@@ -137143,7 +137143,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARTHAGINIAN_FOREST_ELEPHANT"> 
 			<Text>
-				Powerful early game Mounted Unit. Only the Carthaginians may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Horseman which it replaces and strikes fear into nearby enemy units. Deals more damage if it attacks from a higher position and helps produce Great Generals more quickly.
+				Unique unit, available only to Carthage. Unlike the Horseman that it replaces, it is a Landship which deals more damage when attacking from higher elevation and can cross mountains, but cannot capture cities. It can only be built in a city with the Temple of Baal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARTHAGINIAN_QUINQUEREME"> 
