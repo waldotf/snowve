@@ -295750,7 +295750,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
-			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech>
+			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_MACHINE_GUN</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -305997,8 +305997,8 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_HEAVY_ARTILLERY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
-			<Combat>33</Combat>
-			<RangedCombat>44</RangedCombat>
+			<Combat>30</Combat>
+			<RangedCombat>40</RangedCombat>
 			<Cost>500</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
