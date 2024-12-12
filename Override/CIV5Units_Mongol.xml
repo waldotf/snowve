@@ -98619,6 +98619,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Default hotkey Alt-S. This order will consume the Great Admiral and heal all of your naval units and embarked units in this tile and all adjacent tiles.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_MISSION_GENERAL_HEAL"> 
+			<Text>
+				General Heal
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MISSION_GENERAL_HEAL_HELP"> 
+			<Text>
+				Default hotkey Alt-S. This order will consume the Great General and heal all of your units in this tile and all adjacent tiles.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_ROUTE_TO"> 
 			<Text>
 				Route To
@@ -134829,7 +134839,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON"> 
 			<Text>
-				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food. Receive a free Hetairoi at Horseback Riding.
+				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food. Receive a free Great General at Horseback Riding. Great Generals may be expended to heal units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON_SHORT"> 

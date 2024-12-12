@@ -119578,11 +119578,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
 			<UnitType>UNIT_NGAO</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MACEDON</CivilizationType>
 			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 			<UnitType>UNIT_HETAIROI</UnitType>
-		</Row>
+		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_MACEDON</CivilizationType>
 			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>

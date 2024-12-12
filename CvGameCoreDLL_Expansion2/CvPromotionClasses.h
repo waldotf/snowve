@@ -180,6 +180,7 @@ public:
 	bool IsSapper() const;
 	bool IsPillageRangedAttack() const;
 	bool IsAbleToCrossMountains() const;
+	bool IsGeneralHeal() const;
 
 	// CMP
 	int GetConvertDomainUnit() const;
@@ -382,6 +383,7 @@ protected:
 	bool m_bSapper;
 	bool m_bIsPillageRangedAttack;
 	bool m_bIsAbleToCrossMountains;
+	bool m_bIsGeneralHeal;
 
 	int m_iGiveDomain;
 	int m_iConvertDomainUnit;

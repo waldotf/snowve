@@ -82,6 +82,7 @@ MissionTypes s_eMISSION_SELL_EXOTIC_GOODS = NO_MISSION;
 MissionTypes s_eMISSION_GIVE_POLICIES = NO_MISSION;
 MissionTypes s_eMISSION_ONE_SHOT_TOURISM = NO_MISSION;
 MissionTypes s_eMISSION_CHANGE_ADMIRAL_PORT = NO_MISSION;
+MissionTypes s_eMISSION_GENERAL_HEAL = NO_MISSION;
 unsigned int s_uiNUM_MISSION_TYPES = 0;
 
 void CvTypes::AcquireTypes(Database::Connection& db)
@@ -222,6 +223,7 @@ void CvTypes::AcquireTypes(Database::Connection& db)
 		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_GIVE_POLICIES"), &s_eMISSION_GIVE_POLICIES));
 		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_ONE_SHOT_TOURISM"), &s_eMISSION_ONE_SHOT_TOURISM));
 		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_CHANGE_ADMIRAL_PORT"), &s_eMISSION_CHANGE_ADMIRAL_PORT));
+		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_GENERAL_HEAL"), &s_eMISSION_GENERAL_HEAL));
 
 		Database::Results kResults;
 		if(db.Execute(kResults, "SELECT Type, ID from Missions"))
@@ -421,6 +423,10 @@ const MissionTypes CvTypes::getMISSION_TRADE()
 const MissionTypes CvTypes::getMISSION_REPAIR_FLEET()
 {
 	return s_eMISSION_REPAIR_FLEET;
+}
+const MissionTypes CvTypes::getMISSION_GENERAL_HEAL()
+{
+	return s_eMISSION_GENERAL_HEAL;
 }
 const MissionTypes CvTypes::getMISSION_BUY_CITY_STATE()
 {

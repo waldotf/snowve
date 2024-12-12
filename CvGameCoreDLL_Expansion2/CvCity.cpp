@@ -9191,7 +9191,7 @@ int CvCity::GetFaithPerTurnFromTraits() const
 
 	if(!GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)16)) //philosophy is tech 16
 	{
-		iRtnValue == 0;
+		iRtnValue = 0;
 	}
 
 	if(GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)21)) //theology is tech 21

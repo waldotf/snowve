@@ -375,6 +375,11 @@ public:
 	bool canRepairFleet(const CvPlot *pPlot, bool bTestVisible = false) const;
 	bool repairFleet();
 
+	bool IsGeneralHeal() const;
+	void SetIsGeneralHeal(bool bIsAble);
+	bool canGeneralHeal(const CvPlot *pPlot, bool bTestVisible = false) const;
+	bool generalHeal();
+
 	bool CanBuildSpaceship(const CvPlot* pPlot, bool bTestVisible) const;
 	bool DoBuildSpaceship();
 
@@ -1616,6 +1621,7 @@ protected:
 	int m_iLastGameTurnAtFullHealth;
 	bool m_bIsPillageRangedAttack;
 	bool m_bIsAbleToCrossMountains;
+	bool m_bIsGeneralHeal;
 		
 	CvString m_strName;
 	GreatWorkType m_eGreatWork;

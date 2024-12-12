@@ -338,6 +338,7 @@ CvUnit::CvUnit() :
 	, m_iLastGameTurnAtFullHealth(-1)
 	, m_bIsPillageRangedAttack(false)
 	, m_bIsAbleToCrossMountains(false)
+	, m_bIsGeneralHeal(false)
 {
 	initPromotions();
 	OBJECT_ALLOCATED
@@ -1056,6 +1057,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bIsPillageRangedAttack = false;
 	m_bIsAbleToCrossMountains = false;
 	m_bEmbarked = false;
+	m_bIsGeneralHeal = false;
 	m_bAITurnProcessed = false;
 	m_bWaitingForMove = false;
 	m_eTacticalMove = NO_TACTICAL_MOVE;
@@ -9240,6 +9242,96 @@ bool CvUnit::repairFleet()
 			{	
 				CvUnit *pUnit = pAdjacentPlot->getUnitByIndex(iUnitLoop);
 				if (pUnit->getOwner() == getOwner() && (pUnit->isEmbarked() || pUnit->getDomainType() == DOMAIN_SEA))
+				{
+					pUnit->changeDamage(-pUnit->getDamage());
+				}
+			}
+		}
+	}
+
+	if(pPlot->isActiveVisible(false))
+	{
+#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
+		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
+		gDLL->GameplayUnitActivate(pDllUnit.get());
+#endif
+	}
+
+	if(IsGreatPerson())
+	{
+		CvPlayer& kPlayer = GET_PLAYER(getOwner());
+#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
+		if (!IsIgnoreExpended())
+#endif
+		kPlayer.DoGreatPersonExpended(getUnitType());
+	}
+
+	kill(true);
+
+	return true;
+}
+
+bool CvUnit::IsGeneralHeal() const
+{
+	return m_bIsGeneralHeal;
+}
+
+void CvUnit::SetIsGeneralHeal(bool bIsAble)
+{
+	m_bIsGeneralHeal = bIsAble;
+}
+bool CvUnit::canGeneralHeal(const CvPlot* /*pPlot*/, bool /*bTestVisible*/) const
+{
+	VALIDATE_OBJECT
+		if(isDelayedDeath())
+		{
+			return false;
+		}
+
+		if (!IsGeneralHeal())
+		{
+			return false;
+		}
+
+		return true;
+}
+
+//	--------------------------------------------------------------------------------
+bool CvUnit::generalHeal()
+{
+	VALIDATE_OBJECT
+
+	CvPlot* pPlot = plot();
+
+	if(!canGeneralHeal(pPlot))
+		return false;
+
+	// Do the repairing - first this hex
+#ifdef AUI_WARNING_FIXES
+	uint iUnitLoop;
+#else
+	int iUnitLoop;
+#endif
+	for (iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
+	{
+		CvUnit *pUnit = pPlot->getUnitByIndex(iUnitLoop);
+		if (pUnit->getOwner() == getOwner())
+		{
+			pUnit->changeDamage(-pUnit->getDamage());
+		}
+	}
+
+	// And then all adjacent
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot *pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
+
+		if(pAdjacentPlot != NULL)
+		{
+			for (iUnitLoop = 0; iUnitLoop < pAdjacentPlot->getNumUnits(); iUnitLoop++)
+			{	
+				CvUnit *pUnit = pAdjacentPlot->getUnitByIndex(iUnitLoop);
+				if (pUnit->getOwner() == getOwner())
 				{
 					pUnit->changeDamage(-pUnit->getDamage());
 				}
@@ -20042,6 +20134,10 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		if(thisPromotion.IsAbleToCrossMountains())
 		{
 			SetIsAbleToCrossMountains(thisPromotion.IsAbleToCrossMountains());
+		}
+		if(thisPromotion.IsGeneralHeal())
+		{
+			SetIsGeneralHeal(thisPromotion.IsGeneralHeal());
 		}
 
 		for(iI = 0; iI < GC.getNumTerrainInfos(); iI++)
