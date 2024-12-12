@@ -337,6 +337,8 @@ public:
 	void ChangeGoldSpentBuys(int iChange);
 	int GetGoldSpentUpgrades() const;
 	void ChangeGoldSpentUpgrades(int iChange);
+	int GetFoodFromKingsdays() const;
+	void ChangeFoodFromKingsdays(int iChange);
 	bool GetMayaBoostScientist() const;
 	void SetMayaBoostScientist(bool bValue);
 	bool GetMayaBoostEngineers() const;
@@ -1930,6 +1932,7 @@ protected:
 	int m_iTurnsStagnated;
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;
+	int m_iFoodFromKingsdays;
 	int m_bMayaBoostScientist;
 	int m_bMayaBoostEngineers;
 	int m_bMayaBoostMerchants;

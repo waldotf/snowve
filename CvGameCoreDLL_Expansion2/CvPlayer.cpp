@@ -193,6 +193,7 @@ CvPlayer::CvPlayer() :
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
+	, m_iFoodFromKingsdays(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -922,6 +923,7 @@ void CvPlayer::uninit()
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
+	m_iFoodFromKingsdays = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -10118,6 +10120,16 @@ int CvPlayer::GetGoldSpentUpgrades() const
 void CvPlayer::ChangeGoldSpentUpgrades(int iChange)
 {
 	m_iGoldSpentUpgrades += iChange;
+}
+
+int CvPlayer::GetFoodFromKingsdays() const
+{
+	return m_iFoodFromKingsdays;
+}
+
+void CvPlayer::ChangeFoodFromKingsdays(int iChange)
+{
+	m_iFoodFromKingsdays += iChange;
 }
 
 bool CvPlayer::GetMayaBoostScientist() const
@@ -25184,6 +25196,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iTurnsStagnated;
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
+		kStream >> m_iFoodFromKingsdays;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25841,6 +25854,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iTurnsStagnated;
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
+	kStream << m_iFoodFromKingsdays;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28551,6 +28565,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTBUYS"), iGameTurn, GetGoldSpentBuys());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetFoodFromKingsdays());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)

@@ -243907,6 +243907,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_GOLDSPENTUPGRADES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_FOODFROMKDS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_FOODFROMKDS</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

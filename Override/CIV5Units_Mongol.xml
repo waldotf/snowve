@@ -120157,6 +120157,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Gold [ICON_GOLD] Spent on Upgrades
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODFROMKDS"> 
+			<Text>
+				Food [ICON_FOOD] From Kingsdays
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data
