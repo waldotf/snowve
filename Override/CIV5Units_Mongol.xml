@@ -10,7 +10,403 @@
 	
 	
 	<Language_en_US>
+	
 		
+		
+		<Row Tag="TXT_KEY_LEKMOD_VERSION">
+			<Text>Lekmod v33.1 Beta</Text>
+		</Row>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_NO_MP_POLICY_SAVING"> 
+			<Text>
+				No Turn Timer Policy Saving
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_NO_MP_POLICY_SAVING_HELP"> 
+			<Text>
+				If enabled, players may only use the turn timer for at most 1 turn to hold off on choosing a social policy. If a player does not select a social policy after this turn, the culture stored will be spent on a random available social policy inside an unlocked policy tree. If the player does not have an available policy inside an unlocked policy tree, a random policy tree will be opened from the list of available ones.
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_OPTIONS"> 
+			<Text>
+				[COLOR_YELLOW]AI Options[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_OPTIONS_HELP"> 
+			<Text>
+				[COLOR_YELLOW]AI Options[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_ADDITIONAL"> 
+			<Text>
+				[COLOR_YELLOW]Additional Options[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_ADDITIONAL_HELP"> 
+			<Text>
+				[COLOR_YELLOW]Additional Options[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEMOGRAPHICS"> 
+			<Text>
+				Disable AI in Demographics
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEMOGRAPHICS_HELP"> 
+			<Text>
+				If enabled, AI players will no longer show up in the demographics panel
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_DISABLE_DEFENSIVE_PACT_INFO_ERA"> 
+			<Text>
+				Disable Non-Aggression Pacts Info Era
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_DISABLE_DEFENSIVE_PACT_INFO_ERA_HELP"> 
+			<Text>
+				If enabled, players may no longer send non-aggression pacts if a team has entered the information era
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_LIBERATION"> 
+			<Text>
+				AI Cannot be Liberated
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_LIBERATION_HELP"> 
+			<Text>
+				If enabled, cities originally belonging to AI players may not be liberated. This does not include [ICON_CITY_STATE] City-States
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEALS"> 
+			<Text>
+				AI Cannot have deals with Humans
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEALS_HELP"> 
+			<Text>
+				If enabled, AI cannot have active trade routes with players and may not have any deals with human players apart from declaring war or making peace. If a human becomes an AI during the game, any active deal and/or trade-route with that player will be cancelled
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_NO_STRAT_TRADING_WITHOUT_TECH"> 
+			<Text>
+				Disable Unrevealed Strategic Resource Trading
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_NO_STRAT_TRADING_WITHOUT_TECH_HELP"> 
+			<Text>
+				If enabled, players may not longer trade strategic resources if one of the traders does not have the required technology for said strategic resource
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_CULTURE"> 
+			<Text>
+				AI Cannot Accumulate Culture
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_CULTURE_HELP"> 
+			<Text>
+				If enabled, AI can no longer accumulate [ICON_CULTURE] Culture if their next policy cost exceeds a 1000 [ICON_CULTURE] Culture
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_COUP"> 
+			<Text>
+				AI Cannot Coup City-States
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_COUP_HELP"> 
+			<Text>
+				If enabled, AI will be prohibited from performing a coup on [ICON_CITY_STATE] City-States
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_FOUNDING"> 
+			<Text>
+				AI Cannot Found a Religion
+			</Text>
+		</Replace>
+			<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_FOUNDING_HELP"> 
+			<Text>
+				If enabled, AI will be prohibited from founding/enhancing or reforming a [ICON_RELIGION] Religion and spawning [ICON_PROPHET] Great Prophets.
+			</Text>
+		</Replace>
+		
+		<!-- new graph data -->
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
+			<Text>
+				Faith [ICON_PEACE] Per Turn
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
+			<Text>
+				Total Faith [ICON_PEACE]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
+			<Text>
+				Number of Born Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
+			<Text>
+				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
+			<Text>
+				Total Number of Scientists [ICON_GREAT_SCIENTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
+			<Text>
+				Number of Born Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
+			<Text>
+				Number of Bought Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
+			<Text>
+				Total Number of Engineers [ICON_GREAT_ENGINEER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
+			<Text>
+				Number of Born Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
+			<Text>
+				Number of Bought Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
+			<Text>
+				Total Number of Merchants [ICON_GREAT_MERCHANT]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
+			<Text>
+				Number of Born Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
+			<Text>
+				Number of Bought Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
+			<Text>
+				Total Number of Writers [ICON_GREAT_WRITER]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
+			<Text>
+				Number of Born Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
+			<Text>
+				Number of Bought Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
+			<Text>
+				Total Number of Artists [ICON_GREAT_ARTIST]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
+			<Text>
+				Number of Born Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
+			<Text>
+				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
+			<Text>
+				Total Number of Musicians [ICON_GREAT_MUSICIAN]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
+			<Text>
+				Number of Born Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
+			<Text>
+				Number of Bought Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
+			<Text>
+				Total Number of Generals [ICON_GREAT_GENERAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
+			<Text>
+				Number of Born Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
+			<Text>
+				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
+			<Text>
+				Total Number of Admirals [ICON_GREAT_ADMIRAL]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
+			<Text>
+				Number of Bought Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
+			<Text>
+				Total Number of Prophets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
+			<Text>
+				Number of Trained Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
+			<Text>
+				Number of Lost Units
+			</Text>
+		</Replace>	
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
+			<Text>
+				Number of Killed Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
+			<Text>
+				Number of Built Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
+			<Text>
+				Damage Dealt to Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
+			<Text>
+				Damage Dealt to Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
+			<Text>
+				Damage Taken By Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
+			<Text>
+				Damage Taken By Cities
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
+			<Text>
+				Number of Chops
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
+			<Text>
+				Lost Hammers From Lost Wonders
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
+			<Text>
+				Number of Times Opened Demographics
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
+			<Text>
+				Number of Revealed Tiles
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
+			<Text>
+				Turns of Cities Stagnated
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
+			<Text>
+				Damage Healed
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS"> 
+			<Text>
+				Gold [ICON_GOLD] Spent on Buys
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
+			<Text>
+				Gold [ICON_GOLD] Spent on Upgrades
+			</Text>
+		</Replace>
+		
+		<!-- New ruins -->
+		<Row Tag="TXT_KEY_LEKMOD_GOODY_INFLUENCE">
+			<Text>Your scouts retrieve long-lost cultural treasures belonging to a nearby City-State. Grateful for their return, your [ICON_INFLUENCE] Influence with [COLOR_POSITIVE_TEXT]{1_CityStateName}[ENDCOLOR] increases by [COLOR_YELLOW]{2_Influence}[ENDCOLOR]!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CHOOSE_GOODY_INFLUENCE">
+			<Text>Return cultural treasures to a nearby City-State.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_LEKMOD_GOODY_EXP_MOVE">
+			<Text>Exploring the ruins reveals ancient scriptures which provide your Unit new combat training and the promotion "{1_PromoteString}".</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CHOOSE_GOODY_EXP_MOVE">
+			<Text>Study with the lost tribe to train your unit.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_LEKMOD_GOODY_IMPROVEMENT">
+			<Text>Your scouts retrieve specialized tools from the ruins, perfectly suited for refining local resources!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CHOOSE_GOODY_IMPROVEMENT">
+			<Text>Study ancient tools found in the ruin to improve nearby resources.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_LEKMOD_GOODY_TILE">
+			<Text>Among the ruins, you find relics marking ancient borders, inspiring your people to expand your city’s influence further!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CHOOSE_GOODY_TILE">
+			<Text>Study relics to expand your borders.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_LEKMOD_GOODY_FAITH">
+			<Text>You have found an ancient oracle. The priestess has blessed you with a divine revelation. You have received {1_Num} [ICON_PEACE] Faith.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CHOOSE_GOODY_FAITH">
+			<Text>Study the lost tribe's religion.</Text>
+		</Row>
+	
+		<Row Tag="TXT_KEY_LEKMOD_GOODY_FOOD">
+			<Text>You discover a hidden oasis among the ruins, teeming with edible plants. {1_Num} [ICON_FOOD] Food is added to your nearest city!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CHOOSE_GOODY_FOOD">
+			<Text>Bring back edible plants to your nearest city for free [ICON_FOOD] Food.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GOLDMOD_YIELD_PER_MINOR_TRADE_ROUTE"> 
+			<Text>
+				[NEWLINE][ICON_BULLET]Modifier from [ICON_SWAP] Trade Routes send to City-States: {1_Num}%
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_INTERCEPTION_NAVAL_1">
 			<Text>Naval Interception I</Text>
 		</Row>
@@ -54,22 +450,22 @@
 			<Text>Unit spends 2 additional [ICON_MOVEMENT] Moves attacking a City (total 3).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING">
-			<Text>[COLOR_CYAN]No Scientist Saving[ENDCOLOR]</Text>
+			<Text>No Scientist Saving</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If enabled, the amount of science a scientist can bulb will start to decrease every turn after the first turn it spawns until the amount reaches 0.</Text>
+			<Text>If enabled, the amount of science a scientist can bulb will start to decrease every turn after the first turn it spawns until the amount reaches 0.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_TECH_SAVING">
-			<Text>[COLOR_CYAN]Disable Tech Saving[ENDCOLOR]</Text>
+			<Text>Disable Tech Saving</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_TECH_SAVING_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If enabled, the game will automatically spend any free technology a player may have at the end of their turn.</Text>
+			<Text>If enabled, the game will automatically spend any free technology a player may have at the end of their turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_AI_TECH_DISCOUNT">
-			<Text>[COLOR_CYAN]No AI Tech Discount[ENDCOLOR]</Text>
+			<Text>No AI Tech Discount</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_AI_TECH_DISCOUNT_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]If Known Tech Discount is enabled, AI will no longer reduce the research cost of technologies they have researched for other players.</Text>
+			<Text>If Known Tech Discount is enabled, AI will no longer reduce the research cost of technologies they have researched for other players.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS">
 			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]</Text>
@@ -123,14 +519,21 @@
 			<Text>Instead of stealing a Technology from a successful City capture, you now instead gain a certain amount of [ICON_RESEARCH] Science towards the tech you normally would steal.[NEWLINE]This amount is based on the Era the Technology is in and is calculated using the base cost (includes game speed, but not other modifiers such as Known Tech Discounts).[NEWLINE]If the amount of [ICON_RESEARCH] Science added exceeds the base cost of the Technology, you simply gain the Technology like normal instead of [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]% amount of the Technology stolen for each era given in [ICON_RESEARCH] Science are (100% simply steals the entire tech like normal):[NEWLINE][COLOR_POSITIVE_TEXT]Ancient[ENDCOLOR] - [COLOR_POSITIVE_TEXT]Industrial[ENDCOLOR] era: 100%[NEWLINE][COLOR_POSITIVE_TEXT]Modern[ENDCOLOR] era: 90%[NEWLINE][COLOR_POSITIVE_TEXT]Atomic[ENDCOLOR] era: 60%[NEWLINE][COLOR_POSITIVE_TEXT]Information[ENDCOLOR] era: 30%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX">
-			<Text>[COLOR_CYAN]Turn Start Combat Limits[ENDCOLOR]</Text>
+			<Text>Turn Start Combat Limits</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE]Players are only allowed to perform one unit action during the start of a new turn.</Text>
+			<Text>Players are only allowed to perform one unit action during the start of a new turn.</Text>
 		</Row>
 		
-		<Row Tag="TXT_KEY_RESET_TURN_TIMER">
-			<Text>Reset the Turn Timer</Text>
+		<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
+			<Text>
+				Reset/Pause Turn Timer
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPEN_VICTORY_SCREEN"> 
+			<Text>
+				Open Victory Screen
+			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN">
 			<Text>Open Streamer Panel</Text>
@@ -185,7 +588,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER_HELP"> 
 			<Text>
-				AI players cannot build world projects or wonders.
+				AI players cannot build or finish world projects or wonders.
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD">
@@ -281,7 +684,7 @@
 	
 	
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
-			<Text>No Penalty for Expansion</Text>
+			<Text>No AI Penalty for Expansion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER_HELP">
 			<Text>AI will no longer give a diplomatic penalty for the player settling too many cities</Text>
@@ -1143,9 +1546,6 @@
 	
 	<Row Tag="TXT_KEY_CITY_NAME_VYADHAPURA">
 	<Text>Vyadhapura</Text>
-	</Row>
-	<Row Tag="TXT_KEY_GOLDMOD_YIELD_PER_MINOR_TRADE_ROUTE">
-	<Text>[ICON_GOLD] Gold from Trade-Routes to City-States</Text>
 	</Row>
 	
 	
@@ -5262,7 +5662,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v32.2[ENDCOLOR]   </Text>
+			<Text>[COLOR_POSITIVE_TEXT]Lekmod v33.1[ENDCOLOR] [COLOR_YELLOW]Beta[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -8022,7 +8422,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Oppidum of Bibracte</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_VERCINGETORIX">
-			<Text>Receive a permanent Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
+			<Text>Receive a Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_VERCINGETORIX_FIRSTGREETING_1">
@@ -8276,7 +8676,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Skillful Traders</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
-			<Text>Upon the discovery of Sailing, receive a free Square Sail Ship. After the Discovery of Optics, newly found Cities start with +1 [ICON_CITIZEN] Population, +1 [ICON_HAPPINESS_1] Happiness, and award 40 [ICON_GOLD] Gold.</Text>
+			<Text>Upon the discovery of [ICON_TECH_SAILING] Sailing, receive a free Square Sail Ship. After the Discovery of [ICON_TECH_OPTICS] Optics, newly found cities start with +1 [ICON_CITIZEN] Population and award 50 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_HIRAM_FIRSTGREETING_1">
@@ -12708,7 +13108,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32.2[ENDCOLOR]   
+				[COLOR_POSITIVE_TEXT]Lekmod v33.1[ENDCOLOR] [COLOR_YELLOW]Beta[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -18299,7 +18699,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROVA_HELP"> 
 			<Text>
-			Replaces Walls. Provides additional [ICON_HAPPINESS_1] Hapiness and [ICON_PEACE] Faith.	
+				Replaces the [ICON_BUILDING_WALLS] Walls. Unique to Madagascar. Provides an additional +2 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith. May also be bought with [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_DESC"> 
@@ -36622,6 +37022,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CITY_OF"> 
 			<Text>
 				The {1_CivAdjective:textkey} City of {2_CityName}
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MINOR_CITY_OF"> 
+			<Text>
+				The City of {1_CityName}
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_OTHER_FOLLOWERS"> 
@@ -67294,7 +67699,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32.2[ENDCOLOR]   
+				[COLOR_POSITIVE_TEXT]Lekmod v33.1[ENDCOLOR] [COLOR_YELLOW]Beta[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101944,7 +102349,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v32.2[ENDCOLOR]   
+				[COLOR_POSITIVE_TEXT]Lekmod v33.1[ENDCOLOR] [COLOR_YELLOW]Beta[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -108532,6 +108937,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				{1_SpyName} killed!
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_NOTIFICATION_SPY_WAS_SPOTTED"> 
+			<Text>
+				Your spy {1_SpyRank} {2_SpyName} was spotted by {TXT_KEY_GRAMMAR_A_AN &lt;&lt; {3_CivAdj}} counterspy while your spy was trying to steal a technology in {4_CityName}!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SPY_WAS_SPOTTED_S"> 
+			<Text>
+				{1_SpyName} spotted!
+			</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_NOTIFICATION_SPY_YOU_STAGE_COUP_FAILURE"> 
 			<Text>
 				{1_SpyRank} {2_SpyName} attempted a coup in {3_CityName} but failed to overthrow the {4_CivShortDesc} supporters that were leading the city. {1_SpyRank} {2_SpyName} died in the attempt.
@@ -112849,7 +113264,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Bombers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Fighters[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Nuclear Missiles[ENDCOLOR]. +25% City [ICON_STRENGTH] Strength. All [COLOR_POSITIVE_TEXT]Fighter[ENDCOLOR] units receive the [ICON_PROMOTION_DOGFIGHTING_1] Dog Fighting I promotion (+33% [ICON_STRENGTH] Combat Bonus when performing an [COLOR_POSITIVE_TEXT]Air Sweep[ENDCOLOR])
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Bombers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Fighters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Helicopters[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Nuclear Missiles[ENDCOLOR]. +25% City [ICON_STRENGTH] Strength. All [COLOR_POSITIVE_TEXT]Fighter[ENDCOLOR] units receive the [ICON_PROMOTION_DOGFIGHTING_1] Dog Fighting I promotion (+33% [ICON_STRENGTH] Combat Bonus when performing an [COLOR_POSITIVE_TEXT]Air Sweep[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -112994,7 +113409,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [ICON_WONDER_LOUVRE] Louvre.[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_UNIT_GREAT_ADMIRAL] Great Admiral to appear. [ICON_UNIT_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [ICON_WONDER_LOUVRE] Louvre.[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_GREAT_ADMIRAL] Great Admiral to appear. [ICON_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -113514,7 +113929,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units have a +10% [ICON_STRENGTH] Combat Strength in [COLOR_POSITIVE_TEXT]Foreign[ENDCOLOR] territory and gain an extra 10 HP when healing.
+				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units have a +10% [ICON_STRENGTH] Combat Strength bonus and gain an extra 10 HP when healing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_TEXT"> 
@@ -118309,7 +118724,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ELITE_FORCES_HELP"> 
 			<Text>
-				+10% [ICON_STRENGTH] Combat Strength in [COLOR_POSITIVE_TEXT]Enemy[ENDCOLOR] territory and gains an extra 10 HP when healing.
+				+10% [ICON_STRENGTH] Combat Strength and gain an extra 10 HP when healing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_EMBARKATION"> 
@@ -134714,7 +135129,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS"> 
 			<Text>
-				[ICON_BUILD_FARM] Farms yield +1 [ICON_FOOD] Food when adjacent to at least 3 other [ICON_BUILD_FARM] Farms. This bonus increases by +1 [ICON_GOLD] Gold, +1 [ICON_PRODUCTION] Production, and +1 [ICON_RESEARCH] Science and [ICON_CULTURE] Culture per additional adjacent [ICON_BUILD_FARM] Farm.
+				[ICON_BUILD_FARM] Farms yield +1 [ICON_FOOD] Food when adjacent to at least 3 other [ICON_BUILD_FARM] Farms. This bonus increases by +1 [ICON_GOLD] Gold at 4, +1 [ICON_PRODUCTION] Production at 5, and +1 [ICON_RESEARCH] Science and [ICON_CULTURE] Culture at 6 adjacent [ICON_BUILD_FARM] Farms.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS_SHORT"> 
@@ -135259,7 +135674,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY"> 
 			<Text>
-				[ICON_PEACE] Faith cost of purchasing [COLOR_POSITIVE_TEXT]Units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] is reduced by 20%. [ICON_BUILD_HOLY_SITE] Holy Sites yield +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith, which increases by +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith for every adjacent [ICON_BUILD_HOLY_SITE] Holy Site.
+				[ICON_PEACE] Faith cost of purchasing [COLOR_POSITIVE_TEXT]Religious Units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] is reduced by 33%. [ICON_BUILD_HOLY_SITE] Holy Sites yield +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith, which increases by +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith for every adjacent [ICON_BUILD_HOLY_SITE] Holy Site.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MALAGASY_SHORT"> 
@@ -142775,6 +143190,471 @@ The ship has weather'd every rack; the prize we sought is won."
 				Zoom Controls
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_MP_PROPOSE_IRR_BUTTON"> 
+			<Text>
+				Ask for Irrelevance [ICON_TEAM_1]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSE_CC_BUTTON"> 
+			<Text>
+				Propose Concede [ICON_TROPHY_GOLD]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSE_SCRAP_BUTTON"> 
+			<Text>
+				Propose Scrap [ICON_FLOWER]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_IRR"> 
+			<Text>
+				{1} asked for irr!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_CC"> 
+			<Text>
+				{1} proposed to concede to {2}!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
+			<Text>
+				{1} proposed scrap!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_REMAP"> 
+			<Text>
+				Map restart available!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
+			<Text>
+				Proposal complete!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ACTIVE"> 
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Only one proposal of the same type is allowed at a time![ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_UNAVAILABLE"> 
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]This proposal is currently blocked by the game rules.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]You have started this proposal recently, and may not do so again until turn {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Wait until the next turn to start another proposal.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_ALREADY_HAS_ACTIVE"> 
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]You can have only one active proposal at a time![ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CC_VOTE_POPUP_TITLE"> 
+			<Text>
+				Choose player to concede to
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POSITIVE_VOTE_CHART_STATUS"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]YES[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NEGATIVE_VOTE_CHART_STATUS"> 
+			<Text>
+				[COLOR_NEGATIVE_TEXT]NO[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_IRR_PROPOSAL"> 
+			<Text>
+				Vote on irr!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_CC_PROPOSAL"> 
+			<Text>
+				Vote on cc!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL"> 
+			<Text>
+				Vote on scrap!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_REMAP_PROPOSAL"> 
+			<Text>
+				Vote on remap!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_IRR_PROPOSAL_PASSED"> 
+			<Text>
+				IRR Proposal by {1} Passed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_IRR_PROPOSAL_PASSED"> 
+			<Text>
+				Proposal Passed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_CC_PROPOSAL_PASSED"> 
+			<Text>
+				CC Proposal by {1} Passed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_CC_PROPOSAL_PASSED"> 
+			<Text>
+				Proposal Passed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
+			<Text>
+				Scrap Proposal by {1} Passed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
+			<Text>
+				Proposal Passed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_REMAP_PROPOSAL_PASSED"> 
+			<Text>
+				Successful Remap!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_REMAP_PROPOSAL_PASSED"> 
+			<Text>
+				Restart the Game
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_IRR_PROPOSAL_FAILED"> 
+			<Text>
+				IRR Proposal by {1} Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_IRR_PROPOSAL_FAILED"> 
+			<Text>
+				Proposal Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_CC_PROPOSAL_FAILED"> 
+			<Text>
+				CC Proposal by {1} Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_CC_PROPOSAL_FAILED"> 
+			<Text>
+				Proposal Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
+			<Text>
+				Scrap Proposal by {1} Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
+			<Text>
+				Proposal Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MP_REMAP_PROPOSAL_FAILED"> 
+			<Text>
+				Remap Failed!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_REMAP_PROPOSAL_FAILED"> 
+			<Text>
+				Continue playing
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_TITLE"> 
+			<Text>
+				PROPOSAL CHART
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_CURRENT_PROPOSAL_LABEL"> 
+			<Text>
+				CURRENT PROPOSAL
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_SUMMARY_IRR"> 
+			<Text>
+				Admit player's irrelevancy
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_SUMMARY_CC"> 
+			<Text>
+				Conclude {1} supremacy
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_SUMMARY_SCRAP"> 
+			<Text>
+				Scrap the game. Results in a draw
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_SUMMARY_REMAP"> 
+			<Text>
+				You can request Map restart
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_STARTED_BY"> 
+			<Text>
+				Started by {1}
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_EXPIRATION_TURN"> 
+			<Text>
+				Expiration turn
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_MAX_VOTERS"> 
+			<Text>
+				Voters total
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_YES_VOTES"> 
+			<Text>
+				Voted YES
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_RECEIVED_VOTES"> 
+			<Text>
+				Votes received
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_MISSING_VOTES"> 
+			<Text>
+				Votes missing
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_VOTE_YES_BUTTON"> 
+			<Text>
+				Vote yes
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_VOTE_NO_BUTTON"> 
+			<Text>
+				Vote no
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_PROPOSAL_PASSED"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]Proposal Passed![ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MP_PROPOSAL_SCREEN_PROPOSAL_FAILED"> 
+			<Text>
+				[COLOR_NEGATIVE_TEXT]Proposal Failed![ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORYSCREEN_SCRAP"> 
+			<Text>
+				[ICON_FLOWER] Scrap
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_SCRAP"> 
+			<Text>
+				Scrap
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_SCRAP_BANG"> 
+			<Text>
+				Scrap!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_SCRAP_PEDIA">
+			<Text>
+				Use Propose scrap button from Victory Progress menu
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_FLAVOR_SCRAP"> 
+			<Text>
+				Come to me, all who labor and are heavy burdened, and I will give you rest.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_CHAT"> 
+			<Text>
+				Disable Private Chat
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_CHAT_HELP"> 
+			<Text>
+				No private messages.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAMEOPTION_REMOVE_AUTO_EXPLORE"> 
+			<Text>
+				Disable Auto Missions
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAMEOPTION_REMOVE_AUTO_EXPLORE_HELP"> 
+			<Text>
+				Units cannot auto explore the map or improve tiles.
+			</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_EUPANEL_RANGE_DEFENSE_BONUS"> 
+			<Text>
+				Defense Bonus against Ranged attacks
+			</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_HOTKEY_OPTIONS"> 
+			<Text>
+				HOTKEY MANAGER
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HOTKEY_OPTIONS_SHORT"> 
+			<Text>
+				HOTKEYS
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MULTIPLAYER_OPTIONS_SHORT"> 
+			<Text>
+				MP OPTIONS
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPSCREEN_EDIT_HOTKEY_MODE"> 
+			<Text>
+				[COLOR_YIELD_GOLD]Press any key...
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPSCREEN_CONFIRM_HOTKEY"> 
+			<Text>
+				Confirm
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPSCREEN_RESET_HOTKEY"> 
+			<Text>
+				Reset
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPSCREEN_SHOW_ALL_ACTIONS"> 
+			<Text>
+				Show Hidden Actions
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPSCREEN_SHOW_ALL_ACTIONS_TT"> 
+			<Text>
+				Also show debug, invisible or inaccessible actions and embedded promotions.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPSCREEN_RESET_ALL_HOTKEYS"> 
+			<Text>
+				Reset All Hotkeys
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_INTERFACEMODES"> 
+			<Text>
+				Interface Modes
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_COMMANDS"> 
+			<Text>
+				Unit Commands
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_BUILDS"> 
+			<Text>
+				Build Actions
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_UNITPROMOTIONS"> 
+			<Text>
+				Unit Promotions
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_SPECIALISTS"> 
+			<Text>
+				Specialists
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_CONTROLS"> 
+			<Text>
+				Game Controls
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_AUTOMATES"> 
+			<Text>
+				Automates
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_ACTIONTYPE_MISSIONS"> 
+			<Text>
+				Unit Missions
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_CAMERA_MOVE_LEFT"> 
+			<Text>
+				Scroll Left
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_CAMERA_MOVE_RIGHT"> 
+			<Text>
+				Scroll Right
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_CAMERA_MOVE_FORWARD"> 
+			<Text>
+				Scroll Up
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_CAMERA_MOVE_BACK"> 
+			<Text>
+				Scroll Down
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_CAMERA_MOVE_OUT_ALT"> 
+			<Text>
+				Zoom Out (Alt)
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_CAMERA_MOVE_IN_ALT"> 
+			<Text>
+				Zoom In (Alt)
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONTROL_TOGGLE_CHAT"> 
+			<Text>
+				Toggle Chat
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LARGE_ESPIONAGE_OV_OPTION"> 
+			<Text>
+				Larger Espionage Overview Button
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
+			<Text>
+				Construct a Lumber Mill (Jungle)
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RIGHT_BUTTON_REBASE"> 
+			<Text>
+				Right Button Rebase
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RIGHT_BUTTON_REBASE_TT"> 
+			<Text>
+				Allows rebase air units by Right Button Click
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLOSTACK_LR_SWITCH_OPTION"> 
+			<Text>
+				Diplomacy List On The Left
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_ITEM_BOTH_HAVE_NOT_REASEARCHED_ONE_LINE"> 
+			<Text>
+				[COLOR_WARNING_TEXT]Both players must have [ENDCOLOR][COLOR_CYAN]{1_TechName:textkey}[ENDCOLOR] [COLOR_WARNING_TEXT]to trade this Resource.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_ITEM_EMBARGOED_ONE_LINE"> 
+			<Text>
+				[COLOR_WARNING_TEXT]This item is embargoed.[ENDCOLOR]
+			</Text>
+		</Row>
 	</Language_en_US>
 	<Language_de_DE>
 	</Language_de_DE>
