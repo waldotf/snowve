@@ -40196,7 +40196,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType>
@@ -44621,7 +44621,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
 		<Row>
@@ -47367,34 +47367,6 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- Brunei nerf
-		<Row> 
-			<BuildingType>BUILDING_BRUNE</BuildingType> 
-			<TerrainType>TERRAIN_COAST</TerrainType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_BRUNE</BuildingType> 
-			<TerrainType>TERRAIN_OCEAN</TerrainType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
--->
-		<!-- Brunei change v27
-		<Row> 
-			<BuildingType>BUILDING_BRUNE</BuildingType> 
-			<TerrainType>TERRAIN_COAST</TerrainType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_BRUNE</BuildingType> 
-			<TerrainType>TERRAIN_OCEAN</TerrainType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
--->
 		<Row>
 			<BuildingType>BUILDING_DREAMTIME</BuildingType>
 			<TerrainType>TERRAIN_DESERT</TerrainType>
@@ -48636,6 +48608,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONAL_EPIC</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -50044,6 +50021,26 @@ Fruitstrike
 			<Yield>5</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_SILICON_1</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_SILICON_1</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_SILICON_2</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>30</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CALIFORNIA_SILICON_2</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>30</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>10</Yield>
@@ -50212,16 +50209,6 @@ Fruitstrike
 			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>10</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>50</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_GRANDCANAL</BuildingType>
@@ -93723,6 +93710,40 @@ Fruitstrike
 			<FoodKept>10</FoodKept>
 		</Row>
 		<Row>
+			<Type>BUILDING_CALIFORNIA_SILICON_1</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<FoodKept>10</FoodKept>
+		</Row>
+		<Row>
+			<Type>BUILDING_CALIFORNIA_SILICON_2</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<FoodKept>10</FoodKept>
+		</Row>
+		<Row>
 			<Type>BUILDING_HAMMAM</Type>
 			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
 			<FreeStartEra>ERA_FUTURE</FreeStartEra>
@@ -95447,7 +95468,7 @@ Fruitstrike
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
 			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GreatPeopleRateModifier>25</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
@@ -95517,10 +95538,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_NATIONAL_EPIC</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_TREASURY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_COMPUTERS</PrereqTech>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -97701,7 +97722,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
 			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType> 
 		</Row>
 	</Civilization_BuildingClassOverrides>
