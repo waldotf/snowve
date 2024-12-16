@@ -588,30 +588,6 @@ if bIsActive then
 	 GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
 end
 
-
-local iCiv = GameInfoTypes["CIVILIZATION_BABYLON"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-
-function BabylonCityPopulationStarved(cityX, cityY, oldPopulation, newPopulation)
-	local plot = Map.GetPlot(cityX, cityY)
-	if plot:IsCity() then
-		local city = plot:GetPlotCity()
-
-		if (oldPopulation > newPopulation) then
-			print('city starved')
-			local numDegen = city:GetNumBuilding(GameInfoTypes["BUILDING_FULL_DEGEN_TRAIT"])
-			local degenToAdd = math.ceil(newPopulation / 4)
-			print(string.format('num degen: %d, degen to add: %d', numDegen, degenToAdd))
-			city:SetNumRealBuilding(GameInfoTypes["BUILDING_FULL_DEGEN_TRAIT"], numDegen + degenToAdd)
-		end
-	end
-end
-
-if bIsActive then
-	GameEvents.SetPopulation.Add(BabylonCityPopulationStarved)
-end
-
 -- bolivia UA. Couldn't bother with the button UI, too much of a time sink ~EAP
 local iCiv = GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)

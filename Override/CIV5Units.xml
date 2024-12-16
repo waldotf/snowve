@@ -39448,7 +39448,7 @@ Fruitstrike
 			<Monument>false</Monument>
 		</Row>
 
-		<Row>
+		<!-- <Row>
 			<ID>236</ID>
 			<Type>BUILDINGCLASS_FULL_DEGEN_TRAIT</Type>
 			<DefaultBuilding>BUILDING_FULL_DEGEN_TRAIT</DefaultBuilding>
@@ -39458,7 +39458,7 @@ Fruitstrike
 			<ExtraPlayerInstances>0</ExtraPlayerInstances>
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>237</ID>
 			<Type>BUILDINGCLASS_BYZANTIUM_TRAIT</Type>
@@ -40105,6 +40105,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
@@ -40629,6 +40633,12 @@ Fruitstrike
 
 		<Row>
 			<BuildingType>BUILDING_UNIVERSITY</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
@@ -47056,6 +47066,12 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_WALLS_OF_BABYLON</BuildingType>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_SpecialistYieldChanges>
 
 	<Table name="Building_TechAndPrereqs">
@@ -49483,7 +49499,7 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_FULL_DEGEN_TRAIT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -49492,7 +49508,7 @@ Fruitstrike
 			<BuildingType>BUILDING_FULL_DEGEN_TRAIT</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_BYZANTIUM_TRAIT</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
@@ -49954,6 +49970,11 @@ Fruitstrike
 			<Yield>50</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_WALLS_OF_BABYLON</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_SERAI</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>25</Yield>
@@ -50114,6 +50135,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>25</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>25</Yield>
 		</Row>
@@ -63533,10 +63559,31 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_BABYLON_WALLS_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIV5_BABYLON_WALLS_INFO</Help>
-			<GoldMaintenance>0</GoldMaintenance>
+			<GoldMaintenance>1</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
-			<Cost>65</Cost>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>false</NeverCapture>
+			<NukeImmune>false</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>75</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -63545,7 +63592,7 @@ Fruitstrike
 			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>25</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
+			<ConquestProb>66</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
@@ -63556,7 +63603,7 @@ Fruitstrike
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>15</Experience>
+			<Experience>0</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>
 			<Airlift>false</Airlift>
@@ -63591,12 +63638,10 @@ Fruitstrike
 			<FreeGreatPeople>0</FreeGreatPeople>
 			<MedianTechPercentChange>0</MedianTechPercentChange>
 			<Gold>0</Gold>
-			<AllowsRangeStrike>true</AllowsRangeStrike>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
 			<Espionage>false</Espionage>
 			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
 			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>600</Defense>
-			<ExtraCityHitPoints>100</ExtraCityHitPoints>
 			<GlobalDefenseMod>0</GlobalDefenseMod>
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
@@ -63620,11 +63665,12 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_WALLS</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_LIBRARY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_WALLS_OF_BABYLON</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<PrereqTech>TECH_MASONRY</PrereqTech>
-			<SpecialistCount>0</SpecialistCount>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
@@ -92580,7 +92626,7 @@ Fruitstrike
 			<ResourceSpawn>RESOURCE_COW</ResourceSpawn>
 		</Row>
 
-		<Row>
+		<!-- <Row>
 			<ID>332</ID>
 			<Type>BUILDING_FULL_DEGEN_TRAIT</Type>
 			<Description>Trait</Description>
@@ -92715,7 +92761,7 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 			<LocalPopulationChange>0</LocalPopulationChange>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>333</ID>
 			<Type>BUILDING_BYZANTIUM_TRAIT</Type>
@@ -95596,6 +95642,142 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
+		<Row>
+			<Type>BUILDING_BABYLON_UNIVERSITY</Type>
+			<Description>TXT_KEY_BUILDING_UNIVERSITY</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_UNIVERSITY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_UNIVERSITY_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_UNIVERSITY_HELP</Help>
+			<GoldMaintenance>2</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>false</NeverCapture>
+			<NukeImmune>false</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>160</Cost>
+			<FaithCost>300</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>15</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_UNIVERSITY</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
+			<GreatWorkCount>0</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>13</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
 	</Buildings>
 
 	<Table name="Calendars">
@@ -97029,8 +97211,13 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BABYLON</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<BuildingType>BUILDING_WALLS_OF_BABYLON</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BABYLON</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_SCOTLAND</CivilizationType>
@@ -119328,7 +119515,7 @@ Fruitstrike
 		</Row> -->
 		<Row>
 			<CivilizationType>CIVILIZATION_BABYLON</CivilizationType>
-			<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
+			<UnitClassType>UNITCLASS_MACHINE_GUN</UnitClassType>
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
 		</Row>
 		<Row>
@@ -260249,7 +260436,7 @@ Fruitstrike
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea>
 			<RiverTradeRoad>false</RiverTradeRoad>
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
-			<FreeUnit>UNITCLASS_PATRON</FreeUnit>
+			<FreeUnit>UNITCLASS_SCIENTIST</FreeUnit>
 			<FreeUnitPrereqTech>TECH_PHILOSOPHY</FreeUnitPrereqTech>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
@@ -276264,7 +276451,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
-			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_BAZOOKA</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CELT_PICTISH_WARRIOR</UnitType>
@@ -279175,6 +279362,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
+			<PromotionType>PROMOTION_RANGE</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_ENGLISH_LONGBOWMAN</UnitType>
 			<PromotionType>PROMOTION_RANGE</PromotionType>
 		</Row>
@@ -281083,6 +281274,14 @@ Fruitstrike
 			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType>
+			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_BAZOOKA</UnitType>
 			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
 		</Row>
@@ -281303,6 +281502,10 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<UnitType>UNIT_BAZOOKA</UnitType> 
+			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType> 
 			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
 		</Row>
 	</Unit_FreePromotions>
@@ -293664,21 +293867,21 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_BABYLON_BOWMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_CIV5_BABYLON_BOWMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIV5_BABYLON_BOWMAN_HELP</Help>
-			<Combat>7</Combat>
-			<RangedCombat>9</RangedCombat>
-			<Cost>40</Cost>
-			<FaithCost>80</FaithCost>
+			<Combat>40</Combat>
+			<RangedCombat>50</RangedCombat>
+			<Cost>525</Cost>
+			<FaithCost>780</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>2</Moves>
+			<Moves>3</Moves>
 			<Immobile>false</Immobile>
 			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_ARCHER</Class>
+			<Class>UNITCLASS_MACHINE_GUN</Class>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
 			<Food>false</Food>
 			<NoBadGoodies>false</NoBadGoodies>
 			<RivalTerritory>false</RivalTerritory>
@@ -293692,16 +293895,16 @@ Fruitstrike
 			<FreePolicies>0</FreePolicies>
 			<OneShotTourism>0</OneShotTourism>
 			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
 			<PrereqResources>false</PrereqResources>
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_ARCHERY</PrereqTech>
-			<ObsoleteTech>TECH_CONSTRUCTION</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_COMPOSITE_BOWMAN</GoodyHutUpgradeUnitClass>
+			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<ObsoleteTech>TECH_NUCLEAR_FISSION</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_BAZOOKA</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>50</AdvancedStartCost>
+			<AdvancedStartCost>30</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
 			<AirInterceptRange>0</AirInterceptRange>
 			<AirUnitCap>0</AirUnitCap>
