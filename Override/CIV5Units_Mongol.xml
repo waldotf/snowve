@@ -2865,7 +2865,7 @@
 	<!-- v28 Chile -->
 	
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON">
-			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Admiral at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%.
+			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Artist at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units' combat strength by 25%.
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON_SHORT">

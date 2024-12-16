@@ -267149,7 +267149,7 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
-			<FreeUnit>UNITCLASS_GREAT_ADMIRAL</FreeUnit>
+			<FreeUnit>UNITCLASS_GREAT_ARTIST</FreeUnit>
 			<FreeUnitPrereqTech>TECH_COMPASS</FreeUnitPrereqTech>
 		</Row>
 		<Row>
