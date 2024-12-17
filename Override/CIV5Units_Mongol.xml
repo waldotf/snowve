@@ -135089,7 +135089,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE"> 
 			<Text>
-				The National Epic, National College, and East India Company provide 2 [ICON_CLOVES] Cloves, 2 [ICON_NUTMEG] Nutmeg, and 2 [ICON_PEPPER] Pepper respectively. Gunpowder and Melee units receive the Mystic Blade promotion.
+				The National Epic, National College, and East India Company provide 2 [ICON_CLOVES] Cloves, 2 [ICON_NUTMEG] Nutmeg, and 2 [ICON_PEPPER] Pepper respectively. Get +3 [ICON_FOOD] Food from each of these buildings. Gunpowder and Melee units receive the Mystic Blade promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE_SHORT"> 
