@@ -49427,7 +49427,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_LIGHT</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
@@ -112365,10 +112365,6 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_VATICAN</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_VATICAN</BuildingClassType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_FRANCE</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_LIGHT</BuildingClassType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_NUBIA</CivilizationType>

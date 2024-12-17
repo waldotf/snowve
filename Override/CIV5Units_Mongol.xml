@@ -134499,7 +134499,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from the Palace. +15 [ICON_CULTURE] Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
+				+2 [ICON_CULTURE] Culture in the Capital upon the discovery of Writing. +15 [ICON_CULTURE] Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT"> 
