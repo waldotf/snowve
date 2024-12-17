@@ -44763,6 +44763,21 @@ Fruitstrike
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_DUMMY_CLOVES</BuildingType>
+			<ResourceType>RESOURCE_CLOVES</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DUMMY_NUTMEG</BuildingType>
+			<ResourceType>RESOURCE_NUTMEG</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DUMMY_PEPPER</BuildingType>
+			<ResourceType>RESOURCE_PEPPER</ResourceType>
+			<Quantity>2</Quantity>
+		</Row>
 	</Building_ResourceQuantity>
 
 	<Table name="Building_ResourceQuantityRequirements">
@@ -93726,7 +93741,7 @@ Fruitstrike
 			<PortraitIndex>11</PortraitIndex>
 			<River>true</River>
 			<GreatWorkCount>-1</GreatWorkCount>
-			<FoodKept>10</FoodKept>
+			<FoodKept>0</FoodKept>
 		</Row>
 		<Row>
 			<Type>BUILDING_CALIFORNIA_SILICON_2</Type>
@@ -93743,7 +93758,58 @@ Fruitstrike
 			<PortraitIndex>11</PortraitIndex>
 			<River>true</River>
 			<GreatWorkCount>-1</GreatWorkCount>
-			<FoodKept>10</FoodKept>
+			<FoodKept>0</FoodKept>
+		</Row>
+		<Row>
+			<Type>BUILDING_DUMMY_CLOVES</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<FoodKept>0</FoodKept>
+		</Row>
+		<Row>
+			<Type>BUILDING_DUMMY_NUTMEG</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<FoodKept>0</FoodKept>
+		</Row>
+		<Row>
+			<Type>BUILDING_DUMMY_PEPPER</Type>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
+			<Cost>-1</Cost>
+			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
+			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
+			<ArtDefineTag>THEATRE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<HurryCostModifier>10</HurryCostModifier>
+			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
+			<PortraitIndex>11</PortraitIndex>
+			<River>true</River>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<FoodKept>0</FoodKept>
 		</Row>
 		<Row>
 			<Type>BUILDING_HAMMAM</Type>
@@ -257068,6 +257134,16 @@ Fruitstrike
 			<TraitType>TRAIT_FINNS</TraitType>
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
 			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SPICE</TraitType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SPICE</TraitType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<PromotionType>PROMOTION_MYSTIC_BLADE</PromotionType>
 		</Row>
 	</Trait_FreePromotionUnitCombats>
 

@@ -135089,7 +135089,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE"> 
 			<Text>
-				The first 3 coastal cities founded after the Capital each provide 2 unique Luxury Resources (and can never be razed).
+				The National Epic, National College, and East India Company provide 2 [ICON_CLOVES] Cloves, 2 [ICON_NUTMEG] Nutmeg, and 2 [ICON_PEPPER] Pepper respectively. Gunpowder and Melee units receive the Mystic Blade promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE_SHORT"> 

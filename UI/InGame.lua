@@ -1284,3 +1284,4 @@ ContextPtr:LoadNewContext("france")--]]
 ContextPtr:LoadNewContext("mountain")
 ContextPtr:LoadNewContext("RevealOptions")
 ContextPtr:LoadNewContext("egypt")
+ContextPtr:LoadNewContext("indonesia")
