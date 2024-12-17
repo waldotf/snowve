@@ -40139,10 +40139,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_OPERA_HOUSE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 		</Row>
@@ -41509,7 +41505,7 @@ Fruitstrike
 		</Row>
 
 		<!-- unique temples: burial tomb, mud pyramid mosque, zigggurat, israel temple-->
-
+<!-- burial tomb no longer a temple 
 		<Row>
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
@@ -41540,6 +41536,7 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		-->
 <!-- mud pyramid mosque no longer a temple
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
@@ -48532,6 +48529,11 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_ASHOKA</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
@@ -48766,11 +48768,12 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<!--
 		<Row>
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_TEMPLE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
@@ -51850,23 +51853,23 @@ Fruitstrike
 			<Capital>false</Capital>
 			<GoldenAge>false</GoldenAge>
 			<MapCentering>false</MapCentering>
-			<NeverCapture>false</NeverCapture>
+			<NeverCapture>true</NeverCapture>
 			<NukeImmune>false</NukeImmune>
 			<AllowsWaterRoutes>false</AllowsWaterRoutes>
 			<ExtraLuxuries>false</ExtraLuxuries>
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>100</Cost>
+			<Cost>40</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>25</HurryCostModifier>
+			<HurryCostModifier>40</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
+			<ConquestProb>0</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
@@ -51885,7 +51888,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>2</Happiness>
+			<Happiness>0</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -51899,7 +51902,7 @@ Fruitstrike
 			<BuildingProductionModifier>0</BuildingProductionModifier>
 			<WonderProductionModifier>0</WonderProductionModifier>
 			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
-			<CapturePlunderModifier>100</CapturePlunderModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<PlotCultureCostModifier>0</PlotCultureCostModifier>
 			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
@@ -51941,11 +51944,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_MONUMENT</BuildingClass>
 			<ArtDefineTag>BURIAL_TOMB</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -97236,7 +97238,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_EGYPT</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 		</Row>
 		<Row>
@@ -262171,7 +262173,6 @@ Fruitstrike
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea>
 			<RiverTradeRoad>false</RiverTradeRoad>
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
-			<FreeBuildingOnConquest>BUILDING_BURIAL_TOMB</FreeBuildingOnConquest>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
@@ -267150,7 +267151,7 @@ Fruitstrike
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
 			<FreeUnit>UNITCLASS_GREAT_ARTIST</FreeUnit>
-			<FreeUnitPrereqTech>TECH_COMPASS</FreeUnitPrereqTech>
+			<FreeUnitPrereqTech>TECH_ASTRONOMY</FreeUnitPrereqTech>
 		</Row>
 		<Row>
 			<ID>102</ID>

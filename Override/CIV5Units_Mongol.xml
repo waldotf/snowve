@@ -2865,7 +2865,7 @@
 	<!-- v28 Chile -->
 	
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON">
-			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Artist at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units' combat strength by 25%.
+			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Artist at the Astronomy technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units' combat strength by 25%.
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON_SHORT">
@@ -15345,12 +15345,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_DESC"> 
 			<Text>
-				Burial Tomb
+				Obelisk
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_HELP"> 
 			<Text>
-				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Should this city be captured, the amount of [ICON_GOLD] Gold plundered by the enemy is doubled.
+				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_PEDIA"> 
@@ -15360,7 +15360,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_STRATEGY"> 
 			<Text>
-				The Burial Tomb is a Classical-era building which increases the city's output of [ICON_HAPPINESS_1] Happiness, and costs no maintenance for the city. However, if the city is captured, the capturing civilization will gain twice as much gold as would be the case in a city without a Burial Tomb.  It replaces the Temple.
+				The Obelisk grows your borders, just like a monument should.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CANDI_DESC"> 
@@ -112799,7 +112799,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Pastures and Plantations LOSE 1 [ICON_FOOD] Food and get +3 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE]Pastures and Plantations LOSE 1 [ICON_FOOD] Food and get +3 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_TEXT"> 
@@ -134754,7 +134754,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN"> 
 			<Text>
-				Receive a free Burial Tomb in all cities captured. +50% Worker Improvement Rates.
+				+50% Worker Improvement Rates.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN_SHORT"> 
@@ -142524,7 +142524,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VIHARAS" />
 		<Row Tag="TXT_KEY_BELIEF_VIHARAS">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Viharas (+2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] food, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_GOLD] Gold)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Viharas (+2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_GOLD] Gold)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VIHARAS_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_VIHARAS_SHORT">
@@ -142536,7 +142536,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE], +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">

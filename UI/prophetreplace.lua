@@ -1,70 +1,9 @@
 
 -- Author: EnormousApplePie & Lek10
 
---=================================================================================================================
---=================================================================================================================
-						-- GLOBALS (from JFD)
---=================================================================================================================
---=================================================================================================================
-
-local g_ConvertTextKey  		= Locale.ConvertTextKey
-local g_MapGetPlot				= Map.GetPlot
-local g_MathCeil				= math.ceil
-local g_MathFloor				= math.floor
-local g_MathMax					= math.max
-local g_MathMin					= math.min
-
 include("PlotIterators")
 include("FLuaVector.lua")
-
---=================================================================================================================
---=================================================================================================================
-						--PRACTICAL FUNCTIONS (Eg: Calculations, random, optimizations, utils)
---=================================================================================================================
---=================================================================================================================
-
--- GetRandom number
-function GetRandom(lower, upper)
-        return Game.Rand((upper + 1) - lower, "") + lower
- end
---Game_GetRound (from JFD)
-function Game_GetRound(num, idp)
-	local mult = 10^(idp or 0)
-	return g_MathFloor(num * mult + 0.5) / mult
-end
-local g_GetRound = Game_GetRound
-
-
---IscivActive (from JFD)
-local iPracticalNumCivs = (GameDefines.MAX_MAJOR_CIVS - 1)
-
-function JFD_IsCivilisationActive(civilizationID)
-	for iSlot = 0, iPracticalNumCivs, 1 do
-		local slotStatus = PreGame.GetSlotStatus(iSlot)
-		if (slotStatus == SlotStatus["SS_TAKEN"] or slotStatus == SlotStatus["SS_COMPUTER"]) then
-			if PreGame.GetCivilization(iSlot) == civilizationID then
-				return true
-			end
-		end
-	end
-	return false
-end
-
-function JFD_GetNumDomesticRoutesFromThisCity(player, city) -- for both Sea and Land
-	local tradeRoutes = player:GetTradeRoutes()
-	local numDomesticRoutes = 0
-	for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
-		local domain = tradeRoute.Domain
-		local originatingCity = tradeRoute.FromCity
-		local targetCity = tradeRoute.ToCity
-		if targetCity and originatingCity == city then
-			numDomesticRoutes = numDomesticRoutes + 1
-		end
-	end
-	
-	return numDomesticRoutes
-end
-
+include("snowveutilities.lua")
 
 --=================================================================================================================
 --=================================================================================================================
@@ -631,7 +570,7 @@ local function JFD_BoliviaBelzu_PlayerDoTurn(playerID)
 	local unitColoradoID			= GameInfoTypes["UNIT_COLORADO"]
 	local unitColoradoStrengthBase	= GameInfo.Units[unitColoradoID].Combat
 	local numHappiness = player:GetExcessHappiness()
-	local numBonusCombatStrength = g_MathMin(g_GetRound(numHappiness/5))
+	local numBonusCombatStrength = math.min(Game_GetRound(numHappiness/5))
 	local unitColoradoStrength = 40
 	if (numBonusCombatStrength > 0 ) then
 		unitColoradoStrength = unitColoradoStrengthBase + (numBonusCombatStrength * 2)
@@ -642,10 +581,11 @@ local function JFD_BoliviaBelzu_PlayerDoTurn(playerID)
 		end
 	end
 end
-	GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
-	GameEvents.UnitSetXY.Add(JFD_BoliviaBelzu_PlayerDoTurn)
+
 if bIsActive then
 	GameEvents.GreatPersonExpended.Add(IsPersonExpended)
+	GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
+	GameEvents.UnitSetXY.Add(JFD_BoliviaBelzu_PlayerDoTurn)
 end
 
 -- mongolia additional UA. This is where the spice begins ~EAP
@@ -1937,7 +1877,6 @@ GameEvents.UnitSetXY.Add(liteGreatGeneralBonusAgainstCities)
 GameEvents.BuildFinished.Add(liteGreatGeneralPointsfromImproving)
 end
 --_________________________________________________________________________________________________________________________________________________________________________________________________________
-
 
 
 local iCiv = GameInfoTypes["CIVILIZATION_AZTEC"]
