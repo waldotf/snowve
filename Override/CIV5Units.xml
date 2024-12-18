@@ -35589,6 +35589,7 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
+		<!--
 		<Row>
 			<ID>119</ID>
 			<Type>BELIEF_KEKW1</Type>
@@ -35702,7 +35703,7 @@ Fruitstrike
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
+		</Row> -->
 		<Delete Type="BELIEF_SYNAGOGUES" />
 		<Delete Type="BELIEF_VIHARAS" />
 		<Delete Type="BELIEF_PAGODAS" />
