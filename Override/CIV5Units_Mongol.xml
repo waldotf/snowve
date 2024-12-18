@@ -15701,19 +15701,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Provides a boost to [ICON_PRODUCTION] Production and [ICON_RESEARCH] Science.  Build one in each city to unlock the Analytical Engine national wonder.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DOJO"> 
+		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA"> 
 			<Text>
-				Dojo
+				Terakoya
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP"> 
+		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				+15 XP for all Units. +2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
+				Unique University, available only to Japan. Provides less 20% Science modifier rather than the usual 25%, but provides 1 [ICON_RESEARCH] per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DOJO_STRATEGY"> 
+		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
 			<Text>
-				The Dojo is the Japanese unique building, replacing the barracks. It provides unit experience, gold, science, and a unique promotion that gives extra combat strength to Japan's units. Dojos can significantly advance your military capabilities.
+				The Terakoya is the unique building available to Japan. It provides additional culture on luxuries and additional science from population, but modifies science less than a normal University.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DREAMTIME"> 
@@ -37874,9 +37874,9 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				The first difference engines were small, expensive tools restricted to performing complex calculations for businesses or laboratories.  Once the value of computational logic was recognized, however, larger and larger models were built.  Now their use extends from the smallest financial transaction to statistical analysis for affairs of state.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_DOJO_TEXT"> 
+		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_TERAKOYA_TEXT"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Dojo)[ENDCOLOR][NEWLINE][NEWLINE]Dojo is a Japanese term which literally means "place of the way". Initially, dojos were adjunct to temples.[NEWLINE][NEWLINE]In the Western World, the term dojo primarily refers to a training place specifically for Japanese martial arts such as aikido, judo, karate, or samurai; in Japan, any physical training facility, including professional wrestling schools, may be called dojo because of its close martial arts roots. The term can also refer to a formal training place for any of the Japanese arts ending in "do", meaning "way".
+				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Terakoya)[ENDCOLOR][NEWLINE][NEWLINETerakoya (lit. "temple schools, private elementary schools") were private educational institutions that taught reading and writing to the children of Japanese commoners during the Edo period.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_DUCAL_STABLE_TEXT"> 

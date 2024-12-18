@@ -40119,6 +40119,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		</Row>
@@ -40492,26 +40496,6 @@ Fruitstrike
 			<Experience>15</Experience>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<DomainType>DOMAIN_HOVER</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<DomainType>DOMAIN_SEA</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<DomainType>DOMAIN_AIR</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_NATIONALCHURCH</BuildingType>
 			<DomainType>DOMAIN_AIR</DomainType>
 			<Experience>15</Experience>
@@ -40645,6 +40629,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
@@ -43803,16 +43793,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_FALU_GRUVA</BuildingType>
 			<FlavorType>FLAVOR_WONDER</FlavorType>
-			<Flavor>20</Flavor>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
-			<Flavor>20</Flavor>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<FlavorType>FLAVOR_SCIENCE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
@@ -49740,16 +49720,6 @@ Fruitstrike
 			<Yield>4</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_DOJO</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_GREAT_LIBRARY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>3</Yield>
@@ -49948,6 +49918,11 @@ Fruitstrike
 			<BuildingType>BUILDING_LIBRARY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PUBLIC_SCHOOL</BuildingType>
@@ -50162,6 +50137,11 @@ Fruitstrike
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>25</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>20</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
@@ -72090,12 +72070,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>179</ID>
-			<Type>BUILDING_DOJO</Type>
-			<Description>TXT_KEY_BUILDING_DOJO</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_DOJO_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_DOJO_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_DOJO_HELP</Help>
-			<GoldMaintenance>1</GoldMaintenance>
+			<Type>BUILDING_TERAKOYA</Type>
+			<Description>TXT_KEY_BUILDING_TERAKOYA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_TERAKOYA_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TERAKOYA_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_TERAKOYA_HELP</Help>
+			<GoldMaintenance>2</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
 			<Water>false</Water>
@@ -72112,23 +72092,23 @@ Fruitstrike
 			<Capital>false</Capital>
 			<GoldenAge>false</GoldenAge>
 			<MapCentering>false</MapCentering>
-			<NeverCapture>true</NeverCapture>
+			<NeverCapture>false</NeverCapture>
 			<NukeImmune>false</NukeImmune>
 			<AllowsWaterRoutes>false</AllowsWaterRoutes>
 			<ExtraLuxuries>false</ExtraLuxuries>
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>75</Cost>
-			<FaithCost>0</FaithCost>
+			<Cost>160</Cost>
+			<FaithCost>300</FaithCost>
 			<LeagueCost>0</LeagueCost>
-			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>25</HurryCostModifier>
+			<HurryCostModifier>15</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
+			<ConquestProb>66</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
 			<CultureRateModifier>0</CultureRateModifier>
@@ -72203,13 +72183,12 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_BARRACKS</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_DOJO</ArtDefineTag>
-			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<TrainedFreePromotion>PROMOTION_WAY_OF_THE_WARRIOR</TrainedFreePromotion>
-			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
-			<SpecialistCount>0</SpecialistCount>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
@@ -97448,8 +97427,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<BuildingType>BUILDING_DOJO</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_SPAIN</CivilizationType>
@@ -311300,6 +311279,198 @@ Fruitstrike
 			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_WHALE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_PEARLS</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_GEMS</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_MARBLE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_IVORY</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_TOBACCO</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_TEA</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_COFFEE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_CORAL</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_SALT</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_CRAB</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WORKSHOP</BuildingType>
