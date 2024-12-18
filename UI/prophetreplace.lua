@@ -1949,39 +1949,6 @@ if bIsActive then
 	Events.SerialEventUnitCreated.Add(TibetOverride)
 end
 
-
--- krivis
--- Author: lek10
--- DateCreated: 4/25/2018 8:23:15 PM
---------------------------------------------------------------
-
-local sUnitType = "UNIT_PROPHET"
-local iProphetID = GameInfo.Units.UNIT_PROPHET.ID
-local iProphetOverride = GameInfo.Units.UNIT_KRIVIS.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_LITHUANIA"].ID
-local iCiv = GameInfoTypes["CIVILIZATION_LITHUANIA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-function KriviOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == iProphetID) then
-                    local newUnit = pPlayer:InitUnit(iProphetOverride, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(KriviOverride)
-end
-
-
 -- mpiambina
 -- Author: lek10
 -- DateCreated: 11/21/2018 5:29:36 PM
@@ -2581,15 +2548,6 @@ local NATIONAL_WONDER_CLASSES = {
 	'BUILDINGCLASS_INTELLIGENCE_AGENCY',
 	'BUILDINGCLASS_TOURIST_CENTER'
 }
-
-local function array_has_value(tab, val)
-	for index, value in ipairs(tab) do
-			if value == val then
-					return true
-			end
-	end
-	return false
-end
 
 local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
 

@@ -18195,7 +18195,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VILNIUS_HELP"> 
 			<Text>
-			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.	
+			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Spawns a free Great Prophet. The cost goes up the more cities there are in the empire.	
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI"> 
@@ -41961,7 +41961,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_HELP"> 
 			<Text>
-				The Sacred Grove provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith and [ICON_RESEARCH] Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and the Internet, for a total of 8 of each yield.
+				The Sacred Grove provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith and [ICON_RESEARCH] Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 of each yield.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_TEXT"> 
@@ -134262,7 +134262,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				Instead of receiving Great Prophets, receive Krivises that cannot found a religion, but may construct Sacred Groves.
+				Spawn a free Krivis at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers, and Particle Physics, as well as upon completion of any social policy tree. Inquisitors get Medic I and Medic II.
 			</Text>
 		</Replace>
 		

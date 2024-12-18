@@ -2,14 +2,7 @@
 -- Author: Ashwin
 -- Date: 11/15/24
 
-local function array_has_value(tab, val)
-	for index, value in ipairs(tab) do
-			if value == val then
-					return true
-			end
-	end
-	return false
-end
+include("snowveutilities.lua")
 
 local bRevealWonders = Game.IsOption("GAMEOPTION_REVEAL_WONDERS")
 local bRevealSides = Game.IsOption("GAMEOPTION_REVEAL_SIDES")

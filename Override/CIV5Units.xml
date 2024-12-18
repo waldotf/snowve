@@ -44187,13 +44187,11 @@ Fruitstrike
 			<UnitType>UNIT_WORKER</UnitType>
 			<NumUnits>0</NumUnits>
 		</Row>
-		<!--
 		<Row> 
 			<BuildingType>BUILDING_VILNIUS</BuildingType> 
-			<UnitType>UNIT_ORTHODEW</UnitType> 
+			<UnitType>UNIT_PROPHET</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
-		-->
 		<Row>
 			<BuildingType>BUILDING_GREAT_LIGHTHOUSE</BuildingType>
 			<UnitType>UNIT_QUINQ</UnitType>
@@ -44238,6 +44236,11 @@ Fruitstrike
 			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<NumUnits>1</NumUnits> 
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_KRIVIS</BuildingType>
+			<UnitType>UNIT_KRIVIS</UnitTYpe>
+			<NumUnits>1</NumUnits>
 		</Row>
 	</Building_FreeUnits>
 
@@ -44649,11 +44652,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CENTER_OF_PROGRESS</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-			<NumBuildingNeeded>-1</NumBuildingNeeded>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VILNIUS</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
 		<!-- <Row>
@@ -95876,6 +95874,27 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
+		<Row> 
+			<Type>BUILDING_KRIVIS</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
 	</Buildings>
 
 	<Table name="Calendars">
@@ -119796,11 +119815,11 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
 			<UnitType>UNIT_PESTININKAS</UnitType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType>
 			<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
 			<UnitType>UNIT_KRIVIS</UnitType>
-		</Row>
+		</Row> -->
 		<!--
 		<Row> 
 			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType> 
@@ -119852,6 +119871,11 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_TIBET</CivilizationType>
 			<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
 			<UnitType>UNIT_DALAILAMA</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType>
+			<UnitClassType>UNITCLASS_INQUISITOR</UnitClassType>
+			<UnitType>UNIT_KUNIGAS</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CANADA</CivilizationType>
@@ -173354,31 +173378,31 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_INTERNET</TechType>
+			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_INTERNET</TechType>
+			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_INTERNET</TechType>
+			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_INTERNET</TechType>
+			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_INTERNET</TechType>
+			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -269265,7 +269289,7 @@ Fruitstrike
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
-			<DefaultUnit>UNIT_ORTHODEW</DefaultUnit>
+			<DefaultUnit>UNIT_KRIVIS</DefaultUnit>
 		</Row>
 		<!-- <Row>
 			<ID>106</ID>
@@ -299241,7 +299265,7 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_PROPHET</Class>
+			<Class>UNITCLASS_ORTHODEW</Class>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>UNITCLASS_PROPHET</Capture>
 			<Domain>DOMAIN_LAND</Domain>
