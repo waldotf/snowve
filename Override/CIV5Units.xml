@@ -119973,8 +119973,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
-			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
+			<UnitClassType>UNITCLASS_LANDSHIP</UnitClassType>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ARGENTINA</CivilizationType>
@@ -275075,18 +275075,6 @@ Fruitstrike
 		</Row>
 		-->
 		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<UnitAIType>UNITAI_ATTACK</UnitAIType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_GAUCHO</UnitType>
 			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
 		</Row>
@@ -276893,7 +276881,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_TANK</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_NOBLE_SWORDSMAN</UnitType>
@@ -279157,21 +279145,6 @@ Fruitstrike
 		</Row>
 		-->
 		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<FlavorType>FLAVOR_RECON</FlavorType>
-			<Flavor>8</Flavor>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<FlavorType>FLAVOR_OFFENSE</FlavorType>
-			<Flavor>9</Flavor>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<FlavorType>FLAVOR_DEFENSE</FlavorType>
-			<Flavor>9</Flavor>
-		</Row>
-		<Row>
 			<UnitType>UNIT_GAUCHO</UnitType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
 			<Flavor>10</Flavor>
@@ -280593,6 +280566,14 @@ Fruitstrike
 			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_GATLINGGUN</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
 		</Row>
@@ -281033,6 +281014,14 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_WWI_TANK</UnitType>
 			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
+			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
+			<PromotionType>PROMOTION_MOBILITY</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_METAL_GEAR</UnitType>
@@ -281936,6 +281925,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -285128,7 +285122,7 @@ Fruitstrike
 			<Yield>100</Yield>
 		</Row>
 		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>100</Yield>
 		</Row>
@@ -302554,24 +302548,26 @@ Fruitstrike
 		-->
 		<Row>
 			<ID>213</ID>
-			<Type>UNIT_ISRAEL_MACCABEE</Type>
-			<Description>TXT_KEY_UNIT_ISRAEL_MACCABEE</Description>
-			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_ISRAEL_MACCABEE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_ISRAEL_MACCABEE_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_MACCABEE</Help>
-			<Combat>14</Combat>
-			<Cost>60</Cost>
-			<FaithCost>120</FaithCost>
+			<Type>UNIT_ISRAEL_MERKAVA</Type>
+			<Description>TXT_KEY_UNIT_ISRAEL_MERKAVA</Description>
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_ISRAEL_MERKAVA_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_ISRAEL_MERKAVA_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_MERKAVA</Help>
+			<Combat>60</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>525</Cost>
+			<FaithCost>780</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>2</Moves>
+			<Moves>4</Moves>
 			<Immobile>false</Immobile>
+			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_SWORDSMAN</Class>
-			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Class>UNITCLASS_WWI_TANK</Class>
+			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
 			<Food>false</Food>
 			<NoBadGoodies>false</NoBadGoodies>
 			<RivalTerritory>false</RivalTerritory>
@@ -302587,14 +302583,14 @@ Fruitstrike
 			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
 			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
 			<PrereqResources>false</PrereqResources>
-			<Mechanized>false</Mechanized>
+			<Mechanized>true</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_IRON_WORKING</PrereqTech>
-			<ObsoleteTech>TECH_STEEL</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass>
+			<PrereqTech>TECH_COMBUSTION</PrereqTech>
+			<ObsoleteTech>TECH_COMBINED_ARMS</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_TANK</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>15</AdvancedStartCost>
+			<AdvancedStartCost>30</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
 			<AirInterceptRange>0</AirInterceptRange>
 			<AirUnitCap>0</AirUnitCap>
@@ -302624,11 +302620,11 @@ Fruitstrike
 			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
-			<Conscription>1</Conscription>
+			<Conscription>0</Conscription>
 			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
 			<NoMaintenance>false</NoMaintenance>
 			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT_U_IROQUOIAN_MOHAWKWARRIOR</UnitArtInfo>
+			<UnitArtInfo>ART_DEF_UNIT_WW1_TANK</UnitArtInfo>
 			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
 			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
 			<LeaderExperience>0</LeaderExperience>
