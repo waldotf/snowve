@@ -44244,7 +44244,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_KRIVIS</BuildingType>
-			<UnitType>UNIT_KRIVIS</UnitTYpe>
+			<UnitType>UNIT_KRIVIS</UnitType>
 			<NumUnits>1</NumUnits>
 		</Row>
 	</Building_FreeUnits>

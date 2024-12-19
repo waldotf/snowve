@@ -37898,7 +37898,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_TERAKOYA_TEXT"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Terakoya)[ENDCOLOR][NEWLINE][NEWLINETerakoya (lit. "temple schools, private elementary schools") were private educational institutions that taught reading and writing to the children of Japanese commoners during the Edo period.
+				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Terakoya)[ENDCOLOR][NEWLINE][NEWLINE] Terakoya (lit. "temple schools, private elementary schools") were private educational institutions that taught reading and writing to the children of Japanese commoners during the Edo period.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_DUCAL_STABLE_TEXT"> 
