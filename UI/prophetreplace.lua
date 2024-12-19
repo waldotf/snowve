@@ -2586,6 +2586,44 @@ function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
 end
 GameEvents.PlayerAdoptPolicy.Add(Honor_AddGlobalHappinessFromWondersOnPolicy);
 
+local TRAD_HAPPY_BUILDING = GameInfoTypes["BUILDING_TRAD_GLOBAL_HAPPY"]
+
+function Trad_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
+	local player = Players[playerID]
+	if (player:HasPolicy(GameInfo.Policies["POLICY_TRADITION_FINISHER"].ID)) then
+		if (isNationalWonder(buildingID)) then
+			print('National Wonder constructed, applying trad happiness')
+			local city = player:GetCityByID(cityID)
+			local iNumToSet = city:GetNumBuilding(TRAD_HAPPY_BUILDING) + 1
+			city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, iNumToSet)
+		end
+	end
+end
+GameEvents.CityConstructed.Add(Trad_CheckBuiltBuildingIsNationalWonder);
+
+function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
+    local player = Players[playerID]
+    local policy = GameInfo.Policies[policyID]
+    local policy_branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]
+
+    if player:IsEverAlive() then
+        if policy_branch == GameInfoTypes["POLICY_BRANCH_TRADITION"] and player:IsPolicyBranchFinished(policy_branch.ID) then
+			if Game.GetActivePlayer() == playerID then
+				for city in player:Cities() do
+					local numNationalWonders = 0
+					for building in GameInfo.Buildings() do
+						if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
+							numNationalWonders = numNationalWonders + 1
+						end
+					end
+					city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, numNationalWonders)
+				end
+			end
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Trad_AddGlobalHappinessFromWondersOnPolicy);
+
 
 -- piety reformation food changes
 -- author: Ashwin

@@ -39643,10 +39643,15 @@ Fruitstrike
 			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
 		</Row>
 		<Row>
-			<ID>9999</ID>
 			<Type>BUILDINGCLASS_HONOR_GLOBAL_HAPPY</Type>
 			<DefaultBuilding>BUILDING_HONOR_GLOBAL_HAPPY</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<NoLimit>1</NoLimit>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_TRAD_GLOBAL_HAPPY</Type>
+			<DefaultBuilding>BUILDING_TRAD_GLOBAL_HAPPY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_DESC</Description>
 			<NoLimit>1</NoLimit>
 		</Row>
 		<Row>
@@ -93885,6 +93890,21 @@ Fruitstrike
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
 			<UnmoddedHappiness>4</UnmoddedHappiness>
+		</Row>
+		<Row>
+			<Type>BUILDING_TRAD_GLOBAL_HAPPY</Type>
+			<BuildingClass>BUILDINGCLASS_TRAD_GLOBAL_HAPPY</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>52</PortraitIndex>
+			<UnmoddedHappiness>1</UnmoddedHappiness>
 		</Row>
 		<Row>
 			<Type>BUILDING_SUPERMARKET</Type>
