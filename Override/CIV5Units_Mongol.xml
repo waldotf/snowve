@@ -142576,13 +142576,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN" />
 		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 50 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION] Production and +1 [ICON_PRODUCTION] Production from each Luxury Resource)</Text>
+			<Text>Use 200 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], [ICON_CULTURE], and +1 of each of those yields from each Luxury Resource)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
 			<Text>Mandirs</Text>
 		</Row>
-			<Delete Tag="TXT_KEY_BUILDING_MAN" />
+
+		<Delete Tag="TXT_KEY_BUILDING_MAN" />
 		<Row Tag="TXT_KEY_BUILDING_MAN">
 			<Text>Mandir</Text>
 		</Row>
@@ -143606,6 +143607,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				An intercontinental ballistic missile (ICBM) is a ballistic missile with a range greater than 5,500 kilometres (3,400 mi),[1] primarily designed for nuclear weapons delivery (delivering one or more thermonuclear warheads). Conventional, chemical, and biological weapons can also be delivered with varying effectiveness, but have never been deployed on ICBMs. Most modern designs support multiple independently targetable reentry vehicle (MIRVs), allowing a single missile to carry several warheads, each of which can strike a different target. The United States, Russia, China, France, India, the United Kingdom, Israel, and North Korea are the only countries known to have operational ICBMs. Incidentally, Pakistan is the only nuclear-armed state that does not possess ICBMs.
 
 				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_MAN_HELP">
+			<Text>
+				Faith building goes here.
 			</Text>
 		</Replace>
 	</Language_en_US>
