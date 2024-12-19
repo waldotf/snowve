@@ -98635,6 +98635,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Default hotkey Alt-S. This order will consume the Great General and heal all of your units in this tile and all adjacent tiles.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_GENERAL_HEAL">
+			<Text>
+				Cult of Personality
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TOTAL_GENERAL_HEAL_HELP">
+			<Text>
+				May sacrifice itself to heal all units in a 1-tile radius.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_ROUTE_TO"> 
 			<Text>
 				Route To
@@ -112740,7 +112750,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULT_PERSONALITY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength (Soldiers) relative to other players.
+				[COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Obtain a free Great General. Great Generals may be sacrificed to heal units in a 1-tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULT_PERSONALITY_TEXT"> 
@@ -113065,7 +113075,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot, Chateau, and Great Person tile.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
@@ -143025,7 +143035,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also gives +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS] Happiness from National Wonders, and allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also gives +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from National Wonders, and allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
