@@ -28825,25 +28825,25 @@ Fruitstrike
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
@@ -29153,6 +29153,31 @@ Fruitstrike
 			<BeliefType>BELIEF_RELSET</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row> 
+			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SWORD_PLOWSHARES</BeliefType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RELIGIOUS_COMMUNITY</BeliefType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_KABBALAH</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 	</Belief_CityYieldChanges>
 
@@ -30179,6 +30204,12 @@ Fruitstrike
 			<BeliefType>BELIEF_DESERT_FOLKLORE</BeliefType>
 			<TerrainType>TERRAIN_DESERT</TerrainType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DESERT_FOLKLORE</BeliefType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -32129,7 +32160,7 @@ Fruitstrike
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
+			<MinPopulation>8</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -48860,7 +48891,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
@@ -48895,7 +48926,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MOSQUE</BuildingType>
@@ -49624,11 +49655,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_VIHARA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VIHARA</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -50235,11 +50261,6 @@ Fruitstrike
 			<BuildingType>BUILDING_CONVICT_PENITENTIARY</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>5</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VIHARA</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>15</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_KNYAZ</BuildingType>
@@ -76011,141 +76032,6 @@ Fruitstrike
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
 		<Row>
-			<ID>208</ID>
-			<Type>BUILDING_VIHARA</Type>
-			<Description>TXT_KEY_BUILDING_VIHARA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<TeamShare>false</TeamShare>
-			<Water>false</Water>
-			<River>false</River>
-			<FreshWater>false</FreshWater>
-			<Mountain>false</Mountain>
-			<NearbyMountainRequired>false</NearbyMountainRequired>
-			<Hill>false</Hill>
-			<Flat>false</Flat>
-			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
-			<BorderObstacle>false</BorderObstacle>
-			<PlayerBorderObstacle>false</PlayerBorderObstacle>
-			<Capital>false</Capital>
-			<GoldenAge>false</GoldenAge>
-			<MapCentering>false</MapCentering>
-			<NeverCapture>false</NeverCapture>
-			<NukeImmune>false</NukeImmune>
-			<AllowsWaterRoutes>false</AllowsWaterRoutes>
-			<ExtraLuxuries>false</ExtraLuxuries>
-			<DiplomaticVoting>false</DiplomaticVoting>
-			<AffectSpiesNow>false</AffectSpiesNow>
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>false</HolyCity>
-			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>0</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>100</ConquestProb>
-			<CitiesPrereq>0</CitiesPrereq>
-			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>0</CultureRateModifier>
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>0</GreatPersonExpendGold>
-			<GoldenAgeModifier>0</GoldenAgeModifier>
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
-			<GlobalExperience>0</GlobalExperience>
-			<FoodKept>0</FoodKept>
-			<Airlift>false</Airlift>
-			<AirModifier>0</AirModifier>
-			<NukeModifier>0</NukeModifier>
-			<NukeExplosionRand>0</NukeExplosionRand>
-			<HealRateChange>0</HealRateChange>
-			<Happiness>1</Happiness>
-			<UnmoddedHappiness>0</UnmoddedHappiness>
-			<UnhappinessModifier>0</UnhappinessModifier>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerXPolicies>0</HappinessPerXPolicies>
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
-			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<MilitaryProductionModifier>0</MilitaryProductionModifier>
-			<SpaceProductionModifier>0</SpaceProductionModifier>
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
-			<BuildingProductionModifier>0</BuildingProductionModifier>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
-			<CapturePlunderModifier>0</CapturePlunderModifier>
-			<PolicyCostModifier>0</PolicyCostModifier>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
-			<PlotBuyCostModifier>0</PlotBuyCostModifier>
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
-			<GlobalPopulationChange>0</GlobalPopulationChange>
-			<TechShare>0</TechShare>
-			<FreeTechs>0</FreeTechs>
-			<FreePolicies>0</FreePolicies>
-			<FreeGreatPeople>0</FreeGreatPeople>
-			<MedianTechPercentChange>0</MedianTechPercentChange>
-			<Gold>0</Gold>
-			<AllowsRangeStrike>false</AllowsRangeStrike>
-			<Espionage>false</Espionage>
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>0</Defense>
-			<ExtraCityHitPoints>0</ExtraCityHitPoints>
-			<GlobalDefenseMod>0</GlobalDefenseMod>
-			<MinorFriendshipChange>0</MinorFriendshipChange>
-			<VictoryPoints>0</VictoryPoints>
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>0</ReligiousPressureModifier>
-			<EspionageModifier>0</EspionageModifier>
-			<GlobalEspionageModifier>0</GlobalEspionageModifier>
-			<ExtraSpies>0</ExtraSpies>
-			<SpyRankChange>0</SpyRankChange>
-			<InstantSpyRankChange>0</InstantSpyRankChange>
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>0</NumTradeRouteBonus>
-			<LandmarksTourismPercent>0</LandmarksTourismPercent>
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_VIHARA</BuildingClass>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-			<SpecialistCount>1</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
-			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<ExtraLeagueVotes>0</ExtraLeagueVotes>
-			<CityWall>false</CityWall>
-			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>5</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
-			<ArtInfoEraVariation>false</ArtInfoEraVariation>
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-			<MountainScienceYield>0</MountainScienceYield>
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
-			<FreeFlatFaith>0</FreeFlatFaith>
-		</Row>
-		<Row>
 			<ID>209</ID>
 			<Type>BUILDING_MANDIR</Type>
 			<Description>TXT_KEY_BUILDING_MANDIR</Description>
@@ -93405,7 +93291,6 @@ Fruitstrike
 		</Row>
 
 		<Delete Type="BUILDING_SYNAGOGUE" />
-		<Delete Type="BUILDING_VIHARA" />
 		<Delete Type="BUILDING_PAGODA" />
 		<Delete Type="BUILDING_MANDIR" />
 		<Delete Type="BUILDING_GURDWARA" />
@@ -93438,7 +93323,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-			<SpecialistCount>0</SpecialistCount>
+			<SpecialistCount>1</SpecialistCount>
 			<ConquestProb>100</ConquestProb>
 			<Happiness>1</Happiness>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
@@ -309735,25 +309620,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Belief_ImprovementYieldChanges>
-	<Belief_CityYieldChanges>
-		<!--
-		<Row> 
-			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		-->
-		<Row> 
-			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-	</Belief_CityYieldChanges>
 
 	<!-- Pantheons -->
 
@@ -309867,23 +309733,6 @@ Fruitstrike
 			<Max>10</Max>
 		</Row>
 	</Belief_MaxYieldModifierPerFollower>
-	<Belief_CityYieldChanges>
-		<Row>
-			<BeliefType>BELIEF_SWORD_PLOWSHARES</BeliefType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RELIGIOUS_COMMUNITY</BeliefType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KABBALAH</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-	</Belief_CityYieldChanges>
 	<Belief_ImprovementYieldChanges>
 		<Row>
 			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
