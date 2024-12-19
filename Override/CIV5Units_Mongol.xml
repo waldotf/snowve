@@ -4094,7 +4094,7 @@
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Workers may Paradrop. </Text>
+			<Text>Cities grow to revealed Pasture tiles when they are founded. </Text>
 		</Row>
 		
 		<!-- names and stuff -->
@@ -17058,6 +17058,28 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_EPIC_STRATEGY"> 
 			<Text>
 				This National Wonder increases a city's [ICON_GREAT_PEOPLE] Great People generation by 25%. It also provides +1 [ICON_CULTURE] Culture. A civilization must have a monument in all cities before it can construct a National Epic.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL"> 
+			<Text>
+				National War Memorial [COLOR_CYAN]*[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_HELP"> 
+			<Text>
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]+25% [ICON_GREAT_PEOPLE] Great People generation in this City.[NEWLINE][NEWLINE]Must have built a Monument in all Cities. The cost goes up the more cities there are in the empire. Upon completion, triggers choice of Ideology.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_PEDIA"> 
+			<Text>
+				The National War Memorial of New Zealand is located next to the Dominion Museum building on Buckle Street, in Wellington, the nation's capital. The war memorial was dedicated in 1932 on Anzac Day (25 April) in commemoration of the First World War. It also officially remembers the New Zealanders who gave their lives in the South African War, World War II and the wars in Korea, Malaysia and Vietnam.
+
+				The War Memorial consists of the War Memorial Carillon, the Hall of Memories, and an unknown New Zealand warrior interred in a tomb constructed in 2004 in front of the Hall of Memories. It was registered in 1990 by Heritage New Zealand as a Category 1 Historic Place.[1]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_STRATEGY"> 
+			<Text>
+				This National Wonder increases a city's [ICON_GREAT_PEOPLE] Great People generation by 25%. It also provides +1 [ICON_CULTURE] Culture. A civilization must have a monument in all cities before it can construct a National Epic. The National War Memorial also triggers choice of Ideology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_TREASURY"> 
@@ -137742,7 +137764,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_WALRUS"> 
 			<Text>
-				Unique unit available only to New Zealand. Much cheaper and weaker than the Fighter that it replaces, but is available earlier (at Electronics).
+				Unique unit available only to New Zealand. Cheaper than the Fighter that it replaces, and is available earlier (at Electronics). Starts with the Range promotion for free.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ZULU_IMPI"> 
