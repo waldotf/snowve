@@ -257787,11 +257787,15 @@ Fruitstrike
 
 	<Trait_YieldChangesPerImportedLuxury>
 		<Delete />
-
+		<Row>
+			<TraitType>TRAIT_VENEZ</TraitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
 		<Row>
 			<TraitType>TRAIT_VENEZ</TraitType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 	</Trait_YieldChangesPerImportedLuxury>
 
@@ -257807,7 +257811,12 @@ Fruitstrike
 		<Row>
 			<TraitType>TRAIT_VENEZ</TraitType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>4</Yield>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VENEZ</TraitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Trait_YieldChangesPerExportedLuxury>	
 	<Table name="Trait_YieldModifiers">

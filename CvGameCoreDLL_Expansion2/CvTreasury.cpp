@@ -464,8 +464,10 @@ int CvTreasury::GetGoldPerTurnFromTraits() const
 			// Is it a luxury?
 			if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 			{
-				bonus += importMultiplier * m_pPlayer->getResourceImport(eResourceLoop);
-				bonus += exportMultiplier * m_pPlayer->getResourceExport(eResourceLoop);
+				int numImported = m_pPlayer->getResourceImport(eResourceLoop);
+				int numExported = m_pPlayer->getResourceExport(eResourceLoop);
+				bonus += importMultiplier * std::max(numImported - numExported, 0);
+				bonus += exportMultiplier * std::max(numExported - numImported, 0);
 			}
 		}
 	}

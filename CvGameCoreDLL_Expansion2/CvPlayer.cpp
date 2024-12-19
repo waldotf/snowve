@@ -10892,8 +10892,10 @@ int CvPlayer::GetJONSCulturePerTurnFromTraits() const
 		// Is it a luxury?
 		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 		{
-			bonus += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_CULTURE) * getResourceImport(eResourceLoop);
-			bonus += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_CULTURE) * getResourceExport(eResourceLoop);
+			int numImported = getResourceImport(eResourceLoop);
+			int numExported = getResourceExport(eResourceLoop);
+			bonus += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_CULTURE) * std::max(numImported - numExported, 0);
+			bonus += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_CULTURE) * std::max(numExported - numImported, 0);
 		}
 	}
 	return bonus;
@@ -12286,8 +12288,10 @@ int CvPlayer::GetFaithPerTurnFromTraits() const
 		// Is it a luxury?
 		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 		{
-			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_FAITH) * getResourceImport(eResourceLoop);
-			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_FAITH) * getResourceExport(eResourceLoop);
+			int numImported = getResourceImport(eResourceLoop);
+			int numExported = getResourceExport(eResourceLoop);
+			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_FAITH) * std::max(numImported - numExported, 0);
+			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_FAITH) * std::max(numExported - numImported, 0);
 		}
 	}
 	return iFaithPerTurn;
@@ -19674,8 +19678,10 @@ int CvPlayer::GetScienceFromTraitsTimes100() const
 		// Is it a luxury?
 		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 		{
-			iScience += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_SCIENCE) * getResourceImport(eResourceLoop);
-			iScience += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_SCIENCE) * getResourceExport(eResourceLoop);
+			int numImported = getResourceImport(eResourceLoop);
+			int numExported = getResourceExport(eResourceLoop);
+			iScience += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_SCIENCE) * std::max(numImported - numExported, 0);
+			iScience += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_SCIENCE) * std::max(numExported - numImported, 0);
 		}
 	}
 	return iScience;
