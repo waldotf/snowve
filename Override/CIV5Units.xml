@@ -222201,7 +222201,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>5</GridX>
+			<GridX>4</GridX>
 			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -222523,8 +222523,8 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
-			<GridY>2</GridY>
+			<GridX>2</GridX>
+			<GridY>3</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
@@ -222684,7 +222684,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>1</GridX>
+			<GridX>4</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -222845,8 +222845,8 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
-			<GridY>3</GridY>
+			<GridX>2</GridX>
+			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
@@ -222967,7 +222967,7 @@ Fruitstrike
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier>
 			<CityStateTradeChange>0</CityStateTradeChange>
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier>
-			<InternalTradeRouteYieldModifier>0</InternalTradeRouteYieldModifier>
+			<InternalTradeRouteYieldModifier>25</InternalTradeRouteYieldModifier>
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier>
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier>
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier>
@@ -224871,7 +224871,7 @@ Fruitstrike
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier>
 			<CityStateTradeChange>0</CityStateTradeChange>
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier>
-			<InternalTradeRouteYieldModifier>0</InternalTradeRouteYieldModifier>
+			<InternalTradeRouteYieldModifier>25</InternalTradeRouteYieldModifier>
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier>
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier>
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier>
@@ -239059,6 +239059,21 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<Happiness>4</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CARAVANS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CARAVANS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
 	</Policy_BuildingClassHappiness>
 
 	<Table name="Policy_BuildingClassProductionModifiers">
@@ -240332,19 +240347,19 @@ Fruitstrike
 			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_AESTHETICS</PolicyType>
@@ -242739,7 +242754,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_PROTECTIONISM</PolicyType>
-			<PrereqPolicy>POLICY_MERCANTILISM</PrereqPolicy>
+			<PrereqPolicy>POLICY_ENTREPRENEURSHIP</PrereqPolicy>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
@@ -307822,11 +307837,6 @@ Fruitstrike
 			<CultureChange>4</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CARAVANS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
-			<CultureChange>0</CultureChange>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 			<CultureChange>1</CultureChange>
@@ -307904,13 +307914,6 @@ Fruitstrike
 			<Count>1</Count>
 		</Row>
 	</Policy_FreeUnitClasses>
-	<Policy_BuildingClassHappiness>
-		<Row>
-			<PolicyType>POLICY_PIETY_FINISHER</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<Happiness>4</Happiness>
-		</Row>
-	</Policy_BuildingClassHappiness>
 
 	<!-- Religion -->
 	<!-- Buildings -->
@@ -312183,11 +312186,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CARAVANS</PolicyType>
-			<PrereqPolicy>POLICY_ENTREPRENEURSHIP</PrereqPolicy>
+			<PrereqPolicy>POLICY_TRADE_UNIONS</PrereqPolicy>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MERCANTILISM</PolicyType>
-			<PrereqPolicy>POLICY_ENTREPRENEURSHIP</PrereqPolicy>
+			<PrereqPolicy>POLICY_PROTECTIONISM</PrereqPolicy>
 		</Row>
 	</Policy_PrereqPolicies>
 	<Policy_FreeUnitClasses>
