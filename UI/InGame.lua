@@ -1267,6 +1267,7 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
+ContextPtr:LoadNewContext("snowveutilities")
 ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
 ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")
@@ -1276,8 +1277,13 @@ ContextPtr:LoadNewContext("Patronage5_Consulates")
 ContextPtr:LoadNewContext("T1_CovertAction")
 ContextPtr:LoadNewContext("T1_EconomicUnion")
 ContextPtr:LoadNewContext("prophetreplace")
-ContextPtr:LoadNewContext("krivis")
+--[[ContextPtr:LoadNewContext("krivis")
 ContextPtr:LoadNewContext("heart")
 ContextPtr:LoadNewContext("yaink")
-ContextPtr:LoadNewContext("france")
+ContextPtr:LoadNewContext("france")--]]
 ContextPtr:LoadNewContext("mountain")
+ContextPtr:LoadNewContext("RevealOptions")
+ContextPtr:LoadNewContext("egypt")
+ContextPtr:LoadNewContext("indonesia")
+ContextPtr:LoadNewContext("lithuania")
+ContextPtr:LoadNewContext("new_zealand")

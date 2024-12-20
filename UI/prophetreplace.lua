@@ -1,70 +1,9 @@
 
 -- Author: EnormousApplePie & Lek10
 
---=================================================================================================================
---=================================================================================================================
-						-- GLOBALS (from JFD)
---=================================================================================================================
---=================================================================================================================
-
-local g_ConvertTextKey  		= Locale.ConvertTextKey
-local g_MapGetPlot				= Map.GetPlot
-local g_MathCeil				= math.ceil
-local g_MathFloor				= math.floor
-local g_MathMax					= math.max
-local g_MathMin					= math.min
-
 include("PlotIterators")
 include("FLuaVector.lua")
-
---=================================================================================================================
---=================================================================================================================
-						--PRACTICAL FUNCTIONS (Eg: Calculations, random, optimizations, utils)
---=================================================================================================================
---=================================================================================================================
-
--- GetRandom number
-function GetRandom(lower, upper)
-        return Game.Rand((upper + 1) - lower, "") + lower
- end
---Game_GetRound (from JFD)
-function Game_GetRound(num, idp)
-	local mult = 10^(idp or 0)
-	return g_MathFloor(num * mult + 0.5) / mult
-end
-local g_GetRound = Game_GetRound
-
-
---IscivActive (from JFD)
-local iPracticalNumCivs = (GameDefines.MAX_MAJOR_CIVS - 1)
-
-function JFD_IsCivilisationActive(civilizationID)
-	for iSlot = 0, iPracticalNumCivs, 1 do
-		local slotStatus = PreGame.GetSlotStatus(iSlot)
-		if (slotStatus == SlotStatus["SS_TAKEN"] or slotStatus == SlotStatus["SS_COMPUTER"]) then
-			if PreGame.GetCivilization(iSlot) == civilizationID then
-				return true
-			end
-		end
-	end
-	return false
-end
-
-function JFD_GetNumDomesticRoutesFromThisCity(player, city) -- for both Sea and Land
-	local tradeRoutes = player:GetTradeRoutes()
-	local numDomesticRoutes = 0
-	for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
-		local domain = tradeRoute.Domain
-		local originatingCity = tradeRoute.FromCity
-		local targetCity = tradeRoute.ToCity
-		if targetCity and originatingCity == city then
-			numDomesticRoutes = numDomesticRoutes + 1
-		end
-	end
-	
-	return numDomesticRoutes
-end
-
+include("snowveutilities.lua")
 
 --=================================================================================================================
 --=================================================================================================================
@@ -156,7 +95,6 @@ local tundraHammersBuilding = GameInfoTypes["BUILDING_TUNDRA_HAMMERS"]
 local philoTech = GameInfoTypes["TECH_PHILOSOPHY"]
 if bIsActive then
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-	print("working: norway ontechbonus")
 	for playerID, player in pairs(Players) do
 		local player = Players[playerID];
 		if player:GetCivilizationType() == iCiv then
@@ -188,7 +126,6 @@ local iCiv = GameInfoTypes["CIVILIZATION_JER"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 if bIsActive then
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-	print("working: jerusalem ontechbonus")
 	for playerID, player in pairs(Players) do
 		local player = Players[playerID];
 		if player:GetCivilizationType() == iCiv then
@@ -589,30 +526,6 @@ if bIsActive then
 	 GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
 end
 
-
-local iCiv = GameInfoTypes["CIVILIZATION_BABYLON"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-
-function BabylonCityPopulationStarved(cityX, cityY, oldPopulation, newPopulation)
-	local plot = Map.GetPlot(cityX, cityY)
-	if plot:IsCity() then
-		local city = plot:GetPlotCity()
-
-		if (oldPopulation > newPopulation) then
-			print('city starved')
-			local numDegen = city:GetNumBuilding(GameInfoTypes["BUILDING_FULL_DEGEN_TRAIT"])
-			local degenToAdd = math.ceil(newPopulation / 4)
-			print(string.format('num degen: %d, degen to add: %d', numDegen, degenToAdd))
-			city:SetNumRealBuilding(GameInfoTypes["BUILDING_FULL_DEGEN_TRAIT"], numDegen + degenToAdd)
-		end
-	end
-end
-
-if bIsActive then
-	GameEvents.SetPopulation.Add(BabylonCityPopulationStarved)
-end
-
 -- bolivia UA. Couldn't bother with the button UI, too much of a time sink ~EAP
 local iCiv = GameInfoTypes["CIVILIZATION_LEU_BOLIVIA_BELZU"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
@@ -657,7 +570,7 @@ local function JFD_BoliviaBelzu_PlayerDoTurn(playerID)
 	local unitColoradoID			= GameInfoTypes["UNIT_COLORADO"]
 	local unitColoradoStrengthBase	= GameInfo.Units[unitColoradoID].Combat
 	local numHappiness = player:GetExcessHappiness()
-	local numBonusCombatStrength = g_MathMin(g_GetRound(numHappiness/5))
+	local numBonusCombatStrength = math.min(Game_GetRound(numHappiness/5))
 	local unitColoradoStrength = 40
 	if (numBonusCombatStrength > 0 ) then
 		unitColoradoStrength = unitColoradoStrengthBase + (numBonusCombatStrength * 2)
@@ -668,10 +581,11 @@ local function JFD_BoliviaBelzu_PlayerDoTurn(playerID)
 		end
 	end
 end
-	GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
-	GameEvents.UnitSetXY.Add(JFD_BoliviaBelzu_PlayerDoTurn)
+
 if bIsActive then
 	GameEvents.GreatPersonExpended.Add(IsPersonExpended)
+	GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
+	GameEvents.UnitSetXY.Add(JFD_BoliviaBelzu_PlayerDoTurn)
 end
 
 -- mongolia additional UA. This is where the spice begins ~EAP
@@ -722,10 +636,14 @@ GameEvents.PlayerDoTurn.Add(RomaniaGACulture)
 end
 
 -- California UA, food carryover during Golden Age and ga points from growing
+-- california silicon valley yields
 
 local iCiv = GameInfoTypes["CIVILIZATION_CALI"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 local caliFoodBuilding = GameInfoTypes["BUILDING_CALIFORNIA_TRAIT"]
+local siliconValley = GameInfoTypes["BUILDING_SILICON_VALLEY"]
+local cali1 = GameInfoTypes["BUILDING_CALIFORNIA_SILICON_1"]
+local cali2 = GameInfoTypes["BUILDING_CALIFORNIA_SILICON_2"]
 
 function CaliforniaGAFood(playerID)
 	local player = Players[playerID]
@@ -749,10 +667,55 @@ function CaliforniaGAPoints(iX, iY, oldPopulation, newPopulation)
 	end
 end
 
+function CaliforniaSiliconYieldsTech(iTeam, iTech, bAdopted)
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == iCiv then
+			if player:GetTeam() == iTeam then
+				if (iTech == GameInfoTypes["TECH_ECONOMICS"]) then
+					if player:IsAlive() then
+						for city in player:Cities() do
+								if city:IsHasBuilding(siliconValley) then
+										city:SetNumRealBuilding(cali1, 1)
+								end
+						end
+					end
+				end
+				if (iTech == GameInfoTypes["TECH_COMPUTERS"]) then
+					if player:IsAlive() then
+						for city in player:Cities() do
+								if city:IsHasBuilding(siliconValley) then
+										city:SetNumRealBuilding(cali2, 1)
+								end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+function CaliforniaSiliconYieldsBuilt(playerID, cityID, buildingID)
+	local player = Players[playerID]
+	local city = player:GetCityByID(cityID)
+	if buildingID == siliconValley then
+		if Teams[player:GetTeam()]:IsHasTech(GameInfoTypes["TECH_ECONOMICS"]) then
+			city:SetNumRealBuilding(cali1, 1)
+			if Teams[player:GetTeam()]:IsHasTech(GameInfoTypes["TECH_COMPUTERS"]) then
+				city:SetNumRealBuilding(cali2, 1)
+			end
+		end
+	end
+end
+
 if bIsActive then
-	GameEvents.PlayerDoTurn.Add(CaliforniaGAFood)
+	GameEvents.TeamSetHasTech.Add(CaliforniaGAFood)
+	GameEvents.TeamSetHasTech.Add(CaliforniaSiliconYieldsTech)
+	GameEvents.CityConstructed.Add(CaliforniaSiliconYieldsBuilt)
 	GameEvents.SetPopulation.Add(CaliforniaGAPoints)
 end
+
+
 
 -- Maori Promotion (UA) 
 -- Code by EnormousApplePie
@@ -1403,9 +1366,7 @@ local iCiv = GameInfoTypes["CIVILIZATION_MYSORE"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 if bIsActive then
-print("loaded mysore ua")
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-	print("working: mysore UA")
 	for playerID, player in pairs(Players) do
 		local player = Players[playerID];
 		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MYSORE"] then
@@ -1419,6 +1380,27 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 	end
 end)
 end
+
+-- france free building
+local iCiv = GameInfoTypes["CIVILIZATION_FRANCE"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+if bIsActive then
+GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+	for playerID, player in pairs(Players) do
+		local player = Players[playerID];
+		if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_FRANCE"] then
+			if player:GetTeam() == iTeam then
+				if (iTech == GameInfoTypes["TECH_WRITING"]) then
+					local pCity = player:GetCapitalCity();
+					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_LIGHT"], 1);
+				end
+			end
+		end
+	end
+end)
+end
+
 ----------------------------------------------------------
 -------------------- DUMMY POLICIES ----------------------
 ----------------------------------------------------------
@@ -1916,7 +1898,6 @@ end
 --_________________________________________________________________________________________________________________________________________________________________________________________________________
 
 
-
 local iCiv = GameInfoTypes["CIVILIZATION_AZTEC"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
@@ -1967,39 +1948,6 @@ end
 if bIsActive then
 	Events.SerialEventUnitCreated.Add(TibetOverride)
 end
-
-
--- krivis
--- Author: lek10
--- DateCreated: 4/25/2018 8:23:15 PM
---------------------------------------------------------------
-
-local sUnitType = "UNIT_PROPHET"
-local iProphetID = GameInfo.Units.UNIT_PROPHET.ID
-local iProphetOverride = GameInfo.Units.UNIT_KRIVIS.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_LITHUANIA"].ID
-local iCiv = GameInfoTypes["CIVILIZATION_LITHUANIA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-function KriviOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == iProphetID) then
-                    local newUnit = pPlayer:InitUnit(iProphetOverride, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(KriviOverride)
-end
-
 
 -- mpiambina
 -- Author: lek10
@@ -2601,15 +2549,6 @@ local NATIONAL_WONDER_CLASSES = {
 	'BUILDINGCLASS_TOURIST_CENTER'
 }
 
-local function array_has_value(tab, val)
-	for index, value in ipairs(tab) do
-			if value == val then
-					return true
-			end
-	end
-	return false
-end
-
 local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
 
 function isNationalWonder(buildingID)
@@ -2646,6 +2585,44 @@ function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
 	end
 end
 GameEvents.PlayerAdoptPolicy.Add(Honor_AddGlobalHappinessFromWondersOnPolicy);
+
+local TRAD_HAPPY_BUILDING = GameInfoTypes["BUILDING_TRAD_GLOBAL_HAPPY"]
+
+function Trad_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
+	local player = Players[playerID]
+	if (player:HasPolicy(GameInfo.Policies["POLICY_TRADITION_FINISHER"].ID)) then
+		if (isNationalWonder(buildingID)) then
+			print('National Wonder constructed, applying trad happiness')
+			local city = player:GetCityByID(cityID)
+			local iNumToSet = city:GetNumBuilding(TRAD_HAPPY_BUILDING) + 1
+			city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, iNumToSet)
+		end
+	end
+end
+GameEvents.CityConstructed.Add(Trad_CheckBuiltBuildingIsNationalWonder);
+
+function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
+    local player = Players[playerID]
+    local policy = GameInfo.Policies[policyID]
+    local policy_branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]
+
+    if player:IsEverAlive() then
+        if policy_branch == GameInfoTypes["POLICY_BRANCH_TRADITION"] and player:IsPolicyBranchFinished(policy_branch.ID) then
+			if Game.GetActivePlayer() == playerID then
+				for city in player:Cities() do
+					local numNationalWonders = 0
+					for building in GameInfo.Buildings() do
+						if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
+							numNationalWonders = numNationalWonders + 1
+						end
+					end
+					city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, numNationalWonders)
+				end
+			end
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Trad_AddGlobalHappinessFromWondersOnPolicy);
 
 
 -- piety reformation food changes
@@ -2847,6 +2824,30 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
+-- Macedonia General Heal
+-- Author: Ashwin
+-- Date: 12/11/2024
+
+local civMace = GameInfoTypes["CIVILIZATION_MACEDON"]
+local maceIsActive = JFD_IsCivilisationActive(civMace)
+local promotionID = GameInfoTypes["PROMOTION_GENERAL_HEAL"]
+local generalID = GameInfoTypes["UNIT_GREAT_GENERAL"]
+local honorGeneralID = GameInfoTypes["UNIT_HONOR_GENERAL"]
+
+function MaceGeneralHealPromotion(playerID, unitID)
+	local pPlayer = Players[playerID]
+	if pPlayer and pPlayer:IsAlive() and pPlayer:GetCivilizationType() == civMace then
+		local unit = pPlayer:GetUnitByID(unitID)
+		if unit:GetUnitType() == generalID or unit:GetUnitType() == honorGeneralID then 
+			unit:SetHasPromotion(promotionID, true)
+		end
+	end
+end
+
+if maceIsActive then
+	Events.SerialEventUnitCreated.Add(MaceGeneralHealPromotion)
+end
+
 -- Hoover Dam 
 -- Author: Ashwin
 
@@ -2949,141 +2950,3 @@ if bIsActive then
 	GameEvents.RebaseTo.Add(OnUnitRebased)
 end
 --]]
-
--- map reveal options 
--- Author: Ashwin
--- Date: 11/15/24
-
-local bRevealWonders = Game.IsOption("GAMEOPTION_REVEAL_WONDERS")
-local bRevealSides = Game.IsOption("GAMEOPTION_REVEAL_SIDES")
-local bLuxuryCount = Game.IsOption("GAMEOPTION_LUXURY_COUNT")
-local bPantheonCount = Game.IsOption("GAMEOPTION_PANTHEON_COUNT")
-worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
-luxIDs = {13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 53, 56, 57,}
-luxCount = {}
-campIDs = {9, 19, 20, 33, 40}
-campCount = 0
-harvestIDs = {6, 55}
-harvestCount = 0
-
-function MapReveals()
-	turn = Game.GetGameTurn()
-	if turn < 10 then
-		iMaxX = Map.GetWidth()
-		iMaxY = Map.GetHeight()
-		iTeam1 = Players[0]:GetTeam()
-		iTeam2 = Players[1]:GetTeam()
-		local pPlot
-		for x = 0, iMaxX-1 do
-			for y = 0, iMaxY-1 do
-				pPlot = Map.GetPlot(x, y)
-				if pPlot then
-					if bRevealSides then
-						revealPlot(pPlot, iTeam1, iTeam2, iMaxX)
-					elseif bRevealWonders then
-						revealWonder(pPlot, iTeam1, iTeam2, iMaxX)
-					end
-					if bLuxuryCount or bPantheonCount then
-						local resourceID = pPlot:GetResourceType(-1)
-						if bLuxuryCount then
-							countLuxury(resourceID)
-						end
-						if bPantheonCount then
-							countPantheon(resourceID)
-						end
-					end
-				end
-			end
-		end
-		if bLuxuryCount then
-			luxuryNotification()
-		end
-		if bPantheonCount then
-			pantheonNotification()
-		end
-	end
-end
-
-function revealPlot(pPlot, iTeam1, iTeam2, iMaxX)
-	if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
-		pPlot:SetRevealed(iTeam1, true)
-	elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
-		pPlot:SetRevealed(iTeam2, true)
-	end
-end
-
-function revealWonder(pPlot, iTeam1, iTeam2, iMaxX)
-	local featureID = pPlot:GetFeatureType()
-	if array_has_value(worldWonders, featureID) then
-		revealPlot(pPlot, iTeam1, iTeam2, iMaxX)
-	end
-end
-
-function countLuxury(resourceID)
-	if array_has_value(luxIDs, resourceID) then
-		if luxCount[resourceID] == nil then
-			luxCount[resourceID] = 0
-		end
-		luxCount[resourceID] = luxCount[resourceID] + 1
-	end
-end
-
-function countPantheon(resourceID)
-	if array_has_value(campIDs, resourceID) then
-		campCount = campCount + 1
-	end
-	if array_has_value(harvestIDs, resourceID) then
-		harvestCount = harvestCount + 1
-	end
-end
-
-function luxuryNotification()
-	local numLuxes = 0
-	local numSingles = 0
-	local numDupes = 0
-	local numTrips = 0
-	local numQuads = 0
-	for lux, count in pairs(luxCount) do
-		if count ~= 0 then 
-			numLuxes = numLuxes + 1
-			if count == 2 then
-				numSingles = numSingles + 1
-			elseif count == 4 then
-				numDupes = numDupes + 1
-			elseif count == 6 then 
-				numTrips = numTrips + 1
-			elseif count >= 8 then 
-				numQuads = numQuads + 1
-			end
-		end
-	end
-	iTeam1 = Players[0]:GetTeam()
-	local teamSize = 0
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID]
-		if player:GetTeam() == iTeam1 then
-			teamSize = teamSize + 1
-		end
-	end
-	for playerID, player in pairs(Players) do
-		if teamSize == 1 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map.", numLuxes), "Luxury Count", -1, -1, -1)
-		elseif teamSize == 2 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons and %d (at least) duplicates.", numLuxes, numSingles, numDupes + numTrips + numQuads), "Luxury Count", -1, -1, -1)
-		elseif teamSize == 3 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons, %d duplicates, and %d (at least) triplicates.", numLuxes, numSingles, numDupes, numTrips + numQuads), "Luxury Count", -1, -1, -1)
-		else
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons, %d duplicates, and %d triplicates, and %d (at least) quadruplicates.", numLuxes, numSingles, numDupes, numTrips, numQuads), "Luxury Count", -1, -1, -1)
-		end
-	end
-end
-
-function pantheonNotification()
-	for playerID, player in pairs(Players) do
-		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d Goddess of the Hunt tiles and %d Harvest Festival tiles on the map.", campCount / 2, harvestCount / 2), "Pantheon Count", -1, -1, -1)
-	end
-end
-
-if (bRevealWonders or bRevealSides or bLuxuryCount or bPantheonCount) then 
-	Events.SequenceGameInitComplete.Add(MapReveals)
-end

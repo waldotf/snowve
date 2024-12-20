@@ -1447,6 +1447,30 @@
 			<IconIndex>0</IconIndex>
 			<IconAtlas>UNIT_ACTION_CHANGE_HOME_CITY</IconAtlas>
 		</Row>
+		<Row>
+			<ID>58</ID>
+			<Type>MISSION_GENERAL_HEAL</Type>
+			<Description>TXT_KEY_MISSION_GENERAL_HEAL</Description>
+			<Help>TXT_KEY_MISSION_GENERAL_HEAL_HELP</Help>
+			<HotKey>KB_S</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>199</OrderPriority>
+			<AltDown>true</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Visible>true</Visible>
+			<Time>25</Time>
+			<Target>false</Target>
+			<Build>false</Build>
+			<Sound>false</Sound>
+			<EntityEventType>ENTITY_EVENT_GREAT_EVENT</EntityEventType>
+			<IconIndex>3</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS_RELIGION</IconAtlas>
+		</Row>
 	</Missions>
 	<Table name="Builds">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
@@ -2868,7 +2892,7 @@
 			<ShiftDownAlt>false</ShiftDownAlt>
 			<CtrlDown>false</CtrlDown>
 			<CtrlDownAlt>false</CtrlDownAlt>
-			<Time>400</Time>
+			<Time>500</Time>
 			<Cost>0</Cost>
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
 			<Kill>false</Kill>
@@ -2898,7 +2922,7 @@
 			<ShiftDownAlt>false</ShiftDownAlt>
 			<CtrlDown>false</CtrlDown>
 			<CtrlDownAlt>false</CtrlDownAlt>
-			<Time>400</Time>
+			<Time>500</Time>
 			<Cost>0</Cost>
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
 			<Kill>false</Kill>
@@ -5138,6 +5162,8 @@
 		<Column name="HeavyChargeDownhill" type="INTEGER" default="0" />
 		<Column name="GiveDomain" type="TEXT" default="0" reference="Domains(Type)" />
 		<Column name="PillageRangedAttack" type="boolean" default="0" />
+		<Column name="AllowsCrossMountains" type="boolean" default="0" />
+		<Column name="GeneralHeal" type="boolean" default="0" />
 	</Table>
 	<UnitPromotions>
 		<Delete />
@@ -34355,7 +34381,7 @@
 			<HoveringUnit>false</HoveringUnit>
 			<FlatMovementCost>false</FlatMovementCost>
 			<CanMoveImpassable>false</CanMoveImpassable>
-			<NoCapture>false</NoCapture>
+			<NoCapture>true</NoCapture>
 			<OnlyDefensive>false</OnlyDefensive>
 			<NoDefensiveBonus>false</NoDefensiveBonus>
 			<NukeImmune>false</NukeImmune>
@@ -34449,6 +34475,7 @@
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>20</HeavyChargeDownhill>
+			<AllowsCrossMountains>true</AllowsCrossMountains>
 		</Row>
 		<Row>
 			<ID>237</ID>
@@ -44895,6 +44922,16 @@
 			<RoughDefense>-30</RoughDefense>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_TOTAL_AGRO</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_GENERAL_HEAL</Type>
+			<Description>TXT_KEY_GENERAL_HEAL</Description>
+			<Help>TXT_KEY_PROMOTION_TOTAL_GENERAL_HEAL_HELP</Help>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>KRIS_SWORDSMAN_PROMOTION_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<GeneralHeal>true</GeneralHeal>
+			<PediaEntry>TXT_KEY_PROMOTION_GENERAL_HEAL</PediaEntry>
 		</Row>
 	</UnitPromotions>
 	<!-- hotkey changes (Ashwin)

@@ -1,0 +1,69 @@
+
+--=================================================================================================================
+--=================================================================================================================
+						-- GLOBALS (from JFD)
+--=================================================================================================================
+--=================================================================================================================
+
+local g_ConvertTextKey  		= Locale.ConvertTextKey
+local g_MapGetPlot				= Map.GetPlot
+local g_MathCeil				= math.ceil
+local g_MathFloor				= math.floor
+local g_MathMax					= math.max
+local g_MathMin					= math.min
+
+--=================================================================================================================
+--=================================================================================================================
+						--PRACTICAL FUNCTIONS (Eg: Calculations, random, optimizations, utils)
+--=================================================================================================================
+--=================================================================================================================
+
+-- GetRandom number
+function GetRandom(lower, upper)
+    return Game.Rand((upper + 1) - lower, "") + lower
+end
+
+--Game_GetRound (from JFD)
+function Game_GetRound(num, idp)
+    local mult = 10^(idp or 0)
+    return g_MathFloor(num * mult + 0.5) / mult
+end
+local g_GetRound = Game_GetRound
+
+
+function JFD_GetNumDomesticRoutesFromThisCity(player, city) -- for both Sea and Land
+    local tradeRoutes = player:GetTradeRoutes()
+    local numDomesticRoutes = 0
+    for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
+        local domain = tradeRoute.Domain
+        local originatingCity = tradeRoute.FromCity
+        local targetCity = tradeRoute.ToCity
+        if targetCity and originatingCity == city then
+            numDomesticRoutes = numDomesticRoutes + 1
+        end
+    end
+return numDomesticRoutes
+end
+
+local iPracticalNumCivs = (GameDefines.MAX_MAJOR_CIVS - 1)
+
+function JFD_IsCivilisationActive(civilizationID)
+	for iSlot = 0, iPracticalNumCivs, 1 do
+		local slotStatus = PreGame.GetSlotStatus(iSlot)
+		if (slotStatus == SlotStatus["SS_TAKEN"] or slotStatus == SlotStatus["SS_COMPUTER"]) then
+			if PreGame.GetCivilization(iSlot) == civilizationID then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function array_has_value(tab, val)
+	for index, value in ipairs(tab) do
+			if value == val then
+					return true
+			end
+	end
+	return false
+end

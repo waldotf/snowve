@@ -55,7 +55,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+2 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, 1 Artist Slot), Writing Auditorium (+2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and a Vocal Chamber (+1 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] and +3 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -349,10 +349,10 @@
 		<Text>Silicon Valley is a region in Northern California that is a global center for high technology and innovation. Located in the southern part of the San Francisco Bay Area, it corresponds roughly to the geographical area of the Santa Clara Valley. The term "Silicon Valley" refers to the area in which high-tech business has proliferated in Northern California, and it also serves as a general metonym for California's high-tech business sector. (Wikipedia)</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_HELP">			
-		<Text>Unique building for California. Replaces the East India Company, but is available at Computers instead of the normal technology. In addition to the normal effects, provides +50% Science and +50% Production on the city.</Text>
+		<Text>Unique building for California. Replaces the National Epic. In addition to the normal effects, provides +4 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold. It also provides +20% [ICON_RESEARCH] Science and +20% [ICON_PRODUCTION] Production in the city at Economics, and then another 30% of those yields at Computers.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_STRATEGY">			
-		<Text>Available much later than the usual East India Company, the Silicon Valley should be placed in an incredibly strong city so that you get any bonus out of it at all.</Text>
+		<Text>The Silicon Valley should be placed in an incredibly strong city so that you get any bonus out of it at all.</Text>
 	</Row>
 
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_0">			
@@ -2865,7 +2865,7 @@
 	<!-- v28 Chile -->
 	
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON">
-			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Admiral at the Compass technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%.
+			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Artist at the Astronomy technology. Melee and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units' combat strength by 25%.
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON_SHORT">
@@ -4094,7 +4094,7 @@
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Workers may Paradrop. </Text>
+			<Text>Cities grow to revealed Pasture tiles when they are founded. </Text>
 		</Row>
 		
 		<!-- names and stuff -->
@@ -4690,7 +4690,7 @@
 			<Text>King Ezana's Stele[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_EZANA_EPIC_HELP">
-			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]The cost goes up the more cities there are in the empire. Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE] Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_ROCK_HEWN_HELP">
 			<Text>Can only be built on Hills or on Quarry resources. Provides extra [ICON_PRODUCTION] Production and [ICON_PEACE] Faith.</Text>
@@ -8222,7 +8222,7 @@
 		</Replace>
 			<Replace Tag="TXT_KEY_TRAIT_PRIDE">
 				<Text>
-					Build Pastures and Farms twice as fast.
+					Build Pastures and Farms more quickly.
 				</Text>
 			</Replace>
 			<Replace Tag="TXT_KEY_TRAIT_PRIDE_SHORT">
@@ -8443,35 +8443,19 @@
 		<Replace Tag="TXT_KEY_TRAIT_PROMISED_LAND_SHORT">
 			<Text>Promised Land</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_ISRAEL_MACCABEE">
-			<Text>Maccabee</Text>
+		<Replace Tag="TXT_KEY_UNIT_ISRAEL_MERKAVA">
+			<Text>Merkava</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_HELP_MACCABEE">
-			<Text>Replaces the Swordsmen. Is marginally cheaper and earns 100% of the opponents strength as [ICON_PEACE] Faith.</Text>
+		<Replace Tag="TXT_KEY_UNIT_HELP_MERKAVA">
+			<Text>Replaces the Landship. Starts with the Mobility promotion and earns 100% of opponent strength as [ICON_PEACE] Faith.</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_ANTIQUITY_ISRAEL_MACCABEE_TEXT">
+		<Replace Tag="TXT_KEY_CIV5_ANTIQUITY_ISRAEL_MERKAVA_TEXT">
 			<Text>
-				Much is known about the miracle of Chanukah and its subsequent impact on Jewish life. However, little is known about the battles that were fought by Judah the Maccabee and his sons. The Maccabean revolt began in 167 BCE and were at a time that there was no organized Jewish force that had engaged in any warfare. Judah the Maccabee used his genius in a manner radically different from his predecessors.
-				[NEWLINE][NEWLINE]
-				In order to fully understand the genius of Judah the Maccabee, we must understand the state of warfare which was used in those times. Greek and Roman armies were powerful, well trained, well financed, and disciplined. The Jews in that time period were basically farmers, they had lived in relative peace and had not resorted to any form of an army. Yet, after a decree was made that pigs be slaughter, offered to the Greek gods, and eaten, the revolt ensued. Mattisyahu, the Jewish priest was ordered to perform this sacrifice and to eat from the pig. Instead, with fury, he and his sons slew the Jewish traitors (who supported the Greeks) and Greek unit that had come to enforce the decree against the Jews. The Jews took refuge in the hills and mountain sides of the Modiin region, some 25 miles distant from Jerusalem. There a small group, estimated at 200 organized as a guerrilla group.
-				[NEWLINE][NEWLINE]
-				This small group reaffirmed the principles of Judaism with willingness to sacrifice themselves for the sake of their G-d. In what they lacked in supplies and training, they made up with there devotion. They worked on strengthening their contacts among the Jewish settlements, maintaining supplies and intelligence gathering. Soon, Judah, the son of Mattisyahu, was designated as the leader.
-				[NEWLINE][NEWLINE]
-				The Greek army was well trained, well organized and tried in battle. Their ranks were composed of heavy and light infantry, heavy and light cavalry, chariots, elephant units and engines for hurling huge stones. Their weapons included swords, javelins, spears bows, slings and battering rams. The Jews small group had such home made primitive weapons such as the sling and the mace. Here is where Judah’s genius came to even the sides.
-				[NEWLINE][NEWLINE]
-				The Greeks enjoyed the overwhelming superiority in manpower and arms. However they were trained for battle in a conventional fighting form. The core of the Greek army was the tactical infantry formation, a group of soldiers drawn up in close order. The troops advanced towards the enemy in a tight mass. The men in each rank shoulder to shoulder and close on the heels of the rank in front. This company comprised of some 250 men. They would march toward the enemy in close quarter with 16 men is each row and sixteen rows. Four such units comprised some one thousand men. This was the smallest fighting group that the Greeks employed.
-				[NEWLINE][NEWLINE]
-				As the unit approached the enemy force, the first five rows held their spears horizontally towards the enemy. The remaining rows held them vertically. Their large shields protected them from all sides and overhead. All men of that unit were ready to engage the enemy not as independent warriors, but as a tightly knit war machine. The entire unit would press against the enemy once battle was joined. The thundering forward crush, demolished every thing in its path. This infantry unit was protected on the flanks by cavalry and light forces which skirmished before the main forces. Judah saw that to engage the Greeks head on was insane. He realized that that the weakness in this method of warfare was in the cumbersome conventional movement of the organized units. Due to their ridged discipline and the tight internal organization of the warring units, they could not employ the element of surprise. The progress of a marching unit was powerful, yet slow and tedious. When two forces met in battle, both sides were in full view of the other. When battle was enjoined, it was in accordance to certain fixed tactical principles. The concept of using original tactics did not exist.
-				[NEWLINE][NEWLINE]
-				Judah saw the advantages to be gained from refusing to allow the enemy to dictate the field and style of battle. The Greeks were no match if challenged on flat land in a direct battle during the daylight hours. Yehuda’s strength was in the agility of his men to move quickly, quietly and independently and their desire to prevail. They possessed intimate knowledge of the local terrain therefore attacks could be carried out at night. He therefore chose to utilize the rocky and hilly slopes of the Modiin region, together with the element of surprise.
-				[NEWLINE][NEWLINE]
-				Judah decided to attack the Greeks as they were marching thought a narrow pass that winds uphill for several miles. With one group who would meet the Greeks head on, Judah split his men into other groups. One group was assigned the task of sealing off the narrow pass to prevent retreat. Two other groups hid on the hill side and waited for the first group to engage in battle. As the Greeks met the surprise attack from the front and directed their attention to the certain slaughter of these renegades, the second group attacked from one side. Turning to ward off this surprise, and as their attention was caught between two sides, they were attacked from the third side. Untrained for battle in a non-orthodox form, they were unaware of the trick that was being unfolded upon them. The Jewish warriors swept down from the sides and decimated the Greek troops. The entire Greek force was totally destroyed. The Jews wasted no time in collecting the enemy’s weapons and equipment.
-				[NEWLINE][NEWLINE]
-				This surprise victory had electrifying effects on the whole of Israel. The popular support that the Maccabean warriors had enjoyed was increased dramatically. The disgraced Greek army was forced to withdraw. Yet although the Greek army tried several times again to battle the small Jewish army, each time increasing the Greek army, they lost in a most profound manner. Judah’s genius manifest itself in utilizing the natural elements that were given to his side, and by utilizing his natural G-d given talents. He refusing to accept the enemy’s dictation of battle in any mode of conflict. We too, can learn from this, as we must deal with our enemies. We do not have to accept other modes of thought as the given, nor do we have to fight with them in their chosen conventional form (which they choose to use). Rather, we must utilize that natural and native Jewish intelligence which G-d has given us. That, together with our devotion, will help us succeed in all of our battles.
+				The Merkava is a series of main battle tanks used by the Israel Defense Forces (IDF) and the backbone of the IDF's Armored Corps. Current iterations of this tank are considered broadly equivalent to the capabilities of the M1 Abrams, Leopard 2 and the Challenger 2. The current iteration of this vehicle also shares the same MTU EuroPowerPack powerplant as a number of other tank platforms. - Wikipedia, "Merkava", 2024
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_ISRAEL_MACCABEE_STRATEGY">
-			<Text>The flanking bonus the Maccabees have allows for interesting army strategies, face to face combat is not recommended, for the bonus will not apply.</Text>
+		<Replace Tag="TXT_KEY_UNIT_ISRAEL_MERKAVA_STRATEGY">
+			<Text>It's a landship. Slam stuff with it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SYNAGOGUE">
 			<Text>Synagogue</Text>
@@ -11888,7 +11872,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.4.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15345,12 +15329,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_DESC"> 
 			<Text>
-				Burial Tomb
+				Obelisk
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_HELP"> 
 			<Text>
-				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Should this city be captured, the amount of [ICON_GOLD] Gold plundered by the enemy is doubled.
+				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_PEDIA"> 
@@ -15360,7 +15344,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_STRATEGY"> 
 			<Text>
-				The Burial Tomb is a Classical-era building which increases the city's output of [ICON_HAPPINESS_1] Happiness, and costs no maintenance for the city. However, if the city is captured, the capturing civilization will gain twice as much gold as would be the case in a city without a Burial Tomb.  It replaces the Temple.
+				The Obelisk grows your borders, just like a monument should.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CANDI_DESC"> 
@@ -15650,6 +15634,15 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Replaces the Lighthouse. Cheaper to construct and provides an extra [ICON_PRODUCTION] Production, [ICON_FOOD] Food and [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_BUILDING_TEMPLE_BAAL">
+			<Text>Temple of Baal[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TEMPLE_BAAL_HELP">
+			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE] Must have built a Monument in all Cities. Units trained in this city gain Hannibal's Charge.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TEMPLE_BAAL_STRATEGY">
+			<Text>The Temple of Baal permits training of African Forest Elephants, in addition to the normal effects of a National Epic. Must have built a Monument in all Cities.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BUILDING_COURTHOUSE"> 
 			<Text>
 				Courthouse
@@ -15708,19 +15701,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Provides a boost to [ICON_PRODUCTION] Production and [ICON_RESEARCH] Science.  Build one in each city to unlock the Analytical Engine national wonder.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DOJO"> 
+		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA"> 
 			<Text>
-				Dojo
+				Terakoya
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP"> 
+		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				+15 XP for all Units. +2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
+				Unique University, available only to Japan. Provides less 20% Science modifier rather than the usual 25%, but provides 1 [ICON_RESEARCH] per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DOJO_STRATEGY"> 
+		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
 			<Text>
-				The Dojo is the Japanese unique building, replacing the barracks. It provides unit experience, gold, science, and a unique promotion that gives extra combat strength to Japan's units. Dojos can significantly advance your military capabilities.
+				The Terakoya is the unique building available to Japan. It provides additional culture on luxuries and additional science from population, but modifies science less than a normal University.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DREAMTIME"> 
@@ -17067,6 +17060,28 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				This National Wonder increases a city's [ICON_GREAT_PEOPLE] Great People generation by 25%. It also provides +1 [ICON_CULTURE] Culture. A civilization must have a monument in all cities before it can construct a National Epic.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL"> 
+			<Text>
+				National War Memorial [COLOR_CYAN]*[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_HELP"> 
+			<Text>
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]+25% [ICON_GREAT_PEOPLE] Great People generation in this City.[NEWLINE][NEWLINE]Must have built a Monument in all Cities. The cost goes up the more cities there are in the empire. Upon completion, triggers choice of Ideology.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_PEDIA"> 
+			<Text>
+				The National War Memorial of New Zealand is located next to the Dominion Museum building on Buckle Street, in Wellington, the nation's capital. The war memorial was dedicated in 1932 on Anzac Day (25 April) in commemoration of the First World War. It also officially remembers the New Zealanders who gave their lives in the South African War, World War II and the wars in Korea, Malaysia and Vietnam.
+
+				The War Memorial consists of the War Memorial Carillon, the Hall of Memories, and an unknown New Zealand warrior interred in a tomb constructed in 2004 in front of the Hall of Memories. It was registered in 1990 by Heritage New Zealand as a Category 1 Historic Place.[1]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_STRATEGY"> 
+			<Text>
+				This National Wonder increases a city's [ICON_GREAT_PEOPLE] Great People generation by 25%. It also provides +1 [ICON_CULTURE] Culture. A civilization must have a monument in all cities before it can construct a National Epic. The National War Memorial also triggers choice of Ideology.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_TREASURY"> 
 			<Text>
 				National Treasury
@@ -18202,7 +18217,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VILNIUS_HELP"> 
 			<Text>
-			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.	
+			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Spawns a free Great Prophet. The cost goes up the more cities there are in the empire.	
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI"> 
@@ -18239,7 +18254,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_OF_BABYLON_DESC"> 
 			<Text>
-				Walls of Babylon
+				Babylonian Library
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WALLS_STRATEGY"> 
@@ -37339,7 +37354,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_BOWMAN_HELP"> 
 			<Text>
-				One of the first available ranged Units, this Babylonian Unique Unit replaces the Archer. The Bowman can better withstand melee attacks than the standard Archer available to other civs.
+				Unlike the Machine Gun that it replaces, the Babylonian Bowman has extra range and performs ranged pillages. It is, however, weaker.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_BOWMAN_INFO"> 
@@ -37349,7 +37364,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_BOWMAN_STRATEGY"> 
 			<Text>
-				The Bowman is the Babylonian Unique Unit, replacing the Archer. This Unit is stronger in combat than the Archer, both offensively and defensively, allowing placement in the front line. The Bowman's improved combat prowess helps ameliorate any concern that it may be quickly overrun.
+				The Bowman is the Babylonian Unique Unit, replacing the Machine Gun. In addition to the usual effects, the Bowman pillages tiles upon performing its ranged strike and has an extra range.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_BOWMAN_TEXT"> 
@@ -37471,12 +37486,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_HEADING"> 
 			<Text>
-				Walls of Babylon
+				Babylonian Library
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_INFO"> 
 			<Text>
-				The Walls of Babylon increase the damage output of all the city's ranged attacks and increase the city's defense. It also provides +15 experience to units trained in the city.
+				The Babylonian Library has a Scientist specialist slot, unlike the Library that it replaces.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY"> 
@@ -37486,7 +37501,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_TEXT"> 
 			<Text>
-				The degencia attempts to bring the skirmish experience to wve.
+				Go on. Work the slot. You know you want to.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BARBARIANS_HEADING"> 
@@ -37881,9 +37896,9 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				The first difference engines were small, expensive tools restricted to performing complex calculations for businesses or laboratories.  Once the value of computational logic was recognized, however, larger and larger models were built.  Now their use extends from the smallest financial transaction to statistical analysis for affairs of state.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_DOJO_TEXT"> 
+		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_TERAKOYA_TEXT"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Dojo)[ENDCOLOR][NEWLINE][NEWLINE]Dojo is a Japanese term which literally means "place of the way". Initially, dojos were adjunct to temples.[NEWLINE][NEWLINE]In the Western World, the term dojo primarily refers to a training place specifically for Japanese martial arts such as aikido, judo, karate, or samurai; in Japan, any physical training facility, including professional wrestling schools, may be called dojo because of its close martial arts roots. The term can also refer to a formal training place for any of the Japanese arts ending in "do", meaning "way".
+				[COLOR_POSITIVE_TEXT]Source: Wikipedia (https://en.wikipedia.org/wiki/Terakoya)[ENDCOLOR][NEWLINE][NEWLINE] Terakoya (lit. "temple schools, private elementary schools") were private educational institutions that taught reading and writing to the children of Japanese commoners during the Edo period.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_DUCAL_STABLE_TEXT"> 
@@ -41968,7 +41983,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_HELP"> 
 			<Text>
-				The Sacred Grove provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith and [ICON_RESEARCH] Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and the Internet, for a total of 8 of each yield.
+				The Sacred Grove provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith and [ICON_RESEARCH] Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 of each yield.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_TEXT"> 
@@ -66617,7 +66632,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.4.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -98610,6 +98625,26 @@ The ship has weather'd every rack; the prize we sought is won."
 				Default hotkey Alt-S. This order will consume the Great Admiral and heal all of your naval units and embarked units in this tile and all adjacent tiles.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_MISSION_GENERAL_HEAL"> 
+			<Text>
+				General Heal
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MISSION_GENERAL_HEAL_HELP"> 
+			<Text>
+				Default hotkey Alt-S. This order will consume the Great General and heal all of your units in this tile and all adjacent tiles.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GENERAL_HEAL">
+			<Text>
+				Cult of Personality
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TOTAL_GENERAL_HEAL_HELP">
+			<Text>
+				May sacrifice itself to heal all units in a 1-tile radius.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_MISSION_ROUTE_TO"> 
 			<Text>
 				Route To
@@ -101272,7 +101307,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.4.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112715,7 +112750,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULT_PERSONALITY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength (Soldiers) relative to other players.
+				[COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Obtain a free Great General. Great Generals may be sacrificed to heal units in a 1-tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULT_PERSONALITY_TEXT"> 
@@ -112780,7 +112815,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE] Pastures and Plantations LOSE 1 [ICON_FOOD] Food and get +3 [ICON_PRODUCTION] Production.
+				[COLOR_POSITIVE_TEXT]Great Leap Forward[ENDCOLOR][NEWLINE]Pastures and Plantations LOSE 1 [ICON_FOOD] Food and get +3 [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GREAT_LEAP_TEXT"> 
@@ -112795,7 +112830,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Military Academies and Armories and they each provide +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Military Academies and Armories. Barracks and Armories provide +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture; Military Academies provide +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_PYRAMID"> 
@@ -113040,7 +113075,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot and Chateau.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot, Chateau, and Great Person tile.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
@@ -118075,12 +118110,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_CHARGE_DOWNHILL_HELP"> 
 			<Text>
-				If attacking from higher elevation into lower elevation, gains +20% Combat Strength and forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes 50% additional damage.
+				If attacking from higher elevation into lower elevation, gains +20% Combat Strength and forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes 50% additional damage. May cross Mountains, but cannot capture cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_CHARGE_HELP"> 
 			<Text>
-				Forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes extra damage.
+				Forces defender to retreat if it inflicts more damage than it receives. A defender who cannot retreat takes extra damage. May cross Mountains, but cannot capture cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEAVY_PAYLOAD"> 
@@ -120136,6 +120171,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
 			<Text>
 				Gold [ICON_GOLD] Spent on Upgrades
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODFROMKDS"> 
+			<Text>
+				Food [ICON_FOOD] From Kingsdays
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -134254,7 +134294,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				Instead of receiving Great Prophets, receive Krivises that cannot found a religion, but may construct Sacred Groves.
+				Spawn a free Krivis at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers, and Particle Physics, as well as upon completion of any social policy tree. Inquisitors get Medic I and Medic II.
 			</Text>
 		</Replace>
 		
@@ -134475,7 +134515,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from the Palace. +15 [ICON_CULTURE] Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
+				+2 [ICON_CULTURE] Culture in the Capital upon the discovery of Writing. +15 [ICON_CULTURE] Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT"> 
@@ -134520,7 +134560,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith per city with an adjacent unimproved Forest. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent unimproved Forest tiles.
+				+1 [ICON_PEACE] Faith per city with an adjacent Forest upon the discovery of Philosophy. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent Forest tiles. This bonus doubles at the discovery of Theology.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT"> 
@@ -134710,7 +134750,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS"> 
 			<Text>
-				Earn Great Scientists 25% faster. Cities which starve receive a permanant bonus to [ICON_PRODUCTION] production and [ICON_CULTURE] culture; each yield will be one fourth of the new population (rounded up).
+				Recieve a free Great Scientist on the discovery of Philosophy. Great Scientist slots provide +1 [ICON_PRODUCTION] Production when worked.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS_SHORT"> 
@@ -134730,7 +134770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN"> 
 			<Text>
-				Receive a free Burial Tomb in all cities captured. +50% Worker Improvement Rates.
+				+50% Worker Improvement Rates.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN_SHORT"> 
@@ -134820,7 +134860,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON"> 
 			<Text>
-				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food. Receive a free Hetairoi at Horseback Riding.
+				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food. Receive a free Great General at Horseback Riding. Great Generals may be expended to heal units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON_SHORT"> 
@@ -134930,7 +134970,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE"> 
 			<Text>
-				All coastal Cities get a free Harbor. Civilian units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
+				All coastal Cities get a free Harbor.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT"> 
@@ -135065,7 +135105,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE"> 
 			<Text>
-				The first 3 coastal cities founded after the Capital each provide 2 unique Luxury Resources (and can never be razed).
+				The National Epic, National College, and East India Company provide 2 [ICON_CLOVES] Cloves, 2 [ICON_NUTMEG] Nutmeg, and 2 [ICON_PEPPER] Pepper respectively. Get +3 [ICON_FOOD] Food from each of these buildings. Gunpowder and Melee units receive the Mystic Blade promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE_SHORT"> 
@@ -135235,7 +135275,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ"> 
 			<Text>
-				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital. Gain +4 [ICON_GOLD] Gold for each exported Luxury Resource, and +2 [ICON_CULTURE] Culture for each imported Luxury Resource.
+				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital. Gain +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture for each net import or export of a luxury.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ_SHORT"> 
@@ -136470,7 +136510,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_FOREST_ELEPHANT_STRATEGY"> 
 			<Text>
-				The African Forest Elephant is a Carthaginian unique unit, replacing the Horseman. The Carthaginian Elephants are slower but more powerful than the Horseman. They can move after attacking. They also strike fear into nearby enemy units, giving them all a negative combat modifier. Success in combat with an Elephant has an increased chance of generating Great Generals.
+				The African Forest Elephant is a secondary Landship, which crosses mountains and deals more damage when attacking from higher elevations. However, it cannot capture cities, and may only be constructed in a city with the Temple of Baal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_QUINQUEREME"> 
@@ -137134,7 +137174,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARTHAGINIAN_FOREST_ELEPHANT"> 
 			<Text>
-				Powerful early game Mounted Unit. Only the Carthaginians may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Horseman which it replaces and strikes fear into nearby enemy units. Deals more damage if it attacks from a higher position and helps produce Great Generals more quickly.
+				Unique unit, available only to Carthage. Unlike the Horseman that it replaces, it is a Landship which deals more damage when attacking from higher elevation and can cross mountains, but cannot capture cities. It can only be built in a city with the Temple of Baal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARTHAGINIAN_QUINQUEREME"> 
@@ -137734,7 +137774,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_WALRUS"> 
 			<Text>
-				Unique unit available only to New Zealand. Much cheaper and weaker than the Fighter that it replaces, but is available earlier (at Electronics).
+				Unique unit available only to New Zealand. Cheaper than the Fighter that it replaces, and is available earlier (at Electronics). Starts with the Range promotion for free.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ZULU_IMPI"> 
@@ -142500,7 +142540,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VIHARAS" />
 		<Row Tag="TXT_KEY_BELIEF_VIHARAS">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Viharas (+2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] food, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_GOLD] Gold)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Viharas (+2 [ICON_PEACE] Faith, +2 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_GOLD] Gold, 1 Merchant Slot)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VIHARAS_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_VIHARAS_SHORT">
@@ -142512,7 +142552,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE], +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
@@ -142536,13 +142576,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN" />
 		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 50 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION] Production and +1 [ICON_PRODUCTION] Production from each Luxury Resource)</Text>
+			<Text>Use 200 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], [ICON_CULTURE], and +1 of each of those yields from each Luxury Resource)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
 			<Text>Mandirs</Text>
 		</Row>
-			<Delete Tag="TXT_KEY_BUILDING_MAN" />
+
+		<Delete Tag="TXT_KEY_BUILDING_MAN" />
 		<Row Tag="TXT_KEY_BUILDING_MAN">
 			<Text>Mandir</Text>
 		</Row>
@@ -142673,7 +142714,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+2 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Universities.</Text>
+			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +1 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -142752,7 +142793,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE"/>
 		<Row Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE">
-			<Text>+1 [ICON_CULTURE] Culture from Desert</Text>
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Desert</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_EARTH_MOTHER" />
 		<Row Tag="TXT_KEY_BELIEF_EARTH_MOTHER">
@@ -142995,7 +143036,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also gives +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from National Wonders, and allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
@@ -143005,7 +143046,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+33% [ICON_PRODUCTION] Production when building National Wonders and +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+33% [ICON_PRODUCTION] Production when building National Wonders and +1 [ICON_HAPPINESS_1] Happiness for every 10 [ICON_CITIZEN] Citizens in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION_HELP"> 
@@ -143143,7 +143184,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Covenant</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT">
-			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources</Text>
+			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_PEACE] Faith from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
 			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
@@ -143170,7 +143211,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE] +1 [ICON_FOOD] Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, Entrepot, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE] +1 [ICON_FOOD] Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, Entrepot, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%. +1 [ICON_HAPPINESS_1] Happiness from Banks and Stock Exchanges.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
@@ -143227,12 +143268,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster and +25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you 2 free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_GOLD] Gold from Trading Posts, Caers, Chateaus, Motte and Baileys, and Brazilwood Camps and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster and +25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you 2 free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_GOLD] Gold from Trading Posts, Caers, Chateaus, Motte and Baileys, and Brazilwood Camps, gives 25% Internal Trade Route modifier, and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.[NEWLINE]+100%[ICON_PRODUCTION] towards Markets, Banks, and Stock Exchanges. +1 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
+				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.[NEWLINE]+100%[ICON_PRODUCTION] towards Markets, Banks, and Stock Exchanges. +2 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
@@ -143398,7 +143439,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House and Holy Site. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company.
+				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House and Holy Site. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company. +25% Internal Trade Route yield modifier.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_HELP">
@@ -143433,7 +143474,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				 +1 [ICON_PRODUCTION] Production per city and 1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%.
+				1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%, and +1 [ICON_PRODUCTION] Production per city at 6 Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
@@ -143566,6 +143607,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				An intercontinental ballistic missile (ICBM) is a ballistic missile with a range greater than 5,500 kilometres (3,400 mi),[1] primarily designed for nuclear weapons delivery (delivering one or more thermonuclear warheads). Conventional, chemical, and biological weapons can also be delivered with varying effectiveness, but have never been deployed on ICBMs. Most modern designs support multiple independently targetable reentry vehicle (MIRVs), allowing a single missile to carry several warheads, each of which can strike a different target. The United States, Russia, China, France, India, the United Kingdom, Israel, and North Korea are the only countries known to have operational ICBMs. Incidentally, Pakistan is the only nuclear-armed state that does not possess ICBMs.
 
 				Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_MAN_HELP">
+			<Text>
+				Faith building goes here.
 			</Text>
 		</Replace>
 	</Language_en_US>

@@ -193,6 +193,7 @@ CvPlayer::CvPlayer() :
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
+	, m_iFoodFromKingsdays(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -922,6 +923,7 @@ void CvPlayer::uninit()
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
+	m_iFoodFromKingsdays = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -10120,6 +10122,16 @@ void CvPlayer::ChangeGoldSpentUpgrades(int iChange)
 	m_iGoldSpentUpgrades += iChange;
 }
 
+int CvPlayer::GetFoodFromKingsdays() const
+{
+	return m_iFoodFromKingsdays;
+}
+
+void CvPlayer::ChangeFoodFromKingsdays(int iChange)
+{
+	m_iFoodFromKingsdays += iChange;
+}
+
 bool CvPlayer::GetMayaBoostScientist() const
 {
 	return m_bMayaBoostScientist;
@@ -10880,8 +10892,10 @@ int CvPlayer::GetJONSCulturePerTurnFromTraits() const
 		// Is it a luxury?
 		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 		{
-			bonus += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_CULTURE) * getResourceImport(eResourceLoop);
-			bonus += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_CULTURE) * getResourceExport(eResourceLoop);
+			int numImported = getResourceImport(eResourceLoop);
+			int numExported = getResourceExport(eResourceLoop);
+			bonus += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_CULTURE) * std::max(numImported - numExported, 0);
+			bonus += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_CULTURE) * std::max(numExported - numImported, 0);
 		}
 	}
 	return bonus;
@@ -12274,8 +12288,10 @@ int CvPlayer::GetFaithPerTurnFromTraits() const
 		// Is it a luxury?
 		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 		{
-			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_FAITH) * getResourceImport(eResourceLoop);
-			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_FAITH) * getResourceExport(eResourceLoop);
+			int numImported = getResourceImport(eResourceLoop);
+			int numExported = getResourceExport(eResourceLoop);
+			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_FAITH) * std::max(numImported - numExported, 0);
+			iFaithPerTurn += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_FAITH) * std::max(numExported - numImported, 0);
 		}
 	}
 	return iFaithPerTurn;
@@ -19662,8 +19678,10 @@ int CvPlayer::GetScienceFromTraitsTimes100() const
 		// Is it a luxury?
 		if (pInfo && pInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 		{
-			iScience += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_SCIENCE) * getResourceImport(eResourceLoop);
-			iScience += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_SCIENCE) * getResourceExport(eResourceLoop);
+			int numImported = getResourceImport(eResourceLoop);
+			int numExported = getResourceExport(eResourceLoop);
+			iScience += GetPlayerTraits()->GetYieldChangePerImportedLuxury(YIELD_SCIENCE) * std::max(numImported - numExported, 0);
+			iScience += GetPlayerTraits()->GetYieldChangePerExportedLuxury(YIELD_SCIENCE) * std::max(numExported - numImported, 0);
 		}
 	}
 	return iScience;
@@ -25184,6 +25202,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iTurnsStagnated;
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
+		kStream >> m_iFoodFromKingsdays;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25841,6 +25860,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iTurnsStagnated;
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
+	kStream << m_iFoodFromKingsdays;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28551,6 +28571,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTBUYS"), iGameTurn, GetGoldSpentBuys());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetFoodFromKingsdays());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)

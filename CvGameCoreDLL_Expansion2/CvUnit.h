@@ -247,6 +247,9 @@ public:
 	bool IsPillageRangedAttack() const;
 	void SetIsPillageRangedAttack(bool bValue);
 
+	bool IsAbleToCrossMountains() const;
+	void SetIsAbleToCrossMountains(bool bValue);
+
 	bool canEmbark(const CvPlot* pPlot) const;
 	bool canDisembark(const CvPlot* pPlot) const;
 	bool canEmbarkOnto(const CvPlot& pOriginPlot, const CvPlot& pTargetPlot, bool bOverrideEmbarkedCheck = false, bool bIsDestination = false) const;
@@ -371,6 +374,11 @@ public:
 
 	bool canRepairFleet(const CvPlot *pPlot, bool bTestVisible = false) const;
 	bool repairFleet();
+
+	bool IsGeneralHeal() const;
+	void SetIsGeneralHeal(bool bIsAble);
+	bool canGeneralHeal(const CvPlot *pPlot, bool bTestVisible = false) const;
+	bool generalHeal();
 
 	bool CanBuildSpaceship(const CvPlot* pPlot, bool bTestVisible) const;
 	bool DoBuildSpaceship();
@@ -1612,6 +1620,8 @@ protected:
 	int m_iNumGoodyHutsPopped;
 	int m_iLastGameTurnAtFullHealth;
 	bool m_bIsPillageRangedAttack;
+	bool m_bIsAbleToCrossMountains;
+	bool m_bIsGeneralHeal;
 		
 	CvString m_strName;
 	GreatWorkType m_eGreatWork;
