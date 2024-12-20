@@ -66,11 +66,9 @@ function LithuaniaKrivisSpawnPolicy(playerID, policyID)
     if player:IsEverAlive() then
         if player:GetCivilizationType() == iCiv then
             if policy_branch ~= nil and player:IsPolicyBranchFinished(policy_branch.ID) then
-                if Game.GetActivePlayer() == playerID then
-                    local pCity = player:GetCapitalCity()
-                    iNumToSet = pCity:GetNumBuilding(krivisBuilding) + 1
-                    pCity:SetNumRealBuilding(krivisBuilding, iNumToSet)
-                end
+                local pCity = player:GetCapitalCity()
+                iNumToSet = pCity:GetNumBuilding(krivisBuilding) + 1
+                pCity:SetNumRealBuilding(krivisBuilding, iNumToSet)
             end
         end
     end
