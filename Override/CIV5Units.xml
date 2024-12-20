@@ -239060,11 +239060,6 @@ Fruitstrike
 			<Happiness>4</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CAPITALISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_PIETY_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<Happiness>4</Happiness>
