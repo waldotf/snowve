@@ -10,14 +10,13 @@ local obeliskID = GameInfoTypes["BUILDING_BURIAL_TOMB"]
 local iNumGrows = 2
 
 function ObeliskBorderGrow(playerID, cityID, buildingID)
-	local player = Players[playerID]
-	local city = player:GetCityByID(cityID)
 	if buildingID == obeliskID then
-        local cultureStored = city:GetJONSCultureStored()
+		local player = Players[playerID]
+		local city = player:GetCityByID(cityID)
 		for count = 1, iNumGrows do
-            city:DoJONSCultureLevelIncrease()
+			local nextPlot = city:GetNextBuyablePlot()
+			nextPlot:SetOwner(playerID)
 		end
-        city:ChangeJONSCultureStored(-1 * city:GetJONSCultureStored() + cultureStored)
 	end
 end
 

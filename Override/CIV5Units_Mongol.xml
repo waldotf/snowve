@@ -15334,7 +15334,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_HELP"> 
 			<Text>
-				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion.
+				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion, without the associated Culture cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_PEDIA"> 
