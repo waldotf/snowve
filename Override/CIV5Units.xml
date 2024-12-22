@@ -238725,6 +238725,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -239066,7 +239071,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CARAVANS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
@@ -261756,8 +261761,8 @@ Fruitstrike
 			<FreeSocialPoliciesPerEra>0</FreeSocialPoliciesPerEra>
 			<NumTradeRoutesModifier>0</NumTradeRoutesModifier>
 			<TradeRouteResourceModifier>0</TradeRouteResourceModifier>
-			<UniqueLuxuryCities>3</UniqueLuxuryCities>
-			<UniqueLuxuryQuantity>2</UniqueLuxuryQuantity>
+			<UniqueLuxuryCities>0</UniqueLuxuryCities>
+			<UniqueLuxuryQuantity>0</UniqueLuxuryQuantity>
 			<WorkerSpeedModifier>0</WorkerSpeedModifier>
 			<AfraidMinorPerTurnInfluence>0</AfraidMinorPerTurnInfluence>
 			<LandTradeRouteRangeBonus>0</LandTradeRouteRangeBonus>
