@@ -238625,6 +238625,11 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<CultureChange>2</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
 			<CultureChange>3</CultureChange> 
 		</Row>
@@ -239762,6 +239767,12 @@ Fruitstrike
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row> 
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
