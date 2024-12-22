@@ -238725,6 +238725,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -239066,7 +239071,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CARAVANS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
