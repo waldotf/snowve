@@ -34,7 +34,7 @@ local krivisTechs = {
     GameInfoTypes["TECH_PHILOSOPHY"],
     GameInfoTypes["TECH_THEOLOGY"],
     GameInfoTypes["TECH_ACOUSTICS"],
-    GameInfoTypes["TECH_ARCHAELOGY"],
+    GameInfoTypes["TECH_ARCHAEOLOGY"],
     GameInfoTypes["TECH_PLASTICS"],
     GameInfoTypes["TECH_COMPUTERS"],
     GameInfoTypes["TECH_PARTICLE_PHYSICS"]
