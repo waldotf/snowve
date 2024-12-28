@@ -218400,7 +218400,7 @@ Fruitstrike
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit>
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit>
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute>
-			<HappinessPerXPopulation>10</HappinessPerXPopulation>
+			<HappinessPerXPopulation>9</HappinessPerXPopulation>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
