@@ -28411,7 +28411,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28429,7 +28429,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28447,7 +28447,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28465,7 +28465,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_STONE_WORKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28483,7 +28483,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28501,7 +28501,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28519,7 +28519,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28537,7 +28537,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -28555,7 +28555,7 @@ Fruitstrike
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
@@ -218400,7 +218400,7 @@ Fruitstrike
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit>
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit>
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute>
-			<HappinessPerXPopulation>10</HappinessPerXPopulation>
+			<HappinessPerXPopulation>9</HappinessPerXPopulation>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
@@ -222206,7 +222206,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>4</GridX>
+			<GridX>5</GridX>
 			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -222528,7 +222528,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>2</GridX>
+			<GridX>3</GridX>
 			<GridY>3</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -222689,7 +222689,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>4</GridX>
+			<GridX>1</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -222850,7 +222850,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_COMMERCE</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>2</GridX>
+			<GridX>3</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -238625,6 +238625,11 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<CultureChange>2</CultureChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
 			<CultureChange>3</CultureChange> 
 		</Row>
@@ -239070,12 +239075,12 @@ Fruitstrike
 			<Happiness>4</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CARAVANS</PolicyType>
+			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_CARAVANS</PolicyType>
+			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -239764,6 +239769,12 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>3</YieldChange> 
+		</Row> 
+		<Row> 
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<YieldChange>3</YieldChange> 
@@ -239772,7 +239783,7 @@ Fruitstrike
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<YieldChange>3</YieldChange> 
+			<YieldChange>2</YieldChange> 
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SKYSCRAPERS</PolicyType>
@@ -240352,19 +240363,19 @@ Fruitstrike
 			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_TRADE_UNIONS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_AESTHETICS</PolicyType>
@@ -312191,7 +312202,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CARAVANS</PolicyType>
-			<PrereqPolicy>POLICY_TRADE_UNIONS</PrereqPolicy>
+			<PrereqPolicy>POLICY_ENTREPRENEURSHIP</PrereqPolicy>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MERCANTILISM</PolicyType>
