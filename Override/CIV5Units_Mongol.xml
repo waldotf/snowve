@@ -143211,12 +143211,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE] +1 [ICON_FOOD] Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, Entrepot, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%. +1 [ICON_HAPPINESS_1] Happiness from Banks and Stock Exchanges.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE] +1 [ICON_FOOD] Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, Entrepot, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE] +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1 [ICON_CULTURE] Culture from every Market, Bank, and Stock Exchange.
+				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE] +2 [ICON_INTERNATIONAL_TRADE] Trade Routes. +1 [ICON_CULTURE] Culture from every Market, Bank, and Stock Exchange. +1 [ICON_HAPPINESS_1] Happiness from every Bank and Stock Exchange.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_HARVEST_FESTIVAL"> 
@@ -143273,7 +143273,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.[NEWLINE]+100%[ICON_PRODUCTION] towards Markets, Banks, and Stock Exchanges. +2 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
+				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.[NEWLINE]+100%[ICON_PRODUCTION] towards Markets, Banks, and Stock Exchanges. +1 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
