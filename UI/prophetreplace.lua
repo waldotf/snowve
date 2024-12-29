@@ -2535,27 +2535,7 @@ function Honor_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Honor_OnPolicyAdopted);
 
-local NATIONAL_WONDER_CLASSES = {
-	'BUILDINGCLASS_HEROIC_EPIC',
-	'BUILDINGCLASS_NATIONAL_EPIC',
-	'BUILDINGCLASS_CIRCUS_MAXIMUS',
-	'BUILDINGCLASS_NATIONAL_TREASURY',
-	'BUILDINGCLASS_NATIONAL_COLLEGE',
-	'BUILDINGCLASS_GRAND_TEMPLE',
-	'BUILDINGCLASS_IRONWORKS',
-	'BUILDINGCLASS_OXFORD_UNIVERSITY',
-	'BUILDINGCLASS_HERMITAGE',
-	'BUILDINGCLASS_INTELLIGENCE_AGENCY',
-	'BUILDINGCLASS_TOURIST_CENTER'
-}
-
 local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
-
-function isNationalWonder(buildingID)
-	local buildingClass = GameInfo.Buildings[buildingID].BuildingClass
-	local isNational = array_has_value(NATIONAL_WONDER_CLASSES, buildingClass)
-	return isNational
-end
 
 function Honor_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
 	local player = Players[playerID]

@@ -242406,7 +242406,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<!--New Deal: Sacred Grove-->
-		<Row>
+		<!-- <Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
@@ -242447,7 +242447,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 		<!--New Deal: Drydocks-->
 		<Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>

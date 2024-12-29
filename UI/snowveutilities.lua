@@ -67,3 +67,23 @@ function array_has_value(tab, val)
 	end
 	return false
 end
+
+local NATIONAL_WONDER_CLASSES = {
+	'BUILDINGCLASS_HEROIC_EPIC',
+	'BUILDINGCLASS_NATIONAL_EPIC',
+	'BUILDINGCLASS_CIRCUS_MAXIMUS',
+	'BUILDINGCLASS_NATIONAL_TREASURY',
+	'BUILDINGCLASS_NATIONAL_COLLEGE',
+	'BUILDINGCLASS_GRAND_TEMPLE',
+	'BUILDINGCLASS_IRONWORKS',
+	'BUILDINGCLASS_OXFORD_UNIVERSITY',
+	'BUILDINGCLASS_HERMITAGE',
+	'BUILDINGCLASS_INTELLIGENCE_AGENCY',
+	'BUILDINGCLASS_TOURIST_CENTER'
+}
+
+function isNationalWonder(buildingID)
+	local buildingClass = GameInfo.Buildings[buildingID].BuildingClass
+	local isNational = array_has_value(NATIONAL_WONDER_CLASSES, buildingClass)
+	return isNational
+end

@@ -134294,7 +134294,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				Spawn a free Krivis at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers, and Particle Physics, as well as upon completion of any social policy tree. Inquisitors get Medic I and Medic II.
+				Receive a Krivis at Philosophy. Whenever a national wonder is built for the first time in a city, recieve a Krivis.
 			</Text>
 		</Replace>
 		
