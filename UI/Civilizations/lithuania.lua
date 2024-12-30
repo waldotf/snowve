@@ -73,13 +73,8 @@ function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingType)
     if player:GetCivilizationType() == iCiv then
         local city = player:GetCityByID(cityID)
         if isNationalWonder(GameInfoTypes[buildingType]) then
-            -- check if the city already has a national wonder in it
-            local numWonders = countNationalWondersInCity(city)
-            if numWonders == 1 then
-                local pCity = player:GetCapitalCity()
-                iNumToSet = pCity:GetNumBuilding(krivisBuilding) + 1
-                pCity:SetNumRealBuilding(krivisBuilding, iNumToSet)
-            end
+            -- As you can only have 1 krivis per city we only set the krivis building to 1
+            city:SetNumRealBuilding(krivisBuilding, 1)
         end
     end
 end
