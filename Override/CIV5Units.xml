@@ -59283,7 +59283,7 @@
 			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
 			<CityWall>false</CityWall> 
-			<DisplayPosition>2</DisplayPosition> 
+			<DisplayPosition>0</DisplayPosition> 
 			<PortraitIndex>7</PortraitIndex> 
 			<WonderSplashImage>WonderConceptGreatWall.dds</WonderSplashImage> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
@@ -137441,6 +137441,148 @@
 			<CtrlDown>true</CtrlDown> 
 			<CtrlDownAlt>false</CtrlDownAlt> 
 		</Row>
+		<Row> 
+			<ID>44</ID> 
+			<Type>CONTROL_CAMERA_MOVE_LEFT</Type> 
+			<Description>TXT_KEY_CONTROL_CAMERA_MOVE_LEFT</Description> 
+			<HotKey>KB_LEFT</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>45</ID> 
+			<Type>CONTROL_CAMERA_MOVE_RIGHT</Type> 
+			<Description>TXT_KEY_CONTROL_CAMERA_MOVE_RIGHT</Description> 
+			<HotKey>KB_RIGHT</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>46</ID> 
+			<Type>CONTROL_CAMERA_MOVE_FORWARD</Type> 
+			<Description>TXT_KEY_CONTROL_CAMERA_MOVE_FORWARD</Description> 
+			<HotKey>KB_UP</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>47</ID> 
+			<Type>CONTROL_CAMERA_MOVE_BACK</Type> 
+			<Description>TXT_KEY_CONTROL_CAMERA_MOVE_BACK</Description> 
+			<HotKey>KB_DOWN</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>48</ID> 
+			<Type>CONTROL_CAMERA_MOVE_OUT</Type> 
+			<Description>TXT_KEY_ZOOM_OUT</Description> 
+			<HotKey>KB_MINUS</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>49</ID> 
+			<Type>CONTROL_CAMERA_MOVE_OUT_ALT</Type> 
+			<Description>TXT_KEY_CONTROL_CAMERA_MOVE_OUT_ALT</Description> 
+			<HotKey>KB_PGDN</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>50</ID> 
+			<Type>CONTROL_CAMERA_MOVE_IN</Type> 
+			<Description>TXT_KEY_ZOOM_IN</Description> 
+			<HotKey>KB_EQUALS</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>51</ID> 
+			<Type>CONTROL_CAMERA_MOVE_IN_ALT</Type> 
+			<Description>TXT_KEY_CONTROL_CAMERA_MOVE_IN_ALT</Description> 
+			<HotKey>KB_PGUP</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>52</ID> 
+			<Type>CONTROL_TOGGLE_HEX_GRID</Type> 
+			<Description>TXT_KEY_ACTION_GRID</Description> 
+			<Help>TXT_KEY_MAP_OPTIONS_HEX_GRID_TT</Help> 
+			<HotKey>KB_G</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
+		<Row> 
+			<ID>53</ID> 
+			<Type>CONTROL_TOGGLE_CHAT</Type> 
+			<Description>TXT_KEY_CONTROL_TOGGLE_CHAT</Description> 
+			<Help>TXT_KEY_DIPLO_CLOSE_CHAT_TT</Help> 
+			<HotKey>KB_TAB</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+		</Row>
 	</Controls> 
 
 	<Table name="Cursors">
@@ -151989,7 +152131,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>1</ID> 
@@ -151999,7 +152141,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>2</ID> 
@@ -152009,7 +152151,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>3</ID> 
@@ -152039,7 +152181,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>6</ID> 
@@ -152079,7 +152221,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>10</ID> 
@@ -152089,7 +152231,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>11</ID> 
@@ -152099,7 +152241,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>12</ID> 
@@ -152109,7 +152251,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>13</ID> 
@@ -152119,7 +152261,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>14</ID> 
@@ -152156,7 +152298,7 @@
 			<Type>GAMEOPTION_PITBOSS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_PITBOSS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_PITBOSS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152179,7 +152321,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>20</ID> 
@@ -152249,7 +152391,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>27</ID> 
@@ -152276,7 +152418,7 @@
 			<Type>GAMEOPTION_ALLOW_EXTRA_RELIGIONS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152289,14 +152431,14 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>31</ID> 
 			<Type>GAMEOPTION_RELATIVE_TURN_TIMER</Type> 
 			<Description>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152306,7 +152448,7 @@
 			<Type>GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED</Type> 
 			<Description>TXT_KEY_GAME_OPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED</Description> 
 			<Help>TXT_KEY_GAME_OPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152329,7 +152471,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row>
 			<ID>35</ID> 
@@ -152339,7 +152481,7 @@
 			<Default>false</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row>
 			<ID>36</ID> 
@@ -152347,16 +152489,16 @@
 			<Description>TXT_KEY_GAME_OPTION_AI_TWEAKS</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_TWEAKS_HELP</Help>
 			<Default>false</Default> 
-			<Visible>true</Visible> 
+			<Visible>false</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row> 
 			<ID>37</ID> 
 			<Type>GAMEOPTION_AI_GIMP_NO_WORLD_WONDER</Type> 
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER</Description> 
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_WORLD_WONDER_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>false</SupportsMultiplayer> 
@@ -152366,7 +152508,7 @@
 			<Type>GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE</Type> 
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE</Description> 
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_ALWAYS_WHITE_PEACE_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>false</SupportsMultiplayer> 
@@ -152376,7 +152518,7 @@
 			<Type>GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_BUILDING_SETTLERS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>false</SupportsMultiplayer> 
@@ -152386,7 +152528,7 @@
 			<Type>GAMEOPTION_AI_NO_VOTE</Type>
 			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
 			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>false</SupportsMultiplayer> 
@@ -152396,7 +152538,7 @@
 			<Type>GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD_HELP</Help>
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>false</SupportsMultiplayer> 
@@ -152406,7 +152548,7 @@
 			<Type>GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD</Type> 
 			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD</Description> 
 			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_SPREAD_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>false</SupportsMultiplayer> 
@@ -152418,7 +152560,7 @@
 			<Help>TXT_KEY_GAME_OPTION_FAST_HAND_HELP</Help>
 			<Default>false</Default> 
 			<Visible>true</Visible> 
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
 		</Row>
 		<Row>
@@ -152426,7 +152568,7 @@
 			<Type>GAMEOPTION_FIRSTMOVE</Type>
 			<Description>TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX</Description>
 			<Help>TXT_KEY_GAME_OPTION_FIRSTMOVE_FIX_HELP</Help>
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152448,15 +152590,15 @@
 			<Help>TXT_KEY_GAME_OPTION_AI_XP_CAP_HELP</Help>
 			<Default>true</Default> 
 			<Visible>true</Visible> 
-			<SupportsSinglePlayer>false</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
 		</Row>
 		<Row>
 			<ID>47</ID> 
 			<Type>GAMEOPTION_NO_AI_TECH_DISCOUNT</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_AI_TECH_DISCOUNT</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_AI_TECH_DISCOUNT_HELP</Help>
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152466,7 +152608,7 @@
 			<Type>GAMEOPTION_NO_TECH_SAVING</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_TECH_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_TECH_SAVING_HELP</Help>
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -152476,8 +152618,138 @@
 			<Type>GAMEOPTION_NO_SCIENTIST_SAVING</Type>
 			<Description>TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING</Description>
 			<Help>TXT_KEY_GAME_OPTION_NO_SCIENTIST_SAVING_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row> 
+			<ID>50</ID> 
+			<Type>GAMEOPTION_DISABLE_CHAT</Type> 
+			<Description>TXT_KEY_GAME_OPTION_DISABLE_CHAT</Description> 
+			<Help>TXT_KEY_GAME_OPTION_DISABLE_CHAT_HELP</Help> 
 			<Default>false</Default> 
 			<Visible>true</Visible> 
+			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row> 
+			<ID>51</ID> 
+			<Type>GAMEOPTION_REMOVE_AUTO_EXPLORE</Type> 
+			<Description>TXT_KEY_GAMEOPTION_REMOVE_AUTO_EXPLORE</Description> 
+			<Help>TXT_KEY_GAMEOPTION_REMOVE_AUTO_EXPLORE_HELP</Help> 
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>52</ID> 
+			<Type>GAMEOPTION_NO_MP_POLICY_SAVING</Type>
+			<Description>TXT_KEY_GAME_OPTION_NO_MP_POLICY_SAVING</Description>
+			<Help>TXT_KEY_GAME_OPTION_NO_MP_POLICY_SAVING_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>53</ID> 
+			<Type>GAMEOPTION_AI_GIMP_NO_RELIGION_FOUNDING</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_FOUNDING</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_FOUNDING_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>54</ID> 
+			<Type>GAMEOPTION_AI_GIMP_NO_COUP</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_COUP</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_COUP_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>55</ID> 
+			<Type>GAMEOPTION_AI_GIMP_NO_CULTURE</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_CULTURE</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_CULTURE_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>56</ID> 
+			<Type>GAMEOPTION_NO_STRAT_TRADING_WITHOUT_TECH</Type>
+			<Description>TXT_KEY_GAME_OPTION_NO_STRAT_TRADING_WITHOUT_TECH</Description>
+			<Help>TXT_KEY_GAME_OPTION_NO_STRAT_TRADING_WITHOUT_TECH_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>57</ID> 
+			<Type>GAMEOPTION_AI_GIMP_NO_DEALS</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEALS</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEALS_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>58</ID> 
+			<Type>GAMEOPTION_AI_GIMP_NO_LIBERATION</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_LIBERATION</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_LIBERATION_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>59</ID> 
+			<Type>GAMEOPTION_DISABLE_DEFENSIVE_PACT_INFO_ERA</Type>
+			<Description>TXT_KEY_GAME_OPTION_DISABLE_DEFENSIVE_PACT_INFO_ERA</Description>
+			<Help>TXT_KEY_GAME_OPTION_DISABLE_DEFENSIVE_PACT_INFO_ERA_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>60</ID> 
+			<Type>GAMEOPTION_AI_GIMP_NO_DEMOGRAPHICS</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEMOGRAPHICS</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_GIMP_NO_DEMOGRAPHICS_HELP</Help>
+			<Default>true</Default> 
+			<Visible>true</Visible> 
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>61</ID> 
+			<Type>GAMEOPTION_AI_OPTIONS</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_OPTIONS</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_OPTIONS_HELP</Help>
+			<Default>false</Default> 
+			<Visible>false</Visible> 
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer> 
+		</Row>
+		<Row>
+			<ID>62</ID> 
+			<Type>GAMEOPTION_ADDITIONAL</Type>
+			<Description>TXT_KEY_GAME_OPTION_ADDITIONAL</Description>
+			<Help>TXT_KEY_GAME_OPTION_ADDITIONAL_HELP</Help>
+			<Default>false</Default> 
+			<Visible>false</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
 		</Row>
@@ -152950,6 +153222,21 @@
 		<Column name="BarbarianUnitClass" type="text"  default="NULL"/>
 		<Column name="BarbarianUnitProb" type="integer"  default="0"/>
 		<Column name="MinBarbarians" type="integer"  default="0"/>
+		<Column name="FoodMin" type="integer"  default="0"/>
+		<Column name="FoodMax" type="integer"  default="0"/>
+		<Column name="FaithMin" type="integer"  default="0"/>
+		<Column name="FaithMax" type="integer"  default="0"/>
+		<Column name="BeforeTurn" type="integer"  default="0"/>
+		<Column name="AfterTurn" type="integer"  default="0"/>
+		<Column name="TileGrowths" type="integer"  default="0"/>
+		<Column name="RandomImprovement" type="integer"  default="0"/>
+		<Column name="CityStateInfluence" type="integer"  default="0"/>
+		<Column name="FreePromotion" type="text"  default="NULL"/>
+		<Column name="IsOncePerGame" type="boolean"  default="0"/>
+		<Column name="IncreasePerPop" type="integer"  default="0"/>
+		<Column name="ExcludeUnitClass" type="integer"  default="0"/>
+		
+		
 	</Table> 
 	<GoodyHuts>
 		<Delete />
@@ -153035,7 +153322,8 @@
 			<PantheonFaith>false</PantheonFaith> 
 			<Bad>false</Bad> 
 			<BarbarianUnitProb>0</BarbarianUnitProb> 
-			<MinBarbarians>0</MinBarbarians> 
+			<MinBarbarians>0</MinBarbarians>
+			<AfterTurn>12</AfterTurn>
 		</Row>
 		<Row> 
 			<ID>3</ID> 
@@ -153172,7 +153460,8 @@
 			<PantheonFaith>false</PantheonFaith> 
 			<Bad>false</Bad> 
 			<BarbarianUnitProb>0</BarbarianUnitProb> 
-			<MinBarbarians>0</MinBarbarians> 
+			<MinBarbarians>0</MinBarbarians>
+			<BeforeTurn>10</BeforeTurn>
 		</Row>
 		<Row> 
 			<ID>8</ID> 
@@ -153498,7 +153787,7 @@
 			<MapProb>0</MapProb> 
 			<Experience>0</Experience> 
 			<Healing>100</Healing> 
-			<DamagePrereq>60</DamagePrereq> 
+			<DamagePrereq>99</DamagePrereq> 
 			<Population>0</Population> 
 			<Culture>0</Culture> 
 			<Faith>0</Faith> 
@@ -153511,6 +153800,181 @@
 			<Bad>false</Bad> 
 			<BarbarianUnitProb>0</BarbarianUnitProb> 
 			<MinBarbarians>0</MinBarbarians> 
+		</Row>
+		<Row> 
+			<ID>20</ID> 
+			<Type>GOODY_FOOD</Type> 
+			<Description>TXT_KEY_LEKMOD_GOODY_FOOD</Description> 
+			<ChooseDescription>TXT_KEY_LEKMOD_CHOOSE_GOODY_FOOD</ChooseDescription>
+			<Gold>0</Gold> 
+			<NumGoldRandRolls>0</NumGoldRandRolls> 
+			<GoldRandAmount>0</GoldRandAmount> 
+			<MapOffset>0</MapOffset> 
+			<MapRange>0</MapRange> 
+			<MapProb>0</MapProb> 
+			<Experience>0</Experience> 
+			<Healing>0</Healing> 
+			<DamagePrereq>0</DamagePrereq> 
+			<Population>0</Population> 
+			<Culture>0</Culture> 
+			<Faith>0</Faith> 
+			<ProphetPercent>0</ProphetPercent> 
+			<RevealNearbyBarbariansRange>0</RevealNearbyBarbariansRange> 
+			<Tech>false</Tech> 
+			<RevealUnknownResource>false</RevealUnknownResource> 
+			<UpgradeUnit>false</UpgradeUnit> 
+			<PantheonFaith>false</PantheonFaith> 
+			<Bad>false</Bad> 
+			<BarbarianUnitProb>0</BarbarianUnitProb> 
+			<MinBarbarians>0</MinBarbarians>
+			<FoodMin>10</FoodMin>
+			<FoodMax>10</FoodMax>
+			<IncreasePerPop>2</IncreasePerPop>
+		</Row>
+		<Row> 
+			<ID>21</ID> 
+			<Type>GOODY_RANDOM_FAITH</Type> 
+			<Description>TXT_KEY_LEKMOD_GOODY_FAITH</Description> 
+			<ChooseDescription>TXT_KEY_LEKMOD_CHOOSE_GOODY_FAITH</ChooseDescription>
+			<Gold>0</Gold> 
+			<NumGoldRandRolls>0</NumGoldRandRolls> 
+			<GoldRandAmount>0</GoldRandAmount> 
+			<MapOffset>0</MapOffset> 
+			<MapRange>0</MapRange> 
+			<MapProb>0</MapProb> 
+			<Experience>0</Experience> 
+			<Healing>0</Healing> 
+			<DamagePrereq>0</DamagePrereq> 
+			<Population>0</Population> 
+			<Culture>0</Culture> 
+			<Faith>0</Faith> 
+			<ProphetPercent>0</ProphetPercent> 
+			<RevealNearbyBarbariansRange>0</RevealNearbyBarbariansRange> 
+			<Tech>false</Tech> 
+			<RevealUnknownResource>false</RevealUnknownResource> 
+			<UpgradeUnit>false</UpgradeUnit> 
+			<PantheonFaith>true</PantheonFaith> 
+			<Bad>false</Bad> 
+			<BarbarianUnitProb>0</BarbarianUnitProb> 
+			<MinBarbarians>0</MinBarbarians>
+			<FaithMin>9</FoodMin>
+			<FaithMax>12</FoodMax>
+		</Row>
+		<Row> 
+			<ID>22</ID>
+			<Type>GOODY_TILE_GROW</Type> 
+			<Description>TXT_KEY_LEKMOD_GOODY_TILE</Description> 
+			<ChooseDescription>TXT_KEY_LEKMOD_CHOOSE_GOODY_TILE</ChooseDescription>
+			<Gold>0</Gold> 
+			<NumGoldRandRolls>0</NumGoldRandRolls> 
+			<GoldRandAmount>0</GoldRandAmount> 
+			<MapOffset>0</MapOffset> 
+			<MapRange>0</MapRange> 
+			<MapProb>0</MapProb> 
+			<Experience>0</Experience> 
+			<Healing>0</Healing> 
+			<DamagePrereq>0</DamagePrereq> 
+			<Population>0</Population> 
+			<Culture>0</Culture> 
+			<Faith>0</Faith> 
+			<ProphetPercent>0</ProphetPercent> 
+			<RevealNearbyBarbariansRange>0</RevealNearbyBarbariansRange> 
+			<Tech>false</Tech> 
+			<RevealUnknownResource>false</RevealUnknownResource> 
+			<UpgradeUnit>false</UpgradeUnit> 
+			<PantheonFaith>false</PantheonFaith> 
+			<Bad>false</Bad> 
+			<BarbarianUnitProb>0</BarbarianUnitProb> 
+			<MinBarbarians>0</MinBarbarians>
+			<TileGrowths>2</TileGrowths>
+		</Row>
+		<Row> 
+			<ID>23</ID> 
+			<Type>GOODY_IMPROVEMENT</Type> 
+			<Description>TXT_KEY_LEKMOD_GOODY_IMPROVEMENT</Description> 
+			<ChooseDescription>TXT_KEY_LEKMOD_CHOOSE_GOODY_IMPROVEMENT</ChooseDescription>
+			<Gold>0</Gold> 
+			<NumGoldRandRolls>0</NumGoldRandRolls> 
+			<GoldRandAmount>0</GoldRandAmount> 
+			<MapOffset>0</MapOffset> 
+			<MapRange>0</MapRange> 
+			<MapProb>0</MapProb> 
+			<Experience>0</Experience> 
+			<Healing>0</Healing> 
+			<DamagePrereq>0</DamagePrereq> 
+			<Population>0</Population> 
+			<Culture>0</Culture> 
+			<Faith>0</Faith> 
+			<ProphetPercent>0</ProphetPercent> 
+			<RevealNearbyBarbariansRange>0</RevealNearbyBarbariansRange> 
+			<Tech>false</Tech> 
+			<RevealUnknownResource>false</RevealUnknownResource> 
+			<UpgradeUnit>false</UpgradeUnit> 
+			<PantheonFaith>false</PantheonFaith> 
+			<Bad>false</Bad> 
+			<BarbarianUnitProb>0</BarbarianUnitProb> 
+			<MinBarbarians>0</MinBarbarians>
+			<RandomImprovement>2</RandomImprovement>
+			<AfterTurn>8</AfterTurn>
+		</Row>
+		<Row> 
+			<ID>24</ID> 
+			<Type>GOODY_EXPERIENCE_MOVE</Type> 
+			<Description>TXT_KEY_LEKMOD_GOODY_EXP_MOVE</Description> 
+			<ChooseDescription>TXT_KEY_LEKMOD_CHOOSE_GOODY_EXP_MOVE</ChooseDescription>
+			<Gold>0</Gold> 
+			<NumGoldRandRolls>0</NumGoldRandRolls> 
+			<GoldRandAmount>0</GoldRandAmount> 
+			<MapOffset>0</MapOffset> 
+			<MapRange>0</MapRange> 
+			<MapProb>0</MapProb> 
+			<Experience>15</Experience> 
+			<Healing>0</Healing> 
+			<DamagePrereq>0</DamagePrereq> 
+			<Population>0</Population> 
+			<Culture>0</Culture> 
+			<Faith>0</Faith> 
+			<ProphetPercent>0</ProphetPercent> 
+			<RevealNearbyBarbariansRange>0</RevealNearbyBarbariansRange> 
+			<Tech>false</Tech> 
+			<RevealUnknownResource>false</RevealUnknownResource> 
+			<UpgradeUnit>false</UpgradeUnit> 
+			<PantheonFaith>false</PantheonFaith> 
+			<Bad>false</Bad> 
+			<BarbarianUnitProb>0</BarbarianUnitProb> 
+			<MinBarbarians>0</MinBarbarians>
+			<FreePromotion>PROMOTION_EXTRA_MOVES_RUIN</FreePromotion>
+			<ExcludeUnitClass>UNITCLASS_SCOUT</ExcludeUnitClass>
+		</Row>
+		<Row> 
+			<ID>25</ID> 
+			<Type>GOODY_INFLUENCE</Type> 
+			<Description>TXT_KEY_LEKMOD_GOODY_INFLUENCE</Description> 
+			<ChooseDescription>TXT_KEY_LEKMOD_CHOOSE_GOODY_INFLUENCE</ChooseDescription>
+			<Gold>0</Gold> 
+			<NumGoldRandRolls>0</NumGoldRandRolls> 
+			<GoldRandAmount>0</GoldRandAmount> 
+			<MapOffset>0</MapOffset> 
+			<MapRange>0</MapRange> 
+			<MapProb>0</MapProb> 
+			<Experience>0</Experience> 
+			<Healing>0</Healing> 
+			<DamagePrereq>0</DamagePrereq> 
+			<Population>0</Population> 
+			<Culture>0</Culture> 
+			<Faith>0</Faith> 
+			<ProphetPercent>0</ProphetPercent> 
+			<RevealNearbyBarbariansRange>0</RevealNearbyBarbariansRange> 
+			<Tech>false</Tech> 
+			<RevealUnknownResource>false</RevealUnknownResource> 
+			<UpgradeUnit>false</UpgradeUnit> 
+			<PantheonFaith>false</PantheonFaith> 
+			<Bad>false</Bad> 
+			<BarbarianUnitProb>0</BarbarianUnitProb> 
+			<MinBarbarians>0</MinBarbarians>
+			<CityStateInfluence>35</CityStateInfluence>
+			<IsOncePerGame>true</IsOncePerGame>
+			<AfterTurn>10</AfterTurn>
 		</Row>
 	</GoodyHuts> 
 
@@ -156496,18 +156960,22 @@
 	<HandicapInfo_Goodies>
 		<Delete />
 
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156536,18 +157004,22 @@
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_SETTLER</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156568,18 +157040,22 @@
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156600,18 +157076,22 @@
 			<HandicapType>HANDICAP_WARLORD</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156632,18 +157112,22 @@
 			<HandicapType>HANDICAP_PRINCE</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156664,18 +157148,22 @@
 			<HandicapType>HANDICAP_KING</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156696,18 +157184,22 @@
 			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156728,18 +157220,22 @@
 			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156760,18 +157256,22 @@
 			<HandicapType>HANDICAP_DEITY</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_CULTURE</GoodyType> 
 		</Row>
+<!--
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_PANTHEON_FAITH</GoodyType> 
 		</Row>
+-->
 		<Row> 
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_PROPHET_FAITH</GoodyType> 
@@ -156792,6 +157292,190 @@
 			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
+		
+		<!-- v33 new ruins -->
+		
+		<Row> 
+			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_SETTLER</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_WARLORD</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_PRINCE</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_KING</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_DEITY</HandicapType> 
+			<GoodyType>GOODY_FOOD</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_SETTLER</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_WARLORD</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_PRINCE</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_KING</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_DEITY</HandicapType> 
+			<GoodyType>GOODY_RANDOM_FAITH</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_SETTLER</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_WARLORD</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_PRINCE</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_KING</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_DEITY</HandicapType> 
+			<GoodyType>GOODY_TILE_GROW</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_SETTLER</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_WARLORD</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_PRINCE</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_KING</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_DEITY</HandicapType> 
+			<GoodyType>GOODY_IMPROVEMENT</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_AI_DEFAULT</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_SETTLER</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_WARLORD</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_PRINCE</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_KING</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_EMPEROR</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_IMMORTAL</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		<Row> 
+			<HandicapType>HANDICAP_DEITY</HandicapType> 
+			<GoodyType>GOODY_EXPERIENCE_MOVE</GoodyType> 
+		</Row>
+		
 	</HandicapInfo_Goodies> 
 
 	<Table name="HandicapInfos">
@@ -158436,11 +159120,6 @@
 			<IconName>ICON_RES_GLASS</IconName> 
 			<IconMapping>11</IconMapping> 
 			<IconFontTexture>ICON_FONT_TEXTURE_NEWLUXURIES</IconFontTexture> 
-		</Row>
-		<Row> 
-			<IconName>ICON_RES_RAFIA</IconName> 
-			<IconMapping>1</IconMapping> 
-			<IconFontTexture>ICON_FONT_TEXTURE_RAFIA</IconFontTexture> 
 		</Row>
 		<Row> 
 			<IconName>ICON_RELIGION_JFD_ODINANI</IconName> 
@@ -161959,6 +162638,121 @@
       <IconFontTexture>ICON_DLC06_WONDER_FONT</IconFontTexture>
       <IconMapping>3</IconMapping>
     </Row>
+		<Row> 
+			<IconName>ICON_RAIL_CONNECTED</IconName> 
+			<IconMapping>1</IconMapping> 
+			<IconFontTexture>ICON_FONT_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_KAPPA</IconName> 
+			<IconMapping>1</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_PEPE_CLOWN</IconName> 
+			<IconMapping>2</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_A_ROFL</IconName> 
+			<IconMapping>3</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_EZ</IconName> 
+			<IconMapping>4</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_BEBLE_THUMP</IconName> 
+			<IconMapping>5</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_BLOOD_TRAIL</IconName> 
+			<IconMapping>6</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_COOL_STORY_BOB</IconName> 
+			<IconMapping>7</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_GACHI_GASM</IconName> 
+			<IconMapping>8</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_HIDDEN_PAIN</IconName> 
+			<IconMapping>9</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_HMM</IconName> 
+			<IconMapping>10</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_JEBAITED</IconName> 
+			<IconMapping>11</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_JOKERGE</IconName> 
+			<IconMapping>12</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_KEKW</IconName> 
+			<IconMapping>13</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_KEK_WAIT</IconName> 
+			<IconMapping>14</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_MONKA_S</IconName> 
+			<IconMapping>15</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_POG</IconName> 
+			<IconMapping>16</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_PORO_SAD</IconName> 
+			<IconMapping>17</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_SABA_PING</IconName> 
+			<IconMapping>18</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_SMORC</IconName> 
+			<IconMapping>19</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_G12_DURKA</IconName> 
+			<IconMapping>20</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_G12_HMM</IconName> 
+			<IconMapping>21</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
+		<Row> 
+			<IconName>ICON_NOTED</IconName> 
+			<IconMapping>22</IconMapping> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+		</Row>
 	</IconFontMapping> 
 
 	<Table name="IconFontTextures">
@@ -161983,10 +162777,6 @@
 		<Row> 
 			<IconFontTexture>ICON_FONT_TEXTURE_NEWLUXURIES</IconFontTexture> 
 			<IconFontTextureFile>fonticons_newluxuries</IconFontTextureFile> 
-		</Row>
-		<Row> 
-			<IconFontTexture>ICON_FONT_TEXTURE_RAFIA</IconFontTexture> 
-			<IconFontTextureFile>Rafia_FontIcon</IconFontTextureFile> 
 		</Row>
 		<Row> 
 			<IconFontTexture>ICON_FONT_TEXTURE_JFD_ODINANI</IconFontTexture> 
@@ -162253,6 +163043,14 @@
       <IconFontTexture>ICON_DLC06_WONDER_FONT</IconFontTexture>
       <IconFontTextureFile>wonderatlas_dlc_32</IconFontTextureFile>
     </Row>
+		<Row> 
+			<IconFontTexture>ICON_FONT_TEXTURE_PATCH</IconFontTexture> 
+			<IconFontTextureFile>FontIcons_Patch</IconFontTextureFile> 
+		</Row>
+		<Row> 
+			<IconFontTexture>ICON_EMOTE_TEXTURE_PATCH</IconFontTexture> 
+			<IconFontTextureFile>EmoteIcons_Patch</IconFontTextureFile> 
+		</Row>
 	</IconFontTextures> 
 
 	<Table name="IconTextureAtlases">
@@ -183191,7 +183989,7 @@
 			<IgnoreOwnership>false</IgnoreOwnership> 
 			<OnlyCityStateTerritory>false</OnlyCityStateTerritory> 
 			<GraphicalOnly>false</GraphicalOnly> 
-			<CreatedByGreatPerson>false</CreatedByGreatPerson> 
+			<CreatedByGreatPerson>true</CreatedByGreatPerson> 
 			<NoTwoAdjacent>false</NoTwoAdjacent> 
 			<AdjacentLuxury>false</AdjacentLuxury> 
 			<AllowsWalkWater>false</AllowsWalkWater> 
@@ -226208,6 +227006,36 @@
 			<Welcomeness>0</Welcomeness> 
 			<Urgent>false</Urgent> 
 		</Row>
+		<Row> 
+			<ID>146</ID> 
+			<NotificationType>NOTIFICATION_MP_IRR_PROPOSAL</NotificationType> 
+			<Welcomeness>0</Welcomeness> 
+			<Urgent>false</Urgent> 
+		</Row>
+		<Row> 
+			<ID>147</ID> 
+			<NotificationType>NOTIFICATION_MP_CC_PROPOSAL</NotificationType> 
+			<Welcomeness>0</Welcomeness> 
+			<Urgent>false</Urgent> 
+		</Row>
+		<Row> 
+			<ID>148</ID> 
+			<NotificationType>NOTIFICATION_MP_SCRAP_PROPOSAL</NotificationType> 
+			<Welcomeness>0</Welcomeness> 
+			<Urgent>false</Urgent> 
+		</Row>
+		<Row> 
+			<ID>149</ID> 
+			<NotificationType>NOTIFICATION_MP_PROPOSAL_RESULT</NotificationType> 
+			<Welcomeness>0</Welcomeness> 
+			<Urgent>false</Urgent> 
+		</Row>
+		<Row> 
+			<ID>150</ID> 
+			<NotificationType>NOTIFICATION_MP_REMAP_PROPOSAL</NotificationType> 
+			<Welcomeness>0</Welcomeness> 
+			<Urgent>false</Urgent> 
+		</Row>
 	</Notifications> 
 
 	<Table name="PlayerColors">
@@ -253257,6 +254085,185 @@
 			<Type>REPLAYDATASET_MILITARYMIGHT</Type> 
 			<Description>TXT_KEY_REPLAY_DATA_MILITARYMIGHT</Description> 
 		</Row>
+		<Row>
+			<ID>27</ID>
+			<Type>REPLAYDATASET_FAITHPERTURN</Type>
+			<Description>TXT_KEY_REPLAY_DATA_FAITHPERTURN</Description>
+		</Row>	
+		<Row>
+			<ID>28</ID>
+			<Type>REPLAYDATASET_TOTALFAITH</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALFAITH</Description>
+		</Row>
+		<!-- <Row>
+			<ID>29</ID>
+			<Type>REPLAYDATASET_NUMOFBORNSCIENTISTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS</Description>
+		</Row>	
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTSCIENTISTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS</Description>
+		</Row> -->	
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFSCIENTISTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNENGINEERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS</Description>
+		</Row>		
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTENGINEERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS</Description>
+		</Row> -->	
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFENGINEERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNMERCHANTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTMERCHANTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFMERCHANTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNWRITERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTWRITERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFWRITERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNARTISTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTARTISTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFARTISTS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNMUSICIANS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTMUSICIANS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFMUSICIANS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNGENERALS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTGENERALS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFGENERALS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBORNADMIRALS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTADMIRALS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFADMIRALS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMOFBOUGHTPROPHETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_TOTALNUMOFPROPHETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMTRAINEDUNITS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMLOSTUNITS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMLOSTUNITS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMKILLEDUNITS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMBUILTWONDERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_DAMAGEDEALTTOUNITS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_DAMAGEDEALTTOCITIES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_DAMAGETAKENBYUNITS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_DAMAGETAKENBYCITIES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TOTALCHOPS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALCHOPS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description>
+		</Row>
+		<!-- <Row>
+			<Type>REPLAYDATASET_NUMREVEALEDTILES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES</Description>
+		</Row> -->
+		<Row>
+			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNSSTAGNATED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNSSTAGNATED</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_GOLDSPENTBUYS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_GOLDSPENTUPGRADES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
+		</Row>
 	</ReplayDataSets> 
 
 	<Table name="ResolutionDecisions">
@@ -265835,6 +266842,46 @@
 		<Row> 
 			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GREAT_EXPANSE</TraitType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
 			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
 		</Row>
 		<Row> 
@@ -321725,6 +322772,139 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
+		<Row> 
+			<ID>334</ID> 
+			<Type>PROMOTION_EXTRA_MOVES_RUIN</Type> 
+			<Description>TXT_KEY_PROMOTION_XTRA_MOVES_I</Description> 
+			<Help>TXT_KEY_PROMOTION_XTRA_MOVES_I_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>0</OrderPriority> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>false</CannotBeChosen> 
+			<LostWithUpgrade>false</LostWithUpgrade> 
+			<NotWithUpgrade>false</NotWithUpgrade> 
+			<InstaHeal>false</InstaHeal> 
+			<Leader>false</Leader> 
+			<Blitz>false</Blitz> 
+			<Amphib>false</Amphib> 
+			<River>false</River> 
+			<EnemyRoute>false</EnemyRoute> 
+			<RivalTerritory>false</RivalTerritory> 
+			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
+			<RangedSupportFire>false</RangedSupportFire> 
+			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
+			<AlwaysHeal>false</AlwaysHeal> 
+			<HealOutsideFriendly>false</HealOutsideFriendly> 
+			<HillsDoubleMove>false</HillsDoubleMove> 
+			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
+			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
+			<HoveringUnit>false</HoveringUnit> 
+			<FlatMovementCost>false</FlatMovementCost> 
+			<CanMoveImpassable>false</CanMoveImpassable> 
+			<NoCapture>false</NoCapture> 
+			<OnlyDefensive>false</OnlyDefensive> 
+			<NoDefensiveBonus>false</NoDefensiveBonus> 
+			<NukeImmune>false</NukeImmune> 
+			<HiddenNationality>false</HiddenNationality> 
+			<AlwaysHostile>false</AlwaysHostile> 
+			<NoRevealMap>false</NoRevealMap> 
+			<Recon>false</Recon> 
+			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
+			<FreePillageMoves>false</FreePillageMoves> 
+			<AirSweepCapable>false</AirSweepCapable> 
+			<AllowsEmbarkation>false</AllowsEmbarkation> 
+			<EmbarkedAllWater>false</EmbarkedAllWater> 
+			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
+			<CityAttackOnly>false</CityAttackOnly> 
+			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
+			<HealOnPillage>false</HealOnPillage> 
+			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
+			<IgnoreZOC>false</IgnoreZOC> 
+			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
+			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
+			<RangedAttackModifier>0</RangedAttackModifier> 
+			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
+			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
+			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
+			<ExtraAttacks>0</ExtraAttacks> 
+			<ExtraNavalMovement>0</ExtraNavalMovement> 
+			<VisibilityChange>0</VisibilityChange> 
+			<MovesChange>1</MovesChange> 
+			<MoveDiscountChange>0</MoveDiscountChange> 
+			<RangeChange>0</RangeChange> 
+			<InterceptChanceChange>0</InterceptChanceChange> 
+			<NumInterceptionChange>0</NumInterceptionChange> 
+			<EvasionChange>0</EvasionChange> 
+			<CargoChange>0</CargoChange> 
+			<EnemyHealChange>0</EnemyHealChange> 
+			<NeutralHealChange>0</NeutralHealChange> 
+			<FriendlyHealChange>0</FriendlyHealChange> 
+			<SameTileHealChange>0</SameTileHealChange> 
+			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
+			<EnemyDamageChance>0</EnemyDamageChance> 
+			<NeutralDamageChance>0</NeutralDamageChance> 
+			<EnemyDamage>0</EnemyDamage> 
+			<NeutralDamage>0</NeutralDamage> 
+			<CombatPercent>0</CombatPercent> 
+			<CityAttack>0</CityAttack> 
+			<CityDefense>0</CityDefense> 
+			<RangedDefenseMod>0</RangedDefenseMod> 
+			<HillsAttack>0</HillsAttack> 
+			<HillsDefense>0</HillsDefense> 
+			<OpenAttack>0</OpenAttack> 
+			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
+			<OpenDefense>0</OpenDefense> 
+			<RoughAttack>0</RoughAttack> 
+			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
+			<RoughDefense>0</RoughDefense> 
+			<AttackFortifiedMod>0</AttackFortifiedMod> 
+			<AttackWoundedMod>0</AttackWoundedMod> 
+			<FlankAttackModifier>0</FlankAttackModifier> 
+			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
+			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
+			<UpgradeDiscount>0</UpgradeDiscount> 
+			<ExperiencePercent>0</ExperiencePercent> 
+			<AdjacentMod>0</AdjacentMod> 
+			<AttackMod>0</AttackMod> 
+			<DefenseMod>0</DefenseMod> 
+			<DropRange>0</DropRange> 
+			<GreatGeneral>false</GreatGeneral> 
+			<GreatAdmiral>false</GreatAdmiral> 
+			<GreatGeneralModifier>0</GreatGeneralModifier> 
+			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
+			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
+			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
+			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
+			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
+			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
+			<ExtraWithdrawal>0</ExtraWithdrawal> 
+			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
+			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
+			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
+			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
+			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
+			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
+			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
+			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
+			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
+			<Sapper>false</Sapper> 
+			<HeavyCharge>false</HeavyCharge> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_XTRA_MOVES_I</PediaEntry> 
+			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
+			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
+			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -323512,7 +324692,23 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HIMEJI_CASTLE</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_NAVAL_TRADITION</PromotionType> 
@@ -323588,7 +324784,23 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_NATIONALISM</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_WOLFPACK_1</PromotionType> 
@@ -323700,6 +324912,18 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MISSILE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
 		<Row> 
@@ -323792,7 +325016,23 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_STATUE_ZEUS</PromotionType> 
@@ -323800,10 +325040,6 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_ALTITUDE_TRAINING</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_HOMELAND_GUARDIAN_BOOGALOO</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 		</Row>
 		<Row> 
@@ -356899,6 +358135,28 @@
 			<VictoryDelayTurns>0</VictoryDelayTurns> 
 			<Audio>AS2D_VICTORY_SPEECH_DIPLOMATIC_VICTORY</Audio> 
 		</Row>
+		<Row> 
+			<ID>5</ID> 
+			<Type>VICTORY_SCRAP</Type> 
+			<Description>TXT_KEY_VICTORY_SCRAP</Description> 
+			<VictoryStatement>TXT_KEY_VICTORY_SCRAP_BANG</VictoryStatement> 
+			<VictoryBackground>WonderConceptChristoRedentor.dds</VictoryBackground> 
+			<Civilopedia>TXT_KEY_VICTORY_SCRAP_PEDIA</Civilopedia> 
+			<TargetScore>false</TargetScore> 
+			<EndScore>false</EndScore> 
+			<Conquest>false</Conquest> 
+			<Influential>false</Influential> 
+			<Permanent>false</Permanent> 
+			<ReligionInAllCities>false</ReligionInAllCities> 
+			<FindAllNaturalWonders>false</FindAllNaturalWonders> 
+			<PopulationPercentLead>200</PopulationPercentLead> 
+			<LandPercent>0</LandPercent> 
+			<MinLandPercent>0</MinLandPercent> 
+			<NumCultureCities>0</NumCultureCities> 
+			<TotalCultureRatio>0</TotalCultureRatio> 
+			<VictoryDelayTurns>0</VictoryDelayTurns> 
+			<Audio>AS2D_VICTORY_SPEECH_SCRAP</Audio> 
+		</Row>
 	</Victories> 
 
 	<Table name="VictoryPointAwards">
@@ -357316,7 +358574,7 @@
 			<IconString>[ICON_PEACE]</IconString> 
 			<HillsChange>0</HillsChange> 
 			<MountainChange>0</MountainChange> 
-			<LakeChange>0</LakeChange> 
+			<LakeChange>0</LakeChange>
 			<CityChange>0</CityChange> 
 			<PopulationChangeOffset>0</PopulationChangeOffset> 
 			<PopulationChangeDivisor>0</PopulationChangeDivisor> 
@@ -357328,4 +358586,36 @@
 			<MinCityOnHillsAdjust>0</MinCityOnHillsAdjust> 
 		</Row>
 	</Yields>
+	<Table name="MPProposals">
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
+		<Column name="Type" type="text" unique="true" notnull="true" />
+		<Column name="Description" type="text" />
+	</Table> 
+	<MPProposals>
+		<Row> 
+			<ID>0</ID> 
+			<Type>MP_PROPOSAL_IRR</Type> 
+			<Description>TXT_KEY_MP_PROPOSAL_IRR</Description> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>MP_PROPOSAL_CC</Type> 
+			<Description>TXT_KEY_MP_PROPOSAL_CC</Description> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>MP_PROPOSAL_SCRAP</Type> 
+			<Description>TXT_KEY_MP_PROPOSAL_SCRAP</Description> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>MP_PROPOSAL_REMAP</Type> 
+			<Description>TXT_KEY_MP_PROPOSAL_REMAP</Description> 
+		</Row>
+		<Row> 
+			<ID>-1</ID> 
+			<Type>MP_NO_PROPOSAL</Type> 
+			<Description>TXT_KEY_MP_NO_PROPOSAL</Description> 
+		</Row>
+	</MPProposals>
 </GameData>
