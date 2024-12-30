@@ -2554,12 +2554,7 @@ function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
 	local player = Players[playerID]
 	if (player:IsEverAlive() and policyId == GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) then
 		for city in player:Cities() do
-			local numNationalWonders = 0
-			for building in GameInfo.Buildings() do
-				if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
-					numNationalWonders = numNationalWonders + 1
-				end
-			end
+			local numNationalWonders = countNationalWondersInCity(city)
       city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, numNationalWonders)
 		end
 	end

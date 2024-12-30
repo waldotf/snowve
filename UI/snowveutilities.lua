@@ -87,3 +87,13 @@ function isNationalWonder(buildingID)
 	local isNational = array_has_value(NATIONAL_WONDER_CLASSES, buildingClass)
 	return isNational
 end
+
+function countNationalWondersInCity(city)
+	local numNationalWonders = 0
+	for _, wonderClass in ipairs(NATIONAL_WONDER_CLASSES) do
+		if city:IsHasBuilding(GameInfoTypes[wonderClass]) then
+			numNationalWonders = numNationalWonders + 1
+		end
+	end
+	return numNationalWonders
+end
