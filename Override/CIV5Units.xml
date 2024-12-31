@@ -525,7 +525,24 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
-
+		<Row>
+			<BuildingType>BUILDING_WAR_MEMORIAL</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_WAR_MEMORIAL</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_WAR_MEMORIAL</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_ResourceYieldChangesGlobal>
 
 	<Table name="Resource_UnitCombatProductionCostModifiersLocal">
@@ -95621,7 +95638,6 @@ Fruitstrike
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>1</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
 			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
@@ -95631,7 +95647,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_NATIONAL_EPIC</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_EPIC</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_BANKING</PrereqTech>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkSlotType>GREAT_WORK_SLOT_LITERATURE</GreatWorkSlotType>
 			<GreatWorkCount>1</GreatWorkCount>
@@ -95649,6 +95665,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<TrainedFreePromotion>PROMOTION_MORALE</TrainedFreePromotion>
 		</Row>
 	</Buildings>
 
