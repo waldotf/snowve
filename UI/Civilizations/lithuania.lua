@@ -29,15 +29,9 @@ end
 
 
 
---Spawn a free Krivis at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers, and Particle Physics
+--Spawn a free Krivis at Philosophy
 local krivisTechs = {
     GameInfoTypes["TECH_PHILOSOPHY"],
-    GameInfoTypes["TECH_THEOLOGY"],
-    GameInfoTypes["TECH_ACOUSTICS"],
-    GameInfoTypes["TECH_ARCHAEOLOGY"],
-    GameInfoTypes["TECH_PLASTICS"],
-    GameInfoTypes["TECH_COMPUTERS"],
-    GameInfoTypes["TECH_PARTICLE_PHYSICS"]
 }
 
 local krivisBuilding = GameInfoTypes["BUILDING_KRIVIS"]
@@ -74,10 +68,20 @@ function LithuaniaKrivisSpawnPolicy(playerID, policyID)
     end
 end
 
-
+function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingID)
+    local player = Players[playerID]
+    if player:GetCivilizationType() == iCiv then
+        local city = player:GetCityByID(cityID)
+        if isNationalWonder(buildingID) then
+            iNumToSet = city:GetNumBuilding(krivisBuilding) + 1
+            city:SetNumRealBuilding(krivisBuilding, iNumToSet)
+        end
+    end
+end
 
 if bIsActive then
 	Events.SerialEventUnitCreated.Add(LithuaniaInquisitorPromotion)
     GameEvents.TeamSetHasTech.Add(LithuaniaKrivisSpawnTech)
     GameEvents.PlayerAdoptPolicy.Add(LithuaniaKrivisSpawnPolicy)
+    GameEvents.CityConstructed.Add(LithuaniaNationalBuildingBuiltSpawn)
 end
