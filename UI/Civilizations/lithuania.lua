@@ -68,11 +68,11 @@ function LithuaniaKrivisSpawnPolicy(playerID, policyID)
     end
 end
 
-function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingType)
+function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingID)
     local player = Players[playerID]
     if player:GetCivilizationType() == iCiv then
         local city = player:GetCityByID(cityID)
-        if isNationalWonder(GameInfoTypes[buildingType]) then
+        if isNationalWonder(buildingID) then
             iNumToSet = city:GetNumBuilding(krivisBuilding) + 1
             city:SetNumRealBuilding(krivisBuilding, iNumToSet)
         end
@@ -83,5 +83,5 @@ if bIsActive then
 	Events.SerialEventUnitCreated.Add(LithuaniaInquisitorPromotion)
     GameEvents.TeamSetHasTech.Add(LithuaniaKrivisSpawnTech)
     GameEvents.PlayerAdoptPolicy.Add(LithuaniaKrivisSpawnPolicy)
-    GameEvents.CityConstructed.Add(OnBuildingConstructed)
+    GameEvents.CityConstructed.Add(LithuaniaNationalBuildingBuiltSpawn)
 end

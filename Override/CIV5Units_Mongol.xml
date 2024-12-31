@@ -134294,7 +134294,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				Receive a Krivis at Philosophy. Whenever a national wonder is built for the first time in a city, recieve a Krivis.
+				Receive a Krivis at Philosophy. Whenever a national wonder is built, recieve a Krivis.
 			</Text>
 		</Replace>
 		
