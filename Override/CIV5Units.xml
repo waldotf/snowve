@@ -239771,7 +239771,7 @@ Fruitstrike
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<YieldChange>3</YieldChange> 
+			<YieldChange>2</YieldChange> 
 		</Row> 
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
