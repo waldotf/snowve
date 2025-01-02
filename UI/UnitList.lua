@@ -1,3 +1,6 @@
+-- edit:
+-- expandable Info Panel size
+-- for EUI & vanilla UI
 -------------------------------------------------
 -- UnitList
 -------------------------------------------------
@@ -9,10 +12,10 @@ local m_CivilianIM = InstanceManager:new( "UnitInstance", "Root", Controls.Civil
 local m_SortTable;
 local eName     = 0;
 local eStatus   = 1;
-local eMovement = 2;
+local eHealth = 2;
 
 local m_SortMode = eName;
-local m_bSortReverse = false;
+local m_bSortReverse = true;
 
 
 -------------------------------------------------
@@ -30,6 +33,7 @@ ContextPtr:SetShowHideHandler( ShowHideHandler );
 function OnClose( )
     ContextPtr:SetHide( true );
     Events.OpenInfoCorner( InfoCornerID.None );
+    m_bSortReverse = true;
 end
 Controls.CloseButton:RegisterCallback( Mouse.eLClick, OnClose );
 
@@ -129,6 +133,23 @@ function UpdateDisplay()
         instance.Button:RegisterCallback( Mouse.eLClick, UnitClicked );
         instance.Button:SetVoid1( unit:GetID() );
         
+        local iHealth = 100 - unit:GetDamage()
+        if iHealth == 100 then
+            sortEntry.name = Locale.ConvertTextKey( unit:GetNameKey() );
+        else
+            if iHealth >= 66 then
+                sortEntry.name = "[COLOR_GREEN]" .. Locale.ConvertTextKey( unit:GetNameKey() ) .. "[ENDCOLOR]";
+                --green
+    
+            elseif iHealth >= 33 then
+                sortEntry.name = "[COLOR_YELLOW]" .. Locale.ConvertTextKey( unit:GetNameKey() ) .. "[ENDCOLOR]";
+                --yellow
+
+            else
+                sortEntry.name = "[COLOR_RED]" .. Locale.ConvertTextKey( unit:GetNameKey() ) .. "[ENDCOLOR]";
+                --red
+            end
+        end
         sortEntry.name = Locale.ConvertTextKey( unit:GetNameKey() );
         TruncateString( instance.UnitName, 110, sortEntry.name );
         
@@ -147,7 +168,11 @@ function UpdateDisplay()
         -- Status field
         local buildType = unit:GetBuildType();
         local activityType = unit:GetActivityType();
-        if( unit:IsEmbarked() ) then
+        local pCity = unit:GetPlot():GetPlotCity();
+        if( unit:GetDomainType() == DomainTypes.DOMAIN_AIR and pCity ~= nil ) then
+            sortEntry.status = pCity:GetName();
+            instance.Status:SetHide( false );
+        elseif( unit:IsEmbarked() ) then
             sortEntry.status = "TXT_KEY_UNIT_STATUS_EMBARKED";
             instance.Status:SetHide( false );
             
@@ -158,9 +183,6 @@ function UpdateDisplay()
         elseif( unit:IsAutomated()) then
 			if(unit:IsWork()) then
 				sortEntry.status = "TXT_KEY_ACTION_AUTOMATE_BUILD";
-				instance.Status:SetHide( false );
-			elseif(unit:IsTrade()) then
-				sortEntry.status = "TXT_KEY_ACTION_AUTOMATE_TRADE";
 				instance.Status:SetHide( false );
 			else
 				sortEntry.status = "TXT_KEY_ACTION_AUTOMATE_EXPLORE";
@@ -215,18 +237,25 @@ function UpdateDisplay()
 		   instance.SelectHL:SetSizeY(statusY);
 		   instance.SelectAnim:SetSizeY(statusY);
         end
-	    local move_denominator = GameDefines["MOVE_DENOMINATOR"];
-	    local moves_left = unit:MovesLeft() / move_denominator;
-	    local max_moves = unit:MaxMoves() / move_denominator;
-        sortEntry.movement = moves_left;
-        
-        if( moves_left == max_moves ) then
-            instance.MovementPip:SetTextureOffsetVal( 0, 0 );
-        elseif( moves_left == 0 ) then
-            instance.MovementPip:SetTextureOffsetVal( 0, 96 );
+
+        local iHealth = 100 - unit:GetDamage()
+        if iHealth == 100 then
+            sortEntry.health = tostring(iHealth);
         else
-            instance.MovementPip:SetTextureOffsetVal( 0, 32 );
-        end  
+            if iHealth >= 66 then
+                sortEntry.health = "[COLOR_GREEN]" .. tostring(iHealth) .. "[ENDCOLOR]";
+                --green
+    
+            elseif iHealth >= 33 then
+                sortEntry.health = "[COLOR_YELLOW]" .. tostring(iHealth) .. "[ENDCOLOR]";
+                --yellow
+
+            else
+                sortEntry.health = "[COLOR_RED]" .. tostring(iHealth) .. "[ENDCOLOR]";
+                --red
+            end
+        end
+        instance.HP:LocalizeAndSetText( sortEntry.health );
         
 		instance.UnitStack:CalculateSize();
 		instance.UnitStack:ReprocessAnchoring();
@@ -260,7 +289,8 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function SortFunction( a, b )
-    local valueA, valueB;
+    local valueA, valueB, valueC, valueD;
+    local healthA, healthB = 100, 100;
     local entryA = m_SortTable[ tostring( a ) ];
     local entryB = m_SortTable[ tostring( b ) ];
 	
@@ -278,27 +308,71 @@ function SortFunction( a, b )
         end;
     else
 		if( m_SortMode == eName ) then
-			valueA = entryA.name;
-			valueB = entryB.name;
+			valueA = Locale.ConvertTextKey( entryA.unit:GetNameKey() );
+			valueB = Locale.ConvertTextKey( entryB.unit:GetNameKey() );
+            valueC = entryA.status;
+            valueD = entryB.status;
+            healthA = entryA.unit:GetDamage();
+            healthB = entryB.unit:GetDamage();
 		elseif( m_SortMode == eStatus ) then
 			valueA = entryA.status;
 			valueB = entryB.status;
-		else -- movement
-			valueA = entryA.movement;
-			valueB = entryB.movement;
+		else -- health
+			valueA = 100 - entryA.health;
+			valueB = 100 - entryB.health;
 		end
 	    
 		if( valueA == valueB ) then
-			valueA = entryA.unit:GetID();
-			valueB = entryB.unit:GetID();
+            if( m_SortMode == eName and valueC ~= nil and valueD ~= nil ) then
+                if( valueC == valueD and healthA == healthB) then
+        			valueA = entryA.unit:GetID();
+        			valueB = entryB.unit:GetID();
+                end
+            else
+                if( healthA == healthB) then
+                    valueA = entryA.unit:GetID();
+                    valueB = entryB.unit:GetID();
+                end
+            end
 		end
-	    
-	   
-		if( m_bSortReverse ) then
-			return valueA > valueB;
-		else
-			return valueA < valueB;
-		end
+        
+        if( m_SortMode == eName and valueC ~= nil and valueD ~= nil ) then
+            if( m_bSortReverse ) then
+                if ( valueA ~= valueB ) then
+                    return valueA > valueB;
+                else
+                    if ( valueC ~= valueC ) then
+                        return valueC > valueD;
+                    else
+                        return healthA > healthB;
+                    end
+                end
+            else
+                if ( valueA ~= valueB ) then
+                    return valueB > valueA;
+                else
+                    if ( valueC ~= valueC ) then
+                        return valueD > valueC;
+                    else
+                        return healthB > healthA;
+                    end
+                end
+            end
+        else
+    		if( m_bSortReverse ) then
+                if ( valueA ~= valueB ) then
+                    return valueA > valueB;
+                else
+                    return healthA > healthB;
+                end
+    		else
+                if ( valueA ~= valueB ) then
+                    return valueB > valueA;
+                else
+                    return healthB > healthA;
+                end
+    		end
+        end
     end
 end
 
@@ -318,10 +392,10 @@ function OnSort( type )
 end
 Controls.SortName:RegisterCallback( Mouse.eLClick, OnSort );
 Controls.SortStatus:RegisterCallback( Mouse.eLClick, OnSort );
-Controls.SortMovement:RegisterCallback( Mouse.eLClick, OnSort );
+Controls.SortHealth:RegisterCallback( Mouse.eLClick, OnSort );
 Controls.SortName:SetVoid1( eName );
 Controls.SortStatus:SetVoid1( eStatus );
-Controls.SortMovement:SetVoid1( eMovement );
+Controls.SortHealth:SetVoid1( eHealth );
 
 	
 -------------------------------------------------
@@ -335,3 +409,67 @@ function OnOpenInfoCorner( iInfoType )
     end
 end
 Events.OpenInfoCorner.Add( OnOpenInfoCorner );
+
+    
+-------------------------------------------------
+-- NEW: expandable Info Panel size
+-------------------------------------------------
+local EUI_options = Modding.OpenUserData( "Enhanced User Interface Options", 1);
+local iUnitListSizeY = EUI_options.GetValue( "DB_iInfoPanelSizeY" );
+if iUnitListSizeY ~= nil then
+    local w, h = UIManager:GetScreenSizeVal();
+    local y1 = math.max( math.min( iUnitListSizeY, h - 200 ), 200 );
+    local y2 = y1 - 145;
+    Controls.MainGrid:SetSizeY(y1);
+    Controls.ScrollPanel:SetSizeY(y2);
+
+    Controls.MilitaryStack:CalculateSize();
+    Controls.MilitaryStack:ReprocessAnchoring();
+    Controls.CivilianStack:CalculateSize();
+    Controls.CivilianStack:ReprocessAnchoring();
+    Controls.MainStack:CalculateSize();
+    Controls.MainStack:ReprocessAnchoring();
+    Controls.ScrollPanel:CalculateInternalSize();
+    Controls.ScrollPanel:ReprocessAnchoring();
+end
+
+local timeSinceLastDBWrite = 0;
+function OnEditVerticalSize(v)
+    if Controls.VerticalSizeDragArea:HasMouseOver() then
+        local w, h = UIManager:GetScreenSizeVal();
+        local dx, dy = UIManager:GetMouseDelta();
+        local y1 = math.max( math.min( Controls.MainGrid:GetSizeY() - dy, h - 200 ), 200 );
+        if os.clock() - timeSinceLastDBWrite > 0.1 then  -- 0.1s cooldown for DB access
+            EUI_options.SetValue( "DB_iInfoPanelSizeY", y1 );
+            timeSinceLastDBWrite = os.clock();
+        end
+        LuaEvents.InfoPanelResize(y1)
+    end
+end
+function OnMouseEnterDragArea()
+    UIManager:SetUICursor(15);
+    return true;
+end
+function OnMouseExitDragArea()
+    UIManager:SetUICursor(0);
+    return true;
+end
+function ApplyVerticalSizeChange(dy)
+    local dy2 = dy - 145;
+    Controls.MainGrid:SetSizeY(dy);
+    Controls.ScrollPanel:SetSizeY(dy2);
+
+    Controls.MilitaryStack:CalculateSize();
+    Controls.MilitaryStack:ReprocessAnchoring();
+    Controls.CivilianStack:CalculateSize();
+    Controls.CivilianStack:ReprocessAnchoring();
+    Controls.MainStack:CalculateSize();
+    Controls.MainStack:ReprocessAnchoring();
+    Controls.ScrollPanel:CalculateInternalSize();
+    Controls.ScrollPanel:ReprocessAnchoring();
+end
+LuaEvents.InfoPanelResize.Add(ApplyVerticalSizeChange)
+
+Controls.VerticalSizeDragArea:RegisterSliderCallback( OnEditVerticalSize );
+Controls.VerticalSizeDragArea:RegisterCallback( Mouse.eMouseEnter, OnMouseEnterDragArea );
+Controls.VerticalSizeDragArea:RegisterCallback( Mouse.eMouseExit, OnMouseExitDragArea );

@@ -143614,5 +143614,10 @@ The ship has weather'd every rack; the prize we sought is won."
 				Faith building goes here.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_HP"> 
+			<Text>
+				HP
+			</Text>
+		</Replace>
 	</Language_en_US>
 </GameData>
