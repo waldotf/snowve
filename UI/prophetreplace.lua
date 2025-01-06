@@ -2576,7 +2576,7 @@ function Trad_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
 end
 GameEvents.CityConstructed.Add(Trad_CheckBuiltBuildingIsNationalWonder);
 
-function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
+function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
     local player = Players[playerID]
     local policy = GameInfo.Policies[policyID]
     local policy_branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]
