@@ -29184,7 +29184,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_SWORD_PLOWSHARES</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_RELIGIOUS_COMMUNITY</BeliefType>
@@ -30930,7 +30930,7 @@ Fruitstrike
 			<MinPopulation>0</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>25</CityGrowthModifier>
+			<CityGrowthModifier>15</CityGrowthModifier>
 			<FaithFromKills>0</FaithFromKills>
 			<FaithFromDyingUnits>0</FaithFromDyingUnits>
 			<RiverHappiness>0</RiverHappiness>
