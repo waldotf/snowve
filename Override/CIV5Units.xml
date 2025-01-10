@@ -280416,10 +280416,6 @@ Fruitstrike
 		</Row>
 -->
 		<Row>
-			<UnitType>UNIT_INQUISITOR</UnitType>
-			<PromotionType>PROMOTION_EXTRA_SIGHT_I</PromotionType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_GREAT_ADMIRAL</UnitType>
 			<PromotionType>PROMOTION_GREAT_ADMIRAL</PromotionType>
 		</Row>
