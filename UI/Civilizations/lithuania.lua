@@ -31,7 +31,7 @@ end
 
 --Spawn a free Krivis at Philosophy
 local krivisTechs = {
-    GameInfoTypes["TECH_PHILOSOPHY"],
+    GameInfoTypes["TECH_ENGINEERING"],
 }
 
 local krivisBuilding = GameInfoTypes["BUILDING_KRIVIS"]
@@ -51,7 +51,6 @@ function LithuaniaKrivisSpawnTech(iTeam, iTech, bAdopted)
 end
 
 -- spawn a free krivis upon completion of a social policy tree
-
 function LithuaniaKrivisSpawnPolicy(playerID, policyID)
     local player = Players[playerID]
     local policy = GameInfo.Policies[policyID]
@@ -73,8 +72,8 @@ function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingID)
     if player:GetCivilizationType() == iCiv then
         local city = player:GetCityByID(cityID)
         if isNationalWonder(buildingID) then
-            iNumToSet = city:GetNumBuilding(krivisBuilding) + 1
-            city:SetNumRealBuilding(krivisBuilding, iNumToSet)
+            -- Max 1 krivis per city
+            city:SetNumRealBuilding(krivisBuilding, 1)
         end
     end
 end
