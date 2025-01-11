@@ -18058,7 +18058,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TIMMYS_HELP"> 
 			<Text>
-				Canadian replacement for the Bank. Besides the regular effects of a Bank, the Tim Hortons gives +1 [ICON_GOLD] Gold from River tiles.[NEWLINE][NEWLINE]City must have a Market.
+				Canadian replacement for the Bank. Besides the regular effects of a Bank, the Tim Hortons gives +1 [ICON_CULTURE] Culture from River tiles.[NEWLINE][NEWLINE]City must have a Market.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TORUS_DYNAMO"> 

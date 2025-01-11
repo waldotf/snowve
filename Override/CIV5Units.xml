@@ -46836,7 +46836,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TIMMYS</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
