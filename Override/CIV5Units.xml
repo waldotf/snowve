@@ -75819,7 +75819,7 @@ Fruitstrike
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
 			<Cost>-1</Cost>
-			<FaithCost>270</FaithCost>
+			<FaithCost>300</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>

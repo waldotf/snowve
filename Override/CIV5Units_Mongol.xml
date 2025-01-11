@@ -142576,7 +142576,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN" />
 		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 200 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], [ICON_CULTURE], and +1 of each of those yields from each Luxury Resource)</Text>
+			<Text>Use 225 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
