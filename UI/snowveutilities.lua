@@ -90,8 +90,16 @@ end
 
 function countNationalWondersInCity(city)
 	local numNationalWonders = 0
-	for _, wonderClass in ipairs(NATIONAL_WONDER_CLASSES) do
-		if city:IsHasBuilding(GameInfoTypes[wonderClass]) then
+	-- This bugs currently on hermitage
+	-- for _, wonderClass in ipairs(NATIONAL_WONDER_CLASSES) do
+	-- 	if city:IsHasBuilding(GameInfoTypes[wonderClass]) then
+	-- 		print("Found National Wonder: " .. wonderClass)
+	-- 		numNationalWonders = numNationalWonders + 1
+	-- 	end
+	-- end
+	for building in GameInfo.Buildings() do
+		if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
+			print("Found National Wonder: " .. wonderClass)
 			numNationalWonders = numNationalWonders + 1
 		end
 	end
