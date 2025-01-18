@@ -67,3 +67,41 @@ function array_has_value(tab, val)
 	end
 	return false
 end
+
+local NATIONAL_WONDER_CLASSES = {
+	'BUILDINGCLASS_HEROIC_EPIC',
+	'BUILDINGCLASS_NATIONAL_EPIC',
+	'BUILDINGCLASS_CIRCUS_MAXIMUS',
+	'BUILDINGCLASS_NATIONAL_TREASURY',
+	'BUILDINGCLASS_NATIONAL_COLLEGE',
+	'BUILDINGCLASS_GRAND_TEMPLE',
+	'BUILDINGCLASS_IRONWORKS',
+	'BUILDINGCLASS_OXFORD_UNIVERSITY',
+	'BUILDINGCLASS_HERMITAGE',
+	'BUILDINGCLASS_INTELLIGENCE_AGENCY',
+	'BUILDINGCLASS_TOURIST_CENTER'
+}
+
+function isNationalWonder(buildingID)
+	local buildingClass = GameInfo.Buildings[buildingID].BuildingClass
+	local isNational = array_has_value(NATIONAL_WONDER_CLASSES, buildingClass)
+	return isNational
+end
+
+function countNationalWondersInCity(city)
+	local numNationalWonders = 0
+	-- This bugs currently on hermitage
+	-- for _, wonderClass in ipairs(NATIONAL_WONDER_CLASSES) do
+	-- 	if city:IsHasBuilding(GameInfoTypes[wonderClass]) then
+	-- 		print("Found National Wonder: " .. wonderClass)
+	-- 		numNationalWonders = numNationalWonders + 1
+	-- 	end
+	-- end
+	for building in GameInfo.Buildings() do
+		if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
+			print("Found National Wonder: " .. wonderClass)
+			numNationalWonders = numNationalWonders + 1
+		end
+	end
+	return numNationalWonders
+end

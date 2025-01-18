@@ -2535,27 +2535,7 @@ function Honor_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Honor_OnPolicyAdopted);
 
-local NATIONAL_WONDER_CLASSES = {
-	'BUILDINGCLASS_HEROIC_EPIC',
-	'BUILDINGCLASS_NATIONAL_EPIC',
-	'BUILDINGCLASS_CIRCUS_MAXIMUS',
-	'BUILDINGCLASS_NATIONAL_TREASURY',
-	'BUILDINGCLASS_NATIONAL_COLLEGE',
-	'BUILDINGCLASS_GRAND_TEMPLE',
-	'BUILDINGCLASS_IRONWORKS',
-	'BUILDINGCLASS_OXFORD_UNIVERSITY',
-	'BUILDINGCLASS_HERMITAGE',
-	'BUILDINGCLASS_INTELLIGENCE_AGENCY',
-	'BUILDINGCLASS_TOURIST_CENTER'
-}
-
 local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
-
-function isNationalWonder(buildingID)
-	local buildingClass = GameInfo.Buildings[buildingID].BuildingClass
-	local isNational = array_has_value(NATIONAL_WONDER_CLASSES, buildingClass)
-	return isNational
-end
 
 function Honor_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
 	local player = Players[playerID]
@@ -2574,12 +2554,7 @@ function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
 	local player = Players[playerID]
 	if (player:IsEverAlive() and policyId == GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) then
 		for city in player:Cities() do
-			local numNationalWonders = 0
-			for building in GameInfo.Buildings() do
-				if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
-					numNationalWonders = numNationalWonders + 1
-				end
-			end
+			local numNationalWonders = countNationalWondersInCity(city)
       city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, numNationalWonders)
 		end
 	end
@@ -2601,7 +2576,7 @@ function Trad_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
 end
 GameEvents.CityConstructed.Add(Trad_CheckBuiltBuildingIsNationalWonder);
 
-function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
+function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
     local player = Players[playerID]
     local policy = GameInfo.Policies[policyID]
     local policy_branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]

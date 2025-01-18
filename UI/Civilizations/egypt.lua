@@ -16,6 +16,7 @@ function ObeliskBorderGrow(playerID, cityID, buildingID)
 		for count = 1, iNumGrows do
 			local nextPlot = city:GetNextBuyablePlot()
 			nextPlot:SetOwner(playerID)
+			nextPlot:SetCityPurchaseID(cityID)
 		end
 	end
 end
