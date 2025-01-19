@@ -200,7 +200,7 @@ function ExploreTonga(playerID)
 	local pTeam = player:GetTeam();
 	local startPlot = player:GetStartingPlot()
 
-	for pPlot in PlotAreaSpiralIterator(startPlot, 12, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
+	for pPlot in PlotAreaSpiralIterator(startPlot, 16, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
 		if pPlot:Area() ~= startPlot:Area() and pPlot:IsCoastalLand() and not pPlot:IsLake() then
 			for islandPlot in PlotAreaSweepIterator(pPlot, 5, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
 				if islandPlot:Area() == pPlot:Area() then
@@ -212,7 +212,7 @@ function ExploreTonga(playerID)
 		end
 	end
 	
-	for pPlot in PlotAreaSpiralIterator(startPlot, 6, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
+	for pPlot in PlotAreaSpiralIterator(startPlot, 10, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
 		local noLake = true;
 		for lakeTest in PlotAreaSweepIterator(pPlot, 1, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
 			if lakeTest:IsLake() then
@@ -235,6 +235,7 @@ function TongaUA(playerID)
 	
 		if player:GetCivilizationType() == civTonga then
 			ExploreTonga(playerID);
+
 		end
 	end
 end
