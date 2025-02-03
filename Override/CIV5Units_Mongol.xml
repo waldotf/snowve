@@ -113726,7 +113726,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE]Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR], [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in your cities. [COLOR_POSITIVE_TEXT]Amphitheaters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Opera Houses[ENDCOLOR], [COLOR_POSITIVE_TEXT]Museums[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Broadcast Towers[ENDCOLOR] increase city [ICON_TOURISM] Tourism output by 20%.
+				[COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE]Provides 1 Archaeologist and a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR], [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in your cities. [COLOR_POSITIVE_TEXT]Amphitheaters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Opera Houses[ENDCOLOR], [COLOR_POSITIVE_TEXT]Museums[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Broadcast Towers[ENDCOLOR] increase city [ICON_TOURISM] Tourism output by 20%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_TEXT"> 

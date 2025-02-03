@@ -45137,6 +45137,11 @@
 			<NumUnits>2</NumUnits> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_CONSERVATORY</BuildingType> 
+			<UnitType>UNIT_ARCHAEOLOGIST</UnitType>
+			<NumUnits>1</NumUnits> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_REVOLUTION</BuildingType> 
 			<UnitType>UNIT_WORKER</UnitType>
 			<NumUnits>1</NumUnits> 
