@@ -14592,7 +14592,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WIND"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_GOLD] from Cotton, Incense, Tea and Coffee
+				+1 [ICON_FOOD] Food and +2 [ICON_GOLD] from Tobaccom Wine, Sugar, Spices, Cotton, Incense, Tea and Coffee
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WIND_SHORT"> 
@@ -142855,7 +142855,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GOD_FESTIVALS" />
 		<Row Tag="TXT_KEY_BELIEF_GOD_FESTIVALS">
-			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Sugar, Wine, Spices, and Tobacco</Text>
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Silk, Dyes, Perfume, Incense, Sugar, Wine, Spices, and Tobacco</Text>
 		</Row>
 		<!-- Founders -->
 		<Delete Tag="TXT_KEY_BELIEF_ZAKAT" />
