@@ -13632,7 +13632,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK"> 
 			<Text>
-				+5 [ICON_GOLD] Gold from Cotton, Tea, Coffee, Copper, Silver, and Gold
+				+5 [ICON_GOLD] Gold from Salt, Cotton, Tea, Coffee, Copper, Silver, and Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT"> 
@@ -14312,7 +14312,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RITUAL_SACRIFICE"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Ivory, Furs and Truffles
+				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Amber, Jade, Lapis Lazuli, Ivory, Furs and Truffles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RITUAL_SACRIFICE_SHORT"> 
