@@ -29737,6 +29737,59 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+
+		<!--God of Luck-->
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+				<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_TEA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_COFFEE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+
+
+		<!--Religious Idols-->
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>		
 		<Row>
 			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
@@ -29758,6 +29811,18 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
 			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -29995,18 +30060,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		-->
-		<Row>
-			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BeliefType>BELIEF_SPIRIT_ANIMALS</BeliefType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
@@ -35706,6 +35760,63 @@ Fruitstrike
 		<Delete Type="BELIEF_MONASTERIES" />
 		<Delete Type="BELIEF_MANDIRS" />
 		<Delete Type="BELIEF_GURDWARAS" />
+		<Row>
+			<ID>120</ID>
+			<Type>BELIEF_GOD_OF_LUCK</Type>
+			<Description>TXT_KEY_BELIEF_GOD_OF_LUCK</Description>
+			<ShortDescription>TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT</ShortDescription>
+			<Pantheon>True</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>false</Enhancer>
+			<Reformation>False</Reformation>
+			<RequiresPeace>false</RequiresPeace>
+			<ConvertsBarbarians>false</ConvertsBarbarians>
+			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
+			<MinPopulation>0</MinPopulation>
+			<MinFollowers>0</MinFollowers>
+			<MaxDistance>0</MaxDistance>
+			<CityGrowthModifier>0</CityGrowthModifier>
+			<FaithFromKills>0</FaithFromKills>
+			<FaithFromDyingUnits>0</FaithFromDyingUnits>
+			<RiverHappiness>0</RiverHappiness>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
+			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
+			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
+			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
+			<FriendlyHealChange>0</FriendlyHealChange>
+			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
+			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<PlayerHappiness>0</PlayerHappiness>
+			<PlayerCultureModifier>0</PlayerCultureModifier>
+			<GoldPerFollowingCity>0</GoldPerFollowingCity>
+			<GoldPerXFollowers>0</GoldPerXFollowers>
+			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
+			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
+			<SpreadDistanceModifier>0</SpreadDistanceModifier>
+			<SpreadStrengthModifier>0</SpreadStrengthModifier>
+			<ProphetStrengthModifier>0</ProphetStrengthModifier>
+			<ProphetCostModifier>0</ProphetCostModifier>
+			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
+			<MissionaryCostModifier>0</MissionaryCostModifier>
+			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
+			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
+			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
+			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
+			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
+			<SpyPressure>0</SpyPressure>
+			<InquisitorPressureRetention>0</InquisitorPressureRetention>
+			<FaithBuildingTourism>0</FaithBuildingTourism>
+			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
+			<ExtraTradeRoutes>0</ExtraTradeRoutes>
+			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
+			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
+			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
+		</Row>
 		<Row>
 			<Type>BELIEF_SYNAGOGUES</Type>
 			<Description>TXT_KEY_BELIEF_SYNAGOGUES</Description>

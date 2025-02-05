@@ -13622,12 +13622,22 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] from Copper, Silver, and Gold
+				+2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] from Obsidian, Copper, Silver, and Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY_SHORT"> 
 			<Text>
 				Religious Idols
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK"> 
+			<Text>
+				+5 [ICON_GOLD] Gold from Cotton, Tea, Coffee, Copper, Silver, and Gold
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT"> 
+			<Text>
+				God of Luck
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT"> 
