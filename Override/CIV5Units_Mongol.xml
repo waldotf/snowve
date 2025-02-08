@@ -14582,7 +14582,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR"> 
 			<Text>
-				+2 [ICON_PRODUCTION] Production from Barracks
+				+1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Barracks
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR_SHORT"> 
