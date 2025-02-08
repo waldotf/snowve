@@ -27988,6 +27988,12 @@ Fruitstrike
 			<BeliefType>BELIEF_WAR</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WAR</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
@@ -29737,6 +29743,65 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+
+		<!--God of Luck-->
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_SALT</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+				<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_TEA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_OF_LUCK</BeliefType>
+			<ResourceType>RESOURCE_COFFEE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+
+
+		<!--Religious Idols-->
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>		
 		<Row>
 			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
@@ -29762,17 +29827,56 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
+		
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_IVORY</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
+			<ResourceType>RESOURCE_IVORY</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		
 		<Row>
 			<BeliefType>BELIEF_SUN_GOD</BeliefType>
 			<ResourceType>RESOURCE_BANANA</ResourceType>
@@ -29793,6 +29897,69 @@ Fruitstrike
 			<Yield>1</Yield> 
 		</Row>
 		-->
+
+		<!--Goddess of Festivals-->
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_FESTIVALS</BeliefType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
@@ -29945,6 +30112,8 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<!--Mystic Rituals-->
+		<!-- 
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
 			<ResourceType>RESOURCE_SILK</ResourceType>
@@ -29980,7 +30149,7 @@ Fruitstrike
 			<ResourceType>RESOURCE_PERFUME</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 		<!--		
 		<Row>
 			<BeliefType>BELIEF_MYSTIC_RITUALS</BeliefType>
@@ -29995,18 +30164,7 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		-->
-		<Row>
-			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_FORMAL_LITURGY</BeliefType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		<Row>
 			<BeliefType>BELIEF_SPIRIT_ANIMALS</BeliefType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
@@ -30043,6 +30201,7 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!--Tears of the Gods-->
 		<Row>
 			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
 			<ResourceType>RESOURCE_GEMS</ResourceType>
@@ -30092,6 +30251,42 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TEARS_OF_NOOBS</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SACRED_PATH</BeliefType>
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -30109,6 +30304,7 @@ Fruitstrike
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!--Ritual Sacrifice-->
 		<Row>
 			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
 			<ResourceType>RESOURCE_IVORY</ResourceType>
@@ -30163,6 +30359,63 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
+
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_RITUAL_SACRIFICE</BeliefType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+
+		<!--Goddess of the Fields-->
 		<Row>
 			<BeliefType>BELIEF_WIND</BeliefType>
 			<ResourceType>RESOURCE_COTTON</ResourceType>
@@ -30208,6 +30461,54 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WIND</BeliefType>
 			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_TOBACCO</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_TOBACCO</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WIND</BeliefType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -32967,7 +33268,7 @@ Fruitstrike
 			<SpreadModifierOwnedCities>100</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>72</ID>
 			<Type>BELIEF_MYSTIC_RITUALS</Type>
 			<Description>TXT_KEY_BELIEF_MYSTIC_RITUALS</Description>
@@ -33023,7 +33324,7 @@ Fruitstrike
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>73</ID>
 			<Type>BELIEF_OCEANS_BOUNTY</Type>
@@ -35706,6 +36007,63 @@ Fruitstrike
 		<Delete Type="BELIEF_MONASTERIES" />
 		<Delete Type="BELIEF_MANDIRS" />
 		<Delete Type="BELIEF_GURDWARAS" />
+		<Row>
+			<ID>120</ID>
+			<Type>BELIEF_GOD_OF_LUCK</Type>
+			<Description>TXT_KEY_BELIEF_GOD_OF_LUCK</Description>
+			<ShortDescription>TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT</ShortDescription>
+			<Pantheon>True</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>false</Enhancer>
+			<Reformation>False</Reformation>
+			<RequiresPeace>false</RequiresPeace>
+			<ConvertsBarbarians>false</ConvertsBarbarians>
+			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
+			<MinPopulation>0</MinPopulation>
+			<MinFollowers>0</MinFollowers>
+			<MaxDistance>0</MaxDistance>
+			<CityGrowthModifier>0</CityGrowthModifier>
+			<FaithFromKills>0</FaithFromKills>
+			<FaithFromDyingUnits>0</FaithFromDyingUnits>
+			<RiverHappiness>0</RiverHappiness>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
+			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
+			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
+			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
+			<FriendlyHealChange>0</FriendlyHealChange>
+			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
+			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<PlayerHappiness>0</PlayerHappiness>
+			<PlayerCultureModifier>0</PlayerCultureModifier>
+			<GoldPerFollowingCity>0</GoldPerFollowingCity>
+			<GoldPerXFollowers>0</GoldPerXFollowers>
+			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
+			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
+			<SpreadDistanceModifier>0</SpreadDistanceModifier>
+			<SpreadStrengthModifier>0</SpreadStrengthModifier>
+			<ProphetStrengthModifier>0</ProphetStrengthModifier>
+			<ProphetCostModifier>0</ProphetCostModifier>
+			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
+			<MissionaryCostModifier>0</MissionaryCostModifier>
+			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
+			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
+			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
+			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
+			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
+			<SpyPressure>0</SpyPressure>
+			<InquisitorPressureRetention>0</InquisitorPressureRetention>
+			<FaithBuildingTourism>0</FaithBuildingTourism>
+			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
+			<ExtraTradeRoutes>0</ExtraTradeRoutes>
+			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
+			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
+			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
+		</Row>
 		<Row>
 			<Type>BELIEF_SYNAGOGUES</Type>
 			<Description>TXT_KEY_BELIEF_SYNAGOGUES</Description>

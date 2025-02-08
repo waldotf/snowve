@@ -11872,7 +11872,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.4.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.4.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13622,12 +13622,22 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY"> 
 			<Text>
-				+2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] from Copper, Silver, and Gold
+				+2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] from Furs, Ivory, Truffles, Obsidian, Copper, Silver, and Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORMAL_LITURGY_SHORT"> 
 			<Text>
 				Religious Idols
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK"> 
+			<Text>
+				+4 [ICON_GOLD] Gold from Salt, Cotton, Tea, Coffee, Copper, Silver, and Gold
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT"> 
+			<Text>
+				God of Luck
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT"> 
@@ -14302,7 +14312,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RITUAL_SACRIFICE"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Ivory, Furs and Truffles
+				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Amber, Jade, Lapis Lazuli, Ivory, Furs and Truffles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RITUAL_SACRIFICE_SHORT"> 
@@ -14477,7 +14487,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from Gems, Amber, Lapis Lazuli and Jade
+				+2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT"> 
@@ -14572,7 +14582,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR"> 
 			<Text>
-				+2 [ICON_PRODUCTION] Production from Barracks
+				+1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Barracks
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR_SHORT"> 
@@ -14582,7 +14592,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WIND"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_GOLD] from Cotton, Incense, Tea and Coffee
+				+1 [ICON_FOOD] Food and +2 [ICON_GOLD] from Tobacco, Wine, Sugar, Spices, Cotton, Incense, Tea and Coffee
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WIND_SHORT"> 
@@ -66632,7 +66642,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.4.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.4.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101307,7 +101317,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.4.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.4.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -142845,7 +142855,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_GOD_FESTIVALS" />
 		<Row Tag="TXT_KEY_BELIEF_GOD_FESTIVALS">
-			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Sugar, Wine, Spices, and Tobacco</Text>
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Silk, Dyes, Perfume, Incense, Sugar, Wine, Spices, and Tobacco</Text>
 		</Row>
 		<!-- Founders -->
 		<Delete Tag="TXT_KEY_BELIEF_ZAKAT" />
