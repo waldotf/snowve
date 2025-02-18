@@ -140444,7 +140444,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CERN_HELP"> 
 			<Text>
-				Provides 2 Great Scientist slots. Gives all non-Air units 25 HP healed on kill.
+				Provides 2 Great Scientist slots. All units heal 25 HP upon killing an enemy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BRANDENBURGGATE_DESC"> 
