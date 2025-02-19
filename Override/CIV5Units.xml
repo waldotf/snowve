@@ -44557,7 +44557,12 @@ Fruitstrike
 			<NumUnits>1</NumUnits> 
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_KRIVIS</BuildingType>
+			<BuildingType>BUILDING_KRIVIS_POLICY</BuildingType>
+			<UnitType>UNIT_KRIVIS</UnitType>
+			<NumUnits>1</NumUnits>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_KRIVIS_NATIONAL</BuildingType>
 			<UnitType>UNIT_KRIVIS</UnitType>
 			<NumUnits>1</NumUnits>
 		</Row>
@@ -95864,7 +95869,28 @@ Fruitstrike
 			<FreeFlatFaith>0</FreeFlatFaith>
 		</Row>
 		<Row> 
-			<Type>BUILDING_KRIVIS</Type> 
+			<Type>BUILDING_KRIVIS_POLICY</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_KRIVIS_NATIONAL</Type> 
 			<Description>TraitSwiss</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
@@ -173377,12 +173403,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_THEOLOGY</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_ACOUSTICS</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -173403,12 +173423,6 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_ACOUSTICS</TechType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_ACOUSTICS</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -173437,12 +173451,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_ARCHAEOLOGY</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_PLASTIC</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -173463,12 +173471,6 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_PLASTIC</TechType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_PLASTIC</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -173497,12 +173499,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_COMPUTERS</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -173523,12 +173519,6 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_PARTICLE_PHYSICS</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -174284,11 +174274,6 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
