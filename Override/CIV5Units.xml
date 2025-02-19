@@ -280274,6 +280274,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_CARGO_II</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_BAZOOKA</UnitType>
+			<PromotionType>PROMOTION_CARGO_I</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_NUCLEAR_SUBMARINE</UnitType>
 			<PromotionType>PROMOTION_CAN_MOVE_IMPASSABLE</PromotionType>
 		</Row>
@@ -281774,6 +281778,18 @@ Fruitstrike
 		<Row> 
 			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType> 
 			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TACTICAL_NUKE</UnitType> 
+			<PromotionType>PROMOTION_NUKE_THROW</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_DIRTY_NUKE</UnitType> 
+			<PromotionType>PROMOTION_NUKE_THROW</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ICBM_NUKE</UnitType> 
+			<PromotionType>PROMOTION_NUKE_THROW</PromotionType> 
 		</Row>
 	</Unit_FreePromotions>
 
@@ -297696,6 +297712,7 @@ Fruitstrike
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
 			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
 		</Row>
 		<Row>
 			<ID>158</ID>
@@ -306836,7 +306853,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>8</Range>
+			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_TACTICAL_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -306925,7 +306942,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>8</Range>
+			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_DIRTY_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -307014,7 +307031,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>12</Range>
+			<Range>6</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_ICBM_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>

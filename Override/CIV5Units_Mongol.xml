@@ -137114,7 +137114,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BAZOOKA"> 
 			<Text>
-				Atomic era ranged Unit. Has two range, but slightly weaker combat strength. Pillages Forts and non-road tile improvements with its ranged attack.
+				Atomic era ranged Unit. Has two range, but slightly weaker combat strength. Pillages Forts and non-road tile improvements with its ranged attack. May carry and deploy Nuclear Missiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_BERBER_CAVALRY"> 
@@ -138227,7 +138227,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_METAL_GEAR_STRATEGY"> 
 			<Text>
-				Unlike the Giant Death Robot it replaces, the Metal Gear is available much earlier and is much weaker, but does not require [ICON_RES_URANIUM] Uranium.
+				Unlike the Giant Death Robot it replaces, the Metal Gear is available much earlier and is much weaker, but does not require [ICON_RES_URANIUM] Uranium. It allows throws Nuclear Missiles 2 tiles farther than the GDR.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MEHAL_SEFARI"> 
@@ -143550,6 +143550,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER_HELP">
 			<Text>
 				Pillages enemy improvements upon performing a ranged strike.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_NUKE_THROW">
+			<Text>
+				Nuclear Launch
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_NUKE_THROW_HELP">
+			<Text>
+				6 Range
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_METAL_NUKE_THROW">
+			<Text>
+				Metal Gear Launch
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_METAL_NUKE_THROW">
+			<Text>
+				2 Range
 			</Text>
 		</Replace>
 	<!-- new nuke fields-->
