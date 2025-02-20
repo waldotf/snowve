@@ -64376,7 +64376,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FALLOUT_PEDIA"> 
 			<Text>
-				Fallout is the residual radiation left over following a nuclear explosion. The fallout "falls out" of the air as a layer of radioactive particles which are highly dangerous to plants and animals, killing them immediately or damaging their DNA, giving them cancer, other diseases, or unfortunate mutations. Depending upon the type of nuclear explosion, the land may remain poisoned for decades, possibly centuries. Cleanup requires the replacement of the contaminated buildings, soil and vegetation.
+				Fallout is the residual radiation left over following a nuclear explosion. The fallout "falls out" of the air as a layer of radioactive particles which are highly dangerous to plants and animals, killing them immediately or damaging their DNA, giving them cancer, other diseases, or unfortunate mutations. Depending upon the type of nuclear explosion, the land may remain poisoned for decades, possibly centuries. Cleanup requires the replacement of the contaminated buildings, soil and vegetation. Deals 20 damage per turn to units on the tile, but disappears with time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FLOOD_PLAINS"> 
@@ -137444,7 +137444,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MECH"> 
 			<Text>
-				Isn't benefiting from any defensive terrain bonuses, but is otherwise stronger than any other military unit in the game.
+				Doesn't benefit from any defensive terrain bonuses, but is otherwise stronger than any other military unit in the game. May perform nuclear launches.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_METAL_GEAR"> 
@@ -143585,7 +143585,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
 			<Text>
-				The Tactical Nuke deals 100 damage to the target and 50 damage to a 1-tile radius, or 20 damage to each unit inside of a city. It creates 2 turns of fallout on the target and one turn of fallout in 1-tile radius.
+				The Tactical Nuke deals 100 damage to the target and 50 damage to a 1-tile radius, or 50 damage to each unit inside of a city. It creates 2 turns of fallout on the target and one turn of fallout in 1-tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
@@ -143607,7 +143607,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
 			<Text>
-				The Dirty Nuke deals 30 damage to each unit in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 10 damage per turn.
+				The Dirty Nuke deals 30 damage to each unit not in a city in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 20 damage per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
@@ -143629,7 +143629,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
 			<Text>
-				The ICBM deals 100 damage to each unit in a 2 tile radius.
+				The ICBM deals 100 damage to each unit in a 2 tile radius, except in cities, where it deals 50.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">

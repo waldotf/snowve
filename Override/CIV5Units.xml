@@ -137112,7 +137112,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NUKE_CITY_DAMAGE_REDUCTION</Name>
-			<Value>-80</Value>
+			<Value>-50</Value>
 		</Row>
 		<Row>
 			<Name>NUKE_NON_COMBAT_DEATH_THRESHOLD</Name>
@@ -143448,7 +143448,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>MAX_FALLOUT_DAMAGE</Name>
-			<Value>10</Value>
+			<Value>20</Value>
 		</Row>
 		<Row>
 			<Name>NATURAL_WONDER_HAPPINESS_TURN</Name>
@@ -256181,6 +256181,10 @@ Fruitstrike
 			<PrereqTech>TECH_NUCLEAR_FISSION</PrereqTech>
 		</Row>
 		<Row>
+			<TechType>TECH_MOBILE_TACTICS</TechType>
+			<PrereqTech>TECH_ECOLOGY</PrereqTech>
+		</Row>
+		<Row>
 			<TechType>TECH_ADVANCED_BALLISTICS</TechType>
 			<PrereqTech>TECH_NUCLEAR_FISSION</PrereqTech>
 		</Row>
@@ -256210,10 +256214,6 @@ Fruitstrike
 		</Row> -->
 		<Row>
 			<TechType>TECH_PARTICLE_PHYSICS</TechType>
-			<PrereqTech>TECH_MOBILE_TACTICS</PrereqTech>
-		</Row>
-		<Row>
-			<TechType>TECH_PARTICLE_PHYSICS</TechType>
 			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
 		</Row>
 		<Row>
@@ -256226,11 +256226,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<TechType>TECH_NUCLEAR_FUSION</TechType>
-			<PrereqTech>TECH_MOBILE_TACTICS</PrereqTech>
+			<PrereqTech>TECH_ROBOTICS</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_NUCLEAR_FUSION</TechType>
-			<PrereqTech>TECH_ROBOTICS</PrereqTech>
+			<PrereqTech>TECH_LASERS</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_STEALTH</TechType>
@@ -256238,7 +256238,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<TechType>TECH_SATELLITES</TechType>
-			<PrereqTech>TECH_ROBOTICS</PrereqTech>
+			<PrereqTech>TECH_MOBILE_TACTICS</PrereqTech>
 		</Row>
 		<Row>
 			<TechType>TECH_STEALTH</TechType>
@@ -306863,7 +306863,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>true</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_NUCLEAR_FISSION</PrereqTech>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<AdvancedStartCost>80</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -306952,7 +306952,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>true</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_NUCLEAR_FISSION</PrereqTech>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<AdvancedStartCost>80</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -307041,7 +307041,7 @@ Fruitstrike
 			<Mechanized>true</Mechanized>
 			<Suicide>true</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_PARTICLE_PHYSICS</PrereqTech>
+			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<AdvancedStartCost>80</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
