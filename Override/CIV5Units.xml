@@ -239452,11 +239452,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
-		<Row>
-			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
