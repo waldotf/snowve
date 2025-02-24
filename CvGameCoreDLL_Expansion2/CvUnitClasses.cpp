@@ -108,6 +108,7 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_pbBuildingClassRequireds(NULL),
 	m_piNukeDamage(NULL),
 	m_piNukeFallout(NULL),
+	m_piNukeCityDamage(NULL),
 	m_piPrereqAndTechs(NULL),
 	m_piResourceQuantityRequirements(NULL),
 	m_piProductionTraits(NULL),
@@ -147,6 +148,7 @@ CvUnitEntry::~CvUnitEntry(void)
 	SAFE_DELETE_ARRAY(m_pbBuildingClassRequireds);
 	SAFE_DELETE_ARRAY(m_piNukeDamage);
 	SAFE_DELETE_ARRAY(m_piNukeFallout);
+	SAFE_DELETE_ARRAY(m_piNukeCityDamage);
 	SAFE_DELETE_ARRAY(m_piPrereqAndTechs);
 	SAFE_DELETE_ARRAY(m_piResourceQuantityRequirements);
 	SAFE_DELETE_ARRAY(m_piProductionTraits);
@@ -323,49 +325,32 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 
 	int szNukeDamageLevel = GetNukeDamageLevel();
 
-	// damage on tiles as a function of radius
 	{
 		kUtility.InitializeArray(m_piNukeDamage, 4, 0);
+		kUtility.InitializeArray(m_piNukeFallout, 4, 0);
+		kUtility.InitializeArray(m_piNukeCityDamage, 4, 0);
 		std::string strKey = "NukeDamage";
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "select Radius, Damage from NukeDamage where DamageLevel = ?");
+			pResults = kUtility.PrepareResults(strKey, "select Radius, Damage, Turns, CityDamage from NukeDamage where DamageLevel = ?");
 		}
-
+		
 		pResults->Bind(1, szNukeDamageLevel);
 
 		while(pResults->Step())
 		{
 			const int iRadius = pResults->GetInt(0);
 			const int iDamage = pResults->GetInt(1);
+			const int iFalloutTurns = pResults->GetInt(2);
+			const int iCityDamage = pResults->GetInt(3);
 			m_piNukeDamage[iRadius] = iDamage;
-		}
-
-		pResults->Reset();
-	}
-
-	// fallout on tiles as a function of radius
-	{
-		kUtility.InitializeArray(m_piNukeFallout, 4, 0);
-		std::string strKey = "NukeDamage";
-		Database::Results* pResults = kUtility.GetResults(strKey);
-		if(pResults == NULL)
-		{
-			pResults = kUtility.PrepareResults(strKey, "select Radius, Turns from NukeDamage where DamageLevel = ?");
-		}
-
-		pResults->Bind(1, szNukeDamageLevel);
-		while(pResults->Step())
-		{
-			const int iRadius = pResults->GetInt(0);
-			const int iFalloutTurns = pResults->GetInt(1);
 			m_piNukeFallout[iRadius] = iFalloutTurns;
+			m_piNukeCityDamage[iRadius] = iCityDamage;
 		}
 
 		pResults->Reset();
 	}
-
 
 	//TechTypes
 	{
@@ -1149,6 +1134,13 @@ int CvUnitEntry::GetNukeFallout(int i) const
 {
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piNukeFallout ? m_piNukeFallout[i] : 0;
+}
+
+/// How much damage should this nuke do to units in a city at this radius?
+int CvUnitEntry::GetNukeCityDamage(int i) const
+{
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piNukeCityDamage ? m_piNukeCityDamage[i] : 0;
 }
 
 /// Initial set of promotions for this unit

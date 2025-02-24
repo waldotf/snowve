@@ -2759,13 +2759,15 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 						{
 							if(!pLoopUnit->isNukeImmune() && !pLoopUnit->isDelayedDeath())
 							{
-								// How much destruction is unleashed on nearby Units?
-								int iNukeDamage = pkAttacker->getUnitInfo().GetNukeDamage(iDistance);
-								if(pLoopCity != NULL)
+								int iNukeDamage = 0;
+								if (pLoopCity == NULL)
 								{
-									iNukeDamage += std::max((-1)*iNukeDamage, GC.getNUKE_CITY_DAMAGE_REDUCTION());
+									iNukeDamage = pkAttacker->getUnitInfo().GetNukeDamage(iDistance);
 								}
-
+								else
+								{
+									iNukeDamage = pkAttacker->getUnitInfo().GetNukeCityDamage(iDistance);
+								}
 								CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, piDamageMembers, iMaxDamageMembers, pLoopUnit);
 								if(pkDamageEntry)
 								{
