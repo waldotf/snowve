@@ -142738,7 +142738,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA" />
 		<Row Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
-			<Text>+2 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Amphitheaters and Opera Houses. +2 [ICON_HAPPINESS_1] Happiness from Opera Houses</Text>
+			<Text>+2 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Amphitheaters and Opera Houses. +2 [ICON_HAPPINESS_1] Happiness from Opera Houses</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
@@ -143152,7 +143152,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_PRODUCTION] Production from Walls and Castles.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +1 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -143642,6 +143642,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BUILDING_MAN_HELP">
 			<Text>
 				Faith building goes here.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_HP"> 
+			<Text>
+				HP
 			</Text>
 		</Replace>
 	</Language_en_US>
