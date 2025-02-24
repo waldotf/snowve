@@ -8105,36 +8105,39 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	}
 
 	// checks to make sure civilization has the prerequisite policy to construct the building (ashwin):
+	bool bPolicyUnlock = false;
 
 	PolicyTypes ePolicy = (PolicyTypes)pBuildingInfo.GetPolicyType(); 
 	if (ePolicy != NO_POLICY)
 	{
-		if (!GetPlayerPolicies()->HasPolicy(ePolicy))
+		if (GetPlayerPolicies()->HasPolicy(ePolicy))
+		{
+			bPolicyUnlock = true;
+		}
+	}
+	if(!bPolicyUnlock)
+	{
+		if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTech()))))
 		{
 			return false;
 		}
-	}
 
-	if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTech()))))
-	{
-		return false;
-	}
-
-#ifdef AUI_WARNING_FIXES
-	for (iJ = 0; iJ < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iJ++)
-	{
-		if (pBuildingInfo.GetPrereqAndTechs(iJ) != NO_TECH)
+	#ifdef AUI_WARNING_FIXES
+		for (iJ = 0; iJ < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iJ++)
 		{
-			if (!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iJ)))))
-#else
-	for(iI = 0; iI < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iI++)
-	{
-		if(pBuildingInfo.GetPrereqAndTechs(iI) != NO_TECH)
-		{
-			if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iI)))))
-#endif
+			if (pBuildingInfo.GetPrereqAndTechs(iJ) != NO_TECH)
 			{
-				return false;
+				if (!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iJ)))))
+	#else
+		for(iI = 0; iI < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iI++)
+		{
+			if(pBuildingInfo.GetPrereqAndTechs(iI) != NO_TECH)
+			{
+				if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iI)))))
+	#endif
+				{
+					return false;
+				}
 			}
 		}
 	}

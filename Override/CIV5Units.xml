@@ -39817,27 +39817,6 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
-
-		<Row>
-			<ID>239</ID>
-			<Type>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</Type>
-			<Description>TXT_KEY_BUILDING_SOLAR_PLANT</Description>
-			<DefaultBuilding>BUILDING_SOLAR_PLANT_ALTERNATIVE</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-
-		<Row>
-			<ID>240</ID>
-			<Type>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</Type>
-			<Description>TXT_KEY_BUILDING_NUCLEAR_PLANT</Description>
-			<DefaultBuilding>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</DefaultBuilding>
-		</Row>
-
 		<Row>
 			<ID>241</ID>
 			<Type>BUILDINGCLASS_ALTERNATIVE_URANIUM</Type>
@@ -40413,15 +40392,7 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 		</Row>
 		<Row>
@@ -45111,11 +45082,6 @@ Fruitstrike
 			<Cost>1</Cost>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Cost>1</Cost>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_SPACESHIP_FACTORY</BuildingType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<Cost>1</Cost>
@@ -47132,12 +47098,6 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -47736,12 +47696,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_SOLAR_PLANT</BuildingType>
-			<TerrainType>TERRAIN_DESERT</TerrainType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
 			<TerrainType>TERRAIN_DESERT</TerrainType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -48696,17 +48650,7 @@ Fruitstrike
 			<Yield>5</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>5</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>5</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>5</Yield>
 		</Row>
@@ -50367,17 +50311,7 @@ Fruitstrike
 			<Yield>15</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_SOLAR_PLANT_ALTERNATIVE</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>15</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>15</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>15</Yield>
 		</Row>
@@ -53338,6 +53272,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 		</Row>
 		<Row>
 			<ID>19</ID>
@@ -56885,6 +56820,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 		</Row>
 		<Row>
 			<ID>46</ID>
@@ -93179,48 +93115,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-		</Row>
-
-		<Row>
-			<ID>336</ID>
-			<Type>BUILDING_SOLAR_PLANT_ALTERNATIVE</Type>
-			<Description>TXT_KEY_BUILDING_SOLAR_PLANT</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SOLARPLANT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_SOLAR_PLANT_HELP</Help>
-			<GoldMaintenance>3</GoldMaintenance>
-			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
-			<Cost>500</Cost>
-			<ConquestProb>66</ConquestProb>
-			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
-			<BuildingClass>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClass>
-			<NearbyTerrainRequired>TERRAIN_DESERT</NearbyTerrainRequired>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<PortraitIndex>31</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
-			<MinAreaSize>-1</MinAreaSize>
-		</Row>
-		<Row>
-			<ID>337</ID>
-			<Type>BUILDING_NUCLEAR_PLANT_ALTERNATIVE</Type>
-			<Description>TXT_KEY_BUILDING_NUCLEAR_PLANT</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_NUCLEARPLANT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_NUCLEAR_PLANT_HELP</Help>
-			<GoldMaintenance>3</GoldMaintenance>
-			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
-			<Cost>500</Cost>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>66</ConquestProb>
-			<BuildingClass>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClass>
-			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
-			<PortraitIndex>43</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
 		</Row>
 		<Row>
 			<ID>338</ID>
@@ -239793,17 +239687,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
 	</Policy_BuildingClassProductionModifiers>
@@ -312273,19 +312157,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT_ALTERNATIVE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ALTERNATIVE_ENERGY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT_ALTERNATIVE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldMod>10</YieldMod>
 		</Row>
