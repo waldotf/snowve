@@ -4431,6 +4431,13 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP">
 			<Text>With this option enabled, the number of Harvest Festival and Goddess of the Hunt tiles on the map is revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_REVEAL">
+			<Text>Strategics Reveal</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_REVEAL_HELP">
+			<Text>With this option enabled, [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">

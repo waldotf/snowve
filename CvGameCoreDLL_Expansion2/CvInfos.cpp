@@ -4374,7 +4374,14 @@ void CvResourceInfo::setChar(int i)
 //------------------------------------------------------------------------------
 int CvResourceInfo::getTechReveal() const
 {
+#ifdef STRATEGICS_REVEAL
+	if ((m_iTechReveal == 2 || m_iTechReveal == 4) && GC.getGame().isOption("GAMEOPTION_STRAT_REVEAL"))
+		return 0;
+	else
+		return m_iTechReveal;
+#else
 	return m_iTechReveal;
+#endif
 }
 //------------------------------------------------------------------------------
 int CvResourceInfo::getPolicyReveal() const

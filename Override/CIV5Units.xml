@@ -151477,6 +151477,16 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>48</ID>
+			<Type>GAMEOPTION_STRAT_REVEAL</Type>
+			<Description>TXT_KEY_GAME_OPTION_STRAT_REVEAL</Description>
+			<Help>TXT_KEY_GAME_OPTION_STRAT_REVEAL_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">
