@@ -143629,5 +143629,10 @@ The ship has weather'd every rack; the prize we sought is won."
 				HP
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_CAN_PARADROP"> 
+			<Text>
+				Can Paradrop
+			</Text>
+		</Replace>
 	</Language_en_US>
 </GameData>
