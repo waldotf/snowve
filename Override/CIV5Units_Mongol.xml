@@ -17162,7 +17162,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NUCLEAR_PLANT_HELP"> 
 			<Text>
-				Requires 1 [ICON_RES_URANIUM] Uranium.  City must not contain a Solar Plant.
+				Requires 1 [ICON_RES_URANIUM] Uranium. Gives +1 [ICON_PRODUCTION] Production to Specialists in the city. City must not contain a Solar Plant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY"> 
@@ -17678,7 +17678,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_HELP"> 
 			<Text>
-				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles.[NEWLINE][NEWLINE]City must have a Factory.
+				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles and to Specialists in this City.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY"> 
@@ -114156,19 +114156,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				At various times, nations transporting large amounts of treasure and trade goods have resorted to convoys of transports to improve the chances that the cargo would actually arrive at its destination. The most famous was the annual Spanish treasure fleet that brought gold, silver, spices, tobacco, pearls and other riches from the West Indies to Spanish ports in Europe from 1566 to 1790 AD. The sack of Spanish Havana by French privateers and attacks on lone galleons by English buccaneers moved the Spanish to institute the convoys between the New World and Europe. Although the seas are relatively safe from pirates now, during wartime maritime nations still organize convoys to improve the chances of merchant ships arriving intact.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION"> 
+		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION"> 
 			<Text>
-				Specialization
+				Resource Extraction
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]Specialists yield +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Nuclear Refineries. Nuclear Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
 			<Text>
-				A treaty organization is an international military pact created for purposes of collective security; it generally encompasses joint command structures, research programs, and armaments production as well as more mundane military matters. The North Atlantic Treaty Organization (NATO) formed in 1949 AD is the best known of such, but others are in place in South America, Africa and elsewhere. While defensive pacts and military alliances have been common in the past, none reached the level of integration of modern treaty organizations. NOTE: I renamed this Specialization for flavor reasons. 
+				In colonialism, natural resources are extracted from the colonized territory and refined from raw material into processed goods in the imperial core. These goods are then sold back into the colony, achieving massive profits.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIFIED_NATION"> 
@@ -114268,7 +114268,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% [ICON_PRODUCTION] Production. +2 [ICON_RES_URANIUM] Uranium in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% [ICON_PRODUCTION] Production. Provides a free Uranium Refinery in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
@@ -143534,9 +143534,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				Economic Union Production Building
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_ALTERNATIVE_URANIUM">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY">
 			<Text>
-				Free Uranium
+				Uranium Refinery
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY_DESC">
+			<Text>
+				Provides +2 [ICON_RES_URANIUM] Uranium.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY_STRATEGY">
+			<Text>
+				The Uranium Refinery extracts and refines Uranium from seemingly nowhere. It provides +2 [ICON_RES_URANIUM] Uranium, as well as providing [ICON_PRODUCTION] Production and [ICON_GOLD] Gold on [ICON_RES_URANIUM] Uranium tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">

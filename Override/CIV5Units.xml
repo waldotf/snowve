@@ -39818,13 +39818,6 @@ Fruitstrike
 			<Monument>false</Monument>
 		</Row>
 		<Row>
-			<ID>241</ID>
-			<Type>BUILDINGCLASS_ALTERNATIVE_URANIUM</Type>
-			<Description>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Description>
-			<DefaultBuilding>BUILDING_ALTERNATIVE_URANIUM</DefaultBuilding>
-		</Row>
-
-		<Row>
 			<ID>242</ID>
 			<Type>BUILDINGCLASS_EU_FOOD</Type>
 			<Description>TXT_KEY_BUILDING_EU_FOOD</Description>
@@ -40087,6 +40080,11 @@ Fruitstrike
 			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_URANIUM_REFINERY</Type>
+			<DefaultBuilding>BUILDING_URANIUM_REFINERY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_URANIUM_REFINERY_DESC</Description>
 		</Row>
 	</BuildingClasses>
 
@@ -45005,7 +45003,7 @@ Fruitstrike
 			<Quantity>3</Quantity>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_ALTERNATIVE_URANIUM</BuildingType>
+			<BuildingType>BUILDING_URANIUM_REFINERY</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
@@ -47092,6 +47090,18 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_URANIUM_REFINERY</BuildingType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_URANIUM_REFINERY</BuildingType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -47559,6 +47569,16 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SOLAR_PLANT</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -93118,15 +93138,21 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>338</ID>
-			<Type>BUILDING_ALTERNATIVE_URANIUM</Type>
-			<Description>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Description>
-			<Civilopedia>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_ALTERNATIVE_URANIUM</Help>
+			<Type>BUILDING_URANIUM_REFINERY</Type>
+			<Description>TXT_KEY_BUILDING_URANIUM_REFINERY</Description>
+			<Civilopedia>TXT_KEY_BUILDING_URANIUM_REFINERY</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_URANIUM_REFINERY_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_URANIUM_REFINERY</Help>
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
-			<Cost>-1</Cost>
+			<Cost>200</Cost>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
+			<PrereqTech>TECH_ECOLOGY</PrereqTech>
 			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_ALTERNATIVE_URANIUM</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_URANIUM_REFINERY</BuildingClass>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>43</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
 		</Row>
 
 		<Row>
@@ -228004,7 +228030,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>3</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -229605,16 +229631,16 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>76</ID>
-			<Type>POLICY_TREATY_ORGANIZATION</Type>
-			<Description>TXT_KEY_POLICY_TREATY_ORGANIZATION</Description>
-			<Civilopedia>TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP</Help>
+			<Type>POLICY_RESOURCE_EXTRACTION</Type>
+			<Description>TXT_KEY_POLICY_RESOURCE_EXTRACTION</Description>
+			<Civilopedia>TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>3</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -240648,11 +240674,17 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
-			<Row>
+		<Row>
 			<PolicyType>POLICY_TRADITION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_TOURIST_CENTER</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_URANIUM_REFINERY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
 		</Row>
 	</Policy_BuildingClassYieldChanges>
 
@@ -240681,6 +240713,12 @@ Fruitstrike
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldMod>25</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_URANIUM_REFINERY</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<YieldMod>25</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
@@ -241438,7 +241476,7 @@ Fruitstrike
 			<Flavor>66</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
 			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
 			<Flavor>66</Flavor>
 		</Row>
@@ -242995,21 +243033,6 @@ Fruitstrike
 			<PolicyType>POLICY_SECULARISM</PolicyType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields>
 
