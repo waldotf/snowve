@@ -6713,7 +6713,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 
 		if(eResource != NO_RESOURCE)
 		{
-			if(GC.getResourceInfo(eResource)->getTechReveal() == eTech)
+			if(GC.getResourceInfo(eResource)->getTechReveal() == eTech || eTech == (TechTypes)2 || eTech == (TechTypes)4)
 			{
 				pLoopPlot->updateYield();
 				if(pLoopPlot->isRevealed(m_eID))
