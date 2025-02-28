@@ -112234,7 +112234,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units and Nukes. Air Units recieve +15 Experience.  
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nukes. Air and Helicopter Units recieve +15 Experience.  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -112519,7 +112519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from Markets, Banks, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from Windmills, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -114065,7 +114065,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] 1 [ICON_HAPPINESS_1] Happiness from Amphitheaters, Opera Houses, and Museums.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] 1 [ICON_HAPPINESS_1] Happiness from Monuments, Amphitheaters, Opera Houses, and Museums.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEIR_FINEST_HOUR_TEXT"> 
@@ -114170,7 +114170,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Nuclear Refineries. Nuclear Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Nuclear Refineries. Nuclear and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
@@ -114260,7 +114260,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories.
+				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +3 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_TEXT"> 

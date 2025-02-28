@@ -48080,6 +48080,11 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 			<Experience>15</Experience>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
+			<UnitCombatType>UNITCOMBAT_HELICO</UnitCombatType>
+			<Experience>15</Experience>
+		</Row>
 	</Building_UnitCombatFreeExperiences>
 
 	<Table name="Building_UnitCombatProductionModifiers">
@@ -56412,7 +56417,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_MEDICAL_LAB</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_MEDICAL_LAB</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PrereqTech>TECH_FLIGHT</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -93533,6 +93538,7 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
+			<GreatWorkCount>-1</GreatWorkCount>
 		</Row>
 		<Row>
 			<Type>BUILDING_EIGHT_BANNERS_NATIONAL_TREASURY</Type>
@@ -238929,6 +238935,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -238974,33 +238985,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
 			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CAPITALISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CAPITALISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
-			<Happiness>0</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_URBANIZATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
-			<Happiness>0</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_URBANIZATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
-			<Happiness>0</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_URBANIZATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
-			<Happiness>0</Happiness>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType>
@@ -239964,7 +239950,7 @@ Fruitstrike
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
@@ -239976,7 +239962,7 @@ Fruitstrike
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
@@ -239988,7 +239974,7 @@ Fruitstrike
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
@@ -240314,55 +240300,54 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
-		<!-- Removing Capitalism gold yields
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
-		</Row> -->
+		</Row>
 
 		<!--Science to National Wonders on Scientific Revolution-->
 		<Row>
@@ -240696,6 +240681,12 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
 	</Policy_BuildingClassYieldChanges>
 
 	<Table name="Policy_BuildingClassYieldModifiers">
@@ -240728,6 +240719,12 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_URANIUM_REFINERY</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldMod>25</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldMod>25</YieldMod>
 		</Row>
