@@ -244346,7 +244346,7 @@ Fruitstrike
 			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
 		</Row>
 		<Row>
-			<Type>REPLAYDATASET_FOODFROMKDS</Type>
+			<Type>REPLAYDATASET_KINGSDAYCOUNT</Type>
 			<Description>TXT_KEY_REPLAY_DATA_FOODFROMKDS</Description>
 		</Row>
 	</ReplayDataSets>

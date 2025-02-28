@@ -193,7 +193,7 @@ CvPlayer::CvPlayer() :
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
-	, m_iFoodFromKingsdays(0)
+	, m_iKingsdayCount(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -923,7 +923,7 @@ void CvPlayer::uninit()
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
-	m_iFoodFromKingsdays = 0;
+	m_iKingsdayCount = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -10125,14 +10125,14 @@ void CvPlayer::ChangeGoldSpentUpgrades(int iChange)
 	m_iGoldSpentUpgrades += iChange;
 }
 
-int CvPlayer::GetFoodFromKingsdays() const
+int CvPlayer::GetKingsdayCount() const
 {
-	return m_iFoodFromKingsdays;
+	return m_iKingsdayCount;
 }
 
-void CvPlayer::ChangeFoodFromKingsdays(int iChange)
+void CvPlayer::ChangeKingsdayCount(int iChange)
 {
-	m_iFoodFromKingsdays += iChange;
+	m_iKingsdayCount += iChange;
 }
 
 bool CvPlayer::GetMayaBoostScientist() const
@@ -25205,7 +25205,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iTurnsStagnated;
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
-		kStream >> m_iFoodFromKingsdays;
+		kStream >> m_iKingsdayCount;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25863,7 +25863,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iTurnsStagnated;
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
-	kStream << m_iFoodFromKingsdays;
+	kStream << m_iKingsdayCount;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28575,7 +28575,7 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
 
-		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetFoodFromKingsdays());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetKingsdayCount());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)

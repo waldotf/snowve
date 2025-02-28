@@ -120192,7 +120192,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODFROMKDS"> 
 			<Text>
-				Food [ICON_FOOD] From Kingsdays
+				Cities in Kingsday
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
