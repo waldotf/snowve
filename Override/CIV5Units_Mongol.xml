@@ -120195,6 +120195,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Cities in Kingsday
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMCITIESREL">
+			<Text>
+				Number of Cities Following Player's Religion
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data

@@ -10135,6 +10135,35 @@ void CvPlayer::ChangeKingsdayCount(int iChange)
 	m_iKingsdayCount += iChange;
 }
 
+int CvPlayer::calculateNumCitiesFollowingReligion()
+{
+	int iNumCitiesFollowing = 0;
+	// Loop through all the players
+	for(int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(kPlayer.isAlive())
+		{
+			// Loop through each of their cities
+			int iLoop;
+			CvCity* pLoopCity;
+			for(pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			{
+				ReligionTypes eMajorityReligion = pLoopCity->GetCityReligions()->GetReligiousMajority();
+				if (eMajorityReligion != NO_RELIGION)
+				{
+					const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajorityReligion, kPlayer.GetID());
+					if(pReligion->m_eFounder == this->GetID())
+					{
+						iNumCitiesFollowing++;
+					}
+				}
+			}
+		}
+	}
+	return iNumCitiesFollowing;
+}
+
 bool CvPlayer::GetMayaBoostScientist() const
 {
 	return m_bMayaBoostScientist;
@@ -28576,6 +28605,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetKingsdayCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMCITIESREL"), iGameTurn, calculateNumCitiesFollowingReligion());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)

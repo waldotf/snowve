@@ -244349,6 +244349,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_KINGSDAYCOUNT</Type>
 			<Description>TXT_KEY_REPLAY_DATA_FOODFROMKDS</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMCITIESREL</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMCITIESREL</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
