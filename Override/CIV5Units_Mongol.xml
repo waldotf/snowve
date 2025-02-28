@@ -4438,6 +4438,13 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_REVEAL_HELP">
 			<Text>With this option enabled, [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT">
+			<Text>Strategics Count</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
+			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">

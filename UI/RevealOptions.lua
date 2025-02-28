@@ -8,6 +8,7 @@ local bRevealWonders = Game.IsOption("GAMEOPTION_REVEAL_WONDERS")
 local bRevealSides = Game.IsOption("GAMEOPTION_REVEAL_SIDES")
 local bLuxuryCount = Game.IsOption("GAMEOPTION_LUXURY_COUNT")
 local bPantheonCount = Game.IsOption("GAMEOPTION_PANTHEON_COUNT")
+local bStratCount = Game.IsOption("GAMEOPTION_STRAT_COUNT")
 worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 luxIDs = {13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 53, 56, 57,}
 luxCount = {}
@@ -15,6 +16,9 @@ campIDs = {9, 19, 20, 33, 40}
 campCount = 0
 harvestIDs = {6, 55}
 harvestCount = 0
+
+horseCount = 0
+ironCount = 0
 
 function MapReveals()
 	turn = Game.GetGameTurn()
@@ -33,13 +37,17 @@ function MapReveals()
 					elseif bRevealWonders then
 						revealWonder(pPlot, iTeam1, iTeam2, iMaxX)
 					end
-					if bLuxuryCount or bPantheonCount then
+					if bLuxuryCount or bPantheonCount or bStratCount then
 						local resourceID = pPlot:GetResourceType(-1)
 						if bLuxuryCount then
 							countLuxury(resourceID)
 						end
 						if bPantheonCount then
 							countPantheon(resourceID)
+						end
+						if bStratCount and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW) then
+							countHorse(resourceID)
+							countIron(resourceID)
 						end
 					end
 				end
@@ -50,6 +58,9 @@ function MapReveals()
 		end
 		if bPantheonCount then
 			pantheonNotification()
+		end
+		if bStratCount then
+			strategicsNotification()
 		end
 	end
 end
@@ -84,6 +95,18 @@ function countPantheon(resourceID)
 	end
 	if array_has_value(harvestIDs, resourceID) then
 		harvestCount = harvestCount + 1
+	end
+end
+
+function countHorse(resourceID)
+	if resourceID == 1 then
+		horseCount = horseCount + 1;
+	end
+end
+
+function countIron(resourceID)
+	if resourceID == 0 then
+		ironCount = ironCount + 1;
 	end
 end
 
@@ -134,6 +157,12 @@ function pantheonNotification()
 	end
 end
 
-if (bRevealWonders or bRevealSides or bLuxuryCount or bPantheonCount) then 
+function strategicsNotification()
+	for playerID, player in pairs(Players) do
+		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d [ICON_RES_IRON] Iron tiles and %d [ICON_RES_HORSE] Horse tiles on the map.", ironCount / 2, horseCount /2), "Strategics Count", -1, -1, -1)
+	end
+end
+
+if (bRevealWonders or bRevealSides or bLuxuryCount or bPantheonCount or bStratCount) then 
 	Events.SequenceGameInitComplete.Add(MapReveals)
 end
