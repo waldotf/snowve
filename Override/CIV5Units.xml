@@ -234047,7 +234047,7 @@ Fruitstrike
 			<ImprovementUpgradeRateModifier>0</ImprovementUpgradeRateModifier>
 			<SpecialistProductionModifier>0</SpecialistProductionModifier>
 			<SpecialistUpgradeModifier>0</SpecialistUpgradeModifier>
-			<MilitaryProductionModifier>25</MilitaryProductionModifier>
+			<MilitaryProductionModifier>33</MilitaryProductionModifier>
 			<BaseFreeUnits>0</BaseFreeUnits>
 			<BaseFreeMilitaryUnits>0</BaseFreeMilitaryUnits>
 			<FreeUnitsPopulationPercent>0</FreeUnitsPopulationPercent>
