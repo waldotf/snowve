@@ -112519,7 +112519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness from Windmills, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Windmills, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -143171,7 +143171,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +1 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +1 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -143658,7 +143658,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
 			<Text>
-				The ICBM deals 100 damage to each unit in a 2 tile radius, except in cities, where it deals 50.
+				The ICBM deals 100 damage to each unit in a 2 tile radius.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
