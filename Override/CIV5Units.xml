@@ -295795,7 +295795,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
 			<ObsoleteTech>TECH_NUCLEAR_FISSION</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_BAZOOKA</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
@@ -296149,7 +296149,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_REPLACEABLE_PARTS</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_MACHINE_GUN</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
