@@ -17169,7 +17169,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NUCLEAR_PLANT_HELP"> 
 			<Text>
-				Requires 1 [ICON_RES_URANIUM] Uranium. Gives +1 [ICON_PRODUCTION] Production to Specialists in the city. City must not contain a Solar Plant.
+				Requires 1 [ICON_RES_URANIUM] Uranium. City must not contain a Solar Plant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY"> 
@@ -17685,7 +17685,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_HELP"> 
 			<Text>
-				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles and to Specialists in this City.[NEWLINE][NEWLINE]City must have a Factory.
+				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles in this City.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY"> 
@@ -112519,7 +112519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Windmills, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1], +1 [ICON_PRODUCTION] from Windmills, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -112879,7 +112879,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. +5% [ICON_FOOD] Food for each external and +5% [ICON_PRODUCTION] Production for each internal trade route departing that city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. 50% longer Golden Ages. +5% [ICON_FOOD] Food for each external and +5% [ICON_PRODUCTION] Production for each internal trade route departing that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -114038,6 +114038,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_TEXT"> 
+			<Text>
+				An Inquiry into the Nature and Causes of the Wealth of Nations, generally referred to by its shortened title The Wealth of Nations, is the magnum opus of the Scottish economist and moral philosopher Adam Smith (1723-1790). First published in 1776, the book offers one of the world's first connected accounts of what builds nations' wealth, and has become a fundamental work in classical economics. This is the first formulation of a comprehensive system of political economy. Reflecting upon economics at the beginning of the Industrial Revolution, Smith addresses topics such as the division of labour, productivity, and free markets. [NEWLINE] Wikipedia, "The Wealth of Nations", 2025
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPACE_PROCUREMENTS_TEXT"> 
 			<Text>
 				Most space programs have a procurement office, similar to NASA's Stennis Space Center Procurement Site, charged with the purchase of certain materials and services that are not economically viable for the government to supply - such as small tools, fuels and chemicals, foodstuffs and toiletries for space flights, computer components and the like. The procurement office will enforce regulations on purchasing, inspect materials, evaluate services, and often has separate branches for awarding contracts to major corporations and another to small businesses. Being a government agency, procedures are in place for budgetary review and regulation in an effort to make the space program affordable.
@@ -114065,7 +114070,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] 1 [ICON_HAPPINESS_1] Happiness from Monuments, Amphitheaters, Opera Houses, and Museums.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] 1 [ICON_HAPPINESS_1] Happiness from Amphitheaters, Opera Houses, and Museums.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
+			<Text>
+				Think for yourself. Don't let a tooltip tell you what to do.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEIR_FINEST_HOUR_TEXT"> 
@@ -114170,7 +114180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Nuclear Refineries. Nuclear and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Nuclear Refineries. Nuclear and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +10% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
@@ -114260,7 +114270,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +3 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories. 
+				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Markets, Banks, Stock Exchanges, Windmills, Workshops and Factories. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_TEXT"> 
