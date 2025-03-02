@@ -276594,7 +276594,10 @@ Fruitstrike
 			<UnitType>UNIT_GERMAN_PANZER</UnitType>
 			<UnitClassType>UNITCLASS_MODERN_ARMOR</UnitClassType>
 		</Row>
-
+		<Row>
+			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
+			<UnitClassType>UNITCLASS_HELICOPTER_GUNSHIP</UnitClassType>
+		</Row>
 		<Row>
 			<UnitType>UNIT_ANTI_TANK_RIFLE</UnitType>
 			<UnitClassType>UNITCLASS_ANTI_TANK_GUN</UnitClassType>
