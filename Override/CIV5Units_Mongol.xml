@@ -140893,7 +140893,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NEUSCHWANSTEIN_HELP"> 
 			<Text>
-				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness from every Castle.[NEWLINE][NEWLINE]City must be built within 2 tiles of a Mountain that is inside your territory.
+				+3 [ICON_GOLD] Gold, +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness from every Castle. Gives a free Castle.[NEWLINE][NEWLINE]City must be built within 2 tiles of a Mountain that is inside your territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NEUSCHWANSTEIN_QUOTE"> 

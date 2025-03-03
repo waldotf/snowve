@@ -65989,6 +65989,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<FreeBuildingThisCity>BUILDINGCLASS_CASTLE</FreeBuildingThisCity>
 		</Row>
 		<Row>
 			<ID>134</ID>
