@@ -15245,9 +15245,7 @@ void CvCity::doGrowth()
 #ifdef ENHANCED_GRAPHS
 	if (GetWeLoveTheKingDayCounter() > 0)
 	{
-		int iDifference = (getYieldRateTimes100(YIELD_FOOD, false) - foodConsumption() * 100);
-		int iKingsdayFood = (iDifference * GC.getWLTKD_GROWTH_MULTIPLIER()) / 100;
-		GetPlayer()->ChangeFoodFromKingsdays(iKingsdayFood);
+		GetPlayer()->ChangeKingsdayCount(1);
 	}
 #endif
 	changeFoodKept(iDiff/100);

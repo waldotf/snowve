@@ -911,4 +911,6 @@
 #define ALLOW_SAMETURN_BELIEFS
 ///
 #define ENHANCED_GRAPHS
+/// strategics reveal option
+#define STRATEGICS_REVEAL
 #endif

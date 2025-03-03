@@ -17,14 +17,16 @@ local function NZPlayerCityFounded(playerID, plotX, plotY)
     local playerIsHuman = player:IsHuman()
 
     if (player:IsAlive() and player:GetCivilizationType() == iCiv) then
-        local city = player:GetCityByID(cityID)
         local plot = g_MapGetPlot(plotX, plotY)
+        local city = plot:GetPlotCity()
+        local cityID = city:GetID()
         local bTeamHorseTeched = Teams[player:GetTeam()]:IsHasTech(horseTech)
         for adjacentPlot in PlotAreaSweepIterator(plot, 2, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_EXCLUDE) do
             if adjacentPlot:GetOwner() == -1 then
                 local resourceID = adjacentPlot:GetResourceType()
                 if (resourceID == 7 or resourceID == 8 or (resourceID == 1 and bTeamHorseTeched)) then
                     adjacentPlot:SetOwner(playerID)
+                    adjacentPlot:SetCityPurchaseID(cityID)
                     if playerIsHuman then
                         local hex = ToHexFromGrid(Vector2(adjacentPlot:GetX(), adjacentPlot:GetY()))
                         Events.GameplayFX(hex.x, hex.y, -1)

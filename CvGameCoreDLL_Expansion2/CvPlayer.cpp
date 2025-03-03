@@ -193,7 +193,7 @@ CvPlayer::CvPlayer() :
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
-	, m_iFoodFromKingsdays(0)
+	, m_iKingsdayCount(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -923,7 +923,7 @@ void CvPlayer::uninit()
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
-	m_iFoodFromKingsdays = 0;
+	m_iKingsdayCount = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -8105,36 +8105,39 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	}
 
 	// checks to make sure civilization has the prerequisite policy to construct the building (ashwin):
+	bool bPolicyUnlock = false;
 
 	PolicyTypes ePolicy = (PolicyTypes)pBuildingInfo.GetPolicyType(); 
 	if (ePolicy != NO_POLICY)
 	{
-		if (!GetPlayerPolicies()->HasPolicy(ePolicy))
+		if (GetPlayerPolicies()->HasPolicy(ePolicy))
+		{
+			bPolicyUnlock = true;
+		}
+	}
+	if(!bPolicyUnlock)
+	{
+		if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTech()))))
 		{
 			return false;
 		}
-	}
 
-	if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTech()))))
-	{
-		return false;
-	}
-
-#ifdef AUI_WARNING_FIXES
-	for (iJ = 0; iJ < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iJ++)
-	{
-		if (pBuildingInfo.GetPrereqAndTechs(iJ) != NO_TECH)
+	#ifdef AUI_WARNING_FIXES
+		for (iJ = 0; iJ < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iJ++)
 		{
-			if (!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iJ)))))
-#else
-	for(iI = 0; iI < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iI++)
-	{
-		if(pBuildingInfo.GetPrereqAndTechs(iI) != NO_TECH)
-		{
-			if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iI)))))
-#endif
+			if (pBuildingInfo.GetPrereqAndTechs(iJ) != NO_TECH)
 			{
-				return false;
+				if (!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iJ)))))
+	#else
+		for(iI = 0; iI < GC.getNUM_BUILDING_AND_TECH_PREREQS(); iI++)
+		{
+			if(pBuildingInfo.GetPrereqAndTechs(iI) != NO_TECH)
+			{
+				if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTechs(iI)))))
+	#endif
+				{
+					return false;
+				}
 			}
 		}
 	}
@@ -10122,14 +10125,43 @@ void CvPlayer::ChangeGoldSpentUpgrades(int iChange)
 	m_iGoldSpentUpgrades += iChange;
 }
 
-int CvPlayer::GetFoodFromKingsdays() const
+int CvPlayer::GetKingsdayCount() const
 {
-	return m_iFoodFromKingsdays;
+	return m_iKingsdayCount;
 }
 
-void CvPlayer::ChangeFoodFromKingsdays(int iChange)
+void CvPlayer::ChangeKingsdayCount(int iChange)
 {
-	m_iFoodFromKingsdays += iChange;
+	m_iKingsdayCount += iChange;
+}
+
+int CvPlayer::calculateNumCitiesFollowingReligion()
+{
+	int iNumCitiesFollowing = 0;
+	// Loop through all the players
+	for(int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(kPlayer.isAlive())
+		{
+			// Loop through each of their cities
+			int iLoop;
+			CvCity* pLoopCity;
+			for(pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			{
+				ReligionTypes eMajorityReligion = pLoopCity->GetCityReligions()->GetReligiousMajority();
+				if (eMajorityReligion != NO_RELIGION)
+				{
+					const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajorityReligion, kPlayer.GetID());
+					if(pReligion->m_eFounder == this->GetID())
+					{
+						iNumCitiesFollowing++;
+					}
+				}
+			}
+		}
+	}
+	return iNumCitiesFollowing;
 }
 
 bool CvPlayer::GetMayaBoostScientist() const
@@ -25202,7 +25234,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iTurnsStagnated;
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
-		kStream >> m_iFoodFromKingsdays;
+		kStream >> m_iKingsdayCount;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25860,7 +25892,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iTurnsStagnated;
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
-	kStream << m_iFoodFromKingsdays;
+	kStream << m_iKingsdayCount;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28572,7 +28604,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
 
-		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetFoodFromKingsdays());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetKingsdayCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMCITIESREL"), iGameTurn, calculateNumCitiesFollowingReligion());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)

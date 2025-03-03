@@ -34,7 +34,8 @@ local krivisTechs = {
     GameInfoTypes["TECH_ENGINEERING"],
 }
 
-local krivisBuilding = GameInfoTypes["BUILDING_KRIVIS"]
+local krivisBuildingPolicy = GameInfoTypes["BUILDING_KRIVIS_POLICY"]
+local krivisBuildingNational = GameInfoTypes["BUILDING_KRIVIS_NATIONAL"]
 
 function LithuaniaKrivisSpawnTech(iTeam, iTech, bAdopted)
     for playerID, player in pairs(Players) do
@@ -42,8 +43,8 @@ function LithuaniaKrivisSpawnTech(iTeam, iTech, bAdopted)
             if player:GetTeam() == iTeam then
                 if array_has_value(krivisTechs, iTech) then
                     local pCity = player:GetCapitalCity();
-                    iNumToSet = pCity:GetNumBuilding(krivisBuilding) + 1
-                    pCity:SetNumRealBuilding(krivisBuilding, iNumToSet)
+                    iNumToSet = pCity:GetNumBuilding(krivisBuildingPolicy) + 1
+                    pCity:SetNumRealBuilding(krivisBuildingPolicy, iNumToSet)
                 end
             end
         end
@@ -60,8 +61,8 @@ function LithuaniaKrivisSpawnPolicy(playerID, policyID)
         if player:GetCivilizationType() == iCiv then
             if policy_branch ~= nil and player:IsPolicyBranchFinished(policy_branch.ID) then
                 local pCity = player:GetCapitalCity()
-                iNumToSet = pCity:GetNumBuilding(krivisBuilding) + 1
-                pCity:SetNumRealBuilding(krivisBuilding, iNumToSet)
+                iNumToSet = pCity:GetNumBuilding(krivisBuildingPolicy) + 1
+                pCity:SetNumRealBuilding(krivisBuildingPolicy, iNumToSet)
             end
         end
     end
@@ -73,7 +74,7 @@ function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingID)
         local city = player:GetCityByID(cityID)
         if isNationalWonder(buildingID) then
             -- Max 1 krivis per city
-            city:SetNumRealBuilding(krivisBuilding, 1)
+            city:SetNumRealBuilding(krivisBuildingNational, 1)
         end
     end
 end

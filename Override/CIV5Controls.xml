@@ -34766,7 +34766,7 @@
 			<CtrlDownAlt>false</CtrlDownAlt>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
-			<LostWithUpgrade>false</LostWithUpgrade>
+			<LostWithUpgrade>true</LostWithUpgrade>
 			<NotWithUpgrade>false</NotWithUpgrade>
 			<InstaHeal>true</InstaHeal>
 			<Leader>false</Leader>
@@ -44932,6 +44932,24 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<GeneralHeal>true</GeneralHeal>
 			<PediaEntry>TXT_KEY_PROMOTION_GENERAL_HEAL</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_METAL_NUKE_THROW</Type>
+			<Description>TXT_KEY_PROMOTION_METAL_NUKE_THROW</Description>
+			<Help>TXT_KEY_PROMOTION_METAL_NUKE_THROW_HELP</Help>
+			<PortraitIndex>34</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<RangeChange>2</RangeChange>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<Row>
+			<Type>PROMOTION_NUKE_THROW</Type>
+			<Description>TXT_KEY_PROMOTION_NUKE_THROW</Description>
+			<Help>TXT_KEY_PROMOTION_NUKE_THROW_HELP</Help>
+			<PortraitIndex>34</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<RangeChange>6</RangeChange>
+			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>
 	<!-- hotkey changes (Ashwin)

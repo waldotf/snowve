@@ -1339,6 +1339,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 	setFacingDirection(pUnit->getFacingDirection(false));
 	SetBeenPromotedFromGoody(pUnit->IsHasBeenPromotedFromGoody());
 	SetTourismBlastStrength(pUnit->GetTourismBlastStrength());
+	m_iAttacksMade = pUnit->m_iAttacksMade;
 #ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
 	SetResearchBulbAmount(pUnit->GetResearchBulbAmount());
 	SetGreatWork(pUnit->GetGreatWork());

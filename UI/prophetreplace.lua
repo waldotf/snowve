@@ -2432,7 +2432,7 @@ function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
 
 	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
-		local UraniumBuilding = GameInfoTypes["BUILDING_ALTERNATIVE_URANIUM"];
+		local UraniumBuilding = GameInfoTypes["BUILDING_URANIUM_REFINERY"];
 		local pCity = player:GetCapitalCity(); 
 		local iNumToSet = pCity:GetNumBuilding(UraniumBuilding) + 1
 		pCity:SetNumRealBuilding(UraniumBuilding, iNumToSet)
@@ -2890,38 +2890,3 @@ function FourYearPlanBuildingConstructed(playerId, cityId)
 end
 
 GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed)
-
-
--- japan gdr launch
--- currently removed, i don't want nukes getting air range from lockheed
-
---[[
-
-local nuclearMissileID = GameInfoTypes["UNIT_NUCLEAR_MISSILE"]
-local metalGearID = GameInfoTypes["UNIT_METAL_GEAR"]
-local rangePromotionID = GameInfoTypes["PROMOTION_AIR_RANGE"]
-
--- Define the function that will be triggered when a unit is rebased
-function OnUnitRebased(iPlayerID, iUnitID, iX, iY)
-    local pPlayer = Players[iPlayerID]
-    local pUnit = pPlayer:GetUnitByID(iUnitID)
-
-    -- Check if the unit that was rebased is a nuclear missile
-    if pUnit:GetUnitType() == nuclearMissileID then
-        local pPlot = Map.GetPlot(iX, iY)
-
-        -- Check if there is a metal gear on the same tile
-        for i = 0, pPlot:GetNumUnits() - 1, 1 do
-            local pPlotUnit = pPlot:GetUnit(i)
-            if pPlotUnit:GetUnitType() == metalGearID then
-                pUnit:SetHasPromotion(rangePromotionID, true)
-            end
-        end
-    end
-end
-
-local bIsActive = JFD_IsCivilisationActive(GameInfoTypes["CIVILIZATION_JAPAN"])
-if bIsActive then
-	GameEvents.RebaseTo.Add(OnUnitRebased)
-end
---]]

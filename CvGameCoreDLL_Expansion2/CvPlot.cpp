@@ -7871,6 +7871,9 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 	PlayerTypes ePlayer = NO_PLAYER;
 	bool bCity = false;
 	int iYield = 0;
+#ifdef STRATEGICS_REVEAL
+	bool bStratReveal = GC.getGame().isOption("GAMEOPTION_STRAT_REVEAL");
+#endif
 
 	const CvYieldInfo& kYield = *GC.getYieldInfo(eYield);
 
@@ -8089,7 +8092,22 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 				{
 					// Extra yield from resources
 					if(pWorkingCity != NULL)
+					{
 						iYield += pWorkingCity->GetResourceExtraYield(eResource, eYield);
+						// this is so hacky i should be sent to prison but this is a 15 year old game so i am not concerned about technical debt -- ashwin
+#ifdef STRATEGICS_REVEAL
+						if(bStratReveal)
+							// all the enums get loaded in the XML, but (YieldTypes)1 is production
+							if(eYield == (YieldTypes)1)
+							{
+								// similarly, (ResourceTypes)0 is Iron, (ResourceTypes)1 is Horse, (TechTypes)4 is Mining and (TechTypes)2 is Animal Husbandry
+								if(eResource == (ResourceTypes) 0 && !GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)4))
+									iYield--;
+								else if(eResource == (ResourceTypes) 1 && !GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)2))
+									iYield--;
+							}
+#endif
+					}
 
 					// Extra yield from Trait
 					if(pkResourceInfo->getResourceUsage() == RESOURCEUSAGE_STRATEGIC)
