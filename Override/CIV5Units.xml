@@ -40086,6 +40086,10 @@ Fruitstrike
 			<DefaultBuilding>BUILDING_URANIUM_REFINERY</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_URANIUM_REFINERY_DESC</Description>
 		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_IRON_FIST</Type>
+			<DefaultBuilding>BUILDING_IRON_FIST</DefaultBuilding>
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -40385,6 +40389,11 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PIETY_FINISHER</BuildingClassType>
 		</Row>
 		<!-- piety changes -->
+		<!-- iron fist -->
+		<Row>
+			<BuildingType>BUILDING_AUTOCRACY_GENERAL</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_IRON_FIST</BuildingClassType>
+		</Row>
 		<Row>
 			<BuildingType>BUILDING_SOLAR_PLANT</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
@@ -94906,7 +94915,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<PolicyType>POLICY_IRON_FIST</PolicyType>
 		</Row>
 		
 		<Row>
@@ -95967,6 +95975,27 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 			<TrainedFreePromotion>PROMOTION_MORALE</TrainedFreePromotion>
+		</Row>
+		<Row> 
+			<Type>BUILDING_IRON_FIST</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_IRON_FIST</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
 	</Buildings>
 
