@@ -114180,7 +114180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Uranium Refineries. Nuclear and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +10% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Uranium Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +10% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
@@ -114250,7 +114250,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
 			<Text>
-				Universal Healthcare, sometimes referred to as "social health," is a government-funded system intended to provide equal access to health services and improved helath outcomes for all citizens through a specific package of benefits. As onf 2023, 72 countries across the globe offer universal healthcare.
+				Universal Healthcare, sometimes referred to as "social health," is a government-funded system intended to provide equal access to health services and improved helath outcomes for all citizens through a specific package of benefits. As of 2023, 72 countries across the globe offer universal healthcare.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_SUFFRAGE"> 
@@ -114290,7 +114290,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
 			<Text>
-				"Alternative energy is energy that does not come from fossil fuels, and thus produces little to no greenhouse gases like carbon dioxide (CO2). This means that energy produced from alternative sources does not contribute to the greenhouse effect that causes climate change."" -National Geographic, September 4th, 2023.
+				"Alternative energy is energy that does not come from fossil fuels, and thus produces little to no greenhouse gases like carbon dioxide (CO2). This means that energy produced from alternative sources does not contribute to the greenhouse effect that causes climate change." -National Geographic, September 4th, 2023.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WARRIORCODE_TEXT"> 
@@ -143629,9 +143629,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
 			<Text>
-				A tactical nuclear weapon (TNW) or non-strategic nuclear weapon (NSNW) is a nuclear weapon that is designed to be used on a battlefield in military situations, mostly with friendly forces in proximity and perhaps even on contested friendly territory. Generally smaller in explosive power, they are defined in contrast to strategic nuclear weapons, which are designed mostly to be targeted at the enemy interior far away from the war front against military bases, cities, towns, arms industries, and other hardened or larger-area targets to damage the enemy's ability to wage war. As of 2024, no tactical nuclear weapons have ever been used in combat.
-
-				Taken from Wikipedia, 2024
+				A tactical nuclear weapon (TNW) or non-strategic nuclear weapon (NSNW) is a nuclear weapon that is designed to be used on a battlefield in military situations, mostly with friendly forces in proximity and perhaps even on contested friendly territory. Generally smaller in explosive power, they are defined in contrast to strategic nuclear weapons, which are designed mostly to be targeted at the enemy interior far away from the war front against military bases, cities, towns, arms industries, and other hardened or larger-area targets to damage the enemy's ability to wage war. As of 2024, no tactical nuclear weapons have ever been used in combat.[NEWLINE]Taken from Wikipedia, 2024
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE">
@@ -143651,9 +143649,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
 			<Text>
-				A dirty bomb or radiological dispersal device is a radiological weapon that combines radioactive material with conventional explosives. The purpose of the weapon is to contaminate the area around the dispersal agent/conventional explosion with radioactive material, serving primarily as an area denial device against civilians.
-
-				Taken from Wikipedia, 2024
+				A dirty bomb or radiological dispersal device is a radiological weapon that combines radioactive material with conventional explosives. The purpose of the weapon is to contaminate the area around the dispersal agent/conventional explosion with radioactive material, serving primarily as an area denial device against civilians.[NEWLINE]Taken from Wikipedia, 2024
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE">
