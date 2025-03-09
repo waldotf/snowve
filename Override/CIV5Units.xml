@@ -31265,6 +31265,11 @@
 	<Belief_YieldChangePerForeignCity>
 		<Delete />
 		<Row>
+			<BeliefType>BELIEF_MISSIONARY_ZEAL</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_PILGRIMAGE</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>4</Yield>
@@ -47697,31 +47702,31 @@
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_MAIZE</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_SHEEP</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_COW</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GEMCUTTER</BuildingType> 
@@ -80989,7 +80994,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>80</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -228714,7 +228719,7 @@
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod> 
 			<NumExtraBuilders>0</NumExtraBuilders> 
 			<PlotGoldCostMod>0</PlotGoldCostMod> 
-			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
+			<PlotCultureCostModifier>-10</PlotCultureCostModifier> 
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
@@ -250468,17 +250473,17 @@
 		<Row> 
 			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
+			<ProductionModifier>80</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
+			<ProductionModifier>80</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
+			<ProductionModifier>80</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType> 
@@ -332811,6 +332816,10 @@
 			<PromotionType>PROMOTION_EXTENDED_PARADROP</PromotionType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_XCOM_SQUAD</UnitType> 
+			<PromotionType>PROMOTION_COVER_1</PromotionType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_AYYUBIDS_KNIGHT</UnitType> 
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
 		</Row>
@@ -350649,7 +350658,7 @@
 			<Combat>0</Combat> 
 			<RangedCombat>24</RangedCombat> 
 			<Cost>120</Cost> 
-			<FaithCost>240</FaithCost> 
+			<FaithCost>500</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 

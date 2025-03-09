@@ -14814,7 +14814,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MISSIONARY_ZEAL"> 
 			<Text>
-				[ICON_MISSIONARY] Missionaries cost 75% less [ICON_PEACE] Faith and can spread this religion one extra time
+				[ICON_MISSIONARY] Missionaries cost 75% less [ICON_PEACE] Faith and can spread this religion one extra time. +2 [ICON_PEACE] Faith from foreign cities following your religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MISSIONARY_ZEAL_SHORT"> 
@@ -114502,7 +114502,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Barracks[ENDCOLOR], [COLOR_POSITIVE_TEXT]Armories[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Military Academies[ENDCOLOR]. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+80% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Barracks[ENDCOLOR], [COLOR_POSITIVE_TEXT]Armories[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Military Academies[ENDCOLOR]. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
