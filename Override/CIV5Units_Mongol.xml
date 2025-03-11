@@ -143205,7 +143205,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Greed</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED">
-			<Text>+2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from Markets, Banks, and Stock Exchanges. +4 [ICON_CULTURE] Culture +4 [ICON_HAPPINESS_1] Happiness from the East India Company.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_FOOD] Food from Markets and Banks. +4 [ICON_CULTURE] Culture +4 [ICON_HAPPINESS_1] Happiness from the East India Company.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
 			<Text>Zodiac</Text>
