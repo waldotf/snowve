@@ -143452,7 +143452,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_GENERAL] Great General, and Great Prophet.
+				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_GENERAL] Great General, Great Writer, Great Artist, and Great Prophet.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
