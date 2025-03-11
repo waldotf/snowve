@@ -2446,18 +2446,6 @@ GameEvents.PlayerAdoptPolicy.Add(Alternative_Energy_OnPolicyAdopted);
 -- DateCreated: 9/5/2023
 -------------------------------------------------------------
 
-function EU_OnPolicyAdopted(playerID, policyID)
-
-	local player = Players[playerID]
-
-	if (policyID == GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then 
-		local pCity = player:GetCapitalCity(); 
-		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_EU_TRADE"], 1); 
-	end
-end
-
-GameEvents.PlayerAdoptPolicy.Add(EU_OnPolicyAdopted);
-
 -- Economic union yields
 -- Author: Ashwin
 -- DateCreated: 9/5/2023

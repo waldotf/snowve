@@ -112234,7 +112234,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nukes. Air and Helicopter Units recieve +15 Experience.  
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nukes. Air and Helicopter Units recieve +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -112519,7 +112519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1], +1 [ICON_PRODUCTION] from Windmills, Mints, Gem Cutters, Breweries, Groceries, Censer Makers, Textile Mills.
+				[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] from Markets, Banks, and Stock Exchanges. +1 [ICON_PRODUCTION] from Banks, +2 [ICON_PRODUCTION] from Stock Exchanges.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_TEXT"> 
@@ -112692,17 +112692,17 @@ The ship has weather'd every rack; the prize we sought is won."
 				Although convoys had been used since the 9th Century AD during times of war to protect troop transports and invasions, the increasing audacity of pirates and privateers in the Caribbean led the Spanish merchants and eventually the crown to institute a convoy system to guard the wealth being brought back to Europe from the New World. Some of the Spanish and Portuguese convoys might contain several hundred merchants, such as the Spanish bullion convoys that sailed from the 1520s until 1790.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_COVERT_ACTION"> 
+		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET"> 
 			<Text>
-				Covert Action
+				Captive Markets
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_COVERT_ACTION_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Covert Action[ENDCOLOR][NEWLINE]Chance of rigging election in City-States and influence change from doing so doubled. Gain 1 additional Spy.
+				[COLOR_POSITIVE_TEXT]Captive Markets[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] and +1 [ICON_PRODUCTION] from Mints, Breweries, Grocers, Censer Makers, Textile Mills, Circuses, Stone Works, and Lighthouses.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_COVERT_ACTION_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET_TEXT"> 
 			<Text>
 				According to the U.S. Department of Defense, a covert action is "an operation that is so planned and executed as to conceal the identity of or permit plausible denial by the sponsor." It is intended to create a political, military, economic or diplomatic effect without repercussions, either from the target or the nation's own citizenry. Covert actions can take many forms, from assassinations to espionage to military operations, but all are marked by secrecy.
 			</Text>
@@ -112879,7 +112879,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]Free Trade Route slot. 50% longer Golden Ages. +5% [ICON_FOOD] Food for each external and +5% [ICON_PRODUCTION] Production for each internal trade route departing that city.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]50% longer Golden Ages [ICON_GOLDEN_AGE]. +5% [ICON_FOOD] Food for each external and +5% [ICON_PRODUCTION] Production for each internal trade route departing that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -113302,19 +113302,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				Maritime Infrastructure is the term used to describe the collective installations and services that facilitate seaborne mercantile activity. These include the docks, wharves, warehouses and such as well as the stevedores, shipwrights, harbor pilots, and others that handle the docking and loading/unloading of cargo. It has been estimated that throughout history one in every six jobs has been related directly or indirectly to maritime commerce. For those nations seeking wealth and expansion via the oceans, a sound maritime infrastructure is vital. At the height of the British Empire it is estimated that the crown spent almost a third of its revenue in expanding and improving the ports around the globe that serviced the empire's vast merchant fleet.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MEDIA_CULTURE"> 
+		<Replace Tag="TXT_KEY_POLICY_PAPERCLIP"> 
 			<Text>
-				Media Culture
+				Operation Paperclip
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MEDIA_CULTURE_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_PAPERCLIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Media Culture[ENDCOLOR][NEWLINE] +34% [ICON_TOURISM] Tourism generated by cities with a Broadcast Tower.
+				[COLOR_POSITIVE_TEXT]Operation Paperclip[ENDCOLOR][NEWLINE]Provides a free Great Merchant and Great Scientist.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MEDIA_CULTURE_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_PAPERCLIP_TEXT"> 
 			<Text>
-				Media Culture refers to the current Western capitalistic society that emerged in the late 20th Century marked by heightened consumerism fostered by the mass media. Media culture, with its emphasis on advertising and public relations, has been considered by critics to be a system centered on the manipulation of the masses, notably in regard to representation and reproduction of dominant ideologies. Scholars such as Theodor Adorno and Hannah Arendt have written extensively on the impact of media culture on both democracy and capitalism.
+				Operation Paperclip was a secret United States intelligence program in which more than 1,600 German scientists, engineers, and technicians were taken from former Nazi Germany to the US for government employment after the end of World War II in Europe, between 1945 and 1959; several were confirmed to be former members of the Nazi Party, including the SS or the SA.[NEWLINE] Wikipedia, 2025, "Operation Paperclip"
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM"> 
@@ -114070,7 +114070,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] 1 [ICON_HAPPINESS_1] Happiness from Amphitheaters, Opera Houses, and Museums.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +1 [ICON_HAPPINESS_1] Happiness from Monuments, Amphitheaters, Opera Houses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
@@ -114180,7 +114180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]Allows the production of Uranium Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +10% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
@@ -114245,7 +114245,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_CULTURE] Culture and +3 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
@@ -114270,7 +114270,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Markets, Banks, Stock Exchanges, Windmills, Workshops and Factories. 
+				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_TEXT"> 
@@ -143667,7 +143667,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				The ICBM deals 100 damage to each unit in a 2 tile radius.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_ICBM_NUKE_TEXT">
 			<Text>
 				An intercontinental ballistic missile (ICBM) is a ballistic missile with a range greater than 5,500 kilometres (3,400 mi),[1] primarily designed for nuclear weapons delivery (delivering one or more thermonuclear warheads). Conventional, chemical, and biological weapons can also be delivered with varying effectiveness, but have never been deployed on ICBMs. Most modern designs support multiple independently targetable reentry vehicle (MIRVs), allowing a single missile to carry several warheads, each of which can strike a different target. The United States, Russia, China, France, India, the United Kingdom, Israel, and North Korea are the only countries known to have operational ICBMs. Incidentally, Pakistan is the only nuclear-armed state that does not possess ICBMs.
 
