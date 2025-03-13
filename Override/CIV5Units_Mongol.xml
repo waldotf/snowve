@@ -8359,10 +8359,10 @@
 			<Text>A Great Person of your Choice!</Text>
 		</Replace>
 		<!-- Israel Text -->
-		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE_HELP">
-			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production.</Text>
+		<Replace Tag="TEXT_KEY_ISRAEL_STABLE_HELP">
+			<Text>Replaces the Stable. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production. It improves the normal resources and also provides +1 [ICON_PEACE] Faith to pasture resources. It also is available at Philosophy and does not require an improved pasture.</Text>
 		</Replace>
-		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE">
+		<Replace Tag="TEXT_KEY_ISRAEL_STABLE">
 			<Text>Yeshiva</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_01">
@@ -13421,7 +13421,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+1 [ICON_GOLD] Gold from each city following this religion. +4 [ICON_CULTURE] Culture and +2 [ICON_GOLD] from the Palace. 
+				+1 [ICON_GOLD] Gold from each city following this religion. +6 [ICON_CULTURE] Culture and +4 [ICON_GOLD] from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -16081,7 +16081,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_TEMPLE_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The production cost of the Grand Temple is the same regardless of the number of cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_TEMPLE_STRATEGY"> 
@@ -142897,7 +142897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_WORLD_CHURCH"/>
 		<Row Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
-			<Text>+1 [ICON_CULTURE] Culture for every 5 followers of this religion.</Text>
+			<Text>+1 [ICON_CULTURE] Culture for every 7 followers of this religion.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
