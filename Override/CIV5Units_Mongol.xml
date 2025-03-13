@@ -8360,7 +8360,7 @@
 		</Replace>
 		<!-- Israel Text -->
 		<Replace Tag="TEXT_KEY_ISRAEL_STABLE_HELP">
-			<Text>Replaces the Stable. Provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_PEACE] Faith and [ICON_CULTURE] Culture. It also is available at Philosophy and does not require an improved pasture.</Text>
+			<Text>Replaces the Stable. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production. It improves the normal resources and also provides +1 [ICON_PEACE] Faith to pasture resources. It also is available at Philosophy and does not require an improved pasture.</Text>
 		</Replace>
 		<Replace Tag="TEXT_KEY_ISRAEL_STABLE">
 			<Text>Yeshiva</Text>
