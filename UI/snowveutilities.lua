@@ -99,7 +99,7 @@ function countNationalWondersInCity(city)
 	-- end
 	for building in GameInfo.Buildings() do
 		if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
-			print("Found National Wonder: " .. wonderClass)
+			print("Found National Wonder: " .. building.ID)
 			numNationalWonders = numNationalWonders + 1
 		end
 	end

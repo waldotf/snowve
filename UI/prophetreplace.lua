@@ -2514,7 +2514,7 @@ GameEvents.PlayerAdoptPolicy.Add(Patronage_OnPolicyAdopted);
 -- Author: Cirra
 -- DateCreated: 7/27/2019 1:22:18 AM
 --------------------------------------------------------------
-
+--[[
 function Honor_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
@@ -2536,7 +2536,7 @@ function Honor_OnPolicyAdopted(playerID, policyID)
 
 	end
 end
-GameEvents.PlayerAdoptPolicy.Add(Honor_OnPolicyAdopted);
+GameEvents.PlayerAdoptPolicy.Add(Honor_OnPolicyAdopted); --]]
 
 local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
 
@@ -2558,7 +2558,7 @@ function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
 	if (player:IsEverAlive() and policyId == GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) then
 		for city in player:Cities() do
 			local numNationalWonders = countNationalWondersInCity(city)
-      city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, numNationalWonders)
+      		city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, numNationalWonders)
 		end
 	end
 end
@@ -2585,15 +2585,11 @@ function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
     local policy_branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]
 
     if player:IsEverAlive() then
-        if policy_branch == GameInfoTypes["POLICY_BRANCH_TRADITION"] and player:IsPolicyBranchFinished(policy_branch.ID) then
-			if Game.GetActivePlayer() == playerID then
+        if policy_branch.ID == GameInfoTypes["POLICY_BRANCH_TRADITION"] then
+			if player:HasPolicy(GameInfoTypes["POLICY_TRADITION_FINISHER"]) then
+				print('tradition finished, adding happiness')
 				for city in player:Cities() do
-					local numNationalWonders = 0
-					for building in GameInfo.Buildings() do
-						if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
-							numNationalWonders = numNationalWonders + 1
-						end
-					end
+					local numNationalWonders = countNationalWondersInCity(city)
 					city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, numNationalWonders)
 				end
 			end

@@ -44508,21 +44508,6 @@ Fruitstrike
 		<Column name="YieldType" type="text" />
 		<Column name="Yield" type="integer" />
 	</Table>
-	<Building_GlobalYieldModifiers>
-		<Delete />
-		<Row>
-			<BuildingType>BUILDING_HONOR_FINISHER</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>10</Yield>
-		</Row>
-		<!--
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>10</Yield> 
-		</Row>
--->
-	</Building_GlobalYieldModifiers>
 
 	<Table name="Building_HurryModifiers">
 		<Column name="BuildingType" type="text" />
@@ -93858,6 +93843,7 @@ Fruitstrike
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
 			<UnmoddedHappiness>1</UnmoddedHappiness>
+			<GreatWorkCount>-1</GreatWorkCount>
 		</Row>
 		<Row>
 			<Type>BUILDING_SUPERMARKET</Type>
@@ -311555,13 +311541,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 	</Resource_YieldChanges>
-	<Building_GlobalYieldModifiers>
-		<Row>
-			<BuildingType>BUILDING_HONOR_FINISHER</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>0</Yield>
-		</Row>
-	</Building_GlobalYieldModifiers>
 
 	<Building_ResourceYieldChanges>
 		<Row>
