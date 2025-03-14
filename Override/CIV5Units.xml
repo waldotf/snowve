@@ -30619,12 +30619,12 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Followers>7</Followers>
+			<Followers>5</Followers>
 		</Row>
 	</Belief_YieldChangePerXFollowers>
 
 	<!-- Ashwin: new table for yield change for X population.-->
-	<Table name="Belief_YieldChangePerXPop">
+	<Tabl name="Belief_YieldChangePerXPop">
 		<Column name="BeliefType" type="text" />
 		<Column name="YieldType" type="integer" />
 		<Column name="Population" type="integer" default="0" />
