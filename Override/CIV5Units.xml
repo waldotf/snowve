@@ -30624,7 +30624,7 @@ Fruitstrike
 	</Belief_YieldChangePerXFollowers>
 
 	<!-- Ashwin: new table for yield change for X population.-->
-	<Tabl name="Belief_YieldChangePerXPop">
+	<Table name="Belief_YieldChangePerXPop">
 		<Column name="BeliefType" type="text" />
 		<Column name="YieldType" type="integer" />
 		<Column name="Population" type="integer" default="0" />
@@ -93835,7 +93835,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_DESC</Description>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -120062,7 +120062,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_IRELAND</CivilizationType>
-			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType>
 			<UnitType>UNIT_IRISH_RIFLEMAN</UnitType>
 		</Row>
 		<Row>
@@ -276523,7 +276523,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_IRISH_RIFLEMAN</UnitType>
-			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType>
+			<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_IRONCLAD</UnitType>
@@ -298106,7 +298106,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -298196,7 +298196,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -301584,7 +301584,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -303518,7 +303518,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_IRISH_RIFLEMAN_HELP</Help>
-			<Combat>40</Combat>
+			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>280</Cost>
 			<FaithCost>435</FaithCost>
@@ -303529,7 +303529,7 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_RIFLEMAN</Class>
+			<Class>UNITCLASS_GREAT_WAR_INFANTRY</Class>
 			<CombatClass>UNITCOMBAT_GUN</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
@@ -303551,8 +303551,8 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_RIFLING</PrereqTech>
-			<ObsoleteTech>TECH_REPLACEABLE_PARTS</ObsoleteTech>
+			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_GREAT_WAR_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -305200,7 +305200,7 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>CL_UC_CUBA_COLOR_ATLAS</IconAtlas>
 			<UnitFlagAtlas>CL_UC_GUERRILLERO_FLAG_ATLAS</UnitFlagAtlas>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<PrereqTech>TECH_ELECTRICITY</PrereqTech>
 		</Row>
 		<!-- <Row>
 			<ID>241</ID>
