@@ -114180,7 +114180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil and Uranium Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 

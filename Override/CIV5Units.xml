@@ -93084,7 +93084,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
 			<Cost>200</Cost>
 			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
-			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
+			<PrereqTech>TECH_ECOLOGY</PrereqTech>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_URANIUM_REFINERY</BuildingClass>
 			<DisplayPosition>0</DisplayPosition>
