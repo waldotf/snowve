@@ -30619,7 +30619,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Followers>5</Followers>
+			<Followers>6</Followers>
 		</Row>
 	</Belief_YieldChangePerXFollowers>
 
