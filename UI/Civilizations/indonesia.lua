@@ -18,22 +18,20 @@ local foodFromNW = 3
 
 function indonesiaLuxurySpawn(playerID, cityID, buildingID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv then 
+    if player:GetCivilizationType() == iCiv then
+        local city = player:GetCityByID(cityID)
         if buildingID == nationalEpicID then
-            local city = player:GetCityByID(cityID)
-            city:SetNumRealBuilding(clovesBuilding, 1)
-            local iNumToSet = city:GetNumBuilding(foodBuilding) + foodfromNW
+            city:SetNumRealBuilding(nutmegBuilding, 1)
+            local iNumToSet = city:GetNumBuilding(foodBuilding) + foodFromNW
             city:SetNumRealBuilding(foodBuilding, iNumToSet)
         elseif buildingID == nationalCollegeID then
-            local city = player:GetCityByID(cityID)
-            city:SetNumRealBuilding(nutmegBuilding, 1)
-            local iNumToSet = city:GetNumBuilding(foodBuilding) + foodfromNW
-            city:SetNumRealBuilding(foodBuilding, iNumToSet)
-        elseif buildingID == eastIndiaID then
-            local city = player:GetCityByID(cityID)
             city:SetNumRealBuilding(pepperBuilding, 1)
-            local iNumToSet = city:GetNumBuilding(foodBuilding) + foodfromNW
+            local iNumToSet = city:GetNumBuilding(foodBuilding) + foodFromNW
             city:SetNumRealBuilding(foodBuilding, iNumToSet)
+        elseif player:GetCapitalCity() == city then
+            if buildingID == GameInfoTypes["BUILDING_MONUMENT"] then
+                city:SetNumRealBuilding(clovesBuilding, 1)
+            end
         end
     end
 end
