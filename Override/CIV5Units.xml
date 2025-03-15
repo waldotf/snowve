@@ -28871,13 +28871,13 @@ Fruitstrike
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GODDESS_HUNT</BeliefType>
@@ -30619,7 +30619,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Followers>5</Followers>
+			<Followers>6</Followers>
 		</Row>
 	</Belief_YieldChangePerXFollowers>
 
@@ -40591,10 +40591,6 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_FLAV</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
 		</Row>
@@ -41860,38 +41856,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	--> 
-
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_SRI_PADA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_MT_SINAI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
 
 		<!-- garden yields for nw -->
 
@@ -44286,7 +44250,7 @@ Fruitstrike
 			<Flavor>5</Flavor>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>40</Flavor>
 		</Row>
@@ -44544,21 +44508,6 @@ Fruitstrike
 		<Column name="YieldType" type="text" />
 		<Column name="Yield" type="integer" />
 	</Table>
-	<Building_GlobalYieldModifiers>
-		<Delete />
-		<Row>
-			<BuildingType>BUILDING_HONOR_FINISHER</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>10</Yield>
-		</Row>
-		<!--
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>10</Yield> 
-		</Row>
--->
-	</Building_GlobalYieldModifiers>
 
 	<Table name="Building_HurryModifiers">
 		<Column name="BuildingType" type="text" />
@@ -48470,17 +48419,12 @@ Fruitstrike
 		</Row>
 		<!-- Israel Temple -->
 		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -49912,6 +49856,11 @@ Fruitstrike
 			<BuildingType>BUILDING_STUPA</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STUPA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAN</BuildingType>
@@ -66986,13 +66935,13 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>125</Cost>
+			<Cost>275</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>true</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -74911,7 +74860,7 @@ Fruitstrike
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -78723,7 +78672,7 @@ Fruitstrike
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -83097,9 +83046,9 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>260</ID>
-			<Type>BUILDING_ISRAEL_TEMPLE</Type>
-			<Help>TEXT_KEY_ISRAEL_TEMPLE_HELP</Help>
-			<Description>TEXT_KEY_ISRAEL_TEMPLE</Description>
+			<Type>BUILDING_ISRAEL_STABLE</Type>
+			<Help>TEXT_KEY_ISRAEL_STABLE_HELP</Help>
+			<Description>TEXT_KEY_ISRAEL_STABLE</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_TEMPLE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TEMPLE_STRATEGY</Strategy>
 			<GoldMaintenance>1</GoldMaintenance>
@@ -83210,7 +83159,7 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
@@ -93139,6 +93088,7 @@ Fruitstrike
 			<Help>TXT_KEY_BUILDING_URANIUM_REFINERY</Help>
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
 			<Cost>200</Cost>
+			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
 			<PrereqTech>TECH_ECOLOGY</PrereqTech>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_URANIUM_REFINERY</BuildingClass>
@@ -93890,7 +93840,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_DESC</Description>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -93898,6 +93848,7 @@ Fruitstrike
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
 			<UnmoddedHappiness>1</UnmoddedHappiness>
+			<GreatWorkCount>-1</GreatWorkCount>
 		</Row>
 		<Row>
 			<Type>BUILDING_SUPERMARKET</Type>
@@ -97671,8 +97622,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<BuildingType>BUILDING_ISRAEL_TEMPLE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_ROMANIA</CivilizationType>
@@ -120116,7 +120067,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_IRELAND</CivilizationType>
-			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType>
 			<UnitType>UNIT_IRISH_RIFLEMAN</UnitType>
 		</Row>
 		<Row>
@@ -276577,7 +276528,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_IRISH_RIFLEMAN</UnitType>
-			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType>
+			<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_IRONCLAD</UnitType>
@@ -298160,7 +298111,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -298250,7 +298201,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -301638,7 +301589,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
-			<ObsoleteTech>TECH_ELECTRONICS</ObsoleteTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -303572,7 +303523,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_IRISH_RIFLEMAN_HELP</Help>
-			<Combat>40</Combat>
+			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>280</Cost>
 			<FaithCost>435</FaithCost>
@@ -303583,7 +303534,7 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_RIFLEMAN</Class>
+			<Class>UNITCLASS_GREAT_WAR_INFANTRY</Class>
 			<CombatClass>UNITCOMBAT_GUN</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
@@ -303605,8 +303556,8 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_RIFLING</PrereqTech>
-			<ObsoleteTech>TECH_REPLACEABLE_PARTS</ObsoleteTech>
+			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<ObsoleteTech>TECH_RADAR</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_GREAT_WAR_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>30</AdvancedStartCost>
@@ -305254,7 +305205,7 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>CL_UC_CUBA_COLOR_ATLAS</IconAtlas>
 			<UnitFlagAtlas>CL_UC_GUERRILLERO_FLAG_ATLAS</UnitFlagAtlas>
-			<PrereqTech>TECH_REPLACEABLE_PARTS</PrereqTech>
+			<PrereqTech>TECH_ELECTRICITY</PrereqTech>
 		</Row>
 		<!-- <Row>
 			<ID>241</ID>
@@ -310825,6 +310776,48 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ISRAEL_STABLE</BuildingType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_GER</BuildingType>
 			<ResourceType>RESOURCE_SHEEP</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -311553,13 +311546,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 	</Resource_YieldChanges>
-	<Building_GlobalYieldModifiers>
-		<Row>
-			<BuildingType>BUILDING_HONOR_FINISHER</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>0</Yield>
-		</Row>
-	</Building_GlobalYieldModifiers>
 
 	<Building_ResourceYieldChanges>
 		<Row>

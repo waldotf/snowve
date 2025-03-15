@@ -28604,7 +28604,7 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
 
-		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODFROMKDS"), iGameTurn, GetKingsdayCount());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMCITIESREL"), iGameTurn, calculateNumCitiesFollowingReligion());
 

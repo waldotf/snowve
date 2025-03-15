@@ -107,8 +107,6 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
     <File md5="576BFE976643C50B24AC99F1B26AD055" import="0">ideologies/autocracy/T1_Fascism.xml</File>
     <File md5="07BE4E884B36896F27F8E74314AC1077" import="0">ideologies/autocracy/T1_Mobilization.xml</File>
     <File md5="50F21C0126E829C9449BDFE46D0F0540" import="0">ideologies/autocracy/T3_CultOfPersonality.xml</File>
-    <File md5="6577C7893AF992EAB91B875F5A873FF6" import="0">ideologies/freedom/T1_CovertAction.lua</File>
-    <File md5="F52AC7F004EB71630139ADC7A280F6FD" import="0">ideologies/freedom/T1_CovertAction.xml</File>
     <File md5="A3B32321471F12E7E49C2FBA7BE712DA" import="0">ideologies/freedom/T1_CreativeExpression.xml</File>
     <File md5="0107A8CC8AD237FC0AE57E283E52D0CF" import="0">ideologies/freedom/T1_EconomicUnion.lua</File>
     <File md5="3FF3E152BF8CF633067EF0B343E2B0F0" import="0">ideologies/freedom/T1_EconomicUnion.sql</File>
@@ -452,7 +450,6 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
       <UpdateDatabase>ideologies/autocracy/T1_Fascism.xml</UpdateDatabase>
       <UpdateDatabase>ideologies/autocracy/T1_Mobilization.xml</UpdateDatabase>
       <UpdateDatabase>ideologies/autocracy/T3_CultOfPersonality.xml</UpdateDatabase>
-      <UpdateDatabase>ideologies/freedom/T1_CovertAction.xml</UpdateDatabase>
       <UpdateDatabase>ideologies/freedom/T1_CreativeExpression.xml</UpdateDatabase>
       <UpdateDatabase>ideologies/freedom/T1_EconomicUnion.sql</UpdateDatabase>
       <UpdateDatabase>ideologies/freedom/T1_EconomicUnion.xml</UpdateDatabase>
@@ -735,10 +732,6 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
     <EntryPoint type="InGameUIAddin" file="ideologies/freedom/T1_EconomicUnion.xml">
       <Name>T1_EconomicUnion</Name>
       <Description>T1_EconomicUnion</Description>
-    </EntryPoint>
-    <EntryPoint type="InGameUIAddin" file="ideologies/freedom/T1_CovertAction.xml">
-      <Name>T1_CovertAction</Name>
-      <Description>T1_CovertAction</Description>
     </EntryPoint>
   </EntryPoints>
 </Mod>

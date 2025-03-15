@@ -2435,7 +2435,7 @@
 			<Text>Guerrillero</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_GUERRILLERO">
-			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it is slightly weaker, but is significantly cheaper and receives +1 [ICON_MOVES] Movement.</Text>
+			<Text>Unique unit for Cuba. Different from the standard Great War Infantry that this Unit replaces, it is slightly weaker, but is available earlier, is significantly cheaper and receives +1 [ICON_MOVES] Movement.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GUERRILLERO_STRATEGY">
 			<Text>This unit comes the moment you pick your first Tenet in an ideology, which can be much earlier than the Unit that it replaces. It may be weaker, but if unlocked early enough, might just make up for it. Use this unit as a deterrend for Industrial Era or earlier attacks, or as a powerfull attack, with combat strength towering above any other unit before the Modern Era.</Text>
@@ -5440,7 +5440,7 @@
 			<Text>Fenian</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_IRISH_RIFLEMAN_HELP">
-			<Text>Unique Unit for the Irish. This unit is cheaper and is much stronger than the Rifleman that it replaces.</Text>
+			<Text>Unique Unit for the Irish. This unit is much cheaper than the Great War Infantry it replaces.</Text>
 		</Row>
 		<!-- City names -->
 		<Row Tag="TXT_KEY_CITY_NAME_CIVILIZATION_US_IRELAND_1">
@@ -8359,10 +8359,10 @@
 			<Text>A Great Person of your Choice!</Text>
 		</Replace>
 		<!-- Israel Text -->
-		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE_HELP">
-			<Text>Replaces the Temple. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production.</Text>
+		<Replace Tag="TEXT_KEY_ISRAEL_STABLE_HELP">
+			<Text>Replaces the Stable. Provides +1 [ICON_FOOD] Food and [ICON_PRODUCTION] Production. It improves the normal resources and also provides +1 [ICON_PEACE] Faith to pasture resources. It also is available at Philosophy and does not require an improved pasture.</Text>
 		</Replace>
-		<Replace Tag="TEXT_KEY_ISRAEL_TEMPLE">
+		<Replace Tag="TEXT_KEY_ISRAEL_STABLE">
 			<Text>Yeshiva</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_01">
@@ -11886,7 +11886,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.5.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13421,7 +13421,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+1 [ICON_GOLD] Gold from each city following this religion. +4 [ICON_CULTURE] Culture and +2 [ICON_GOLD] from the Palace. 
+				+1 [ICON_GOLD] Gold from each city following this religion. +6 [ICON_CULTURE] Culture and +4 [ICON_GOLD] from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -16081,7 +16081,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_TEMPLE_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The production cost of the Grand Temple is the same regardless of the number of cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_TEMPLE_STRATEGY"> 
@@ -16581,7 +16581,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KNYAZ_HELP"> 
 			<Text>
-				Unique Ukrainian market replacement. Provides +25% [ICON_GOLD] Gold. Recieve 20 [ICON_GOLD] Gold per Knyaz Court whenever a Great Person is consumed.
+				Unique Ukrainian market replacement. Provides +25% [ICON_GOLD] Gold, and an additional +2 [ICON_CULTURE] Culture compared to a normal Market.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KREMLIN"> 
@@ -66656,7 +66656,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.5.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101331,7 +101331,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.5.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -114180,7 +114180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil and Uranium Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
@@ -135144,7 +135144,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE"> 
 			<Text>
-				The National Epic, National College, and East India Company provide 2 [ICON_CLOVES] Cloves, 2 [ICON_NUTMEG] Nutmeg, and 2 [ICON_PEPPER] Pepper respectively. Get +3 [ICON_FOOD] Food from each of these buildings. Gunpowder and Melee units receive the Mystic Blade promotion.
+				The capital Monument, the National Epic, and the National College provide 2 [ICON_CLOVES] Cloves, 2 [ICON_NUTMEG] Nutmeg, and 2 [ICON_PEPPER] Pepper respectively. Get +3 [ICON_FOOD] Food from the latter two buildings. Gunpowder and Melee units receive the Mystic Blade promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE_SHORT"> 
@@ -142897,7 +142897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_WORLD_CHURCH"/>
 		<Row Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
-			<Text>+1 [ICON_CULTURE] Culture for every 5 followers of this religion.</Text>
+			<Text>+1 [ICON_CULTURE] Culture for every 6 followers of this religion.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
@@ -143341,7 +143341,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE], +2 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
 			<Text>Stupas</Text>
