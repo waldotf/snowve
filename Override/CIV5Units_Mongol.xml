@@ -5434,7 +5434,7 @@
 			<Text>Irish Pub</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_IRISH_PUB_HELP">
-			<Text>Unique Irish Zoo replacement. Does not require any maintenance and provides +3 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from [ICON_RES_TEA] Tea, [ICON_RES_WINE] Wine, [ICON_RES_COFFEE] Coffee and [ICON_RES_TOBACCO] Tobacco</Text>
+			<Text>Unique Irish Zoo replacement. Does not require any maintenance and provides +3 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from [ICON_RES_TEA] Tea, [ICON_RES_WINE] Wine, [ICON_RES_COFFEE] Coffee, [ICON_RES_SUGAR] Sugar and [ICON_RES_TOBACCO] Tobacco</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_IRISH_RIFLEMAN">
 			<Text>Fenian</Text>
