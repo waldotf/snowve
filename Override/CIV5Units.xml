@@ -120028,7 +120028,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
-			<UnitClassType>UNITCLASS_WW1_TANK</UnitClassType>
+			<UnitClassType>UNITCLASS_WWI_TANK</UnitClassType>
 			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
 		</Row>
 		<Row>
