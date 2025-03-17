@@ -17091,7 +17091,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]+25% [ICON_GREAT_PEOPLE] Great People generation in this City.[NEWLINE][NEWLINE]Must have built a Monument in all Cities. The cost goes up the more cities there are in the empire. Units trained in this city get the Morale promotion. Upon completion, each Horse, Cow, and Sheep in the empire receives +1 [ICON_FOOD] Food.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]+25% [ICON_GREAT_PEOPLE] Great People generation in this City.[NEWLINE][NEWLINE]Must have built a Monument in all Cities. Units trained in this city get the Morale promotion. Upon completion, each Horse, Cow, and Sheep in the empire receives +1 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAR_MEMORIAL_PEDIA"> 
