@@ -41698,37 +41698,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_SRI_PADA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_MT_SINAI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_RUNE</BuildingType>
 			<FeatureType>FEATURE_FUJI</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
@@ -48448,8 +48417,8 @@ Fruitstrike
 		<!-- Finland Sauna Yield -->
 		<Row>
 			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PALACE</BuildingType>
@@ -97623,7 +97592,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_FINNS</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
 		</Row>
 		<Row>

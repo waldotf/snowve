@@ -9111,7 +9111,7 @@
 			<Text>Sauna produces 2 [ICON_CULTURE] Culture for every Lake tile around the city, speeding the civilization's acquisition of a [ICON_RELIGION_PANTHEON] Pantheon, and it has a slot for a Great Work of Writing. When worked, the [ICON_PEACE] Faith from Lakes and Marshes counts for spawning a Rune Singer. Melee, gun, mounted and archer units built in a city with Sauna gain a small healing bonus.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FINNISH_SAUNA_HELP">
-			<Text>Finnish unique building replacing the Shrine. The Sauna gives 2 [ICON_CULTURE] Culture for every Lake tile worked by the city. Land units built in a city with Sauna heal +10 HP per turn within own borders. Costs no [ICON_GOLD] Maintenance.</Text>
+			<Text>Finnish unique building replacing the Monument. The Sauna gives 2 [ICON_CULTURE] Culture for every Lake tile worked by the city. Land units built in a city with Sauna heal +10 HP per turn within own borders. Costs no [ICON_GOLD] Maintenance.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_FINNISH_FOREST_PATROL">
 			<Text>Sissi</Text>
