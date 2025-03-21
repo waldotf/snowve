@@ -15339,7 +15339,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
 			<Text>
-				Buildings, Natural Wonders, National Wonders and Wonders lose their default values for [ICON_PEACE] Faith and gain that value as [ICON_GOLD] Gold. +2 [ICON_GOLD] Gold from the Palace.
+				Buildings, Natural Wonders, National Wonders and Wonders lose their default values for [ICON_PEACE] Faith and gain that 1.5 times that value as [ICON_GOLD] Gold. +2 [ICON_GOLD] Gold from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE_SHORT"> 
@@ -15901,12 +15901,72 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_REVOLUTION"> 
 			<Text>
-				Revolution
+				Pathway Revolution
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_FOOD"> 
+			<Text>
+				Pathway Food
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_FAITH"> 
+			<Text>
+				Pathway Faith
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_GOLD"> 
+			<Text>
+				Pathway Gold
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_SCIENCE"> 
+			<Text>
+				Pathway Science
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_WRITING"> 
+			<Text>
+				Pathway Writing
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_PRODUCTION"> 
+			<Text>
+				Pathway Production
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_REVOLUTION_HELP"> 
 			<Text>
-				Removes 1 [ICON_CITIZEN] Population from the city where it is built.
+				Mutually exclusive with other Pathways. Removes 1 [ICON_CITIZEN] Population from the city where it is built.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_GOLD_HELP"> 
+			<Text>
+				Mutually exclusive with other Pathways.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_FOOD_HELP"> 
+			<Text>
+				Mutually exclusive with other Pathways.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_FAITH_HELP"> 
+			<Text>
+				Mutually exclusive with other Pathways.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_SCIENCE_HELP"> 
+			<Text>
+				Mutually exclusive with other Pathways.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_WRITING_HELP"> 
+			<Text>
+				Mutually exclusive with other Pathways.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PATHWAY_PRODUCTION_HELP"> 
+			<Text>
+				Mutually exclusive with other Pathways.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BANK"> 
@@ -114161,7 +114221,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Courthouses[ENDCOLOR] and they provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold. [COLOR_POSITIVE_TEXT]Citadels[ENDCOLOR] provide +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Courthouses[ENDCOLOR] and they provide +1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_RESEARCH] Science, +3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold. [COLOR_POSITIVE_TEXT]Citadels[ENDCOLOR] provide +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture and +2 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -118091,7 +118151,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_1_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
+				+25% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_2"> 
@@ -118101,7 +118161,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_2_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
+				+25% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_3"> 
@@ -118111,7 +118171,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_3_HELP"> 
 			<Text>
-				+25% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
+				+20% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUFFALO_CHEST"> 
