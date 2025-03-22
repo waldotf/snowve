@@ -16,7 +16,6 @@ end
 -- Function to add a building if the city has a garrison and the player is Greece
 function CheckAddBuildingIfGarrisoned(playerID, cityId)
     local player = Players[playerID]
-    print("CheckAddBuildingIfGarrisoned")
     -- Check if the player is Greece
     if CheckRequirementsForGarrision(playerID) then
       local city = player:GetCityByID(cityId)
@@ -44,7 +43,6 @@ function OnCityFound(playerID, iX, iY)
   if CheckRequirementsForGarrision(playerID) then
     local pPlot = Map.GetPlot(iX, iY)
     local pCity = pPlot:GetPlotCity()
-    print('checking greece city')
     CheckAddBuildingIfGarrisoned(playerID, pCity:GetID())
   end
 end
