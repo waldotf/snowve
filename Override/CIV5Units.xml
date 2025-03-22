@@ -36082,6 +36082,12 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
+			<Type>BELIEF_SHINSEN</Type>
+			<Description>TXT_KEY_BUILDING_SHINSEN_HELP</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SHINSEN_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
 			<Type>BELIEF_MAN</Type>
 			<Description>TXT_KEY_BELIEF_MAN</Description>
 			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
@@ -39854,6 +39860,11 @@ Fruitstrike
 			<Type>BUILDINGCLASS_PAGODA</Type>
 			<DefaultBuilding>BUILDING_PAGODA</DefaultBuilding>
 			<Description>BUILDING_PAGODA</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_SHINSEN</Type>
+			<DefaultBuilding>BUILDING_SHINSEN</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
 		</Row>
 		<Row>
 			<Type>BUILDINGCLASS_MAN</Type>
@@ -49840,6 +49851,21 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STUPA</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHINSEN</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHINSEN</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHINSEN</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -93418,6 +93444,25 @@ Fruitstrike
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>32</PortraitIndex>
 			<FaithBuilding>true</FaithBuilding>
+		</Row>
+		<Row>
+			<Type>BUILDING_SHINSEN</Type>
+			<BuildingClass>BUILDINGCLASS_SHINSEN</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>200</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Happiness>1</Happiness>
+			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_SHINSEN_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>32</PortraitIndex>
+			<FaithBuilding>true</FaithBuilding>
+			<LocalPopulationChange>1</LocalPopulationChange>
 		</Row>
 		<Row>
 			<Type>BUILDING_SIAM_TRAIT</Type>
@@ -308173,6 +308218,10 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_PAGODA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SHINSEN</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SHINSEN</BuildingClassType>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_MAN</BeliefType>

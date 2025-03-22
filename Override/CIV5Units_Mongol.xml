@@ -17294,6 +17294,21 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Can only be built in cities following a religion with the Pagodas belief. Construct this building by purchasing it with [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SHINSEN"> 
+			<Text>
+				Shinsen
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_HELP"> 
+			<Text>
+				+2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population in the City when purchased.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
+			<Text>
+				Can only be built in cities following a religion with the Pagodas belief. Construct this building by purchasing it with [ICON_PEACE] Faith.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PALACE"> 
 			<Text>
 				Palace
@@ -143357,6 +143372,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_KIVA">
 			<Text>Kiva</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SHINSEN_SHORT">
+			<Text>Shinsen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOF">
 			<Text>Use 80 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
