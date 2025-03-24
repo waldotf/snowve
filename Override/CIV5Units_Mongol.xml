@@ -984,7 +984,7 @@
 		<Text>Gerilya</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_PHILIPINO_MARINE_HELP">
-		<Text>Unique Unit for the Philippines. Unlike the Marine that it replaces, it is available much Earlier, has +1 [ICON_MOVES] Movement and +3 [ICON_MOVES] Movement when Embarked. Also starts with the Volley Promotion. However, it pays for these advantages by being much weaker.</Text>
+		<Text>Unique Unit for the Philippines. Unlike the Marine that it replaces, it is available much earlier, has +1 [ICON_MOVES] Movement and +3 [ICON_MOVES] Movement when Embarked. Also starts with the Volley Promotion. However, it pays for these advantages by being much weaker.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_NATIONALCHURCH">
 		<Text>National Church</Text>
@@ -17306,7 +17306,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
 			<Text>
-				Can only be built in cities following a religion with the Pagodas belief. Construct this building by purchasing it with [ICON_PEACE] Faith.
+				Can only be built in cities following a religion with the Shinsen belief. Construct this building by purchasing it with [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PALACE"> 
