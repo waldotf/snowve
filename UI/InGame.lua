@@ -1283,8 +1283,6 @@ ContextPtr:LoadNewContext("yaink")
 ContextPtr:LoadNewContext("france")--]]
 ContextPtr:LoadNewContext("mountain")
 ContextPtr:LoadNewContext("RevealOptions")
-ContextPtr:LoadNewContext("egypt")
-ContextPtr:LoadNewContext("indonesia")
-ContextPtr:LoadNewContext("lithuania")
-ContextPtr:LoadNewContext("new_zealand")
+
+ContextPtr:LoadNewContext("civilizations")
 ContextPtr:LoadNewContext("nukes")

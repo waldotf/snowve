@@ -984,7 +984,7 @@
 		<Text>Gerilya</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_PHILIPINO_MARINE_HELP">
-		<Text>Unique Unit for the Philippines. Unlike the Marine that it replaces, it is available much Earlier, has +1 [ICON_MOVES] Movement and +3 [ICON_MOVES] Movement when Embarked. Also starts with the Volley Promotion. However, it pays for these advantages by being much weaker.</Text>
+		<Text>Unique Unit for the Philippines. Unlike the Marine that it replaces, it is available much earlier, has +1 [ICON_MOVES] Movement and +3 [ICON_MOVES] Movement when Embarked. Also starts with the Volley Promotion. However, it pays for these advantages by being much weaker.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_NATIONALCHURCH">
 		<Text>National Church</Text>
@@ -9111,7 +9111,7 @@
 			<Text>Sauna produces 2 [ICON_CULTURE] Culture for every Lake tile around the city, speeding the civilization's acquisition of a [ICON_RELIGION_PANTHEON] Pantheon, and it has a slot for a Great Work of Writing. When worked, the [ICON_PEACE] Faith from Lakes and Marshes counts for spawning a Rune Singer. Melee, gun, mounted and archer units built in a city with Sauna gain a small healing bonus.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FINNISH_SAUNA_HELP">
-			<Text>Finnish unique building replacing the Shrine. The Sauna gives 2 [ICON_CULTURE] Culture for every Lake tile worked by the city. Land units built in a city with Sauna heal +10 HP per turn within own borders. Costs no [ICON_GOLD] Maintenance.</Text>
+			<Text>Finnish unique building replacing the Monument. The Sauna gives 2 [ICON_CULTURE] Culture for every Lake tile worked by the city. Land units built in a city with Sauna heal +10 HP per turn within own borders. Costs no [ICON_GOLD] Maintenance.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_FINNISH_FOREST_PATROL">
 			<Text>Sissi</Text>
@@ -13421,7 +13421,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+1 [ICON_GOLD] Gold from each city following this religion. +6 [ICON_CULTURE] Culture and +4 [ICON_GOLD] from the Palace. 
+				+1 [ICON_GOLD] Gold from each city following this religion. +6 [ICON_CULTURE] Culture from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -17292,6 +17292,21 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_PAGODA_STRATEGY"> 
 			<Text>
 				Can only be built in cities following a religion with the Pagodas belief. Construct this building by purchasing it with [ICON_PEACE] Faith.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SHINSEN"> 
+			<Text>
+				Shinsen
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_HELP"> 
+			<Text>
+				+2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population in the City when purchased.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
+			<Text>
+				Can only be built in cities following a religion with the Shinsen belief. Construct this building by purchasing it with [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PALACE"> 
@@ -134444,7 +134459,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP"> 
 			<Text>
-				City-State [ICON_INFLUENCE] Influence degrades at half and recovers at twice the normal rate.
+				Garrisioned units provide +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold once Bronze Working is researched.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT"> 
@@ -137743,7 +137758,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
 			<Text>
-				Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, and doesn't share the Tank's bonus against land units, but is less costly to produce and enjoys 100% bonus vs. Armor units. Have fun building AT guns!
+				Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, but is less costly to produce and enjoys 25% bonus vs. Armor units. Have fun building AT guns!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VANDAL_AXEMAN"> 
@@ -142676,13 +142691,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +1 [ICON_RESEARCH] Science from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_RESEARCH] Science from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -143357,6 +143372,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_KIVA">
 			<Text>Kiva</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SHINSEN_SHORT">
+			<Text>Shinsen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOF">
 			<Text>Use 80 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
