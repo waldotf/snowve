@@ -281518,7 +281518,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ULAN</UnitType>
-			<PromotionType>PROMOTION_ANTI_TANK_WEAK</PromotionType>
+			<PromotionType>PROMOTION_ANTI_TANK_WEAKEST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ULAN</UnitType>
+			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CRUSADER</UnitType>
