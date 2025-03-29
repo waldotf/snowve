@@ -17301,7 +17301,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_HELP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population in the City when purchased.
+				+2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS] Happiness in the City when purchased.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
