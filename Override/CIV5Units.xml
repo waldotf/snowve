@@ -82638,10 +82638,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_MONUMENT</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_SHRINE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<TrainedFreePromotion>PROMOTION_SAUNA</TrainedFreePromotion>
 			<GreatWorkCount>0</GreatWorkCount>
