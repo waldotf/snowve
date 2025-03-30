@@ -28874,12 +28874,6 @@ Fruitstrike
 			<YieldChange>6</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_GODDESS_HUNT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
@@ -30619,7 +30613,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Followers>6</Followers>
+			<Followers>5</Followers>
 		</Row>
 	</Belief_YieldChangePerXFollowers>
 
@@ -36082,6 +36076,12 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
+			<Type>BELIEF_SHINSEN</Type>
+			<Description>TXT_KEY_BUILDING_SHINSEN_HELP</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SHINSEN_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
 			<Type>BELIEF_MAN</Type>
 			<Description>TXT_KEY_BELIEF_MAN</Description>
 			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
@@ -39856,6 +39856,11 @@ Fruitstrike
 			<Description>BUILDING_PAGODA</Description>
 		</Row>
 		<Row>
+			<Type>BUILDINGCLASS_SHINSEN</Type>
+			<DefaultBuilding>BUILDING_SHINSEN</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
+		</Row>
+		<Row>
 			<Type>BUILDINGCLASS_MAN</Type>
 			<DefaultBuilding>BUILDING_MAN</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_MAN</Description>
@@ -40032,6 +40037,16 @@ Fruitstrike
 		<Row>
 			<Type>BUILDINGCLASS_DUMMY_FOOD</Type>
 			<DefaultBuilding>BUILDING_DUMMY_FOOD</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_GREECE_GARRISION_BONUS</Type>
+			<DefaultBuilding>BUILDING_GREECE_GARRISON_BONUS</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
@@ -41693,37 +41708,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STAVE</BuildingType>
-			<FeatureType>FEATURE_ULURU</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_FUJI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_SRI_PADA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_MT_SINAI</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<FeatureType>FEATURE_MT_KAILASH</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
 			<FeatureType>FEATURE_ULURU</FeatureType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
@@ -44855,6 +44839,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<NumBuildingNeeded>-1</NumBuildingNeeded>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BAGHDAD_HOUSE_OF_WISDOM</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<NumBuildingNeeded>-1</NumBuildingNeeded>
 		</Row>
@@ -48443,8 +48432,8 @@ Fruitstrike
 		<!-- Finland Sauna Yield -->
 		<Row>
 			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PALACE</BuildingType>
@@ -49684,6 +49673,21 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_GREECE_GARRISON_BONUS</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GREECE_GARRISON_BONUS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GREECE_GARRISON_BONUS</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_OMAN_TRAIT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
@@ -49866,6 +49870,21 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STUPA</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHINSEN</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHINSEN</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHINSEN</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -82619,10 +82638,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_MONUMENT</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_SHRINE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<TrainedFreePromotion>PROMOTION_SAUNA</TrainedFreePromotion>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -93446,6 +93465,25 @@ Fruitstrike
 			<FaithBuilding>true</FaithBuilding>
 		</Row>
 		<Row>
+			<Type>BUILDING_SHINSEN</Type>
+			<BuildingClass>BUILDINGCLASS_SHINSEN</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>200</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Happiness>1</Happiness>
+			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_SHINSEN_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>32</PortraitIndex>
+			<FaithBuilding>true</FaithBuilding>
+			<LocalPopulationChange>1</LocalPopulationChange>
+		</Row>
+		<Row>
 			<Type>BUILDING_SIAM_TRAIT</Type>
 			<Description>Trait</Description>
 			<Civilopedia>Trait</Civilopedia>
@@ -94898,7 +94936,7 @@ Fruitstrike
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -95112,6 +95150,140 @@ Fruitstrike
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
 			<BuildingClass>BUILDINGCLASS_DUMMY_FOOD</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>2</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row>
+			<Type>BUILDING_GREECE_GARRISON_BONUS</Type>
+			<Description>Trait</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<Help>Trait</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_GREECE_GARRISION_BONUS</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
@@ -97618,7 +97790,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_FINNS</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<BuildingType>BUILDING_FINNISH_SAUNA</BuildingType>
 		</Row>
 		<Row>
@@ -97777,11 +97949,6 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MONGOL</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 			<BuildingType>BUILDING_GER</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_GREECE</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<BuildingType>BUILDING_SPARTA</BuildingType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_AMERICA</CivilizationType>
@@ -120028,7 +120195,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
-			<UnitClassType>UNITCLASS_WW1_TANK</UnitClassType>
+			<UnitClassType>UNITCLASS_WWI_TANK</UnitClassType>
 			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
 		</Row>
 		<Row>
@@ -279357,6 +279524,14 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_GREEK_HOPLITE</UnitType>
+			<PromotionType>PROMOTION_MEDIC</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_GREEK_HOPLITE</UnitType>
+			<PromotionType>PROMOTION_MEDIC_II</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_PERSIAN_IMMORTAL</UnitType>
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType>
 		</Row>
@@ -281343,7 +281518,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ULAN</UnitType>
-			<PromotionType>PROMOTION_ANTI_TANK_WEAK</PromotionType>
+			<PromotionType>PROMOTION_ANTI_TANK_WEAKEST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ULAN</UnitType>
+			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_CRUSADER</UnitType>
@@ -305609,7 +305788,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_BIOLOGY</PrereqTech>
+			<PrereqTech>TECH_FLIGHT</PrereqTech>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>40</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -306102,7 +306281,6 @@ Fruitstrike
 		<Delete Type="UNIT_OTTOMAN_SIPAHI" />
 		<Delete Type="UNIT_ENGLISH_SHIPOFTHELINE" />
 		<Delete Type="UNIT_MONGOLIAN_KESHIK" />
-		<Delete Type="UNIT_GREEK_HOPLITE" />
 		<Delete Type="UNIT_AMERICAN_MINUTEMAN" />
 		<Delete Type="UNIT_DANISH_LONGSHIP" />
 		<Delete Type="UNIT_ROMAN_BALLISTA" />
@@ -308201,6 +308379,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_SHINSEN</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_SHINSEN</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_MAN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MAN</BuildingClassType>
 		</Row>
@@ -310141,7 +310323,6 @@ Fruitstrike
 		<Delete UnitType="UNIT_ENGLISH_SHIPOFTHELINE" />
 		<Delete UnitType="UNIT_MONGOLIAN_KESHIK" />
 		<Delete UnitType="UNIT_AMERICAN_MINUTEMAN" />
-		<Delete UnitType="UNIT_GREEK_HOPLITE" />
 		<Delete UnitType="UNIT_DANISH_LONGSHIP" />
 		<Delete UnitType="UNIT_ROMAN_BALLISTA" />
 		<Delete UnitType="UNIT_SHOSHONE_PATHFINDER" />
