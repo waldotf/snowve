@@ -277117,10 +277117,6 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_MACHINE_GUN</UnitClassType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
-			<UnitClassType>UNITCLASS_TANK</UnitClassType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_NOBLE_SWORDSMAN</UnitType>
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
 		</Row>
@@ -277151,6 +277147,10 @@ Fruitstrike
 		<Row> 
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
+		</Row>
+		<Row>
+			<UnitType>UNIT_ISRAEL_MERKAVA</UnitType>
+			<UnitClassType>UNITCLASS_TANK</UnitClassType>
 		</Row>
 	</Unit_ClassUpgrades>
 
