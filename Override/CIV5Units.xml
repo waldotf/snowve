@@ -258057,7 +258057,7 @@ Fruitstrike
 		<Column name="NoHillsImprovementMaintenance" type="boolean" default="0" />
 		<Column name="TechBoostFromCapitalScienceBuildings" type="boolean" default="0" />
 		<Column name="StaysAliveZeroCities" type="boolean" default="0" />
-		<Column name="FaithFromUnimprovedForest" type="boolean" default="0" />
+		<Column name="FoodFromForest" type="boolean" default="0" />
 		<Column name="BonusReligiousBelief" type="boolean" default="0" />
 		<Column name="AbleToAnnexCityStates" type="boolean" default="0" />
 		<Column name="CrossesMountainsAfterGreatGeneral" type="boolean" default="0" />
@@ -258167,7 +258167,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258258,7 +258258,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258349,7 +258349,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258440,7 +258440,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258531,7 +258531,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258624,7 +258624,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258719,7 +258719,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258813,7 +258813,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258906,7 +258906,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -258999,7 +258999,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259092,7 +259092,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259185,7 +259185,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259278,7 +259278,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259371,7 +259371,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259466,7 +259466,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259559,7 +259559,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259652,7 +259652,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259745,7 +259745,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259838,7 +259838,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -259931,7 +259931,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260026,7 +260026,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260119,7 +260119,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260212,7 +260212,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260305,7 +260305,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260400,7 +260400,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260493,7 +260493,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>true</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260586,7 +260586,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260680,7 +260680,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260775,7 +260775,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260868,7 +260868,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -260963,7 +260963,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>true</FaithFromUnimprovedForest>
+			<FoodFromForest>true</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261056,7 +261056,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261149,7 +261149,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261242,7 +261242,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261335,7 +261335,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>true</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261428,7 +261428,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261522,7 +261522,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261615,7 +261615,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261709,7 +261709,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261802,7 +261802,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261897,7 +261897,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -261990,7 +261990,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262083,7 +262083,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262176,7 +262176,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262269,7 +262269,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262362,7 +262362,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262455,7 +262455,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262548,7 +262548,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262641,7 +262641,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262734,7 +262734,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262828,7 +262828,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -262921,7 +262921,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263014,7 +263014,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263109,7 +263109,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263202,7 +263202,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263296,7 +263296,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263389,7 +263389,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263483,7 +263483,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263578,7 +263578,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263671,7 +263671,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263764,7 +263764,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263857,7 +263857,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -263955,7 +263955,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264049,7 +264049,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264142,7 +264142,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264235,7 +264235,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264328,7 +264328,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264421,7 +264421,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264514,7 +264514,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264611,7 +264611,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264706,7 +264706,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264800,7 +264800,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264895,7 +264895,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -264988,7 +264988,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265081,7 +265081,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265176,7 +265176,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265271,7 +265271,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265364,7 +265364,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265457,7 +265457,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265552,7 +265552,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265645,7 +265645,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265738,7 +265738,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265833,7 +265833,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -265931,7 +265931,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266025,7 +266025,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266121,7 +266121,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266215,7 +266215,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266308,7 +266308,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266401,7 +266401,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266494,7 +266494,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266587,7 +266587,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<FreeBuilding>BUILDING_WALES_TRAIT</FreeBuilding>
@@ -266682,7 +266682,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266775,7 +266775,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266868,7 +266868,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -266961,7 +266961,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267054,7 +267054,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267147,7 +267147,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267240,7 +267240,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267333,7 +267333,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267426,7 +267426,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267521,7 +267521,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267616,7 +267616,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267709,7 +267709,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267802,7 +267802,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267897,7 +267897,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -267990,7 +267990,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -268083,7 +268083,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -268176,7 +268176,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -268269,7 +268269,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
@@ -268362,7 +268362,7 @@ Fruitstrike
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
-			<FaithFromUnimprovedForest>false</FaithFromUnimprovedForest>
+			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>

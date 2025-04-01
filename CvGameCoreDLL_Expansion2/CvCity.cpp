@@ -9160,44 +9160,7 @@ int CvCity::GetFaithPerTurnFromTraits() const
 	VALIDATE_OBJECT
 
 	int iRtnValue = 0;
-	
-	if(GET_PLAYER(m_eOwner).GetPlayerTraits()->IsFaithFromUnimprovedForest())
-	{
-		// See how many tiles adjacent to city are forest
-		int iAdjacentForests = 0;
 
-		for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; ++iDirectionLoop)
-		{
-			CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iDirectionLoop));
-			if(pAdjacentPlot != NULL)
-			{
-				if(pAdjacentPlot->getFeatureType() == FEATURE_FOREST)
-				{
-					iAdjacentForests++;
-				}
-			}
-		}
-
-		// If 3 or more, bonus is +2
-		if(iAdjacentForests > 2)
-		{
-			iRtnValue = 2;
-		}
-		else if(iAdjacentForests > 0)
-		{
-			iRtnValue = 1;
-		}
-	}
-
-	if(!GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)16)) //philosophy is tech 16
-	{
-		iRtnValue = 0;
-	}
-
-	if(GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)21)) //theology is tech 21
-	{
-		iRtnValue = iRtnValue * 2;
-	}
 	return iRtnValue;
 }
 
@@ -11123,6 +11086,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	iValue += GetBaseYieldRateFromMisc(eIndex);
 	iValue += GetBaseYieldRateFromReligion(eIndex);
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
+
 #ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
 	// Coastal City Mod
 	if (isCoastal())

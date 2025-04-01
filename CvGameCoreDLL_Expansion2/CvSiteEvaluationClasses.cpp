@@ -554,7 +554,7 @@ int CvCitySiteEvaluator::PlotFoundValue(CvPlot* pPlot, CvPlayer* pPlayer, YieldT
 		}
 	}
 
-	if (pPlayer->GetPlayerTraits()->IsFaithFromUnimprovedForest())
+	if (pPlayer->GetPlayerTraits()->IsFoodFromForest())
 	{
 		if (iCelticForestCount >= 3)
 		{
@@ -1226,7 +1226,7 @@ int CvSiteEvaluatorForStart::PlotFoundValue(CvPlot* pPlot, CvPlayer* pPlayer, Yi
 			{
 				if (iDistance == 1 && pLoopPlot->getFeatureType() == FEATURE_FOREST)
 				{
-					if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT && pPlayer->GetPlayerTraits()->IsFaithFromUnimprovedForest())
+					if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT && pPlayer->GetPlayerTraits()->IsFoodFromForest())
 					{
 						iCelticForestCount += 1;
 					}
