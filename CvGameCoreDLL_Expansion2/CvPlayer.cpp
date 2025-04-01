@@ -4779,6 +4779,7 @@ void CvPlayer::doTurnPostDiplomacy()
 					}
 				}
 			}
+			ChangeKingsdayCount(-GetKingsdayCount());
 			int iLoop = 0;
 			for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
@@ -10139,23 +10140,27 @@ int CvPlayer::calculateNumCitiesFollowingReligion()
 {
 	int iNumCitiesFollowing = 0;
 	// Loop through all the players
-	for(int iI = 0; iI < MAX_PLAYERS; iI++)
+	const CvGameReligions* pReligions = GC.getGame().GetGameReligions();
+	if(pReligions->HasCreatedReligion(this->GetID()))
 	{
-		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
-		if(kPlayer.isAlive())
+	for(int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
-			// Loop through each of their cities
-			int iLoop;
-			CvCity* pLoopCity;
-			for(pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+			if(kPlayer.isAlive())
 			{
-				ReligionTypes eMajorityReligion = pLoopCity->GetCityReligions()->GetReligiousMajority();
-				if (eMajorityReligion != NO_RELIGION)
+				// Loop through each of their cities
+				int iLoop;
+				CvCity* pLoopCity;
+				for(pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 				{
-					const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajorityReligion, kPlayer.GetID());
-					if(pReligion->m_eFounder == this->GetID())
+					ReligionTypes eMajorityReligion = pLoopCity->GetCityReligions()->GetReligiousMajority();
+					if (eMajorityReligion != NO_RELIGION && eMajorityReligion != RELIGION_PANTHEON)
 					{
-						iNumCitiesFollowing++;
+						const CvReligion* pReligion = pReligions->GetReligion(eMajorityReligion, kPlayer.GetID());
+						if(pReligion->m_eFounder == this->GetID())
+						{
+							iNumCitiesFollowing++;
+						}
 					}
 				}
 			}
