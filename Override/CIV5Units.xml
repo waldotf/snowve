@@ -93180,6 +93180,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_BUILDING_EU_FOOD</Strategy>
 			<Help>TXT_KEY_BUILDING_EU_FOOD</Help>
 			<Cost>-1</Cost>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_FOOD</BuildingClass>
@@ -93193,6 +93194,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_BUILDING_EU_PROD</Strategy>
 			<Help>TXT_KEY_BUILDING_EU_PROD</Help>
 			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Cost>-1</Cost>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_EU_PROD</BuildingClass>

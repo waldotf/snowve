@@ -2455,29 +2455,40 @@ function Economic_Union(playerID)
 	local player = Players[playerID]
 	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
 	local building_Prod = GameInfoTypes["BUILDING_EU_PROD"]
-
-	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
-		local tradeRoutes = player:GetTradeRoutes();
-		local numRoutesInternal = 0; local numRoutesExternal = 0;
-		for city in player:Cities() do
-			numRoutesInternal = 0;
-			numRoutesExternal = 0;
-			for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
-				if tradeRoute.FromCity == city then
-					if tradeRoute.ToID == playerID then
-						numRoutesInternal = numRoutesInternal + 1;
-					else
-						numRoutesExternal = numRoutesExternal + 1;
-					end
+	local tradeRoutes = player:GetTradeRoutes();
+	local numRoutesInternal = 0; local numRoutesExternal = 0;
+	for city in player:Cities() do
+		numRoutesInternal = 0;
+		numRoutesExternal = 0;
+		for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
+			if tradeRoute.FromCity == city then
+				if tradeRoute.ToID == playerID then
+					numRoutesInternal = numRoutesInternal + 1;
+				else
+					numRoutesExternal = numRoutesExternal + 1;
 				end
 			end
-			city:SetNumRealBuilding(building_Food, numRoutesExternal);
-			city:SetNumRealBuilding(building_Prod, numRoutesInternal);
 		end
+		city:SetNumRealBuilding(building_Food, numRoutesExternal);
+		city:SetNumRealBuilding(building_Prod, numRoutesInternal);
 	end
-end 
+end
 
-GameEvents.PlayerDoTurn.Add(Economic_Union);
+function Economic_Union_OnPlayerAdoptPolicy(playerID, policyID)
+	if policyID == GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID then
+		Economic_Union(playerID)
+	end
+end
+
+function Economic_Union_OnPlayerDoTurn(playerID)
+	local player = Players[playerID]
+	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		Economic_Union(playerID)
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(Economic_Union_OnPlayerDoTurn);
+GameEvents.PlayerAdoptPolicy.Add(Economic_Union_OnPlayerAdoptPolicy);
 
 -- Iron Fist
 -- Author: Ashwin
