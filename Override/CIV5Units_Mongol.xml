@@ -4457,7 +4457,7 @@
 			<Text>No AI Start Advantage</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP">
-			<Text>On higher difficulty levels (King difficulty and above), the AI does not start the game with extra Units and Techologies.</Text>
+			<Text>On higher difficulty levels (King difficulty and above), the AI does not start the game with extra Units and Technologies.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD">
 			<Text>AI Cannot Spread Religion to City-States</Text>
@@ -59440,7 +59440,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_LITERACY"> 
 			<Text>
-				Literacy
+				Known Technologies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_POPULATION"> 
