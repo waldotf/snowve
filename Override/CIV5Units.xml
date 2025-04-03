@@ -120301,11 +120301,6 @@ Fruitstrike
 			<UnitType>UNIT_NOBLE_SWORDSMAN</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_PHOENICIAN</CivilizationType>
-			<UnitClassType>UNITCLASS_TRIREME</UnitClassType>
-			<UnitType>UNIT_SQUARE_SAIL_SHIP</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_US_WALES</CivilizationType>
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
 			<UnitType>UNIT_US_LONGBOWMAN</UnitType>
