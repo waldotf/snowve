@@ -40121,13 +40121,18 @@ Fruitstrike
 			<Monument>false</Monument> 
 		</Row>
 		<Row>
-			<Type>BUILDINGCLASS_URANIUM_REFINERY</Type>
-			<DefaultBuilding>BUILDING_URANIUM_REFINERY</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_URANIUM_REFINERY_DESC</Description>
+			<Type>BUILDINGCLASS_URANIUM_ENRICHMENT_PLANT</Type>
+			<DefaultBuilding>BUILDING_URANIUM_ENRICHMENT_PLANT</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT_DESC</Description>
 		</Row>
 		<Row>
 			<Type>BUILDINGCLASS_IRON_FIST</Type>
 			<DefaultBuilding>BUILDING_IRON_FIST</DefaultBuilding>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_SPECIALIZATION_CENTER</Type>
+			<DefaultBuilding>BUILDING_SPECIALIZATION_CENTER</DefaultBuilding>
+			<MaxPlayerInstances>5</MaxPlayerInstances>
 		</Row>
 	</BuildingClasses>
 
@@ -44974,7 +44979,7 @@ Fruitstrike
 			<Quantity>3</Quantity>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_URANIUM_REFINERY</BuildingType>
+			<BuildingType>BUILDING_URANIUM_ENRICHMENT_PLANT</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
@@ -47067,13 +47072,13 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_URANIUM_REFINERY</BuildingType>
+			<BuildingType>BUILDING_URANIUM_ENRICHMENT_PLANT</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_URANIUM_REFINERY</BuildingType>
+			<BuildingType>BUILDING_URANIUM_ENRICHMENT_PLANT</BuildingType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>3</Yield>
@@ -47547,6 +47552,21 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Building_LocalSpecialistExtraYield>
@@ -48049,7 +48069,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_HELICO</UnitCombatType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 			<Experience>15</Experience>
 		</Row>
 	</Building_UnitCombatFreeExperiences>
@@ -80789,7 +80809,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
 		</Row>
 		<Row>
 			<ID>243</ID>
@@ -93137,17 +93156,16 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>338</ID>
-			<Type>BUILDING_URANIUM_REFINERY</Type>
-			<Description>TXT_KEY_BUILDING_URANIUM_REFINERY</Description>
-			<Civilopedia>TXT_KEY_BUILDING_URANIUM_REFINERY</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_URANIUM_REFINERY_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_URANIUM_REFINERY</Help>
+			<Type>BUILDING_URANIUM_ENRICHMENT_PLANT</Type>
+			<Description>TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT</Help>
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
-			<Cost>200</Cost>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
+			<Cost>75</Cost>
 			<PrereqTech>TECH_ECOLOGY</PrereqTech>
 			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_URANIUM_REFINERY</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_URANIUM_ENRICHMENT_PLANT</BuildingClass>
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>43</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
@@ -96144,6 +96162,34 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+		</Row>
+		<Row>
+			<Type>BUILDING_SPECIALIZATION_CENTER</Type>
+			<Description>TXT_KEY_BUILDING_SPECIALIZATION_CENTER</Description> 
+			<Civilopedia>TXT_KEY_BUILDING_SPECIALIZATION_CENTER_DESC</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_SPECIALIZATION_CENTER_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_SPECIALIZATION_CENTER_HELP</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>30</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>100</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_SPECIALIZATION_CENTER</BuildingClass> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<PolicyType>POLICY_SPECIALIZATION</PolicyType>
+			<PrereqTech>TECH_SATELLITES</PrereqTech>
+			<ArtDefineTag>STATUE OF LIBERTY</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>0</GreatWorkCount>
+			<DisplayPosition>2</DisplayPosition>
+			<PortraitIndex>23</PortraitIndex>
+			<IconAtlas>BW_ATLAS_2</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
 		</Row>
 	</Buildings>
 
@@ -229503,7 +229549,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>3</Level>
+			<Level>2</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -229816,16 +229862,16 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>76</ID>
-			<Type>POLICY_RESOURCE_EXTRACTION</Type>
-			<Description>TXT_KEY_POLICY_RESOURCE_EXTRACTION</Description>
-			<Civilopedia>TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP</Help>
+			<Type>POLICY_SPECIALIZATION</Type>
+			<Description>TXT_KEY_POLICY_SPECIALIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_SPECIALIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SPECIALIZATION_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>3</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -240815,18 +240861,6 @@ Fruitstrike
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_URANIUM_REFINERY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_CAPTIVE_MARKET</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -240901,18 +240935,6 @@ Fruitstrike
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>25</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_URANIUM_REFINERY</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>25</YieldMod>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<YieldMod>25</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
@@ -241667,11 +241689,6 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_MEDIA_CULTURE</PolicyType>
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
-			<Flavor>66</Flavor>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_RESOURCE_EXTRACTION</PolicyType>
-			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
 			<Flavor>66</Flavor>
 		</Row>
 		<Row>

@@ -114188,17 +114188,17 @@ The ship has weather'd every rack; the prize we sought is won."
 				At various times, nations transporting large amounts of treasure and trade goods have resorted to convoys of transports to improve the chances that the cargo would actually arrive at its destination. The most famous was the annual Spanish treasure fleet that brought gold, silver, spices, tobacco, pearls and other riches from the West Indies to Spanish ports in Europe from 1566 to 1790 AD. The sack of Spanish Havana by French privateers and attacks on lone galleons by English buccaneers moved the Spanish to institute the convoys between the New World and Europe. Although the seas are relatively safe from pirates now, during wartime maritime nations still organize convoys to improve the chances of merchant ships arriving intact.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION"> 
+		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION"> 
 			<Text>
-				Resource Extraction
+				Specialization
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil and Uranium Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]May build up to 5 Specialization Centers. These buildings provide +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each specialist worked in the city.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_TEXT"> 
 			<Text>
 				In colonialism, natural resources are extracted from the colonized territory and refined from raw material into processed goods in the imperial core. These goods are then sold back into the colony, achieving massive profits.
 			</Text>
@@ -114300,7 +114300,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% [ICON_PRODUCTION] Production. Provides a free Uranium Refinery in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% [ICON_PRODUCTION] Production. Provides a free Uranium Enrichment Plant in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
@@ -143574,19 +143574,39 @@ The ship has weather'd every rack; the prize we sought is won."
 				Economic Union Production Building
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT">
 			<Text>
-				Uranium Refinery
+				Uranium Enrichment Plant
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY_DESC">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT_DESC">
 			<Text>
 				Provides +2 [ICON_RES_URANIUM] Uranium.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY_STRATEGY">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT_STRATEGY">
 			<Text>
-				The Uranium Refinery extracts and refines Uranium from seemingly nowhere. It provides +2 [ICON_RES_URANIUM] Uranium, as well as providing [ICON_PRODUCTION] Production and [ICON_GOLD] Gold on [ICON_RES_URANIUM] Uranium tiles.
+				The Uranium Enrichment Plant refines Uranium from seemingly nowhere. It provides +2 [ICON_RES_URANIUM] Uranium, as well as providing [ICON_PRODUCTION] Production and [ICON_GOLD] Gold on [ICON_RES_URANIUM] Uranium tiles. Limit 5 in your empire.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER">
+			<Text>
+				Specialization Center
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER_DESC">
+			<Text>
+				Provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each Specialist worked in this city. Limit 5 per empire.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER_STRATEGY">
+			<Text>
+				The Specialization Center provides a multitude of yields for worked specialists.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER_HELP">
+			<Text>
+				The Specialization Center should be built in a city which can work a lot of specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
