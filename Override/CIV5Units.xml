@@ -244571,6 +244571,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_NUMCITIESREL</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMCITIESREL</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TOTALSCIENCE</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

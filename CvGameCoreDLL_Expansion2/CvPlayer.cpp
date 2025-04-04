@@ -194,6 +194,7 @@ CvPlayer::CvPlayer() :
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
 	, m_iKingsdayCount(0)
+	, m_iTotalScience(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
 	, m_bMayaBoostMerchants(false)
@@ -924,6 +925,7 @@ void CvPlayer::uninit()
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
 	m_iKingsdayCount = 0;
+	m_iTotalScience = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
 	m_bMayaBoostMerchants = 0;
@@ -10167,6 +10169,16 @@ int CvPlayer::calculateNumCitiesFollowingReligion()
 		}
 	}
 	return iNumCitiesFollowing;
+}
+
+int CvPlayer::GetTotalScience() const
+{
+	return m_iTotalScience;
+}
+
+void CvPlayer::ChangeTotalScience(int iChange)
+{
+	m_iTotalScience += iChange;
 }
 
 bool CvPlayer::GetMayaBoostScientist() const
@@ -22659,6 +22671,9 @@ void CvPlayer::doResearch()
 	if(GetPlayerTechs()->IsResearch())
 	{
 		bForceResearchChoice = false;
+#ifdef ENHANCED_GRAPHS
+		ChangeTotalScience(GetScienceTimes100() / 100);
+#endif
 
 		// Force player to pick Research if he doesn't have anything assigned
 		if(GetPlayerTechs()->GetCurrentResearch() == NO_TECH)
@@ -25240,6 +25255,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
 		kStream >> m_iKingsdayCount;
+		kStream >> m_iTotalScience;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
 		kStream >> m_bMayaBoostMerchants;
@@ -25898,6 +25914,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
 	kStream << m_iKingsdayCount;
+	kStream << m_iTotalScience;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
 	kStream << m_bMayaBoostMerchants;
@@ -28612,6 +28629,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMCITIESREL"), iGameTurn, calculateNumCitiesFollowingReligion());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALSCIENCE"), iGameTurn, GetTotalScience());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)
