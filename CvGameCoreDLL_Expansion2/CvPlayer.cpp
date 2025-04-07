@@ -8108,6 +8108,13 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	}
 
 	// checks to make sure civilization has the prerequisite policy to construct the building (ashwin):
+	PolicyTypes ePolicyPrereq = (PolicyTypes)pBuildingInfo.GetPolicyPrereq();
+	if(ePolicyPrereq != NO_POLICY && !GetPlayerPolicies()->HasPolicy(ePolicyPrereq))
+	{
+		return false;
+	}
+
+	// check to see if we should be able to skip the prereq tech because of a policy
 	bool bPolicyUnlock = false;
 
 	PolicyTypes ePolicy = (PolicyTypes)pBuildingInfo.GetPolicyType(); 
