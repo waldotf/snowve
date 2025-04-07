@@ -14353,7 +14353,7 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 	}
 #endif
 #ifdef ENHANCED_GRAPHS
-	if (GC.getUnitInfo(eUnitType)->GetUnitCombatType() != NO_UNITCOMBAT)
+	if (pUnit->IsCombatUnit())
 	{
 		thisPlayer.ChangeNumTrainedUnits(1);
 	}
@@ -14904,7 +14904,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 				}
 
 #ifdef ENHANCED_GRAPHS
-				if (GC.getUnitInfo(eUnitType)->GetUnitCombatType() != NO_UNITCOMBAT)
+				if (pUnit->IsCombatUnit())
 				{
 					kPlayer.ChangeNumTrainedUnits(1);
 				}
@@ -15107,7 +15107,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			}
 
 #ifdef ENHANCED_GRAPHS
-			if (GC.getUnitInfo(eUnitType)->GetUnitCombatType() != NO_UNITCOMBAT)
+			if (pUnit->IsCombatUnit())
 			{
 				kPlayer.ChangeNumTrainedUnits(1);
 			}
