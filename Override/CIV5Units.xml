@@ -150517,7 +150517,6 @@ Fruitstrike
 			<DisappearanceProbability>0</DisappearanceProbability>
 			<Growth>0</Growth>
 			<TurnDamage>0</TurnDamage>
-			<AdjacentUnitFreePromotion>PROMOTION_FASTER_HEAL</AdjacentUnitFreePromotion>
 			<FirstFinderGold>0</FirstFinderGold>
 			<InBorderHappiness>6</InBorderHappiness>
 			<OccurrenceFrequency>1</OccurrenceFrequency>
