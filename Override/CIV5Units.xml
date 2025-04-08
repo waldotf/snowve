@@ -27711,7 +27711,7 @@ Fruitstrike
 			<BeliefType>BELIEF_FEED_WORLD</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
@@ -93520,7 +93520,7 @@ Fruitstrike
 			<Type>BUILDING_SHINSEN</Type>
 			<BuildingClass>BUILDINGCLASS_SHINSEN</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>225</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Happiness>1</Happiness>
 			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
