@@ -143231,7 +143231,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Zodiac</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +4 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, and +1 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT">
 			<Text>Hawk's Spirit</Text>
