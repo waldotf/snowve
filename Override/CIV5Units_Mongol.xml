@@ -135324,7 +135324,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.
+				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.[NEWLINE]These yields cap at the number of players on your team.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
