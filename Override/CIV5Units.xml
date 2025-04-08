@@ -119788,11 +119788,6 @@ Fruitstrike
 			<UnitType>UNIT_ARABIAN_CAMELARCHER</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_AZTEC</CivilizationType>
-			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
-			<UnitType>UNIT_AZTEC_JAGUAR</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_CHINA</CivilizationType>
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
 			<UnitType>UNIT_CHINESE_CHUKONU</UnitType>
@@ -119913,11 +119908,6 @@ Fruitstrike
 			<UnitType>UNIT_INCAN_SLINGER</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_MC_MAORI</CivilizationType>
-			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
-			<UnitType>UNIT_POLYNESIAN_MAORI_WARRIOR</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_DENMARK</CivilizationType>
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
 			<UnitType>UNIT_DANISH_BERSERKER</UnitType>
@@ -119947,11 +119937,6 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType>
 			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
 			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_CELTS</CivilizationType>
-			<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
-			<UnitType>UNIT_CELT_PICTISH_WARRIOR</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_HUNS</CivilizationType>
@@ -279547,6 +279532,18 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MC_ZABONAH</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WARRIOR</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_LITE_AKKAD_LAPUTTU</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SHONA</UnitType>
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
 		</Row>
 		<Row>
