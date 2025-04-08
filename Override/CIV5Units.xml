@@ -27594,6 +27594,11 @@ Fruitstrike
 			<Happiness>2</Happiness>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_FUK2</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_GREED</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<Happiness>4</Happiness>
@@ -28746,6 +28751,18 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>4</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FUK2</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_FUK2</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_TITHE</BeliefType>
@@ -36145,6 +36162,12 @@ Fruitstrike
 			<Type>BELIEF_JINJAS</Type>
 			<Description>TXT_KEY_BELIEF_JINJA</Description>
 			<ShortDescription>TXT_KEY_BELIEF_JINJA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
+			<Type>BELIEF_FUK2</Type>
+			<Description>TXT_KEY_BELIEF_FUK2</Description>
+			<ShortDescription>TXT_KEY_BELIEF_FUK2_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
 		<Delete Type="BELIEF_HOLY_ORDER" />
