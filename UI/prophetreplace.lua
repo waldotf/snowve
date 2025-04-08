@@ -1905,11 +1905,11 @@ function AztecBorderExpandOnTrain(playerID, cityID)
 	local player = Players[playerID]
 	local city = player:GetCityByID(cityID)
 	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AZTEC"] and city then
-			-- Add culture to the city to cause a border expansion
-			local cultureNeeded = city:GetJONSCultureThreshold() - city:GetJONSCultureStored()
-			if cultureNeeded > 0 then
-					city:ChangeJONSCultureStored(cultureNeeded)
-			end
+		-- Add culture to the city to cause a border expansion
+		local cultureNeeded = city:GetJONSCultureThreshold() - city:GetJONSCultureStored()
+		if cultureNeeded > 0 then
+			city:ChangeJONSCultureStored(cultureNeeded)
+		end
 	end
 end
 if bIsActive then

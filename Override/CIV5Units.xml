@@ -96122,10 +96122,10 @@ Fruitstrike
 			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_NATIONAL_EPIC</BuildingClass>
+			<BuildingClass>BUILDINGCLASS_CENTER_OF_PROGRESS</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_EPIC</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_DRAMA</PrereqTech>
+			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkSlotType>GREAT_WORK_SLOT_LITERATURE</GreatWorkSlotType>
 			<GreatWorkCount>1</GreatWorkCount>
@@ -96144,6 +96144,7 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 			<TrainedFreePromotion>PROMOTION_MORALE</TrainedFreePromotion>
+			<XBuiltTriggersIdeologyChoice>1</XBuiltTriggersIdeologyChoice>
 		</Row>
 		<Row> 
 			<Type>BUILDING_IRON_FIST</Type> 
@@ -98086,7 +98087,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_MC_NEW_ZEALAND</CivilizationType> 
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_CENTER_OF_PROGRESS</BuildingClassType> 
 			<BuildingType>BUILDING_WAR_MEMORIAL</BuildingType> 
 		</Row>
 	</Civilization_BuildingClassOverrides>
@@ -120371,11 +120372,6 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_MC_LITE_MOOR</CivilizationType>
 			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
 			<UnitType>UNIT_MC_LITE_GRANADINE_CAVALRY</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_MC_NABATEA</CivilizationType>
-			<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
-			<UnitType>UNIT_MC_ZABONAH</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CB_AGUINALDOPH</CivilizationType>
