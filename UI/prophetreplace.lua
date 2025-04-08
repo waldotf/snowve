@@ -1063,7 +1063,6 @@ local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 -- Kilwa UA function 
 function GetTradeRoutesNumber(player, city)
-	print("working: kilwa 1")
 	local tradeRoutes = player:GetTradeRoutes()
 	local numRoutes = 0
 	for i, v in ipairs(tradeRoutes) do
@@ -1080,7 +1079,6 @@ end
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
 function KilwaTrait(playerID)
-	print("working: kilwa 2")
 	local player = Players[playerID]
     if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_KILWA"] then 
 		for city in player:Cities() do
