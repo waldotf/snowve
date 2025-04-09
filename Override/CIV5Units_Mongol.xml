@@ -4094,7 +4094,7 @@
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Cities grow to revealed Pasture tiles when they are founded. </Text>
+			<Text>Cities grow to revealed Pasture tiles when they are founded. The Center of Progress requires Monuments instead of Factories.</Text>
 		</Row>
 		
 		<!-- names and stuff -->
