@@ -223872,7 +223872,7 @@ Fruitstrike
 			<HappyPerMilitaryUnit>0</HappyPerMilitaryUnit>
 			<MilitaryFoodProduction>false</MilitaryFoodProduction>
 			<HappinessToCulture>0</HappinessToCulture>
-			<HappinessToScience>0</HappinessToScience>
+			<HappinessToScience>10</HappinessToScience>
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
 			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
 			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness>
@@ -225611,7 +225611,7 @@ Fruitstrike
 			<HappyPerMilitaryUnit>0</HappyPerMilitaryUnit>
 			<MilitaryFoodProduction>false</MilitaryFoodProduction>
 			<HappinessToCulture>0</HappinessToCulture>
-			<HappinessToScience>10</HappinessToScience>
+			<HappinessToScience>0</HappinessToScience>
 			<NumCitiesFreeCultureBuilding>0</NumCitiesFreeCultureBuilding>
 			<NumCitiesFreeFoodBuilding>0</NumCitiesFreeFoodBuilding>
 			<HalfSpecialistUnhappiness>false</HalfSpecialistUnhappiness>
@@ -240184,7 +240184,19 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -240196,19 +240208,31 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -243404,9 +243428,9 @@ Fruitstrike
 		<Delete />
 
 		<Row>
-			<PolicyType>POLICY_SECULARISM</PolicyType>
+			<PolicyType>POLICY_RATIONALISM_FINISHER</PolicyType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields>
 
