@@ -1013,10 +1013,10 @@ local iCiv = GameInfoTypes["CIVILIZATION_VATICAN"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function VaticanGreatLeachTrait(playerID, unitID)
-	print("working vatican trait")
 	local player = Players[playerID]
 	local civ = player:GetCivilizationType()
 	if civ ~= GameInfoTypes["CIVILIZATION_VATICAN"] then
+		local numTeammates = Teams[player:GetTeam()]:GetNumMembers()
 		for otherPlayerID, otherPlayer in pairs(Players) do
 			-- Find the Vatican player on the same team
 			if otherPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_VATICAN"] and otherPlayer:GetTeam() == player:GetTeam() then
@@ -1043,7 +1043,8 @@ function VaticanGreatLeachTrait(playerID, unitID)
 					print(string.format("Adding building: %s", buildingType))
 					for pCity in otherPlayer:Cities() do
 						local numBuildings = pCity:GetNumBuilding(GameInfoTypes[buildingType])
-						pCity:SetNumRealBuilding(GameInfoTypes[buildingType], numBuildings + 1)
+						local buildingsToSet = math.min(numBuildings + 1, numTeammates - 1)
+						pCity:SetNumRealBuilding(GameInfoTypes[buildingType], buildingsToSet)
 					end
 				end
 			end 

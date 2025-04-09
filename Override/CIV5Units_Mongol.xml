@@ -135324,7 +135324,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.
+				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.[NEWLINE]These yields cap at the number of players on your team.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
@@ -143213,7 +143213,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fukujin</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN">
-			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries</Text>
+			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries. [COLOR_RED] Cannot be picked with Wikala.[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_FUK2_SHORT">
+			<Text>Wikala</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_FUK2">
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production from Caravansaries. [COLOR_RED] Cannot be picked with Fukujin.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN_SHORT">
 			<Text>Xian</Text>
@@ -143361,7 +143367,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE], +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
 			<Text>Stupas</Text>
