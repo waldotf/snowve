@@ -4045,10 +4045,10 @@
 			<Text>Maori Battalion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_HELP">
-			<Text>Replaces Infantry. Fights better the further it is from the [ICON_CAPITAL] Capital and fights better while Embarked. Receives +1 [ICON_INFLUENCE] Influence for every turn stationed in city-state territory. Only New Zealand may train it.</Text>
+			<Text>Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fights better the further it is from the [ICON_CAPITAL] Capital and fights better while Embarked. Inflicts Feared Opponent minus on nearby enemies. Only New Zealand may train it.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_STRATEGY">
-			<Text>The Maori Battalion is an infantry unit unique to New Zealand. It excells at fighting in foreign wars, and at protecting friendly City-States.</Text>
+			<Text>The Maori Battalion is an paradropping unit unique to New Zealand. It excells at fighting in foreign wars, and at protecting friendly City-States.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_PEDIA">
 			<Text>The 28th Maori Battalion was, as the name suggests, a volunteer unit of the New Zealand army comprised entirely of Maori soldiers and officers. It was organised by leaders of the many Maori communities throughout New Zealand as an opportunity for Maori to show their military prowess and allegiance to the British Empire. Throughout the Second World War, they gained a fierce reputation and were respected by Allied and Axis forces alike. At the Tebega Gap, it was single-handedly responsible for the near-destruction of a German panzer grenadier battalion, while at Minqar Qaim they demonstrated such ability with the use of the bayonet that they gained a reputation amongst North African high command for Germany as scalp hunters. Overall, the Maori Battalion received more bravery decorations than any other battalion from New Zealand, while a Second Lieutenant from it was awarded the Victoria Cross. </Text>

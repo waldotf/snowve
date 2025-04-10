@@ -120490,7 +120490,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MC_NEW_ZEALAND</CivilizationType>
-			<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
+			<UnitClassType>UNITCLASS_PARATROOPER</UnitClassType>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
 		</Row>
 		<!-- <Row>
@@ -277376,7 +277376,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
-			<UnitClassType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassType>
+			<UnitClassType>UNITCLASS_XCOM</UnitClassType>
 		</Row>
 		<Row> 
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
@@ -281034,6 +281034,14 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
 			<PromotionType>PROMOTION_HAKA_WAR_DANCE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
+			<PromotionType>PROMOTION_PARADROP</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_TRIPLANE</UnitType>
@@ -304307,7 +304315,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_HELP</Help>
-			<Combat>75</Combat>
+			<Combat>65</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>840</FaithCost>
@@ -304318,8 +304326,8 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_INFANTRY</Class>
-			<CombatClass>UNITCOMBAT_GUN</CombatClass>
+			<Class>UNITCLASS_PARATROOPER</Class>
+			<CombatClass>UNITCOMBAT_PARADROPPER</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
 			<Food>false</Food>
@@ -304341,7 +304349,7 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
-			<ObsoleteTech>TECH_MOBILE_TACTICS</ObsoleteTech>
+			<ObsoleteTech>TECH_NANOTECHNOLOGY</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_MECHANIZED_INFANTRY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>35</AdvancedStartCost>
