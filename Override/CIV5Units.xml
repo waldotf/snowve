@@ -289037,7 +289037,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_PARATROOPER_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PARATROOPER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_PARATROOPER</Help>
-			<Combat>65</Combat>
+			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>610</Cost>
 			<FaithCost>900</FaithCost>
@@ -304315,7 +304315,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_HELP</Help>
-			<Combat>65</Combat>
+			<Combat>70</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>840</FaithCost>
