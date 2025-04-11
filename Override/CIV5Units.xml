@@ -109456,6 +109456,46 @@ Fruitstrike
 			<CityName>TXT_KEY_CITY_NAME_ISRAEL_10</CityName>
 		</Row>
 		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_12</CityName>
+		</Row>
+				<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ISRAEL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ISRAEL_20</CityName>
+		</Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_ARGENTINA</CivilizationType>
 			<CityName>TXT_KEY_CITY_ARGENTINA_01</CityName>
 		</Row>
