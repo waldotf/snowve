@@ -8408,7 +8408,22 @@
 			<Text>Gomorrah</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_15">
-			<Text>Avaris</Text>
+			<Text>Ashkelon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_16">
+			<Text>Beit She'an</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_17">
+			<Text>Akko</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_18">
+			<Text>Modi'in-Maccabim-Re'ut</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_19">
+			<Text>Tel Aviv-Yafo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_20">
+			<Text>Lydda</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_CIV_ISRAEL_ADJECTIVE">
