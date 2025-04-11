@@ -14516,7 +14516,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
+				+1 [ICON_PRODUCTION] Faith and +1 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT"> 
@@ -142879,7 +142879,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SUN_GOD" />
 		<Row Tag="TXT_KEY_BELIEF_SUN_GOD">
-			<Text>+1 [ICON_FOOD] Food from Bananas, Olives, Citrus and Cocoa</Text>
+			<Text>+1 [ICON_FOOD] Food from Gems, Bananas, Olives, Citrus and Cocoa</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
@@ -143271,7 +143271,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
-				+1 [ICON_FOOD] Food +1 [ICON_PEACE] Faith from Bananas, Citrus, Olives and Cocoa
+				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Gems, Bananas, Citrus, Olives and Cocoa
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
