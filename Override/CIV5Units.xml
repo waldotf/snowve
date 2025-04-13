@@ -28205,7 +28205,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -28891,7 +28891,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>

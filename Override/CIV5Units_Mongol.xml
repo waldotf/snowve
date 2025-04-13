@@ -142887,7 +142887,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VISION_QUESTS" />
 		<Row Tag="TXT_KEY_BELIEF_VISION_QUESTS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FAITH] Faith from Shrines</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Shrines</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VISION_QUESTS_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_VISION_QUESTS_SHORT">
