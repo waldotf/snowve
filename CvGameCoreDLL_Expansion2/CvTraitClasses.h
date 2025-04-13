@@ -154,7 +154,7 @@ public:
 	bool IsNoHillsImprovementMaintenance() const;
 	bool IsTechBoostFromCapitalScienceBuildings() const;
 	bool IsStaysAliveZeroCities() const;
-	bool IsFaithFromUnimprovedForest() const;
+	bool IsFoodFromForest() const;
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool IsSeaTradeRoutesArePlunderImmune() const;
 #endif
@@ -313,7 +313,7 @@ protected:
 	bool m_bNoHillsImprovementMaintenance;
 	bool m_bTechBoostFromCapitalScienceBuildings;
 	bool m_bStaysAliveZeroCities;
-	bool m_bFaithFromUnimprovedForest;
+	bool m_bFoodFromForest;
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool m_bSeaTradeRoutesArePlunderImmune;
 #endif
@@ -805,9 +805,9 @@ public:
 		m_bHasBuiltMusiciansGuild = hasBuilt;
 	};
 	// NQMP GJS - New France UA end
-	bool IsFaithFromUnimprovedForest() const
+	bool IsFoodFromForest() const
 	{
-		return m_bFaithFromUnimprovedForest;
+		return m_bFoodFromForest;
 	};
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool IsSeaTradeRoutesArePlunderImmune() const
@@ -1070,7 +1070,7 @@ private:
 	bool m_bNoHillsImprovementMaintenance;
 	bool m_bTechBoostFromCapitalScienceBuildings;
 	bool m_bStaysAliveZeroCities;
-	bool m_bFaithFromUnimprovedForest;
+	bool m_bFoodFromForest;
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool m_bSeaTradeRoutesArePlunderImmune;
 #endif

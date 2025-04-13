@@ -1013,10 +1013,10 @@ local iCiv = GameInfoTypes["CIVILIZATION_VATICAN"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function VaticanGreatLeachTrait(playerID, unitID)
-	print("working vatican trait")
 	local player = Players[playerID]
 	local civ = player:GetCivilizationType()
 	if civ ~= GameInfoTypes["CIVILIZATION_VATICAN"] then
+		local numTeammates = Teams[player:GetTeam()]:GetNumMembers()
 		for otherPlayerID, otherPlayer in pairs(Players) do
 			-- Find the Vatican player on the same team
 			if otherPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_VATICAN"] and otherPlayer:GetTeam() == player:GetTeam() then
@@ -1043,7 +1043,8 @@ function VaticanGreatLeachTrait(playerID, unitID)
 					print(string.format("Adding building: %s", buildingType))
 					for pCity in otherPlayer:Cities() do
 						local numBuildings = pCity:GetNumBuilding(GameInfoTypes[buildingType])
-						pCity:SetNumRealBuilding(GameInfoTypes[buildingType], numBuildings + 1)
+						local buildingsToSet = math.min(numBuildings + 1, numTeammates - 1)
+						pCity:SetNumRealBuilding(GameInfoTypes[buildingType], buildingsToSet)
 					end
 				end
 			end 
@@ -1063,7 +1064,6 @@ local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 -- Kilwa UA function 
 function GetTradeRoutesNumber(player, city)
-	print("working: kilwa 1")
 	local tradeRoutes = player:GetTradeRoutes()
 	local numRoutes = 0
 	for i, v in ipairs(tradeRoutes) do
@@ -1080,7 +1080,6 @@ end
 local buildingCoralPortID = GameInfoTypes["BUILDING_CORALSHOP"]
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
 function KilwaTrait(playerID)
-	print("working: kilwa 2")
 	local player = Players[playerID]
     if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_KILWA"] then 
 		for city in player:Cities() do
@@ -1907,11 +1906,11 @@ function AztecBorderExpandOnTrain(playerID, cityID)
 	local player = Players[playerID]
 	local city = player:GetCityByID(cityID)
 	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AZTEC"] and city then
-			-- Add culture to the city to cause a border expansion
-			local cultureNeeded = city:GetJONSCultureThreshold() - city:GetJONSCultureStored()
-			if cultureNeeded > 0 then
-					city:ChangeJONSCultureStored(cultureNeeded)
-			end
+		-- Add culture to the city to cause a border expansion
+		local cultureNeeded = city:GetJONSCultureThreshold() - city:GetJONSCultureStored()
+		if cultureNeeded > 0 then
+			city:ChangeJONSCultureStored(cultureNeeded)
+		end
 	end
 end
 if bIsActive then
@@ -2455,29 +2454,40 @@ function Economic_Union(playerID)
 	local player = Players[playerID]
 	local building_Food = GameInfoTypes["BUILDING_EU_FOOD"]
 	local building_Prod = GameInfoTypes["BUILDING_EU_PROD"]
-
-	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
-		local tradeRoutes = player:GetTradeRoutes();
-		local numRoutesInternal = 0; local numRoutesExternal = 0;
-		for city in player:Cities() do
-			numRoutesInternal = 0;
-			numRoutesExternal = 0;
-			for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
-				if tradeRoute.FromCity == city then
-					if tradeRoute.ToID == playerID then
-						numRoutesInternal = numRoutesInternal + 1;
-					else
-						numRoutesExternal = numRoutesExternal + 1;
-					end
+	local tradeRoutes = player:GetTradeRoutes();
+	local numRoutesInternal = 0; local numRoutesExternal = 0;
+	for city in player:Cities() do
+		numRoutesInternal = 0;
+		numRoutesExternal = 0;
+		for tradeRouteID, tradeRoute in ipairs(tradeRoutes) do
+			if tradeRoute.FromCity == city then
+				if tradeRoute.ToID == playerID then
+					numRoutesInternal = numRoutesInternal + 1;
+				else
+					numRoutesExternal = numRoutesExternal + 1;
 				end
 			end
-			city:SetNumRealBuilding(building_Food, numRoutesExternal);
-			city:SetNumRealBuilding(building_Prod, numRoutesInternal);
 		end
+		city:SetNumRealBuilding(building_Food, numRoutesExternal);
+		city:SetNumRealBuilding(building_Prod, numRoutesInternal);
 	end
-end 
+end
 
-GameEvents.PlayerDoTurn.Add(Economic_Union);
+function Economic_Union_OnPlayerAdoptPolicy(playerID, policyID)
+	if policyID == GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID then
+		Economic_Union(playerID)
+	end
+end
+
+function Economic_Union_OnPlayerDoTurn(playerID)
+	local player = Players[playerID]
+	if player:HasPolicy(GameInfo.Policies["POLICY_ECONOMIC_UNION"].ID) then
+		Economic_Union(playerID)
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(Economic_Union_OnPlayerDoTurn);
+GameEvents.PlayerAdoptPolicy.Add(Economic_Union_OnPlayerAdoptPolicy);
 
 -- Iron Fist
 -- Author: Ashwin

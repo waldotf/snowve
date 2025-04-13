@@ -8672,6 +8672,8 @@ bool CvUnit::discover()
 		pTeam->GetTeamTechs()->ChangeResearchProgress(eCurrentTech, iBeakersBonus, getOwner());
 	}
 
+	pPlayer->ChangeTotalScience(iBeakersBonus);
+
 	// Free techs
 	int iNumFreeTechs = m_pUnitInfo->GetNumFreeTechs();
 	if(!isHuman())

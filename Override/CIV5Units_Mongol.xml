@@ -4045,10 +4045,10 @@
 			<Text>Maori Battalion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_HELP">
-			<Text>Replaces Infantry. Fights better the further it is from the [ICON_CAPITAL] Capital and fights better while Embarked. Receives +1 [ICON_INFLUENCE] Influence for every turn stationed in city-state territory. Only New Zealand may train it.</Text>
+			<Text>Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fights better the further it is from the [ICON_CAPITAL] Capital and fights better while Embarked. Inflicts Feared Opponent minus on nearby enemies. Only New Zealand may train it.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_STRATEGY">
-			<Text>The Maori Battalion is an infantry unit unique to New Zealand. It excells at fighting in foreign wars, and at protecting friendly City-States.</Text>
+			<Text>The Maori Battalion is an paradropping unit unique to New Zealand. It excells at fighting in foreign wars, and at protecting friendly City-States.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION_PEDIA">
 			<Text>The 28th Maori Battalion was, as the name suggests, a volunteer unit of the New Zealand army comprised entirely of Maori soldiers and officers. It was organised by leaders of the many Maori communities throughout New Zealand as an opportunity for Maori to show their military prowess and allegiance to the British Empire. Throughout the Second World War, they gained a fierce reputation and were respected by Allied and Axis forces alike. At the Tebega Gap, it was single-handedly responsible for the near-destruction of a German panzer grenadier battalion, while at Minqar Qaim they demonstrated such ability with the use of the bayonet that they gained a reputation amongst North African high command for Germany as scalp hunters. Overall, the Maori Battalion received more bravery decorations than any other battalion from New Zealand, while a Second Lieutenant from it was awarded the Victoria Cross. </Text>
@@ -4094,7 +4094,7 @@
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Cities grow to revealed Pasture tiles when they are founded. </Text>
+			<Text>Cities grow to revealed Pasture tiles when they are founded. The Center of Progress requires Monuments instead of Factories.</Text>
 		</Row>
 		
 		<!-- names and stuff -->
@@ -4457,7 +4457,7 @@
 			<Text>No AI Start Advantage</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP">
-			<Text>On higher difficulty levels (King difficulty and above), the AI does not start the game with extra Units and Techologies.</Text>
+			<Text>On higher difficulty levels (King difficulty and above), the AI does not start the game with extra Units and Technologies.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_MINOR_RELIGION_SPREAD">
 			<Text>AI Cannot Spread Religion to City-States</Text>
@@ -8408,7 +8408,22 @@
 			<Text>Gomorrah</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_15">
-			<Text>Avaris</Text>
+			<Text>Ashkelon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_16">
+			<Text>Beit She'an</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_17">
+			<Text>Akko</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_18">
+			<Text>Modi'in-Maccabim-Re'ut</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_19">
+			<Text>Tel Aviv-Yafo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ISRAEL_20">
+			<Text>Lydda</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_CIV_ISRAEL_ADJECTIVE">
@@ -11886,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.5.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.5.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14471,7 +14486,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in all cities
+				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 3 or more [ICON_CITIZEN] Citizens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
@@ -14501,7 +14516,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
+				+1 [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT"> 
@@ -17301,7 +17316,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_HELP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith, +1 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population in the City when purchased.
+				+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS] Happiness in the City when purchased.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
@@ -40162,7 +40177,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_FEATURES_FOUNTAIN_YOUTH_HELP"> 
 			<Text>
-				All units that are next to it heal at double rate for the rest of the game.
+				Provides Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_FEATURES_FOUNTAIN_YOUTH_TEXT"> 
@@ -59440,7 +59455,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_LITERACY"> 
 			<Text>
-				Literacy
+				Known Technologies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_POPULATION"> 
@@ -66671,7 +66686,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.5.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.5.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101346,7 +101361,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.5.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.5.6[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113960,7 +113975,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science from every Specialist.
+				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+10% [ICON_RESEARCH] Science while the Empire is happy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_TEXT"> 
@@ -114020,7 +114035,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_Gold] Gold from [ICON_RESEARCH] Science buildings.
+				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_TEXT"> 
@@ -114188,17 +114203,17 @@ The ship has weather'd every rack; the prize we sought is won."
 				At various times, nations transporting large amounts of treasure and trade goods have resorted to convoys of transports to improve the chances that the cargo would actually arrive at its destination. The most famous was the annual Spanish treasure fleet that brought gold, silver, spices, tobacco, pearls and other riches from the West Indies to Spanish ports in Europe from 1566 to 1790 AD. The sack of Spanish Havana by French privateers and attacks on lone galleons by English buccaneers moved the Spanish to institute the convoys between the New World and Europe. Although the seas are relatively safe from pirates now, during wartime maritime nations still organize convoys to improve the chances of merchant ships arriving intact.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION"> 
+		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION"> 
 			<Text>
-				Resource Extraction
+				Specialization
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resource Extraction[ENDCOLOR][NEWLINE]May build Oil and Uranium Refineries. Uranium and Oil Refineries provide +3 [ICON_PRODUCTION] Production and +25% [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]May buy up to 5 Specialization Centers. These buildings provide +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each specialist worked in the city.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_RESOURCE_EXTRACTION_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_TEXT"> 
 			<Text>
 				In colonialism, natural resources are extracted from the colonized territory and refined from raw material into processed goods in the imperial core. These goods are then sold back into the colony, achieving massive profits.
 			</Text>
@@ -114300,7 +114315,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% [ICON_PRODUCTION] Production. Provides a free Uranium Refinery in the Capital.
+				[COLOR_POSITIVE_TEXT]Alternative Energy[ENDCOLOR][NEWLINE]Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% [ICON_PRODUCTION] Production. Provides a free Uranium Enrichment Plant in the Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ALTERNATIVE_ENERGY_TEXT"> 
@@ -120230,6 +120245,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMCITIESREL">
 			<Text>
 				Number of Cities Following Player's Religion
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
+			<Text>
+				Total [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -134614,7 +134634,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith per city with an adjacent Forest upon the discovery of Philosophy. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent Forest tiles. This bonus doubles at the discovery of Theology.
+				+1 [ICON_FOOD] Food per city with an adjacent Forest. Bonus increases to +2 [ICON_FOOD] Food in Cities with 3 or more adjacent Forest tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT"> 
@@ -135319,7 +135339,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.
+				Whenever a player on your team expends Great People, recieve some small yields in every city.[NEWLINE]+1 [ICON_RESEARCH] Science whenever a Scientist is expended.[NEWLINE]+1 [ICON_PEACE] Faith whenever a Prophet is expended.[NEWLINE]+1 [ICON_GOLD] Gold whenever a Merchant is expended.[NEWLINE]+1 [ICON_PRODUCTION] Production whenever a Engineer is expended.[NEWLINE]+1 [ICON_CULTURE] Culture whenever a Writer, Artist or Musician is used.[NEWLINE]These yields cap at the number of players on your team.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
@@ -142691,13 +142711,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +1 [ICON_RESEARCH] Science from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -142790,7 +142810,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
-			<Text>+2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +3 [ICON_CULTURE] Culture from Gardens</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture from Gardens</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT">
@@ -142805,7 +142825,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Shrines, +3 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Shrines, +3 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
@@ -142859,7 +142879,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SUN_GOD" />
 		<Row Tag="TXT_KEY_BELIEF_SUN_GOD">
-			<Text>+1 [ICON_FOOD] Food from Bananas, Olives, Citrus and Cocoa</Text>
+			<Text>+1 [ICON_FOOD] Food from Gems, Bananas, Olives, Citrus and Cocoa</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
@@ -142969,7 +142989,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist.
+				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist, and gives +2 [ICON_RESEARCH] Science on Specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
@@ -143208,7 +143228,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fukujin</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN">
-			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries</Text>
+			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries. [COLOR_RED] Cannot be picked with Wikala.[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_FUK2_SHORT">
+			<Text>Wikala</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_FUK2">
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production from Caravansaries. [COLOR_RED] Cannot be picked with Fukujin.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN_SHORT">
 			<Text>Xian</Text>
@@ -143226,7 +143252,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Zodiac</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +4 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, and +1 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT">
 			<Text>Hawk's Spirit</Text>
@@ -143245,7 +143271,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
-				+1 [ICON_FOOD] Food +1 [ICON_PEACE] Faith from Bananas, Citrus, Olives and Cocoa
+				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Gems, Bananas, Citrus, Olives and Cocoa
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
@@ -143356,7 +143382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE], +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_STUPA_SHORT">
 			<Text>Stupas</Text>
@@ -143574,24 +143600,44 @@ The ship has weather'd every rack; the prize we sought is won."
 				Economic Union Production Building
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT">
 			<Text>
-				Uranium Refinery
+				Uranium Enrichment Plant
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY_DESC">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT_DESC">
 			<Text>
 				Provides +2 [ICON_RES_URANIUM] Uranium.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_URANIUM_REFINERY_STRATEGY">
+		<Replace Tag="TXT_KEY_BUILDING_URANIUM_ENRICHMENT_PLANT_STRATEGY">
 			<Text>
-				The Uranium Refinery extracts and refines Uranium from seemingly nowhere. It provides +2 [ICON_RES_URANIUM] Uranium, as well as providing [ICON_PRODUCTION] Production and [ICON_GOLD] Gold on [ICON_RES_URANIUM] Uranium tiles.
+				The Uranium Enrichment Plant refines Uranium from seemingly nowhere. It provides +2 [ICON_RES_URANIUM] Uranium, as well as providing [ICON_PRODUCTION] Production and [ICON_GOLD] Gold on [ICON_RES_URANIUM] Uranium tiles. Limit 5 in your empire.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER">
+			<Text>
+				Specialization Center
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER_DESC">
+			<Text>
+				Provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each Specialist worked in this city. Limit 5 per empire.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER_STRATEGY">
+			<Text>
+				The Specialization Center provides a multitude of yields for worked specialists.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_SPECIALIZATION_CENTER_HELP">
+			<Text>
+				The Specialization Center should be bought in a city which can work a lot of specialists. Remember, it's free!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
 			<Text>
-				+2 [ICON_PEACE] Faith from buildings enabled by Follower religious beliefs.
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
