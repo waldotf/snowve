@@ -27589,6 +27589,11 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WATERMILL</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -31341,7 +31346,7 @@ Fruitstrike
 			<CityGrowthModifier>0</CityGrowthModifier>
 			<FaithFromKills>0</FaithFromKills>
 			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>1</RiverHappiness>
+			<RiverHappiness>0</RiverHappiness>
 			<HappinessPerCity>0</HappinessPerCity>
 			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
 			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
