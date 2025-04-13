@@ -339,6 +339,8 @@ public:
 	void ChangeGoldSpentUpgrades(int iChange);
 	int GetKingsdayCount() const;
 	void ChangeKingsdayCount(int iChange);
+	int GetTotalScience() const;
+	void ChangeTotalScience(int iChange);
 	int calculateNumCitiesFollowingReligion();
 	bool GetMayaBoostScientist() const;
 	void SetMayaBoostScientist(bool bValue);
@@ -1934,6 +1936,7 @@ protected:
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;
 	int m_iKingsdayCount;
+	int m_iTotalScience;
 	int m_bMayaBoostScientist;
 	int m_bMayaBoostEngineers;
 	int m_bMayaBoostMerchants;

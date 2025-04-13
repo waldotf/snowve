@@ -8148,6 +8148,39 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		{
 			iYield += GET_PLAYER(getOwner()).GetCoastalCityYieldChange(eYield);
 		}
+		// celts UA
+		if((YieldTypes)eYield == YIELD_FOOD)
+		{
+			if(GET_PLAYER(getOwner()).GetPlayerTraits()->IsFoodFromForest())
+			{
+				// See how many tiles adjacent to city are forest
+				int iAdjacentForests = 0;
+
+				for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; ++iDirectionLoop)
+				{
+					CvPlot* pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iDirectionLoop));
+					if(pAdjacentPlot != NULL)
+					{
+						if(pAdjacentPlot->getFeatureType() == FEATURE_FOREST)
+						{
+							iAdjacentForests++;
+							if(iAdjacentForests > 2)
+								break;
+						}
+					}
+				}
+
+				// If 3 or more, bonus is +2
+				if(iAdjacentForests > 2)
+				{
+					iYield += 2;
+				}
+				else if(iAdjacentForests > 0)
+				{
+					iYield += 1;
+				}		
+			}
+		}
 
 		// Capital Mod
 		if(pCity->isCapital())

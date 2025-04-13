@@ -419,11 +419,34 @@ Panels = {
 					end
 				end	
 			end
+
+			local function RefreshHorizontalScales(minTurn, maxTurn)
+				
+				local turnIncrements = (maxTurn - minTurn) / (#g_GraphHorizontalMarkers - 1);
+								
+				for i,v in ipairs(g_GraphHorizontalMarkers) do
+					if(i == #g_GraphHorizontalMarkers) then
+						--v:SetText(GetShortDateString(finalTurn, calendarType, gameSpeedType, startYear));
+						v:SetText(Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", maxTurn));
+					else
+						local turnIncrement = math.floor((i - 1) * turnIncrements) + minTurn;
+						if(turnIncrement < initialTurn) then
+							v:SetText("");	
+						else
+							--v:SetText(GetShortDateString(turnIncrement, calendarType, gameSpeedType, startYear));
+							v:SetText(Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", turnIncrement));
+						end
+					end
+				end
+			end
 						
 			local numSegments = 100;
 			local numVerts = numSegments + 1;
 			
 			function DrawGraph(playerInfo, color, scoreType, graphWidth, minX, maxX, yScale, yOffset)
+				if(color == nil) then
+					return
+				end
 									
 				local xScale = graphWidth / (maxX - minX);
 				
@@ -517,7 +540,35 @@ Panels = {
 					end
 				end
 			end
+
+			local minTurn = finalTurn
+			local maxTurn = initialTurn
+			for i,v in ipairs(playerInfos) do
+				for turn, score in pairs(v.Scores) do
+					local s = score[indexName];
+					if(s) then
+						if(s ~= 0) then
+							if turn < minTurn then
+								minTurn = turn;
+								print("updated min turn to " .. turn)
+							end
+							if turn > maxTurn then
+								maxTurn = turn;
+								print("updated max turn to " .. turn)
+							end
+						end
+					end
+				end
+			end
+
+			if minTurn > maxTurn then
+				minTurn = initialTurn;
+				maxTurn = finalTurn;
+				print("min and max turn set to default values")
+			end
 			
+			RefreshHorizontalScales(minTurn, maxTurn)
+
 			if(minScore ~= nil) then	-- this usually means that there were no values for that dataset.
 				
 				Controls.NoGraphData:SetHide(true);
@@ -533,18 +584,16 @@ Panels = {
 				
 				RefreshVerticalScales(minScore, maxScore);
 				
-				local minTurn, maxTurn = panel.PadHorizontalValues(initialTurn, finalTurn);
-				
 				for i,v in ipairs(playerInfos) do
 					local graphLegend = panel.GraphLegendsByPlayer[i];
-					local isHidden = not graphLegend.ShowHide:IsChecked();
+					--local isHidden = not graphLegend.ShowHide:IsChecked();
 				
 					panel.SegmentsByPlayer[i] = DrawGraph(v, panel.PlayerGraphColors[i], indexName, graphWidth, minTurn, maxTurn, YScale, minScore); 
-					if(isHidden == true) then
+					--[[if(isHidden == true) then
 						for _, instance in ipairs(panel.SegmentsByPlayer[i]) do
 							instance.LineSegment:SetHide(true);					
 						end
-					end
+					end--]]
 				end
 				
 				
@@ -564,28 +613,6 @@ Panels = {
 			local startYear = g_ReplayInfo.StartYear;
 			local calendarType = GameInfo.Calendars[g_ReplayInfo.Calendar].Type;
 			local gameSpeedType = GameInfo.GameSpeeds[g_ReplayInfo.GameSpeed].Type;
-			
-			function RefreshHorizontalScales()
-				
-				local minTurn, maxTurn = panel.PadHorizontalValues(initialTurn, finalTurn);
-				
-				local turnIncrements = (maxTurn - minTurn) / (#g_GraphHorizontalMarkers - 1);
-								
-				for i,v in ipairs(g_GraphHorizontalMarkers) do
-					if(i == #g_GraphHorizontalMarkers) then
-						--v:SetText(GetShortDateString(finalTurn, calendarType, gameSpeedType, startYear));
-						v:SetText(Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", finalTurn));
-					else
-						local turnIncrement = math.floor((i - 1) * turnIncrements) + minTurn;
-						if(turnIncrement < initialTurn) then
-							v:SetText("");	
-						else
-							--v:SetText(GetShortDateString(turnIncrement, calendarType, gameSpeedType, startYear));
-							v:SetText(Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", turnIncrement));
-						end
-					end
-				end
-			end
 			
 			function RefreshCivilizations()
 			
@@ -642,16 +669,7 @@ Panels = {
 					colorNotUnique[color.Type] = true;
 					return false;
 				end
-					
-				--[[function DetermineGraphColor(playerColor)
-					if(IsUniqueColor(GameInfo.Colors[playerColor.PrimaryColor])) then
-						return GameInfo.Colors[playerColor.PrimaryColor];
-					elseif(IsUniqueColor(GameInfo.Colors[playerColor.SecondaryColor])) then
-						return GameInfo.Colors[playerColor.SecondaryColor];
-					else
-						--error("Could not find a unique color");
-						return {Type = "COLOR_GREEN", Red = 0, Green = 1, Blue = 0, Alpha = 1,};
-					end--]]
+
 				function DetermineGraphColor(i)
 					local playernum = i;
 					local hue = 0;
@@ -706,7 +724,6 @@ Panels = {
 			end
 			
 			RefreshCivilizations();
-			RefreshHorizontalScales();
 			
 			Controls.GraphLegendStack:CalculateSize();
 			Controls.GraphLegendStack:ReprocessAnchoring();

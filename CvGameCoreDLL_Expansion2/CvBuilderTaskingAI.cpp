@@ -1260,7 +1260,7 @@ void CvBuilderTaskingAI::AddImprovingPlotsDirectives(CvUnit* pUnit, CvPlot* pPlo
 #endif
 
 	// celtic rule: if this is a forest tile next to a city, do not improve this tile with a normal improvement
-	if (m_pPlayer->GetPlayerTraits()->IsFaithFromUnimprovedForest() && eExistingImprovement == NO_IMPROVEMENT)
+	if (m_pPlayer->GetPlayerTraits()->IsFoodFromForest() && eExistingImprovement == NO_IMPROVEMENT)
 	{
 		CvCity* pNextCity = pPlot->GetAdjacentCity();
 		if (pNextCity && pNextCity->getOwner() == m_pPlayer->GetID())
@@ -2079,7 +2079,7 @@ void CvBuilderTaskingAI::AddChopDirectives(CvUnit* pUnit, CvPlot* pPlot, int iMo
 	}
 
 	// celtic rule: if this is a forest tile next to a city, do not chop the trees
-	if (m_pPlayer->GetPlayerTraits()->IsFaithFromUnimprovedForest())
+	if (m_pPlayer->GetPlayerTraits()->IsFoodFromForest())
 	{
 		CvCity* pAdjacentCity = pPlot->GetAdjacentCity();
 		if (pAdjacentCity && pAdjacentCity->getOwner() == m_pPlayer->GetID())
@@ -2249,7 +2249,7 @@ void CvBuilderTaskingAI::AddChopDirectives(CvUnit* pUnit, CvPlot* pPlot, int iMo
 	{
 		iWeight = iWeight / 4;
 	}
-	if (m_pPlayer->GetPlayerTraits()->IsFaithFromUnimprovedForest() && eFeature == FEATURE_FOREST)
+	if (m_pPlayer->GetPlayerTraits()->IsFoodFromForest() && eFeature == FEATURE_FOREST)
 	{
 		iWeight = iWeight / 4;
 	}
@@ -3436,7 +3436,7 @@ void CvBuilderTaskingAI::UpdateProjectedPlotYields(CvPlot* pPlot, BuildTypes eBu
 		m_aiProjectedPlotYields[ui] = pPlot->getYieldWithBuild(eBuild, (YieldTypes)ui, false, m_pPlayer->GetID());
 		m_aiProjectedPlotYields[ui] = max(m_aiProjectedPlotYields[ui], 0);
 #ifdef AUI_WORKER_FIX_CELTIC_IMPROVE_UNIMPROVED_FORESTS
-		if (ui == YIELD_FAITH && m_pPlayer->GetPlayerTraits()->IsFaithFromUnimprovedForest() && pPlot->getImprovementType() == NO_IMPROVEMENT)
+		if (ui == YIELD_FAITH && m_pPlayer->GetPlayerTraits()->IsFoodFromForest() && pPlot->getImprovementType() == NO_IMPROVEMENT)
 		{
 			CvBuildInfo* pBuildInfo = GC.getBuildInfo(eBuild);
 			if (pBuildInfo && (pBuildInfo->getImprovement() != NO_IMPROVEMENT || pBuildInfo->isFeatureRemove(FEATURE_FOREST)))

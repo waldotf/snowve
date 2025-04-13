@@ -114,7 +114,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_bNoHillsImprovementMaintenance(false),
 	m_bTechBoostFromCapitalScienceBuildings(false),
 	m_bStaysAliveZeroCities(false),
-	m_bFaithFromUnimprovedForest(false),
+	m_bFoodFromForest(false),
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	m_bSeaTradeRoutesArePlunderImmune(false),
 #endif
@@ -738,9 +738,9 @@ bool CvTraitEntry::IsStaysAliveZeroCities() const
 }
 
 /// Accessor: does this civ get Faith from settling cities near Forest?
-bool CvTraitEntry::IsFaithFromUnimprovedForest() const
+bool CvTraitEntry::IsFoodFromForest() const
 {
-	return m_bFaithFromUnimprovedForest;
+	return m_bFoodFromForest;
 }
 
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
@@ -1241,7 +1241,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_bNoHillsImprovementMaintenance = kResults.GetBool("NoHillsImprovementMaintenance");
 	m_bTechBoostFromCapitalScienceBuildings = kResults.GetBool("TechBoostFromCapitalScienceBuildings");
 	m_bStaysAliveZeroCities = kResults.GetBool("StaysAliveZeroCities");
-	m_bFaithFromUnimprovedForest = kResults.GetBool("FaithFromUnimprovedForest");
+	m_bFoodFromForest = kResults.GetBool("FoodFromForest");
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	m_bSeaTradeRoutesArePlunderImmune = kResults.GetBool("SeaTradeRoutesArePlunderImmune");
 #endif
@@ -1767,9 +1767,9 @@ void CvPlayerTraits::InitPlayerTraits()
 			{
 				m_bStaysAliveZeroCities = true;
 			}
-			if(trait->IsFaithFromUnimprovedForest())
+			if(trait->IsFoodFromForest())
 			{
-				m_bFaithFromUnimprovedForest = true;
+				m_bFoodFromForest = true;
 			}
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 			if(trait->IsSeaTradeRoutesArePlunderImmune())
@@ -2062,7 +2062,7 @@ void CvPlayerTraits::Reset()
 	m_bNoHillsImprovementMaintenance = false;
 	m_bTechBoostFromCapitalScienceBuildings = false;
 	m_bStaysAliveZeroCities = false;
-	m_bFaithFromUnimprovedForest = false;
+	m_bFoodFromForest = false;
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	m_bSeaTradeRoutesArePlunderImmune = false;
 #endif
@@ -3265,7 +3265,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	kStream >> m_bTechBoostFromCapitalScienceBuildings;
 	kStream >> m_bStaysAliveZeroCities;
 
-	kStream >> m_bFaithFromUnimprovedForest;
+	kStream >> m_bFoodFromForest;
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	kStream >> m_bSeaTradeRoutesArePlunderImmune;
 #endif
@@ -3550,7 +3550,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_bNoHillsImprovementMaintenance;
 	kStream << m_bTechBoostFromCapitalScienceBuildings;
 	kStream << m_bStaysAliveZeroCities;
-	kStream << m_bFaithFromUnimprovedForest;
+	kStream << m_bFoodFromForest;
 #ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	kStream << m_bSeaTradeRoutesArePlunderImmune;
 #endif
