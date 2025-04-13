@@ -27589,6 +27589,11 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_FUKUJIN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<Happiness>2</Happiness>
@@ -28714,7 +28719,7 @@ Fruitstrike
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>

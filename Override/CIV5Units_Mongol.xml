@@ -142810,7 +142810,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
-			<Text>+2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +3 [ICON_CULTURE] Culture from Gardens</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture from Gardens</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT">
