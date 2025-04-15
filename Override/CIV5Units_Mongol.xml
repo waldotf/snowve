@@ -143230,10 +143230,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN">
 			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries. [COLOR_RED] Cannot be picked with Wikala.[ENDCOLOR]</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_FUK2_SHORT">
+		<Row Tag="TXT_KEY_BELIEF_WIKALA_SHORT">
 			<Text>Wikala</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_FUK2">
+		<Row Tag="TXT_KEY_BELIEF_WIKALA">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production from Caravansaries. [COLOR_RED] Cannot be picked with Fukujin.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN_SHORT">
