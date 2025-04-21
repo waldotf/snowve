@@ -17316,7 +17316,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_HELP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS] Happiness in the City when purchased.
+				+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness in the City when purchased.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
@@ -142806,11 +142806,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production from Water Mills and Lighthouses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Water Mills and Lighthouses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture from Gardens</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +2 [ICON_CULTURE] Culture from Gardens</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT">
@@ -143230,10 +143230,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN">
 			<Text>+2 [ICON_HAPPINESS_1] Happiness from Caravansaries. [COLOR_RED] Cannot be picked with Wikala.[ENDCOLOR]</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_WIKALA_SHORT">
+		<Row Tag="TXT_KEY_BELIEF_FUK2_SHORT">
 			<Text>Wikala</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_WIKALA">
+		<Row Tag="TXT_KEY_BELIEF_FUK2">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production from Caravansaries. [COLOR_RED] Cannot be picked with Fukujin.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_XIAN_SHORT">

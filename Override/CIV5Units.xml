@@ -27604,7 +27604,7 @@ Fruitstrike
 			<Happiness>2</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_WIKALA</BeliefType>
+			<BeliefType>BELIEF_FUK2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -28724,7 +28724,7 @@ Fruitstrike
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
@@ -28763,13 +28763,13 @@ Fruitstrike
 			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_WIKALA</BeliefType>
+			<BeliefType>BELIEF_FUK2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_WIKALA</BeliefType>
+			<BeliefType>BELIEF_FUK2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
@@ -36180,9 +36180,9 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
-			<Type>BELIEF_WIKALA</Type>
-			<Description>TXT_KEY_BELIEF_WIKALA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_WIKALA_SHORT</ShortDescription>
+			<Type>BELIEF_FUK2</Type>
+			<Description>TXT_KEY_BELIEF_FUK2</Description>
+			<ShortDescription>TXT_KEY_BELIEF_FUK2_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
 		<Delete Type="BELIEF_HOLY_ORDER" />
