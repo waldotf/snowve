@@ -312745,11 +312745,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CONSULATES</PolicyType>
-			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
-			<Count>1</Count>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CONSULATES</PolicyType>
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
 			<Count>1</Count>
 		</Row>
