@@ -96191,7 +96191,6 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 			<TrainedFreePromotion>PROMOTION_MORALE</TrainedFreePromotion>
-			<XBuiltTriggersIdeologyChoice>1</XBuiltTriggersIdeologyChoice>
 		</Row>
 		<Row> 
 			<Type>BUILDING_IRON_FIST</Type> 
