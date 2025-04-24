@@ -2431,7 +2431,7 @@ function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
 
 	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
-		local UraniumBuilding = GameInfoTypes["BUILDING_URANIUM_REFINERY"];
+		local UraniumBuilding = GameInfoTypes["BUILDING_URANIUM_ENRICHMENT_PLANT"];
 		local pCity = player:GetCapitalCity(); 
 		local iNumToSet = pCity:GetNumBuilding(UraniumBuilding) + 1
 		pCity:SetNumRealBuilding(UraniumBuilding, iNumToSet)
