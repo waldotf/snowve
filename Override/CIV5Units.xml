@@ -44609,6 +44609,11 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BRUNE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_TRADINGPOST</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
@@ -113954,12 +113959,6 @@ Fruitstrike
 			<Count>1</Count>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
-			<UnitClassType>UNITCLASS_WORKBOAT</UnitClassType>
-			<UnitAIType>UNITAI_SETTLE</UnitAIType>
-			<Count>1</Count>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_FRANKS</CivilizationType>
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
@@ -120344,11 +120343,6 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_VENEZ</CivilizationType>
 			<UnitClassType>UNITCLASS_GALLEASS</UnitClassType>
 			<UnitType>UNIT_VENETIAN_GALLEASS</UnitType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
-			<UnitClassType>UNITCLASS_WORKBOAT</UnitClassType>
-			<UnitType>UNIT_NELAYAN</UnitType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_FRANKS</CivilizationType>
@@ -173899,12 +173893,12 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
 			<TechType>TECH_FLIGHT</TechType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<TechType>TECH_ASTRONOMY</TechType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<TechType>TECH_ECONOMICS</TechType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -174442,6 +174436,22 @@ Fruitstrike
 			<TerrainType>TERRAIN_COAST</TerrainType>
 		</Row>
 		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
 			<TerrainType>TERRAIN_HILL</TerrainType>
 		</Row>
@@ -174657,11 +174667,26 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -177379,6 +177404,64 @@ Fruitstrike
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>TERRAIN_IMPROVEMENT_ICON_ATLAS_EXP2</IconAtlas> 
+		</Row>
+
+		<!--Brunei Land Kampong Ayer-->
+		<Row>
+			<ID>48</ID>
+			<Type>IMPROVEMENT_LAND_AYER</Type>
+			<Description>TXT_KEY_IMPROVEMENT_AYER</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_AYER_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CL_KAMPUNG</ArtDefineTag>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
+			<HillsMakesValid>false</HillsMakesValid>
+			<FreshWaterMakesValid>false</FreshWaterMakesValid>
+			<RiverSideMakesValid>true</RiverSideMakesValid>
+			<NoFreshWater>false</NoFreshWater>
+			<RequiresFlatlands>false</RequiresFlatlands>
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
+			<RequiresFeature>false</RequiresFeature>
+			<RequiresImprovement>false</RequiresImprovement>
+			<RemovesResource>false</RemovesResource>
+			<PromptWhenComplete>false</PromptWhenComplete>
+			<Coastal>false</Coastal>
+			<Water>false</Water>
+			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
+			<DisplacePillager>false</DisplacePillager>
+			<BuildableOnResources>false</BuildableOnResources>
+			<BarbarianCamp>false</BarbarianCamp>
+			<Goody>false</Goody>
+			<Permanent>false</Permanent>
+			<OutsideBorders>false</OutsideBorders>
+			<InAdjacentFriendly>false</InAdjacentFriendly>
+			<IgnoreOwnership>false</IgnoreOwnership>
+			<OnlyCityStateTerritory>false</OnlyCityStateTerritory>
+			<GraphicalOnly>false</GraphicalOnly>
+			<CreatedByGreatPerson>false</CreatedByGreatPerson>
+			<NoTwoAdjacent>false</NoTwoAdjacent>
+			<AdjacentLuxury>false</AdjacentLuxury>
+			<AllowsWalkWater>false</AllowsWalkWater>
+			<CultureAdjacentSameType>0</CultureAdjacentSameType>
+			<TilesPerGoody>0</TilesPerGoody>
+			<GoodyRange>0</GoodyRange>
+			<FeatureGrowth>0</FeatureGrowth>
+			<UpgradeTime>0</UpgradeTime>
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
+			<HillsUpgradeMod>0</HillsUpgradeMod>
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
+			<DefenseModifier>0</DefenseModifier>
+			<NearbyEnemyDamage>0</NearbyEnemyDamage>
+			<PillageGold>10</PillageGold>
+			<ResourceExtractionMod>0</ResourceExtractionMod>
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
+			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBombRadius>0</CultureBombRadius>
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>BRUNE_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
 
@@ -264259,7 +264342,6 @@ Fruitstrike
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea>
 			<RiverTradeRoad>false</RiverTradeRoad>
 			<AngerFreeIntrusionOfCityStates>false</AngerFreeIntrusionOfCityStates>
-			<FreeBuilding>BUILDING_BRUNE</FreeBuilding>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
@@ -276095,6 +276177,14 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_NELAYAN</UnitType>
 			<BuildType>BUILD_AYER</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_AYER</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_LAND_AYER</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_NELAYAN</UnitType>
