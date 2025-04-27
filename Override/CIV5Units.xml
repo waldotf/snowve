@@ -28898,7 +28898,7 @@ Fruitstrike
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>6</YieldChange>
+			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GODDESS_HUNT</BeliefType>
