@@ -36388,6 +36388,14 @@ Fruitstrike
 			<HappinessPerCity>1</HappinessPerCity>
 			<MinPopulation>6</MinPopulation>
 		</Row>
+		<Row>
+			<Type>BELIEF_GODDESS_JOY</Type>
+			<Description>TXT_KEY_BELIEF_GODDESS_JOY</Description>
+			<ShortDescription>TXT_KEY_BELIEF_GODDESS_JOY_SHORT</ShortDescription>
+			<Follower>true</Follower>
+			<HappinessPerCity>1</HappinessPerCity>
+			<MinPopulation>6</MinPopulation>
+		</Row>
 		<Delete Type="BELIEF_EVANGELISM" />
 		<Delete Type="BELIEF_APOSTOLIC_PALACE" />
 		<Delete Type="BELIEF_CITY_OF_GOD" />
