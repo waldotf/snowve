@@ -282368,7 +282368,15 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_AIR_II</PromotionType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_NUCLEAR_MISSILE</UnitType>
+			<UnitType>UNIT_TACTICAL_NUKE</UnitType>
+			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_DIRTY_NUKE</UnitType>
+			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ICBM_NUKE</UnitType>
 			<PromotionType>PROMOTION_NUKEIMMUNE</PromotionType>
 		</Row>
 		<Row>
@@ -307528,7 +307536,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>2</Range>
+			<Range>3</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_TACTICAL_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -307617,7 +307625,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>2</Range>
+			<Range>3</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_DIRTY_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -307706,7 +307714,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>6</Range>
+			<Range>7</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_ICBM_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>

@@ -143691,7 +143691,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_NUKE_THROW_HELP">
 			<Text>
-				6 Range
+				5 Range
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_METAL_NUKE_THROW">

@@ -44114,15 +44114,15 @@
 		</Row>
         <Row>
 			<Type>PROMOTION_NUKEIMMUNE</Type>
-			<Description>TXT_KEY_PROMOTION_NUKEIMMUNE</Description>
-			<Help>TXT_KEY_PROMOTION_NUKEIMMUNE_HELP</Help>
+			<Description>TXT_KEY_PROMOTION_NUKE_IMMUNE</Description>
+			<Help>TXT_KEY_PROMOTION_NUKE_IMMUNE_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<OrderPriority>1</OrderPriority>
 			<NukeImmune>TRUE</NukeImmune>
 			<PortraitIndex>22</PortraitIndex>
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_NUKEIMMUNE</PediaEntry>
+			<PediaEntry>TXT_KEY_PROMOTION_NUKE_IMMUNE</PediaEntry>
 		</Row>
 		<Row> 
 			<Type>PROMOTION_SWISS_MOUNTAINEER</Type> 
@@ -44978,7 +44978,7 @@
 			<Help>TXT_KEY_PROMOTION_NUKE_THROW_HELP</Help>
 			<PortraitIndex>34</PortraitIndex>
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<RangeChange>6</RangeChange>
+			<RangeChange>5</RangeChange>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>
