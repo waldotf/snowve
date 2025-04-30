@@ -258024,12 +258024,6 @@ Fruitstrike
 	</Table>
 	<Trait_FreeResourceFirstXCities>
 		<Delete />
-		<Row> 
-			<TraitType>TRAIT_TA_SETI</TraitType> 
-			<ResourceType>RESOURCE_IRON</ResourceType> 
-			<ResourceQuantity>1</ResourceQuantity> 
-			<NumCities>1</NumCities> 
-		</Row>
 	</Trait_FreeResourceFirstXCities>
 
 	<Table name="Trait_ImprovementYieldChanges">
