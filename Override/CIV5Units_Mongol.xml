@@ -13436,7 +13436,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
-				+1 [ICON_GOLD] Gold from each city following this religion. +6 [ICON_CULTURE] Culture from the Palace. 
+				+1 [ICON_GOLD] Gold from each city following this religion. +5 [ICON_CULTURE] Culture from the Palace. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT"> 
@@ -13682,6 +13682,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_LOVE_SHORT"> 
 			<Text>
 				Goddess of Love
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_GODDESS_JOY_SHORT"> 
+			<Text>
+				Goddess of Joy
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_STRATEGY"> 
@@ -17932,7 +17937,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STPETERS_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral and Great Prophet.[NEWLINE][NEWLINE]Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral.[NEWLINE][NEWLINE]Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities. The production cost is fixed to one city cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SUBTERRANEAN_COLONY"> 
@@ -18292,7 +18297,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VILNIUS_HELP"> 
 			<Text>
-			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Spawns a free Great Prophet. The cost goes up the more cities there are in the empire.	
+			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Spawns a free Great Prophet. The cost is fixed to one city cost and only requires a temple in this city.	
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI"> 
@@ -142862,6 +142867,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_GODDESS_LOVE" > 
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from cities with at least 6 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_GODDESS_JOY" > 
+			<Text>+1 [ICON_HAPPINESS_1] Happiness from cities with at least 6 [ICON_CITIZEN] Citizens.</Text>
+		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SPIRITUALS" />
 		<Row Tag="TXT_KEY_BELIEF_SPIRITUALS">
 			<Text>+2 [ICON_PEACE] Faith from Plantations</Text>
@@ -143237,13 +143245,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +1 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +2 [ICON_HAPPINESS_1] Happiness from Castles.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +2 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +3 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PEACE] Faith, and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, and +2 [ICON_PRODUCTION] Production from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>
@@ -143517,7 +143525,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, Great Writer, Great Artist, and Great Prophet.
+				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_ARTIST] Great Artist, and Great Prophet.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
