@@ -113781,7 +113781,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. 50% Production Towards Armories and Military Academies.
+				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_POPULISM"> 
