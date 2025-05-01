@@ -134535,7 +134535,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Completing a building provides one time +5 [ICON_FOOD] Food in that City. Promoting Units provides [ICON_PEACE] Faith.
+				Completing a building provides one time +5 [ICON_FOOD] Food in that City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
@@ -143066,7 +143066,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hammam</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
-			<Text>Unique Zoo, only available to the Ottomans. It provides additional +4 [ICON_GOLD], but is much more expensive; it may be bought with 130 [ICON_PEACE] Faith or 250 [ICON_GOLD].</Text>
+			<Text>Unique Zoo, only available to the Ottomans. It provides additional +4 [ICON_GOLD], but is much more expensive; it may be bought with 130 [ICON_PEACE] Faith or 250 [ICON_GOLD]. Units trained in this city earn [ICON_PEACE] Faith from kills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>

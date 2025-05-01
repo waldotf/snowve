@@ -93840,6 +93840,7 @@ Fruitstrike
 			<IconAtlas>EXPANSION2_BUILDING_ATLAS</IconAtlas>
 			<PortraitIndex>11</PortraitIndex>
 			<UnlockedByBelief>true</UnlockedByBelief>
+			<TrainedFreePromotion>PROMOTION_FAITH_FROM_KILLS</TrainedFreePromotion>
 		</Row>
 		<Row>
 			<Type>BUILDING_HUNTING_GROUNDS</Type>
