@@ -240693,7 +240693,7 @@ Fruitstrike
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
@@ -240705,7 +240705,7 @@ Fruitstrike
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
@@ -240717,7 +240717,7 @@ Fruitstrike
 			<PolicyType>POLICY_URBANIZATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
