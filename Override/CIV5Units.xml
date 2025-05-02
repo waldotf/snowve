@@ -268990,7 +268990,7 @@ Fruitstrike
 			<Type>TURNTIMER_SNAIL</Type>
 			<Description>TXT_KEY_TURNTIMER_SNAIL</Description>
 			<BaseTime>90</BaseTime>
-			<CityResource>36</CityResource>
+			<CityResource>12</CityResource>
 			<UnitResource>12</UnitResource>
 			<FirstTurnMultiplier>6</FirstTurnMultiplier>
 		</Row>
@@ -268999,7 +268999,7 @@ Fruitstrike
 			<Type>TURNTIMER_SLOW</Type>
 			<Description>TXT_KEY_TURNTIMER_SLOW</Description>
 			<BaseTime>45</BaseTime>
-			<CityResource>18</CityResource>
+			<CityResource>8</CityResource>
 			<UnitResource>6</UnitResource>
 			<FirstTurnMultiplier>5</FirstTurnMultiplier>
 		</Row>
@@ -269008,7 +269008,7 @@ Fruitstrike
 			<Type>TURNTIMER_MEDIUM</Type>
 			<Description>TXT_KEY_TURNTIMER_MEDIUM</Description>
 			<BaseTime>30</BaseTime>
-			<CityResource>12</CityResource>
+			<CityResource>6</CityResource>
 			<UnitResource>4</UnitResource>
 			<FirstTurnMultiplier>4</FirstTurnMultiplier>
 		</Row>
@@ -269017,7 +269017,7 @@ Fruitstrike
 			<Type>TURNTIMER_FAST</Type>
 			<Description>TXT_KEY_TURNTIMER_FAST</Description>
 			<BaseTime>25</BaseTime>
-			<CityResource>9</CityResource>
+			<CityResource>6</CityResource>
 			<UnitResource>3</UnitResource>
 			<FirstTurnMultiplier>3</FirstTurnMultiplier>
 		</Row>
