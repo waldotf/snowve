@@ -105,3 +105,42 @@ function countNationalWondersInCity(city)
 	end
 	return numNationalWonders
 end
+
+
+function replaceUnitType(originalUnitId, newUnitId, civType, civId)
+	local bIsActive = JFD_IsCivilisationActive(civType)
+	function replaceOldUnit(iPlayer, iUnit)
+		local pPlayer = Players[iPlayer];
+		if (pPlayer:IsEverAlive()) then
+			if (pPlayer:GetCivilizationType() == civId) then
+			if pPlayer:GetUnitByID(iUnit) ~= nil then
+				pUnit = pPlayer:GetUnitByID(iUnit);
+				if (pUnit:GetUnitType() == originalUnitId) then
+					local newUnit = pPlayer:InitUnit(newUnitId, pUnit:GetX(), pUnit:GetY())
+					newUnit:Convert(pUnit);
+				end
+			end
+		end
+	end
+
+	-- same thing as above but for if it's a worker getting captured
+	function replaceNewUnit(iPlayer, iUnit)
+		local pPlayer = Players[iPlayer];
+		if (pPlayer:IsEverAlive()) then
+			if (not pPlayer:GetCivilizationType() == civId) then
+			if pPlayer:GetUnitByID(iUnit) ~= nil then
+				pUnit = pPlayer:GetUnitByID(iUnit);
+				if (pUnit:GetUnitType() == newUnitId) then
+					local newUnit = pPlayer:InitUnit(originalUnitId, pUnit:GetX(), pUnit:GetY())
+					newUnit:Convert(pUnit);
+				end
+			end
+		end
+	end
+
+	if bIsActive then
+		Events.SerialEventUnitCreated.Add(replaceOldUnit)
+		Events.SerialEventUnitCreated.Add(replaceNewUnit)
+	end
+end
+
