@@ -5972,11 +5972,6 @@ void CvUnit::doHeal()
 	{
 		changeDamage(-(healRate(plot())));
 	}
-#ifdef ENHANCED_GRAPHS
-	int iHealed = GetCurrHitPoints() - iHealth;
-	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.ChangeUnitsDamageHealed(iHealed);
-#endif
 }
 
 //	--------------------------------------------------------------------------------
