@@ -240737,7 +240737,7 @@ Fruitstrike
 		<Row> 
 			<PolicyType>POLICY_EXPANSIONISM</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
-			<YieldType>YIELD_PRODUCTION/YieldType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>1</YieldChange> 
 		</Row> 
 		<Row>
