@@ -310041,37 +310041,37 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
