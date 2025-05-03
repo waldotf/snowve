@@ -17698,7 +17698,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SERAI_HELP"> 
 			<Text>
-				In addition to the regular effects of a Caravansary, the Serai provides +1 [ICON_GOLD] Gold per 3 [ICON_CITIZEN] Citizens, increases the city's air unit capacity by 1 and allows units to fast travel between other cities with Serais with the Airlift function.
+				In addition to the regular effects of a Caravansary, the Serai provides +1 [ICON_GOLD] Gold per 4 [ICON_CITIZEN] Citizens, increases the city's air unit capacity by 1 and allows units to fast travel between other cities with Serais with the Airlift function.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHRINE"> 
