@@ -769,178 +769,47 @@ function EAP_Embark_Fix(playerID)
 end
 GameEvents.PlayerDoTurn.Add(EAP_Embark_Fix)
 
---[[
--- New Zealand UA 
--- Original code by JDF
 
-local iCiv = GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"]
+
+-- Tongo UB food
+-- Code by JFD
+-- Hoped to edit it somewhat and make it slightly more original, but I couldn't quite change it without bringing down the balance ~EAP
+local iCiv = GameInfoTypes["CIVILIZATION_MC_TONGA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
-     
-function NZMeetBonus(playerMetID, playerID)
-			local newzciv = GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"]
-			local player = Players[playerID]
-            local playerMet = Players[playerMetID]
-            local rewardCulture = 12
-            local rewardScience = 24
-            local rewardGold = 40
-            local rewardFaith = 14
-			if playerMet:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"] then
-				for newzciv in newzciv do NZMeetBonus() end
-			end
 
-            if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"] then
-                    local random = GetRandom(1, 4)
-                    if random == 1 then
-                            player:ChangeFaith(rewardFaith)
-							if player:IsHuman() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"] and Game.GetActivePlayer() == playerID then
-								Events.GameplayAlertMessage(Locale.ConvertTextKey("You receive [COLOR_POSITIVE_TEXT]{1_Num} [ICON_PEACE] Faith[ENDCOLOR] from meeting [COLOR_POSITIVE_TEXT]{2_CivName}[ENDCOLOR]", rewardFaith, playerMet:GetName()))
-							end
-                    elseif random == 2 then
-                            player:ChangeJONSCulture(rewardCulture)
-							if player:IsHuman() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"] and Game.GetActivePlayer() == playerID then
-								Events.GameplayAlertMessage(Locale.ConvertTextKey("You receive [COLOR_POSITIVE_TEXT]{1_Num} [ICON_CULTURE] Culture[ENDCOLOR] from meeting [COLOR_POSITIVE_TEXT]{2_CivName}[ENDCOLOR]", rewardCulture, playerMet:GetName()))
-							end
-                    elseif random == 3 then
-                            Teams[player:GetTeam()]:GetTeamTechs():ChangeResearchProgress(player:GetCurrentResearch(), rewardScience, playerID)
-							if player:IsHuman() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"] and Game.GetActivePlayer() == playerID then
-								Events.GameplayAlertMessage(Locale.ConvertTextKey("You receive [COLOR_POSITIVE_TEXT]{1_Num} [ICON_RESEARCH] Science[ENDCOLOR] from meeting [COLOR_POSITIVE_TEXT]{2_CivName}[ENDCOLOR]", rewardScience, playerMet:GetName()))
-							end
-                    else
-                            player:ChangeGold(rewardGold)
-							if player:IsHuman() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"] and Game.GetActivePlayer() == playerID then
-								 Events.GameplayAlertMessage(Locale.ConvertTextKey("You receive [COLOR_POSITIVE_TEXT]{1_Num} [ICON_GOLD] Gold[ENDCOLOR] from meeting [COLOR_POSITIVE_TEXT]{2_CivName}[ENDCOLOR]", rewardGold, playerMet:GetName()))
-							end
-                          
-                    end
-            end
-end
-
--- New Zealand UU infantry Influence
--- Code by MC and JFD
-
-include("FLuaVector.lua")
--- JFD_IsInCityStateBorders
-function JFD_IsInCityStateBorders(playerID, unit)
-	local plot = unit:GetPlot()
-	if plot:GetOwner() > -1 then
-		local player = Players[plot:GetOwner()]
-		return (player:IsMinorCiv() and player:GetMinorCivFriendshipLevelWithMajor(playerID) >= 1)
-	end
-	return false
-end
-
--- MC_MaoriBattalion
-local unitPromotionMaoriID = GameInfoTypes["PROMOTION_ATTACK_AWAY_CAPITAL"]
-function MC_MaoriBattalion(playerID)
-	local player = Players[playerID]
-	if (player:IsAlive() and (not player:IsBarbarian())) then	
-		for unit in player:Units() do
-			if unit:IsHasPromotion(unitPromotionMaoriID) then
-				if JFD_IsInCityStateBorders(playerID, unit) then
-					local minorPlayerID = unit:GetPlot():GetOwner()
-					local minorPlayer = Players[minorPlayerID]
-					minorPlayer:ChangeMinorCivFriendshipWithMajor(playerID, 1)
-					if player:IsHuman() and Game.GetActivePlayer() == playerID then
-						local hex = ToHexFromGrid(Vector2(unit:GetX(), unit:GetY()))
-						Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("[ICON_WHITE]+{1_Num}[ENDCOLOR] [ICON_INFLUENCE]", 1), true)
-					end
-				end
-			end
-		end
-	end
-end
-
-
--- New Zealand UU Ironclad promo near Cities
--- Code by JDF
-
-local unitPromotionDefenderActiveID	= GameInfoTypes["PROMOTION_JFD_DEFENDER_ACTIVE"]
-local unitPromotionDefenderID		= GameInfoTypes["PROMOTION_JFD_DEFENDER"]
-function JFD_NewZealand_Defender_PlayerDoTurn(playerID)
-	local player = Players[playerID]
-	local playerTeam = Teams[player:GetTeam()]
-	if (not player:IsAlive()) then return end
-	if player:IsBarbarian() then return end
-	for unit in player:Units() do
-		local isPromotionValid = false
-		if (unit and (unit:IsHasPromotion(unitPromotionDefenderActiveID) or unit:IsHasPromotion(unitPromotionDefenderID))) then
-			local plot = unit:GetPlot()
-			if (plot and plot:IsPlayerCityRadius(playerID)) then 
-				isPromotionValid = true
-			else
-				for otherPlayerID = 0, GameDefines.MAX_MAJOR_CIVS-1, 1 do
-					local otherPlayer = Players[otherPlayerID]
-					if (otherPlayer:IsAlive() and otherPlayerID ~= playerID) then	
-						local otherTeamID = otherPlayer:GetTeam()
-						if otherPlayer:IsDoF(player:GetTeam()) then
-							if plot:IsPlayerCityRadius(otherPlayerID) then 
-								isPromotionValid = true
-								break
-							end
+local direction_types = {
+		DirectionTypes["DIRECTION_NORTHEAST"],
+		DirectionTypes["DIRECTION_NORTHWEST"],
+		DirectionTypes["DIRECTION_EAST"],
+		DirectionTypes["DIRECTION_SOUTHEAST"],
+		DirectionTypes["DIRECTION_SOUTHWEST"],
+		DirectionTypes["DIRECTION_WEST"]
+		}
+	
+function JFD_GetNumAdjacentSeaTiles(city)
+		local numAdjacentSeaTiles = 0
+		if Map.GetPlot(city:GetX(), city:GetY()) then
+				for loop, direction in ipairs(direction_types) do
+						local adjPlot = Map.PlotDirection(city:GetX(), city:GetY(), direction)
+						if adjPlot:GetTerrainType() == GameInfoTypes["TERRAIN_COAST"] then     
+								numAdjacentSeaTiles = numAdjacentSeaTiles + 1
 						end
-					end
 				end
-			end
 		end
-		if isPromotionValid then
-			if (not unit:IsHasPromotion(unitPromotionDefenderActiveID)) then
-				unit:SetHasPromotion(unitPromotionDefenderActiveID, true)
-				unit:SetHasPromotion(unitPromotionDefenderID, false)
-			end
-		else
-			if unit:IsHasPromotion(unitPromotionDefenderActiveID) then
-				unit:SetHasPromotion(unitPromotionDefenderActiveID, false)
-				unit:SetHasPromotion(unitPromotionDefenderID, true)
-			end
-		end
-	end
+		
+		return numAdjacentSeaTiles     
 end
-
-if bIsActive then
-	GameEvents.TeamMeet.Add(NZMeetBonus)
-	GameEvents.PlayerDoTurn.Add(MC_MaoriBattalion)
-	GameEvents.PlayerDoTurn.Add(JFD_NewZealand_Defender_PlayerDoTurn)
-end --]]
-
-	-- Tongo UB food
-	-- Code by JFD
-	-- Hoped to edit it somewhat and make it slightly more original, but I couldn't quite change it without bringing down the balance ~EAP
-	local iCiv = GameInfoTypes["CIVILIZATION_MC_TONGA"]
-	local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-	local direction_types = {
-            DirectionTypes["DIRECTION_NORTHEAST"],
-            DirectionTypes["DIRECTION_NORTHWEST"],
-            DirectionTypes["DIRECTION_EAST"],
-            DirectionTypes["DIRECTION_SOUTHEAST"],
-            DirectionTypes["DIRECTION_SOUTHWEST"],
-            DirectionTypes["DIRECTION_WEST"]
-            }
-     
-    function JFD_GetNumAdjacentSeaTiles(city)
-            local numAdjacentSeaTiles = 0
-            if Map.GetPlot(city:GetX(), city:GetY()) then
-                    for loop, direction in ipairs(direction_types) do
-                            local adjPlot = Map.PlotDirection(city:GetX(), city:GetY(), direction)
-                            if adjPlot:GetTerrainType() == GameInfoTypes["TERRAIN_COAST"] then     
-                                    numAdjacentSeaTiles = numAdjacentSeaTiles + 1
-                            end
-                    end
-            end
-           
-            return numAdjacentSeaTiles     
-    end
-     
-    function JFD_MalaeFood(playerID, unitID, unitX, unitY)
-            local player = Players[playerID]
-            if player:IsAlive() then
-                    for city in player:Cities() do
-                            if city:IsHasBuilding(GameInfoTypes["BUILDING_MC_TONGAN_MALAE"]) and JFD_GetNumAdjacentSeaTiles(city) >= 3 then
-                                    city:SetNumRealBuilding(GameInfoTypes["BUILDING_MC_MALAE_FOOD"], 1)
-                            end
-                    end
-            end
-    end
+	
+function JFD_MalaeFood(playerID, unitID, unitX, unitY)
+		local player = Players[playerID]
+		if player:IsAlive() then
+				for city in player:Cities() do
+						if city:IsHasBuilding(GameInfoTypes["BUILDING_MC_TONGAN_MALAE"]) and JFD_GetNumAdjacentSeaTiles(city) >= 3 then
+								city:SetNumRealBuilding(GameInfoTypes["BUILDING_MC_MALAE_FOOD"], 1)
+						end
+				end
+		end
+end
 
 if bIsActive then
    GameEvents.PlayerDoTurn.Add(JFD_MalaeFood)
@@ -1179,21 +1048,6 @@ GameEvents.UnitSetXY.Add(TurksGeneralbonus)
 include("FLuaVector.lua")
 
 local ottoID = GameInfoTypes.CIVILIZATION_OTTOMAN
-
-function OttoPromotion(ownerId, unitId, ePromotion)
-	local player = Players[ownerId]
-	if player:IsAlive() and player:GetCivilizationType() == ottoID then
-		local unit = player:GetUnitByID(unitId)
-		local xp = unit:GetExperience()
-		local needed = unit:ExperienceNeeded()
-		local faith = math.ceil(needed / 3)
-		player:ChangeFaith(faith)
-		if player:IsHuman() and Game.GetActivePlayer() == ownerId then
-			local hex = ToHexFromGrid(Vector2(unit:GetX(), unit:GetY()))
-			Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("+{1_Num}[ENDCOLOR] [ICON_PEACE]", faith), true)
-		end
-	end
-end
 
 function OttoCityBuiltBuilding(playerID, cityID)
 	local player = Players[playerID]
@@ -1952,201 +1806,42 @@ end
 -- Author: lek10
 -- DateCreated: 11/21/2018 5:29:36 PM
 --------------------------------------------------------------
-local sUnitType = "UNIT_INQUISITOR"
 local iProphetID = GameInfo.Units.UNIT_INQUISITOR.ID
 local iProphetOverride = GameInfo.Units.UNIT_MPIAMBINA.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_MALAGASY"].ID
 local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-function MadaOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == iProphetID) then
-                    local newUnit = pPlayer:InitUnit(iProphetOverride, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(MadaOverride)
-end
+replaceUnitType(iProphetID, iProphetOverride, iCiv, iCivType)
 
 
-----////--------------------------------------------------
-				--- ARGENTINA WORKER ---
-----////--------------------------------------------------
-
-local OldUnitType = "UNIT_WORKER"
+-- Argentina worker
 local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
 local newUnitID = GameInfo.Units.UNIT_ARGENTINA_WORKER.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_ARGENTINA"].ID
 local iCiv = GameInfoTypes["CIVILIZATION_ARGENTINA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+replaceUnitType(oldUnitID, newUnitID, iCiv, iCivType)
 
-function ArgentinaWorkerOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(ArgentinaWorkerOverride)
-end
-
-
--- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
-
-local OldUnitType = "UNIT_ARGENTINA_WORKER"
-local oldUnitID = GameInfo.Units.UNIT_ARGENTINA_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_ARGENTINA"].ID
-
-function ArgentinaWorkerROverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (not pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(ArgentinaWorkerROverride)
-end
-
-----////--------------------------------------------------
-				--- CHILE ADMIRAL ---
-----////--------------------------------------------------
-
-local OldUnitType = "UNIT_GREAT_ADMIRAL"
+-- Chile Great Admiral
 local oldUnitID = GameInfo.Units.UNIT_GREAT_ADMIRAL.ID
 local newUnitID = GameInfo.Units.UNIT_CHILE_GREAT_ADMIRAL.ID
 local iCivType = GameInfo.Civilizations["CIVILIZATION_CHILE"].ID
 local iCiv = GameInfoTypes["CIVILIZATION_CHILE"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+replaceUnitType(oldUnitID, newUnitID, iCiv, iCivType)
 
-function ChileAdmiralOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
 
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(ChileAdmiralOverride)
-end
-
---- Now reverse it so other civs wont get it by various means
-local OldUnitType = "UNIT_CHILE_GREAT_ADMIRAL"
-local oldUnitID = GameInfo.Units.UNIT_CHILE_GREAT_ADMIRAL.ID
-local newUnitID = GameInfo.Units.UNIT_GREAT_ADMIRAL.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_CHILE"].ID
-
-function ChileAdmiralROverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (not pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(ChileAdmiralROverride)
-end
-
-----////--------------------------------------------------
-				--- VIETNAM WORKER ---
-----////--------------------------------------------------
-
-local OldUnitType = "UNIT_WORKER"
+-- Vietnaum WORKER
 local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
 local newUnitID = GameInfo.Units.UNIT_VIETNAM_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_VIET"].ID
+local iCivId = GameInfo.Civilizations["CIVILIZATION_VIET"].ID
 local iCiv = GameInfoTypes["CIVILIZATION_VIET"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-function VietnamWorkerOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(VietnamWorkerOverride)
-end
+replaceUnitType(oldUnitID, newUnitID, iCiv, iCivId)
 
 
--- Now reverse!! I typed this backwards so you will get a better explantion below in similar functions but right now I couldnt be bothered copy-pasting so I decided instead, to write this novel. ~EAP
-
-local OldUnitType = "UNIT_VIETNAM_WORKER"
-local oldUnitID = GameInfo.Units.UNIT_VIETNAM_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_WORKER.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_VIET"].ID
-
-function ArgentinaWorkerROverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (not pPlayer:GetCivilizationType() == iCivType) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == oldUnitID) then
-                    local newUnit = pPlayer:InitUnit(newUnitID, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(VietnamWorkerROverride)
-end
+-- ZULU WORKER
+local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_ZULU_WORKER.ID
+local iCivId = GameInfo.Civilizations["CIVILIZATION_ZULU"].ID
+local iCiv = GameInfoTypes["CIVILIZATION_ZULU"]
+replaceUnitType(oldUnitID, newUnitID, iCiv, iCivId)
 
 
 
@@ -2431,7 +2126,7 @@ function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
 
 	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
-		local UraniumBuilding = GameInfoTypes["BUILDING_URANIUM_REFINERY"];
+		local UraniumBuilding = GameInfoTypes["BUILDING_URANIUM_ENRICHMENT_PLANT"];
 		local pCity = player:GetCapitalCity(); 
 		local iNumToSet = pCity:GetNumBuilding(UraniumBuilding) + 1
 		pCity:SetNumRealBuilding(UraniumBuilding, iNumToSet)

@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_GOLD] Gold, and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -5380,7 +5380,7 @@
 			<Text>Westernization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
-			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
+			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
 			<Text>Ataturk</Text>
@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.6.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -14516,7 +14516,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
+				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT"> 
@@ -15373,7 +15373,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_HELP"> 
 			<Text>
-				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion, without the associated Culture cost.
+				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion, without the associated Culture cost. Gives +1 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_PEDIA"> 
@@ -15383,7 +15383,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_STRATEGY"> 
 			<Text>
-				The Obelisk grows your borders, just like a monument should.
+				The Obelisk grows your borders, just like a monument should. It also gives food, because why shouldn't it?
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CANDI_DESC"> 
@@ -16619,7 +16619,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KREPOST_HELP"> 
 			<Text>
-				+15 XP for all Units. [ICON_CULTURE] Culture and [ICON_GOLD] Gold costs of acquiring new tiles reduced by 25% in this city.
+				In additional to the normal effects of a Library, [ICON_CULTURE] Culture and [ICON_GOLD] Gold costs of acquiring new tiles reduced by 25% in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KYAWWAT"> 
@@ -17316,7 +17316,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_HELP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS] Happiness in the City when purchased.
+				+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture. +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness in the City when purchased.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHINSEN_STRATEGY"> 
@@ -17572,6 +17572,27 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[NEWLINE][TAB][TAB]"When we build, let us think that we build forever."[NEWLINE][TAB][TAB] - John Ruskin[NEWLINE][TAB]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_BRUNE_REFINERY"> 
+			<Text>
+				BMPC Plant
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_BRUNE_REFINERY_HELP"> 
+			<Text>
+				Unique Building for Brunei. Replaces the Oil Refinery. Requires no [ICON_RES_OIL] Oil resources nearby. Provides +3 [ICON_RES_OIL] Oil. +9 [ICON_PRODUCTION] Production and +9 [ICON_GOLD] Gold from [ICON_RES_OIL] Oil.
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_BUILDING_BRUNE_REFINERY_PEDIA"> 
+			<Text>
+				An oil refinery or petroleum refinery is an industrial process plant where petroleum (crude oil) is transformed and refined into useful products such as gasoline (petrol), diesel fuel, asphalt base, fuel oils, heating oil, kerosene, liquefied petroleum gas and petroleum naphtha. Petrochemicals feedstock like ethylene and propylene can also be produced directly by cracking crude oil without the need of using refined products of crude oil such as naphtha. The crude oil feedstock has typically been processed by an oil production plant. There is usually an oil depot at or near an oil refinery for the storage of incoming crude oil feedstock as well as bulk liquid products. In 2020, the total capacity of global refineries for crude oil was about 101.2 million barrels per day.
+
+				[NEWLINE]Oil refineries are typically large, sprawling industrial complexes with extensive piping running throughout, carrying streams of fluids between large chemical processing units, such as distillation columns. In many ways, oil refineries use much of the technology and can be thought of, as types of chemical plants. Since December 2008, the world’s largest oil refinery has been the Jamnagar Refinery owned by Reliance Industries, located in Gujarat, India, with a processing capacity of 1.24 million barrels (197,000 m3). Some modern petroleum refineries process as much as 800,000 to 900,000 barrels (120,000 to 143,000 cubic meters) of crude oil per day.
+
+				[NEWLINE]An oil refinery is considered an essential part of the downstream side of the petroleum industry.
+
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_REFINERY"> 
 			<Text>
 				Oil Refinery
@@ -17672,7 +17693,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SERAI_HELP"> 
 			<Text>
-				In addition to the regular effects of a Caravansary, the Serai provides +1 [ICON_GOLD] Gold per 3 [ICON_CITIZEN] Citizens, increases the city's air unit capacity by 1 and allows units to fast travel between other cities with Serais with the Airlift function.
+				In addition to the regular effects of a Caravansary, the Serai provides +1 [ICON_GOLD] Gold per 4 [ICON_CITIZEN] Citizens, increases the city's air unit capacity by 1 and allows units to fast travel between other cities with Serais with the Airlift function.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SHRINE"> 
@@ -17911,7 +17932,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STPETERS_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral and Great Prophet.[NEWLINE][NEWLINE]Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral.[NEWLINE][NEWLINE]Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities. The production cost is fixed to one city cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SUBTERRANEAN_COLONY"> 
@@ -18271,7 +18292,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VILNIUS_HELP"> 
 			<Text>
-			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Spawns a free Great Prophet. The cost goes up the more cities there are in the empire.	
+			[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Doubles religious pressure emanating from this City.[NEWLINE][NEWLINE]Spawns a free Great Prophet. The cost is fixed to one city cost and only requires a temple in this city.	
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI"> 
@@ -66686,7 +66707,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.6.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101361,7 +101382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.6.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113755,7 +113776,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. 50% Production Towards Armories and Military Academies.
+				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_POPULISM"> 
@@ -113975,7 +113996,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+10% [ICON_RESEARCH] Science while the Empire is happy.
+				[COLOR_POSITIVE_TEXT]Secularism[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science from Specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SECULARISM_TEXT"> 
@@ -114300,7 +114321,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories. 
+				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+3 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_TEXT"> 
@@ -134409,7 +134430,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE"> 
 			<Text>
-				Start with a Nelayan.
+				Upon discovery of Optics, +3 [ICON_PRODUCTION] Production from Lakes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE_SHORT"> 
@@ -134419,7 +134440,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS"> 
 			<Text>
-				Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
+				Roads can be constructed without The Wheel. City connected to the capital recieve +1 [ICON_PRODUCTION] and +1 [ICON_CULTURE] at The Wheel.[NEWLINE]Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS_SHORT"> 
@@ -134509,7 +134530,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Completing a building provides one time +5 [ICON_FOOD] Food in that City. Promoting Units provides [ICON_PEACE] Faith.
+				Completing a building provides one time +5 [ICON_FOOD] Food in that City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
@@ -142711,13 +142732,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_FAITH] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +2 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -142806,11 +142827,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_WATERS" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_WATERS">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness in cities on rivers and Lighthouses, +1 [ICON_PRODUCTION] Production from Water Mills and Lighthouses.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Water Mills and Lighthouses.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture from Gardens</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, and +2 [ICON_CULTURE] Culture from Gardens</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_PEACE_GARDEN_SHORT">
@@ -142989,7 +143010,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist, and gives +2 [ICON_RESEARCH] Science on Specialists.
+				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant a free Great Scientist, and gives +10% [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP">
@@ -143037,7 +143058,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hammam</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
-			<Text>Unique Zoo, only available to the Ottomans. It provides additional +4 [ICON_GOLD], but is much more expensive; it may be bought with 130 [ICON_PEACE] Faith or 250 [ICON_GOLD].</Text>
+			<Text>Unique Zoo, only available to the Ottomans. It provides additional +4 [ICON_GOLD], but is much more expensive; it may be bought with 130 [ICON_PEACE] Faith or 250 [ICON_GOLD]. Units trained in this city earn [ICON_PEACE] Faith from kills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_STEAM">
 			<Text>Steam Mill</Text>
@@ -143216,7 +143237,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Anointed Defenders</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ANOINTED_DEFENDERS">
-			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +1 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Castles.</Text>
+			<Text>+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Walls. +2 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from Castles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -143496,7 +143517,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_GENERAL] Great General, Great Writer, Great Artist, and Great Prophet.
+				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_ARTIST] Great Artist, and Great Prophet.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
@@ -143662,7 +143683,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_NUKE_THROW_HELP">
 			<Text>
-				6 Range
+				5 Range
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_METAL_NUKE_THROW">
