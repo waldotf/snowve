@@ -13684,11 +13684,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Goddess of Love
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_GODDESS_JOY_SHORT"> 
-			<Text>
-				Goddess of Joy
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_STRATEGY"> 
 			<Text>
 				+30% increase in city [ICON_RANGE_STRENGTH] Ranged Combat Strength
@@ -142865,9 +142860,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<!-- Pantheons -->
 		<Delete Tag="TXT_KEY_BELIEF_GODDESS_LOVE" /> 
 		<Row Tag="TXT_KEY_BELIEF_GODDESS_LOVE" > 
-			<Text>+1 [ICON_HAPPINESS_1] Happiness from cities with at least 6 [ICON_CITIZEN] Citizens.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BELIEF_GODDESS_JOY" > 
 			<Text>+1 [ICON_HAPPINESS_1] Happiness from cities with at least 6 [ICON_CITIZEN] Citizens.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SPIRITUALS" />
