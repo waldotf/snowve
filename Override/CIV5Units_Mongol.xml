@@ -15378,7 +15378,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_HELP"> 
 			<Text>
-				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion, without the associated Culture cost.
+				Requires no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Expands borders by 2 tiles upon completion, without the associated Culture cost. Gives +1 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_PEDIA"> 
@@ -15388,7 +15388,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BURIAL_TOMB_STRATEGY"> 
 			<Text>
-				The Obelisk grows your borders, just like a monument should.
+				The Obelisk grows your borders, just like a monument should. It also gives food, because why shouldn't it?
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CANDI_DESC"> 
