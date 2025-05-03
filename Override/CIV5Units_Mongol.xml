@@ -5380,7 +5380,7 @@
 			<Text>Westernization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
-			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
+			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
 			<Text>Ataturk</Text>
