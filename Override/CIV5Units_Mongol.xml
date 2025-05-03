@@ -134445,7 +134445,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS"> 
 			<Text>
-				Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
+				Roads can be constructed without The Wheel. City connected to the capital recieve +1 [ICON_PRODUCTION] and +1 [ICON_CULTURE] at The Wheel.[NEWLINE]Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS_SHORT"> 
