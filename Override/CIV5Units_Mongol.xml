@@ -16619,7 +16619,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KREPOST_HELP"> 
 			<Text>
-				+15 XP for all Units. [ICON_CULTURE] Culture and [ICON_GOLD] Gold costs of acquiring new tiles reduced by 25% in this city.
+				In additional to the normal effects of a Library, [ICON_CULTURE] Culture and [ICON_GOLD] Gold costs of acquiring new tiles reduced by 25% in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KYAWWAT"> 
