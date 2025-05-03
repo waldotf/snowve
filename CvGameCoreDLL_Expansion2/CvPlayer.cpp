@@ -19690,7 +19690,8 @@ int CvPlayer::GetScienceFromHappinessTimes100() const
 #ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
 		if (!bIgnoreHappinessRequirement && GetExcessHappiness() >= 0)
 #else
-		if(GetExcessHappiness() >= 0)
+		//if(GetExcessHappiness() >= 0)
+		if(true)
 #endif
 		{
 			int iFreeScience = GetScienceFromCitiesTimes100(false) * getHappinessToScience();

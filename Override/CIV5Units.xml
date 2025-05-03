@@ -224157,8 +224157,8 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
-			<GridY>3</GridY>
+			<GridX>4</GridX>
+			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
@@ -224318,7 +224318,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
+			<GridX>5</GridX>
 			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -224479,7 +224479,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>5</GridX>
+			<GridX>3</GridX>
 			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -224640,8 +224640,8 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
-			<GridY>2</GridY>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
@@ -224802,7 +224802,7 @@ Fruitstrike
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
 			<GridX>1</GridX>
-			<GridY>1</GridY>
+			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
@@ -243800,12 +243800,12 @@ Fruitstrike
 			<PrereqPolicy>POLICY_NAVAL_TRADITION</PrereqPolicy>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_SOVEREIGNTY</PolicyType>
+			<PolicyType>POLICY_SECULARISM</PolicyType>
 			<PrereqPolicy>POLICY_HUMANISM</PrereqPolicy>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_SECULARISM</PolicyType>
-			<PrereqPolicy>POLICY_SOVEREIGNTY</PolicyType>
+			<PrereqPolicy>POLICY_FREE_THOUGHT</PrereqPolicy>
 		</Row>
 	</Policy_PrereqPolicies>
 
