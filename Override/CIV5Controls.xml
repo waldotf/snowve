@@ -2689,7 +2689,7 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>false</Water>
 			<CanBeEmbarked>false</CanBeEmbarked>
-			<PrereqTech>TECH_SAILING</PrereqTech>
+			<PrereqTech>TECH_OPTICS</PrereqTech>
 			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>35</IconIndex>
@@ -3397,8 +3397,8 @@
 			<ShowInPedia>true</ShowInPedia> 
 			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
-        <Row>
-            <ID>63</ID>
+    <Row>
+      <ID>63</ID>
 			<Type>BUILD_FARMERS_MARKET</Type>
 			<Description>TXT_KEY_BUILD_FARMERS_MARKET</Description>
 			<Help>TXT_KEY_BUILD_CONSUMED_HELP</Help>
@@ -3539,6 +3539,67 @@
 			<ImprovementType>IMPROVEMENT_WELL</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>33</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
+		<Row>
+			<Type>BUILD_LAND_AYER</Type>
+			<Description>TXT_KEY_BUILD_AYER</Description>
+			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation>
+			<HotKey>KB_K</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>97</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_OPTICS</PrereqTech>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<IconIndex>4</IconIndex>
+			<IconAtlas>BRUNE_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
+		<Row>
+			<Type>BUILD_ROAD_ZULU</Type>
+			<Description>TXT_KEY_BUILD_ROAD</Description>
+			<Help>TXT_KEY_BUILD_ROAD_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_ROAD_REC</Recommendation>
+			<HotKey>KB_R</HotKey>
+			<HotKeyPriority>1</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>99</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>true</CtrlDownAlt>
+			<Time>200</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
+			<RouteType>ROUTE_ROAD</RouteType>
+			<EntityEvent>ENTITY_EVENT_SHOVEL</EntityEvent>
+			<IconIndex>24</IconIndex>
 			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
@@ -44084,15 +44145,15 @@
 		</Row>
         <Row>
 			<Type>PROMOTION_NUKEIMMUNE</Type>
-			<Description>TXT_KEY_PROMOTION_NUKEIMMUNE</Description>
-			<Help>TXT_KEY_PROMOTION_NUKEIMMUNE_HELP</Help>
+			<Description>TXT_KEY_PROMOTION_NUKE_IMMUNE</Description>
+			<Help>TXT_KEY_PROMOTION_NUKE_IMMUNE_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<OrderPriority>1</OrderPriority>
 			<NukeImmune>TRUE</NukeImmune>
 			<PortraitIndex>22</PortraitIndex>
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_NUKEIMMUNE</PediaEntry>
+			<PediaEntry>TXT_KEY_PROMOTION_NUKE_IMMUNE</PediaEntry>
 		</Row>
 		<Row> 
 			<Type>PROMOTION_SWISS_MOUNTAINEER</Type> 
@@ -44948,7 +45009,7 @@
 			<Help>TXT_KEY_PROMOTION_NUKE_THROW_HELP</Help>
 			<PortraitIndex>34</PortraitIndex>
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<RangeChange>6</RangeChange>
+			<RangeChange>5</RangeChange>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

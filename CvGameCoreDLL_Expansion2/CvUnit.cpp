@@ -5972,11 +5972,6 @@ void CvUnit::doHeal()
 	{
 		changeDamage(-(healRate(plot())));
 	}
-#ifdef ENHANCED_GRAPHS
-	int iHealed = GetCurrHitPoints() - iHealth;
-	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.ChangeUnitsDamageHealed(iHealed);
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -16291,10 +16286,14 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 	if (iChange != 0)
 #endif
 #ifdef ENHANCED_GRAPHS
-	if (ePlayer != NO_PLAYER && getUnitCombatType() != NO_UNITCOMBAT && iChange > 0)
+	if (ePlayer != NO_PLAYER && IsCombatUnit() && iChange > 0)
 	{
 		GET_PLAYER(ePlayer).ChangeUnitsDamageDealt(iChange);
 		GET_PLAYER(getOwner()).ChangeUnitsDamageTaken(iChange);
+	}
+	if (IsCombatUnit() && iChange < 0)
+	{
+		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(iChange);
 	}
 #endif
 	return setDamage((getDamage() + iChange), ePlayer, fAdditionalTextDelay, pAppendText);
