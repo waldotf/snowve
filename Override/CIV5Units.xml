@@ -28626,21 +28626,9 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
