@@ -2766,7 +2766,7 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 								}
 								else
 								{
-									iNukeDamage = pkAttacker->getUnitInfo().GetNukeCityDamage(iDistance);
+									iNukeDamage = pkAttacker->getUnitInfo().GetNukeCityDamage(iDistance)+pLoopCity->getNukeModifier();
 								}
 								CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, piDamageMembers, iMaxDamageMembers, pLoopUnit);
 								if(pkDamageEntry)

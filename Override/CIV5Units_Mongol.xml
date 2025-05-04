@@ -15234,7 +15234,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOMB_SHELTER_STRATEGY"> 
 			<Text>
-				Bomb Shelters reduce population loss from a nuclear attack on this city by 75%. Duck and Cover!
+				Bomb Shelters reduce population loss from a nuclear attack on this city by 75%, and reduces damage dealt to units in the city by 50. Duck and Cover!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOROBUDUR"> 
