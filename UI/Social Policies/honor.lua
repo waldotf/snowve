@@ -1,12 +1,3 @@
--- Author: Fuckyoself
---------------------------------------------------------------
-
-
-
-
-
-
-
 function UpdateDiscipline(playerID)
 	local player = Players[playerID]
 	for city in player:Cities() do
@@ -23,7 +14,7 @@ function Discipline_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
 	if (player:IsEverAlive()) then
-	if (policyID == GameInfo.Policies["POLICY_DISCIPLINE"].ID) then
+	if (policyID == GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID) then
 		UpdateDiscipline(playerID)
 	end
     end
@@ -33,7 +24,7 @@ function Discipline_PlayerDoTurn(playerID)
 
 	local player = Players[playerID]
 	if (player:IsEverAlive()) then
-	if player:HasPolicy(GameInfo.Policies["POLICY_DISCIPLINE"].ID) then
+	if player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID) then
 		UpdateDiscipline(playerID)
 	end
     end
@@ -72,7 +63,7 @@ function honorOnUnitCreated(playerID, unitID)
     local unit = player:GetUnitByID(unitID)
 
     -- Check if the unit is a settler
-    if unit:GetUnitType() == GameInfoTypes.UNIT_SETTLER then
+    if unit:GetUnitClassType() == GameInfoTypes.UNITCLASS_SETTLER then
         local capital = player:GetCapitalCity()
 
         if unit:GetPlot() == capital:Plot() then
