@@ -1304,5 +1304,8 @@ ContextPtr:LoadNewContext("maori")
 ContextPtr:LoadNewContext("aksum")
 ContextPtr:LoadNewContext("england")
 ContextPtr:LoadNewContext("honor")
+ContextPtr:LoadNewContext("revealcap")
+ContextPtr:LoadNewContext("cultureburst")
+ContextPtr:LoadNewContext("liberty")
 
 

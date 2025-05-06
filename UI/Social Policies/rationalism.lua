@@ -1,8 +1,3 @@
--- Author: Fuckyoself
---------------------------------------------------------------
-
-
-
 function UpdateHumanism(iPlayer)
 	local player = Players[iPlayer]
 	local pCapital = player:GetCapitalCity()
