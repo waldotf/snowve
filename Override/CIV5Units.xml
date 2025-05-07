@@ -312526,22 +312526,22 @@ Fruitstrike
 		<Row>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
