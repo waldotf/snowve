@@ -276550,6 +276550,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ZULU_WORKER</UnitType>
+			<BuildType>BUILD_FARM</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ZULU_WORKER</UnitType>
 			<BuildType>BUILD_MINE</BuildType>
 		</Row>
 		<Row>
@@ -276562,7 +276566,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ZULU_WORKER</UnitType>
-			<BuildType>BUILD_ARGENTINA_PASTURE</BuildType>
+			<BuildType>BUILD_PASTURE</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ZULU_WORKER</UnitType>
@@ -312522,22 +312526,22 @@ Fruitstrike
 		<Row>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
