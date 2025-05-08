@@ -310625,8 +310625,13 @@ Fruitstrike
 	<Belief_YieldChangeTradeRoute>
 		<Row>
 			<BeliefType>BELIEF_ALT</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ALT</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 
