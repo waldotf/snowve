@@ -24047,7 +24047,7 @@
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
@@ -27390,7 +27390,7 @@
 			<PlayerCultureModifier>0</PlayerCultureModifier>
 			<GoldPerFollowingCity>0</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>75</GoldPerFirstCityConversion>
+			<GoldPerFirstCityConversion>60</GoldPerFirstCityConversion>
 			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
 			<SpreadDistanceModifier>0</SpreadDistanceModifier>
 			<SpreadStrengthModifier>0</SpreadStrengthModifier>
@@ -34384,18 +34384,6 @@
 			<Type>BUILDINGCLASS_CULTURAL_CENTERS</Type>
 			<Description>TXT_KEY_BUILDING_STUPA</Description>
 			<DefaultBuilding>BUILDING_CULTURAL_CENTERS</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-		<Row>
-			<ID>534</ID>
-			<Type>BUILDINGCLASS_TWOPOP</Type>
-			<Description>TXT_KEY_BUILDING_STUPA</Description>
-			<DefaultBuilding>BUILDING_TWOPOP</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
@@ -42126,7 +42114,7 @@
 		<Row>
 			<BuildingType>BUILDING_EMBASSY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_EMBASSY</BuildingType>
@@ -43418,7 +43406,7 @@
 		<Row> 
 			<BuildingType>BUILDING_YESHIVA</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>4</Yield> 
+			<Yield>5</Yield> 
 		</Row>
 
 		<Row> 
@@ -75593,7 +75581,7 @@
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<Cost>-1</Cost>
-			<FaithCost>300</FaithCost>
+			<FaithCost>225</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
@@ -81747,22 +81735,6 @@
 			<NeverCapture>true</NeverCapture>
 			<Cost>-1</Cost>
 			<BuildingClass>BUILDINGCLASS_CULTURAL_CENTERS</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>15</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_2</IconAtlas>
-			<GreatWorkCount>-1</GreatWorkCount>
-		</Row>
-		<Row>
-			<ID>582</ID>
-			<Type>BUILDING_TWOPOP</Type>
-			<Description>trait</Description>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<NeverCapture>true</NeverCapture>
-			<Cost>-1</Cost>
-			<BuildingClass>BUILDINGCLASS_TWOPOP</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>15</PortraitIndex>
@@ -137982,7 +137954,7 @@
 			<StartingWorkerUnits>0</StartingWorkerUnits> 
 			<StartingExploreUnits>0</StartingExploreUnits> 
 			<StartingGold>10</StartingGold> 
-			<StartingCulture>0</StartingCulture> 
+			<StartingCulture>100</StartingCulture> 
 			<FreePopulation>0</FreePopulation> 
 			<LaterEraBuildingConstructMod>0</LaterEraBuildingConstructMod> 
 			<StartPercent>10</StartPercent> 
@@ -204848,7 +204820,7 @@
 			<FreeUnitsPopulationPercent>0</FreeUnitsPopulationPercent> 
 			<FreeMilitaryUnitsPopulationPercent>0</FreeMilitaryUnitsPopulationPercent> 
 			<HappinessPerGarrisonedUnit>1</HappinessPerGarrisonedUnit> 
-			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit> 
+			<CulturePerGarrisonedUnit>1</CulturePerGarrisonedUnit> 
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute> 
 			<HappinessPerXPopulation>0</HappinessPerXPopulation> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
@@ -221009,11 +220981,6 @@
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_HONOR</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_PIETY_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<CultureChange>3</CultureChange>
@@ -221468,57 +221435,57 @@
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
-			<ProductionModifier>10</ProductionModifier> 
+			<ProductionModifier>15</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
@@ -221876,6 +221843,12 @@
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_HONOR</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
 		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
@@ -222123,12 +222096,6 @@
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>5</YieldChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_REPUBLIC</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_TWOPOP</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
 		</Row>
 	</Policy_BuildingClassYieldChanges> 
 
@@ -232043,7 +232010,7 @@
 			<Help>TXT_KEY_TECH_STEEL_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>485</Cost> 
+			<Cost>735</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_MEDIEVAL</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -232318,7 +232285,7 @@
 			<Help>TXT_KEY_TECH_GUNPOWDER_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>880</Cost> 
+			<Cost>730</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_RENAISSANCE</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -248806,59 +248773,59 @@
 	<TurnTimers>
 		<Delete />
 
-		<Row> 
-			<ID>0</ID> 
-			<Type>TURNTIMER_STATIC</Type> 
-			<Description>TXT_KEY_TURNTIMER_STATIC</Description> 
-			<BaseTime>60</BaseTime> 
-			<CityResource>3</CityResource> 
-			<UnitResource>1</UnitResource> 
-			<FirstTurnMultiplier>4</FirstTurnMultiplier> 
+		<Row>
+			<ID>0</ID>
+			<Type>TURNTIMER_STATIC</Type>
+			<Description>TXT_KEY_TURNTIMER_STATIC</Description>
+			<BaseTime>30</BaseTime>
+			<CityResource>3</CityResource>
+			<UnitResource>1</UnitResource>
+			<FirstTurnMultiplier>4</FirstTurnMultiplier>
 		</Row>
-		<Row> 
-			<ID>1</ID> 
-			<Type>TURNTIMER_SNAIL</Type> 
-			<Description>TXT_KEY_TURNTIMER_SNAIL</Description> 
-			<BaseTime>35</BaseTime> 
-			<CityResource>12</CityResource> 
-			<UnitResource>6</UnitResource> 
-			<FirstTurnMultiplier>6</FirstTurnMultiplier> 
+		<Row>
+			<ID>1</ID>
+			<Type>TURNTIMER_SNAIL</Type>
+			<Description>TXT_KEY_TURNTIMER_SNAIL</Description>
+			<BaseTime>60</BaseTime>
+			<CityResource>12</CityResource>
+			<UnitResource>12</UnitResource>
+			<FirstTurnMultiplier>6</FirstTurnMultiplier>
 		</Row>
-		<Row> 
-			<ID>2</ID> 
-			<Type>TURNTIMER_SLOW</Type> 
-			<Description>TXT_KEY_TURNTIMER_SLOW</Description> 
-			<BaseTime>30</BaseTime> 
-			<CityResource>10</CityResource> 
-			<UnitResource>5</UnitResource> 
-			<FirstTurnMultiplier>5</FirstTurnMultiplier> 
+		<Row>
+			<ID>2</ID>
+			<Type>TURNTIMER_SLOW</Type>
+			<Description>TXT_KEY_TURNTIMER_SLOW</Description>
+			<BaseTime>30</BaseTime>
+			<CityResource>8</CityResource>
+			<UnitResource>6</UnitResource>
+			<FirstTurnMultiplier>5</FirstTurnMultiplier>
 		</Row>
-		<Row> 
-			<ID>3</ID> 
-			<Type>TURNTIMER_MEDIUM</Type> 
-			<Description>TXT_KEY_TURNTIMER_MEDIUM</Description> 
-			<BaseTime>25</BaseTime> 
-			<CityResource>8</CityResource> 
-			<UnitResource>4</UnitResource> 
-			<FirstTurnMultiplier>4</FirstTurnMultiplier> 
+		<Row>
+			<ID>3</ID>
+			<Type>TURNTIMER_MEDIUM</Type>
+			<Description>TXT_KEY_TURNTIMER_MEDIUM</Description>
+			<BaseTime>25</BaseTime>
+			<CityResource>6</CityResource>
+			<UnitResource>4</UnitResource>
+			<FirstTurnMultiplier>4</FirstTurnMultiplier>
 		</Row>
-		<Row> 
-			<ID>4</ID> 
-			<Type>TURNTIMER_FAST</Type> 
-			<Description>TXT_KEY_TURNTIMER_FAST</Description> 
-			<BaseTime>23</BaseTime> 
-			<CityResource>6</CityResource> 
-			<UnitResource>3</UnitResource> 
-			<FirstTurnMultiplier>3</FirstTurnMultiplier> 
+		<Row>
+			<ID>4</ID>
+			<Type>TURNTIMER_FAST</Type>
+			<Description>TXT_KEY_TURNTIMER_FAST</Description>
+			<BaseTime>20</BaseTime>
+			<CityResource>6</CityResource>
+			<UnitResource>3</UnitResource>
+			<FirstTurnMultiplier>3</FirstTurnMultiplier>
 		</Row>
-		<Row> 
-			<ID>5</ID> 
-			<Type>TURNTIMER_BLAZING</Type> 
-			<Description>TXT_KEY_TURNTIMER_BLAZING</Description> 
-			<BaseTime>20</BaseTime> 
-			<CityResource>4</CityResource> 
-			<UnitResource>2</UnitResource> 
-			<FirstTurnMultiplier>2</FirstTurnMultiplier> 
+		<Row>
+			<ID>5</ID>
+			<Type>TURNTIMER_BLAZING</Type>
+			<Description>TXT_KEY_TURNTIMER_BLAZING</Description>
+			<BaseTime>20</BaseTime>
+			<CityResource>6</CityResource>
+			<UnitResource>2</UnitResource>
+			<FirstTurnMultiplier>2</FirstTurnMultiplier>
 		</Row>
 	</TurnTimers> 
 
