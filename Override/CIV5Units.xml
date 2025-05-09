@@ -298469,8 +298469,8 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_BAZOOKA_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BAZOOKA_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_BAZOOKA</Help>
-			<Combat>60</Combat>
-			<RangedCombat>90</RangedCombat>
+			<Combat>80</Combat>
+			<RangedCombat>100</RangedCombat>
 			<Cost>610</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
