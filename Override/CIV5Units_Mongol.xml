@@ -90133,7 +90133,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v6.21[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v6.22[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -101221,7 +101221,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the [ICON_CAPITAL] Capital. +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold from Barracks. +50% [ICON_PRODUCTION] Production towards constructing Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the [ICON_CAPITAL] Capital. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold from Barracks. +50% [ICON_PRODUCTION] Production towards constructing Barracks. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for each enemy unit killed. Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101236,7 +101236,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE]Adopting Liberty will provide 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] per city. Unlocks building the Pyramids.[NEWLINE][NEWLINE]Adopting all policies in the Liberty tree will grant a free Great Person of your choice EXCEPT a [ICON_GREAT_GENERAL] Great General near the [ICON_CAPITAL] Capital and +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders. All cities gain +10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
+				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE]Adopting Liberty will provide 1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] per city. Unlocks building the Pyramids.[NEWLINE][NEWLINE]Adopting all policies in the Liberty tree will grant a free Great Person of your choice EXCEPT a [ICON_GREAT_GENERAL] Great General near the [ICON_CAPITAL] Capital and +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders. All cities gain +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_ORDER"> 
@@ -102246,7 +102246,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units provide +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][NEWLINE]Provides 1 free Scout and +100% [ICON_PRODUCTION] Production towards the next Settler trained in the [ICON_CAPITAL] Capital. 
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE]Garrisoned units provide +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][NEWLINE]Provides 1 free Scout and +100% [ICON_PRODUCTION] Production towards the next Settler trained in the [ICON_CAPITAL] Capital. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -131264,7 +131264,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the Palace. +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the Palace. +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT">
@@ -132190,7 +132190,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE">
 			<Text>
-				+50 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] when each city first converts to this religion.
+				+40 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] when each city first converts to this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE_SHORT">
@@ -132365,7 +132365,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -135457,7 +135457,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jinja</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA">
-			<Text>Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Jinjas[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +15 XP to units trained in this city. +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units)</Text>
+			<Text>Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Jinjas[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +15 XP to units trained in this city. +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
 			<Text>Jinjas</Text>

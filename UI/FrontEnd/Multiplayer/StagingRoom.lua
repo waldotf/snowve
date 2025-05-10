@@ -2016,7 +2016,7 @@ local civilizations = {
 	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
 	"Hawai'i", "Hittites", "Hungary", "Huns", "Iceland", "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy", "Japan", "Jerusalem", "Khmer", "Kongo", "Korea", "Lithuania", "Macedonia", "Madagascar", "Manchuria", "Maori", 
 	"Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
-	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus"
+	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus", "Ethiopia", "Greece", "Morocco", "Polynesia", "United Kingdom"
 }
 
 
@@ -2025,7 +2025,7 @@ function GetRandomCivilizations()
     local chosenCivs = {}
     local civPool = { unpack(civilizations) }  
 
-    for i = 1, 5 do
+    for i = 1, 1 do
         local randomIndex = math.random(#civPool)
         table.insert(chosenCivs, civPool[randomIndex])
         table.remove(civPool, randomIndex)  -- Remove selected civilization to avoid duplicates
