@@ -8610,7 +8610,7 @@
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE_SHORT">
-			<Text>The Great Unfication</Text>
+			<Text>The Great Unification</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE">
 			<Text>Chops yield both [ICON_PRODUCTION] Production and [ICON_FOOD] Food.</Text>
