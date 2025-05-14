@@ -19,3 +19,20 @@ function NQMP_Aesthetics_OnPolicyAdopted(playerID, policyID)
     end
 end
 GameEvents.PlayerAdoptPolicy.Add(NQMP_Aesthetics_OnPolicyAdopted);
+
+
+
+function AestheticsSpecialistFood(playerID, policyID)
+
+	local player = Players[playerID]
+	if (policyID == GameInfo.Policies["POLICY_CULTURAL_CENTERS"].ID) then
+		local pCity = player:GetCapitalCity();
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_CULTURAL_CENTERS"], 1)
+	end
+
+end
+GameEvents.PlayerAdoptPolicy.Add(AestheticsSpecialistFood)
+
+
+
+

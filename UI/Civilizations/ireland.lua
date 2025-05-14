@@ -20,3 +20,4 @@ end
 if JFD_IsCivilisationActive(GameInfoTypes["CIVILIZATION_IRELAND"]) then
     Events.SequenceGameInitComplete.Add(DummyPolicy)
 end
+

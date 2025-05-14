@@ -20,7 +20,7 @@ GameEvents.PlayerCityFounded.Add(NQMP_Exploration_Colonialism_OnFoundCity)
 function addTreasureFleetsBuilding(player, iX, iY)
 	local plot = Map.GetPlot(iX, iY);
 	local cCity = plot:GetPlotCity();
-	cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TREASURE_FLEETS_DUMMY"], 1)
+	cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TREASURE_FLEETS"], 1)
 end
 
 function NQMP_Exploration_TreasureFleets_OnCityCaptureComplete(iOldOwner, bIsCapital, iX, iY, iNewOwner, iPop, bConquest)
@@ -48,7 +48,7 @@ function NQMP_Patronage_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
 	if (policyID == GameInfo.Policies["POLICY_TREASURE_FLEETS"].ID) then
 		for loopCity in player:Cities() do
-			loopCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TREASURE_FLEETS_DUMMY"], 1)
+			loopCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TREASURE_FLEETS"], 1)
 		end
 	end
 
@@ -59,7 +59,7 @@ GameEvents.PlayerAdoptPolicy.Add(NQMP_Patronage_OnPolicyAdopted)
 function addExpansionBuilding(player, iX, iY)
 	local plot = Map.GetPlot(iX, iY);
 	local cCity = plot:GetPlotCity();
-	cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_NAVAL_TRADITION_DUMMY"], 1)
+	cCity:SetNumRealBuilding(GameInfoTypes["BUILDING_NAVAL_TRADITION"], 1)
 end
 
 
@@ -89,14 +89,23 @@ function NQMP_Expansion_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
 	if (policyID == GameInfo.Policies["POLICY_NAVAL_TRADITION"].ID) then
 		for loopCity in player:Cities() do
-			loopCity:SetNumRealBuilding(GameInfoTypes["BUILDING_NAVAL_TRADITION_DUMMY"], 1)
+			loopCity:SetNumRealBuilding(GameInfoTypes["BUILDING_NAVAL_TRADITION"], 1)
 		end
 	end
 end
 GameEvents.PlayerAdoptPolicy.Add(NQMP_Expansion_OnPolicyAdopted)
 
 
+function ExpansionSpecialistYield(playerID, policyID)
 
+	local player = Players[playerID]
+	if (policyID == GameInfo.Policies["POLICY_TREASURE_FLEETS"].ID) then
+		local pCity = player:GetCapitalCity();
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TREASURE_SPECIALISTS"], 1)
+	end
+
+end
+GameEvents.PlayerAdoptPolicy.Add(ExpansionSpecialistYield)
 
 
 
