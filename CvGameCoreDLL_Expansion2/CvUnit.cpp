@@ -16293,7 +16293,7 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 	}
 	if (IsCombatUnit() && iChange < 0)
 	{
-		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(iChange);
+		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(-iChange);
 	}
 #endif
 	return setDamage((getDamage() + iChange), ePlayer, fAdditionalTextDelay, pAppendText);

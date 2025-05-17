@@ -9543,7 +9543,11 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst
 				CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
 				if(pkBuilding)
 				{
+#ifdef LEKMOD_FREE_BUILDING_FIX //thanks EAP
+					iBuildingCount = pLoopCity->GetCityBuildings()->GetNumBuilding(eBuilding);
+#else
 					iBuildingCount = pLoopCity->GetCityBuildings()->GetNumRealBuilding(eBuilding);
+#endif
 
 					if(iBuildingCount > 0)
 					{

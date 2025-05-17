@@ -142,11 +142,11 @@ function luxuryNotification()
 		if teamSize == 1 then
 			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map.", numLuxes), "Luxury Count", -1, -1, -1)
 		elseif teamSize == 2 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons and %d (at least) duplicates.", numLuxes, numSingles, numDupes + numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d of these are duplicates.", numLuxes, numDupes + numTrips + numQuads), "Luxury Count", -1, -1, -1)
 		elseif teamSize == 3 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons, %d duplicates, and %d (at least) triplicates.", numLuxes, numSingles, numDupes, numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, and %d have at least three.", numLuxes, numDupes+numTrips+numQuads, numTrips + numQuads), "Luxury Count", -1, -1, -1)
 		else
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map, with %d singletons, %d duplicates, and %d triplicates, and %d (at least) quadruplicates.", numLuxes, numSingles, numDupes, numTrips, numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, %d have at least three, and %d have at least four.", numLuxes, numDupes+numTrips+numQuads, numTrips+numQuads, numQuads), "Luxury Count", -1, -1, -1)
 		end
 	end
 end

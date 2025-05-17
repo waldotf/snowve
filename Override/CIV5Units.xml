@@ -219,6 +219,18 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_JARLIQ</BuildingType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -298469,8 +298481,8 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_BAZOOKA_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BAZOOKA_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_BAZOOKA</Help>
-			<Combat>60</Combat>
-			<RangedCombat>90</RangedCombat>
+			<Combat>80</Combat>
+			<RangedCombat>100</RangedCombat>
 			<Cost>610</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -310625,8 +310637,13 @@ Fruitstrike
 	<Belief_YieldChangeTradeRoute>
 		<Row>
 			<BeliefType>BELIEF_ALT</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ALT</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 
@@ -312526,22 +312543,22 @@ Fruitstrike
 		<Row>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_TEA</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>0</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>

@@ -8610,7 +8610,7 @@
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE_SHORT">
-			<Text>The Great Unfication</Text>
+			<Text>The Great Unification</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE">
 			<Text>Chops yield both [ICON_PRODUCTION] Production and [ICON_FOOD] Food.</Text>
@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.6.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15234,7 +15234,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOMB_SHELTER_STRATEGY"> 
 			<Text>
-				Bomb Shelters reduce population loss from a nuclear attack on this city by 75%. Duck and Cover!
+				Bomb Shelters reduce population loss from a nuclear attack on this city by 75%, and reduces damage dealt to units in the city by 50. Duck and Cover!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOROBUDUR"> 
@@ -66707,7 +66707,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.6.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101382,7 +101382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.6.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -140504,7 +140504,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
 			<Text>
-				Recieve 3 free Missionaries. The city gets a free garden.
+				+3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food from Holy Sites. Recieve 3 free Missionaries. The city gets a free garden.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
@@ -142732,7 +142732,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_FAITH] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
@@ -142920,7 +142920,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ALT" />
 		<Row Tag="TXT_KEY_BELIEF_ALT">
-			<Text>+3 [ICON_GOLD] Gold from [ICON_TRADE] City Connections</Text>
+			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [ICON_TRADE] City Connections</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ALT_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ALT_SHORT">
