@@ -12619,7 +12619,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_HANDICAP_SETTING"> 
 			<Text>
-				Difficulty Level: {1_handicap}
+				Starting Gold: {1_handicap}
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_MAP_DESC_FORMAT"> 
@@ -12704,7 +12704,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_HANDICAP"> 
 			<Text>
-				Difficulty Level
+				Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_MAP"> 
@@ -15364,7 +15364,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT"> 
 			<Text>
-				+1 [ICON_RESEARCH] Science for every 5 followers of this [ICON_RELIGION] Religion
+				+1 [ICON_RESEARCH] Science for every 4 followers of this [ICON_RELIGION] Religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT_SHORT"> 
@@ -74310,52 +74310,52 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_CHIEFTAIN"> 
 			<Text>
-				Chieftain
+				300
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_CHIEFTAIN_HELP"> 
 			<Text>
-				Beginner
+				300 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_DEITY"> 
 			<Text>
-				Deity
+				0
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_DEITY_HELP"> 
 			<Text>
-				Only the best players in the world will beat this level.
+				No Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_EMPEROR"> 
 			<Text>
-				Emperor
+				100
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_EMPEROR_HELP"> 
 			<Text>
-				Very Hard. The AI players receive advantages to improve their play.
+				100 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_IMMORTAL"> 
 			<Text>
-				TURBO
+				50
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_IMMORTAL_HELP"> 
 			<Text>
-				C'mon and slam, and welcome to the jam
+				50 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_KING"> 
 			<Text>
-				King
+				150
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_KING_HELP"> 
 			<Text>
-				Hard. The AI players receive small advantages to improve their play.
+				150 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_MAINTENANCE_MOD"> 
@@ -74365,22 +74365,22 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_PRINCE"> 
 			<Text>
-				Prince
+				200
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_PRINCE_HELP"> 
 			<Text>
-				Normal Difficulty
+				200 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_SETTLER"> 
 			<Text>
-				Settler
+				500
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_SETTLER_HELP"> 
 			<Text>
-				For learning the game.
+				500 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_SUPPLY"> 
@@ -74395,12 +74395,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_WARLORD"> 
 			<Text>
-				Warlord
+				250
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_WARLORD_HELP"> 
 			<Text>
-				Easy
+				250 Starting Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_ADV_QUEST"> 
@@ -113021,7 +113021,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+15% [ICON_PRODUCTION] Production when building [COLOR_POSITIVE_TEXT]Wonders[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+10% [ICON_PRODUCTION] Production when building [COLOR_POSITIVE_TEXT]Wonders[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -113276,7 +113276,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +3 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital +150% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Temples[ENDCOLOR]. Unlocks building the [COLOR_POSITIVE_TEXT]Great Mosque of Djenne[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Piety tree causes a [ICON_PROPHET] Great Prophet to appear. [COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free [COLOR_POSITIVE_TEXT]Garden[ENDCOLOR] in your first 4 cities and allows [ICON_PEACE] Faith purchasing of 1 [ICON_GREAT_PEOPLE] Great Person of every kind with exception to a [ICON_GREAT_SCIENTIST] Great Scientist starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +3 [ICON_CULTURE] Culture and +3 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital +175% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Temples[ENDCOLOR]. Unlocks building the [COLOR_POSITIVE_TEXT]Great Mosque of Djenne[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Piety tree causes a [ICON_PROPHET] Great Prophet to appear. [COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free [COLOR_POSITIVE_TEXT]Garden[ENDCOLOR] in your first 4 cities and allows [ICON_PEACE] Faith purchasing of 1 [ICON_GREAT_PEOPLE] Great Person of every kind with exception to a [ICON_GREAT_SCIENTIST] Great Scientist starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -113521,7 +113521,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CREATIVE_EXPRESSION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Creative Expression[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism from each [COLOR_POSITIVE_TEXT]Great Work[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Creative Expression[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture from each [COLOR_POSITIVE_TEXT]Great Work[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CREATIVE_EXPRESSION_TEXT"> 
@@ -113566,7 +113566,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Revolution[ENDCOLOR][NEWLINE]+50% Tourism [ICON_TOURISM] to civilizations that have less [ICON_HAPPINESS_1] Happiness. Also starts a [ICON_GOLDEN_AGE] Golden Age.
+				[COLOR_POSITIVE_TEXT]Cultural Revolution[ENDCOLOR][NEWLINE]+50% Tourism [ICON_TOURISM] to civilizations that have less [ICON_HAPPINESS_1] Happiness. +10 Happiness. +6 Tourism per Great Work. Starts a [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION_TEXT"> 
@@ -113816,7 +113816,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Flourishing of the Arts[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism from every [COLOR_POSITIVE_TEXT]Great Work[ENDCOLOR] and +2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]. The empire immediately enters a [ICON_GOLDEN_AGE] Golden Age.
+				[COLOR_POSITIVE_TEXT]Flourishing of the Arts[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Great Work[ENDCOLOR] and +2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]. The empire immediately enters a [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_TEXT"> 
@@ -113906,7 +113906,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Futurism[ENDCOLOR][NEWLINE]Receive 250 [ICON_TOURISM] Tourism (on quick speed) immediately whenever a Great [ICON_GREAT_MUSICIAN] Musician, [ICON_GREAT_WRITER] Writer or [ICON_GREAT_ARTIST] Artist is born. 
+				[COLOR_POSITIVE_TEXT]Futurism[ENDCOLOR][NEWLINE]Receive 300 [ICON_TOURISM] Tourism (on quick speed) immediately whenever a Great [ICON_GREAT_MUSICIAN] Musician, [ICON_GREAT_WRITER] Writer or [ICON_GREAT_ARTIST] Artist is born. +6 Tourism per Great Work.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM_TEXT"> 
@@ -113941,7 +113941,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Hero of the People[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born is increased by 20%.
+				[COLOR_POSITIVE_TEXT]Hero of the People[ENDCOLOR][NEWLINE]+1 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from [COLOR_POSITIVE_TEXT]Windmills[ENDCOLOR], [COLOR_POSITIVE_TEXT]Workshops[ENDCOLOR], [COLOR_POSITIVE_TEXT]Hydroplants[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Factories[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_TEXT"> 
@@ -114086,7 +114086,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+5 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Temple[ENDCOLOR]. 30% discount on all purchases of [COLOR_POSITIVE_TEXT]Religious Units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] with [ICON_PEACE] Faith. +33% [ICON_PRODUCTION] Production to [COLOR_POSITIVE_TEXT]Aqueducts[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+5 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Temple[ENDCOLOR]. 33% discount on all purchases of [COLOR_POSITIVE_TEXT]Religious Units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] with [ICON_PEACE] Faith. +33% [ICON_PRODUCTION] Production to [COLOR_POSITIVE_TEXT]Aqueducts[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -114111,7 +114111,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MEDIA_CULTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Media Culture[ENDCOLOR][NEWLINE] +50% [ICON_TOURISM] Tourism generated by cities with a [COLOR_POSITIVE_TEXT]Broadcast Tower[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Media Culture[ENDCOLOR][NEWLINE] +50% [ICON_TOURISM] Tourism generated by cities with a [COLOR_POSITIVE_TEXT]Broadcast Tower[ENDCOLOR]. +6 Tourism from Great Works.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MEDIA_CULTURE_TEXT"> 
@@ -114166,7 +114166,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_NAVY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Colonialism[ENDCOLOR][NEWLINE]Newly founded cities start with 2 extra [ICON_CITIZEN] Population, a free [ICON_WORKER] Worker, 6 additional tiles claimed and 2 [ICON_HAPPINESS_1] Happiness.
+				[COLOR_POSITIVE_TEXT]Colonialism[ENDCOLOR][NEWLINE]Newly founded cities start with a free [ICON_WORKER] Worker, 6 additional tiles claimed and 2 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY"> 
@@ -114682,7 +114682,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESETTLEMENT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Resettlement[ENDCOLOR][NEWLINE]New Cities start with an extra 4 [ICON_CITIZEN] Population and a [COLOR_POSITIVE_TEXT]Workshop[ENDCOLOR], [COLOR_POSITIVE_TEXT]Granary[ENDCOLOR], [COLOR_POSITIVE_TEXT]Monument[ENDCOLOR], [COLOR_POSITIVE_TEXT]Library[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] already built.
+				[COLOR_POSITIVE_TEXT]Resettlement[ENDCOLOR][NEWLINE]New Cities start with an extra 6 [ICON_CITIZEN] Population and a [COLOR_POSITIVE_TEXT]Workshop[ENDCOLOR], [COLOR_POSITIVE_TEXT]Granary[ENDCOLOR], [COLOR_POSITIVE_TEXT]Grocer[ENDCOLOR], [COLOR_POSITIVE_TEXT]Food Market[ENDCOLOR], [COLOR_POSITIVE_TEXT]Arsenal[ENDCOLOR], [COLOR_POSITIVE_TEXT]Monument[ENDCOLOR], [COLOR_POSITIVE_TEXT]Library[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] already built.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESETTLEMENT_TEXT"> 
@@ -115052,7 +115052,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from [COLOR_POSITIVE_TEXT]Windmills[ENDCOLOR], [COLOR_POSITIVE_TEXT]Workshops[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Factories[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE][ICON_CITIZEN] Specialists yield +1 [ICON_RESEARCH] Science. -3 [ICON_RESEARCH] Science from Libraries, Public Schools and Laboratories.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_TEXT"> 

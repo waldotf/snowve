@@ -415,14 +415,26 @@
 		<BuildingType>BUILDING_BOLIVIA_TRAIT_FOOD</BuildingType>
 		<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 		<YieldType>YIELD_FOOD</YieldType>
-		<Yield>2</Yield>
+		<Yield>1</Yield>
+	</Row>
+	<Row>
+		<BuildingType>BUILDING_BOLIVIA_TRAIT_FOOD</BuildingType>
+		<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
+		<YieldType>YIELD_GOLD</YieldType>
+		<Yield>1</Yield>
 	</Row>
 	
 	<Row>
 		<BuildingType>BUILDING_BOLIVIA_TRAIT_PRODUCTION</BuildingType>
 		<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 		<YieldType>YIELD_PRODUCTION</YieldType>
-		<Yield>2</Yield>
+		<Yield>1</Yield>
+	</Row>
+	<Row>
+		<BuildingType>BUILDING_BOLIVIA_TRAIT_PRODUCTION</BuildingType>
+		<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
+		<YieldType>YIELD_GOLD</YieldType>
+		<Yield>1</Yield>
 	</Row>
 	
 	<Row>
@@ -26855,7 +26867,7 @@
 			<Type>AUTOMATE_BUILD</Type> 
 			<Description>TXT_KEY_ACTION_AUTOMATE_BUILD</Description> 
 			<Help>TXT_KEY_ACTION_AUTOMATE_BUILD_HELP</Help> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>1</OrderPriority> 
@@ -26878,7 +26890,7 @@
 			<Description>TXT_KEY_ACTION_AUTOMATE_EXPLORE</Description> 
 			<Help>TXT_KEY_ACTION_AUTOMATE_EXPLORE_HELP</Help> 
 			<DisabledHelp>TXT_KEY_ACTION_AUTOMATE_EXPLORE_DISABLED_HELP</DisabledHelp> 
-			<HotKey>KB_E</HotKey> 
+			<HotKey>KB_P</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>1</OrderPriority> 
@@ -29087,13 +29099,13 @@
 			<BeliefType>BELIEF_TITHE</BeliefType> 
 			<BuildingClassType>BUILDINGCLASS_PATHWAY_FAITH</BuildingClassType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<YieldChange>-5</YieldChange> 
+			<YieldChange>-3</YieldChange> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_TITHE</BeliefType> 
 			<BuildingClassType>BUILDINGCLASS_PATHWAY_FAITH</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<YieldChange>7</YieldChange> 
+			<YieldChange>5</YieldChange> 
 		</Row>
 		<Row> 
 			<BeliefType>BELIEF_TITHE</BeliefType> 
@@ -31309,7 +31321,7 @@
 		<Row> 
 			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<ForeignFollowers>5</ForeignFollowers> 
+			<ForeignFollowers>4</ForeignFollowers> 
 		</Row>
 	</Belief_YieldChangePerXForeignFollowers> 
 
@@ -42221,7 +42233,7 @@
 			<BuildingType>BUILDING_TAMGIAO</BuildingType> 
 			<FeatureType>FEATURE_JUNGLE</FeatureType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType> 
@@ -45579,30 +45591,6 @@
 			<ResourceType>RESOURCE_SUGAR</ResourceType> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_COCOA</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_SPICES</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_CITRUS</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_OLIVE</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_COCONUT</ResourceType> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_REFINERY</BuildingType> 
 			<ResourceType>RESOURCE_OIL</ResourceType> 
 		</Row>
@@ -46098,6 +46086,18 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_TOGTVORTOI</BuildingType> 
+			<ResourceType>RESOURCE_SHEEP</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_TOGTVORTOI</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_GRANARY</BuildingType> 
 			<ResourceType>RESOURCE_DEER</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -46164,12 +46164,7 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_COCONUT</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
+		
 		<Row> 
 			<BuildingType>BUILDING_STONE_WORKS</BuildingType> 
 			<ResourceType>RESOURCE_STONE</ResourceType> 
@@ -47624,6 +47619,12 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_GOLD</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
 			<ResourceType>RESOURCE_WHALE</ResourceType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>1</Yield> 
@@ -47644,6 +47645,18 @@
 			<BuildingType>BUILDING_FUCK</BuildingType> 
 			<ResourceType>RESOURCE_GEMS</ResourceType> 
 			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_SILVER</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_GEMS</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -47744,6 +47757,18 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_COPPER</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_SALT</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
 			<ResourceType>RESOURCE_CRAB</ResourceType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>1</Yield> 
@@ -47812,6 +47837,24 @@
 			<BuildingType>BUILDING_FUCK</BuildingType> 
 			<ResourceType>RESOURCE_TOBACCO</ResourceType> 
 			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_LAPIS</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_JADE</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FUCK</BuildingType> 
+			<ResourceType>RESOURCE_AMBER</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -48045,36 +48088,7 @@
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_COCOA</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_SPICES</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_CITRUS</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GROCER</BuildingType> 
-			<ResourceType>RESOURCE_OLIVE</ResourceType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
+		
 		<Row> 
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
 			<ResourceType>RESOURCE_SUGAR</ResourceType> 
@@ -48928,7 +48942,46 @@
 	</Table> 
 	<Building_TechEnhancedYieldChanges>
 		<Delete />
-
+		<Row> 
+			<BuildingType>BUILDING_WATERMILL</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_WATERMILL_PALMYRA</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_FLOATING_GARDENS</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_GRANARY</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_KHAMBAR</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_AQUEDUCT</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_MC_TONGAN_MALAE</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_COLOMBIAN_GRANARY</BuildingType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
 		<Row> 
 			<BuildingType>BUILDING_PETRA</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
@@ -49094,11 +49147,7 @@
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_REVOLUTION</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
+
 	</Building_TechEnhancedYieldChanges> 
 
 	<Table name="Building_TerrainYieldChanges">
@@ -50194,11 +50243,7 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_REVOLUTION</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>-1</Yield> 
-		</Row>
+
 		<Row> 
 			<BuildingType>BUILDING_PATHWAY_FOOD</BuildingType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -50214,20 +50259,12 @@
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_PATHWAY_WRITING</BuildingType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_PATHWAY_PRODUCTION</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
+
+		
 		<Row> 
 			<BuildingType>BUILDING_PATHWAY_FAITH</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>5</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STOCK_EXCHANGE</BuildingType> 
@@ -50354,7 +50391,7 @@
 		<Row> 
 			<BuildingType>BUILDING_GROCER</BuildingType> 
 			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>4</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_BIG_BEN</BuildingType> 
@@ -50885,7 +50922,7 @@
 		<Row> 
 			<BuildingType>BUILDING_PARTHENON</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_RED_FORT</BuildingType> 
@@ -51020,7 +51057,7 @@
 		<Row> 
 			<BuildingType>BUILDING_MEADHALLL</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_AUSTRALIA_CONSTABULARY</BuildingType> 
@@ -51375,7 +51412,7 @@
 		<Row> 
 			<BuildingType>BUILDING_MURUS_GALLICUS</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_SILVERSMITH</BuildingType> 
@@ -51713,6 +51750,11 @@
 			<Yield>10</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_PATHWAY_PRODUCTION</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>6</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_CORALSHOP</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>20</Yield> 
@@ -51865,7 +51907,7 @@
 		<Row> 
 			<BuildingType>BUILDING_CANTON</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>35</Yield> 
+			<Yield>45</Yield> 
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_COOPERATIVE</BuildingType>
@@ -52244,6 +52286,7 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_WATERMILL</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_WATERMILL</ArtDefineTag> 
+			<EnhancedYieldTech>TECH_ELECTRICITY</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_THE_WHEEL</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -54024,6 +54067,7 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_WATERMILL</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_WATERMILL</ArtDefineTag> 
+			<EnhancedYieldTech>TECH_ELECTRICITY</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_THE_WHEEL</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -57706,6 +57750,7 @@
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
+			<EnhancedYieldTech>TECH_CHEMISTRY</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_POTTERY</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -58528,7 +58573,7 @@
 			<BuildingClass>BUILDINGCLASS_SPACESHIP_FACTORY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<PrereqTech>TECH_NANOTECHNOLOGY</PrereqTech> 
+			<PrereqTech>TECH_NUCLEAR_FUSION</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
 			<GreatWorkCount>0</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
@@ -61194,7 +61239,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>185</Cost> 
+			<Cost>150</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -64646,6 +64691,7 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_AQUEDUCT</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_HOSPITAL</ArtDefineTag> 
+			<EnhancedYieldTech>TECH_DYNAMITE</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -70992,7 +71038,7 @@
 			<GreatWorkCount>0</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
-			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
+			<ExtraLeagueVotes>1</ExtraLeagueVotes> 
 			<CityWall>false</CityWall> 
 			<DisplayPosition>4</DisplayPosition> 
 			<PortraitIndex>11</PortraitIndex> 
@@ -71956,6 +72002,7 @@
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
+			<EnhancedYieldTech>TECH_CHEMISTRY</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_POTTERY</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -72142,7 +72189,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>250</Cost> 
+			<Cost>230</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -79692,7 +79739,7 @@
 			<BuildingClass>BUILDINGCLASS_WINDMILL</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<PrereqTech>TECH_MACHINERY</PrereqTech> 
+			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
 			<SpecialistCount>2</SpecialistCount> 
 			<GreatWorkCount>0</GreatWorkCount> 
@@ -82199,7 +82246,7 @@
 			<DiplomaticVoting>false</DiplomaticVoting> 
 			<AffectSpiesNow>false</AffectSpiesNow> 
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier> 
-			<Cost>100</Cost> 
+			<Cost>300</Cost> 
 			<FaithCost>0</FaithCost> 
 			<LeagueCost>0</LeagueCost> 
 			<UnlockedByBelief>false</UnlockedByBelief> 
@@ -82286,8 +82333,9 @@
 			<BuildingClass>BUILDINGCLASS_GROCER</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<PrereqTech>TECH_BANKING</PrereqTech> 
-			<SpecialistCount>0</SpecialistCount> 
+			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech> 
+			<SpecialistType>SPECIALIST_FARMER</SpecialistType> 
+			<SpecialistCount>1</SpecialistCount> 
 			<GreatWorkCount>0</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
@@ -86903,7 +86951,7 @@
 			<ArtDefineTag>THEATRE</ArtDefineTag> 
 			<FreeStartEra>ERA_FUTURE</FreeStartEra> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
-			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech> 
+			<PrereqTech>TECH_PHYSICS</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
 			<GreatWorkCount>0</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
@@ -89887,6 +89935,7 @@
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_MC_TONGAN_MALAE</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
+			<EnhancedYieldTech>TECH_CHEMISTRY</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_AGRICULTURE</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -94080,6 +94129,7 @@
 			<BuildingClass>BUILDINGCLASS_GRANARY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag> 
 			<FreeStartEra>ERA_RENAISSANCE</FreeStartEra> 
+			<EnhancedYieldTech>TECH_CHEMISTRY</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_POTTERY</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -95140,6 +95190,7 @@
 			<BuildingClass>BUILDINGCLASS_WATERMILL</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_WATERMILL</ArtDefineTag> 
 			<PrereqTech>TECH_THE_WHEEL</PrereqTech> 
+			<EnhancedYieldTech>TECH_ELECTRICITY</EnhancedYieldTech> 
 			<DisplayPosition>0</DisplayPosition> 
 			<PortraitIndex>29</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
@@ -95225,7 +95276,7 @@
 			<CultureRateModifier>20</CultureRateModifier> 
 			<BuildingClass>BUILDINGCLASS_MUSEUM</BuildingClass> 
 			<ArtDefineTag>MUSEUM</ArtDefineTag> 
-			<PrereqTech>TECH_NAVIGATION</PrereqTech> 
+			<PrereqTech>TECH_ASTRONOMY</PrereqTech> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_ART_ARTIFACT</GreatWorkSlotType> 
 			<GreatWorkCount>2</GreatWorkCount> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -97653,7 +97704,6 @@
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier> 
 			<BuildingClass>BUILDINGCLASS_REVOLUTION</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag> 
-			<EnhancedYieldTech>TECH_PRINTING_PRESS</EnhancedYieldTech> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<PrereqTech>TECH_WRITING</PrereqTech> 
 			<SpecialistCount>0</SpecialistCount> 
@@ -97935,7 +97985,7 @@
 			<SpecialistCount>0</SpecialistCount> 
 			<GreatWorkCount>0</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
-			<GreatPeopleRateChange>2</GreatPeopleRateChange> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
 			<CityWall>false</CityWall> 
 			<DisplayPosition>0</DisplayPosition> 
@@ -98211,7 +98261,7 @@
 			<SpecialistCount>0</SpecialistCount> 
 			<GreatWorkCount>0</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
-			<GreatPeopleRateChange>2</GreatPeopleRateChange> 
+			<GreatPeopleRateChange>3</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
 			<CityWall>false</CityWall> 
 			<DisplayPosition>0</DisplayPosition> 
@@ -98671,7 +98721,7 @@
 			<ID>4</ID> 
 			<Type>BUILD_TRADING_POST</Type> 
 			<Description>TXT_KEY_BUILD_TRADING_POST</Description> 
-			<HotKey>KB_T</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>95</OrderPriority> 
@@ -98822,7 +98872,7 @@
 			<ID>9</ID> 
 			<Type>BUILD_QUARRY</Type> 
 			<Description>TXT_KEY_BUILD_QUARRY</Description> 
-			<HotKey>KB_Q</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>98</OrderPriority> 
@@ -99066,7 +99116,7 @@
 			<Description>TXT_KEY_BUILD_SCRUB_FALLOUT</Description> 
 			<Help>TXT_KEY_BUILD_SCRUB_FALLOUT_HELP</Help> 
 			<Recommendation>TXT_KEY_BUILD_SCRUB_FALLOUT_HELP</Recommendation> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>1</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>99</OrderPriority> 
@@ -99125,7 +99175,7 @@
 			<Description>TXT_KEY_REMOVE_ROUTE</Description> 
 			<Help>TXT_KEY_REMOVE_ROUTE_HELP</Help> 
 			<Recommendation>TXT_KEY_REMOVE_ROUTE_REC</Recommendation> 
-			<HotKey>KB_R</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>0</OrderPriority> 
@@ -99183,7 +99233,7 @@
 			<Type>BUILD_ACADEMY</Type> 
 			<Description>TXT_KEY_BUILD_ACADEMY</Description> 
 			<Help>TXT_KEY_BUILD_CONSUMED_HELP</Help> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>96</OrderPriority> 
@@ -99271,7 +99321,7 @@
 			<Description>TXT_KEY_BUILD_CITADEL</Description> 
 			<Help>TXT_KEY_BUILD_CITADEL_HELP</Help> 
 			<Recommendation>TXT_KEY_BUILD_FORT_REC</Recommendation> 
-			<HotKey>KB_C</HotKey> 
+			<HotKey>KB_Q</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>96</OrderPriority> 
@@ -99279,7 +99329,7 @@
 			<AltDownAlt>false</AltDownAlt> 
 			<ShiftDown>false</ShiftDown> 
 			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>true</CtrlDown> 
+			<CtrlDown>false</CtrlDown> 
 			<CtrlDownAlt>false</CtrlDownAlt> 
 			<Cost>0</Cost> 
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
@@ -99300,7 +99350,7 @@
 			<Type>BUILD_TERRACE_FARM</Type> 
 			<Description>TXT_KEY_BUILD_TERRACE_FARM</Description> 
 			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation> 
-			<HotKey>KB_E</HotKey> 
+			<HotKey>KB_P</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>97</OrderPriority> 
@@ -99392,7 +99442,7 @@
 			<Type>BUILD_POLDER</Type> 
 			<Description>TXT_KEY_BUILD_POLDER</Description> 
 			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation> 
-			<HotKey>KB_E</HotKey> 
+			<HotKey>KB_P</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>97</OrderPriority> 
@@ -99424,7 +99474,7 @@
 			<Description>TXT_KEY_BUILD_ARCHAEOLOGY_DIG</Description> 
 			<Help>TXT_KEY_BUILD_ARCHAEOLOGY_DIG_HELP</Help> 
 			<Recommendation>TXT_KEY_BUILD_ARCHAEOLOGY_DIG_REC</Recommendation> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>96</OrderPriority> 
@@ -99676,7 +99726,7 @@
 			<Type>BUILD_SACRED_GROVE</Type> 
 			<Description>TXT_KEY_BUILD_SACRED_GROVE</Description> 
 			<Help>TXT_KEY_BUILD_CONSUMED_HELP</Help> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>96</OrderPriority> 
@@ -100012,7 +100062,7 @@
 			<Type>BUILD_WATER_POLDER</Type> 
 			<Description>TXT_KEY_BUILD_POLDER</Description> 
 			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation> 
-			<HotKey>KB_E</HotKey> 
+			<HotKey>KB_P</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>97</OrderPriority> 
@@ -100469,7 +100519,7 @@
 			<ID>63</ID> 
 			<Type>BUILD_QUARRY_COLOMBIA</Type> 
 			<Description>TXT_KEY_BUILD_QUARRY</Description> 
-			<HotKey>KB_Q</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>98</OrderPriority> 
@@ -100689,7 +100739,7 @@
 			<Type>BUILD_FARMERS_MARKET</Type> 
 			<Description>TXT_KEY_BUILD_FARMERS_MARKET</Description> 
 			<Help>TXT_KEY_BUILD_CONSUMED_HELP</Help> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>96</OrderPriority> 
@@ -118452,6 +118502,12 @@
 			<Count>1</Count> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType> 
+			<UnitClassType>UNITCLASS_SCOUT</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_VENICE</CivilizationType> 
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
@@ -125029,7 +125085,7 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_ZULU</CivilizationType> 
-			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType> 
+			<UnitClassType>UNITCLASS_ANTI_TANK_RIFLE</UnitClassType> 
 			<UnitType>UNIT_ZULU_IMPI</UnitType> 
 		</Row>
 		<Row> 
@@ -142108,7 +142164,7 @@
 			<Type>CONTROL_NEXTUNIT</Type> 
 			<Description>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT_HELP</Description> 
 			<Help>TXT_KEY_ACTION_NEXT_UNIT_HELP</Help> 
-			<HotKey>KB_PERIOD</HotKey> 
+			<HotKey>KB_T</HotKey> 
 			<HotKeyAlt>KB_NUMPADSTAR</HotKeyAlt> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
@@ -142116,7 +142172,7 @@
 			<AltDownAlt>false</AltDownAlt> 
 			<ShiftDown>false</ShiftDown> 
 			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>true</CtrlDown> 
+			<CtrlDown>false</CtrlDown> 
 			<CtrlDownAlt>false</CtrlDownAlt> 
 		</Row>
 		<Row> 
@@ -142140,7 +142196,7 @@
 			<Type>CONTROL_CYCLEUNIT</Type> 
 			<Description>TXT_KEY_ACTION_CYCLE_UNITS</Description> 
 			<Help>TXT_KEY_ACTION_CYCLE_UNITS_HELP</Help> 
-			<HotKey>KB_W</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyAlt>KB_NUMPADENTER</HotKeyAlt> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
@@ -142249,7 +142305,7 @@
 			<Type>CONTROL_AUTOMOVES</Type> 
 			<Description>TXT_KEY_ACTION_AUTOMOVES</Description> 
 			<Help>TXT_KEY_ACTION_AUTOMOVES_HELP</Help> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>false</AltDown> 
@@ -142293,7 +142349,7 @@
 			<Type>CONTROL_RESOURCE_ALL</Type> 
 			<Description>TXT_KEY_ACTION_RESOURCE_ALL</Description> 
 			<Help>TXT_KEY_GLOBELAYER_RESOURCES</Help> 
-			<HotKey>KB_R</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>false</AltDown> 
@@ -142368,7 +142424,7 @@
 			<Type>CONTROL_RETIRE</Type> 
 			<Description>TXT_KEY_ACTION_RETIRE</Description> 
 			<Help>TXT_KEY_ACTION_RETIRE_HELP</Help> 
-			<HotKey>KB_Q</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>true</AltDown> 
@@ -142383,7 +142439,7 @@
 			<Type>CONTROL_SAVE_GROUP</Type> 
 			<Description>TXT_KEY_ACTION_SAVE_GROUP</Description> 
 			<Help>TXT_KEY_ACTION_SAVE_GROUP_HELP</Help> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>true</AltDown> 
@@ -142398,7 +142454,7 @@
 			<Type>CONTROL_SAVE_NORMAL</Type> 
 			<Description>TXT_KEY_ACTION_SAVE_NORMAL</Description> 
 			<Help>TXT_KEY_ACTION_SAVE_GAME_HELP</Help> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>false</AltDown> 
@@ -142607,7 +142663,7 @@
 			<ID>41</ID> 
 			<Type>CONTROL_ESPIONAGE_OVERVIEW</Type> 
 			<Description>TXT_KEY_EO_TITLE</Description> 
-			<HotKey>KB_E</HotKey> 
+			<HotKey>KB_P</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<AltDown>false</AltDown> 
@@ -144753,11 +144809,11 @@
 		</Row>
 		<Row> 
 			<Name>BASE_CULTURE_PER_GREAT_WORK</Name> 
-			<Value>5</Value> 
+			<Value>6</Value> 
 		</Row>
 		<Row> 
 			<Name>BASE_TOURISM_PER_GREAT_WORK</Name> 
-			<Value>5</Value> 
+			<Value>1</Value> 
 		</Row>
 		<Row> 
 			<Name>TOURISM_MODIFIER_SHARED_RELIGION</Name> 
@@ -158230,7 +158286,7 @@
 			<TrainPercent>55</TrainPercent> 
 			<ConstructPercent>50</ConstructPercent> 
 			<CreatePercent>50</CreatePercent> 
-			<ResearchPercent>52</ResearchPercent> 
+			<ResearchPercent>53</ResearchPercent> 
 			<GoldPercent>50</GoldPercent> 
 			<GoldGiftMod>125</GoldGiftMod> 
 			<BuildPercent>50</BuildPercent> 
@@ -158254,7 +158310,7 @@
 			<SpyRatePercent>5</SpyRatePercent> 
 			<PeaceDealDuration>1</PeaceDealDuration> 
 			<RelationshipDuration>50</RelationshipDuration> 
-			<LeaguePercent>50</LeaguePercent> 
+			<LeaguePercent>40</LeaguePercent> 
 			<PortraitIndex>4</PortraitIndex> 
 			<IconAtlas>GAMESPEED_ATLAS</IconAtlas> 
 		</Row>
@@ -161867,14 +161923,7 @@
 			<HandicapType>HANDICAP_SETTLER</HandicapType> 
 			<GoodyType>GOODY_UPGRADE_UNIT</GoodyType> 
 		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_SETTLER</HandicapType> 
-			<GoodyType>GOODY_WORKER</GoodyType> 
-		</Row>
-		<Row> 
-			<HandicapType>HANDICAP_SETTLER</HandicapType> 
-			<GoodyType>GOODY_SETTLER</GoodyType> 
-		</Row>
+
 		<Row> 
 			<HandicapType>HANDICAP_CHIEFTAIN</HandicapType> 
 			<GoodyType>GOODY_POPULATION</GoodyType> 
@@ -162209,219 +162258,18 @@
 			<Description>TXT_KEY_HANDICAP_SETTLER</Description> 
 			<Help>TXT_KEY_HANDICAP_SETTLER_HELP</Help> 
 			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>150</AdvancedStartPointsMod> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
 			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>15</HappinessDefault> 
-			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury> 
-			<NumCitiesUnhappinessMod>40</NumCitiesUnhappinessMod> 
-			<PopulationUnhappinessMod>40</PopulationUnhappinessMod> 
-			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>3</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>34</RouteCostPercent> 
-			<UnitCostPercent>50</UnitCostPercent> 
-			<BuildingCostPercent>50</BuildingCostPercent> 
-			<ResearchPercent>90</ResearchPercent> 
-			<PolicyPercent>50</PolicyPercent> 
-			<ImprovementCostPercent>100</ImprovementCostPercent> 
-			<CityProductionNumOptionsConsidered>10</CityProductionNumOptionsConsidered> 
-			<TechNumOptionsConsidered>10</TechNumOptionsConsidered> 
-			<PolicyNumOptionsConsidered>10</PolicyNumOptionsConsidered> 
-			<InflationPercent>100</InflationPercent> 
-			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
-			<AttitudeChange>2</AttitudeChange> 
-			<NoTechTradeModifier>100</NoTechTradeModifier> 
-			<TechTradeKnownModifier>-100</TechTradeKnownModifier> 
-			<BarbCampGold>50</BarbCampGold> 
-			<BarbSpawnMod>8</BarbSpawnMod> 
-			<BarbarianBonus>70</BarbarianBonus> 
-			<AIBarbarianBonus>75</AIBarbarianBonus> 
-			<EarliestBarbarianReleaseTurn>10000</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>2</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>4</BarbarianSeaTargetRange> 
-			<StartingDefenseUnits>0</StartingDefenseUnits> 
-			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
-			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
-			<AIStartingDefenseUnits>0</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>0</AIStartingWorkerUnits> 
-			<AIStartingExploreUnits>0</AIStartingExploreUnits> 
-			<AIDeclareWarProb>0</AIDeclareWarProb> 
-			<AIWorkRateModifier>0</AIWorkRateModifier> 
-			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
-			<AIGrowthPercent>160</AIGrowthPercent> 
-			<AITrainPercent>175</AITrainPercent> 
-			<AIWorldTrainPercent>160</AIWorldTrainPercent> 
-			<AIConstructPercent>160</AIConstructPercent> 
-			<AIWorldConstructPercent>160</AIWorldConstructPercent> 
-			<AICreatePercent>160</AICreatePercent> 
-			<AIWorldCreatePercent>160</AIWorldCreatePercent> 
-			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
-			<AIUnitCostPercent>100</AIUnitCostPercent> 
-			<AIUnitSupplyPercent>0</AIUnitSupplyPercent> 
-			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
-			<AIInflationPercent>100</AIInflationPercent> 
-			<AIPerEraModifier>0</AIPerEraModifier> 
-			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
-			<AIFreeXP>0</AIFreeXP> 
-			<AIFreeXPPercent>0</AIFreeXPPercent> 
-			<PortraitIndex>0</PortraitIndex> 
-			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
-		</Row>
-		<Row> 
-			<ID>1</ID> 
-			<Type>HANDICAP_CHIEFTAIN</Type> 
-			<Description>TXT_KEY_HANDICAP_CHIEFTAIN</Description> 
-			<Help>TXT_KEY_HANDICAP_CHIEFTAIN_HELP</Help> 
-			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>130</AdvancedStartPointsMod> 
-			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>12</HappinessDefault> 
-			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury> 
-			<NumCitiesUnhappinessMod>60</NumCitiesUnhappinessMod> 
-			<PopulationUnhappinessMod>60</PopulationUnhappinessMod> 
-			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>3</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>50</RouteCostPercent> 
-			<UnitCostPercent>67</UnitCostPercent> 
-			<BuildingCostPercent>67</BuildingCostPercent> 
-			<ResearchPercent>95</ResearchPercent> 
-			<PolicyPercent>67</PolicyPercent> 
-			<ImprovementCostPercent>100</ImprovementCostPercent> 
-			<CityProductionNumOptionsConsidered>4</CityProductionNumOptionsConsidered> 
-			<TechNumOptionsConsidered>4</TechNumOptionsConsidered> 
-			<PolicyNumOptionsConsidered>4</PolicyNumOptionsConsidered> 
-			<InflationPercent>100</InflationPercent> 
-			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
-			<AttitudeChange>1</AttitudeChange> 
-			<NoTechTradeModifier>90</NoTechTradeModifier> 
-			<TechTradeKnownModifier>-50</TechTradeKnownModifier> 
-			<BarbCampGold>40</BarbCampGold> 
-			<BarbSpawnMod>5</BarbSpawnMod> 
-			<BarbarianBonus>60</BarbarianBonus> 
-			<AIBarbarianBonus>70</AIBarbarianBonus> 
-			<EarliestBarbarianReleaseTurn>60</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>3</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>6</BarbarianSeaTargetRange> 
-			<StartingDefenseUnits>0</StartingDefenseUnits> 
-			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
-			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
-			<AIStartingDefenseUnits>0</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>0</AIStartingWorkerUnits> 
-			<AIStartingExploreUnits>0</AIStartingExploreUnits> 
-			<AIDeclareWarProb>75</AIDeclareWarProb> 
-			<AIWorkRateModifier>0</AIWorkRateModifier> 
-			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
-			<AIGrowthPercent>130</AIGrowthPercent> 
-			<AITrainPercent>130</AITrainPercent> 
-			<AIWorldTrainPercent>130</AIWorldTrainPercent> 
-			<AIConstructPercent>130</AIConstructPercent> 
-			<AIWorldConstructPercent>130</AIWorldConstructPercent> 
-			<AICreatePercent>130</AICreatePercent> 
-			<AIWorldCreatePercent>130</AIWorldCreatePercent> 
-			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
-			<AIUnitCostPercent>100</AIUnitCostPercent> 
-			<AIUnitSupplyPercent>0</AIUnitSupplyPercent> 
-			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
-			<AIInflationPercent>100</AIInflationPercent> 
-			<AIPerEraModifier>0</AIPerEraModifier> 
-			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
-			<AIFreeXP>0</AIFreeXP> 
-			<AIFreeXPPercent>0</AIFreeXPPercent> 
-			<PortraitIndex>1</PortraitIndex> 
-			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
-		</Row>
-		<Row> 
-			<ID>2</ID> 
-			<Type>HANDICAP_WARLORD</Type> 
-			<Description>TXT_KEY_HANDICAP_WARLORD</Description> 
-			<Help>TXT_KEY_HANDICAP_WARLORD_HELP</Help> 
-			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>110</AdvancedStartPointsMod> 
-			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>12</HappinessDefault> 
-			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
-			<NumCitiesUnhappinessMod>75</NumCitiesUnhappinessMod> 
-			<PopulationUnhappinessMod>75</PopulationUnhappinessMod> 
-			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
-			<ProductionFreeUnits>99999</ProductionFreeUnits> 
-			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
-			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>75</RouteCostPercent> 
-			<UnitCostPercent>85</UnitCostPercent> 
-			<BuildingCostPercent>85</BuildingCostPercent> 
-			<ResearchPercent>100</ResearchPercent> 
-			<PolicyPercent>85</PolicyPercent> 
-			<ImprovementCostPercent>100</ImprovementCostPercent> 
-			<CityProductionNumOptionsConsidered>3</CityProductionNumOptionsConsidered> 
-			<TechNumOptionsConsidered>3</TechNumOptionsConsidered> 
-			<PolicyNumOptionsConsidered>3</PolicyNumOptionsConsidered> 
-			<InflationPercent>100</InflationPercent> 
-			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
-			<AttitudeChange>0</AttitudeChange> 
-			<NoTechTradeModifier>80</NoTechTradeModifier> 
-			<TechTradeKnownModifier>-25</TechTradeKnownModifier> 
-			<BarbCampGold>30</BarbCampGold> 
-			<BarbSpawnMod>3</BarbSpawnMod> 
-			<BarbarianBonus>50</BarbarianBonus> 
-			<AIBarbarianBonus>60</AIBarbarianBonus> 
-			<EarliestBarbarianReleaseTurn>20</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>4</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>8</BarbarianSeaTargetRange> 
-			<StartingDefenseUnits>0</StartingDefenseUnits> 
-			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
-			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
-			<AIStartingDefenseUnits>0</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>0</AIStartingWorkerUnits> 
-			<AIStartingExploreUnits>0</AIStartingExploreUnits> 
-			<AIDeclareWarProb>85</AIDeclareWarProb> 
-			<AIWorkRateModifier>0</AIWorkRateModifier> 
-			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
-			<AIGrowthPercent>110</AIGrowthPercent> 
-			<AITrainPercent>110</AITrainPercent> 
-			<AIWorldTrainPercent>110</AIWorldTrainPercent> 
-			<AIConstructPercent>110</AIConstructPercent> 
-			<AIWorldConstructPercent>110</AIWorldConstructPercent> 
-			<AICreatePercent>110</AICreatePercent> 
-			<AIWorldCreatePercent>110</AIWorldCreatePercent> 
-			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
-			<AIUnitCostPercent>100</AIUnitCostPercent> 
-			<AIUnitSupplyPercent>10</AIUnitSupplyPercent> 
-			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
-			<AIInflationPercent>100</AIInflationPercent> 
-			<AIPerEraModifier>0</AIPerEraModifier> 
-			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
-			<AIFreeXP>0</AIFreeXP> 
-			<AIFreeXPPercent>0</AIFreeXPPercent> 
-			<PortraitIndex>2</PortraitIndex> 
-			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
-		</Row>
-		<Row> 
-			<ID>3</ID> 
-			<Type>HANDICAP_PRINCE</Type> 
-			<Description>TXT_KEY_HANDICAP_PRINCE</Description> 
-			<Help>TXT_KEY_HANDICAP_PRINCE_HELP</Help> 
-			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>100</AdvancedStartPointsMod> 
-			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>9</HappinessDefault> 
+			<HappinessDefault>17</HappinessDefault> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
+			<Gold>910</Gold> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
 			<ProductionFreeUnits>99999</ProductionFreeUnits> 
 			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
 			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>100</RouteCostPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
 			<ResearchPercent>100</ResearchPercent> 
@@ -162433,29 +162281,29 @@
 			<InflationPercent>100</InflationPercent> 
 			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
 			<AttitudeChange>-1</AttitudeChange> 
-			<NoTechTradeModifier>70</NoTechTradeModifier> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
 			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
-			<BarbCampGold>25</BarbCampGold> 
+			<BarbCampGold>50</BarbCampGold> 
 			<BarbSpawnMod>0</BarbSpawnMod> 
-			<BarbarianBonus>40</BarbarianBonus> 
-			<AIBarbarianBonus>60</AIBarbarianBonus> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
 			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>5</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>10</BarbarianSeaTargetRange> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
 			<StartingDefenseUnits>0</StartingDefenseUnits> 
 			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
 			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
-			<AIStartingDefenseUnits>0</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>0</AIStartingWorkerUnits> 
-			<AIStartingExploreUnits>0</AIStartingExploreUnits> 
+			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
+			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
 			<AIDeclareWarProb>100</AIDeclareWarProb> 
 			<AIWorkRateModifier>0</AIWorkRateModifier> 
 			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
-			<AIGrowthPercent>100</AIGrowthPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
 			<AITrainPercent>100</AITrainPercent> 
 			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
-			<AIConstructPercent>100</AIConstructPercent> 
+			<AIConstructPercent>50</AIConstructPercent> 
 			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
 			<AICreatePercent>100</AICreatePercent> 
 			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
@@ -162466,8 +162314,209 @@
 			<AIInflationPercent>100</AIInflationPercent> 
 			<AIPerEraModifier>0</AIPerEraModifier> 
 			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
-			<AIFreeXP>0</AIFreeXP> 
-			<AIFreeXPPercent>0</AIFreeXPPercent> 
+			<AIFreeXP>30</AIFreeXP> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>1</ID> 
+			<Type>HANDICAP_CHIEFTAIN</Type> 
+			<Description>TXT_KEY_HANDICAP_CHIEFTAIN</Description> 
+			<Help>TXT_KEY_HANDICAP_CHIEFTAIN_HELP</Help> 
+			<StartingLocPercent>50</StartingLocPercent> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
+			<StartingPolicyPoints>0</StartingPolicyPoints> 
+			<HappinessDefault>17</HappinessDefault> 
+			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
+			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
+			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
+			<Gold>546</Gold> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
+			<ProductionFreeUnits>99999</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
+			<UnitCostPercent>100</UnitCostPercent> 
+			<BuildingCostPercent>100</BuildingCostPercent> 
+			<ResearchPercent>100</ResearchPercent> 
+			<PolicyPercent>100</PolicyPercent> 
+			<ImprovementCostPercent>100</ImprovementCostPercent> 
+			<CityProductionNumOptionsConsidered>2</CityProductionNumOptionsConsidered> 
+			<TechNumOptionsConsidered>2</TechNumOptionsConsidered> 
+			<PolicyNumOptionsConsidered>2</PolicyNumOptionsConsidered> 
+			<InflationPercent>100</InflationPercent> 
+			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
+			<AttitudeChange>-1</AttitudeChange> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
+			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
+			<BarbCampGold>50</BarbCampGold> 
+			<BarbSpawnMod>0</BarbSpawnMod> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
+			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
+			<StartingDefenseUnits>0</StartingDefenseUnits> 
+			<StartingWorkerUnits>0</StartingWorkerUnits> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
+			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
+			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
+			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
+			<AIDeclareWarProb>100</AIDeclareWarProb> 
+			<AIWorkRateModifier>0</AIWorkRateModifier> 
+			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
+			<AITrainPercent>100</AITrainPercent> 
+			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
+			<AIConstructPercent>50</AIConstructPercent> 
+			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
+			<AICreatePercent>100</AICreatePercent> 
+			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
+			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
+			<AIUnitCostPercent>85</AIUnitCostPercent> 
+			<AIUnitSupplyPercent>20</AIUnitSupplyPercent> 
+			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
+			<AIInflationPercent>100</AIInflationPercent> 
+			<AIPerEraModifier>0</AIPerEraModifier> 
+			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
+			<AIFreeXP>30</AIFreeXP> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>2</ID> 
+			<Type>HANDICAP_WARLORD</Type> 
+			<Description>TXT_KEY_HANDICAP_WARLORD</Description> 
+			<Help>TXT_KEY_HANDICAP_WARLORD_HELP</Help> 
+			<StartingLocPercent>50</StartingLocPercent> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
+			<StartingPolicyPoints>0</StartingPolicyPoints> 
+			<HappinessDefault>17</HappinessDefault> 
+			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
+			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
+			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
+			<Gold>456</Gold> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
+			<ProductionFreeUnits>99999</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
+			<UnitCostPercent>100</UnitCostPercent> 
+			<BuildingCostPercent>100</BuildingCostPercent> 
+			<ResearchPercent>100</ResearchPercent> 
+			<PolicyPercent>100</PolicyPercent> 
+			<ImprovementCostPercent>100</ImprovementCostPercent> 
+			<CityProductionNumOptionsConsidered>2</CityProductionNumOptionsConsidered> 
+			<TechNumOptionsConsidered>2</TechNumOptionsConsidered> 
+			<PolicyNumOptionsConsidered>2</PolicyNumOptionsConsidered> 
+			<InflationPercent>100</InflationPercent> 
+			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
+			<AttitudeChange>-1</AttitudeChange> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
+			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
+			<BarbCampGold>50</BarbCampGold> 
+			<BarbSpawnMod>0</BarbSpawnMod> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
+			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
+			<StartingDefenseUnits>0</StartingDefenseUnits> 
+			<StartingWorkerUnits>0</StartingWorkerUnits> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
+			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
+			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
+			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
+			<AIDeclareWarProb>100</AIDeclareWarProb> 
+			<AIWorkRateModifier>0</AIWorkRateModifier> 
+			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
+			<AITrainPercent>100</AITrainPercent> 
+			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
+			<AIConstructPercent>50</AIConstructPercent> 
+			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
+			<AICreatePercent>100</AICreatePercent> 
+			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
+			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
+			<AIUnitCostPercent>85</AIUnitCostPercent> 
+			<AIUnitSupplyPercent>20</AIUnitSupplyPercent> 
+			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
+			<AIInflationPercent>100</AIInflationPercent> 
+			<AIPerEraModifier>0</AIPerEraModifier> 
+			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
+			<AIFreeXP>30</AIFreeXP> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<ID>3</ID> 
+			<Type>HANDICAP_PRINCE</Type> 
+			<Description>TXT_KEY_HANDICAP_PRINCE</Description> 
+			<Help>TXT_KEY_HANDICAP_PRINCE_HELP</Help> 
+			<StartingLocPercent>50</StartingLocPercent> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
+			<StartingPolicyPoints>0</StartingPolicyPoints> 
+			<HappinessDefault>17</HappinessDefault> 
+			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
+			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
+			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
+			<Gold>364</Gold> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
+			<ProductionFreeUnits>99999</ProductionFreeUnits> 
+			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
+			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
+			<UnitCostPercent>100</UnitCostPercent> 
+			<BuildingCostPercent>100</BuildingCostPercent> 
+			<ResearchPercent>100</ResearchPercent> 
+			<PolicyPercent>100</PolicyPercent> 
+			<ImprovementCostPercent>100</ImprovementCostPercent> 
+			<CityProductionNumOptionsConsidered>2</CityProductionNumOptionsConsidered> 
+			<TechNumOptionsConsidered>2</TechNumOptionsConsidered> 
+			<PolicyNumOptionsConsidered>2</PolicyNumOptionsConsidered> 
+			<InflationPercent>100</InflationPercent> 
+			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
+			<AttitudeChange>-1</AttitudeChange> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
+			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
+			<BarbCampGold>50</BarbCampGold> 
+			<BarbSpawnMod>0</BarbSpawnMod> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
+			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
+			<StartingDefenseUnits>0</StartingDefenseUnits> 
+			<StartingWorkerUnits>0</StartingWorkerUnits> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
+			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
+			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
+			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
+			<AIDeclareWarProb>100</AIDeclareWarProb> 
+			<AIWorkRateModifier>0</AIWorkRateModifier> 
+			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
+			<AITrainPercent>100</AITrainPercent> 
+			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
+			<AIConstructPercent>50</AIConstructPercent> 
+			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
+			<AICreatePercent>100</AICreatePercent> 
+			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
+			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
+			<AIUnitCostPercent>85</AIUnitCostPercent> 
+			<AIUnitSupplyPercent>20</AIUnitSupplyPercent> 
+			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
+			<AIInflationPercent>100</AIInflationPercent> 
+			<AIPerEraModifier>0</AIPerEraModifier> 
+			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
+			<AIFreeXP>30</AIFreeXP> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
 		</Row>
@@ -162477,18 +162526,18 @@
 			<Description>TXT_KEY_HANDICAP_KING</Description> 
 			<Help>TXT_KEY_HANDICAP_KING_HELP</Help> 
 			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>90</AdvancedStartPointsMod> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
 			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>9</HappinessDefault> 
+			<HappinessDefault>17</HappinessDefault> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
+			<Gold>274</Gold> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
 			<ProductionFreeUnits>99999</ProductionFreeUnits> 
 			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
 			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>100</RouteCostPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
 			<ResearchPercent>100</ResearchPercent> 
@@ -162500,41 +162549,41 @@
 			<InflationPercent>100</InflationPercent> 
 			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
 			<AttitudeChange>-1</AttitudeChange> 
-			<NoTechTradeModifier>50</NoTechTradeModifier> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
 			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
-			<BarbCampGold>25</BarbCampGold> 
+			<BarbCampGold>50</BarbCampGold> 
 			<BarbSpawnMod>0</BarbSpawnMod> 
-			<BarbarianBonus>30</BarbarianBonus> 
-			<AIBarbarianBonus>60</AIBarbarianBonus> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
 			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>5</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>12</BarbarianSeaTargetRange> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
 			<StartingDefenseUnits>0</StartingDefenseUnits> 
 			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
 			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
-			<AIStartingDefenseUnits>1</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>0</AIStartingWorkerUnits> 
-			<AIStartingExploreUnits>0</AIStartingExploreUnits> 
+			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
+			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
 			<AIDeclareWarProb>100</AIDeclareWarProb> 
-			<AIWorkRateModifier>20</AIWorkRateModifier> 
+			<AIWorkRateModifier>0</AIWorkRateModifier> 
 			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
-			<AIGrowthPercent>90</AIGrowthPercent> 
-			<AITrainPercent>85</AITrainPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
+			<AITrainPercent>100</AITrainPercent> 
 			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
-			<AIConstructPercent>85</AIConstructPercent> 
+			<AIConstructPercent>50</AIConstructPercent> 
 			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
-			<AICreatePercent>85</AICreatePercent> 
+			<AICreatePercent>100</AICreatePercent> 
 			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
-			<AIBuildingCostPercent>85</AIBuildingCostPercent> 
-			<AIUnitCostPercent>80</AIUnitCostPercent> 
-			<AIUnitSupplyPercent>30</AIUnitSupplyPercent> 
-			<AIUnitUpgradePercent>45</AIUnitUpgradePercent> 
+			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
+			<AIUnitCostPercent>85</AIUnitCostPercent> 
+			<AIUnitSupplyPercent>20</AIUnitSupplyPercent> 
+			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
 			<AIInflationPercent>100</AIInflationPercent> 
-			<AIPerEraModifier>-2</AIPerEraModifier> 
-			<AIAdvancedStartPercent>120</AIAdvancedStartPercent> 
-			<AIFreeXP>10</AIFreeXP> 
-			<AIFreeXPPercent>0</AIFreeXPPercent> 
+			<AIPerEraModifier>0</AIPerEraModifier> 
+			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
+			<AIFreeXP>30</AIFreeXP> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
 			<PortraitIndex>4</PortraitIndex> 
 			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
 		</Row>
@@ -162544,18 +162593,18 @@
 			<Description>TXT_KEY_HANDICAP_EMPEROR</Description> 
 			<Help>TXT_KEY_HANDICAP_EMPEROR_HELP</Help> 
 			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>85</AdvancedStartPointsMod> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
 			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>9</HappinessDefault> 
+			<HappinessDefault>17</HappinessDefault> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
+			<Gold>182</Gold> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
 			<ProductionFreeUnits>99999</ProductionFreeUnits> 
 			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
 			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>100</RouteCostPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
 			<ResearchPercent>100</ResearchPercent> 
@@ -162567,41 +162616,41 @@
 			<InflationPercent>100</InflationPercent> 
 			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
 			<AttitudeChange>-1</AttitudeChange> 
-			<NoTechTradeModifier>40</NoTechTradeModifier> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
 			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
-			<BarbCampGold>25</BarbCampGold> 
+			<BarbCampGold>50</BarbCampGold> 
 			<BarbSpawnMod>0</BarbSpawnMod> 
-			<BarbarianBonus>20</BarbarianBonus> 
-			<AIBarbarianBonus>60</AIBarbarianBonus> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
 			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>6</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>15</BarbarianSeaTargetRange> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
 			<StartingDefenseUnits>0</StartingDefenseUnits> 
 			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
 			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
-			<AIStartingDefenseUnits>1</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>0</AIStartingWorkerUnits> 
+			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
 			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
 			<AIDeclareWarProb>100</AIDeclareWarProb> 
-			<AIWorkRateModifier>50</AIWorkRateModifier> 
-			<AIUnhappinessPercent>90</AIUnhappinessPercent> 
-			<AIGrowthPercent>80</AIGrowthPercent> 
-			<AITrainPercent>80</AITrainPercent> 
+			<AIWorkRateModifier>0</AIWorkRateModifier> 
+			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
+			<AITrainPercent>100</AITrainPercent> 
 			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
-			<AIConstructPercent>75</AIConstructPercent> 
+			<AIConstructPercent>50</AIConstructPercent> 
 			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
-			<AICreatePercent>80</AICreatePercent> 
+			<AICreatePercent>100</AICreatePercent> 
 			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
-			<AIBuildingCostPercent>80</AIBuildingCostPercent> 
-			<AIUnitCostPercent>75</AIUnitCostPercent> 
-			<AIUnitSupplyPercent>30</AIUnitSupplyPercent> 
-			<AIUnitUpgradePercent>40</AIUnitUpgradePercent> 
+			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
+			<AIUnitCostPercent>85</AIUnitCostPercent> 
+			<AIUnitSupplyPercent>20</AIUnitSupplyPercent> 
+			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
 			<AIInflationPercent>100</AIInflationPercent> 
-			<AIPerEraModifier>-3</AIPerEraModifier> 
-			<AIAdvancedStartPercent>135</AIAdvancedStartPercent> 
-			<AIFreeXP>10</AIFreeXP> 
-			<AIFreeXPPercent>25</AIFreeXPPercent> 
+			<AIPerEraModifier>0</AIPerEraModifier> 
+			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
+			<AIFreeXP>30</AIFreeXP> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
 			<PortraitIndex>5</PortraitIndex> 
 			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
 		</Row>
@@ -162617,7 +162666,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
-			<Gold>274</Gold> 
+			<Gold>92</Gold> 
 			<GoldFreeUnits>10</GoldFreeUnits> 
 			<ProductionFreeUnits>99999</ProductionFreeUnits> 
 			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
@@ -162678,18 +162727,18 @@
 			<Description>TXT_KEY_HANDICAP_DEITY</Description> 
 			<Help>TXT_KEY_HANDICAP_DEITY_HELP</Help> 
 			<StartingLocPercent>50</StartingLocPercent> 
-			<AdvancedStartPointsMod>75</AdvancedStartPointsMod> 
+			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
 			<StartingPolicyPoints>0</StartingPolicyPoints> 
-			<HappinessDefault>9</HappinessDefault> 
+			<HappinessDefault>17</HappinessDefault> 
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<NumCitiesUnhappinessMod>100</NumCitiesUnhappinessMod> 
 			<PopulationUnhappinessMod>100</PopulationUnhappinessMod> 
 			<Gold>0</Gold> 
-			<GoldFreeUnits>0</GoldFreeUnits> 
+			<GoldFreeUnits>10</GoldFreeUnits> 
 			<ProductionFreeUnits>99999</ProductionFreeUnits> 
 			<ProductionFreeUnitsPerCity>2</ProductionFreeUnitsPerCity> 
 			<ProductionFreeUnitsPopulationPercent>50</ProductionFreeUnitsPopulationPercent> 
-			<RouteCostPercent>100</RouteCostPercent> 
+			<RouteCostPercent>60</RouteCostPercent> 
 			<UnitCostPercent>100</UnitCostPercent> 
 			<BuildingCostPercent>100</BuildingCostPercent> 
 			<ResearchPercent>100</ResearchPercent> 
@@ -162701,41 +162750,41 @@
 			<InflationPercent>100</InflationPercent> 
 			<FreeCulturePerTurn>0</FreeCulturePerTurn> 
 			<AttitudeChange>-1</AttitudeChange> 
-			<NoTechTradeModifier>20</NoTechTradeModifier> 
+			<NoTechTradeModifier>30</NoTechTradeModifier> 
 			<TechTradeKnownModifier>0</TechTradeKnownModifier> 
-			<BarbCampGold>25</BarbCampGold> 
+			<BarbCampGold>50</BarbCampGold> 
 			<BarbSpawnMod>0</BarbSpawnMod> 
-			<BarbarianBonus>0</BarbarianBonus> 
-			<AIBarbarianBonus>60</AIBarbarianBonus> 
+			<BarbarianBonus>200</BarbarianBonus> 
+			<AIBarbarianBonus>-80</AIBarbarianBonus> 
 			<EarliestBarbarianReleaseTurn>0</EarliestBarbarianReleaseTurn> 
-			<BarbarianLandTargetRange>8</BarbarianLandTargetRange> 
-			<BarbarianSeaTargetRange>20</BarbarianSeaTargetRange> 
+			<BarbarianLandTargetRange>7</BarbarianLandTargetRange> 
+			<BarbarianSeaTargetRange>18</BarbarianSeaTargetRange> 
 			<StartingDefenseUnits>0</StartingDefenseUnits> 
 			<StartingWorkerUnits>0</StartingWorkerUnits> 
-			<StartingExploreUnits>0</StartingExploreUnits> 
-			<AIStartingUnitMultiplier>1</AIStartingUnitMultiplier> 
+			<StartingExploreUnits>2</StartingExploreUnits> 
+			<AIStartingUnitMultiplier>0</AIStartingUnitMultiplier> 
 			<AIStartingDefenseUnits>2</AIStartingDefenseUnits> 
-			<AIStartingWorkerUnits>2</AIStartingWorkerUnits> 
+			<AIStartingWorkerUnits>1</AIStartingWorkerUnits> 
 			<AIStartingExploreUnits>1</AIStartingExploreUnits> 
 			<AIDeclareWarProb>100</AIDeclareWarProb> 
-			<AIWorkRateModifier>100</AIWorkRateModifier> 
-			<AIUnhappinessPercent>75</AIUnhappinessPercent> 
-			<AIGrowthPercent>55</AIGrowthPercent> 
-			<AITrainPercent>50</AITrainPercent> 
+			<AIWorkRateModifier>0</AIWorkRateModifier> 
+			<AIUnhappinessPercent>100</AIUnhappinessPercent> 
+			<AIGrowthPercent>25</AIGrowthPercent> 
+			<AITrainPercent>100</AITrainPercent> 
 			<AIWorldTrainPercent>100</AIWorldTrainPercent> 
 			<AIConstructPercent>50</AIConstructPercent> 
 			<AIWorldConstructPercent>100</AIWorldConstructPercent> 
-			<AICreatePercent>50</AICreatePercent> 
+			<AICreatePercent>100</AICreatePercent> 
 			<AIWorldCreatePercent>100</AIWorldCreatePercent> 
-			<AIBuildingCostPercent>50</AIBuildingCostPercent> 
-			<AIUnitCostPercent>50</AIUnitCostPercent> 
-			<AIUnitSupplyPercent>50</AIUnitSupplyPercent> 
-			<AIUnitUpgradePercent>30</AIUnitUpgradePercent> 
+			<AIBuildingCostPercent>100</AIBuildingCostPercent> 
+			<AIUnitCostPercent>85</AIUnitCostPercent> 
+			<AIUnitSupplyPercent>20</AIUnitSupplyPercent> 
+			<AIUnitUpgradePercent>50</AIUnitUpgradePercent> 
 			<AIInflationPercent>100</AIInflationPercent> 
-			<AIPerEraModifier>-5</AIPerEraModifier> 
-			<AIAdvancedStartPercent>170</AIAdvancedStartPercent> 
+			<AIPerEraModifier>0</AIPerEraModifier> 
+			<AIAdvancedStartPercent>100</AIAdvancedStartPercent> 
 			<AIFreeXP>30</AIFreeXP> 
-			<AIFreeXPPercent>100</AIFreeXPPercent> 
+			<AIFreeXPPercent>50</AIFreeXPPercent> 
 			<PortraitIndex>7</PortraitIndex> 
 			<IconAtlas>DIFFICULTY_ATLAS</IconAtlas> 
 		</Row>
@@ -181449,6 +181498,14 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType> 
+			<ResourceType>RESOURCE_MAIZE</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType> 
 			<ResourceType>RESOURCE_DEER</ResourceType> 
 			<ResourceMakesValid>true</ResourceMakesValid> 
 			<ResourceTrade>true</ResourceTrade> 
@@ -182093,7 +182150,18 @@
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
-		
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<TechType>TECH_PLASTIC</TechType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType> 
+			<TechType>TECH_ASTRONOMY</TechType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType> 
 			<TechType>TECH_CHEMISTRY</TechType> 
@@ -182166,9 +182234,9 @@
 		
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType> 
-			<TechType>TECH_FLIGHT</TechType> 
+			<TechType>TECH_ARCHITECTURE</TechType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType> 
@@ -183162,7 +183230,12 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType> 
@@ -183251,6 +183324,11 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_GOTH</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_GOTH</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -183262,6 +183340,11 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -183292,6 +183375,11 @@
 		<Row>
 			<ImprovementType>IMPROVEMENT_AKSUM</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_AKSUM</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -186160,7 +186248,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_ROUTE_TO_HELP</Help> 
 			<CursorType>CURSOR_ROUTE_TO</CursorType> 
 			<Mission>MISSION_ROUTE_TO</Mission> 
-			<HotKey>KB_R</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>196</OrderPriority> 
@@ -186185,7 +186273,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_AIRLIFT_HELP</Help> 
 			<CursorType>CURSOR_AIRLIFT</CursorType> 
 			<Mission>MISSION_AIRLIFT</Mission> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>198</OrderPriority> 
@@ -186261,7 +186349,7 @@
 			<DisabledHelp>TXT_KEY_INTERFACEMODE_ATTACK_DISABLED_HELP</DisabledHelp> 
 			<CursorType>CURSOR_AIRBOMB</CursorType> 
 			<Mission>MISSION_MOVE_TO</Mission> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>198</OrderPriority> 
@@ -186286,7 +186374,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_RANGE_ATTACK_HELP</Help> 
 			<CursorType>CURSOR_AIRBOMB</CursorType> 
 			<Mission>MISSION_RANGE_ATTACK</Mission> 
-			<HotKey>KB_B</HotKey> 
+			<HotKey>KB_R</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>198</OrderPriority> 
@@ -186311,7 +186399,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_AIRSTRIKE_HELP</Help> 
 			<CursorType>CURSOR_AIRSTRIKE</CursorType> 
 			<Mission>MISSION_MOVE_TO</Mission> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_R</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>198</OrderPriority> 
@@ -186336,7 +186424,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_AIR_SWEEP_HELP</Help> 
 			<CursorType>CURSOR_AIRSTRIKE</CursorType> 
 			<Mission>MISSION_AIR_SWEEP</Mission> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>197</OrderPriority> 
@@ -186361,7 +186449,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_REBASE_HELP</Help> 
 			<CursorType>CURSOR_REBASE</CursorType> 
 			<Mission>MISSION_REBASE</Mission> 
-			<HotKey>KB_R</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>197</OrderPriority> 
@@ -220577,7 +220665,7 @@
 			<Type>MISSION_ALERT</Type> 
 			<Description>TXT_KEY_MISSION_ALERT</Description> 
 			<Help>TXT_KEY_MISSION_ALERT_HELP</Help> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_Q</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>175</OrderPriority> 
@@ -220652,7 +220740,7 @@
 			<Type>MISSION_SET_UP_FOR_RANGED_ATTACK</Type> 
 			<Description>TXT_KEY_MISSION_SET_UP</Description> 
 			<Help>TXT_KEY_MISSION_SET_UP_HELP</Help> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_B</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>198</OrderPriority> 
@@ -220675,7 +220763,7 @@
 			<Type>MISSION_EMBARK</Type> 
 			<Description>TXT_KEY_MISSION_EMBARK</Description> 
 			<Help>TXT_KEY_MISSION_EMBARK_HELP</Help> 
-			<HotKey>KB_E</HotKey> 
+			<HotKey>KB_P</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>0</OrderPriority> 
@@ -220698,7 +220786,7 @@
 			<Type>MISSION_DISEMBARK</Type> 
 			<Description>TXT_KEY_MISSION_DISEMBARK</Description> 
 			<Help>TXT_KEY_MISSION_DISEMBARK_HELP</Help> 
-			<HotKey>KB_D</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>0</OrderPriority> 
@@ -220836,7 +220924,7 @@
 		<Row> 
 			<ID>17</ID> 
 			<Type>MISSION_AIR_SWEEP</Type> 
-			<HotKey>KB_S</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>0</OrderPriority> 
@@ -220856,7 +220944,7 @@
 		<Row> 
 			<ID>18</ID> 
 			<Type>MISSION_REBASE</Type> 
-			<HotKey>KB_R</HotKey> 
+			<HotKey>KB_L</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>0</OrderPriority> 
@@ -220876,7 +220964,7 @@
 		<Row> 
 			<ID>19</ID> 
 			<Type>MISSION_RANGE_ATTACK</Type> 
-			<HotKey>KB_B</HotKey> 
+			<HotKey>KB_R</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>0</OrderPriority> 
@@ -229789,8 +229877,8 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod> 
 			<NumExtraBuilders>0</NumExtraBuilders> 
-			<PlotGoldCostMod>-10</PlotGoldCostMod> 
-			<PlotCultureCostModifier>-20</PlotCultureCostModifier> 
+			<PlotGoldCostMod>-15</PlotGoldCostMod> 
+			<PlotCultureCostModifier>-25</PlotCultureCostModifier> 
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
@@ -230879,7 +230967,7 @@
 			<NumFreeGreatPeople>0</NumFreeGreatPeople> 
 			<MedianTechPercentChange>0</MedianTechPercentChange> 
 			<StrategicResourceMod>0</StrategicResourceMod> 
-			<WonderProductionModifier>15</WonderProductionModifier> 
+			<WonderProductionModifier>10</WonderProductionModifier> 
 			<BuildingProductionModifier>0</BuildingProductionModifier> 
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
@@ -231719,9 +231807,9 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury> 
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod> 
 			<NumExtraBuilders>0</NumExtraBuilders> 
-			<PlotGoldCostMod>0</PlotGoldCostMod> 
-			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
+			<PlotGoldCostMod>-10</PlotGoldCostMod> 
+			<PlotCultureCostModifier>-10</PlotCultureCostModifier> 
+			<PlotCultureExponentModifier>-10</PlotCultureExponentModifier> 
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
@@ -233015,7 +233103,7 @@
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier> 
 			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier> 
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<FaithCostModifier>-30</FaithCostModifier> 
+			<FaithCostModifier>-33</FaithCostModifier> 
 			<CulturalPlunderMultiplier>0</CulturalPlunderMultiplier> 
 			<StealTechSlowerModifier>0</StealTechSlowerModifier> 
 			<StealTechFasterModifier>0</StealTechFasterModifier> 
@@ -238203,7 +238291,7 @@
 			<PortraitIndex>5</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
-			<ExtraTourismPerGreatWork>1</ExtraTourismPerGreatWork> 
+			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork> 
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount> 
 			<ScienceFromKills>0</ScienceFromKills> 
 			<ProductionFromGarrison>0</ProductionFromGarrison> 
@@ -239267,7 +239355,7 @@
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier> 
-			<NewCityExtraPopulation>2</NewCityExtraPopulation> 
+			<NewCityExtraPopulation>0</NewCityExtraPopulation> 
 			<FreeFoodBox>0</FreeFoodBox> 
 			<HappyPerMilitaryUnit>0</HappyPerMilitaryUnit> 
 			<MilitaryFoodProduction>false</MilitaryFoodProduction> 
@@ -240124,7 +240212,7 @@
 			<PortraitIndex>25</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved> 
-			<ExtraTourismPerGreatWork>1</ExtraTourismPerGreatWork> 
+			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork> 
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount> 
 			<ScienceFromKills>0</ScienceFromKills> 
 			<ProductionFromGarrison>0</ProductionFromGarrison> 
@@ -241895,7 +241983,7 @@
 			<PortraitIndex>25</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved> 
-			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork> 
+			<ExtraTourismPerGreatWork>6</ExtraTourismPerGreatWork> 
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount> 
 			<ScienceFromKills>0</ScienceFromKills> 
 			<ProductionFromGarrison>0</ProductionFromGarrison> 
@@ -242261,7 +242349,7 @@
 			<StrategicResourceMod>0</StrategicResourceMod> 
 			<WonderProductionModifier>0</WonderProductionModifier> 
 			<BuildingProductionModifier>0</BuildingProductionModifier> 
-			<GreatPeopleRateModifier>20</GreatPeopleRateModifier> 
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier> 
 			<GreatWriterRateModifier>0</GreatWriterRateModifier> 
@@ -243609,7 +243697,7 @@
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier> 
-			<NewCityExtraPopulation>4</NewCityExtraPopulation> 
+			<NewCityExtraPopulation>6</NewCityExtraPopulation> 
 			<FreeFoodBox>0</FreeFoodBox> 
 			<HappyPerMilitaryUnit>0</HappyPerMilitaryUnit> 
 			<MilitaryFoodProduction>false</MilitaryFoodProduction> 
@@ -243719,7 +243807,7 @@
 			<GreatMerchantRateModifier>0</GreatMerchantRateModifier> 
 			<GreatScientistRateModifier>0</GreatScientistRateModifier> 
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
-			<ExtraHappiness>0</ExtraHappiness> 
+			<ExtraHappiness>10</ExtraHappiness> 
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
 			<UnhappinessMod>0</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
@@ -243827,7 +243915,7 @@
 			<PortraitIndex>11</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
-			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork> 
+			<ExtraTourismPerGreatWork>6</ExtraTourismPerGreatWork> 
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount> 
 			<ScienceFromKills>0</ScienceFromKills> 
 			<ProductionFromGarrison>0</ProductionFromGarrison> 
@@ -245276,7 +245364,7 @@
 			<PortraitIndex>10</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
-			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork> 
+			<ExtraTourismPerGreatWork>6</ExtraTourismPerGreatWork> 
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount> 
 			<ScienceFromKills>0</ScienceFromKills> 
 			<ProductionFromGarrison>0</ProductionFromGarrison> 
@@ -247831,7 +247919,7 @@
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier> 
 			<CityStateTradeChange>0</CityStateTradeChange> 
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier> 
-			<InternalTradeRouteYieldModifier>50</InternalTradeRouteYieldModifier> 
+			<InternalTradeRouteYieldModifier>100</InternalTradeRouteYieldModifier> 
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier> 
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier> 
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier> 
@@ -251514,12 +251602,12 @@
 		<Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
-			<ProductionModifier>150</ProductionModifier> 
+			<ProductionModifier>175</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
-			<ProductionModifier>150</ProductionModifier> 
+			<ProductionModifier>175</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
@@ -251815,7 +251903,7 @@
 		<Row> 
 			<PolicyType>POLICY_TRADITION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType> 
-			<ProductionModifier>33</ProductionModifier> 
+			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType> 
@@ -252034,6 +252122,24 @@
 			<YieldChange>3</YieldChange> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>-3</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>-3</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>-3</YieldChange> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_SOVEREIGNTY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
@@ -252151,7 +252257,7 @@
 			<PolicyType>POLICY_PIETY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
 			<YieldType>YIELD_FAITH</YieldType> 
-			<YieldChange>2</YieldChange> 
+			<YieldChange>3</YieldChange> 
 		</Row>
 		
 		<Row> 
@@ -252379,42 +252485,56 @@
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<YieldChange>1</YieldChange> 
 		</Row>
+
 		<Row> 
-			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>2</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<YieldChange>2</YieldChange> 
+			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>2</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<YieldChange>2</YieldChange> 
+			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>2</YieldChange> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>2</YieldChange> 
 		</Row>
+		<Row> 
+			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>1</YieldChange> 
+		</Row>
+		-->
 		<Row> 
 			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
@@ -252497,6 +252617,24 @@
 			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<YieldChange>4</YieldChange> 
 		</Row>
 		<Row> 
@@ -253570,7 +253708,7 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
-			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
 			<Flavor>23</Flavor> 
 		</Row>
 		<Row> 
@@ -254676,6 +254814,11 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_URBANIZATION</PolicyType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_DUMMY_YUGO_FREEDOM</PolicyType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
@@ -254693,17 +254836,17 @@
 		<Row> 
 			<PolicyType>POLICY_FUTURISM</PolicyType> 
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType> 
-			<Tourism>375</Tourism> 
+			<Tourism>450</Tourism> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_FUTURISM</PolicyType> 
 			<UnitClassType>UNITCLASS_ARTIST</UnitClassType> 
-			<Tourism>375</Tourism> 
+			<Tourism>450</Tourism> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_FUTURISM</PolicyType> 
 			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType> 
-			<Tourism>375</Tourism> 
+			<Tourism>450</Tourism> 
 		</Row>
 
 	</Policy_TourismOnUnitCreation> 
@@ -264166,7 +264309,7 @@
 			<Help>TXT_KEY_TECH_DYNAMITE_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>3100</Cost> 
+			<Cost>2800</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_MODERN</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -264388,7 +264531,7 @@
 			<Help>TXT_KEY_TECH_FLIGHT_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>3100</Cost> 
+			<Cost>2800</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_MODERN</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -264443,7 +264586,7 @@
 			<Help>TXT_KEY_TECH_RAILROAD_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>3100</Cost> 
+			<Cost>2800</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_MODERN</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -264665,7 +264808,7 @@
 			<Help>TXT_KEY_TECH_COMBUSTION_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>4100</Cost> 
+			<Cost>3800</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_MODERN</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -265714,7 +265857,7 @@
 			<Help>TXT_KEY_TECH_NANOTECHNOLOGY_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>10680</Cost> 
+			<Cost>20680</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_FUTURE</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -265751,7 +265894,7 @@
 			<WaterWork>false</WaterWork> 
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites> 
 			<AllowsWorldCongress>false</AllowsWorldCongress> 
-			<GridX>16</GridX> 
+			<GridX>17</GridX> 
 			<GridY>6</GridY> 
 			<Quote>TXT_KEY_TECH_NANOTECHNOLOGY_QUOTE</Quote> 
 			<PortraitIndex>8</PortraitIndex> 
@@ -265824,7 +265967,7 @@
 			<Help>TXT_KEY_TECH_FUTURE_TECH_HELP</Help> 
 			<AIWeight>0</AIWeight> 
 			<AITradeModifier>0</AITradeModifier> 
-			<Cost>14500</Cost> 
+			<Cost>34500</Cost> 
 			<AdvancedStartCost>-1</AdvancedStartCost> 
 			<Era>ERA_FUTURE</Era> 
 			<FeatureProductionModifier>0</FeatureProductionModifier> 
@@ -265861,7 +266004,7 @@
 			<WaterWork>false</WaterWork> 
 			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites> 
 			<AllowsWorldCongress>false</AllowsWorldCongress> 
-			<GridX>17</GridX> 
+			<GridX>18</GridX> 
 			<GridY>4</GridY> 
 			<Quote>TXT_KEY_TECH_FUTURE_TECH_QUOTE</Quote> 
 			<PortraitIndex>10</PortraitIndex> 
@@ -268001,11 +268144,15 @@
 		</Row>
 		<Row> 
 			<TechType>TECH_NANOTECHNOLOGY</TechType> 
-			<PrereqTech>TECH_ROCKETRY</PrereqTech> 
+			<PrereqTech>TECH_NUCLEAR_FUSION</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_NANOTECHNOLOGY</TechType> 
-			<PrereqTech>TECH_COMPUTERS</PrereqTech> 
+			<PrereqTech>TECH_STEALTH</PrereqTech> 
+		</Row>
+		<Row> 
+			<TechType>TECH_NANOTECHNOLOGY</TechType> 
+			<PrereqTech>TECH_PARTICLE_PHYSICS</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_FUTURE_TECH</TechType> 
@@ -283435,7 +283582,7 @@
 			<Help>TXT_KEY_PROMOTION_HEAL_INSTANTLY_HELP</Help> 
 			<PortraitIndex>26</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
-			<HotKey>KB_D</HotKey> 
+			<HotKey>KB_E</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>99</OrderPriority> 
@@ -286411,7 +286558,7 @@
 			<Help>TXT_KEY_PROMOTION_COVER_1_HELP</Help> 
 			<PortraitIndex>14</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_C</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>4</OrderPriority> 
@@ -286549,7 +286696,7 @@
 			<Help>TXT_KEY_PROMOTION_COVER_2_HELP</Help> 
 			<PortraitIndex>15</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_C</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>4</OrderPriority> 
@@ -286822,7 +286969,7 @@
 			<Help>TXT_KEY_PROMOTION_CHARGE_HELP</Help> 
 			<PortraitIndex>13</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_C</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>4</OrderPriority> 
@@ -317289,7 +317436,7 @@
 			<Help>TXT_KEY_PROMOTION_AIR_TARGETING_1_HELP</Help> 
 			<PortraitIndex>54</PortraitIndex> 
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas> 
-			<HotKey>KB_A</HotKey> 
+			<HotKey>KB_C</HotKey> 
 			<HotKeyPriority>0</HotKeyPriority> 
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
 			<OrderPriority>3</OrderPriority> 
@@ -329788,10 +329935,7 @@
 			<UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType> 
 			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType> 
 		</Row>
-		<Row> 
-			<UnitType>UNIT_ZULU_IMPI</UnitType> 
-			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
-		</Row>
+
 		<Row> 
 			<UnitType>UNIT_POLISH_WINGED_HUSSAR</UnitType> 
 			<UnitClassType>UNITCLASS_ANTI_TANK_GUN</UnitClassType> 
@@ -332919,6 +333063,10 @@
 			<PromotionType>PROMOTION_ANTI_TANK</PromotionType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_ZULU_IMPI</UnitType> 
+			<PromotionType>PROMOTION_ANTI_TANK</PromotionType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_COLORADO</UnitType> 
 			<PromotionType>PROMOTION_ANTI_TANK_WEAK</PromotionType> 
 		</Row>
@@ -333115,6 +333263,26 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_NUCLEAR_MISSILE</UnitType> 
+			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SS_BOOSTER</UnitType> 
+			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SS_COCKPIT</UnitType> 
+			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SS_ENGINE</UnitType> 
+			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SCIENTIST</UnitType> 
+			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_SS_STASIS_CHAMBER</UnitType> 
 			<PromotionType>PROMOTION_NUKE_IMMUNE</PromotionType> 
 		</Row>
 		<Row> 
@@ -339630,7 +339798,7 @@
 			<Mechanized>true</Mechanized> 
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
-			<PrereqTech>TECH_NANOTECHNOLOGY</PrereqTech> 
+			<PrereqTech>TECH_NUCLEAR_FUSION</PrereqTech> 
 			<HurryCostModifier>0</HurryCostModifier> 
 			<AdvancedStartCost>60</AdvancedStartCost> 
 			<MinAreaSize>6</MinAreaSize> 
@@ -339779,7 +339947,7 @@
 			<Help>TXT_KEY_UNIT_HELP_CARRIER</Help> 
 			<Combat>70</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>420</Cost> 
+			<Cost>840</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -340578,7 +340746,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MODERN_MECH_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_MECH_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_MECH</Help> 
-			<Combat>240</Combat> 
+			<Combat>260</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>600</Cost> 
 			<FaithCost>1000</FaithCost> 
@@ -340588,9 +340756,9 @@
 			<Moves>5</Moves> 
 			<Immobile>false</Immobile> 
 			<Range>0</Range> 
-			<BaseSightRange>2</BaseSightRange> 
+			<BaseSightRange>4</BaseSightRange> 
 			<Class>UNITCLASS_MECH</Class> 
-			<CombatClass>UNITCOMBAT_ARMOR</CombatClass> 
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
 			<Domain>DOMAIN_LAND</Domain> 
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI> 
 			<Food>false</Food> 
@@ -341852,7 +342020,7 @@
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
 			<PrereqTech>TECH_RADAR</PrereqTech> 
-			<ObsoleteTech>TECH_NANOTECHNOLOGY</ObsoleteTech> 
+			<ObsoleteTech>TECH_NUCLEAR_FUSION</ObsoleteTech> 
 			<HurryCostModifier>0</HurryCostModifier> 
 			<AdvancedStartCost>40</AdvancedStartCost> 
 			<MinAreaSize>-1</MinAreaSize> 
@@ -349427,18 +349595,18 @@
 			<Civilopedia>TXT_KEY_CIV5_ZULU_IMPI_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_ZULU_IMPI_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_ZULU_IMPI</Help> 
-			<Combat>16</Combat> 
+			<Combat>60</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>90</Cost> 
-			<FaithCost>180</FaithCost> 
+			<Cost>250</Cost> 
+			<FaithCost>380</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
-			<Moves>2</Moves> 
+			<Moves>4</Moves> 
 			<Immobile>false</Immobile> 
 			<Range>0</Range> 
-			<BaseSightRange>2</BaseSightRange> 
-			<Class>UNITCLASS_PIKEMAN</Class> 
+			<BaseSightRange>4</BaseSightRange> 
+			<Class>UNITCLASS_ANTI_TANK_RIFLE</Class> 
 			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
 			<Domain>DOMAIN_LAND</Domain> 
 			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI> 
@@ -349460,9 +349628,7 @@
 			<Mechanized>false</Mechanized> 
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
-			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
-			<ObsoleteTech>TECH_METALLURGY</ObsoleteTech> 
-			<GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass> 
+			<PrereqTech>TECH_RAILROAD</PrereqTech> 
 			<HurryCostModifier>0</HurryCostModifier> 
 			<AdvancedStartCost>20</AdvancedStartCost> 
 			<MinAreaSize>-1</MinAreaSize> 
@@ -350585,8 +350751,8 @@
 			<Help>TXT_KEY_UNIT_HELP_SHOSHONE_PATHFINDER</Help> 
 			<Combat>8</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>20</Cost> 
-			<FaithCost>50</FaithCost> 
+			<Cost>10</Cost> 
+			<FaithCost>25</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
@@ -351118,7 +351284,7 @@
 			<Civilopedia>TXT_KEY_CIV5_XCOM_SQUAD_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_XCOM_SQUAD_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_XCOM_SQUAD</Help> 
-			<Combat>100</Combat> 
+			<Combat>125</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>510</Cost> 
 			<FaithCost>800</FaithCost> 
@@ -351151,7 +351317,7 @@
 			<Mechanized>false</Mechanized> 
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
-			<PrereqTech>TECH_NANOTECHNOLOGY</PrereqTech> 
+			<PrereqTech>TECH_NUCLEAR_FUSION</PrereqTech> 
 			<HurryCostModifier>0</HurryCostModifier> 
 			<AdvancedStartCost>50</AdvancedStartCost> 
 			<MinAreaSize>-1</MinAreaSize> 
@@ -354330,8 +354496,8 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_CANNON_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_CANNON_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_AKYAT</Help> 
-			<Combat>12</Combat> 
-			<RangedCombat>20</RangedCombat> 
+			<Combat>23</Combat> 
+			<RangedCombat>21</RangedCombat> 
 			<Cost>120</Cost> 
 			<FaithCost>180</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
@@ -355237,10 +355403,10 @@
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
 			<MoveAfterPurchase>false</MoveAfterPurchase> 
-			<Moves>3</Moves> 
+			<Moves>4</Moves> 
 			<Immobile>false</Immobile> 
 			<Range>0</Range> 
-			<BaseSightRange>2</BaseSightRange> 
+			<BaseSightRange>3</BaseSightRange> 
 			<Class>UNITCLASS_SETTLER</Class> 
 			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
 			<Domain>DOMAIN_LAND</Domain> 
@@ -358621,7 +358787,7 @@
 			<Help>TXT_KEY_UNIT_FAST_WORKER_HELP</Help> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>48</Cost> 
+			<Cost>32</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -358653,7 +358819,7 @@
 			<Mechanized>false</Mechanized> 
 			<Suicide>false</Suicide> 
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked> 
-			<HurryCostModifier>-10</HurryCostModifier> 
+			<HurryCostModifier>-20</HurryCostModifier> 
 			<AdvancedStartCost>20</AdvancedStartCost> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<AirInterceptRange>0</AirInterceptRange> 
@@ -359658,7 +359824,7 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MODERN_MECH_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_MECH_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_MECH</Help> 
-			<Combat>666</Combat> 
+			<Combat>777</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>600</Cost> 
 			<FaithCost>1000</FaithCost> 
@@ -359668,7 +359834,7 @@
 			<Moves>3</Moves> 
 			<Immobile>false</Immobile> 
 			<Range>0</Range> 
-			<BaseSightRange>2</BaseSightRange> 
+			<BaseSightRange>4</BaseSightRange> 
 			<Class>UNITCLASS_GODZILLA</Class> 
 			<CombatClass>UNITCOMBAT_ARMOR</CombatClass> 
 			<Domain>DOMAIN_LAND</Domain> 
