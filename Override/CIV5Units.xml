@@ -28779,7 +28779,7 @@ Fruitstrike
 			<BeliefType>BELIEF_TITHE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PROTECC</BeliefType>
@@ -93636,7 +93636,7 @@ Fruitstrike
 			<FaithBuilding>true</FaithBuilding>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<SpecialistCount>1</SpecialistCount>
+			<SpecialistCount>0</SpecialistCount>
 			<Experience>15</Experience>
 		</Row>
 		<Row>

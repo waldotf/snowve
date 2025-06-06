@@ -143433,7 +143433,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hof</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Jinjas (+1 [ICON_CULTURE] Culture, 15 Experience, 1 Engineer Slot)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Jinjas (+1 [ICON_CULTURE] Culture, 15 Experience)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
 			<Text>Jinjas</Text>
@@ -143603,7 +143603,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
 			<Text>
-				+4 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
+				+5 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY"> 
