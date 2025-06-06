@@ -2188,16 +2188,16 @@ GameEvents.PlayerAdoptPolicy.Add(Economic_Union_OnPlayerAdoptPolicy);
 -- Author: Ashwin
 -- DateCreated: March 3 2025
 
-function IronFist_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
+-- function IronFist_OnPolicyAdopted(playerID, policyID)
+-- 	local player = Players[playerID]
 
-	if(policyID == GameInfo.Policies["POLICY_IRON_FIST"].ID) then
-		local pCity = player:GetCapitalCity();
-		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_IRON_FIST"], 1)
-	end
-end
+-- 	if(policyID == GameInfo.Policies["POLICY_IRON_FIST"].ID) then
+-- 		local pCity = player:GetCapitalCity();
+-- 		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_IRON_FIST"], 1)
+-- 	end
+-- end
 
-GameEvents.PlayerAdoptPolicy.Add(IronFist_OnPolicyAdopted)
+-- GameEvents.PlayerAdoptPolicy.Add(IronFist_OnPolicyAdopted)
 
 -- PietyChanges
 -- Author: Cirra
