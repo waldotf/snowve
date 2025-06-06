@@ -219,7 +219,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-		<Row>
 			<BuildingType>BUILDING_JARLIQ</BuildingType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -47643,13 +47642,8 @@ Fruitstrike
 
 		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_Culture</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
 		</Row>
 
 		<Row>
@@ -50100,6 +50094,11 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_JINJA</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_JINJA</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -224650,7 +224649,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
+			<GridX>1</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
