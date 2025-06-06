@@ -49205,12 +49205,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CATHEDRAL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CATHEDRAL</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
@@ -66678,7 +66673,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_CATHEDRAL</BuildingClass>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<SpecialistCount>1</SpecialistCount>
+			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkSlotType>GREAT_WORK_SLOT_ART_ARTIFACT</GreatWorkSlotType>
 			<GreatWorkCount>1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>

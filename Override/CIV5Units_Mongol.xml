@@ -142615,7 +142615,7 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Language_en_US>
 		<Delete Tag="TXT_KEY_BELIEF_CATHEDRALS" />
 		<Row Tag="TXT_KEY_BELIEF_CATHEDRALS">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Cathedrals (+1 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, 1 Artist Specialist)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Cathedrals (+5 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP">
