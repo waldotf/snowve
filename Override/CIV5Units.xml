@@ -219,17 +219,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
 		<Row>
 			<BuildingType>BUILDING_JARLIQ</BuildingType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
@@ -47649,6 +47638,17 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_STATUE_OF_LIBERTY</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<YieldType>YIELD_Culture</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 
