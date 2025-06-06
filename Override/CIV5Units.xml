@@ -310638,7 +310638,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_ALT</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>4</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ALT</BeliefType>
