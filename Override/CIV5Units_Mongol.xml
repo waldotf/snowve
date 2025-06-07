@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.7.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13881,7 +13881,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
+				+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -66707,7 +66707,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.7.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101382,7 +101382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.6.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.7.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113521,7 +113521,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Allows the purchase of one [ICON_GREAT_GENERAL] Great General.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
@@ -114056,7 +114056,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
+				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_TEXT"> 
@@ -140504,7 +140504,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
 			<Text>
-				+3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food from Holy Sites. Recieve 3 free Missionaries. The city gets a free garden.
+				+1 [ICON_FOOD] from Specalists. Recieve 3 free Missionaries. The city gets a free garden.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
@@ -141024,7 +141024,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PETRA_HELP"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production for all desert tiles worked by this city (except Flood Plains). Gains an additional trade route slot and a Caravan appears in the city. +6 [ICON_CULTURE] Culture once Archaeology is discovered. City must be built on or next to Desert.
+				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold for all desert tiles worked by this city (except Flood Plains). Gains an additional trade route slot and a Caravan appears in the city. +6 [ICON_CULTURE] Culture once Archaeology is discovered. City must be built on or next to Desert.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PETRA_QUOTE"> 
@@ -142615,7 +142615,7 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Language_en_US>
 		<Delete Tag="TXT_KEY_BELIEF_CATHEDRALS" />
 		<Row Tag="TXT_KEY_BELIEF_CATHEDRALS">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Cathedrals (+1 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, 1 Artist Specialist)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Cathedrals (+5 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP">
@@ -142920,7 +142920,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ALT" />
 		<Row Tag="TXT_KEY_BELIEF_ALT">
-			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [ICON_TRADE] City Connections</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [ICON_TRADE] City Connections</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ALT_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ALT_SHORT">
@@ -143273,7 +143273,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Zodiac</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC">
-			<Text>+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, and +1 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith from Stoneworks, Circuses, Lighthouses, Mints, Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT_SHORT">
 			<Text>Hawk's Spirit</Text>
@@ -143433,7 +143433,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hof</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Jinjas (+1 [ICON_CULTURE] Culture, 15 Experience, 1 Engineer Slot)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Jinjas (+1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, 15 Experience)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JINJA_SHORT">
 			<Text>Jinjas</Text>
@@ -143563,7 +143563,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_RESEARCH] Science. Great Works provide +3 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
+				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Monuments, Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science. Great Works provide +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH">
@@ -143603,7 +143603,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
 			<Text>
-				+4 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
+				+5 [ICON_GOLD] Gold from Palace and +1 [ICON_GOLD] Gold for every 4 followers of this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY"> 
