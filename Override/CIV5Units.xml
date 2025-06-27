@@ -241628,7 +241628,7 @@ Fruitstrike
 			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>25</YieldMod>
+			<YieldMod>20</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
@@ -289091,7 +289091,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_MOBILE_SAM</Help>
 			<Combat>65</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>680</Cost>
+			<Cost>610</Cost>
 			<FaithCost>1020</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -290068,7 +290068,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ANTI_AIRCRAFT_GUN</Help>
 			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>565</Cost>
+			<Cost>500</Cost>
 			<FaithCost>840</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
