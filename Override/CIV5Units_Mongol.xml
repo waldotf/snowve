@@ -14424,7 +14424,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Camps[ENDCOLOR].
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Camps[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT"> 
@@ -14844,7 +14844,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS"> 
 			<Text>
-				200% Faith on Kill
+				175% Faith on Kill
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS_SHORT"> 
@@ -15825,6 +15825,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				neuter:an
 			</Gender>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ALT_ARMORY"> 
+			<Text>
+				Technical School
+			</Text>
+			<Gender>
+				neuter:an
+			</Gender>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ALT_ARMORY_HELP"> 
+			<Text>
+				+8% Attack and Defense for all Units.[NEWLINE][NEWLINE]City must have a Boot Camp.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ARMORY_HELP"> 
 			<Text>
 				+15 XP for all Units.[NEWLINE][NEWLINE]City must have a Barracks or Krepost.
@@ -16001,6 +16014,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			<Plurality>
 				2
 			</Plurality>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ALT_BARRACKS"> 
+			<Text>
+				Boot Camp
+			</Text>
+			<Plurality>
+				2
+			</Plurality>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ALT_BARRACKS_HELP"> 
+			<Text>
+				+6% Attack and Defense for all units.
+			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BARRACKS_HELP"> 
 			<Text>
@@ -113401,7 +113427,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Collective Rule[ENDCOLOR][NEWLINE]Speeds the training of [COLOR_POSITIVE_TEXT]Settlers[ENDCOLOR] by 50% in the [ICON_CAPITAL] Capital and a free [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] appears near the [ICON_CAPITAL] Capital. +1 [ICON_CULTURE] Culture per city.
+				[COLOR_POSITIVE_TEXT]Collective Rule[ENDCOLOR][NEWLINE]Speeds the training of [COLOR_POSITIVE_TEXT]Settlers[ENDCOLOR] by 66% in the [ICON_CAPITAL] Capital and a free [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] appears near the [ICON_CAPITAL] Capital. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_COLLECTIVE_RULE_NWS_HELP"> 
@@ -114672,7 +114698,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Republic[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production in every City and +5% [ICON_PRODUCTION] Production in cities when constructing [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Republic[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture in every City and +5% [ICON_PRODUCTION] Production in cities when constructing [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESETTLEMENT"> 
@@ -117027,7 +117053,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROCESS_WEALTH_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Wealth[ENDCOLOR] converts 50% of the [ICON_PRODUCTION] Production of this City into [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Wealth[ENDCOLOR] converts 75% of the [ICON_PRODUCTION] Production of this City into [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROCESS_WORLD_FAIR"> 
@@ -117821,7 +117847,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AMBITION_HELP"> 
 			<Text>
-				+50% Combat Bonus when attacking. -20% penalty when defending
+				+6% Combat Bonus when attacking and defending.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AMBOHIMANAMBOLA"> 
@@ -118951,7 +118977,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HEROISM_HELP"> 
 			<Text>
-				Unit awards combat bonus to nearby units as if it is a Great General
+				+8% Combat strength 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HIMEJI_CASTLE"> 
