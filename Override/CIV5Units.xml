@@ -272367,6 +272367,11 @@ Fruitstrike
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 			<Modifier>33</Modifier>
@@ -272412,6 +272417,11 @@ Fruitstrike
 			<Modifier>33</Modifier>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<Modifier>33</Modifier>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 			<Modifier>34</Modifier>
@@ -272454,6 +272464,11 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>34</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>34</Modifier>
 		</Row>
 		<Row>
@@ -290103,7 +290118,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_GUN</Help>
-			<Combat>50</Combat>
+			<Combat>55</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>575</Cost>
 			<FaithCost>830</FaithCost>
@@ -303324,7 +303339,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_RIFLE</Help>
-			<Combat>30</Combat>
+			<Combat>33</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>400</Cost>
 			<FaithCost>600</FaithCost>

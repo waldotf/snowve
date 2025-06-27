@@ -117425,7 +117425,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_1_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]non-Armor Land Units[ENDCOLOR].
+				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_2"> 
@@ -117435,7 +117435,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_2_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]non-Armor Land Units[ENDCOLOR].
+				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_3"> 
@@ -117445,7 +117445,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_3_HELP"> 
 			<Text>
-				+34% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]non-Armor Land Units[ENDCOLOR].
+				+34% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUFFALO_CHEST"> 
