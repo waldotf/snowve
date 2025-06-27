@@ -50514,7 +50514,22 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>25</Yield>
+			<Yield>33</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_WAT</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>33</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>33</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>33</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
@@ -50525,21 +50540,6 @@ Fruitstrike
 			<BuildingType>BUILDING_LABORATORY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>50</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_WAT</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERAKOYA</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>25</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType>
