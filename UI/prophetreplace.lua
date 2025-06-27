@@ -2594,3 +2594,18 @@ function FourYearPlanBuildingConstructed(playerId, cityId)
 end
 
 GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed)
+
+
+local sciencePenaltyBuildingId = GameInfoTypes["BUILDING_CITY_SCIENCE_PENALTY"]
+function OnCitySettledSciencePenalty(playerID, plotX, plotY)
+    local player = Players[playerID]
+    if player:IsAlive() then
+        local numCities = player:GetNumCities()
+        for city in player:Cities() do
+            city:SetNumRealBuilding(sciencePenaltyBuildingId, numCities)
+        end
+    end
+end
+
+GameEvents.PlayerCityFounded.Add(OnCitySettledSciencePenalty)
+
