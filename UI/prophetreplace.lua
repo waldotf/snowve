@@ -2602,7 +2602,7 @@ function OnCitySettledSciencePenalty(playerID, plotX, plotY)
     if player:IsAlive() then
         local numCities = player:GetNumCities()
         for city in player:Cities() do
-            city:SetNumRealBuilding(sciencePenaltyBuildingId, numCities)
+            city:SetNumRealBuilding(sciencePenaltyBuildingId, numCities - 1)
         end
     end
 end

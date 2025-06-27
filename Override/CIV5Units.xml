@@ -30728,7 +30728,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Followers>5</Followers>
+			<Followers>7</Followers>
 		</Row>
 	</Belief_YieldChangePerXFollowers>
 
@@ -50554,7 +50554,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CITY_SCIENCE_PENALTY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>-2</Yield>
+			<Yield>-1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_COFFEE_HOUSE</BuildingType>
