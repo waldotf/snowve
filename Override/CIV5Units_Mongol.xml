@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.7.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.8.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66707,7 +66707,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.7.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.8.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101382,7 +101382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.7.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.8.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -114056,7 +114056,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
+				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_TEXT"> 
@@ -114361,7 +114361,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Factories increase a City's [ICON_RESEARCH] Science output by 25%.
+				[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Factories increase a City's [ICON_RESEARCH] Science output by 20%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_TEXT"> 
@@ -117425,7 +117425,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_1_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]non-Armor Land Units[ENDCOLOR].
+				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_2"> 
@@ -117435,7 +117435,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_2_HELP"> 
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]non-Armor Land Units[ENDCOLOR].
+				+33% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_3"> 
@@ -117445,7 +117445,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BOMBARDMENT_3_HELP"> 
 			<Text>
-				+34% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]non-Armor Land Units[ENDCOLOR].
+				+34% [ICON_STRENGTH] Combat Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUFFALO_CHEST"> 
@@ -142953,7 +142953,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_WORLD_CHURCH"/>
 		<Row Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
-			<Text>+1 [ICON_CULTURE] Culture for every 6 followers of this religion.</Text>
+			<Text>+1 [ICON_CULTURE] Culture for every 7 followers of this religion.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
@@ -143302,7 +143302,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Horse, Deer, Bison, Sheep, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Deer, Bison, Sheep, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
