@@ -50532,6 +50532,11 @@ Fruitstrike
 			<Yield>33</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_MADRASA</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>33</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>0</Yield>
@@ -50564,11 +50569,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_HANSE</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MADRASA</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>25</Yield>
 		</Row>
 		<Row>
