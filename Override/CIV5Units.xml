@@ -28868,25 +28868,25 @@ Fruitstrike
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_JESUIT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JESUIT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
@@ -29260,6 +29260,11 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Belief_CityYieldChanges>
@@ -31330,7 +31335,7 @@ Fruitstrike
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>3</MinPopulation>
+			<MinPopulation>1</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>15</CityGrowthModifier>
@@ -32585,7 +32590,7 @@ Fruitstrike
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>6</MinPopulation>
+			<MinPopulation>4</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -49215,7 +49220,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
@@ -49235,7 +49240,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_ARTIST_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_ARTIST_HOUSE</BuildingType>
@@ -49245,7 +49250,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MUSIC_HOUSE</BuildingType>

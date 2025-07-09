@@ -55,7 +55,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] and +3 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -14486,7 +14486,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 3 or more [ICON_CITIZEN] Citizens
+				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 1 or more [ICON_CITIZEN] Citizens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
@@ -142809,7 +142809,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +1 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -143285,7 +143285,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Covenant</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT">
-			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_PEACE] Faith from Cities</Text>
+			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
 			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
@@ -143578,7 +143578,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%, and +1 [ICON_PRODUCTION] Production per city at 6 Population.
+				1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%, and +1 [ICON_PRODUCTION] Production per city at 4 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
