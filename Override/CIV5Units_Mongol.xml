@@ -10,11 +10,687 @@
 	
 	
 	<Language_en_US>
-	
+
+		<Row Tag="TXT_KEY_EO_SORT_GOLDEN_AGE"> 
+			<Text>
+				Sort By Golden Age Points
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PRODMOD_UNIT_COMBAT_COST">
+            <Text>{1_Num}% production cost from {2_BuildingName}</Text>
+        </Row>
+
+		<Row Tag="TXT_KEY_PRODMOD_UNIT_COST_MODIFIER"> 
+			<Text>
+				[NEWLINE][ICON_BULLET]City [ICON_PRODUCTION]Cost Modifier for Unit: {1_Num}%
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_GAME_OPTION_GOLDENAGE_ALT"> 
+			<Text>
+				Alternate Golden Age Rules
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_GOLDENAGE_ALT_HELP"> 
+			<Text>
+				If enabled, this will allow Players to gain, or lose, [ICON_GOLDEN_AGE] Golden Age Points while in a [ICON_GOLDEN_AGE] Golden Age. Accumulating enough [ICON_GOLDEN_AGE] Golden Age Points to reach the Threshold, while in a [ICON_GOLDEN_AGE] Golden Age, will allow the Player to extend their [ICON_GOLDEN_AGE] Golden Age.
+			</Text>
+		</Row>
+
+
+		<Row Tag="TXT_KEY_BUILDING_MAYA_PYRAMID_HELP">				
+				<Text>Mayan replacement for the [ICON_BUILDING_SHRINE] Shrine. Costs more [ICON_PRODUCTION] Production to construct, but provides increased [ICON_PEACE] Faith and yields [ICON_RESEARCH] Science.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_COMBAT_RANDOMNESS">				
+				<Text>No Combat Randomness</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_NO_COMBAT_RANDOMNESS_HELP">				
+				<Text>If enabled, combat damage will no longer have a random variation and will be consistent with the expected values shows in the combat UI (unless there is hidden combat information).</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_CZECHIA_TEXT">			
+			<Text>Blessings upon you, Vladislav II, wise King of Bohemia and Hungary! Your reign ushered in a golden era of peace and cultural prosperity for the Czech lands. Under your rule, the magnificent Vladislav Hall of Prague Castle was constructed, standing as a testament to your patronage of Gothic architecture and the arts. Your diplomatic skill in balancing the interests of nobles and burghers helped maintain stability in your realm during turbulent times. Though remembered as a peaceful and consensus-seeking monarch, your legacy endures in the grand buildings and institutions that flourished during your reign.[NEWLINE][NEWLINE]Great King, your people call for your leadership once more. Can you guide them to glory through wisdom and diplomacy? Can you build a civilization that will stand the test of time?
+			</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_BUILDING_CZECHIA_MINT">				
+			<Text>Thaler Mint</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_BUILDINGS_CZECHIA_MINT_TEXT">			
+			<Text>The Thaler was a silver coin first minted in Jáchymov (then known as Joachimsthal) in the Kingdom of Bohemia in 1520. These coins gained immediate popularity throughout Europe due to their consistent weight and purity, setting a standard that influenced currency systems across the continent and beyond. Indeed, the word "dollar" evolved from "thaler." The Kutná Hora silver mines, among the most productive in medieval Europe, provided material for the Prague Groschen and later thalers, making Bohemia a center of European minting. Czech mints became renowned for their advanced metallurgical techniques and artistic coin designs, contributing significantly to the economic strength of the Bohemian kingdom and later the Habsburg monarchy.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CZECHIA_MINT_HELP">			
+			<Text>Czech replacement for the [ICON_BUILDING_MINT] Mint. Costs 25% less [ICON_PRODUCTION] Production to construct. Provides +2 [ICON_GOLD] Gold from [ICON_RES_IRON] Iron in addition to standard mint resources. Includes 1 [ICON_GREAT_MERCHANT] Great Merchant [ICON_CITIZEN_GOLD] Specialist slot.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CZECHIA_MINT_STRATEGY">			
+			<Text>The Thaler Mint is a versatile improvement on the standard Mint, available at the same technology but costing 25% less [ICON_PRODUCTION] Production. Beyond providing the usual bonuses for gold, silver, and copper resources, it also gains bonuses from [ICON_RES_IRON] Iron, making it valuable even in cities without traditional mint resources. The included Merchant specialist slot helps generate additional [ICON_GOLD] Gold and Great Merchant points.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CIV_CZECHIA_DESC">				
+			<Text>Czech Republic</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_CZECHIA_SHORT_DESC">			
+			<Text>Czechia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_CZECHIA_ADJECTIVE">			
+			<Text>Czech</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION">			
+			<Text>Czechoslovak Legion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION_HELP">			
+			<Text>Czech replacement for the [ICON_UNIT_FOREIGN_LEGION] Foreign Legion. In addition to the usual abilities of a Foreign Legion, the Czechoslovak Legion does not require a specific [COLOR_POSITIVE_TEXT]Policy[ENDCOLOR] to be unlocked and gains a 33% [ICON_STRENGTH] Combat bonus against civilizations with a different [COLOR_POSITIVE_TEXT]Ideology[ENDCOLOR]. Costs 33% less [ICON_GOLD] Gold to purchase and may move immediately after doing so.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION_STRATEGY">			
+			<Text>The Czechoslovak Legion represents the famous fighting force that distinguished itself during World War I. Unlike the standard Foreign Legion, it doesn't require the Volunteer Army policy to be purchased, and costs 33% less [ICON_GOLD] Gold when bought. It retains the 20% [ICON_STRENGTH] Combat bonus when fighting outside friendly territory and gains an additional 33% bonus when fighting civilizations with different ideologies, making it particularly powerful in ideological conflicts during the late game.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_IDEOLOGY_COMBAT">
+			<Text>Ideology Zealot</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_IDEOLOGY_COMBAT_HELP">
+			<Text>+33% Combat Bonus against civilizations with a different [COLOR_POSITIVE_TEXT]Ideology[ENDCOLOR]</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_TRAIT_CZECHIA_DESC">			
+			<Text>+100% [COLOR_POSITIVE_TEXT]Religious Pressure[ENDCOLOR] towards your own cities. Choose a [COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR] belief upon [COLOR_POSITIVE_TEXT]Enhancing[ENDCOLOR] a [ICON_RELIGION] Religion (if not picked already).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_CZECHIA_SHORT_DESC">			
+			<Text>Hussite Fervor</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA">			
+			<Text>Vladislav II</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA_PEDIA_HEADING_1">			
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA_PEDIA_TEXT_1">			
+			<Text>Vladislav II Jagiellon (1456-1516), King of Bohemia from 1471 and King of Hungary and Croatia from 1490, was a member of the Jagiellon dynasty who ruled during a significant transitional period in Central European history. Known for his mild temperament and diplomatic acumen, Vladislav ascended to the Bohemian throne after the death of the Hussite king George of Poděbrady, and was selected partly because he promised religious tolerance in a kingdom divided between Catholics and Hussites. His reign in Bohemia was characterized by his efforts to balance royal authority with the growing power of the nobility and urban communities. In 1490, he was elected King of Hungary following the death of Matthias Corvinus, creating a personal union between the two kingdoms. Though sometimes criticized for his perceived weakness in standing up to the nobility (earning him the nickname "King Dobře," or "King All-Right," for his tendency to agree with whatever was proposed), Vladislav was in reality a shrewd ruler who preferred negotiation to confrontation. His architectural legacy includes the magnificent Vladislav Hall in Prague Castle, one of the most spectacular late Gothic spaces in Central Europe. During his reign, Prague experienced significant cultural development, with printing presses established and Renaissance influences beginning to appear alongside Gothic traditions. The legal code he established in 1500, known as the Vladislav Land Ordinance, remained a foundation of Czech law for centuries. While not remembered as a military leader or forceful monarch, Vladislav II's diplomatic approach and cultural patronage made him an important figure in Czech history who maintained peace and prosperity during his 45-year reign.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA_PEDIA">			
+			<Text>Vladislav II</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA_PEDIA_NAME">			
+			<Text>Vladislav II Jagiellon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA_PEDIA_SUBTITLE">			
+			<Text>King of Bohemia and Hungary</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_CZECHIA_PEDIA_LIVED">			
+			<Text>1456-1516 AD</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_0">			
+			<Text>Prague</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_1">			
+			<Text>Brno</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_2">			
+			<Text>Ostrava</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_3">			
+			<Text>Plzeň</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_4">			
+			<Text>Olomouc</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_5">			
+			<Text>Liberec</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_6">			
+			<Text>České Budějovice</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_7">			
+			<Text>Hradec Králové</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_8">			
+			<Text>Ústí nad Labem</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_9">			
+			<Text>Pardubice</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_10">			
+			<Text>Zlín</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_11">			
+			<Text>Karlovy Vary</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_12">			
+			<Text>Jihlava</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_13">			
+			<Text>Kladno</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_14">			
+			<Text>Most</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_15">			
+			<Text>Opava</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_16">			
+			<Text>Frýdek-Místek</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_17">			
+			<Text>Děčín</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_18">			
+			<Text>Chomutov</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_19">			
+			<Text>Přerov</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CZECHIA_20">			
+			<Text>Jablonec nad Nisou</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_0">			
+			<Text>František</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_1">			
+			<Text>Milada</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_2">			
+			<Text>Karel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_3">			
+			<Text>Božena</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_4">			
+			<Text>Jan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_5">			
+			<Text>Ludmila</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_6">			
+			<Text>Václav</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_7">			
+			<Text>Josef</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_8">			
+			<Text>Zdenka</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CZECHIA_9">			
+			<Text>Miloš</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_MUGHALS_TEXT">			
+			<Text>Blessings upon you, Akbar the Great, wise ruler of the Mughal Empire! Your leadership transformed a realm of disparate peoples into one of history's most powerful and prosperous empires. Your administrative brilliance and religious tolerance fostered an era of unprecedented cultural and artistic achievement. Under your reign, the Mughal Empire expanded across the Indian subcontinent through both conquest and diplomacy. Your Din-i-Ilahi faith and Sulh-i-kul policy of religious harmony helped unite a diverse population, while your patronage of the arts, literature, and architecture left a legacy that still inspires the world today.[NEWLINE][NEWLINE]O great emperor, your people call for your wisdom once more. Can you build an empire that honors diverse faiths and cultures? Can you create a civilization that will stand the test of time?
+			</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_BUILDING_MUGHALS_CARAVANSARY">				
+			<Text>Mansabdari Estate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MUGHALS_CARAVANSARY_PEDIA">			
+			<Text>The Mansabdari system was a unique administrative structure established by Emperor Akbar that formed the backbone of the Mughal Empire's civil and military administration. Under this system, imperial officers known as mansabdars were assigned ranks (mansabs) that determined their status, responsibilities, and compensation. Each mansabdar maintained estates that served as centers of local governance and military recruitment. These estates not only strengthened imperial control but also served as cultural centers that promoted Mughal artistic and architectural styles. The system helped integrate diverse ethnic and religious groups into the empire's administrative framework, reflecting the Mughals' skill at incorporating various cultural traditions into their governance model.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MUGHALS_CARAVANSARY_HELP">			
+			<Text>Mughal replacement for the Caravansary. Available at Currency (vs. Horseback Riding). Provides +10 City [ICON_STRENGTH] Strength, +2 [ICON_GOLD] Gold and +3 [ICON_CULTURE] Culture if the city has a garrison.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MUGHALS_CARAVANSARY_STRATEGY">			
+			<Text>The Mansabdari Estate is available at a different technology than the Caravansary it replaces, requiring Currency rather than Horseback Riding. Beyond improving land trade routes, it provides significant defensive bonuses to your cities and additional [ICON_GOLD] Gold and [ICON_CULTURE] Culture when the city is garrisoned, encouraging a balanced approach to growth and defense.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MUGHALS_DESC">				
+			<Text>Mughal Empire</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MUGHALS_SHORT_DESC">			
+			<Text>Mughals</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MUGHALS_ADJECTIVE">			
+			<Text>Mughal</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_UNIT_MUGHALS_CANNON">			
+			<Text>Zafarbaksh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_MUGHALS_CANNON">			
+			<Text>The Zafarbaksh, meaning "victory bestower" in Persian, was an advanced artillery piece developed during the Mughal Empire's military prime. Mughal artillery benefited from a combination of Ottoman, Persian, and indigenous Indian engineering traditions, creating weapons that were both mobile and powerful. While European cannons of the period were often unwieldy in the varied terrain of the subcontinent, Mughal engineers modified their designs with lighter materials and improved carriage systems. Under Emperor Akbar's military reforms, these cannons became a cornerstone of Mughal battlefield supremacy, with specialized crews trained to rapidly deploy and reposition them during battles. The Zafarbaksh cannons were particularly feared for their effective range and mobility, allowing Mughal forces to outmaneuver opponents while maintaining superior firepower. The Mughal's mastery of metallurgy also enabled them to cast more uniform and reliable cannon barrels that could withstand repeated firing.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MUGHALS_CANNON_HELP">			
+			<Text>Mughal replacement for the [ICON_UNIT_CANNON] Cannon. Has a higher [ICON_STRENGTH] Combat Strength (18 vs 14), higher [ICON_RANGE_STRENGTH] Ranged Strength (23 vs 20), improved [ICON_MOVES] Movement (3 vs 2), and has no sight penalty, but is more costly to build.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MUGHALS_CANNON_STRATEGY">			
+			<Text>The Zafarbaksh is a powerful and mobile siege weapon that excels at taking cities. With higher combat and ranged strength than the standard Cannon, plus an extra movement point and no sight penalties, it can position effectively for attacks. While more expensive to produce, its superior mobility and firepower make it a worthy investment for expanding your empire through conquest. Unlike other unique units however, the Zafarbaksh's special abilities do not carry over when it upgrades to Artillery.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_TRAIT_MUGHALS_DESC">			
+			<Text>Cities with a dominant [COLOR_POSITIVE_TEXT]Foreign Religion[ENDCOLOR] yield +1 [ICON_RESEARCH] Science, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold for every 4 [ICON_CITIZEN] Population in the city. [COLOR_POSITIVE_TEXT]Holy Cities[ENDCOLOR] of [COLOR_POSITIVE_TEXT]Foreign Religions[ENDCOLOR] receive the same bonus if at least one of your original cities has been converted to that [ICON_RELIGION] Religion. +2 [ICON_GOLDEN_AGE] Golden Age points from [COLOR_POSITIVE_TEXT]World Wonders[ENDCOLOR].</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_MUGHALS_SHORT_DESC">			
+			<Text>Diverse Administrators</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS">			
+			<Text>Akbar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS_PEDIA_HEADING_1">			
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS_PEDIA_TEXT_1">			
+			<Text>Jalaluddin Muhammad Akbar (1542-1605), known as Akbar the Great, was the third Mughal emperor who ruled from 1556 to 1605. Ascending the throne at just 13 years of age, Akbar transformed the Mughal Empire from a relatively small kingdom into one of the world's greatest powers. His military campaigns expanded Mughal control across most of the Indian subcontinent, but it was his administrative and cultural innovations that truly defined his reign. Akbar's most significant achievement was developing systems of governance that integrated Hindu and Muslim traditions, creating a stable foundation for a diverse empire. His policy of religious tolerance, embodied in his principle of Sulh-i-kul ("peace with all"), was revolutionary for its time. He abolished the jizya tax on non-Muslims, appointed Hindus to high government positions, and even created a syncretic religious movement called Din-i-Ilahi that borrowed elements from various faiths. Under Akbar's patronage, art, architecture, and literature flourished, creating the distinctive Indo-Islamic culture that characterizes the Mughal legacy. The Mansabdari administrative system he developed remained the backbone of Mughal governance for generations. Akbar's pragmatic policies of religious and cultural accommodation established a model of pluralistic rule that would influence Indian governance for centuries.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS_PEDIA">			
+			<Text>Akbar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS_PEDIA_NAME">			
+			<Text>Akbar the Great</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS_PEDIA_SUBTITLE">			
+			<Text>Emperor of the Mughal Empire</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_MUGHALS_PEDIA_LIVED">			
+			<Text>1542-1605 AD</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_0">			
+			<Text>Delhi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_1">			
+			<Text>Agra</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_2">			
+			<Text>Fatehpur Sikri</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_3">			
+			<Text>Lahore</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_4">			
+			<Text>Kabul</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_5">			
+			<Text>Multan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_6">			
+			<Text>Ahmadabad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_7">			
+			<Text>Patna</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_8">			
+			<Text>Srinagar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_9">			
+			<Text>Dacca</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_10">			
+			<Text>Thatta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_11">			
+			<Text>Burhanpur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_12">			
+			<Text>Jaunpur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_13">			
+			<Text>Aurangabad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_14">			
+			<Text>Hyderabad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_15">			
+			<Text>Bijapur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_16">			
+			<Text>Ajmer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_17">			
+			<Text>Allahabad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_18">			
+			<Text>Lucknow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_19">			
+			<Text>Panipat</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MUGHALS_20">			
+			<Text>Peshawar</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_0">			
+			<Text>Birbal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_1">			
+			<Text>Noorjahan</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_2">			
+			<Text>Todar Mal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_3">			
+			<Text>Mumtaz</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_4">			
+			<Text>Jahangir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_5">			
+			<Text>Roshanara</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_6">			
+			<Text>Dara Shikoh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_7">			
+			<Text>Aurangzeb</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_8">			
+			<Text>Jahanara</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_MUGHALS_9">			
+			<Text>Bairam Khan</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_TUNISIA_TEXT">			
+			<Text>Blessings upon you, Farhat Hached, visionary leader of Tunisia! Your people look to you for guidance in this new chapter of their storied history. From humble origins, you rose to become a champion of workers' rights and national independence, founding the powerful Tunisian General Labour Union that would challenge colonial rule. Though struck down by assassins in 1952, your martyrdom only strengthened the resolve of your people to achieve freedom. Your legacy lives on in the independent Tunisia that emerged from the struggle you helped ignite.[NEWLINE][NEWLINE]The time has come to lead your people once more - to build a civilization that will stand as a crossroads of Mediterranean culture and a beacon of reform. Will you unite your people under the banner of justice and progress? Will you build a civilization that will stand the test of time?
+			</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_BUILDING_TUNISIA_CASTLE">				
+			<Text>Ribat</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TUNISIA_CASTLE_PEDIA">			
+			<Text>Ribats were fortified Islamic military outposts located along coastal areas to defend against naval attacks. They also served as religious centers and places for spiritual retreat. In Tunisia, ribats played a crucial role in coastal defense against Byzantine naval incursions and later European pirates. The Ribat of Monastir, built in 796 AD, is one of the oldest and most well-preserved examples, combining military defensive structures with religious functions.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TUNISIA_CASTLE_HELP">			
+			<Text>Tunisian replacement for the [ICON_BUILDING_CASTLE]Castle. Generates +4 [ICON_GOLDEN_AGE] Golden Age points per turn. Costs 50% less [ICON_PRODUCTION] Production and does not require [ICON_BUILDING_WALLS] Walls.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TUNISIA_CASTLE_STRATEGY">			
+			<Text>The Ribat is significantly more accessible than regular Castles since it doesn't require Walls as a prerequisite and costs 50% less [ICON_PRODUCTION] Production. Beyond its defensive capabilities, it generates valuable [ICON_GOLD] Gold and [ICON_FAITH] Faith, while the +4 [ICON_GOLDEN_AGE] Golden Age points per turn help Tunisia trigger Golden Ages more frequently.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_PROMOTION_TUNISIA_CITY_ATTACK">			
+			<Text>City Attack Movement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_TUNISIA_CITY_ATTACK_HELP">			
+			<Text>spend 1 less [ICON_MOVES] Movement point when attacking cities</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CIV_TUNISIA_DESC">				
+			<Text>Tunisian Republic</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_TUNISIA_SHORT_DESC">			
+			<Text>Tunisia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_TUNISIA_ADJECTIVE">			
+			<Text>Tunisian</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_UNIT_TUNISIA_PRIVATEER">			
+			<Text>Xebec</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_TUNISIA_PRIVATEER_PEDIA">			
+			<Text>The Xebec was a Mediterranean sailing ship with a distinctive hull and complex sail arrangement that made it both fast and maneuverable. It was the preferred vessel of the Barbary corsairs who operated from North Africa, including Tunisia. Tunisian corsairs used these specialized vessels to become a formidable naval power in the Mediterranean from the 16th to 19th centuries. The Xebec's shallow draft allowed it to navigate coastal waters while evading larger warships, and its speed made it perfect for capturing merchant vessels. With a combination of lateen and square sails, it could sail closer to the wind than square-rigged vessels. The Tunisian Xebecs, commanded by corsairs like Dragut and Uluj Ali, were particularly feared for their raids on European shipping and coastal settlements from Italy to Iceland.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_TUNISIA_PRIVATEER_HELP">			
+			<Text>Tunisian replacement for the [ICON_UNIT_PRIVATEER] Privateer. Has a higher [ICON_STRENGTH] Combat Strength, may capture [COLOR_POSITIVE_TEXT]Enemy[ENDCOLOR] ships (50% chance), and spends no [ICON_MOVES] movement pilaging tiles. Is more expensive to build.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_TUNISIA_PRIVATEER_STRATEGY">			
+			<Text>The Xebec is Tunisia's unique naval unit, replacing the Privateer. With higher combat strength and the ability to capture defeated enemy ships, the Xebec allows you to quickly build a powerful fleet. Use them to raid coastal routes and cities, as they can pillage without spending movement points. While they cost more than standard Privateers, their advantages in combat and mobility make them worthwhile investments for a naval power.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_TRAIT_TUNISIA_DESC">			
+			<Text>+100% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold from land-based [ICON_INTERNATIONAL_TRADE] Trade Routes. [COLOR_POSITIVE_TEXT]Melee[ENDCOLOR] units spend one less [ICON_MOVES] movement point when attacking a city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_TUNISIA_SHORT_DESC">			
+			<Text>Mediterranean Crossroads</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA">			
+			<Text>Farhat Hached</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA_PEDIA_HEADING_1">			
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA_PEDIA_TEXT_1">			
+			<Text>Farhat Hached (1914-1952) was a prominent Tunisian labor leader and national independence activist. Born to a modest family in coastal Tunisia, he began working at a young age and quickly became involved in labor organizing. In 1946, he founded the powerful Tunisian General Labour Union (UGTT), which became crucial in Tunisia's independence movement. Hached transformed labor activism into a nationalist struggle, working alongside political leaders like Habib Bourguiba. His growing influence made him a target, and he was assassinated in 1952, likely by French colonial agents. His martyrdom galvanized the independence movement, and Tunisia gained independence four years after his death. Hached remains a national hero, remembered for his commitment to workers' rights and national sovereignty.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA_PEDIA">			
+			<Text>Farhat Hached</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA_PEDIA_NAME">			
+			<Text>Farhat Hached</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA_PEDIA_SUBTITLE">			
+			<Text>Founder of the Tunisian General Labour Union</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_TUNISIA_PEDIA_LIVED">			
+			<Text>1914-1952 AD</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_0">			
+			<Text>Tunis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_1">			
+			<Text>Sfax</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_2">			
+			<Text>Sousse</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_3">			
+			<Text>Kairouan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_4">			
+			<Text>Bizerte</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_5">			
+			<Text>Gabès</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_6">			
+			<Text>Ariana</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_7">			
+			<Text>Gafsa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_8">			
+			<Text>Monastir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_9">			
+			<Text>Kasserine</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_10">			
+			<Text>Medenine</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_11">			
+			<Text>Nabeul</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_12">			
+			<Text>Hammamet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_13">			
+			<Text>Tataouine</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_14">			
+			<Text>Ben Arous</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_15">			
+			<Text>Zarzis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_16">			
+			<Text>Mahdia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_17">			
+			<Text>Jendouba</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_18">			
+			<Text>Tozeur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_19">			
+			<Text>Kebili</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TUNISIA_20">			
+			<Text>Béja</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_0">			
+			<Text>Ahmed</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_1">			
+			<Text>Leila</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_2">			
+			<Text>Habib</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_3">			
+			<Text>Fatima</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_4">			
+			<Text>Youssef</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_5">			
+			<Text>Amina</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_6">			
+			<Text>Tarek</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_7">			
+			<Text>Salah</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_8">			
+			<Text>Samira</Text>
+			<Gender>feminine</Gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_TUNISIA_9">			
+			<Text>Karim</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_ARSENAL_OF_VENICE">
+			<Text>Arsenal of Venice</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_ARSENAL_OF_VENICE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Naval Units[ENDCOLOR] cost 33% more [ICON_PRODUCTION] Production. Produces 1 extra copy of every [COLOR_POSITIVE_TEXT]Naval Unit[ENDCOLOR] built in the city using [ICON_PRODUCTION] Production.[NEWLINE][NEWLINE]City must be built on the coast.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_ARSENAL_OF_VENICE_DESC">
+			<Text>The Arsenal of Venice (Italian: Arsenale di Venezia) was one of the most important naval complexes in European history, serving as the heart of Venice's maritime empire from the 12th to 18th centuries. Located in the Castello district of Venice, this vast shipyard complex revolutionized naval construction and became a symbol of Venetian industrial might.[NEWLINE][NEWLINE]At its peak during the Renaissance, the Arsenal employed over 16,000 workers and could produce a complete warship in a single day using revolutionary assembly-line techniques that would later inspire modern industrial production. The complex covered about 15% of Venice's total area and was protected by high walls and fortifications, making it both a center of production and a fortress.[NEWLINE][NEWLINE]The Arsenal's innovative production methods included standardized parts, specialized workers, and efficient logistics systems. Different areas of the complex were dedicated to specific tasks: rope-making, sail production, cannon casting, and hull construction. Ships would move through the Arsenal along a canal system, with workers adding components at each station.[NEWLINE][NEWLINE]The Arsenal's military and economic importance made it one of the most closely guarded secrets of the Venetian Republic. Foreign visitors were rarely allowed inside, and workers were sworn to secrecy about the techniques employed. This industrial complex enabled Venice to maintain naval supremacy in the Mediterranean for centuries and played a crucial role in the city's transformation from a small trading post to a major European power.[NEWLINE][NEWLINE]Today, parts of the Arsenal house the Venice Biennale art exhibition, while other sections serve as a naval base. The iconic gateway, built in 1460, remains one of Venice's most recognizable landmarks and a testament to the Republic's former glory.</Text>
+		</Row>
+        <Row Tag="TXT_KEY_WONDER_ARSENAL_OF_VENICE_QUOTE">
+			<Text>[NEWLINE][TAB][TAB]"As in the arsenal of the Venetians, all winter long a stew of sticky pitch boils up to patch their sick and tattered ships that cannot sail (instead of voyaging, some build new keels, some tow and tar the ribs of hulls worn out by too much journeying; some hammer at the prow, some at the stern, and some make oars, and some braid ropes and cords; one mends the jib, another, the mainsail);"[NEWLINE][TAB][TAB] - Dante Alighieri[NEWLINE][TAB]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_TOWER_OF_BELEM">
+			<Text>Tower of Belém</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_TOWER_OF_BELEM_HELP">
+			<Text>Cities settled on the same landmass where this Wonder has been built receive +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold. Cities settled on different landmasses receive +2 [ICON_GOLDEN_AGE] Golden Age Points.[NEWLINE][NEWLINE]Unlocked with the [COLOR_POSITIVE_TEXT]Exploration Policy Tree[ENDCOLOR].</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_TOWER_OF_BELEM_DESC">
+			<Text>The Tower of Belém (Portuguese: Torre de Belém) stands as one of Portugal's most iconic monuments, situated at the mouth of the Tagus River in Lisbon. Built between 1514 and 1520 during the reign of Manuel I, the tower was commissioned both as a fortress to guard the city's harbor and as a ceremonial gateway to Lisbon.[NEWLINE][NEWLINE]The tower exemplifies Manueline architecture, a distinctly Portuguese late Gothic style that incorporates maritime elements and discoveries from the Age of Discovery. Its intricate stonework features nautical themes, including twisted rope, armillary spheres, and exotic plants. The structure combines military practicality with artistic beauty, featuring both defensive battlements and ornate decorative elements.[NEWLINE][NEWLINE]Originally built on a small island near the Tagus River's bank, the tower now sits close to the shore due to changes in the river's flow over centuries. Its strategic position allowed it to work in tandem with other fortifications to defend Lisbon's maritime entrance.[NEWLINE][NEWLINE]The Tower of Belém has served various purposes throughout its history - from a fortress and customs house to a lighthouse and political prison. Today, it stands as a UNESCO World Heritage site, symbolizing Portugal's maritime power during the Age of Discovery and the architectural splendor of the Manueline style.</Text>
+		</Row>
+        <Row Tag="TXT_KEY_WONDER_TOWER_OF_BELEM_QUOTE">
+			<Text>[NEWLINE][TAB][TAB]"From this tower, brave souls departed to discover new worlds, and here they returned with the treasures of distant lands."[NEWLINE][TAB][TAB] - Chronicle of Portuguese Discoveries[NEWLINE][TAB]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_GREAT_ADMIRAL_POINTS_GAINED"> 
+			<Text> <!-- Bronze Color -->
+				[COLOR:205:127:50:255]+{1_Num} [ICON_GREAT_ADMIRAL][ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GREAT_GENERAL_POINTS_GAINED"> 
+			<Text> <!-- Bronze Color -->
+				[COLOR:205:127:50:255]+{1_Num} [ICON_GREAT_GENERAL][ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TT"> <!-- this is the hover text when hovering over the Golden Age city focus type-->
+			<Text>Click here to have the city emphasize the collection of Golden Age Points</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITYVIEW_GOLDEN_AGE_TEXT"> <!-- this is the text that shows up in the yield list in the top left of CityView, also a bit too long if called "Golden Age Points"-->
+			<Text>Golden Age</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TEXT"> <!-- Golden Age focus name-->
+			<Text>[ICON_GOLDEN_AGE] Golden Age Focus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GOLDEN_AGE_POINTS_HELP_INFO"> <!-- this is the hover text for hovering over the CITYVIEW_GOLDEN_AGE thing-->
+			<Text>[ICON_GOLDEN_AGE] Golden Age Points are a measure of your [COLOR_GREEN]civilization's[ENDCOLOR] prosperity. They contribute toward your next [ICON_GOLDEN_AGE] Golden Age, which increases your [COLOR_GREEN]cities'[ENDCOLOR] [ICON_PRODUCTION] Production and your [COLOR_GREEN]empire's[ENDCOLOR] [ICON_CULTURE] Culture by 20%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PRODMOD_UNIT_COMBAT_CLASS_PLAYER"> <!-- renamed since mispelled, this was renamed in the DLL-->
+			<Text>
+				[NEWLINE][ICON_BULLET]Empire Modifier for Unit Combat Class: {1_Num}%
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TRAIT_VOTES">
+			<Text>
+				[NEWLINE][ICON_BULLET]{1_NumVotes} from Civilization
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TECH_VOTES">
+			<Text>
+				[NEWLINE][ICON_BULLET]{1_NumVotes} from Technologies
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_POLICY_VOTES">
+			<Text>
+				[NEWLINE][ICON_BULLET]{1_NumVotes} from Social Policies
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_BULLY_FACTOR_TRAIT_MODIFIER">
+			<Text>
+				They fear your great Might!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_LIBERTY">
+			<Text>
+				Liberty
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TOP_PANEL_GOLDEN_AGE">
+			<Text>
+				[ICON_GOLDEN_AGE][COLOR:255:255:255:255]{1_GoldenAgeProgress: number "##"}/{2_GoldenAgeThreshold: number "##"} {3_GoldenAgePointsPerTurn: number "'(+'##')';'[COLOR:255:60:60:255](-'##')'"}[/COLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TP_GOLDEN_AGE_ADDITION_HAPPINESS"> 
+			<Text>
+				[ICON_BULLET]{1_Num} is added per turn from excess [ICON_HAPPINESS_1] Happiness.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TP_GOLDEN_AGE_ADDITION_CITIES"> 
+			<Text>
+				[ICON_BULLET]{1_Num} is added per turn from [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR].
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TP_GOLDEN_AGE_LOSS_UNHAPPINESS"> 
+			<Text>
+				[ICON_BULLET]{1_Num} is LOST per turn from [ICON_HAPPINESS_4] Unhappiness!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TP_GOLDEN_AGE_LOSS_CITIES"> 
+			<Text>
+				[ICON_BULLET]{1_Num} is LOST per turn from [COLOR_RED]Cities[ENDCOLOR]!
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_GOLDEN_AGE_POINTS"> 
+			<Text>
+				[ICON_GOLDEN_AGE] Golden Age: +{1_Num}%
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_GOLDEN_AGE_POINTS_CHANGE"> 
+			<Text>
+				[ICON_GOLDEN_AGE] Golden Age: +{1_Num}
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_YIELD_GOLDEN_AGE_POINTS"> 
+			<Text>
+				 Golden Age
+			</Text>
+		</Row>
+		<!-- End New TXT_KEYS -->
 		
 		
 		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>Lekmod v33.11</Text>
+			<Text>LEKMOD V34.1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_EUPANEL_DIFFERENT_IDEOLOGY_BONUS"> 
+			<Text>
+				Bonus vs Different Ideology
+			</Text>
 		</Row>
 		
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_MP_POLICY_SAVING"> 
@@ -118,12 +794,12 @@
 		
 		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_COUP"> 
 			<Text>
-				AI Cannot Coup City-States
+				AI Cannot Coup or Gain Influence on City-States 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_COUP_HELP"> 
 			<Text>
-				If enabled, AI will be prohibited from performing a coup on [ICON_CITY_STATE] City-States
+				If enabled, Major AI players cannot gain influence and will be prohibited from performing a coup on [ICON_CITY_STATE] City-States
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_AI_GIMP_NO_RELIGION_FOUNDING"> 
@@ -474,7 +1150,7 @@
 			<Text>Sanctified Innovations</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_JUDGEMENT">
-			<Text>+2 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]Barracks[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Courthouses[ENDCOLOR]. +2 [ICON_HAPPINESS_1] Happiness from the [COLOR_POSITIVE_TEXT]Palace[ENDCOLOR]</Text>
+			<Text>+2 [ICON_PEACE] Faith from [ICON_BUILDING_BARRACKS] Barracks and [ICON_BUILDING_COURTHOUSE] Courthouses. +3 [ICON_HAPPINESS_1] Happiness from the [ICON_BUILDING_PALACE] Palace</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_JUDGEMENT_SHORT">
 			<Text>Divine Judgement</Text>
@@ -483,7 +1159,7 @@
 			<Text>No XP from AI</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_AI_XP_CAP_HELP">
-			<Text>If enabled, units will no longer be able to gain above 30 xp when in combat with major civilizations controlled by AI</Text>
+			<Text>If enabled, units will no longer be able to gain any experience points above 30 or any [ICON_GREAT_GENERAL] Great General or [ICON_GREAT_ADMIRAL] Great Admiral points from combat with major civilizations controlled by AI</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ANTI_GUNPOWDER_NON_IMPI_DESC">
 			<Text>Anti Gunpowder (33)</Text>
@@ -1200,7 +1876,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_DESC">			
-		<Text>Cities provide freshwater to all adjacent tiles. Gardens and watermills do not have terrain requirements.</Text>
+		<Text>Cities provide freshwater to all adjacent tiles. [ICON_BUILDING_GARDEN] Gardens, [ICON_BUILDING_WATERMILL] Watermills and [ICON_BUILDING_HYDRO_PLANT] Hydro Plants do not have terrain requirements.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_SHORT_DESC">			
 		<Text>Pearl of the Desert</Text>
@@ -1643,7 +2319,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	</Row>
 	
 	<Row Tag="TXT_KEY_TRAIT_INDEPENDENCE">
-			<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from [ICON_BUILD_LUMBERMILL] Lumbermills. This bonus is increased by an additional +1 [ICON_RESEARCH] Science upon the discovery of [ICON_TECH_CHEMISTRY] Chemistry.</Text>
+			<Text>+1 [ICON_FOOD] Food from [ICON_BUILD_LUMBERMILL] Lumbermills. This bonus is increased by an additional +1 [ICON_RESEARCH] Science upon the discovery of [ICON_TECH_CHEMISTRY] Chemistry.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_INDEPENDENCE_SHORT">
 			<Text>Independence of the People</Text>
@@ -2127,7 +2803,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_AMARAVATI">
 			<Text>Amaravati</Text>
 		</Row>
-		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_LAURIYA-ARARAJ">
+		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_LAURIYA_ARARAJ">
 			<Text>Lauriya-Araraj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_BODH_GAYA">
@@ -2145,7 +2821,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_SANNATHI">
 			<Text>Sannathi</Text>
 		</Row>
-		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_LAURIYA-NANDANGARH">
+		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_LAURIYA_NANDANGARH">
 			<Text>Lauriya-Nandangarh</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITY_NAME_MC_MAURYA_YERRAGUDI">
@@ -2884,7 +3560,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Qasimi Raider</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_QASIMI_RAIDER_HELP">
-			<Text>Unique Unit for the U.A.E. Replaces the Privateer. In addition, this Unit has +2 [ICON_MOVES] Movement</Text>
+			<Text>Unique Unit for the U.A.E. Replaces the [ICON_UNIT_PRIVATEER] Privateer. In addition, the Qasimi Raider has 2 additional [ICON_MOVES] Movement. Restores 2 [ICON_MOVES] Movement points (may overfill) and awards +15 XP when plundering [ICON_INTERNATIONAL_TRADE] Trade-Routes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_QASIMI_RAIDER_STRATEGY">
 			<Text>The Qasimi Raider is an expert piracy unit, able to appear out of nowhere to seize enemy ships or plunder trade routes, and just as quickly dissapear.</Text>
@@ -3180,8 +3856,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Chain of the Earth</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_MC_CHAIN_OF_THE_EARTH">
-			<Text>All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport.
-			</Text>
+			<Text>All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_JFD_GOLD_FROM_DTRS">
 			<Text>+{1_Num} [ICON_GOLD] Gold from Domestic Trade Routes to conquered cities.</Text>
@@ -5308,7 +5983,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	
 	<!-- New Zealand Civ v26 -->
 		<!-- Units -->
-		<Row Tag="TEXT_KEY_NZ_MEET_BONUS">
+		<Row Tag="TXT_KEY_NZ_MEET_BONUS">
 			<Text>You receive [COLOR_POSITIVE_TEXT]{1_Num} {2_Type}[ENDCOLOR] from meeting [COLOR_POSITIVE_TEXT]{3_CivName}[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_NEW_ZEALAND_MAORI_BATTALION">
@@ -5348,7 +6023,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>A powerful, Industrial Era Naval Melee Unit, the Defender is much stronger and resists ranged attacks better and has a combat bonus inside friendly lands. Ignores enemy Zone of Control when it starts its turn within 2 tiles of a friendly city. </Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_DEFENDER_TEXT">
-			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft & Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
+			<Text>The colonial service Defender-class torpedo boats were designed by Thornycroft &amp; Company for the defence of New Zealand, built at Chiswick in 1883 and shipped to New Zealand. They were quickly obsolete and were left to deteriorate in situ. The remains of Defender are preserved at the Lyttelton Torpedo Boat Museum.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_DEFENDER">
 			<Text>Coast Guard</Text>
@@ -5662,7 +6337,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]Lekmod v33.11[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -7027,7 +7702,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_FACTOID_HEADING">
 			<Text>Factoids</Text>
 		</Row>
-		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_FACTOID_TEXT ">
+		<Row Tag="TXT_KEY_CIVLOPEDIA_MC_SCOTLAND_FACTOID_TEXT">
 			<Text>Contrary to popular belief, the Haggis is not a wild animal that runs around in the Scottish Highlands. [NEWLINE][NEWLINE]Italian immigration to Scotland was not only popular, but encouraged among Irish Catholic priests. Given the Italians would often set up ice cream stalls, the priests would advise people to buy ice cream from them instead of going to pubs. [NEWLINE][NEWLINE]Burma was occasionally referred to as “the Scottish Colony” due to the large amounts of Scots who went there and colonised it.</Text>
 		</Row>
 		<!--Leader Civilopedia-->
@@ -8333,7 +9008,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_STRATEGY">
 			<Text>The Saethwyr is the Welsh unique unit, replacing the Crossbowman. It is very flexible as it effectively ignores enemy terrain.</Text>
 		</Replace>
-		<Replace Tag="BUILDING_DECISIONS_US_WELSH_LANGUAGE">
+		<Replace Tag="TXT_KEY_BUILDING_DECISIONS_US_WELSH_LANGUAGE">
 			<Text>Cynulliad Cenedlaethol Cymru</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WELSH_LANGUAGE_DESC">
@@ -8418,10 +9093,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Between 58 and 53 BC, Julius Caesar had achieved dominion over the Celtic tribes beyond the Procincia Narbonensis (modern day Provence) through a careful divide and rule strategy. Previous attempts at revolt, for example that of Ambiorix in 54 BC, had secured only local support, but Vercingetorix, whose father, Celtillus, had been put to death by his own countrymen for seeking kingship over all of Gaul, managed to unify the Gaulish tribes against the Romans and adopted more modern styles of warfare.[NEWLINE][NEWLINE]Vercingetorix began raising his forces in the winter of 52 BC, while Caesar was in Cisalpine Gaul. He faced some initial resistance from the nobles of the Arverni, but he raised an army of the poor, overthrew his opponents and was hailed as king. He made alliances with other tribes, and having achieved supreme command, imposed his authority through harsh discipline.  He adopted the policy of retreating to natural fortifications, and undertook an early scorched earth strategy by burning towns to prevent the Roman legions from living off the land.[NEWLINE][NEWLINE]Caesar lost the initial minor engagements against Vercingetorix, but captured the tribal capital at Avaricum (Bourges), killing the entire population of 40,000. The next major battle at Gergovia resulted in a victory for Vercingetorix because Caesar was too anxious and had attacked instead of besieging and starving the city in standard Roman fashion. Thinking Caesar was in retreat, Vercingetorix abandoned his cautious tactics and attacked head on. Due to losses he had to retreat and moved to another stronghold, Alesia.[NEWLINE][NEWLINE]In the Battle of Alesia, Caesar was more patient and built a fortification around the city. The siege was complicated when Vercingetorix summoned his Gaulish allies to attack the besieging Romans, surrounding Caesar. In response, Caesar built another outer fortification against the expected relief armies (resulting in a doughnut-shaped fortification). The relief came in vast numbers: an estimated 100,000 soldiers (although Caesar claimed there were 250,000). Vercingetorix, the tactical leader, was cut off from them on the inside, and without his guidance the attacks were initially unsuccessful. However, the attacks did reveal a weak point in the fortifications and the combined forces on the inside and the outside almost made a breakthrough. Only when Caesar led the last reserves into battle in person did he finally manage to prevail. This was a decisive battle in the creation of the Roman Empire.[NEWLINE][NEWLINE]Vercingetorix surrendered in magnificent fashion, allegedly riding his horse out of Alesia and around Caesar's camp before throwing his arms at Caesar's feet, then kneeling to Caesar with a flourish. He was imprisoned in the Tullianum in Rome for five years, before being publicly displayed in Caesar's triumph in 46 BC and subsequently executed.</Text>
 		</Replace>
 		<!-- Trait tags -->
-		<Replace Tag="TXT_KEY_TRAIT_LEADER_VERCINGETORIX_SHORT">
+		<Replace Tag="TXT_KEY_TRAIT_GAULS_SHORT">
 			<Text>Oppidum of Bibracte</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LEADER_VERCINGETORIX">
+		<Replace Tag="TXT_KEY_TRAIT_GAULS">
 			<Text>Receive a Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
@@ -8505,124 +9180,124 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
      		<Gender>feminine</Gender>
 		</Replace>
 		<!-- City tags -->
-		<Replace Tag="TXT_GAUL_CITY_BIBRACTE">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BIBRACTE">
 			<Text>Bibracte</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LUTETIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_LUTETIA">
 			<Text>Gergovia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AVARICUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_AVARICUM">
 			<Text>Tolosa</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ALESIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_ALESIA">
 			<Text>Lugdunum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CENABUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CENABUM">
 			<Text>Durocortorum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TOULOUSE">
+		<Replace Tag="TXT_KEY_GAUL_CITY_TOULOUSE">
 			<Text>Bagacum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_UXELLODUNUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_UXELLODUNUM">
 			<Text>Nemetocenna</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_VESONTIO">
+		<Replace Tag="TXT_KEY_GAUL_CITY_VESONTIO">
 			<Text>Lutetia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AGENDINCUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_AGENDINCUM">
 			<Text>Samarobriva</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CAVILLONUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CAVILLONUM">
 			<Text>Entremont</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_DECETIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_DECETIA">
 			<Text>Burdigala</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GORGOBINA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_GORGOBINA">
 			<Text>Nemausus</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LEMONUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_LEMONUM">
 			<Text>Vienne</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_METLOSEDUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_METLOSEDUM">
 			<Text>Brixia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NARBO">
+		<Replace Tag="TXT_KEY_GAUL_CITY_NARBO">
 			<Text>Sinigaglia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GENAVA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_GENAVA">
 			<Text>Numantia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NEMETOCENNA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_NEMETOCENNA">
 			<Text>Termantia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_OCTODURUS">
+		<Replace Tag="TXT_KEY_GAUL_CITY_OCTODURUS">
 			<Text>Alesia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GERGOVIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_GERGOVIA">
 			<Text>Genevensis</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_SAMAROBRIVA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_SAMAROBRIVA">
 			<Text>Tricassium</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_MATISCO">
+		<Replace Tag="TXT_KEY_GAUL_CITY_MATISCO">
 			<Text>Gesoriacum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BURDIGALA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BURDIGALA">
 			<Text>Namnetum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_REDONES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_REDONES">
 			<Text>Rotomagus</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_SANTONI">
+		<Replace Tag="TXT_KEY_GAUL_CITY_SANTONI">
 			<Text>Avennio</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_VELLAUNODUNUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_VELLAUNODUNUM">
 			<Text>Cularo</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_MEDIOMATRICI">
+		<Replace Tag="TXT_KEY_GAUL_CITY_MEDIOMATRICI">
 			<Text>Lemonum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ATUATUCA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_ATUATUCA">
 			<Text>Nanterre</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BRATUSPANTIUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BRATUSPANTIUM">
 			<Text>Turones</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TROYES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_TROYES">
 			<Text>Cenabum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TOURS">
+		<Replace Tag="TXT_KEY_GAUL_CITY_TOURS">
 			<Text>Argantorate</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CHARTRES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CHARTRES">
 			<Text>Catumagos</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AVIGNON">
+		<Replace Tag="TXT_KEY_GAUL_CITY_AVIGNON">
 			<Text>Coriovallon</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ROUEN">
+		<Replace Tag="TXT_KEY_GAUL_CITY_ROUEN">
 			<Text>Uxellodunum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BAYONNE">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BAYONNE">
 			<Text>Vesontio</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BREST">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BREST">
 			<Text>Agendincum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_RENNES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_RENNES">
 			<Text>Cavillonum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_REIMS">
+		<Replace Tag="TXT_KEY_GAUL_CITY_REIMS">
 			<Text>Decetia</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LIMOGES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_LIMOGES">
 			<Text>Gorgobina</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CAEN">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CAEN">
 			<Text>Metlosedum</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NIMES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_NIMES">
 			<Text>Narbo</Text>
 		</Replace>
 		<!--****************************-->
@@ -8755,124 +9430,124 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
      		<Gender>feminine</Gender>
 		</Replace>
 		<!-- City tags -->
-		<Replace Tag="TXT_PHOENICIAN_CITY_TYRE">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_TYRE">
 			<Text>Tyre</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_SIDON">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_SIDON">
 			<Text>Sidon</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_UGARIT">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_UGARIT">
 			<Text>Ugarit</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_BERYTUS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_BERYTUS">
 			<Text>Berytus</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_BYBLOS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_BYBLOS">
 			<Text>Byblos</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ARVAD">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ARVAD">
 			<Text>Arvad</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_AKKO">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_AKKO">
 			<Text>Akko</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_KITION">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_KITION">
 			<Text>Kition</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_TRIPOLIS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_TRIPOLIS">
 			<Text>Tripolis</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_BAALBEK">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_BAALBEK">
 			<Text>Baalbek</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_SAREPTA">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_SAREPTA">
 			<Text>Sarepta</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_DOR">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_DOR">
 			<Text>Dor</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ORTHOSIAS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ORTHOSIAS">
 			<Text>Orthosias</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_IRQATA">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_IRQATA">
 			<Text>Irqata</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_SUMUR">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_SUMUR">
 			<Text>Sumur</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_PORPHYREON">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_PORPHYREON">
 			<Text>Porphyreon</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ACHZIV">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ACHZIV">
 			<Text>Achziv</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ANTARADUS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ANTARADUS">
 			<Text>Antaradus</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_AMRIT">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_AMRIT">
 			<Text>Amrit</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_RAMITHA">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_RAMITHA">
 			<Text>Ramitha</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ATLIT">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ATLIT">
 			<Text>Atlit</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_PHOENICUS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_PHOENICUS">
 			<Text>Phoenicus</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_BATROUN">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_BATROUN">
 			<Text>Batroun</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_SAFITA">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_SAFITA">
 			<Text>Safita</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_AMIOUN">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_AMIOUN">
 			<Text>Amioun</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_LABWEH">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_LABWEH">
 			<Text>Labweh</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ANFEH">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ANFEH">
 			<Text>Anfeh</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_MYRIANDRUS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_MYRIANDRUS">
 			<Text>Myriandrus</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_ANQOUN">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_ANQOUN">
 			<Text>Anqoun</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_USHU">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_USHU">
 			<Text>Ushu</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_BATROUMINE">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_BATROUMINE">
 			<Text>Batroumine</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_TUNIP">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_TUNIP">
 			<Text>Tunip</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_MARION">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_MARION">
 			<Text>Marion</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_DHALI">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_DHALI">
 			<Text>Dhali</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_AFQA">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_AFQA">
 			<Text>Afqa</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_PYRGOS">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_PYRGOS">
 			<Text>Pyrgos</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_JEFFA">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_JEFFA">
 			<Text>Jeffa</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_SIANUT">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_SIANUT">
 			<Text>Sianut</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_KHALDEH">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_KHALDEH">
 			<Text>Khaldeh</Text>
 		</Replace>
-		<Replace Tag="TXT_PHOENICIAN_CITY_KUMIDI">
+		<Replace Tag="TXT_KEY_PHOENICIAN_CITY_KUMIDI">
 			<Text>Kumidi</Text>
 		</Replace>
 		<!-- New ruins v23 -->
@@ -9568,10 +10243,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>A Great Person of your Choice!</Text>
 		</Replace>
 		<!-- Israel Text -->
-		<Replace Tag="TEXT_KEY_ISRAEL_NATIONAL_COLLEGE_HELP">
+		<Replace Tag="TXT_KEY_ISRAEL_NATIONAL_COLLEGE_HELP">
 			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE]Unique to Israel. Replaces the [ICON_BUILDING_NATIONAL_COLLEGE] National College. In addition, this building yields an additional +3 [ICON_PEACE] Faith. Upon expending a [ICON_GREAT_PEOPLE] Great Person, receive 50 [ICON_RESEARCH] Science and 50 [ICON_PEACE] Faith instantly. This building may not be built with [ICON_PRODUCTION] Production, instead it can be bought with either [ICON_GOLD] Gold or [ICON_PEACE] Faith</Text>
 		</Replace>
-		<Replace Tag="TEXT_KEY_ISRAEL_NATIONAL_COLLEGE">
+		<Replace Tag="TXT_KEY_ISRAEL_NATIONAL_COLLEGE">
 			<Text>King Solomon's Temple[COLOR_CULTURE_STORED]*[ENDCOLOR]</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_ISRAEL_01">
@@ -9776,7 +10451,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Replace Tag="TXT_KEY_PROMOTION_MACCABEEFLANK">
 			<Text>Flanking Bonus</Text>
 		</Replace>
-		<Replace Tag="TXT_PROMOTION_MACCABEEFLANK_HELP">
+		<Replace Tag="TXT_KEY_PROMOTION_MACCABEEFLANK_HELP">
 			<Text>Increases Combat Strength by 20 on Flanking Attacks</Text>
 		</Replace>
 
@@ -10628,12 +11303,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<!-- -->
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_DESCRIPTION"> 
 			<Text>
-				Gods & Kings Expansion Pack
+				Gods &amp; Kings Expansion Pack
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_NAME"> 
 			<Text>
-				Expansion: Gods & Kings
+				Expansion: Gods &amp; Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_1066_SCENARIO_ALLY_GAINED"> 
@@ -13108,7 +13783,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v33.11[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15428,7 +16103,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROMISED_LAND"> 
 			<Text>
-				[ICON_RELIGION] Religion spreads 100% faster to your Cities and Cities following your [ICON_RELIGION] Religion.
+				[ICON_RELIGION] Religion spreads 100% faster to your Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROMISED_LAND_SHORT"> 
@@ -15828,7 +16503,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR"> 
 			<Text>
-				+2 [ICON_PRODUCTION] Production from [COLOR_POSITIVE_TEXT]Barracks[ENDCOLOR]
+				+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from [ICON_BUILDING_BARRACKS] Barracks
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WAR_SHORT"> 
@@ -16373,7 +17048,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BAZAAR_HELP"> 
 			<Text>
-				Provides 1 extra copy of each improved luxury resource near this City.  Each source of [ICON_RES_OIL] Oil and each Oasis provides +2 [ICON_GOLD] Gold. Trade routes other players make to a city with a Bazaar will generate an extra 1 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 1 [ICON_GOLD] Gold for the trade route.
+				Unique building for [ICON_CIVILIZATION_ARABIA] Arabia. Replaces the [ICON_BUILDING_MARKET] Market. Provides +1 [ICON_GOLD] Gold to every [COLOR_POSITIVE_TEXT]Luxury Resource[ENDCOLOR] worked by the City. Each source of [ICON_RES_OIL] Oil and each Oasis provides +2 [ICON_GOLD] Gold. Trade routes other players make to a city with a Bazaar will generate an extra 1 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 1 [ICON_GOLD] Gold for the trade route.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BAZAAR_STRATEGY"> 
@@ -16802,7 +17477,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CONSTABLE_HELP"> 
 			<Text>
-				Reduces enemy spy stealing rate by 25%.
+				Reduces enemy [ICON_SPY] spy stealing rate by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CONSTABLE_STRATEGY"> 
@@ -16817,7 +17492,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HELP_CONVICT_PENITENTIARY"> 
 			<Text>
-				Replaces the Constabulary. It is available earlier, and provides +5% [ICON_PRODUCTION] Production and +5% [ICON_GOLD] Gold in the city where it is built.
+				Replaces the Constabulary. It is available earlier, and provides +5% [ICON_PRODUCTION] Production and +5% [ICON_GOLD] Gold. Reduces enemy [ICON_SPY] Spy stealing rate by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COTHON"> 
@@ -17979,7 +18654,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEDICAL_LAB_HELP"> 
 			<Text>
-				25% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born (effect stacks with Aqueduct).
+				25% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born (effect stacks with [ICON_BUILDING_AQUEDUCT] Aqueduct).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEDICAL_LAB_PEDIA"> 
@@ -18544,12 +19219,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_POLICE_STATION_HELP"> 
 			<Text>
-				Reduces enemy spy stealing rate by 25%.[NEWLINE][NEWLINE]City must have a Constabulary.
+				Reduces enemy [ICON_SPY] Spy stealing rate by 25% and the amount of [ICON_RESEARCH] Science [ICON_SPY] Spies can steal by 50%.[NEWLINE][NEWLINE]City must have a [ICON_BUILDING_CONSTABLE] Constabulary.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_POLICE_STATION_STRATEGY"> 
 			<Text>
-				Police stations slow down the rate at which enemy spies can steal technologies from your city. The city must possess an Constabulary in order to construct the Police Station.
+				The [ICON_BUILDING_POLICE_STATION] Police Station reduces the effectiveness of Enemy [ICON_SPY] spies, making successful heists much less valuable. Cities must have a [ICON_BUILDING_CONSTABLE] Constabulary or Convict Penitentiary to make a [ICON_BUILDING_POLICE_STATION] Police Station..
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PORCELAIN_TOWER"> 
@@ -23447,202 +24122,202 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<!-- Franks Rework -->
-		<Replace Tag="TXT_GAUL_CITY_BIBRACTE">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BIBRACTE">
 			<Text>
 				Bibracte
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LUTETIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_LUTETIA">
 			<Text>
 				Gergovia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AVARICUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_AVARICUM">
 			<Text>
 				Tolosa
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ALESIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_ALESIA">
 			<Text>
 				Lugdunum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CENABUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CENABUM">
 			<Text>
 				Durocortorum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TOULOUSE">
+		<Replace Tag="TXT_KEY_GAUL_CITY_TOULOUSE">
 			<Text>
 				Bagacum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_UXELLODUNUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_UXELLODUNUM">
 			<Text>
 				Nemetocenna
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_VESONTIO">
+		<Replace Tag="TXT_KEY_GAUL_CITY_VESONTIO">
 			<Text>
 				Lutetia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AGENDINCUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_AGENDINCUM">
 			<Text>
 				Samarobriva
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CAVILLONUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CAVILLONUM">
 			<Text>
 				Entremont
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_DECETIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_DECETIA">
 			<Text>
 				Burdigala
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GORGOBINA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_GORGOBINA">
 			<Text>
 				Nemausus
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LEMONUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_LEMONUM">
 			<Text>
 				Vienne
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_METLOSEDUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_METLOSEDUM">
 			<Text>
 				Brixia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NARBO">
+		<Replace Tag="TXT_KEY_GAUL_CITY_NARBO">
 			<Text>
 				Sinigaglia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GENAVA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_GENAVA">
 			<Text>
 				Numantia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NEMETOCENNA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_NEMETOCENNA">
 			<Text>
 				Termantia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_OCTODURUS">
+		<Replace Tag="TXT_KEY_GAUL_CITY_OCTODURUS">
 			<Text>
 				Alesia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GERGOVIA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_GERGOVIA">
 			<Text>
 				Genevensis
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_SAMAROBRIVA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_SAMAROBRIVA">
 			<Text>
 				Tricassium
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_MATISCO">
+		<Replace Tag="TXT_KEY_GAUL_CITY_MATISCO">
 			<Text>
 				Gesoriacum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BURDIGALA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BURDIGALA">
 			<Text>
 				Namnetum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_REDONES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_REDONES">
 			<Text>
 				Rotomagus
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_SANTONI">
+		<Replace Tag="TXT_KEY_GAUL_CITY_SANTONI">
 			<Text>
 				Avennio
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_VELLAUNODUNUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_VELLAUNODUNUM">
 			<Text>
 				Cularo
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_MEDIOMATRICI">
+		<Replace Tag="TXT_KEY_GAUL_CITY_MEDIOMATRICI">
 			<Text>
 				Lemonum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ATUATUCA">
+		<Replace Tag="TXT_KEY_GAUL_CITY_ATUATUCA">
 			<Text>
 				Nanterre
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BRATUSPANTIUM">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BRATUSPANTIUM">
 			<Text>
 				Turones
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TROYES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_TROYES">
 			<Text>
 				Cenabum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TOURS">
+		<Replace Tag="TXT_KEY_GAUL_CITY_TOURS">
 			<Text>
 				Argantorate
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CHARTRES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CHARTRES">
 			<Text>
 				Catumagos
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AVIGNON">
+		<Replace Tag="TXT_KEY_GAUL_CITY_AVIGNON">
 			<Text>
 				Coriovallon
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ROUEN">
+		<Replace Tag="TXT_KEY_GAUL_CITY_ROUEN">
 			<Text>
 				Avaricum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BAYONNE">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BAYONNE">
 			<Text>
 				Uxellodunum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BREST">
+		<Replace Tag="TXT_KEY_GAUL_CITY_BREST">
 			<Text>
 				Vesontio
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_RENNES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_RENNES">
 			<Text>
 				Agendincum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_REIMS">
+		<Replace Tag="TXT_KEY_GAUL_CITY_REIMS">
 			<Text>
 				Cavillonum
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LIMOGES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_LIMOGES">
 			<Text>
 				Decetia
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CAEN">
+		<Replace Tag="TXT_KEY_GAUL_CITY_CAEN">
 			<Text>
 				Narbo
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NIMES">
+		<Replace Tag="TXT_KEY_GAUL_CITY_NIMES">
 			<Text>
 				Vellaunodunum
 			</Text>
@@ -23867,47 +24542,47 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Akshak
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-BAHNASA"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_BAHNASA"> 
 			<Text>
 				Al-Bahnasa
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-ISKANDARIYYAH"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_ISKANDARIYYAH"> 
 			<Text>
 				Al-Iskandariyyah
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-KARAK"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_KARAK"> 
 			<Text>
 				Al-Karak
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-MADINAH"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_MADINAH"> 
 			<Text>
 				Al-Madinah
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-QAHIRAH"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_QAHIRAH"> 
 			<Text>
 				Al-Qahirah
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-QUDS"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_QUDS"> 
 			<Text>
 				Al-Quds
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-RAQQAH"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_RAQQAH"> 
 			<Text>
 				Al-Raqqah
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-SHAWBAK"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_SHAWBAK"> 
 			<Text>
 				Al-Shawbak
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_AL-WAIFU"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_AL_WAIFU"> 
 			<Text>
 				Al-Ta'if
 			</Text>
@@ -24843,7 +25518,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Bactrian
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_BAD-TIBIRA"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_BAD_TIBIRA"> 
 			<Text>
 				Bad-Tibira
 			</Text>
@@ -29547,7 +30222,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Khurasan
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_KI-AN"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_KI_AN"> 
 			<Text>
 				Ki-an
 			</Text>
@@ -30597,7 +31272,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Machu
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_MADINAT_AL-FAYYUM"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_MADINAT_AL_FAYYUM"> 
 			<Text>
 				Madinat Al-Fayyum
 			</Text>
@@ -32721,7 +33396,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Pawnee
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_PAZURISH-DAGAN"> 
+		<Replace Tag="TXT_KEY_CITY_NAME_PAZURISH_DAGAN"> 
 			<Text>
 				Pazurish-Dagan
 			</Text>
@@ -46402,7 +47077,7 @@ Nebuchadnezzar II died in Babylon in 562 BC. He is remembered as a successful mi
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_PORTUGAL_HEADING_4"> 
 			<Text>
-				Muslim Iberia & Reconquista
+				Muslim Iberia &amp; Reconquista
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_PORTUGAL_HEADING_5"> 
@@ -67699,7 +68374,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v33.11[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -74623,7 +75298,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_AND_RESOURCES"> 
 			<Text>
-				Resources & Happiness
+				Resources &amp; Happiness
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HAPPINESS_CAUSESUNHAPPINESS_ADV_QUEST"> 
@@ -76319,7 +76994,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADERBOARD_CIV5EXP1_NAME"> 
 			<Text>
-				Gods & Kings
+				Gods &amp; Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADERBOARD_CIV5EXP2_NAME"> 
@@ -102349,7 +103024,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lekmod v33.11[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -111294,7 +111969,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_OPSCREEN_TUTORIAL_NEW_TO_XP"> 
 			<Text>
-				New to Gods & Kings
+				New to Gods &amp; Kings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_OPSCREEN_TUTORIAL_NEW_TO_XP2"> 
@@ -113409,7 +114084,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [ICON_WONDER_LOUVRE] Louvre.[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_GREAT_ADMIRAL] Great Admiral to appear. [ICON_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [COLOR_POSITIVE_TEXT]Tower of Belem[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_GREAT_ADMIRAL] Great Admiral to appear. [ICON_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -113789,7 +114464,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Revolution[ENDCOLOR][NEWLINE]+50% Tourism [ICON_TOURISM] to civilizations that have less [ICON_HAPPINESS_1] Happiness. Also starts a [ICON_GOLDEN_AGE] Golden Age.
+				[COLOR_POSITIVE_TEXT]Cultural Revolution[ENDCOLOR][NEWLINE]+50% Tourism [ICON_TOURISM] to civilizations that have less [ICON_HAPPINESS_1] Happiness. [ICON_HAPPINESS_4] Unhappiness from [COLOR_POSITIVE_TEXT]Ideological Pressure[ENDCOLOR] reduced by 50%. The Empire immediately enters a [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION_TEXT"> 
@@ -113834,12 +114509,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT"> 
 			<Text>
-				Communism
+				Command Economy
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Communism[ENDCOLOR][NEWLINE]Increased [ICON_RESEARCH] Science costs for number of cities reduced by 20%.
+				[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science, and +3 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Strategic Resources[ENDCOLOR]. Provides 4 of every [COLOR_POSITIVE_TEXT]Strategic Resource[ENDCOLOR] in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_TEXT"> 
@@ -113929,7 +114604,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units have a +10% [ICON_STRENGTH] Combat Strength bonus and gain an extra 10 HP when healing.
+				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]+10% Combat Bonus to all [COLOR_POSITIVE_TEXT]Military Units[ENDCOLOR] and each gain an extra 5 HP when healing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_TEXT"> 
@@ -114289,7 +114964,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for [ICON_GREAT_GENERAL] Great Generals, [COLOR_POSITIVE_TEXT]Armored[ENDCOLOR] Units, [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] Units and [ICON_WORKER] Workers.
+				[COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR][NEWLINE]All [COLOR_POSITIVE_TEXT]Armored[ENDCOLOR], [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR], [COLOR_POSITIVE_TEXT]Naval[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Civilian units[ENDCOLOR] receive +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT"> 
@@ -114319,7 +114994,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production in all [COLOR_POSITIVE_TEXT]Coastal[ENDCOLOR] Cities. +50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_LIGHTHOUSE] Lighthouses, [ICON_BUILDING_HARBOR] Harbors, and [ICON_BUILDING_SEAPORT] Seaports.
+				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production in all Cities, increasing to +3 [ICON_PRODUCTION] Production in [COLOR_POSITIVE_TEXT]Coastal[ENDCOLOR] Cities. +50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_LIGHTHOUSE] Lighthouses, [ICON_BUILDING_HARBOR] Harbors, and [ICON_BUILDING_SEAPORT] Seaports.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -114525,7 +115200,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science in all [COLOR_POSITIVE_TEXT]Coastal[ENDCOLOR] Cities. +10% [ICON_STRENGTH] Combat Strength for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units.
+				[COLOR_POSITIVE_TEXT]Navigation Schools[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science in all Cities. +10% [ICON_STRENGTH] Combat Strength for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -114555,7 +115230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units for the first 50 turns after this policy is adopted.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] for the first 50 turns after this policy is adopted.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
@@ -114645,7 +115320,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PARTY_LEADERSHIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science per city.
+				[COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science, and +2 [ICON_GOLD] Gold per city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PARTY_LEADERSHIP_TEXT"> 
@@ -114660,7 +115335,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]All Non-Air [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn 50% more [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR] during combat and a +10% [ICON_STRENGTH] Combat Bonus when fighting in [COLOR_POSITIVE_TEXT]Friendly[ENDCOLOR] territory.
+				[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]All units gain an additional +1 [ICON_MOVES] Movemement and +10% [ICON_STRENGTH] Combat strength in [COLOR_POSITIVE_TEXT]Friendly territory[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_TEXT"> 
@@ -115240,7 +115915,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Military Academies[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Armories[ENDCOLOR] and they each provide +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from [ICON_BUILDING_BARRACKS] Barracks, +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture from [ICON_BUILDING_ARMORY] Armories, and +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture from [ICON_BUILDING_MILITARY_ACADEMY] Military Academies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE"> 
@@ -115250,7 +115925,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Hospitals[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Medical Labs[ENDCOLOR] and they each yield +3 [ICON_RESEARCH] Science. +5 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_HOSPITAL] Hospitals and [ICON_BUILDING_MEDICAL_LAB] Medical Labs and they each provide +2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_TEXT"> 
@@ -117363,11 +118038,13 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]Empire Modifier for Team Wonders: {1_Num}%
 			</Text>
 		</Replace>
+		<!-- v34 Renamed since this is misspelled
 		<Replace Tag="TXT_KEY_PRODMOD_UNIT_COBMAT_CLASS_PLAYER"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Empire Modifier for Unit Combat Class: {1_Num}%
 			</Text>
 		</Replace>
+		-->
 		<Replace Tag="TXT_KEY_PRODMOD_UNIT_COMBAT_TYPE"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Modifier for Unit Combat Class: {1_Num}%
@@ -118724,7 +119401,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ELITE_FORCES_HELP"> 
 			<Text>
-				+10% [ICON_STRENGTH] Combat Strength and gain an extra 10 HP when healing.
+				+10% Combat damage and gain an extra 5 HP when healing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_EMBARKATION"> 
@@ -134516,11 +135193,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Religions that still can be founded: {1_Num}
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_ADDITION"> 
-			<Text>
-				[ICON_BULLET]{1_Num} is added per turn from excess [ICON_HAPPINESS_1] Happiness.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_EFFECT"> 
 			<Text>
 				While in a [ICON_GOLDEN_AGE] Golden Age, every tile in your empire that produces at least 1 [ICON_GOLD] Gold produces 1 extra. Cities gain +20% [ICON_PRODUCTION] Production and empire-wide [ICON_CULTURE] Culture is increased by 20%.
@@ -134529,11 +135201,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_EFFECT_NO_CULTURE"> 
 			<Text>
 				While in a [ICON_GOLDEN_AGE] Golden Age, every tile in your empire that produces at least 1 [ICON_GOLD] Gold produces 1 extra. Cities gain +20% [ICON_PRODUCTION] Production.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_LOSS"> 
-			<Text>
-				[ICON_BULLET]{1_Num} is LOST per turn from [ICON_HAPPINESS_4] Unhappiness!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_NOW"> 
@@ -135129,7 +135796,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS"> 
 			<Text>
-				[ICON_BUILD_FARM] Farms yield +1 [ICON_FOOD] Food when adjacent to at least 3 other [ICON_BUILD_FARM] Farms. This bonus increases by +1 [ICON_GOLD] Gold at 4, +1 [ICON_PRODUCTION] Production at 5, and +1 [ICON_RESEARCH] Science and [ICON_CULTURE] Culture at 6 adjacent [ICON_BUILD_FARM] Farms.
+				[ICON_BUILD_FARM] Farms yield +1 [ICON_FOOD] Food when adjacent to at least 2 other [ICON_BUILD_FARM] Farms. This bonus increases by +1 [ICON_GOLD] Gold at 3, +1 [ICON_PRODUCTION] Production at 4, and +1 [ICON_RESEARCH] Science and [ICON_CULTURE] Culture at 5 adjacent [ICON_BUILD_FARM] Farms.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BOERS_SHORT"> 
@@ -135137,12 +135804,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				The Great Trek
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH"> 
+		<Replace Tag="TXT_KEY_TRAIT_ETHIOPIA"> 
 			<Text>
 				Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_ETHIOPIA_SHORT"> 
 			<Text>
 				Spirit of Adwa
 			</Text>
@@ -135179,7 +135846,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL"> 
 			<Text>
-				All cities in the empire receive a +50% [ICON_TOURISM] Tourism bonus and a +100% [ICON_GREAT_PEOPLE] Great People generation rate bonus towards Great [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians during a [ICON_GOLDEN_AGE] Golden Age. All [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units earn [ICON_GOLDEN_AGE] Golden Age points upon killing an [COLOR_POSITIVE_TEXT]Enemy[ENDCOLOR] unit.
+				All cities in the empire receive a +100% [ICON_TOURISM] Tourism bonus and a +100% [ICON_GREAT_PEOPLE] Great People generation rate bonus towards Great [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians during a [ICON_GOLDEN_AGE] Golden Age. All [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] earn [ICON_GOLDEN_AGE] Golden Age points upon killing an [COLOR_POSITIVE_TEXT]Enemy unit[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL_SHORT"> 
@@ -135237,22 +135904,22 @@ The ship has weather'd every rack; the prize we sought is won."
 				Colonialist Riches
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS"> 
+		<Replace Tag="TXT_KEY_TRAIT_GERMANY"> 
 			<Text>
 				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Workshops, Windmills, Factories and Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_GERMANY_SHORT"> 
 			<Text>
 				Precision German Engineering
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
+		<Replace Tag="TXT_KEY_TRAIT_OTTOMANS"> 
 			<Text>
 				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_OTTOMANS_SHORT"> 
 			<Text>
 				Millets
 			</Text>
@@ -135609,7 +136276,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2"> 
 			<Text>
-				Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. [ICON_OIL] Oil resources are doubled.
+				+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] from [COLOR_POSITIVE_TEXT]Luxury Buildings[ENDCOLOR]. Other [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] that improve [COLOR_POSITIVE_TEXT]Luxury Resources[ENDCOLOR] also receive this bonus if the city has the appriopiate [COLOR_POSITIVE_TEXT]Luxury Resource[ENDCOLOR] nearby. [ICON_RES_OIL] Oil Resources are doubled.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2_SHORT"> 
@@ -135622,22 +136289,22 @@ The ship has weather'd every rack; the prize we sought is won."
 				Trade Caravans
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
+		<Replace Tag="TXT_KEY_TRAIT_GOTHS"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Melee[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units have an additional +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LELKEK_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_GOTHS_SHORT"> 
 			<Text>
 				Drauhtinon
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LEXICO"> 
+		<Replace Tag="TXT_KEY_TRAIT_MEXICO"> 
 			<Text>
 				Receive a free [ICON_WORKER] Worker upon researching Pottery. Gain +6 [ICON_INFLUENCE] Influence per turn from [ICON_CITY_STATE] City-States that you could demand tribute from but do not. At the start of the first turn, discover the location of any nearby [ICON_CITY_STATE] City-States.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LEXICO_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_MEXICO_SHORT"> 
 			<Text>
 				Encomienda System
 			</Text>
@@ -135664,7 +136331,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON"> 
 			<Text>
-				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food. Receive a free Hetairoi at Horseback Riding.
+				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON_SHORT"> 
@@ -135792,12 +136459,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Population Growth
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_POTALA"> 
+		<Replace Tag="TXT_KEY_TRAIT_TIBET"> 
 			<Text>
 				Receive +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold, and +2 [ICON_PEACE] Faith upon the discovery of Drama and Poetry. Receive +1 of those yields for every Era you advance to after the Classical Era.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_POTALA_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_TIBET_SHORT"> 
 			<Text>
 				Eightfold Path to Nirvana
 			</Text>
@@ -135824,7 +136491,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RAZE_AND_HORSES"> 
 			<Text>
-				Raze Cities at double speed. Borrow City names from other in-game Civs. Start with Animal Husbandry technology. +1 [ICON_PRODUCTION] Production per Pasture.
+				Raze Cities at double speed. Borrow City names from other in-game Civs. +1 [ICON_PRODUCTION] Production per Pasture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RAZE_AND_HORSES_SHORT"> 
@@ -135924,7 +136591,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_STRATEGIC_RICHES"> 
 			<Text>
-				Strategic Resources provide +1 [ICON_PRODUCTION] Production and Horse, Iron and Uranium Resources provide double quantity.
+				+1 [ICON_PRODUCTION] Production from [ICON_RES_IRON] Iron, [ICON_RES_COAL] Coal, [ICON_RES_ALUMINUM] Aluminum, and [ICON_RES_URANIUM] Uranium resources and each of these resources, including [ICON_RES_HORSE] Horses, provide double quantity. All [COLOR_POSITIVE_TEXT]Strategic Resources[ENDCOLOR] may be improved instantly.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_STRATEGIC_RICHES_SHORT"> 
@@ -136074,7 +136741,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Owned [ICON_OCCUPIED] Occupied Cities that follow your [ICON_RELIGION] Religion instantly receive a Courthouse. +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from every Great Person Tile Improvement. Receive 2 free World Congress Delegates.
+				Owned [ICON_OCCUPIED] Occupied Cities that follow your [ICON_RELIGION] Religion instantly receive a Courthouse. +2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from every Great Person Tile Improvement. Receive 2 free World Congress Delegates.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
@@ -136142,12 +136809,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Monument Builders
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_YAINK"> 
+		<Replace Tag="TXT_KEY_TRAIT_BURMA"> 
 			<Text>
 				+1 [ICON_HAPPINESS_1] Happiness per City.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_YAINK_SHORT"> 
+		<Replace Tag="TXT_KEY_TRAIT_BURMA_SHORT"> 
 			<Text>
 				Pyu City States
 			</Text>
@@ -138543,11 +139210,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a first-strike ranged attack before combat and has a bonus against gunpowder units.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_HETAIROI"> 
+		<Row Tag="TXT_KEY_UNIT_HETAIROI"> 
 			<Text>
 				Hetairoi
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HETAIROI_HELP"> 
+			<Text>
+				Unique unit for the Macedonians. Replaces the [ICON_UNIT_GREAT_GENERAL] Great General. This unit is a combat unit, which scales for every Era you have advanced beyond the [COLOR_POSITIVE_TEXT]Ancient Era[ENCOLOR].
+			</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_UNIT_HITTITE_WARCHARIOT"> 
 			<Text>
 				Heavy Chariot
@@ -141215,7 +141887,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CRISTO_REDENTOR_HELP"> 
 			<Text>
-				[ICON_CULTURE] Culture cost of adopting new Policies reduced by 10%.
+				[ICON_CULTURE] Culture cost of adopting new [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] reduced by 15%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_EIFFELTOWER_DESC"> 
@@ -141455,7 +142127,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LOUVRE_HELP"> 
 			<Text>
-				Requires Exploration. 1 free Great Artist appears near the City where the Wonder was built. Contains 4 slots for Great Works of Art.
+				Comes with 2 Great Works of Art already filled. Contains a total of 4 slots for Great Works of Art.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LOUVRE_QUOTE"> 

@@ -1273,20 +1273,13 @@ end
 -----------------------------------------------------------------------------------------
 
 -- From NQ
-ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
-ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")
 ContextPtr:LoadNewContext("Exploration5_TreasureFleets")
-ContextPtr:LoadNewContext("GreatWallChanges")
-ContextPtr:LoadNewContext("Patronage5_Consulates")
-ContextPtr:LoadNewContext("T1_CovertAction")
-ContextPtr:LoadNewContext("T1_EconomicUnion")
 
 -- General Lekmod files
 ContextPtr:LoadNewContext("prophetreplace")
 ContextPtr:LoadNewContext("Lekmod_global_dummies")
 ContextPtr:LoadNewContext("Lekmod_utilities")
-ContextPtr:LoadNewContext("Lekmod_technologies")
 ContextPtr:LoadNewContext("Lekmod_units")
 ContextPtr:LoadNewContext("Lekmod_policies")
 ContextPtr:LoadNewContext("Lekmod_improvements")
@@ -1311,7 +1304,7 @@ ContextPtr:LoadNewContext("Lekmod_aksum")
 ContextPtr:LoadNewContext("Lekmod_kilwa")
 ContextPtr:LoadNewContext("Lekmod_ottomans")
 ContextPtr:LoadNewContext("Lekmod_tibet")
-ContextPtr:LoadNewContext("Lekmod_goldenhorde")
+ContextPtr:LoadNewContext("Lekmod_venice")
 ContextPtr:LoadNewContext("Lekmod_palmyra")
 ContextPtr:LoadNewContext("Lekmod_akkad")
 ContextPtr:LoadNewContext("Lekmod_yugoslavia")
@@ -1322,3 +1315,7 @@ ContextPtr:LoadNewContext("Lekmod_polynesia")
 ContextPtr:LoadNewContext("Lekmod_mexico")
 ContextPtr:LoadNewContext("Lekmod_vatican")
 ContextPtr:LoadNewContext("Lekmod_georgia")
+ContextPtr:LoadNewContext("Lekmod_arabia")
+ContextPtr:LoadNewContext("Lekmod_mughals")
+ContextPtr:LoadNewContext("Lekmod_macedonia")
+
