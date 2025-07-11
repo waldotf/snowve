@@ -767,7 +767,7 @@
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>199</OrderPriority>
-			<AltDown>true</AltDown>
+			<AltDown>false</AltDown>
 			<AltDownAlt>false</AltDownAlt>
 			<ShiftDown>false</ShiftDown>
 			<ShiftDownAlt>false</ShiftDownAlt>
