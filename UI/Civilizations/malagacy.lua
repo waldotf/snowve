@@ -1,4 +1,4 @@
--- Madagascar faith from hills
+include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
@@ -37,10 +37,11 @@ if bIsActive then
   GameEvents.ReligionEnhanced.Add(function(iplayer)
     local pPlayer = Players[iplayer]
     if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() then
-      if not player:HasPolicy(malagacyReformation) then
-        player:SetNumFreePolicies(1)
-        player:SetNumFreePolicies(0)
-        player:SetHasPolicy(malagacyReformation, true)
+      if not pPlayer:HasPolicy(malagacyReformation) then
+        print("working: malagasy reformation")
+        pPlayer:SetNumFreePolicies(1)
+        pPlayer:SetNumFreePolicies(0)
+        pPlayer:SetHasPolicy(malagacyReformation, true)
       end 
     end
   end)
