@@ -3,6 +3,7 @@
 ContextPtr:LoadNewContext("egypt")
 ContextPtr:LoadNewContext("indonesia")
 ContextPtr:LoadNewContext("lithuania")
+ContextPtr:LoadNewContext("malagacy")
 ContextPtr:LoadNewContext("new_zealand")
 ContextPtr:LoadNewContext("greece")
 ContextPtr:LoadNewContext("brunei")
