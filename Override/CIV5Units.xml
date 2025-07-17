@@ -224697,7 +224697,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>1</GridX>
+			<GridX>2</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
