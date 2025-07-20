@@ -218255,6 +218255,7 @@ Fruitstrike
 		<Column name="GoldFromKills" type="integer" default="0" />
 		<Column name="EmbarkedExtraMoves" type="integer" default="0" />
 		<Column name="AttackBonusTurns" type="integer" default="0" />
+		<Column name="GeneralHeal" type="boolean" default="false" />
 		<Column name="GoldenAgeTurns" type="integer" default="0" />
 		<Column name="GoldenAgeMeterMod" type="integer" default="0" />
 		<Column name="GoldenAgeDurationMod" type="integer" default="0" />
@@ -235253,6 +235254,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
+			<GeneralHeal>true</GeneralHeal>
 		</Row>
 		<Row>
 			<ID>106</ID>
@@ -243023,10 +243025,6 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULT_PERSONALITY</PolicyType>
-			<PromotionType>PROMOTION_GENERAL_HEAL</PromotionType>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DUMMY_MAORI</PolicyType>
@@ -271751,10 +271749,6 @@ Fruitstrike
 			<UnitType>UNIT_GREAT_GENERAL</UnitType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_GENERAL_HEAL</PromotionType>
-			<UnitType>UNIT_GREAT_GENERAL</UnitType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
 			<UnitType>UNIT_WORKER</UnitType>
 		</Row>
@@ -271796,10 +271790,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
-			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_GENERAL_HEAL</PromotionType>
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
 		</Row>
 		<Row>

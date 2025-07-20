@@ -152,7 +152,6 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bSapper(false),
 	m_bIsPillageRangedAttack(false),
 	m_bIsAbleToCrossMountains(false),
-	m_bIsGeneralHeal(false),
 
 	// CMP
 	m_iGiveDomain(NO_DOMAIN),
@@ -262,7 +261,6 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bSapper = kResults.GetBool("Sapper");
 	m_bIsPillageRangedAttack = kResults.GetBool("PillageRangedAttack");
 	m_bIsAbleToCrossMountains = kResults.GetBool("AllowsCrossMountains");
-	m_bIsGeneralHeal = kResults.GetBool("GeneralHeal");
 
 	// CMP
 	const char* szGiveDomain = kResults.GetText("GiveDomain");
@@ -1505,12 +1503,6 @@ bool CvPromotionEntry::IsPillageRangedAttack() const
 bool CvPromotionEntry::IsAbleToCrossMountains() const
 {
 	return m_bIsAbleToCrossMountains;
-}
-
-/// Accessor: Does this unit heal adjacent units?
-bool CvPromotionEntry::IsGeneralHeal() const
-{
-	return m_bIsGeneralHeal;
 }
 
 /// EAP: From CMP

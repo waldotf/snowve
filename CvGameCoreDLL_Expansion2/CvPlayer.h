@@ -1198,6 +1198,9 @@ public:
 	bool isEndTurn() const;
 	void setEndTurn(bool bNewValue);
 
+	bool GetIsGeneralHeal() const;
+	void SetIsGeneralHeal(bool bValue);
+
 	EndTurnBlockingTypes GetEndTurnBlockingType(void) const;
 	int GetEndTurnBlockingNotificationIndex(void) const;
 	void SetEndTurnBlocking(EndTurnBlockingTypes eBlockingType, int iNotificationIndex);
@@ -2169,6 +2172,7 @@ protected:
 	FAutoVariable<bool, CvPlayer> m_bAutoMoves;					// Signal that we can process the auto moves when ready.
 	bool						  m_bProcessedAutoMoves;		// Signal that we have processed the auto moves
 	FAutoVariable<bool, CvPlayer> m_bEndTurn;					// Signal that the player has completed their turn.  The turn will still be active until the auto-moves have been processed.
+	FAutoVariable<bool, CvPlayer> m_bIsGeneralHeal;
 #ifdef AUI_GAME_BETTER_HYBRID_MODE
 	int							  m_iTurnOrder;
 #else

@@ -376,7 +376,6 @@ public:
 	bool repairFleet();
 
 	bool IsGeneralHeal() const;
-	void SetIsGeneralHeal(bool bIsAble);
 	bool canGeneralHeal(const CvPlot *pPlot, bool bTestVisible = false) const;
 	bool generalHeal();
 

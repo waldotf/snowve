@@ -9271,13 +9271,9 @@ bool CvUnit::repairFleet()
 
 bool CvUnit::IsGeneralHeal() const
 {
-	return m_bIsGeneralHeal;
+	return GET_PLAYER(getOwner()).GetIsGeneralHeal();
 }
 
-void CvUnit::SetIsGeneralHeal(bool bIsAble)
-{
-	m_bIsGeneralHeal = bIsAble;
-}
 bool CvUnit::canGeneralHeal(const CvPlot* /*pPlot*/, bool /*bTestVisible*/) const
 {
 	VALIDATE_OBJECT
@@ -9287,6 +9283,11 @@ bool CvUnit::canGeneralHeal(const CvPlot* /*pPlot*/, bool /*bTestVisible*/) cons
 		}
 
 		if (!IsGeneralHeal())
+		{
+			return false;
+		}
+
+		if (!(getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL")))
 		{
 			return false;
 		}
@@ -20136,10 +20137,6 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		if(thisPromotion.IsAbleToCrossMountains())
 		{
 			SetIsAbleToCrossMountains(thisPromotion.IsAbleToCrossMountains());
-		}
-		if(thisPromotion.IsGeneralHeal())
-		{
-			SetIsGeneralHeal(thisPromotion.IsGeneralHeal());
 		}
 
 		for(iI = 0; iI < GC.getNumTerrainInfos(); iI++)
