@@ -178,8 +178,6 @@ public:
 	bool IsIgnoreGreatGeneralBenefit() const;
 	bool IsIgnoreZOC() const;
 	bool IsSapper() const;
-	bool IsPillageRangedAttack() const;
-	bool IsAbleToCrossMountains() const;
 
 	// CMP
 	int GetConvertDomainUnit() const;
@@ -380,8 +378,6 @@ protected:
 	bool m_bHasPostCombatPromotions;
 	bool m_bPostCombatPromotionsExclusive;
 	bool m_bSapper;
-	bool m_bIsPillageRangedAttack;
-	bool m_bIsAbleToCrossMountains;
 
 	int m_iGiveDomain;
 	int m_iConvertDomainUnit;

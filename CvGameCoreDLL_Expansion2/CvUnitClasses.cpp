@@ -99,6 +99,7 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_bRangeAttackOnlyInDomain(false),
 	m_bTrade(false),
 	m_iNumExoticGoods(0),
+	m_bIsPillageRangedAttack(false),
 	m_pbUpgradeUnitClass(NULL),
 	m_pbUnitAIType(NULL),
 	m_pbNotUnitAIType(NULL),
@@ -241,6 +242,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_bRangeAttackOnlyInDomain = kResults.GetBool("RangeAttackOnlyInDomain");
 	m_bTrade = kResults.GetBool("Trade");
 	m_iNumExoticGoods = kResults.GetInt("NumExoticGoods");
+	m_bIsPillageRangedAttack = kResults.GetBool("PillageRangedAttack");
 
 	m_strUnitArtInfoTag = kResults.GetText("UnitArtInfo");
 	m_bUnitArtInfoCulturalVariation = kResults.GetBool("UnitArtInfoCulturalVariation");
@@ -994,6 +996,12 @@ bool CvUnitEntry::IsTrade() const
 int CvUnitEntry::GetNumExoticGoods() const
 {
 	return m_iNumExoticGoods;
+}
+
+/// Pillage with ranged attack?
+bool CvUnitEntry::IsPillageRangedAttack() const
+{
+	return m_bIsPillageRangedAttack;
 }
 
 /// Return unit's current command

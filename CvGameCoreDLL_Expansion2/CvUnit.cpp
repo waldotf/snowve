@@ -631,6 +631,19 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		}
 	}
 
+	// Cross mountains due to trait?
+
+	if(kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsCombatUnit())
+	{
+		SetIsAbleToCrossMountains(true);
+	}
+
+	// Pillage with ranged attack?
+	if (getUnitInfo().IsPillageRangedAttack())
+	{
+		SetIsPillageRangedAttack(true);
+	}
+
 	// Any exotic goods that can be sold? (Portuguese unique unit mission)
 	if (getUnitInfo().GetNumExoticGoods() > 0)
 	{
@@ -1014,6 +1027,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iHeavyChargeDownhill = 0;
 #endif
 	m_iNumExoticGoods = 0;
+	m_bIsPillageRangedAttack = false;
 	m_iTacticalAIPlotX = INVALID_PLOT_COORD;
 	m_iTacticalAIPlotY = INVALID_PLOT_COORD;
 	m_iGarrisonCityID = -1;   // unused
@@ -1368,6 +1382,11 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 	if (pUnit->getUnitInfo().GetNumExoticGoods() > 0)
 	{
 		setNumExoticGoods(pUnit->getNumExoticGoods());
+	}
+
+	if (pUnit->getUnitInfo().IsPillageRangedAttack())
+	{
+		SetIsPillageRangedAttack(true);
 	}
 
 	setLevel(pUnit->getLevel());
@@ -11783,7 +11802,7 @@ bool CvUnit::IsPillageRangedAttack() const
 void CvUnit::SetIsPillageRangedAttack(bool bValue)
 {
 	VALIDATE_OBJECT
-	m_bIsPillageRangedAttack = bValue;
+	m_bIsPillageRangedAttack = (bValue || m_bIsPillageRangedAttack);
 }
 
 //	--------------------------------------------------------------------------------
@@ -11796,7 +11815,7 @@ bool CvUnit::IsAbleToCrossMountains() const
 void CvUnit::SetIsAbleToCrossMountains(bool bValue)
 {
 	VALIDATE_OBJECT
-	m_bIsAbleToCrossMountains = bValue;
+	m_bIsAbleToCrossMountains = bValue || m_bIsAbleToCrossMountains;
 }
 
 
@@ -20130,14 +20149,6 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeUpgradeDiscount(thisPromotion.GetUpgradeDiscount() * iChange);
 		changeExperiencePercent(thisPromotion.GetExperiencePercent() * iChange);
 		changeCargoSpace(thisPromotion.GetCargoChange() * iChange);
-		if(thisPromotion.IsPillageRangedAttack())
-		{
-			SetIsPillageRangedAttack(thisPromotion.IsPillageRangedAttack());
-		}
-		if(thisPromotion.IsAbleToCrossMountains())
-		{
-			SetIsAbleToCrossMountains(thisPromotion.IsAbleToCrossMountains());
-		}
 
 		for(iI = 0; iI < GC.getNumTerrainInfos(); iI++)
 		{
@@ -20520,6 +20531,8 @@ void CvUnit::read(FDataStream& kStream)
 		m_iNumExoticGoods = 0;
 	}
 
+	kStream >> m_bIsPillageRangedAttack;
+
 	kStream >> m_iCityAttackOnlyCount;
 
 	kStream >> m_iCaptureDefeatedEnemyCount;
@@ -20665,6 +20678,7 @@ void CvUnit::write(FDataStream& kStream) const
 	kStream << m_iHeavyChargeDownhill;
 #endif
 	kStream << m_iNumExoticGoods;
+	kStream << m_bIsPillageRangedAttack;
 	kStream << m_iCityAttackOnlyCount;
 	kStream << m_iCaptureDefeatedEnemyCount;
 	kStream << m_iGreatAdmiralCount;

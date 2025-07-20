@@ -262531,7 +262531,7 @@ Fruitstrike
 			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
-			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
+			<CrossesMountainsAfterGreatGeneral>true</CrossesMountainsAfterGreatGeneral>
 			<MayaCalendarBonuses>false</MayaCalendarBonuses>
 			<NoAnnexing>false</NoAnnexing>
 			<TechFromCityConquer>false</TechFromCityConquer>
@@ -282759,6 +282759,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_MOVE_ALL_TERRAIN</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
+			<PromotionType>PROMOTION_MOVE_ALL_TERRAIN</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_CARDOEN</UnitType>
 			<PromotionType>PROMOTION_MOVE_ALL_TERRAIN</PromotionType>
 		</Row>
@@ -283096,14 +283100,7 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
 		</Row>
-		<Row> 
-			<UnitType>UNIT_BAZOOKA</UnitType> 
-			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType> 
-			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
-		</Row>
+
 		<Row> 
 			<UnitType>UNIT_TACTICAL_NUKE</UnitType> 
 			<PromotionType>PROMOTION_NUKE_THROW</PromotionType> 
@@ -286700,6 +286697,7 @@ Fruitstrike
 		<Column name="RangeAttackIgnoreLOS" type="boolean" default="0" />
 		<Column name="Trade" type="boolean" default="0" />
 		<Column name="NumExoticGoods" type="integer" default="0" />
+		<Column name="PillageRangedAttack" type="boolean" default="false" />
 		<Column name="PolicyType" type="text" default="NULL" />
 		<Column name="RangedCombatLimit" type="integer" default="0" />
 		<Column name="XPValueAttack" type="integer" default="0" />
@@ -295544,6 +295542,7 @@ Fruitstrike
 			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
 			<Trade>false</Trade>
 			<NumExoticGoods>0</NumExoticGoods>
+			<PillageRangedAttack>true</PillageRangedAttack>
 			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
@@ -299019,6 +299018,7 @@ Fruitstrike
 			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
 			<Trade>false</Trade>
 			<NumExoticGoods>0</NumExoticGoods>
+			<PillageRangedAttack>true</PillageRangedAttack>
 			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
