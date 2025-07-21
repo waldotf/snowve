@@ -39,6 +39,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iScienceFromKills(0), // NQMP GJS - Honor Finisher
 	m_iEmbarkedExtraMoves(0),
 	m_iAttackBonusTurns(0),
+	m_bIsGeneralHeal(false),
 	m_iGoldenAgeTurns(0),
 	m_iGoldenAgeMeterMod(0),
 	m_iGoldenAgeDurationMod(0),
@@ -368,6 +369,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iScienceFromKills = kResults.GetInt("ScienceFromKills"); // NQMP GJS - Honor Finisher
 	m_iEmbarkedExtraMoves = kResults.GetInt("EmbarkedExtraMoves");
 	m_iAttackBonusTurns = kResults.GetInt("AttackBonusTurns");
+	m_bIsGeneralHeal = kResults.GetBool("GeneralHeal");
 	m_iGoldenAgeTurns = kResults.GetInt("GoldenAgeTurns");
 	m_iGoldenAgeMeterMod = kResults.GetInt("GoldenAgeMeterMod");
 	m_iGoldenAgeDurationMod = kResults.GetInt("GoldenAgeDurationMod");
@@ -960,6 +962,12 @@ int CvPolicyEntry::GetEmbarkedExtraMoves() const
 int CvPolicyEntry::GetAttackBonusTurns() const
 {
 	return m_iAttackBonusTurns;
+}
+
+/// General heal
+bool CvPolicyEntry::GetIsGeneralHeal() const
+{
+	return m_bIsGeneralHeal;
 }
 
 /// Number of free Golden Age turns

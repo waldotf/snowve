@@ -50,6 +50,7 @@ public:
 	int GetScienceFromKills() const; // NQMP GJS - Honor Finisher
 	int GetEmbarkedExtraMoves() const;
 	int GetAttackBonusTurns() const;
+	bool GetIsGeneralHeal() const;
 	int GetGoldenAgeTurns() const;
 	int GetGoldenAgeMeterMod() const;
 	int GetGoldenAgeDurationMod() const;
@@ -332,6 +333,7 @@ private:
 	int m_iScienceFromKills; // NQMP GJS - Honor Finisher
 	int m_iEmbarkedExtraMoves;
 	int m_iAttackBonusTurns;
+	bool m_bIsGeneralHeal;
 	int m_iGoldenAgeTurns;
 	int m_iGoldenAgeMeterMod;
 	int m_iGoldenAgeDurationMod;

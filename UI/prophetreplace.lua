@@ -2470,30 +2470,6 @@ GameEvents.PlayerDoTurn.Add(SwissUA);
 GameEvents.UnitSetXY.Add(Mountaineer);
 end
 
--- Macedonia General Heal
--- Author: Ashwin
--- Date: 12/11/2024
-
-local civMace = GameInfoTypes["CIVILIZATION_MACEDON"]
-local maceIsActive = JFD_IsCivilisationActive(civMace)
-local promotionID = GameInfoTypes["PROMOTION_GENERAL_HEAL"]
-local generalID = GameInfoTypes["UNIT_GREAT_GENERAL"]
-local honorGeneralID = GameInfoTypes["UNIT_HONOR_GENERAL"]
-
-function MaceGeneralHealPromotion(playerID, unitID)
-	local pPlayer = Players[playerID]
-	if pPlayer and pPlayer:IsAlive() and pPlayer:GetCivilizationType() == civMace then
-		local unit = pPlayer:GetUnitByID(unitID)
-		if unit:GetUnitType() == generalID or unit:GetUnitType() == honorGeneralID then 
-			unit:SetHasPromotion(promotionID, true)
-		end
-	end
-end
-
-if maceIsActive then
-	Events.SerialEventUnitCreated.Add(MaceGeneralHealPromotion)
-end
-
 -- Hoover Dam 
 -- Author: Ashwin
 

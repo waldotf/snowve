@@ -27467,6 +27467,42 @@ Fruitstrike
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_INITIATION_RITES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_HEATHEN_CONVERSION</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SALATT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_TITHE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+		</Row>
 	</Belief_BuildingClassFaithPurchase>
 
 	<Table name="Belief_BuildingClassHappiness">
@@ -40246,6 +40282,16 @@ Fruitstrike
 			<DefaultBuilding>BUILDING_SPECIALIZATION_CENTER</DefaultBuilding>
 			<MaxPlayerInstances>5</MaxPlayerInstances>
 		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_MALA_TRAIT</Type>
+			<DefaultBuilding>BUILDING_MALA_TRAIT</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -40777,6 +40823,10 @@ Fruitstrike
 		<Row> 
 			<BuildingType>BUILDING_HAMMAM</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_OTTO_TRAIT</BuildingClassType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ROVA</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_MALA_TRAIT</BuildingClassType> 
 		</Row>
 	</Building_ClassesNeededInCity>
 
@@ -77666,7 +77716,7 @@ Fruitstrike
 			<Cost>75</Cost>
 			<FaithCost>120</FaithCost>
 			<LeagueCost>0</LeagueCost>
-			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
@@ -96283,6 +96333,139 @@ Fruitstrike
 			<PortraitIndex>13</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row> 
+			<Type>BUILDING_MALA_TRAIT</Type> 
+			<Description>Trait</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_MALA_TRAIT</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>2</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
@@ -218108,6 +218291,7 @@ Fruitstrike
 		<Column name="GoldFromKills" type="integer" default="0" />
 		<Column name="EmbarkedExtraMoves" type="integer" default="0" />
 		<Column name="AttackBonusTurns" type="integer" default="0" />
+		<Column name="GeneralHeal" type="boolean" default="false" />
 		<Column name="GoldenAgeTurns" type="integer" default="0" />
 		<Column name="GoldenAgeMeterMod" type="integer" default="0" />
 		<Column name="GoldenAgeDurationMod" type="integer" default="0" />
@@ -224697,7 +224881,7 @@ Fruitstrike
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
-			<GridX>1</GridX>
+			<GridX>2</GridX>
 			<GridY>2</GridY>
 			<Level>0</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
@@ -235106,6 +235290,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
+			<GeneralHeal>true</GeneralHeal>
 		</Row>
 		<Row>
 			<ID>106</ID>
@@ -242876,10 +243061,6 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CULT_PERSONALITY</PolicyType>
-			<PromotionType>PROMOTION_GENERAL_HEAL</PromotionType>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DUMMY_MAORI</PolicyType>
@@ -262386,7 +262567,7 @@ Fruitstrike
 			<FoodFromForest>false</FoodFromForest>
 			<BonusReligiousBelief>false</BonusReligiousBelief>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
-			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral>
+			<CrossesMountainsAfterGreatGeneral>true</CrossesMountainsAfterGreatGeneral>
 			<MayaCalendarBonuses>false</MayaCalendarBonuses>
 			<NoAnnexing>false</NoAnnexing>
 			<TechFromCityConquer>false</TechFromCityConquer>
@@ -265956,6 +266137,8 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<FreeBuilding>BUILDING_MALA_TRAIT</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_MALA_TRAIT</FreeBuildingOnConquest>
 		</Row>
 		<Row>
 			<ID>75</ID>
@@ -271602,10 +271785,6 @@ Fruitstrike
 			<UnitType>UNIT_GREAT_GENERAL</UnitType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_GENERAL_HEAL</PromotionType>
-			<UnitType>UNIT_GREAT_GENERAL</UnitType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
 			<UnitType>UNIT_WORKER</UnitType>
 		</Row>
@@ -271647,10 +271826,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
-			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_GENERAL_HEAL</PromotionType>
 			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType>
 		</Row>
 		<Row>
@@ -282620,6 +282795,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_MOVE_ALL_TERRAIN</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_CARTHAGINIAN_FOREST_ELEPHANT</UnitType>
+			<PromotionType>PROMOTION_MOVE_ALL_TERRAIN</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_CARDOEN</UnitType>
 			<PromotionType>PROMOTION_MOVE_ALL_TERRAIN</PromotionType>
 		</Row>
@@ -282957,14 +283136,7 @@ Fruitstrike
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
 		</Row>
-		<Row> 
-			<UnitType>UNIT_BAZOOKA</UnitType> 
-			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_BABYLONIAN_BOWMAN</UnitType> 
-			<PromotionType>PROMOTION_BUNKER_BUSTER</PromotionType> 
-		</Row>
+
 		<Row> 
 			<UnitType>UNIT_TACTICAL_NUKE</UnitType> 
 			<PromotionType>PROMOTION_NUKE_THROW</PromotionType> 
@@ -286561,6 +286733,7 @@ Fruitstrike
 		<Column name="RangeAttackIgnoreLOS" type="boolean" default="0" />
 		<Column name="Trade" type="boolean" default="0" />
 		<Column name="NumExoticGoods" type="integer" default="0" />
+		<Column name="PillageRangedAttack" type="boolean" default="false" />
 		<Column name="PolicyType" type="text" default="NULL" />
 		<Column name="RangedCombatLimit" type="integer" default="0" />
 		<Column name="XPValueAttack" type="integer" default="0" />
@@ -295405,6 +295578,7 @@ Fruitstrike
 			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
 			<Trade>false</Trade>
 			<NumExoticGoods>0</NumExoticGoods>
+			<PillageRangedAttack>true</PillageRangedAttack>
 			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
@@ -298880,6 +299054,7 @@ Fruitstrike
 			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
 			<Trade>false</Trade>
 			<NumExoticGoods>0</NumExoticGoods>
+			<PillageRangedAttack>true</PillageRangedAttack>
 			<RangedCombatLimit>0</RangedCombatLimit>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>

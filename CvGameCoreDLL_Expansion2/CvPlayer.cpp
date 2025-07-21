@@ -407,6 +407,7 @@ CvPlayer::CvPlayer() :
 	, m_bTurnActive("CvPlayer::m_bTurnActive", m_syncArchive, false, true)
 	, m_bAutoMoves("CvPlayer::m_bAutoMoves", m_syncArchive, false, true)
 	, m_bEndTurn("CvPlayer::m_bEndTurn", m_syncArchive, false, true)
+	, m_bIsGeneralHeal("CvPlayer::m_bIsGeneralHeal", m_syncArchive, false, true)
 #ifdef AUI_GAME_BETTER_HYBRID_MODE
 	, m_iTurnOrder(0)
 #else
@@ -1166,6 +1167,7 @@ void CvPlayer::uninit()
 	m_bAutoMoves = false;
 	m_bProcessedAutoMoves = false;
 	m_bEndTurn = false;
+	m_bIsGeneralHeal = false;
 #ifdef AUI_GAME_BETTER_HYBRID_MODE
 	m_iTurnOrder = 0;
 #else
@@ -18931,6 +18933,16 @@ void CvPlayer::setEndTurn(bool bNewValue)
 	}
 }
 
+// ----------------------------------------------------------------------------
+bool CvPlayer::GetIsGeneralHeal() const
+{
+	return m_bIsGeneralHeal;
+}
+
+void CvPlayer::SetIsGeneralHeal(bool bValue)
+{
+	m_bIsGeneralHeal = ( m_bIsGeneralHeal || bValue );
+}
 //	---------------------------------------------------------------------------
 void CvPlayer::checkRunAutoMovesForEveryone()
 {
@@ -24639,6 +24651,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 		ChangeAttackBonusTurns(iTurns);
 	}
 
+	// can now general heal
+	if (pPolicy->GetIsGeneralHeal())
+	{
+		SetIsGeneralHeal(true);
+	}
+
 	// Golden Age!
 	int iGoldenAgeTurns = pPolicy->GetGoldenAgeTurns() * iChange;
 	if(iGoldenAgeTurns > 0)
@@ -25292,6 +25310,7 @@ void CvPlayer::Read(FDataStream& kStream)
 	kStream >> m_iHappinessPerCity;
 	kStream >> m_iAdvancedStartPoints;
 	kStream >> m_iAttackBonusTurns;
+	kStream >> m_bIsGeneralHeal;
 	if (uiVersion >= 9)
 	{
 		kStream >> m_iCultureBonusTurns;
@@ -25944,6 +25963,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iHappinessPerCity;
 	kStream << m_iAdvancedStartPoints;
 	kStream << m_iAttackBonusTurns;
+	kStream << m_bIsGeneralHeal;
 	kStream << m_iCultureBonusTurns;
 	kStream << m_iTourismBonusTurns;
 	kStream << m_iGoldenAgeProgressMeter;
@@ -28753,3 +28773,4 @@ void CvPlayer::SetNumUnitClassesBeingBuilt(UnitTypes eUnitType, int iNum)
 {
 	m_paiUnitClassesBeingBuilt.setAt(eUnitType, iNum);
 }
+
