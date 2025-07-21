@@ -283340,12 +283340,12 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_TACTICAL_NUKE</UnitType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Cost>2</Cost>
+			<Cost>1</Cost>
 		</Row>
 		<Row>
 			<UnitType>UNIT_DIRTY_NUKE</UnitType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Cost>2</Cost>
+			<Cost>1</Cost>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ICBM_NUKE</UnitType>
@@ -283359,7 +283359,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_BAZOOKA</UnitType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<Cost>1</Cost>
 		</Row>
 		<Row>
