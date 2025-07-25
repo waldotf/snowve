@@ -11,6 +11,12 @@
 	
 	<Language_en_US>
 
+		<Row Tag="TXT_KEY_OPSCREEN_DISPLAY_ALL_GREAT_PEOPLE"> 
+			<Text>
+				Display Next Great Person for all Great People.
+			</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_EO_SORT_GOLDEN_AGE"> 
 			<Text>
 				Sort By Golden Age Points
@@ -81,7 +87,7 @@
 			<Text>Czechoslovak Legion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION_HELP">			
-			<Text>Czech replacement for the [ICON_UNIT_FOREIGN_LEGION] Foreign Legion. In addition to the usual abilities of a Foreign Legion, the Czechoslovak Legion does not require a specific [COLOR_POSITIVE_TEXT]Policy[ENDCOLOR] to be unlocked and gains a 33% [ICON_STRENGTH] Combat bonus against civilizations with a different [COLOR_POSITIVE_TEXT]Ideology[ENDCOLOR]. Costs 33% less [ICON_GOLD] Gold to purchase and may move immediately after doing so.</Text>
+			<Text>Czech replacement for the [ICON_UNIT_FOREIGN_LEGION] Foreign Legion. In addition to the usual abilities of a Foreign Legion, the Czechoslovak Legion is stronger, does not require a specific [COLOR_POSITIVE_TEXT]Policy[ENDCOLOR] to be unlocked, and gains a 33% [ICON_STRENGTH] Combat bonus against civilizations with a different [COLOR_POSITIVE_TEXT]Ideology[ENDCOLOR]. Costs 33% less [ICON_GOLD] Gold to purchase and may move immediately after doing so.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION_STRATEGY">			
 			<Text>The Czechoslovak Legion represents the famous fighting force that distinguished itself during World War I. Unlike the standard Foreign Legion, it doesn't require the Volunteer Army policy to be purchased, and costs 33% less [ICON_GOLD] Gold when bought. It retains the 20% [ICON_STRENGTH] Combat bonus when fighting outside friendly territory and gains an additional 33% bonus when fighting civilizations with different ideologies, making it particularly powerful in ideological conflicts during the late game.</Text>
@@ -684,7 +690,7 @@
 		
 		
 		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD V34.1</Text>
+			<Text>LEKMOD v34.2</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EUPANEL_DIFFERENT_IDEOLOGY_BONUS"> 
@@ -6337,7 +6343,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- New options -->
 	<!-- version checker -->
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
@@ -13783,7 +13789,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -17570,7 +17576,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP"> 
 			<Text>
-				+15 XP for all Units. +2 [ICON_RESEARCH] Science in the City. Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
+				+15 XP for all Units. +2 [ICON_RESEARCH] Science in the City. [COLOR_POSITIVE_TEXT]Military Land[ENDCOLOR] Units trained here gain the Way of the Warrior promotion, granting them +10% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_STRATEGY"> 
@@ -68374,7 +68380,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -103024,7 +103030,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD V34.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -114514,7 +114520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science, and +3 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Strategic Resources[ENDCOLOR]. Provides 4 of every [COLOR_POSITIVE_TEXT]Strategic Resource[ENDCOLOR] in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Strategic Resources[ENDCOLOR]. Provides 4 of every [COLOR_POSITIVE_TEXT]Strategic Resource[ENDCOLOR] in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_TEXT"> 
@@ -114574,7 +114580,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]All cities gain +5% [ICON_GOLD] Gold for each [ICON_INTERNATIONAL_TRADE] Trade Route your civilization has with a City-State. +1 [ICON_INTERNATIONAL_TRADE] Trade Route.
+				[COLOR_POSITIVE_TEXT]Economic Union[ENDCOLOR][NEWLINE]All cities gain +5% [ICON_GOLD] Gold for each [ICON_INTERNATIONAL_TRADE] Trade Route your civilization has with a City-State. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ECONOMIC_UNION_TEXT"> 
@@ -115230,7 +115236,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] for the first 50 turns after this policy is adopted.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% melee attack bonus to all [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] for the first 50 turns after this policy is adopted.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
@@ -143022,7 +143028,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STONEHENGE_HELP"> 
 			<Text>
-				[ICON_CULTURE] Culture and [ICON_GOLD] Gold costs of acquiring new tiles reduced by 25% in every city.
+				[ICON_CULTURE] Culture and [ICON_GOLD] Gold costs of acquiring new tiles reduced by 20% in every city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STONEHENGE_QUOTE"> 

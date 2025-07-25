@@ -224,13 +224,13 @@
 			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
 			<ResourceClassType>RESOURCECLASS_RUSH</ResourceClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
 			<ResourceClassType>RESOURCECLASS_MODERN</ResourceClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_DICTATORSHIP_PROLETARIAT</PolicyType>
@@ -38555,6 +38555,11 @@
 			<DomainType>DOMAIN_AIR</DomainType> 
 			<Experience>15</Experience> 
 		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ROYAL_LIBRARY</BuildingType> 
+			<DomainType>DOMAIN_HOVER</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
 	</Building_DomainFreeExperiencePerGreatWork> 
 
 	<Table name="Building_DomainFreeExperiences">
@@ -54809,9 +54814,9 @@
 			<CapturePlunderModifier>0</CapturePlunderModifier> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
-			<GlobalPlotCultureCostModifier>-25</GlobalPlotCultureCostModifier> 
+			<GlobalPlotCultureCostModifier>-20</GlobalPlotCultureCostModifier> 
 			<PlotBuyCostModifier>0</PlotBuyCostModifier> 
-			<GlobalPlotBuyCostModifier>-25</GlobalPlotBuyCostModifier> 
+			<GlobalPlotBuyCostModifier>-20</GlobalPlotBuyCostModifier> 
 			<GlobalPopulationChange>0</GlobalPopulationChange> 
 			<TechShare>0</TechShare> 
 			<FreeTechs>0</FreeTechs> 
@@ -81807,7 +81812,7 @@
 			<MountainScienceYield>0</MountainScienceYield> 
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<GarrisonStrengthBonus>1000</GarrisonStrengthBonus> 
+			<GarrisonStrengthBonus>500</GarrisonStrengthBonus> 
 		</Row>
 		<Row>
 			<ID>381</ID>
@@ -86208,22 +86213,18 @@
 		 <Row>
             <CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
             <BuildingClassType>BUILDINGCLASS_ARSENAL_OF_VENICE</BuildingClassType>
-            <BuildingType>BUILDING_ARSENAL_OF_VENICE</BuildingType>
         </Row>
         <Row>
             <CivilizationType>CIVILIZATION_MINOR</CivilizationType>
             <BuildingClassType>BUILDINGCLASS_ARSENAL_OF_VENICE</BuildingClassType>
-            <BuildingType>BUILDING_ARSENAL_OF_VENICE</BuildingType>
         </Row>
 		<Row>
             <CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
             <BuildingClassType>BUILDINGCLASS_TOWER_OF_BELEM</BuildingClassType>
-            <BuildingType>BUILDING_TOWER_OF_BELEM</BuildingType>
         </Row>
         <Row>
             <CivilizationType>CIVILIZATION_MINOR</CivilizationType>
             <BuildingClassType>BUILDINGCLASS_TOWER_OF_BELEM</BuildingClassType>
-            <BuildingType>BUILDING_TOWER_OF_BELEM</BuildingType>
         </Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -168839,7 +168840,7 @@
 			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 		<Row> 
-			<Atlas>LEKMOD_LEKMOD_TUNISIA_PRIVATEER_FLAG</Atlas> 
+			<Atlas>LEKMOD_TUNISIA_PRIVATEER_FLAG</Atlas> 
 			<IconSize>32</IconSize> 
 			<Filename>tunis_xebec_flag_32.dds</Filename> 
 			<IconsPerRow>1</IconsPerRow> 
@@ -230685,7 +230686,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
-			<NumTradeRouteBonus>1</NumTradeRouteBonus>
+			<NumTradeRouteBonus>2</NumTradeRouteBonus>
 		</Row>
 		<Row> 
 			<ID>71</ID> 
@@ -258164,25 +258165,25 @@
 
 	</Trait_ResourceYieldChanges>
 
-	<Table name="Route_TraitMovementChanges">
-		<Column name="RouteType" type="text"  />
-		<Column name="TraitType" type="text"  />
-		<Column name="MovementChange" type="integer"  notnull="true" />
+	<Table name="Trait_RouteMovementChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="RouteType" type="text" reference="Routes(Type)" />
+		<Column name="MovementChange" type="integer" notnull="true" />
 	</Table> 
-	<Route_TraitMovementChanges>
+	<Trait_RouteMovementChanges>
 		<Delete />
 
 		<Row> 
-			<RouteType>ROUTE_ROAD</RouteType> 
 			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
+			<RouteType>ROUTE_ROAD</RouteType> 
 			<MovementChange>-5</MovementChange> 
 		</Row>
 		<Row> 
-			<RouteType>ROUTE_RAILROAD</RouteType> 
 			<TraitType>TRAIT_HOLY_ROMAN_EMPIRE</TraitType> 
+			<RouteType>ROUTE_RAILROAD</RouteType>
 			<MovementChange>-10</MovementChange> 
 		</Row>
-	</Route_TraitMovementChanges> 
+	</Trait_RouteMovementChanges> 
 
     
 	<Table name="Traits">
@@ -258482,6 +258483,7 @@
 			<Type>TRAIT_GREAT_ANDEAN_ROAD</Type> 
 			<Description>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT</ShortDescription> 
+			<FasterInHills>true</FasterInHills>
 			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier> 
 			<NoHillsImprovementMaintenance>true</NoHillsImprovementMaintenance> 
 		</Row>
@@ -258640,6 +258642,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_SPICE_SHORT</ShortDescription>
 			<UniqueLuxuryCities>3</UniqueLuxuryCities> 
 			<UniqueLuxuryQuantity>2</UniqueLuxuryQuantity> 
+			<UniqueLuxuryRequiresNewArea>true</UniqueLuxuryRequiresNewArea>
 		</Row>
 		<Row> 
 			<ID>39</ID> 
@@ -258801,7 +258804,7 @@
 			<Description>TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT</ShortDescription>
 			<!-- Trait_ImprovementYieldChanges -->
-			<!-- Route_TraitMovementChanges -->
+			<!-- Trait_RouteMovementChanges -->
 		</Row>
 		<Row> 
 			<ID>59</ID> 
@@ -261650,7 +261653,7 @@
 		<Column name="EmbarkedUnitReceivesMovement" type="BOOLEAN"  default="false"/>
 		<Column name="LandUnitReceivesMovement" type="BOOLEAN"  default="false"/>
 		<Column name="HeavyChargeDownhill" type="INTEGER"  default="0"/>
-		<Column name="GiveDomain" type="TEXT"  default="0" reference="Domains(Type)"/>
+		<Column name="GiveDomain" type="TEXT"  default="NULL" reference="Domains(Type)"/>
 		<Column name="CombatDifferentIdeology" type="INTEGER" default="0"/>
 	</Table> 
 	<UnitPromotions>
@@ -338787,7 +338790,7 @@
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_FOREIGNLEGION_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_CZECHIA_FOREIGN_LEGION_HELP</Help> 
-			<Combat>42</Combat> 
+			<Combat>45</Combat> 
 			<RangedCombat>0</RangedCombat> 
 			<Cost>180</Cost>
 			<FaithCost>0</FaithCost> 
