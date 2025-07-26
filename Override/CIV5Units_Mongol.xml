@@ -10,6 +10,29 @@
 	
 	
 	<Language_en_US>
+		<!-- Version Number, Leave at top -->
+		 <Row Tag="TXT_KEY_LEKMOD_VERSION">
+			<Text>LEKMOD v34.3</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.3[ENDCOLOR]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.3[ENDCOLOR]  
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.3[ENDCOLOR] 
+			</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.3[ENDCOLOR]</Text>
+		</Row>
+		<!-- END VERSION -->
 
 		<Row Tag="TXT_KEY_OPSCREEN_DISPLAY_ALL_GREAT_PEOPLE"> 
 			<Text>
@@ -689,10 +712,7 @@
 		<!-- End New TXT_KEYS -->
 		
 		
-		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD v34.2</Text>
-		</Row>
-
+		
 		<Row Tag="TXT_KEY_EUPANEL_DIFFERENT_IDEOLOGY_BONUS"> 
 			<Text>
 				Bonus vs Different Ideology
@@ -6342,9 +6362,6 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 	<!-- New options -->
 	<!-- version checker -->
-		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR]</Text>
-		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Version Checker[ENDCOLOR][NEWLINE][NEWLINE]This Game Option allows for a simple way of checking if people in your game lobby are running the same version of Lekmod or not. Simply enable this option once all the desires Players are in, then whomever does not see this Game Option in the Game Option tab after turning it on, is running a different version!</Text>
 		</Row>
@@ -13785,11 +13802,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_AD_SETUP_ADD_DEFAULT_TT"> 
 			<Text>
 				Reset Options to Default
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -68378,11 +68390,6 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 				Alters the parameters used to calculate score to emphasize population, tech level, and policy count more, and emphasize city count, wonder count, religion belief count, and great work count less.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR] 
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
 			<Text>
 				Randomize
@@ -103026,11 +103033,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_MULTIPLAYER_SERVER_NAME"> 
 			<Text>
 				Server Name
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
