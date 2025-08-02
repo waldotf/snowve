@@ -5766,7 +5766,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HACIENDA_STRATEGY"> 
 			<Text>
-				Additionally provides +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to Bonus Resources, +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to Luxury Resources, and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] to Strategic Resources.
+				Additionally provides +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] to Bonus Resources, +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to Luxury Resources, and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] to Strategic Resources. +1 [ICON_PRODUCTION] Production from Lakes and Oases.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HAGIA_SOPHIA"> 
@@ -5825,7 +5825,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HARBOR_HELP"> 
 			<Text>
-				Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] when connecting to another civilization.[NEWLINE][NEWLINE]City must be built on the coast.
+				Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from sea resources.[NEWLINE][NEWLINE]City must be built on the coast.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HARBOR_PEDIA"> 
@@ -7831,7 +7831,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WINDMILL_HELP"> 
 			<Text>
-				+10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]???
+				+10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings. +1 [ICON_PRODUCTION] Production from Lakes and Oases.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WINDMILL_STRATEGY"> 
@@ -101191,7 +101191,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives a free Conquistador and allows you to train Conquistadors and grants the ability to construct an Embassy in a noncapital city. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, Receive a [ICON_GREAT_ARTIST] Great Artist. +5 [ICON_PRODUCTION] Production, +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, and +5 [ICON_CULTURE] Culture from Gover Mansions. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE]Adopting Expansion gives a free Conquistador and allows you to train Conquistadors and grants the ability to construct an Embassy in a noncapital city. Unlocks building the Louvre.[NEWLINE][NEWLINE]Upon completing the Expansion tree, Receive a [ICON_GREAT_ARTIST] Great Artist. +4 [ICON_PRODUCTION] Production, +4 [ICON_FOOD] Food, +4 [ICON_GOLD] Gold, and +4 [ICON_CULTURE] Culture from Governor's Mansions. Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -102121,7 +102121,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Shrines.+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples. Receive a free [ICON_WORKER] Worker. Cities receive increased border expansion.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food from Shrines.+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples. Receive a free [ICON_WORKER] Worker. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -102421,7 +102421,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples. Receive a 20% discount on [ICON_PEACE] Faith purchases.
+				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples. Cities receive increased border expansion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OVERSEAS_EMPIRE"> 
@@ -131135,7 +131135,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_ART_HOUSE">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to Purchase [COLOR_POSITIVE_TEXT]Art Houses[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]), [COLOR_POSITIVE_TEXT]Music Houses[ENDCOLOR] (+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PEACE] Faith, +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 Artist Specialist Slot), and [COLOR_POSITIVE_TEXT]Drama Houses[ENDCOLOR] (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]). These buildings are excluded from Sacred Sites/ Faith Sites.
+				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to Purchase [COLOR_POSITIVE_TEXT]Art Houses[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]), [COLOR_POSITIVE_TEXT]Music Houses[ENDCOLOR] (+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PEACE] Faith, +1 Artist Specialist Slot), and [COLOR_POSITIVE_TEXT]Drama Houses[ENDCOLOR] (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +4 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]). These buildings are excluded from Sacred Sites/ Faith Sites.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ART_HOUSE_SHORT">
@@ -132365,7 +132365,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 300 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
