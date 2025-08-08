@@ -258019,6 +258019,55 @@
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<!-- Hungary -->
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_VERSZ</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 		<!-- France
 		 <Row>
 			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
@@ -258974,7 +259023,7 @@
 			<Description>TXT_KEY_TRAIT_AKKAD</Description>
 			<ShortDescription>TXT_KEY_TRAIT_AKKAD_SHORT</ShortDescription>
 			<FreeBuildingOnConquest>BUILDING_UA_AKKAD</FreeBuildingOnConquest>
-			<!-- Has code in Lua\Civlizations\Lekmod_akkad.lua -->
+			<!-- Has code in Lua\Civilizations\Lekmod_akkad.lua -->
 		</Row>
 		<Row> 
 			<ID>80</ID> 

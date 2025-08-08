@@ -12,25 +12,25 @@
 	<Language_en_US>
 		<!-- Version Number, Leave at top -->
 		 <Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD v34.4</Text>
+			<Text>LEKMOD v34.5</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.4[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.4[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.4[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR]</Text>
 		</Row>
 		<!-- END VERSION -->
 
@@ -1690,7 +1690,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_DESC">			
-		<Text>Merchant Specialists yield +2 [ICON_PRODUCTION] Production and +2 [ICON_RESEARCH] Science.</Text>
+		<Text>[ICON_SPECIALIST_MERCHANT] Merchant Specialists yield +2 [ICON_PRODUCTION] Production and +2 [ICON_RESEARCH] Science.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC">			
 		<Text>Swiss Banking</Text>
@@ -1902,7 +1902,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_DESC">			
-		<Text>Cities provide freshwater to all adjacent tiles. [ICON_BUILDING_GARDEN] Gardens, [ICON_BUILDING_WATERMILL] Watermills and [ICON_BUILDING_HYDRO_PLANT] Hydro Plants do not have terrain requirements.</Text>
+		<Text>Cities provide [COLOR_GREEN]freshwater[ENDCOLOR] to all adjacent tiles. [ICON_BUILDING_GARDEN] Gardens, [ICON_BUILDING_WATERMILL] Watermills and [ICON_BUILDING_HYDRO_PLANT] Hydro Plants do not have terrain requirements.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_SHORT_DESC">			
 		<Text>Pearl of the Desert</Text>
@@ -2486,7 +2486,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	</Row>
 	<!-- UA -->
 	<Row Tag="TXT_KEY_TRAIT_INSCRIPTIONS">
-			<Text>All units receive a 10% Combat Penalty for attacking and a 10% Combat Bonus for defending.
+			<Text>All units receive a [COLOR_WARNING_TEXT]10% Combat Penalty[ENDCOLOR] for attacking and a [COLOR_GREEN]10% Combat Bonus[ENDCOLOR] for defending.
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_INSCRIPTIONS_SHORT">
@@ -2978,7 +2978,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Text>The Good Fight</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_GOOD_FIGHT">
-		<Text>All Civilian units have +2 [ICON_MOVES] Movement in your own Territory. Your first 2 Expands Receive +1 [ICON_CITIZEN] Population</Text>
+		<Text>All [COLOR_GREEN]Civilian[ENDCOLOR] units have +2 [ICON_MOVES] Movement in your own Territory. Your first 2 Expands Receive +1 [ICON_CITIZEN] Population</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CIV_PHILIPPINES_DESC">
 			<Text>Philippine Empire</Text>
@@ -3233,7 +3233,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Unique Building for Nabataea. Unlike the Caravansary that it replaces, it provides more [ICON_GOLD] Gold and +2 [ICON_FOOD] Food. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT">
-			<Text>Fresh Water Farms yield +1 [ICON_FOOD] Food at Mathematics rather than Civil Service.</Text>
+			<Text>Fresh Water Farms yield +1 [ICON_FOOD] Food at [ICON_TECH_MATHEMATICS] Mathematics rather than [ICON_TECH_CIVIL_SERVICE] Civil Service.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_FOOD_FOR_TOUGHT_SHORT">
 			<Text>Spring of Moses</Text>
@@ -3610,7 +3610,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Yallah Habibi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_YALLAH_HABIBI">
-			<Text>Upon completing a World Wonder, receive 100 [ICON_GOLD] Gold and start a We Love The King Day in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.</Text>
+			<Text>Upon completing a [COLOR_GREEN]World Wonder[ENDCOLOR], receive 100 [ICON_GOLD] Gold and start a [COLOR_GREEN]We Love The King Day[ENDCOLOR] in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trade Route.</Text>
 		</Row>
 		<!--Spy Names-->
 		<Row Tag="TXT_KEY_SPY_NAME_UAE_0">
@@ -3882,7 +3882,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Chain of the Earth</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_MC_CHAIN_OF_THE_EARTH">
-			<Text>All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport.</Text>
+			<Text>All [COLOR_GREEN]naval units[ENDCOLOR] ignore Zone of Control. [ICON_OCCUPIED] [COLOR_GREEN]Conquered Cities[ENDCOLOR] gain a Free [ICON_BUILDING_SEAPORT] Seaport.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_JFD_GOLD_FROM_DTRS">
 			<Text>+{1_Num} [ICON_GOLD] Gold from Domestic Trade Routes to conquered cities.</Text>
@@ -4506,7 +4506,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Revolución Nacional</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BELZU">
-			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
+			<Text>Expending a [ICON_GREAT_ARTIST] Great Artist improves the yield of [ICON_BUILD_MINE] Mines with +1 [ICON_PRODUCTION] Production and expending a [ICON_GREAT_WRITER] Great Writer improves them with +1 [ICON_FOOD] Food instead.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_THP_BOLIVIA_BUTTON_TITLE_LEFT">
 			<Text>You nationalized the Mines! They now yield +1 [ICON_FOOD] Food</Text>
@@ -4841,7 +4841,8 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<!-- v28 Chile -->
 	
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON">
-			<Text>Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive a free Great Admiral at the Compass technology. Sword and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%. 
+			<Text>
+				[ICON_BUILD_FISHING_BOATS] Fishing Boats and [COLOR_GREEN]Dry Docks[ENDCOLOR] instantly claim all surrounding Neutral Tiles. Receive a free [ICON_GREAT_ADMIRAL] Great Admiral at the [ICON_TECH_COMPASS] Compass technology. Sword and Gunpowder units reduce nearby enemy Naval units' and Naval Melee units reduce nearby enemy Land units’ combat strength by 25%. 
 			</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_BY_REASON_SHORT">
@@ -6066,7 +6067,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Where She Goes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WHERE_SHE_GOES">
-			<Text>Whenever you first meet a Civilization or a City-State earn a random [ICON_PEACE] Faith, [ICON_CULTURE] Culture, [ICON_GOLD] Gold or [ICON_RESEARCH] Science bonus. </Text>
+			<Text>Whenever you first meet a Civilization or a [ICON_CITY_STATE] City-State earn a random [ICON_PEACE] Faith, [ICON_CULTURE] Culture, [ICON_GOLD] Gold or [ICON_RESEARCH] Science bonus. </Text>
 		</Row>
 		
 		<!-- names and stuff -->
@@ -6591,7 +6592,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Replaces the Warrior. This unit is slightly stronger and may build farms and quarries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_GREAT_ZIMBABWE">
-			<Text>+25% [ICON_PRODUCTION] Production towards buildings and military units in the [ICON_CAPITAL] Capital</Text>
+			<Text>+25% [ICON_PRODUCTION] Production towards [COLOR_GREEN]buildings[ENDCOLOR] and [COLOR_GREEN]military units[ENDCOLOR] in the [ICON_CAPITAL] Capital</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GREAT_ZIMBABWE_SHORT">
 			<Text>Great Zimbabwe</Text>
@@ -6850,7 +6851,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Merchant Economy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_MERCHANTS">
-			<Text>+5% [ICON_FOOD] Food for every International Trade Route departing the city. +4 [ICON_GOLD] Gold from Internal Trade Routes</Text>
+			<Text>+5% [ICON_FOOD] Food for every [ICON_INTERNATIONAL_TRADE] International Trade Route departing the city. +4 [ICON_GOLD] Gold from [COLOR_GREEN]Internal[ENDCOLOR] Trade Routes</Text>
 		</Row>
 		<!--Spy Names-->
 		<Row Tag="TXT_KEY_SPY_NAME_MC_KILWA_0">
@@ -7290,7 +7291,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Westernization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
-			<Text>Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
+			<Text>[ICON_BUILDING_AMPHITHEATER] Amphitheaters, [ICON_BUILDING_OPERA_HOUSE] Opera Houses, [ICON_BUILDING_MUSEUM] Museums and [ICON_BUILDING_BROADCAST_TOWER] Broadcast Towers are built 50% faster. These [COLOR_GREEN]buildings[ENDCOLOR] and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
 			<Text>Ataturk</Text>
@@ -7338,7 +7339,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Gaelic Revival</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_GAELIC">
-			<Text>+2 [ICON_HAPPINESS_1] Happiness from National Wonders (excluding the Palace). [ICON_PRODUCTION] Production output towards buildings required for National Wonders increased by 15%</Text>
+			<Text>+2 [ICON_HAPPINESS_1] Happiness from [COLOR_GREEN]National Wonders[ENDCOLOR] (excluding the [ICON_BUILDING_PALACE] Palace). [ICON_PRODUCTION] Production output towards [COLOR_GREEN]buildings[ENDCOLOR] required for National Wonders increased by 15%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_IRISH_PUB">
 			<Text>Irish Pub</Text>
@@ -9017,7 +9018,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Rhyfelgyrch Gwyr Harlech</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>Upon the discovery of Animal Husbandry, [ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. All Units receive a 10% Combat Bonus on Hills.</Text>
+			<Text>Upon the discovery of [ICON_TECH_ANIMAL_HUSBANDRY] Animal Husbandry, [ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. All Units receive a 10% [COLOR_GREEN]Combat Bonus[ENDCOLOR] on Hills.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN">
 			<Text>Saethwyr</Text>
@@ -9120,7 +9121,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Oppidum of Bibracte</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GAULS">
-			<Text>Receive a Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of the Mining Technology.</Text>
+			<Text>Receive a Murus Gallicus in the [ICON_CAPITAL] Capital upon the discovery of [ICON_TECH_MINING] Mining.</Text>
 		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_VERCINGETORIX_FIRSTGREETING_1">
@@ -9710,7 +9711,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Nihil Sine Deo</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MC_NIHIL_SINE_DEO">
-			<Text>All units have a +10% [ICON_STRENGTH] Combat bonus against wounded units. Cities generate 25% [ICON_CULTURE] more Culture during [ICON_GOLDEN_AGE] Golden Ages. Gain a burst of [ICON_GOLDEN_AGE] Golden Age Points when capturing or liberating cities.</Text>
+			<Text>All units have a +10% [ICON_STRENGTH] [COLOR_GREEN]Combat bonus[ENDCOLOR] against [COLOR_GREEN]wounded[ENDCOLOR] units. Cities generate 25% [ICON_CULTURE] more Culture during [ICON_GOLDEN_AGE] Golden Ages. Gain a burst of [ICON_GOLDEN_AGE] Golden Age Points when capturing or liberating cities.</Text>
 		</Replace>
 		<!--City State Changes-->
 		<Replace Tag="TXT_KEY_CITYSTATE_MC_SUCEAVA">
@@ -10143,7 +10144,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 			<Replace Tag="TXT_KEY_TRAIT_ARGENTINA">
 				<Text>
-					Build Pastures and Farms twice as fast.
+					Build [ICON_BUILD_PASTURE] Pastures and [ICON_BUILD_FARM] Farms twice as fast.
 				</Text>
 			</Replace>
 			<Replace Tag="TXT_KEY_TRAIT_ARGENTINA_SHORT">
@@ -10359,7 +10360,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>The Psalmist</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PROMISED_LAND">
-			<Text>+1 [ICON_CULTURE] Culture from Pastures.</Text>
+			<Text>+1 [ICON_CULTURE] Culture from [ICON_BUILD_PASTURE] Pastures.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PROMISED_LAND_SHORT">
 			<Text>Promised Land</Text>
@@ -11182,7 +11183,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Finnish Mobility</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FINLAND">
-			<Text>All Melee and Mounted Units have a 50% increased flanking bonus. +1 [ICON_CULTURE] Culture from unimproved forest tiles.</Text>
+			<Text>All Melee and Mounted Units have a 50% increased flanking bonus. +1 [ICON_CULTURE] Culture from [COLOR_GREEN]unimproved Forest[ENDCOLOR] tiles.</Text>
 		</Replace>
 		
 		<!-- CIVILOPEDIA -->
@@ -135738,7 +135739,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD"> 
 			<Text>
-				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion and ignore terrain costs when traveling along or across rivers.
+				Receive triple [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities. Land units gain the [ICON_PROMOTION_AMPHIBIOUS] Amphibious promotion and ignore terrain costs when traveling along or across rivers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AMPHIB_WARLORD_SHORT"> 
@@ -135748,7 +135749,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANGKOR"> 
 			<Text>
-				Receive a free Baray in the capital. Barays provide +2 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food at Drama and Poetry.
+				Receive a free [COLOR_POSITIVE_TEXT]Baray[ENDCOLOR] in the [ICON_CAPITAL] Capital. [COLOR_POSITIVE_TEXT]Barays[ENDCOLOR] provide +2 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food at [ICON_TECH_DRAMA] Drama and Poetry.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANGKOR_SHORT"> 
@@ -135758,7 +135759,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE"> 
 			<Text>
-				Can spend [ICON_GOLD] Gold to annex or puppet a City-State that has been your ally for 5 turns.
+				Can spend [ICON_GOLD] Gold to [ICON_OCCUPIED] annex or [ICON_PUPPET] puppet a [ICON_CITY_STATE] City-State that has been your ally for 5 turns.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE_SHORT"> 
@@ -135768,7 +135769,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ARMENIA"> 
 			<Text>
-				Mountains (including mountain natural wonders) provide +1 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.
+				[COLOR_GREEN]Mountains[ENDCOLOR] (including mountain natural wonders) provide +1 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ARMENIA_SHORT"> 
@@ -135778,7 +135779,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR"> 
 			<Text>
-				The Great General combat bonus is increased by 15%, and their spawn rate is increased by 50%.
+				The [ICON_GREAT_GENERAL] Great General combat bonus is increased by 15%. Earn [ICON_GREAT_GENERAL] Great Generals 50% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR_SHORT"> 
@@ -135788,7 +135789,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				Instead of receiving Great Prophets, receive Krivises that cannot found a religion, but may construct Sacred Groves.
+				Instead of receiving Great Prophets, receive Krivises that cannot found a [ICON_RELIGION] [COLOR_WARNING_TEXT]Religion[ENDCOLOR], but may construct Sacred Groves.
 			</Text>
 		</Replace>
 		
@@ -135814,7 +135815,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ETHIOPIA"> 
 			<Text>
-				Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia.
+				+20 Combat Strength [ICON_STRENGTH] when fighting units from a Civilization with more Cities than [ICON_CIVILIZATION_ETHIOPIA] Ethiopia.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ETHIOPIA_SHORT"> 
@@ -135834,7 +135835,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS"> 
 			<Text>
-				Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
+				Melee units cost 50% less [ICON_GOLD] Gold maintenance. All units require 25% less experience to earn their next promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS_SHORT"> 
@@ -135854,7 +135855,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL"> 
 			<Text>
-				All cities in the empire receive a +100% [ICON_TOURISM] Tourism bonus and a +100% [ICON_GREAT_PEOPLE] Great People generation rate bonus towards Great [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians during a [ICON_GOLDEN_AGE] Golden Age. All [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] earn [ICON_GOLDEN_AGE] Golden Age points upon killing an [COLOR_POSITIVE_TEXT]Enemy unit[ENDCOLOR].
+				Gains [ICON_GOLDEN_AGE] Golden Age points for the empire from each enemy unit killed. While in a [ICON_GOLDEN_AGE] Golden Age, Cities gain +100% [ICON_TOURISM] Tourism output and earn [ICON_GREAT_ARTIST] [COLOR_GREEN]Great Artists[ENDCOLOR], [ICON_GREAT_MUSICIAN] [COLOR_GREEN]Great Musicians[ENDCOLOR], and [ICON_GREAT_WRITER] [COLOR_GREEN]Great Writers[ENDCOLOR] +100% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL_SHORT"> 
@@ -135884,7 +135885,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES"> 
 			<Text>
-				[ICON_HAPPINESS_1] Happiness, [ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith from friendly and allied City-States increased by 50%. Units gifted by City-States arrive 50% faster and start with +10 experience.
+				[ICON_HAPPINESS_1] Happiness, [ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith from friendly and allied [ICON_CITY_STATE] City-States increased by 50%. Units gifted by [ICON_CITY_STATE] City-States arrive 50% faster and start with +10 experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES_SHORT"> 
@@ -135914,7 +135915,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GERMANY"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from Workshops, Windmills, Factories and Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
+				+1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from [ICON_BUILDING_WORKSHOP] Workshops, [ICON_BUILDING_WINDMILL] Windmills, [ICON_BUILDING_FACTORY] Factories and [ICON_BUILDING_HYDRO_PLANT] Hydro Plants. Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GERMANY_SHORT"> 
@@ -135924,7 +135925,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OTTOMANS"> 
 			<Text>
-				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
+				Your Cities gain +1 [ICON_HAPPINESS_1] Happiness for each [ICON_RELIGION] World Religion in that City. Promoting Units provides [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OTTOMANS_SHORT"> 
@@ -135934,7 +135935,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION"> 
 			<Text>
-				+2 [ICON_CULTURE] Culture from cities upon discovering Drama and Poetry.
+				+2 [ICON_CULTURE] Culture from cities upon discovering [ICON_TECH_DRAMA] Drama and Poetry.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION_SHORT"> 
@@ -135984,7 +135985,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AUSTRALIA"> 
 			<Text>
-				+5 [ICON_PEACE] Faith from Natural Wonders. Receive a [ICON_PEACE] Faith bonus every time you discover a Natural Wonder.
+				+5 [ICON_PEACE] Faith from [COLOR_GREEN]Natural Wonders[ENDCOLOR]. Receive a [ICON_PEACE] Faith bonus every time you discover a [COLOR_GREEN]Natural Wonders[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_AUSTRALIA_SHORT"> 
@@ -135994,7 +135995,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EIGHT_BANNERS"> 
 			<Text>
-				All Mounted, Armored and Bomber Units receive the Volley promotion (+50% [ICON_STRENGTH] Combat strength vs fortified units and cities) and cost no maintenance.
+				All Mounted, Armored and Bomber Units receive the [ICON_PROMOTION_VOLLEY] Volley promotion (+50% [ICON_STRENGTH] Combat strength vs fortified units and cities) and cost no maintenance.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EIGHT_BANNERS_SHORT"> 
@@ -136004,7 +136005,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from the Palace. +15 [ICON_CULTURE] Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
+				+1 [ICON_CULTURE] Culture from the [ICON_BUILDING_PALACE] Palace. +15 [ICON_CULTURE] Culture upon the discovery of [ICON_TECH_ACOUSTICS] Acoustics. [ICON_BUILDING_MUSEUM][COLOR_GREEN]Museum[ENDCOLOR] and [COLOR_GREEN]World Wonder[ENDCOLOR] theming bonuses are doubled in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT"> 
@@ -136024,7 +136025,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF"> 
 			<Text>
-				Choose one more Belief than normal when you found a Religion.
+				Choose one more Belief than normal when you found a [ICON_RELIGION] Religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EXTRA_BELIEF_SHORT"> 
@@ -136049,7 +136050,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith per city with an adjacent unimproved Forest. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent unimproved Forest tiles.
+				+1 [ICON_PEACE] Faith per city with an adjacent [COLOR_GREEN]unimproved Forest[ENDCOLOR]. Bonus increases to +2 [ICON_PEACE] Faith in Cities with 3 or more adjacent [COLOR_GREEN]unimproved Forest[ENDCOLOR] tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT"> 
@@ -136059,7 +136060,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"> 
 			<Text>
-				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture from each Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll.
+				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture from each [ICON_BUILD_FISHING_BOATS] Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT"> 
@@ -136099,7 +136100,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FURTRADE"> 
 			<Text>
-				+2 [ICON_GOLD] Gold from Camps. +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Lakes.
+				+2 [ICON_GOLD] Gold from [ICON_BUILD_CAMP] Camps. +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Lakes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FURTRADE_SHORT"> 
@@ -136109,7 +136110,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA"> 
 			<Text>
-				+4 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture for each Trade Route with a different civ or City-State, increasing by +1 [ICON_GOLD] Gold  and +1 [ICON_CULTURE] Culture each Era. Other civs gain +2 [ICON_GOLD] Gold for each Trade Route sent to Morocco.
+				+4 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture for each Trade Route with a Unique civ or [ICON_CITY_STATE] City-State, increasing by +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture each Era. Other civs gain +2 [ICON_GOLD] Gold for each Trade Route sent to Morocco.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA_SHORT"> 
@@ -136129,7 +136130,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE"> 
 			<Text>
-				Founded cities start with 4 additional tiles. Units receive a 15% combat bonus when fighting within their own territory.
+				Founded cities start with 4 additional tiles. [COLOR_GREEN]Units[ENDCOLOR] receive a 15% [COLOR_GREEN]combat bonus[ENDCOLOR] when fighting within their own territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT"> 
@@ -136179,7 +136180,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLYLAND"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Luxury Resources.
+				+1 [ICON_PEACE] Faith from [COLOR_GREEN]Luxury Resources[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLYLAND_SHORT"> 
@@ -136189,7 +136190,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Farms. All units move faster trough Roads and Railroads.
+				+1 [ICON_PEACE] Faith from [ICON_BUILD_FARM] Farms. All units move faster through [ICON_BUILD_ROAD] Roads and [ICON_BUILD_RAILROAD] Railroads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT"> 
@@ -136199,7 +136200,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HORDE"> 
 			<Text>
-				Units are 50% more effective at intimidating City-States.[ICON_PUPPET] Puppeted Cities yield 50% More [ICON_GOLD] Gold, [ICON_RESEARCH] Science and [ICON_PRODUCTION] Production and 33% less [ICON_HAPPINESS_4] Unhappiness.
+				Units are 50% more effective at intimidating [ICON_CITY_STATE] City-States.[ICON_PUPPET] Puppeted Cities yield 50% More [ICON_GOLD] Gold, [ICON_RESEARCH] Science and [ICON_PRODUCTION] Production and 33% less [ICON_HAPPINESS_4] Unhappiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HORDE_SHORT"> 
@@ -136209,7 +136210,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_IGNORE_TERRAIN_IN_FOREST"> 
 			<Text>
-				Units move through Forest and Jungle in friendly territory as if they were Roads. These tiles can be used to establish [ICON_CONNECTED] City Connections upon researching The Wheel. Caravans move along Forest and Jungle as if they were Roads.
+				Units move through Forest and Jungle in friendly territory as if they were [ICON_BUILD_ROAD] Roads. These tiles can be used to establish [ICON_CONNECTED] City Connections upon researching The Wheel. Caravans move along Forest and Jungle as if they were [ICON_BUILD_ROAD] Roads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_IGNORE_TERRAIN_IN_FOREST_SHORT"> 
@@ -136229,7 +136230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS"> 
 			<Text>
-				Receive free [ICON_GREAT_SCIENTIST] Great Scientist when you discover Philosophy. Earn Great Scientists 25% faster.
+				Receive free [ICON_GREAT_SCIENTIST] Great Scientist when you discover [ICON_TECH_PHILOSOPHY] Philosophy. Earn [ICON_GREAT_SCIENTIST] Great Scientists 25% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_INGENIOUS_SHORT"> 
@@ -136249,7 +136250,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN"> 
 			<Text>
-				Receive a free Burial Tomb in all cities captured. +25% Worker Improvement Rates.
+				Receive a free [ICON_BUILDING_BURIAL_TOMB] Burial Tomb in [ICON_OCCUPIED] [COLOR_GREEN]Conquered Cities[ENDCOLOR]. +25% [ICON_UNIT_WORKER] Worker Improvement Rates.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JUSTICE_OF_SALADIN_SHORT"> 
@@ -136309,7 +136310,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MEXICO"> 
 			<Text>
-				Receive a free [ICON_WORKER] Worker upon researching Pottery. Gain +6 [ICON_INFLUENCE] Influence per turn from [ICON_CITY_STATE] City-States that you could demand tribute from but do not. At the start of the first turn, discover the location of any nearby [ICON_CITY_STATE] City-States.
+				Receive a free [ICON_WORKER] Worker upon researching [ICON_TECH_POTTERY] Pottery. Gain +6 [ICON_INFLUENCE] Influence per turn from [ICON_CITY_STATE] City-States that you could demand tribute from but do not. At the start of the first turn, discover the location of any nearby [ICON_CITY_STATE] City-States.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MEXICO_SHORT"> 
@@ -136319,7 +136320,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LONG_COUNT"> 
 			<Text>
-				After researching Theology, receive a bonus [ICON_GREAT_PEOPLE] Great Person at the end of every Maya Long Count calendar cycle (every 394 years). Each bonus person can only be chosen once.
+				After researching [ICON_TECH_THEOLOGY] Theology, receive a bonus [ICON_GREAT_PEOPLE] Great Person at the end of every Maya Long Count calendar cycle (every 394 years). Each bonus person can only be chosen once.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LONG_COUNT_SHORT"> 
@@ -136329,7 +136330,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LUXURY_RETENTION"> 
 			<Text>
-				Each unique Luxury is worth +1 [ICON_HAPPINESS_1] Happiness for the empire, and Luxury Resource tiles produce +1 [ICON_GOLD] Gold.
+				Each unique [COLOR_GREEN]Luxury[ENDCOLOR] is worth +1 [ICON_HAPPINESS_1] Happiness for the empire, and [COLOR_GREEN]Luxury Resource[ENDCOLOR] tiles produce +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LUXURY_RETENTION_SHORT"> 
@@ -136339,7 +136340,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON"> 
 			<Text>
-				Barracks and Armories provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_FOOD] Food.
+				[ICON_BUILDING_BARRACKS] Barracks and [ICON_BUILDING_ARMORY] Armories provide +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON_SHORT"> 
@@ -136399,7 +136400,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_GENETICS"> 
 			<Text>
-				Embarked units have +1 [ICON_MOVES] Movement and pay just 1 movement point to move from sea to land.
+				Embarked units have +1 [ICON_MOVES] Movement and pay just 1 [ICON_MOVES] movement point to move from sea to land.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_GENETICS_SHORT"> 
@@ -136409,7 +136410,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT"> 
 			<Text>
-				+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra [ICON_SPY] Spy. +100% [ICON_PRODUCTION] Production towards Constabularies and Police Stations and each provide +1 [ICON_HAPPINESS_1] Happiness.
+				+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra [ICON_SPY] Spy. +100% [ICON_PRODUCTION] Production towards [ICON_BUILDING_CONSTABLE] Constabularies and [ICON_BUILDING_POLICE_STATION] Police Stations and each provide +1 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT"> 
@@ -136429,7 +136430,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT"> 
 			<Text>
-				Receive +5 [ICON_RESEARCH] Science from Writer Specialists and +1 [ICON_CULTURE] Culture from [ICON_RESEARCH] Science buildings.
+				Receive +5 [ICON_RESEARCH] Science from [ICON_GREAT_WRITER] Writer Specialists and +1 [ICON_CULTURE] Culture from [ICON_RESEARCH] Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT_SHORT"> 
@@ -136449,7 +136450,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE"> 
 			<Text>
-				All coastal Cities get a free Harbor. Units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
+				Coastal Cities get a [COLOR_GREEN]free [ICON_BUILDING_HARBOR] Harbor[ENDCOLOR]. Units may cross mountains, taking 50 HP damage if they end a turn on a mountain.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT"> 
@@ -136469,7 +136470,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TIBET"> 
 			<Text>
-				Receive +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold, and +2 [ICON_PEACE] Faith upon the discovery of Drama and Poetry. Receive +1 of those yields for every Era you advance to after the Classical Era.
+				Receive +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold, and +2 [ICON_PEACE] Faith upon the discovery of [ICON_TECH_DRAMA] Drama and Poetry. Receive +1 of those yields for every Era you advance to after the Classical Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TIBET_SHORT"> 
@@ -136479,7 +136480,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PRAIRIE"> 
 			<Text>
-				+15% [ICON_STRENGTH] Combat Bonus in Plains.
+				+15% [ICON_STRENGTH] [COLOR_GREEN]Combat Bonus[ENDCOLOR] in Plains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PRAIRIE_SHORT"> 
@@ -136499,7 +136500,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RAZE_AND_HORSES"> 
 			<Text>
-				Raze Cities at double speed. Borrow City names from other in-game Civs. +1 [ICON_PRODUCTION] Production per Pasture.
+				Raze Cities at double speed. Borrow City names from other in-game Civs. +1 [ICON_PRODUCTION] Production per [ICON_BUILD_PASTURE] Pasture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RAZE_AND_HORSES_SHORT"> 
@@ -136519,7 +136520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RIVER_EXPANSION"> 
 			<Text>
-				All [COLOR_POSITIVE_TEXT]Military Land[ENDCOLOR] units have +1 sight. Cost of purchasing tiles with [ICON_GOLD] Gold is reduced by 50%.
+				All [COLOR_POSITIVE_TEXT]Military Land[ENDCOLOR] units have +1 [ICON_PROMOTION_SENTRY] sight. Cost of purchasing tiles with [ICON_GOLD] Gold is reduced by 50%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RIVER_EXPANSION_SHORT"> 
@@ -136529,7 +136530,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RUS"> 
 			<Text>
-				Upon the discovery of The Wheel, your Cities will receive +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_MAIZE] Maize and [ICON_RES_SALT] Salt. +2 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.
+				Upon the discovery of [ICON_TECH_THE_WHEEL] The Wheel, your Cities will receive +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_MAIZE] Maize and [ICON_RES_SALT] Salt. +2 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RUS_SHORT"> 
@@ -136539,7 +136540,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL"> 
 			<Text>
-				+1 [ICON_RESEARCH] Science for all specialists and +2 [ICON_RESEARCH] Science for all Great Person tile improvements. +1 [ICON_RESEARCH] Science from the Palace
+				+1 [ICON_RESEARCH] Science for all specialists and +2 [ICON_RESEARCH] Science for all Great Person tile improvements. +1 [ICON_RESEARCH] Science from the [ICON_BUILDING_PALACE] Palace
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL_SHORT"> 
@@ -136549,7 +136550,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES"> 
 			<Text>
-				Gain [ICON_GOLD] 100 Gold whenever you discover a Natural Wonder. [ICON_CULTURE] Culture, [ICON_HAPPINESS_1] Happiness, and tile yields from Natural Wonders doubled.
+				Gain [ICON_GOLD] 100 Gold whenever you discover a [COLOR_GREEN]Natural Wonder[ENDCOLOR]. [ICON_CULTURE] Culture, [ICON_HAPPINESS_1] Happiness, and tile yields from [COLOR_GREEN]Natural Wonders[ENDCOLOR] doubled.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES_SHORT"> 
@@ -136559,7 +136560,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SIEGE"> 
 			<Text>
-				Siege units receive +1 [ICON_MOVES] Movement. Receive a free [ICON_GREAT_WRITER] Great Writer upon the discovery of Philosophy.
+				Siege units receive +1 [ICON_MOVES] Movement. Receive a free [ICON_GREAT_WRITER] Great Writer upon the discovery of [ICON_TECH_PHILOSOPHY] Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SIEGE_SHORT"> 
@@ -136579,7 +136580,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SOLIDARITY"> 
 			<Text>
-				 [ICON_CULTURE] Culture cost of adopting new Policies reduced by 10%.
+				 [ICON_CULTURE] Culture cost of adopting new Social Policies reduced by 10%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SOLIDARITY_SHORT"> 
@@ -136589,7 +136590,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE"> 
 			<Text>
-				The first 3 coastal cities founded on a different landmass than the Capital each provide 2 unique Luxury Resources (and can never be razed).
+				The first 3 coastal cities founded on a different landmass than the [ICON_CAPITAL] Capital each provide 2 unique Luxury Resources (and can never be razed).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SPICE_SHORT"> 
@@ -136639,7 +136640,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI"> 
 			<Text>
-				Begin the game with a free Apedemak’s Bow.
+				Begin the game with a [COLOR_GREEN]free Apedemak&apos;s Bow[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TA_SETI_SHORT"> 
@@ -136649,7 +136650,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR"> 
 			<Text>
-				Upon discovering Chivalry, in each owned City, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food. +30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State and all mounted and armor units receive +1 [ICON_MOVES] Movement.
+				Upon discovering [ICON_TECH_CHIVALRY] Chivalry, in each owned City, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food. +30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State and all mounted and armor units receive +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT"> 
@@ -136739,7 +136740,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ULUG"> 
 			<Text>
-				+15% [ICON_RESEARCH] Science, +15% [ICON_CULTURE] Culture, +15% [ICON_GOLD] Gold and +5 [ICON_STRENGTH] Combat Strength in the original Capital. This bonus is terminated if the Capital is captured.
+				+15% [ICON_RESEARCH] Science, +15% [ICON_CULTURE] Culture, +15% [ICON_GOLD] Gold and +5 [ICON_STRENGTH] Combat Strength in the original [ICON_CAPITAL] Capital. This bonus is terminated if the [ICON_CAPITAL] Capital is captured.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ULUG_SHORT"> 
@@ -136759,7 +136760,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ"> 
 			<Text>
-				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital.
+				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of [ICON_TECH_COMPASS] Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ_SHORT"> 
@@ -136769,7 +136770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VERSZ"> 
 			<Text>
-				+1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from Walls, Castles, Arsenals and Military Bases.
+				+1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from [ICON_BUILDING_WALLS] Walls, [ICON_BUILDING_CASTLE] Castles, [ICON_BUILDING_ARSENAL] Arsenals and [ICON_BUILDING_MILITARY_BASE] Military Bases.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VERSZ_SHORT"> 
@@ -136789,7 +136790,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WAYFINDING"> 
 			<Text>
-				Can embark and move over Oceans immediately. +2 Sight, +1 [ICON_MOVES] Movement and extra defense when embarked. +10% [ICON_STRENGTH] Combat Strength bonus if within 2 tiles of a Moai.
+				Can embark and move over Oceans immediately. +2 [ICON_PROMOTION_SCOUTING_1] Sight, +1 [ICON_MOVES] Movement and extra defense when embarked. +10% [ICON_STRENGTH] Combat Strength bonus if within 2 tiles of a [ICON_BUILD_MOAI] Moai.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WAYFINDING_SHORT"> 
@@ -136799,7 +136800,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR"> 
 			<Text>
-				+10% [ICON_STRENGTH] Combat Strength while fighting outside of friendly territory. All cities have +5 [ICON_STRENGTH] Strength.
+				+10% [ICON_STRENGTH] [COLOR_GREEN]Combat Strength[ENDCOLOR] while fighting outside of friendly territory. All cities have +5 [ICON_STRENGTH] Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR_SHORT"> 
@@ -136809,7 +136810,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WONDER_BUILDER"> 
 			<Text>
-				+15% [ICON_PRODUCTION] Production towards Wonder construction.
+				+15% [ICON_PRODUCTION] Production towards [COLOR_GREEN]Wonder[ENDCOLOR] construction.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WONDER_BUILDER_SHORT"> 
