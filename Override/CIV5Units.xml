@@ -207584,7 +207584,7 @@ Fruitstrike
 			<Type>LEADER_BROWN</Type>
 			<Description>TXT_KEY_LEADER_BROWN</Description>
 			<Civilopedia>TXT_KEY_LEADER_BROWN_PEDIA</Civilopedia>
-			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BROWN</CivilopediaTag>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_BROWN</CivilopediaTag>
 			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
