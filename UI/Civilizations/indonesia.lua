@@ -36,8 +36,20 @@ function indonesiaLuxurySpawn(playerID, cityID, buildingID)
     end
 end
 
+function indonesiaLegalismLuxurySpawn(playerID, policyID)
+    local player = Players[playerID]
+    if player:GetCivilizationType() == iCiv then
+        if policyID == GameInfoTypes["POLICY_LEGALISM"] then
+            local city = player:GetCapitalCity()
+            city:SetNumRealBuilding(clovesBuilding, 1)
+        end
+    end
+end
+
+
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 if bIsActive then
     GameEvents.CityConstructed.Add(indonesiaLuxurySpawn)
+    GameEvents.PlayerAdoptPolicy.Add(indonesiaLegalismLuxurySpawn)
 end
