@@ -40277,11 +40277,11 @@ Fruitstrike
 			<Type>BUILDINGCLASS_IRON_FIST</Type>
 			<DefaultBuilding>BUILDING_IRON_FIST</DefaultBuilding>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>BUILDINGCLASS_SPECIALIZATION_CENTER</Type>
 			<DefaultBuilding>BUILDING_SPECIALIZATION_CENTER</DefaultBuilding>
 			<MaxPlayerInstances>5</MaxPlayerInstances>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>BUILDINGCLASS_MALA_TRAIT</Type>
 			<DefaultBuilding>BUILDING_MALA_TRAIT</DefaultBuilding>
@@ -47728,7 +47728,7 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -47742,7 +47742,7 @@ Fruitstrike
 			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 	</Building_LocalSpecialistExtraYield>
 
 	<Table name="Building_TerrainYieldChanges">
@@ -96672,7 +96672,7 @@ Fruitstrike
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>BUILDING_SPECIALIZATION_CENTER</Type>
 			<Description>TXT_KEY_BUILDING_SPECIALIZATION_CENTER</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_SPECIALIZATION_CENTER_DESC</Civilopedia> 
@@ -96698,7 +96698,7 @@ Fruitstrike
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>BUILDING_NZ_CENTER_OF_PROGRESS</Type>
 			<Description>TXT_KEY_BUILDING_CENTER_OF_PROGRESS_HELP</Description>
@@ -244363,6 +244363,26 @@ Fruitstrike
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_OLIGARCHY</PolicyType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SPECIALIZATION</PolicyType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SPECIALIZATION</PolicyType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Policy_SpecialistExtraYields>
 
 	<Table name="Policy_TourismOnUnitCreation">
@@ -309397,18 +309417,7 @@ Fruitstrike
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
 		</Row>
 	</Policies>
-	<Policy_SpecialistExtraYields>
-		<Row>
-			<PolicyType>POLICY_OLIGARCHY</PolicyType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-	</Policy_SpecialistExtraYields>
+
 	<Policy_ImprovementCultureChanges>
 		<Row>
 			<PolicyType>POLICY_ETHICS</PolicyType>
