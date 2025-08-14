@@ -2011,14 +2011,43 @@ end);
 
 -------------------------------------------------
 -- Define a table with all available civilizations
-local civilizations = {
-    "Afghanistan", "Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Ayyubids", "Aztecs", "Babylon", "Bavaria", "Belgium", "Blackfoot", "Boers", "Bohemia", "Bolivia", "Brazil", "Brunei", "Brunei", "Bulgaria", "Burma",
-	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
-	"Hawai'i", "Hittites", "Hungary", "Huns", "Iceland", "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy", "Japan", "Jerusalem", "Khmer", "Kongo", "Korea", "Lithuania", "Macedonia", "Madagascar", "Manchuria", "Maori", 
-	"Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
-	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus", "Ethiopia", "Greece", "Morocco", "Polynesia", "United Kingdom"
-}
+-- shouldn't have hardcoded this but firetuner doesn't work in mp and I don't want to debug without it
+local civilizations = {}
 
+--[[
+for row in GameInfo.Civilzations do
+	if row.Playable then
+		civilizations[row.ID] = row.Description
+	end
+end --]]
+
+-- this doesn't work for multiple reasons, first is that this loop is broken, second is that it references text keys instead of the result of the text keys, third is that some civs which are not selectable for mp still show up
+
+civilizations = {
+	"Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
+	, "Babylon", "Belgium", "Boers", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma", "Byzantium"
+	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Cuba"
+	, "Denmark"
+	, "Egypt", "England", "Ethiopia"
+	, "Finland", "France", "Franks"
+	, "Gauls", "Germany", "Golden Horde", "Greece"
+	, "Hittites", "Hungary", "Huns"
+	, "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy"
+	, "Japan", "Jerusalem"
+	, "Khmer", "Kilwa", "Kongo", "Korea"
+	, "Lithuania"
+	, "Macedonia", "Madagascar", "Manchuria", "Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Morocco", "Mysore"
+	, "Nabataea", "Netherlands", "New Zealand", "Normandy", "Norway", "Nubia"
+	, "Oman", "Ottomans"
+	, "Papal States", "Persia", "Philippines", "Poland", "Phoenicia", "Polynesia", "Portugal", "Prussia"
+	, "Romania", "Rome", "Russia"
+	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
+	, "The United Arab Emirates", "Tibet", "Timurids", "Tonga", "Turkey"
+	, "Ukraine"
+	, "Venice", "Vietnam"
+	, "Wales"
+	, "Zimbabwe", "Zulus"
+}
 
 
 function GetRandomCivilizations()
@@ -2037,7 +2066,7 @@ end
 
 function OutputRandomCivsToChat()
     local randomCivs = GetRandomCivilizations()
-    local message = "Random Civilizations: " .. randomCivs
+    local message = "Random Civilization: " .. randomCivs
     Network.SendChat(message, -1)  
 end
 
