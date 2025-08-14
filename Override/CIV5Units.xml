@@ -41227,12 +41227,12 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>-1</Yield>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<BuildingType>BUILDING_PETRA</BuildingType>
 			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>-1</Yield>
-		</Row> -->
+		</Row>
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
