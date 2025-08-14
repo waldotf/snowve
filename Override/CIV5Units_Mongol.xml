@@ -40388,7 +40388,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_FEATURES_OASIS_TEXT"> 
 			<Text>
-				An oasis is an especially lush and verdant area within a desert, usually because it sits atop a source of clean and plentiful water. Oases are extremely valuable resources in an otherwise barren and lifeless desert, and countless battles have been fought between desperate desert tribesmen to possess them.
+				An oasis is an especially lush and verdant area within a desert, usually because it sits atop a source of clean and plentiful water. Oases are extremely valuable resources in an otherwise barren and lifeless desert, and countless battles have been fought between desperate desert tribesmen to possess them. Units on oases heal more quickly than they otherwise would.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_FEATURES_OASIS_TITLE1"> 

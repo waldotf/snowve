@@ -138687,6 +138687,10 @@ Fruitstrike
 			<Value>25</Value>
 		</Row>
 		<Row>
+			<Name>OASIS_HEAL_RATE</Name>
+			<Value>10</Value>
+		</Row>
+		<Row>
 			<Name>ATTACK_SAME_STRENGTH_MIN_DAMAGE</Name>
 			<Value>2400</Value>
 		</Row>
