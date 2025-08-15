@@ -34894,6 +34894,63 @@ Fruitstrike
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
 		<Row>
+			<ID>98</ID>
+			<Type>BELIEF_ZACRED_SITES</Type>
+			<Description>TXT_KEY_BELIEF_ZACRED_SITES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_ZACRED_SITES_SHORT</ShortDescription>
+			<Pantheon>false</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>false</Enhancer>
+			<Reformation>true</Reformation>
+			<RequiresPeace>false</RequiresPeace>
+			<ConvertsBarbarians>false</ConvertsBarbarians>
+			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
+			<MinPopulation>0</MinPopulation>
+			<MinFollowers>0</MinFollowers>
+			<MaxDistance>0</MaxDistance>
+			<CityGrowthModifier>0</CityGrowthModifier>
+			<FaithFromKills>0</FaithFromKills>
+			<FaithFromDyingUnits>0</FaithFromDyingUnits>
+			<RiverHappiness>0</RiverHappiness>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
+			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
+			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
+			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
+			<FriendlyHealChange>0</FriendlyHealChange>
+			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
+			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<PlayerHappiness>0</PlayerHappiness>
+			<PlayerCultureModifier>0</PlayerCultureModifier>
+			<GoldPerFollowingCity>0</GoldPerFollowingCity>
+			<GoldPerXFollowers>0</GoldPerXFollowers>
+			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
+			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
+			<SpreadDistanceModifier>0</SpreadDistanceModifier>
+			<SpreadStrengthModifier>0</SpreadStrengthModifier>
+			<ProphetStrengthModifier>0</ProphetStrengthModifier>
+			<ProphetCostModifier>0</ProphetCostModifier>
+			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
+			<MissionaryCostModifier>0</MissionaryCostModifier>
+			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
+			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
+			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
+			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
+			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
+			<SpyPressure>0</SpyPressure>
+			<InquisitorPressureRetention>0</InquisitorPressureRetention>
+			<FaithBuildingTourism>0</FaithBuildingTourism>
+			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
+			<ExtraTradeRoutes>0</ExtraTradeRoutes>
+			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
+			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
+			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
+		</Row>
+		<Row>
 			<ID>99</ID>
 			<Type>BELIEF_TEARS_OF_NOOBS</Type>
 			<Description>TXT_KEY_BELIEF_TEARS_OF_NOOBS</Description>
@@ -36481,6 +36538,7 @@ Fruitstrike
 		<Delete Type="BELIEF_CITY_OF_GOD" />
 		<Delete Type="BELIEF_JESUIT_EDUCATION" />
 		<Delete Type="BELIEF_TO_GLORY_OF_GOD" />
+		<Delete Type="BELIEF_ZACRED_SITES" />
 		<Delete Type="BELIEF_WORK_ETHIQ" />
 		<Row>
 			<Type>BELIEF_COVENANT</Type>
@@ -36500,13 +36558,12 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_CITY_OF_GOD_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
 		</Row>
-		<!-- goodnight, sweet prince 
 		<Row>
 			<Type>BELIEF_ZACRED_SITES</Type>
 			<Description>TXT_KEY_BELIEF_ZACRED_SITES</Description>
 			<ShortDescription>TXT_KEY_BELIEF_ZACRED_SITES_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
-		</Row> -->
+		</Row>
 		<Row>
 			<Type>BELIEF_FAITH_SITES</Type>
 			<Description>TXT_KEY_BELIEF_FAITH_SITES</Description>
