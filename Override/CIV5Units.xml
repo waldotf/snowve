@@ -235475,11 +235475,12 @@ Fruitstrike
 			<CultureWonderMultiplier>0</CultureWonderMultiplier>
 			<CulturePerTechResearched>0</CulturePerTechResearched>
 			<CultureImprovementChange>0</CultureImprovementChange>
-			<CultureFromKills>0</CultureFromKills>
 			<CultureFromBarbarianKills>0</CultureFromBarbarianKills>
-			<GoldFromKills>0</GoldFromKills>
+			<CultureFromKills>100</CultureFromKills> 
+			<GoldFromKills>100</GoldFromKills> 
+			<ScienceFromKills>100</ScienceFromKills>
 			<EmbarkedExtraMoves>0</EmbarkedExtraMoves>
-			<AttackBonusTurns>50</AttackBonusTurns>
+			<AttackBonusTurns>200</AttackBonusTurns>
 			<GoldenAgeTurns>0</GoldenAgeTurns>
 			<GoldenAgeMeterMod>0</GoldenAgeMeterMod>
 			<GoldenAgeDurationMod>0</GoldenAgeDurationMod>
@@ -235603,13 +235604,12 @@ Fruitstrike
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>true</OneShot>
-			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
 			<PortraitIndex>10</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
 			<ExtraTourismPerGreatWork>0</ExtraTourismPerGreatWork>
 			<NumCitiesResearchCostDiscount>0</NumCitiesResearchCostDiscount>
-			<ScienceFromKills>0</ScienceFromKills>
 			<ProductionFromGarrison>0</ProductionFromGarrison>
 			<MinorMilitaryNumExtraUnitsToGift>0</MinorMilitaryNumExtraUnitsToGift>
 			<CityStateBonusModifier>0</CityStateBonusModifier>
@@ -238998,7 +238998,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost> 
 			<GridX>0</GridX> 
 			<GridY>0</GridY> 
-			<Level>1</Level> 
+			<Level>4</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
@@ -243141,7 +243141,7 @@ Fruitstrike
 			<Count>1</Count>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_IRON_FIST</PolicyType>
+			<PolicyType>POLICY_NEW_ORDER</PolicyType>
 			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 			<Count>1</Count>
 		</Row>
