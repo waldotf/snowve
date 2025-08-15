@@ -143658,12 +143658,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
 			<Text>
-				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture in a city which has a Faith building from a Follower belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
 			<Text>
-				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture in a city which has a Faith building from a Follower belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER">
