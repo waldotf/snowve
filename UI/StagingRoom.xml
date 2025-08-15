@@ -3,6 +3,15 @@
 
   <Image Anchor="C,C" Offset="0,0"  Size="1920,1200" ID="AtlasLogo" Texture="CivilzationVAtlas.dds" Hidden="1"/>
 
+  <!-- mp buttons -->
+<Button ID="CivilopediaButton" Anchor="T,C" Size="200,30" Offset="0,10">
+  <Label Anchor="C,C" String="Civilopedia" Font="TwCenMT24" />
+</Button>
+
+<Button ID="kRandomizerButton" Anchor="C,T" Size="500,20" Offset="0,25">
+  <Label Anchor="C,T" String="Random Civ List" Font="TwCenMT24" />
+</Button>
+
   <!-- Game Option Instance -->
   <Instance Name="GameOption" Size="320.24">
     <Label ID="Text" Anchor="C,T"  Offset="0,0"  String="Era Started: Ancient" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
@@ -559,5 +568,6 @@
   <LuaContext FileName="Assets/UI/FrontEnd/GameSetup/SetCivNames" ID="SetCivNames" Hidden="1" />
   <LuaContext FileName="Assets/DLC/Shared/UI/InGame/Popups/ConfirmKick" ID="ConfirmKick" Hidden="1" />
   <LuaContext FileName="Assets/UI/InGame/Menus/SaveMenu" ID="SaveMenu" Hidden="1" />
+  <LuaContext FileName="Assets/UI/Civilopedia/CivilopediaScreen" ID="Civilopedia" Hidden="1" DeferLoad="1" />
 
 </Context>
