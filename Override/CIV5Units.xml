@@ -29224,12 +29224,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
