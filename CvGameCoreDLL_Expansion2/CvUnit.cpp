@@ -5930,6 +5930,14 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 		}
 	}
 
+	// Heal from terrain modifier
+
+	int iTerrainHeal = 0;
+	if (pPlot->getFeatureType() == FEATURE_OASIS)
+	{
+		iTerrainHeal += GC.getOASIS_HEAL_RATE();
+	}
+
 	// Base healing rate mod
 	int iBaseHealMod = GET_PLAYER(getOwner()).getUnitBaseHealModifier();
 	if(iBaseHealMod != 0)
@@ -5942,7 +5950,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	}
 	CvAssertMsg(iBaseHeal >= 0, "Base healing rate not expected to be negative!");
 
-	int iTotalHeal = iBaseHeal + iExtraHeal;
+	int iTotalHeal = iBaseHeal + iExtraHeal + iTerrainHeal;
 
 	return iTotalHeal;
 }

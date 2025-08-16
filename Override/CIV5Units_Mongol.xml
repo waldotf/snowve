@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_GOLD] Gold, and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -307,13 +307,13 @@
 	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_TEXT_1">			
 		<Text>Edmund Gerald Brown Jr. (born April 7, 1938) is an American lawyer, author, and politician who served as the 34th and 39th governor of California from 1975 to 1983 and 2011 to 2019. A member of the Democratic Party, he was elected secretary of state of California in 1970; Brown later served as mayor of Oakland from 1999 to 2007 and attorney general of California from 2007 to 2011. He was both the oldest and sixth-youngest governor of California due to the 28-year gap between his second and third terms. Upon completing his fourth term in office, Brown became the fourth longest-serving governor in U.S. history, serving 16 years and 5 days in office. (Wikipedia)</Text>
 	</Row>
-	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_NAME">			
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_BROWN_NAME">			
 		<Text>Edmund Gerald Brown Jr.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_SUBTITLE">			
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_BROWN_SUBTITLE">			
 		<Text>Governor of California</Text>
 	</Row>
-	<Row Tag="TXT_KEY_LEADER_BROWN_PEDIA_LIVED">			
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_BROWN_LIVED">			
 		<Text>1938 - </Text>
 	</Row>
 
@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.9.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -40388,7 +40388,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_FEATURES_OASIS_TEXT"> 
 			<Text>
-				An oasis is an especially lush and verdant area within a desert, usually because it sits atop a source of clean and plentiful water. Oases are extremely valuable resources in an otherwise barren and lifeless desert, and countless battles have been fought between desperate desert tribesmen to possess them.
+				An oasis is an especially lush and verdant area within a desert, usually because it sits atop a source of clean and plentiful water. Oases are extremely valuable resources in an otherwise barren and lifeless desert, and countless battles have been fought between desperate desert tribesmen to possess them. Units on oases heal more quickly than they otherwise would.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_FEATURES_OASIS_TITLE1"> 
@@ -66707,7 +66707,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.9.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101382,7 +101382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.9.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113591,7 +113591,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units for the first 50 turns after this policy is adopted.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. [COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
@@ -114231,7 +114231,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]May buy up to 5 Specialization Centers. These buildings provide +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each specialist worked in the city.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from each specialist.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_TEXT"> 
@@ -114321,7 +114321,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+3 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Windmills, Workshops and Factories. 
+				[COLOR_POSITIVE_TEXT]Urbanization[ENDCOLOR][NEWLINE]+2 [ICON_RESEARCH] Science and +2 [ICON_PRODUCTION] Production from Workshops and Factories. +3 of each from Windmills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_URBANIZATION_TEXT"> 
@@ -143658,12 +143658,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
 			<Text>
-				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture in a city which has a Faith building from a Follower belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
 			<Text>
-				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from buildings enabled by Follower religious beliefs.
+				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture in a city which has a Faith building from a Follower belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER">
