@@ -171566,6 +171566,13 @@ Fruitstrike
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>ATLAS_HEAVY_ARTILLERY</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>heavy_arty.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="Improvement_AdjacentCityYields">
@@ -308133,7 +308140,7 @@ Fruitstrike
 			<UnitFlagIconOffset>0</UnitFlagIconOffset>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
-			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagAtlas>ATLAS_HEAVY_ARTILLERY</UnitFlagAtlas>
 		</Row>
 		<Row>
 			<Type>UNIT_METAL_GEAR</Type>
