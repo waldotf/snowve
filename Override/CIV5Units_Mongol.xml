@@ -137814,7 +137814,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
 			<Text>
-				Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, but is less costly to produce and enjoys 25% bonus vs. Armor units. Have fun building AT guns!
+				Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, but enjoys 25% bonus vs. Armor units. Have fun building AT guns!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VANDAL_AXEMAN"> 

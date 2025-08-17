@@ -303037,7 +303037,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ULAN</Help>
 			<Combat>70</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>525</Cost>
+			<Cost>610</Cost>
 			<FaithCost>180</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
