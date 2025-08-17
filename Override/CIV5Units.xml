@@ -171559,6 +171559,13 @@ Fruitstrike
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>ATLAS_RECON</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>shovel.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="Improvement_AdjacentCityYields">
@@ -178103,7 +178110,7 @@ Fruitstrike
 			<Type>IMPROVEMENT_OUTPOST</Type>
 			<Description>TXT_KEY_IMPROVEMENT_OUTPOST</Description>
 			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_OUTPOST_TEXT</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_CITADEL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
 			<SpecificCivRequired>false</SpecificCivRequired>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
@@ -178148,9 +178155,9 @@ Fruitstrike
 			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
 			<GoldMaintenance>0</GoldMaintenance>
 			<CultureBomb>true</CultureBomb>
-			<CultureBombRadius>1</CultureBombRadius>
+			<CultureBombRadius>0</CultureBombRadius>
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
-			<PortraitIndex>35</PortraitIndex>
+			<PortraitIndex>24</PortraitIndex>
 			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
@@ -309017,6 +309024,7 @@ Fruitstrike
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>400</Cost>
+			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -309083,17 +309091,17 @@ Fruitstrike
 			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
 			<NoMaintenance>false</NoMaintenance>
 			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo>
+			<UnitArtInfo>ART_DEF_UNIT_MILITARY_ENGINEER</UnitArtInfo>
 			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
 			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
 			<LeaderExperience>0</LeaderExperience>
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
 			<MoveRate>BIPED</MoveRate>
-			<UnitFlagIconOffset>1</UnitFlagIconOffset>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
-			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagAtlas>ATLAS_RECON</UnitFlagAtlas>
 		</Row>
 	</Units>
 
