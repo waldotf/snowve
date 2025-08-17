@@ -17189,7 +17189,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY"> 
 			<Text>
-				The Nuclear Plant significantly increases a city's productivity. A Nuclear Plant requires one [ICON_RES_URANIUM] Uranium resource to be constructed. The city must possess a Factory before it can be constructed.
+				The Nuclear Plant significantly increases a city's productivity, including +1 [ICON_PRODUCTION] Production to Specialists. A Nuclear Plant requires one [ICON_RES_URANIUM] Uranium resource to be constructed. The city must possess a Factory before it can be constructed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY"> 
@@ -17736,7 +17736,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_HELP"> 
 			<Text>
-				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles in this City.[NEWLINE][NEWLINE]City must have a Factory.
+				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles and to Specialists in this City.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY"> 
@@ -112285,7 +112285,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nukes. Air and Helicopter Units recieve +15 Experience.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters; +50% toward Nukes. Air and Helicopter Units recieve +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 

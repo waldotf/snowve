@@ -47795,6 +47795,16 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row> -->
+		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SOLAR_PLANT</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_LocalSpecialistExtraYield>
 
 	<Table name="Building_TerrainYieldChanges">
@@ -230367,7 +230377,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>3</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -230678,7 +230688,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>76</ID>
 			<Type>POLICY_SPECIALIZATION</Type>
 			<Description>TXT_KEY_POLICY_SPECIALIZATION</Description>
@@ -230838,7 +230848,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>77</ID>
 			<Type>POLICY_NATION_WEALTH</Type>
@@ -244508,7 +244518,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<ProductionModifier>25</ProductionModifier>
+			<ProductionModifier>50</ProductionModifier>
 		</Row>
 	</Policy_UnitCombatProductionModifiers>
 
