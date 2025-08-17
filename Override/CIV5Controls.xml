@@ -3604,6 +3604,35 @@
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>
+		<Row>
+			<Type>BUILD_OUTPOST</Type>
+			<Description>TXT_KEY_BUILD_OUTPOST</Description>
+			<Help>TXT_KEY_BUILD_OUTPOST_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_FORT_REC</Recommendation>
+			<HotKey>KB_C</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>96</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>true</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>true</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<ImprovementType>IMPROVEMENT_OUTPOST</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<IconIndex>51</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
+			<ShowInPedia>false</ShowInPedia>
+			<ShowInTechTree>false</ShowInTechTree>
+		</Row>
 	</Builds>
 	<Table name="Commands">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
