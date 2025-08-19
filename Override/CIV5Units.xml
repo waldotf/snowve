@@ -272318,7 +272318,6 @@ Fruitstrike
 			<DomainType>DOMAIN_SEA</DomainType>
 			<Modifier>33</Modifier>
 		</Row>
-		<!-- Ashwin: splitting bomber promos
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
@@ -272333,7 +272332,7 @@ Fruitstrike
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
 			<Modifier>34</Modifier>
-		</Row> -->
+		</Row>
 		<Row>
 			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
@@ -272989,6 +272988,7 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>50</Modifier>
 		</Row>
+		<!-- bomber promos unsplit 
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
@@ -273138,7 +273138,7 @@ Fruitstrike
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>34</Modifier>
-		</Row>
+		</Row> -->
 		<Row>
 			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
 			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
