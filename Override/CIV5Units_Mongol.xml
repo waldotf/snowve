@@ -12,25 +12,25 @@
 	<Language_en_US>
 		<!-- Version Number, Leave at top -->
 		 <Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD v34.5</Text>
+			<Text>LEKMOD v34.7</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.7[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.7[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.7[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.5[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.7[ENDCOLOR]</Text>
 		</Row>
 		<!-- END VERSION -->
 
@@ -2514,7 +2514,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Pillar of Ashoka</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_ASHOKA_HELP">
-			<Text>Unique building for the Mauryans. Unlike the Monument that it replaces, this building costs no [ICON_GOLD] Gold maintenance and costs twice as little [ICON_PRODUCTION] Production to build, but is only available from the discovery of the Pottery Technology</Text>
+			<Text>Unique building for the Mauryans. Unlike the [ICON_BUILDING_MONUMENT] Monument that it replaces, this building costs no [ICON_GOLD] Gold maintenance and costs half as much [ICON_PRODUCTION] Production to build, but is only available from the discovery of the [ICON_TECH_POTTERY] Pottery Technology</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_ASHOKA_PEDIA">
 			<Text>During and after his many conquests, the Mauryan king Ashoka ordered the construction of numerous stone pillars across India. Those columns were between 12 to 15 metres high (40 to 50 feet) and were adorned with animal capitals, mostly with images of stylised lions. Also, the pillars were carved with inscriptions bearing the Edicts of Ashoka. The Edicts were the king's view of Dhamma, a set of social and religious rules, guidelines and policies. 3rd century BC brought the emergence of Buddhism, common use of iron and migration of rural populace into cities – those and more events thoroughly transformed Indian society. Ashoka's edicts, based on Buddhist thought, were aimed at providing solutions to growing internal problems, as well as at documenting the spread of Buddhism – both in India and beyond. </Text>
@@ -17612,7 +17612,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DUCAL_STABLE_HELP"> 
 			<Text>
-				Unique Polish Stable replacement. +15% [ICON_PRODUCTION] Production and  +15 XP for Mounted Units.[NEWLINE][NEWLINE]Each Pasture worked by this City produces +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.[NEWLINE]Additionally provides +1 [ICON_FOOD] Food  and +1 [ICON_GOLD] Gold to [ICON_RES_MAIZE] Maize
+				Unique Polish Stable replacement. +15% [ICON_PRODUCTION] Production and [COLOR_XP_BLUE]+15 XP[ENDCOLOR] for Mounted Units.[NEWLINE][NEWLINE]Each Pasture worked by this City produces +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.[NEWLINE]Additionally provides +1 [ICON_FOOD] Food  and +1 [ICON_GOLD] Gold to [ICON_RES_MAIZE] Maize
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DUCAL_STABLE_STRATEGY"> 
@@ -24072,9 +24072,14 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_CONNECTED"> 
 			<Text>
-				City has a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital!
+				City has a [ICON_CONNECTED] Road Connection with the [ICON_CAPITAL] Capital!
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_CITY_RAIL_CONNECTED"> 
+			<Text>
+				City has a [ICON_RAIL_CONNECTED] Railroad Connection with the [ICON_CAPITAL] Capital!
+			</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_CITY_CONSTRUCTION_ADVISOR_RECOMMENDATION_ECONOMIC"> 
 			<Text>
 				Your Economic Advisor recommends building this here.
@@ -114523,7 +114528,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Strategic Resources[ENDCOLOR]. Provides 4 of every [COLOR_POSITIVE_TEXT]Strategic Resource[ENDCOLOR] in the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science, and +1 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Strategic Resources[ENDCOLOR]. Provides 4 [ICON_RES_HORSE] Horses, 4 [ICON_RES_IRON] Iron, 4 [ICON_RES_COAL] Coal, 4 [ICON_RES_ALUMINUM] Aluminum, 4 [ICON_RES_OIL] Oil, and 2 [ICON_RES_URANIUM] Uranium  in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_TEXT"> 
@@ -115664,7 +115669,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SKYSCRAPERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Skyscrapers[ENDCOLOR][NEWLINE][ICON_GOLD] Gold cost of purchasing [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] reduced by 50%.
+				[COLOR_POSITIVE_TEXT]Skyscrapers[ENDCOLOR][NEWLINE][ICON_GOLD] Gold cost of purchasing [COLOR_POSITIVE_TEXT]Buildings[ENDCOLOR] reduced by 33%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SKYSCRAPERS_TEXT"> 
@@ -115924,7 +115929,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from [ICON_BUILDING_BARRACKS] Barracks, +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture from [ICON_BUILDING_ARMORY] Armories, and +3 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture from [ICON_BUILDING_MILITARY_ACADEMY] Military Academies.
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production bonus towards [ICON_BUILDING_ARMORY] Armories and [ICON_BUILDING_MILITARY_ACADEMY] Military Academies and each provides +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE"> 
