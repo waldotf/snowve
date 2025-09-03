@@ -120950,11 +120950,6 @@ Fruitstrike
 			<UnitType>UNIT_QIANLONG</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_MALAGASY</CivilizationType>
-			<UnitClassType>UNITCLASS_INQUISITOR</UnitClassType>
-			<UnitType>UNIT_MPIAMBINA</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_BURMA</CivilizationType>
 			<UnitClassType>UNITCLASS_CANNON</UnitClassType>
 			<UnitType>UNIT_AKYAT</UnitType>
