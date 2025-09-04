@@ -28955,34 +28955,16 @@ Fruitstrike
 	<Belief_FaithBuildingYieldChanges>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
@@ -37029,6 +37011,30 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildType>BUILD_CITADEL</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OUTPOST</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OUTPOST</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OUTPOST</BuildType>
 			<FeatureType>FEATURE_MARSH</FeatureType>
 			<PrereqTech>TECH_MASONRY</PrereqTech>
 			<Production>20</Production>
@@ -47795,6 +47801,16 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row> -->
+		<Row>
+			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SOLAR_PLANT</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_LocalSpecialistExtraYield>
 
 	<Table name="Building_TerrainYieldChanges">
@@ -120916,11 +120932,6 @@ Fruitstrike
 			<UnitType>UNIT_QIANLONG</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_MALAGASY</CivilizationType>
-			<UnitClassType>UNITCLASS_INQUISITOR</UnitClassType>
-			<UnitType>UNIT_MPIAMBINA</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_BURMA</CivilizationType>
 			<UnitClassType>UNITCLASS_CANNON</UnitClassType>
 			<UnitType>UNIT_AKYAT</UnitType>
@@ -171525,6 +171536,20 @@ Fruitstrike
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>ATLAS_RECON</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>shovel.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLAS_HEAVY_ARTILLERY</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>heavy_arty.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="Improvement_AdjacentCityYields">
@@ -174763,6 +174788,26 @@ Fruitstrike
 			<TerrainType>TERRAIN_SNOW</TerrainType>
 		</Row>
 		<Row>
+			<ImprovementType>IMPROVEMENT_OUTPOST</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OUTPOST</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OUTPOST</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OUTPOST</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OUTPOST</ImprovementType>
+			<TerrainType>TERRAIN_SNOW</TerrainType>
+		</Row>
+		<Row>
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 			<TerrainType>TERRAIN_HILL</TerrainType>
 		</Row>
@@ -175342,6 +175387,7 @@ Fruitstrike
 		<Column name="ResourceExtractionMod" type="integer" default="0" />
 		<Column name="LuxuryCopiesSiphonedFromMinor" type="integer" default="0" />
 		<Column name="GoldMaintenance" type="integer" default="0" />
+		<Column name="CultureBomb" type="boolean" default="0" />
 		<Column name="CultureBombRadius" type="integer" default="0" />
 		<Column name="CultureBombRadiusNeutral" type="integer" default="0" />
 		<Column name="RequiresXAdjacentLand" type="integer" default="-1" />
@@ -176426,6 +176472,7 @@ Fruitstrike
 			<ResourceExtractionMod>0</ResourceExtractionMod>
 			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
 			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBomb>true</CultureBomb>
 			<CultureBombRadius>1</CultureBombRadius>
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
 			<PortraitIndex>35</PortraitIndex>
@@ -177989,6 +178036,113 @@ Fruitstrike
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>BRUNE_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>IMPROVEMENT_FARMERS_MARKET</Type>
+			<Description>TXT_KEY_IMPROVEMENT_FARMERS_MARKET</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MANUFACTORY_TEXT</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
+			<SpecificCivRequired>false</SpecificCivRequired>
+			<HillsMakesValid>false</HillsMakesValid>
+			<FreshWaterMakesValid>false</FreshWaterMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<NoFreshWater>false</NoFreshWater>
+			<RequiresFlatlands>false</RequiresFlatlands>
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
+			<RequiresFeature>false</RequiresFeature>
+			<RequiresImprovement>false</RequiresImprovement>
+			<RemovesResource>false</RemovesResource>
+			<PromptWhenComplete>false</PromptWhenComplete>
+			<Coastal>false</Coastal>
+			<Water>false</Water>
+			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
+			<DisplacePillager>false</DisplacePillager>
+			<BuildableOnResources>true</BuildableOnResources>
+			<BarbarianCamp>false</BarbarianCamp>
+			<Goody>false</Goody>
+			<Permanent>false</Permanent>
+			<OutsideBorders>false</OutsideBorders>
+			<InAdjacentFriendly>false</InAdjacentFriendly>
+			<IgnoreOwnership>false</IgnoreOwnership>
+			<OnlyCityStateTerritory>false</OnlyCityStateTerritory>
+			<GraphicalOnly>false</GraphicalOnly>
+			<CreatedByGreatPerson>true</CreatedByGreatPerson>
+			<NoTwoAdjacent>false</NoTwoAdjacent>
+			<AdjacentLuxury>false</AdjacentLuxury>
+			<AllowsWalkWater>false</AllowsWalkWater>
+			<CultureAdjacentSameType>0</CultureAdjacentSameType>
+			<TilesPerGoody>0</TilesPerGoody>
+			<GoodyRange>0</GoodyRange>
+			<FeatureGrowth>0</FeatureGrowth>
+			<UpgradeTime>0</UpgradeTime>
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
+			<HillsUpgradeMod>0</HillsUpgradeMod>
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
+			<DefenseModifier>0</DefenseModifier>
+			<NearbyEnemyDamage>0</NearbyEnemyDamage>
+			<PillageGold>20</PillageGold>
+			<ResourceExtractionMod>0</ResourceExtractionMod>
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
+			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBombRadius>0</CultureBombRadius>
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
+			<PortraitIndex>37</PortraitIndex>
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>IMPROVEMENT_OUTPOST</Type>
+			<Description>TXT_KEY_IMPROVEMENT_OUTPOST</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_OUTPOST_TEXT</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<SpecificCivRequired>false</SpecificCivRequired>
+			<HillsMakesValid>false</HillsMakesValid>
+			<FreshWaterMakesValid>false</FreshWaterMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<NoFreshWater>false</NoFreshWater>
+			<RequiresFlatlands>false</RequiresFlatlands>
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
+			<RequiresFeature>false</RequiresFeature>
+			<RequiresImprovement>false</RequiresImprovement>
+			<RemovesResource>false</RemovesResource>
+			<PromptWhenComplete>false</PromptWhenComplete>
+			<Coastal>false</Coastal>
+			<Water>false</Water>
+			<DestroyedWhenPillaged>true</DestroyedWhenPillaged>
+			<DisplacePillager>false</DisplacePillager>
+			<BuildableOnResources>true</BuildableOnResources>
+			<BarbarianCamp>false</BarbarianCamp>
+			<Goody>false</Goody>
+			<Permanent>false</Permanent>
+			<OutsideBorders>false</OutsideBorders>
+			<InAdjacentFriendly>true</InAdjacentFriendly>
+			<IgnoreOwnership>false</IgnoreOwnership>
+			<OnlyCityStateTerritory>false</OnlyCityStateTerritory>
+			<GraphicalOnly>false</GraphicalOnly>
+			<CreatedByGreatPerson>false</CreatedByGreatPerson>
+			<NoTwoAdjacent>false</NoTwoAdjacent>
+			<AdjacentLuxury>false</AdjacentLuxury>
+			<AllowsWalkWater>false</AllowsWalkWater>
+			<CultureAdjacentSameType>0</CultureAdjacentSameType>
+			<TilesPerGoody>0</TilesPerGoody>
+			<GoodyRange>0</GoodyRange>
+			<FeatureGrowth>0</FeatureGrowth>
+			<UpgradeTime>0</UpgradeTime>
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
+			<HillsUpgradeMod>0</HillsUpgradeMod>
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
+			<DefenseModifier>50</DefenseModifier>
+			<NearbyEnemyDamage>0</NearbyEnemyDamage>
+			<PillageGold>0</PillageGold>
+			<ResourceExtractionMod>0</ResourceExtractionMod>
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
+			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBomb>true</CultureBomb>
+			<CultureBombRadius>0</CultureBombRadius>
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
 
@@ -230367,7 +230521,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>3</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -230678,7 +230832,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>76</ID>
 			<Type>POLICY_SPECIALIZATION</Type>
 			<Description>TXT_KEY_POLICY_SPECIALIZATION</Description>
@@ -230838,7 +230992,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>77</ID>
 			<Type>POLICY_NATION_WEALTH</Type>
@@ -240188,27 +240342,27 @@ Fruitstrike
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
@@ -241265,31 +241419,31 @@ Fruitstrike
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
@@ -244508,7 +244662,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<ProductionModifier>25</ProductionModifier>
+			<ProductionModifier>50</ProductionModifier>
 		</Row>
 	</Policy_UnitCombatProductionModifiers>
 
@@ -270905,6 +271059,15 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_ICBM_NUKE</DefaultUnit>
 		</Row>
+		<Row>
+			<Type>UNITCLASS_RECON_CORPS</Type>
+			<Description>TXT_KEY_UNIT_RECON_CORPS</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_RECON_CORPS</DefaultUnit>
+		</Row>
 	</UnitClasses>
 
 	<Table name="UnitCombatInfos">
@@ -272132,7 +272295,6 @@ Fruitstrike
 			<DomainType>DOMAIN_SEA</DomainType>
 			<Modifier>33</Modifier>
 		</Row>
-		<!-- Ashwin: splitting bomber promos
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
@@ -272147,7 +272309,7 @@ Fruitstrike
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
 			<Modifier>34</Modifier>
-		</Row> -->
+		</Row>
 		<Row>
 			<PromotionType>PROMOTION_ARMOR_VS_LAND</PromotionType>
 			<DomainType>DOMAIN_LAND</DomainType>
@@ -272803,6 +272965,7 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>50</Modifier>
 		</Row>
+		<!-- bomber promos unsplit 
 		<Row>
 			<PromotionType>PROMOTION_BOMBARDMENT_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
@@ -272952,7 +273115,7 @@ Fruitstrike
 			<PromotionType>PROMOTION_BOMBARDMENT_3</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 			<Modifier>34</Modifier>
-		</Row>
+		</Row> -->
 		<Row>
 			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
 			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
@@ -277804,6 +277967,18 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_MC_MAORI_PA</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_HONOR_GENERAL</UnitType>
+			<BuildType>BUILD_CITADEL</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PATRON</UnitType>
+			<BuildType>BUILD_FARMERS_MARKET</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RECON_CORPS</UnitType>
+			<BuildType>BUILD_OUTPOST</BuildType>
 		</Row>
 	</Unit_Builds>
 
@@ -302839,7 +303014,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ULAN</Help>
 			<Combat>70</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>525</Cost>
+			<Cost>610</Cost>
 			<FaithCost>180</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -307942,7 +308117,7 @@ Fruitstrike
 			<UnitFlagIconOffset>0</UnitFlagIconOffset>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>SEJONG_UNIT_ATLAS</IconAtlas>
-			<UnitFlagAtlas>SEJONG_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagAtlas>ATLAS_HEAVY_ARTILLERY</UnitFlagAtlas>
 		</Row>
 		<Row>
 			<Type>UNIT_METAL_GEAR</Type>
@@ -308823,6 +308998,94 @@ Fruitstrike
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_RECON_CORPS</Type>
+			<Description>TXT_KEY_UNIT_RECON_CORPS</Description>
+			<Civilopedia>TXT_KEY_CIV5_RECON_CORPS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_RECON_CORPS_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_RECON_CORPS</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>400</Cost>
+			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_RECON_CORPS</Class>
+			<Capture>UNITCLASS_RECON_CORPS</Capture>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>100</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_MILITARY_ENGINEER</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>ATLAS_RECON</UnitFlagAtlas>
 		</Row>
 	</Units>
 
@@ -313374,71 +313637,8 @@ Fruitstrike
 		</Row>
 	</UnitClasses>
 	<Unit_Builds>
-		<Row>
-			<UnitType>UNIT_HONOR_GENERAL</UnitType>
-			<BuildType>BUILD_CITADEL</BuildType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_PATRON</UnitType>
-			<BuildType>BUILD_FARMERS_MARKET</BuildType>
-		</Row>
-	</Unit_Builds>
 
-	<Improvements>
-		<Row>
-			<Type>IMPROVEMENT_FARMERS_MARKET</Type>
-			<Description>TXT_KEY_IMPROVEMENT_FARMERS_MARKET</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MANUFACTORY_TEXT</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
-			<SpecificCivRequired>false</SpecificCivRequired>
-			<HillsMakesValid>false</HillsMakesValid>
-			<FreshWaterMakesValid>false</FreshWaterMakesValid>
-			<RiverSideMakesValid>false</RiverSideMakesValid>
-			<NoFreshWater>false</NoFreshWater>
-			<RequiresFlatlands>false</RequiresFlatlands>
-			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
-			<RequiresFeature>false</RequiresFeature>
-			<RequiresImprovement>false</RequiresImprovement>
-			<RemovesResource>false</RemovesResource>
-			<PromptWhenComplete>false</PromptWhenComplete>
-			<Coastal>false</Coastal>
-			<Water>false</Water>
-			<DestroyedWhenPillaged>false</DestroyedWhenPillaged>
-			<DisplacePillager>false</DisplacePillager>
-			<BuildableOnResources>true</BuildableOnResources>
-			<BarbarianCamp>false</BarbarianCamp>
-			<Goody>false</Goody>
-			<Permanent>false</Permanent>
-			<OutsideBorders>false</OutsideBorders>
-			<InAdjacentFriendly>false</InAdjacentFriendly>
-			<IgnoreOwnership>false</IgnoreOwnership>
-			<OnlyCityStateTerritory>false</OnlyCityStateTerritory>
-			<GraphicalOnly>false</GraphicalOnly>
-			<CreatedByGreatPerson>true</CreatedByGreatPerson>
-			<NoTwoAdjacent>false</NoTwoAdjacent>
-			<AdjacentLuxury>false</AdjacentLuxury>
-			<AllowsWalkWater>false</AllowsWalkWater>
-			<CultureAdjacentSameType>0</CultureAdjacentSameType>
-			<TilesPerGoody>0</TilesPerGoody>
-			<GoodyRange>0</GoodyRange>
-			<FeatureGrowth>0</FeatureGrowth>
-			<UpgradeTime>0</UpgradeTime>
-			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
-			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
-			<HillsUpgradeMod>0</HillsUpgradeMod>
-			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
-			<DefenseModifier>0</DefenseModifier>
-			<NearbyEnemyDamage>0</NearbyEnemyDamage>
-			<PillageGold>20</PillageGold>
-			<ResourceExtractionMod>0</ResourceExtractionMod>
-			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
-			<GoldMaintenance>0</GoldMaintenance>
-			<CultureBombRadius>0</CultureBombRadius>
-			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>
-			<PortraitIndex>37</PortraitIndex>
-			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
-		</Row>
-	</Improvements>
+	</Unit_Builds>
 	<Improvement_Yields>
 		<Row>
 			<ImprovementType>IMPROVEMENT_FARMERS_MARKET</ImprovementType>

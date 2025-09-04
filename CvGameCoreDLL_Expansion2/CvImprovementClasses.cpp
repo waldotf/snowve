@@ -65,6 +65,7 @@ int CvImprovementResourceInfo::getYieldChange(int i) const
 //======================================================================================================
 CvImprovementEntry::CvImprovementEntry(void):
 	m_iGoldMaintenance(0),
+	m_bIsCultureBomb(false),
 	m_iCultureBombRadius(0),
 	m_iCultureBombRadiusNeutral(0),
 	m_iRequiresXAdjacentLand(-1),
@@ -209,6 +210,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	SetArtDefineTag(szArtDefineTag);
 
 	m_iGoldMaintenance = kResults.GetInt("GoldMaintenance");
+	m_bIsCultureBomb = kResults.GetBool("CultureBomb");
 	m_iCultureBombRadius = kResults.GetInt("CultureBombRadius");
 	m_iCultureBombRadiusNeutral = kResults.GetInt("CultureBombRadiusNeutral");
 	m_iRequiresXAdjacentLand = kResults.GetInt("RequiresXAdjacentLand");
@@ -537,6 +539,12 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 int CvImprovementEntry::GetGoldMaintenance() const
 {
 	return m_iGoldMaintenance;
+}
+
+/// Convert any tiles?
+bool CvImprovementEntry::IsCultureBomb() const
+{
+	return m_bIsCultureBomb;
 }
 
 /// Convert nearby tiles?

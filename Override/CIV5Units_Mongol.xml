@@ -17189,7 +17189,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY"> 
 			<Text>
-				The Nuclear Plant significantly increases a city's productivity. A Nuclear Plant requires one [ICON_RES_URANIUM] Uranium resource to be constructed. The city must possess a Factory before it can be constructed.
+				The Nuclear Plant significantly increases a city's productivity, including +1 [ICON_PRODUCTION] Production to Specialists. A Nuclear Plant requires one [ICON_RES_URANIUM] Uranium resource to be constructed. The city must possess a Factory before it can be constructed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY"> 
@@ -17736,7 +17736,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_HELP"> 
 			<Text>
-				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles in this City.[NEWLINE][NEWLINE]City must have a Factory.
+				City must be built on or next to Desert and must not contain a Nuclear Plant. Provides +1 [ICON_PRODUCTION] Production to Desert tiles and to Specialists in this City.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SOLAR_PLANT_STRATEGY"> 
@@ -18597,7 +18597,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_CITADEL_HELP"> 
 			<Text>
-				+100% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Any enemy unit which ends its turn next to the Citadel takes 30 damage (damage does not stack with other Citadels). Constructing the Citadel will expand your Culture borders to surround the Citadel, and will consume this unit. If the new Culture border claims hexes already owned by another civilization, you will incur a diplomatic penalty as a result.
+				+50% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Any enemy unit which ends its turn next to the Citadel takes 30 damage (damage does not stack with other Citadels). Constructing the Citadel will expand your Culture borders to surround the Citadel, and will consume this unit. If the new Culture border claims hexes already owned by another civilization, you will incur a diplomatic penalty as a result.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_OUTPOST"> 
+			<Text>
+				Construct an Outpost
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_OUTPOST_HELP"> 
+			<Text>
+				+50% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Constructing the Outpost will expand your Culture borders by the Outpost. If the new Culture border claims hexes already owned by another civilization, you will incur a diplomatic penalty as a result.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_CONNECTS_RESOURCE"> 
@@ -74037,6 +74047,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Citadel
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_OUTPOST"> 
+			<Text>
+				Outpost
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_CITY_RUINS"> 
 			<Text>
 				City Ruins
@@ -112285,7 +112300,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nukes. Air and Helicopter Units recieve +15 Experience.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters; +50% toward Nukes. Air and Helicopter Units recieve +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -112995,7 +113010,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears. +1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Kasbah, and Great Person tile improvement.
+				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Kasbah, and Great Person tile improvement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_TEXT"> 
@@ -137799,7 +137814,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ULAN"> 
 			<Text>
-				Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, but is less costly to produce and enjoys 25% bonus vs. Armor units. Have fun building AT guns!
+				Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, but enjoys 25% bonus vs. Armor units. Have fun building AT guns!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VANDAL_AXEMAN"> 
@@ -142776,7 +142791,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_CULTURE] Culture for each city with one faith building and +3 of each of those yields for each city with two or more. </Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, and +3 [ICON_CULTURE] Culture in cities with two or more faith purchased buildings.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -143563,7 +143578,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Monuments, Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science. Great Works provide +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
+				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Great Works provide +3 [ICON_FOOD] Food and +3 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH">
@@ -143588,7 +143603,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears. +1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.
+				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.[NEWLINE][NEWLINE]Monuments, Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
@@ -143735,6 +143750,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
 			<Text>
 				A dirty bomb or radiological dispersal device is a radiological weapon that combines radioactive material with conventional explosives. The purpose of the weapon is to contaminate the area around the dispersal agent/conventional explosion with radioactive material, serving primarily as an area denial device against civilians.[NEWLINE]Taken from Wikipedia, 2024
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_RECON_CORPS">
+			<Text>
+				Recon Corps
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_RECON_CORPS_STRATEGY">
+			<Text>
+				The Recon Corps builds Outposts to extend your borders.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_RECON_CORPS">
+			<Text>
+				Lategame Civilian unit used to extend borders.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_RECON_CORPS_TEXT">
+			<Text>
+				This unit was specifically created because I hate Great Generals.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE">

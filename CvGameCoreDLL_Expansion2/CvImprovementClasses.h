@@ -53,6 +53,7 @@ public:
 	virtual bool CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility);
 
 	int GetGoldMaintenance() const;
+	bool IsCultureBomb() const;
 	int GetCultureBombRadius() const;
 	int GetCultureBombRadiusNeutral() const;
 
@@ -169,6 +170,7 @@ protected:
 #endif
 
 	int m_iGoldMaintenance;
+	bool m_bIsCultureBomb;
 	int m_iCultureBombRadius;
 	int m_iCultureBombRadiusNeutral;
 

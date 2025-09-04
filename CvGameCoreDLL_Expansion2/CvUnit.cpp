@@ -10418,7 +10418,7 @@ bool CvUnit::build(BuildTypes eBuild)
 				CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(eImprovement);
 				if(pkImprovementInfo)
 				{
-					if (pkImprovementInfo->GetCultureBombRadius() > 0) // 
+					if (pkImprovementInfo->IsCultureBomb()) // 
 					{
 						PerformCultureBomb(pkImprovementInfo->GetCultureBombRadius());
 					}
