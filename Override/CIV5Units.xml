@@ -28955,34 +28955,16 @@ Fruitstrike
 	<Belief_FaithBuildingYieldChanges>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>1</NumBuildings>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>	
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
