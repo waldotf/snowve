@@ -240342,27 +240342,27 @@ Fruitstrike
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
@@ -241419,31 +241419,31 @@ Fruitstrike
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
+			<PolicyType>POLICY_ETHICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
