@@ -29275,11 +29275,6 @@ Fruitstrike
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<BeliefType>BELIEF_COVENANT</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Belief_CityYieldChanges>
 
 	<Table name="Belief_EraFaithUnitPurchase">
