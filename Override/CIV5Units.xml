@@ -283596,11 +283596,11 @@ Fruitstrike
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<Cost>1</Cost>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<UnitType>UNIT_JET_FIGHTER</UnitType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<Cost>1</Cost>
-		</Row>
+		</Row> -->
 		<Row>
 			<UnitType>UNIT_STEALTH_BOMBER</UnitType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
@@ -289260,7 +289260,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_STEALTH_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_STEALTH_BOMBER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>85</RangedCombat>
+			<RangedCombat>95</RangedCombat>
 			<Cost>730</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -289349,7 +289349,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_JET_FIGHTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_JET_FIGHTER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>75</RangedCombat>
+			<RangedCombat>80</RangedCombat>
 			<Cost>730</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -289966,7 +289966,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_BOMBER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>70</RangedCombat>
+			<RangedCombat>75</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -290144,7 +290144,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_FIGHTER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>55</RangedCombat>
+			<RangedCombat>60</RangedCombat>
 			<Cost>565</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -297214,7 +297214,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_TRIPLANE_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_TRIPLANE</Help>
 			<Combat>0</Combat>
-			<RangedCombat>35</RangedCombat>
+			<RangedCombat>40</RangedCombat>
 			<Cost>415</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -297304,7 +297304,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_UNIT_WWI_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_WWI_BOMBER</Help>
 			<Combat>0</Combat>
-			<RangedCombat>50</RangedCombat>
+			<RangedCombat>55</RangedCombat>
 			<Cost>415</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -308482,7 +308482,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>3</Range>
+			<Range>8</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_TACTICAL_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -308564,14 +308564,14 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_DIRTY_NUKE</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>730</Cost>
+			<Cost>1000</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>3</Range>
+			<Range>8</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_DIRTY_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
@@ -308653,14 +308653,14 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ICBM_NUKE</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>1500</Cost>
+			<Cost>2000</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>7</Range>
+			<Range>12</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_ICBM_NUKE</Class>
 			<Special>SPECIALUNIT_MISSILE</Special>
