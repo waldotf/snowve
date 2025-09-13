@@ -289703,7 +289703,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_MOBILE_SAM</Help>
 			<Combat>65</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>610</Cost>
+			<Cost>710</Cost>
 			<FaithCost>1020</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -290680,7 +290680,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_ANTI_AIRCRAFT_GUN</Help>
 			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>500</Cost>
+			<Cost>600</Cost>
 			<FaithCost>840</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -308475,7 +308475,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_TACTICAL_NUKE</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>1000</Cost>
+			<Cost>1400</Cost>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
