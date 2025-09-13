@@ -3,7 +3,6 @@ function GoodsExchangeTradeRouteSlot(playerID, policyID)
 	-- local hasExchangeOpener = (policyID==GameInfo.Policies["POLICY_BETTER_STORAGE"].ID)
 
 	if	(policyID==GameInfo.Policies["POLICY_GOODS_EXCHANGE"].ID) then
-		print("Exchanging goods")
 		local pCity = player:GetCapitalCity();
 		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GOODS_EXCHANGE"], 1)
 	end
@@ -21,10 +20,20 @@ function ExchangeFinisherTradeRouteSlots(playerID, policyID)
 	-- local hasExchangeOpener = (policyID==GameInfo.Policies["POLICY_BETTER_STORAGE"].ID)
 
 	if	(player:HasPolicy(GameInfo.Policies["POLICY_PATRONAGE_FINISHER"].ID)) then
-		print("Exchange finished")
 		local pCity = player:GetCapitalCity();
 		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_EXCHANGE_FINISHER"], 1)
 	end
 	end
 end
 GameEvents.PlayerAdoptPolicy.Add(ExchangeFinisherTradeRouteSlots);
+
+function ExchangeProdRoutes(playerID, policyID)
+	local player = Players[playerID]
+	-- local hasExchangeOpener = (policyID==GameInfo.Policies["POLICY_BETTER_STORAGE"].ID)
+
+	if	(policyID==GameInfo.Policies["POLICY_GOODS_EXCHANGE"].ID) then
+		local pCity = player:GetCapitalCity();
+		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_EXCHANGE_OPENER"], 1)
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(ExchangeProdRoutes);

@@ -8,7 +8,8 @@ function NQMP_Exploration_Colonialism_OnFoundCity(iPlayer, iCityX, iCityY)
 		for loopCity in player:Cities() do
 			if (loopCity:GetX() == iCityX) then
 				if (loopCity:GetY() == iCityY) then
-					loopCity:SetNumRealBuilding(GameInfoTypes["BUILDING_GOVERNORS_MANSION"], 1)
+					loopCity:SetNumRealBuildingClass(GameInfoTypes["BUILDINGCLASS_GOVERNORS_MANSION"], 1)
+					loopCity:SetNumRealBuildingClass(GameInfoTypes["BUILDINGCLASS_MONUMENT"], 1)
 				end
 			end
 		end
