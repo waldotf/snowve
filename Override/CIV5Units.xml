@@ -290323,8 +290323,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_PARATROOPER</Help>
 			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>610</Cost>
-			<FaithCost>900</FaithCost>
+			<Cost>550</Cost>
+			<FaithCost>800</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>
