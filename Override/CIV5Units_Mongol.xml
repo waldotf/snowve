@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7Pre_v1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7Pre_v1.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -101317,7 +101317,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities.[NEWLINE][ICON_MINUS] +3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE]- Grants a further +15% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] +3 [ICON_HAPPINESS_1] Happiness from the National Epic as well as +3 [ICON_CULTURE] Culture from the Circus Maximus.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Greatly increases the rate of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] border expansion in cities.[NEWLINE][ICON_MINUS] +5 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE]- Grants a further +15% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] +3 [ICON_HAPPINESS_1] Happiness from the National Epic as well as +3 [ICON_CULTURE] Culture from the Circus Maximus.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -101487,7 +101487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Granaries.[NEWLINE][ICON_MINUS] A free [ICON_WORKER] [COLOR_POSITIVE_TEXT]Worker[ENDCOLOR] spawns near the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Granaries.[NEWLINE][ICON_MINUS] A free [ICON_WORKER] [COLOR_POSITIVE_TEXT]Worker[ENDCOLOR] spawns near the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -102377,7 +102377,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.[NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Colosseums and Zoos.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.[NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Colosseums, Circuses, and Zoos.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -102497,7 +102497,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Caravansaries and they provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Caravansary and it provides +3 [ICON_PRODUCTION] Production and +3 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Caravansaries and they provide +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_PRODUCTION] Production.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Caravansary and it provides +3 [ICON_PRODUCTION] Production and +3 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_TEXT"> 
@@ -102742,7 +102742,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settlers[ENDCOLOR] are now produced with 100% of a city's [ICON_FOOD] Food and 50% of its [ICON_PRODUCTION] Production.[NEWLINE][ICON_MINUS] Maintenance paid on roads and railroads reduced by 50%.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from [ICON_CONNECTED] Connected Cities.
+				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE][ICON_MINUS] Maintenance paid on roads and railroads reduced by 50%.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture from [ICON_CONNECTED] Connected Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_TEXT"> 
@@ -132296,7 +132296,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PRODUCTION] Production, and +1 [ICON_CULTURE] Culture from Caravansaries. +3 [ICON_PRODUCTION] Production and +3 [ICON_HAPPINESS_1] Happiness from the Grand Caravansary.
+				+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_PRODUCTION] Production, and +2 [ICON_CULTURE] Culture from Caravansaries. +3 [ICON_PRODUCTION] Production and +3 [ICON_HAPPINESS_1] Happiness from the Grand Caravansary.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FORTUNE_SHORT">
