@@ -93747,7 +93747,7 @@ Fruitstrike
 			<Type>BUILDING_CHURCH</Type>
 			<BuildingClass>BUILDINGCLASS_CHURCH</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>180</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_CHURCH</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
@@ -93764,7 +93764,7 @@ Fruitstrike
 			<Type>BUILDING_PAGODA</Type>
 			<BuildingClass>BUILDINGCLASS_PAGODA</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>180</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_PAGODA</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
@@ -93816,7 +93816,7 @@ Fruitstrike
 			<Type>BUILDING_HOF</Type>
 			<BuildingClass>BUILDINGCLASS_HOF</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>120</FaithCost>
+			<FaithCost>140</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Happiness>1</Happiness>
 			<Description>TXT_KEY_BUILDING_HOF</Description>
@@ -239696,7 +239696,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost> 
 			<GridX>0</GridX> 
 			<GridY>0</GridY> 
-			<Level>4</Level> 
+			<Level>1</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 

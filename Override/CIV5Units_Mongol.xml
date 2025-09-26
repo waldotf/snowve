@@ -14156,7 +14156,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PAGODAS"> 
 			<Text>
-				Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, 10% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born)
+				Use 120 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, 10% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PAGODAS_SHORT"> 
@@ -142724,7 +142724,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Use 100 [ICON_PEACE] Faith to purchase Mosques (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH_SHORT">
 			<Text>Churches</Text>
@@ -143487,7 +143487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Shinsen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOF">
-			<Text>Use 80 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 90 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOF_SHORT">
 			<Text>Hofs</Text>
