@@ -14156,7 +14156,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PAGODAS"> 
 			<Text>
-				Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, 10% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born)
+				Use 120 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, 10% of [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] Citizen is born)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PAGODAS_SHORT"> 
@@ -18247,6 +18247,54 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				[NEWLINE][TAB][TAB]"The painter is not simply someone who looks and who sees. Above all, the artist is someone who exposes a personal vision by rendering it visible."[NEWLINE][TAB][TAB] - Marcel Paquet[NEWLINE][TAB]
 			</Text>
 		</Replace>
+
+		<Replace Tag="TXT_KEY_BUILDING_GOLEM"> 
+			<Text>
+				The Golem of Prague
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_GOLEM_HELP"> 
+			<Text>
+				Provides 1 [ICON_HAPPINESS_1] Happiness and 1 [ICON_CITIZEN] Population in the city where it is built. Upon discovering Industrialization, you can either chose to sacrafice (gain a Great General) or cheerish (+5 [ICON_HAPPINESS_1] Happiness and +5 [ICON_CULTURE] Culture) your Golem.  
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_GOLEM_STRAT"> 
+			<Text>
+				Upon discovering Industrialization, you can either chose to sacrafice (gain a Great General) or cheerish (+5 [ICON_HAPPINESS_1] Happiness and +5 [ICON_CULTURE] Culture) your Golem.  
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_GOLEM_DESC"> 
+			<Text>
+				In Jewish folklore, the Golem of Prague is a clay figure brought to life by Rabbi Judah Loew ben Bezalel (the Maharal of Prague) in the late 16th century. He created it to protect the Jewish community from antisemitic attacks and blood libel accusations.[NEWLINE][TAB]The golem was animated using mystical rituals, often involving Hebrew letters written on its forehead (commonly the word emet, meaning "truth"). To deactivate it, one would erase the first letter, changing it to "met" (meaning "death").[NEWLINE][TAB]Over time, the golem grew increasingly uncontrollable and destructive, so Rabbi Loew was forced to deactivate it. According to legend, its body still rests in the attic of the Old New Synagogue in Prague.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_GOLEM_QUOTE"> 
+			<Text>
+				"The golem was made not to speak, but to protect. Erase the aleph, and truth becomes death."
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE"> 
+			<Text>
+				Cherish: Golem
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL"> 
+			<Text>
+				Sacrifice: General
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL_HELP"> 
+			<Text>
+				Spawns a Great General.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE_HELP"> 
+			<Text>
+				Cherishing your Golem grants +5 [ICON_HAPPINESS_1] Happiness and +5 [ICON_CULTURE] Culture.
+			</Text>
+		</Replace>
+
+
 		<Replace Tag="TXT_KEY_BUILDING_ULUG_DESC"> 
 			<Text>
 				Ulugh Beg's Observatory
@@ -113536,7 +113584,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_FIST_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
+				[COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATIONALISM"> 
@@ -114241,12 +114289,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION"> 
 			<Text>
-				Specialization
+				Specialization Centers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from each specialist.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]May buy up to 5 Specialization Centers. These buildings provide +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each specialist worked in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_TEXT"> 
@@ -142676,7 +142724,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Use 100 [ICON_PEACE] Faith to purchase Mosques (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Churches (+1 [ICON_PRODUCTION] Production, +3 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHURCH_SHORT">
 			<Text>Churches</Text>
@@ -143282,7 +143330,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Greed</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_GREED">
-			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_FOOD] Food from Markets and Banks. +4 [ICON_CULTURE] Culture +4 [ICON_HAPPINESS_1] Happiness from the East India Company.</Text>
+			<Text>+2 [ICON_CULTURE] Culture and +2 [ICON_FOOD] Food from Markets and Banks. +1 [ICON_HAPPINESS_1] Happiness from Banks.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
 			<Text>Zodiac</Text>
@@ -143300,7 +143348,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Covenant</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT">
-			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Cities</Text>
+			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
 			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
@@ -143439,7 +143487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Shinsen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOF">
-			<Text>Use 80 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 90 [ICON_PEACE] Faith to purchase Hofs (+1 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOF_SHORT">
 			<Text>Hofs</Text>
@@ -143603,7 +143651,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.[NEWLINE][NEWLINE]Monuments, Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science.
+				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Entrepot, Kasbah, Motte and Bailey and Great Person tile improvement.[NEWLINE][NEWLINE]Monuments, Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
