@@ -114289,12 +114289,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION"> 
 			<Text>
-				Specialization
+				Specialization Centers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from each specialist.
+				[COLOR_POSITIVE_TEXT]Specialization[ENDCOLOR][NEWLINE]May buy up to 5 Specialization Centers. These buildings provide +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold for each specialist worked in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPECIALIZATION_TEXT"> 

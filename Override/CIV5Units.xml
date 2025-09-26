@@ -40324,11 +40324,11 @@ Fruitstrike
 			<Type>BUILDINGCLASS_IRON_FIST</Type>
 			<DefaultBuilding>BUILDING_IRON_FIST</DefaultBuilding>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<Type>BUILDINGCLASS_SPECIALIZATION_CENTER</Type>
 			<DefaultBuilding>BUILDING_SPECIALIZATION_CENTER</DefaultBuilding>
 			<MaxPlayerInstances>5</MaxPlayerInstances>
-		</Row> -->
+		</Row>
 		<Row>
 			<Type>BUILDINGCLASS_MALA_TRAIT</Type>
 			<DefaultBuilding>BUILDING_MALA_TRAIT</DefaultBuilding>
@@ -47822,7 +47822,7 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -47836,7 +47836,7 @@ Fruitstrike
 			<BuildingType>BUILDING_SPECIALIZATION_CENTER</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
-		</Row> -->
+		</Row>
 		<Row>
 			<BuildingType>BUILDING_NUCLEAR_PLANT</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -96781,7 +96781,7 @@ Fruitstrike
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
-		<!-- <Row>
+		<Row>
 			<Type>BUILDING_SPECIALIZATION_CENTER</Type>
 			<Description>TXT_KEY_BUILDING_SPECIALIZATION_CENTER</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_SPECIALIZATION_CENTER_DESC</Civilopedia> 
@@ -96807,7 +96807,7 @@ Fruitstrike
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-		</Row> -->
+		</Row>
 		<Row>
 			<Type>BUILDING_NZ_CENTER_OF_PROGRESS</Type>
 			<Description>TXT_KEY_BUILDING_CENTER_OF_PROGRESS_HELP</Description>
@@ -231318,7 +231318,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<ID>76</ID>
 			<Type>POLICY_SPECIALIZATION</Type>
 			<Description>TXT_KEY_POLICY_SPECIALIZATION</Description>
@@ -231478,7 +231478,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>77</ID>
 			<Type>POLICY_NATION_WEALTH</Type>
@@ -245044,7 +245044,7 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<PolicyType>POLICY_SPECIALIZATION</PolicyType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -245053,7 +245053,7 @@ Fruitstrike
 			<PolicyType>POLICY_SPECIALIZATION</PolicyType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 	</Policy_SpecialistExtraYields>
 
 	<Table name="Policy_TourismOnUnitCreation">
