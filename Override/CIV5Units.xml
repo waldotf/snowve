@@ -29272,7 +29272,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Belief_CityYieldChanges>
