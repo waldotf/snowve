@@ -97074,10 +97074,10 @@ Fruitstrike
 			<CityWall>false</CityWall> 
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>7</PortraitIndex> 
-			<WonderSplashImage>golem_splash.dds</WonderSplashImage> 
+			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<WonderSplashAudio>AS2D_WONDER_SPEECH_TERRACOTTA_ARMY</WonderSplashAudio> 
-			<IconAtlas>GOLEM_WONDER</IconAtlas> 
+			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
 			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 
@@ -240831,31 +240831,6 @@ Fruitstrike
 		<Row> 
 			<PolicyType>POLICY_EXPANSIONISM</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ETHICS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ETHICS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ETHICS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ETHICS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
-			<CultureChange>1</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ETHICS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<CultureChange>1</CultureChange>
 		</Row>
 	</Policy_BuildingClassCultureChanges>
