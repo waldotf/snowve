@@ -441,7 +441,12 @@ function UpdateAndSort()
   for iTeam, teamEntry in pairs( g_TeamEntries ) do
 		local pTeam = Teams[ iTeam ];
     local score = pTeam:GetScore();
+	local iTurn = Game.GetGameTurn();
+	if iTurn == 33 then
+	teamEntry.Score:SetText( 0 );
+	else
     teamEntry.Score:SetText( score );
+	end
 		teamEntry.TeamClickEntry:SetHide( not bIsNetworkMP );
 	
     teamEntry.TeamStack:CalculateSize();

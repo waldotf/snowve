@@ -2025,7 +2025,7 @@ function GetRandomCivilizations()
     local chosenCivs = {}
     local civPool = { unpack(civilizations) }  
 
-    for i = 1, 5 do
+    for i = 1, 1 do
         local randomIndex = math.random(#civPool)
         table.insert(chosenCivs, civPool[randomIndex])
         table.remove(civPool, randomIndex)  -- Remove selected civilization to avoid duplicates
