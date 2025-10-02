@@ -278702,7 +278702,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ROCKET_CORPS</UnitType>
-			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
+			<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_TANK</UnitType>
@@ -307878,8 +307878,8 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_DYNAMITE</PrereqTech>
-			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_ROCKET_ARTILLERY</GoodyHutUpgradeUnitClass>
+			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_HEAVY_ARTILLERY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>40</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
