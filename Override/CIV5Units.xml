@@ -44758,7 +44758,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GOLEM_SACRIFICE_GENERAL</BuildingType> 
-			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
+			<UnitType>UNIT_MONGOL_KHAN</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
 	</Building_FreeUnits>
@@ -97349,7 +97349,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield> 
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<LocalPopulationChange>0</LocalPopulationChange>
+			<LocalPopulationChange>-1</LocalPopulationChange>
 		</Row>
 	</Buildings>
 
@@ -311876,11 +311876,6 @@ Fruitstrike
 			<BeliefType>BELIEF_ALT</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ALT</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 

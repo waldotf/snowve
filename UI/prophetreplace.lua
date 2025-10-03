@@ -2552,3 +2552,47 @@ end
 
 GameEvents.PlayerCityFounded.Add(OnCitySettledSciencePenalty)
 
+-- Golem Sacrifice Notifications
+-- Author: GitHub Copilot
+-- Shows notifications to all players when Golem sacrifice buildings are completed
+
+function GolemSacrificeNotification(playerID, cityID, buildingID)
+    local player = Players[playerID]
+    local city = player:GetCityByID(cityID)
+    print(buildingID)
+    if buildingID == GameInfoTypes["BUILDING_GOLEM_SACRIFICE_GENERAL"] then
+        -- Notification for General sacrifice
+        local message = string.format("mét! %s has sacrificed the Golem!", 
+            player:GetName())
+        
+        for otherPlayerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+            local otherPlayer = Players[otherPlayerID]
+            if otherPlayer:IsAlive() and otherPlayer:IsHuman() then
+                if otherPlayerID == Game.GetActivePlayer() then
+                    Events.GameplayAlertMessage(message)
+                end
+            end
+        end
+        
+        print("Golem General Sacrifice: " .. message)
+        
+    elseif buildingID == GameInfoTypes["BUILDING_GOLEM_SACRIFICE_DECLINE"] then
+        -- Notification for decline sacrifice
+        local message = string.format("emét! %s has chosen to cherish the Golem.", 
+            player:GetName())
+        
+        for otherPlayerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+            local otherPlayer = Players[otherPlayerID]
+            if otherPlayer:IsAlive() and otherPlayer:IsHuman() then
+                if otherPlayerID == Game.GetActivePlayer() then
+                    Events.GameplayAlertMessage(message)
+                end
+            end
+        end
+        
+        print("Golem Decline: " .. message)
+    end
+end
+
+-- Hook the function to building construction events
+GameEvents.CityConstructed.Add(GolemSacrificeNotification)
