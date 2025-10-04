@@ -4,7 +4,6 @@ include("PlotIterators.lua")
 local mountaineer = GameInfoTypes["PROMOTION_SWISS_MOUNTAINEER"];
 local mountaineerActive = GameInfoTypes["PROMOTION_SWISS_MOUNTAINEER_ACTIVE"];
 
-local reislaufer = GameInfoTypes["UNIT_SWISS_REISLAUFER"];
 
 function Mountaineer(playerID, unitID, x, y)
 	local player = Players[playerID];

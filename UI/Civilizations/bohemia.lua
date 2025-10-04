@@ -35,27 +35,7 @@ end
 
 
 
--- Function to update the production bonus based on the number of specialists
-function UpdateSpecialistProductionBonus(iPlayer)
-    local player = Players[iPlayer]
-    if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_JFD_BOHEMIA_VACLAV_II"] and player:IsAlive() then
-    -- Loop through all cities of the player
-    for city in player:Cities() do
-        local iSpecialistCount = 0
-        
-        -- Count the number of specialists being worked in the city
-        for iSpecialistType in GameInfo.Specialists() do
-            iSpecialistCount = iSpecialistCount + city:GetSpecialistCount(iSpecialistType.ID)
-        end
-        
-        -- Set the dummy building's production modifier
-        city:SetNumRealBuilding(GameInfoTypes.BUILDING_BOHEMIA_MIL_PRODUCTION, iSpecialistCount)
-    end
-end
-end
-
 -- Add the functions to the appropriate events
 if JFD_IsCivilisationActive(iCivBohemia) then
-    GameEvents.PlayerDoTurn.Add(UpdateSpecialistProductionBonus)
 	GameEvents.PlayerDoTurn.Add(ManageLogisticsPromotion)
 end

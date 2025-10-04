@@ -53,3 +53,9 @@ function JFD_IsCivilisationActive(civilizationID)
 end
 
 
+--Game_GetRound (from JFD)
+function Game_GetRound(num, idp)
+    local mult = 10^(idp or 0)
+    return g_MathFloor(num * mult + 0.5) / mult
+end
+local g_GetRound = Game_GetRound

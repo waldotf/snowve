@@ -33,8 +33,28 @@ function IsPersonExpended(iPlayer, iUnit)
 	end
 end
 
+-- Note: Might want to make a lua hook for when a player's happiness changes to update the combat strength better
+function JFD_BoliviaBelzu_PlayerDoTurn(playerID)
+	
+	local player = Players[playerID]
+--COLORADO -- From JDF/Leugi
+	local unitColoradoID			= GameInfoTypes["UNIT_COLORADO"]
+	local unitColoradoStrengthBase	= GameInfo.Units[unitColoradoID].Combat
+	local numHappiness = player:GetExcessHappiness()
+	local numBonusCombatStrength = math.min(Game_GetRound(numHappiness/5))
+	local unitColoradoStrength = 35
+	if (numBonusCombatStrength > 0 ) then
+		unitColoradoStrength = unitColoradoStrengthBase + (numBonusCombatStrength * 2)
+	end	
+	for unit in player:Units() do
+		if unit:GetUnitType() == unitColoradoID then
+			unit:SetBaseCombatStrength(unitColoradoStrength)
+		end
+	end
+end
 
 
 if JFD_IsCivilisationActive(GameInfoTypes["CIVILIZATION_BOLIVIA"]) then
 GameEvents.GreatPersonExpended.Add(IsPersonExpended)
+GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
 end

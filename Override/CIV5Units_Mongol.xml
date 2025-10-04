@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7Pre_v2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.3.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -5284,6 +5284,11 @@
 				Cothon
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COTHON_HELP"> 
+			<Text>
+				Only the Carthaginians may built it. Compared to the Watermill it costs less [ICON_PRODUCTION] Production, costs no [ICON_GOLD] Gold maintenance, provides 1 less [ICON_FOOD] Food, and Provides +1 [ICON_CULTURE] Culture.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COURTHOUSE"> 
 			<Text>
 				Courthouse
@@ -6727,6 +6732,11 @@
 				Odeon
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ODEON_HELP"> 
+			<Text>
+				Replaces the Amphitheater. Gives additional [ICON_CULTURE] Culture and +1 [ICON_GREAT_PEOPLE] Writer slot. [NEWLINE][NEWLINE]City must have a monument.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OPERA_HOUSE"> 
 			<Text>
 				Opera House
@@ -7092,6 +7102,11 @@
 				Runic Altar
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RUNE_STRATEGY"> 
+			<Text>
+				Gains an additional +1 [ICON_PRODUCTION] Production after the Metal Casting technology has been researched.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SATRAPS_COURT_DESC"> 
 			<Text>
 				Satrap's Court
@@ -7135,16 +7150,6 @@
 		<Replace Tag="TXT_KEY_BUILDING_SEAPORT_STRATEGY"> 
 			<Text>
 				A Seaport increases the [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] output of an improved sea resource.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_SEOWON"> 
-			<Text>
-				Seowon
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_SEOWON_HELP"> 
-			<Text>
-				In addition to the effects of a University, the Seowon provides +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Luxury Resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SERAI"> 
@@ -26433,7 +26438,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_INFO"> 
 			<Text>
-				Replaces Walls. Slightly cheaper. +1 Production and +1 Happiness; +1 additional Production after researching Metal Casting
+				Replaces Walls. Slightly cheaper and provides better defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY"> 
@@ -30425,7 +30430,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_GOTHS_TEXT"> 
 			<Text>
-				Must be built adjacent to Luxury Resources. No two Harjis may be built adjacent to eachother and they are buildable on resources. Yields an extra +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] at Metal Casting and Steel, as well as +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] at Chemistry and Iron Working.
+				Must be built adjacent to Luxury Resources. No two Harjis may be built adjacent to eachother and they are buildable on resources. Yields an extra +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] at Metal Casting and Steel, as well as +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] at Gunpowder and Iron Working.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CITADEL_TEXT"> 
@@ -101172,7 +101177,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +75% [ICON_PRODUCTION] Production towards Markets, Banks, Caravansaries(remove this), Mints, and Stock Exchanges.[NEWLINE][ICON_MINUS] Unlocks building Big Ben.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts.[NEWLINE][ICON_MINUS] Maintenance paid on Buildings reduced by 25%.[NEWLINE][ICON_MINUS] Allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +75% [ICON_PRODUCTION] Production towards Markets, Banks, Mints, and Stock Exchanges.[NEWLINE][ICON_MINUS] Unlocks building Big Ben.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts.[NEWLINE][ICON_MINUS] Maintenance paid on Buildings reduced by 25%.[NEWLINE][ICON_MINUS] Allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EUROPEAN"> 
@@ -101192,7 +101197,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR].[NEWLINE][ICON_MINUS] Grants the ability to construct an Embassy in a non-capital city (+3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science, +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production).[NEWLINE][ICON_MINUS] Unlocks building the Louvre.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a [ICON_GREAT_ARTIST] Great Artist near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_GOLD] Gold, and +3 [ICON_CULTURE] Culture from Governor's Mansions.[NEWLINE][ICON_MINUS] Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [COLOR_POSITIVE_TEXT]Conquistador[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR].[NEWLINE][ICON_MINUS] Grants the ability to construct an Embassy in a non-capital city (+3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science, +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production).[NEWLINE][ICON_MINUS] Unlocks building the Louvre.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a [ICON_GREAT_ARTIST] Great Artist near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_GOLD] Gold, and +3 [ICON_CULTURE] Culture from Governor's Mansions.[NEWLINE][ICON_MINUS] Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -101312,7 +101317,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Reduces the cost of purchasing tiles with [ICON_GOLD] Gold in cities by 25%.[NEWLINE][ICON_MINUS] +5 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Provides a free Aqueduct in your first 4 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 4 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Reduces the cost of purchasing tiles with [ICON_GOLD] Gold in cities by 25%.[NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Provides a free Aqueduct in your first 4 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -101562,7 +101567,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GOODS_EXCHANGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Caravan[ENDCOLOR] and a free [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards [COLOR_POSITIVE_TEXT]Caravans[ENDCOLOR].[NEWLINE][ICON_MINUS] Allows for the [ICON_CAPITAL] Capital to send [ICON_FOOD] Food and [ICON_PRODUCTION] Production Trade Routes without a prerequisite building.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from [ICON_CONNECTED] Connected Cities.
+				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Caravan[ENDCOLOR] and a free [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards [COLOR_POSITIVE_TEXT]Caravans[ENDCOLOR].[NEWLINE][ICON_MINUS] Allows for the [ICON_CAPITAL] Capital to send [ICON_FOOD] Food and [ICON_PRODUCTION] Production Trade Routes without a prerequisite building.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION"> 
@@ -102047,7 +102052,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE][ICON_MINUS] Provides a free culture building in your first 4 cities.
+				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE][ICON_MINUS] Provides a free culture building in your first 4 cities.[NEWLINE][ICON_MINUS] +5 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_TEXT"> 
@@ -102182,7 +102187,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_GOLD] Gold from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_GOLD] Gold from Internal Trade Routes.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from [ICON_CONNECTED] Connected Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
@@ -102257,7 +102262,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS] The Heroic Epic provides +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.[NEWLINE][ICON_MINUS] 2 units are maintenance free.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS] The Heroic Epic provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.[NEWLINE][ICON_MINUS] 2 units are maintenance free.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102372,7 +102377,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness for every 10 [ICON_CITIZEN] Citizens in a City.[NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Colosseums, Circuses, and Zoos.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness for every 8 [ICON_CITIZEN] Citizens in a City.[NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Colosseums, Circuses, and Zoos.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -102902,7 +102907,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][ICON_MINUS] 10% discount on [ICON_PEACE] Faith purchases. 
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_GOLD] Gold from Temples.[NEWLINE][ICON_MINUS] 10% discount on [ICON_PEACE] Faith purchases. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 
@@ -105850,16 +105855,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				+50% Combat Bonus when attacking. -20% penalty when defending. 
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_AMBOHIMANAMBOLA"> 
-			<Text>
-				Ambohimanambola
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_AMBOHIMANAMBOLA_HELP"> 
-			<Text>
-				+15% Combat Bonus to units within 2 tiles
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AMBUSH_1"> 
 			<Text>
 				Ambush I
@@ -106555,16 +106550,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				May paradrop with extended range (40 hexes)
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_FAMADIAHONA"> 
-			<Text>
-				Famadiahona
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_FAMADIAHONA_HELP"> 
-			<Text>
-				Knocks back enemies and retreats from combat
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_FASTER_HEAL"> 
 			<Text>
 				Heals at Double Rate
@@ -107055,26 +107040,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				+33% Combat Bonus in Forest/Jungle.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_KELIMAZALA"> 
-			<Text>
-				Kelimazala
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_KELIMAZALA_HELP"> 
-			<Text>
-				+1 Attack
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_LAMBAMENA"> 
-			<Text>
-				Lambamena
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_LAMBAMENA_HELP"> 
-			<Text>
-				100% [ICON_STRENGTH] Combat Strength vs Cities
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_LIGHTNING_WARFARE"> 
 			<Text>
 				Lightning Warfare
@@ -107095,16 +107060,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				1 additional attack per turn.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_MANJAKATSIROA"> 
-			<Text>
-				Manjakatsiroa
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_MANJAKATSIROA_HELP"> 
-			<Text>
-				+25% [ICON_STRENGTH] Combat Strength in Friendly Territory
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MARCH"> 
 			<Text>
 				March
@@ -107113,16 +107068,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_MARCH_HELP"> 
 			<Text>
 				Unit will [COLOR_POSITIVE_TEXT]Heal Every Turn[ENDCOLOR], even if it performs an action.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_MASINA"> 
-			<Text>
-				Masina
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_MASINA_HELP"> 
-			<Text>
-				75% [ICON_STRENGTH] Combat Strength vs wounded units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MEDIC"> 
@@ -107213,16 +107158,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_MORALE_HELP"> 
 			<Text>
 				+10% [ICON_STRENGTH] Combat Strength.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_MOSASA"> 
-			<Text>
-				Mosasa
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_MOSASA_HELP"> 
-			<Text>
-				+2 [ICON_SIGHT] Sight, +3 [ICON_RANGE] Range
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_MOUNTED_PENALTY"> 
@@ -107520,36 +107455,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				+1 [ICON_MOVES] Movement
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RABEHAZA"> 
-			<Text>
-				Rabehaza
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RABEHAZA_HELP"> 
-			<Text>
-				May Capture Defeated Enemies (10 hp units)
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RAFANTAKA"> 
-			<Text>
-				Rafantaka
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RAFANTAKA_HELP"> 
-			<Text>
-				Adjacent units heal +10 HP extra, unit heals every turn
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RAMAHAVALY"> 
-			<Text>
-				Ramahavaly
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RAMAHAVALY_HELP"> 
-			<Text>
-				+50% [ICON_STRENGTH] Defending, -50% [ICON_STRENGTH] Attacking
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RANGE"> 
 			<Text>
 				Range
@@ -107568,16 +107473,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_RANGE_HELP"> 
 			<Text>
 				+1 Range.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RAZANA"> 
-			<Text>
-				Razana
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_RAZANA_HELP"> 
-			<Text>
-				+3 [ICON_MOVES] Movement, Confers Movement To Great Generals
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RECRUITMENT"> 
@@ -107633,16 +107528,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_ROUGH_TERRAIN_ENDS_HELP"> 
 			<Text>
 				Entering rough terrain consumes all movement.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_SAMPY"> 
-			<Text>
-				Sampy
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_SAMPY_HELP"> 
-			<Text>
-				Receives a Unique Promotion after Combat
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SAPPER"> 
@@ -107703,16 +107588,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_SEE_INVISIBLE_SUBMARINE"> 
 			<Text>
 				Can See Submarines
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_SEHATRA"> 
-			<Text>
-				Sehatra
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_SEHATRA_HELP"> 
-			<Text>
-				Fully Heals upon killing an enemy
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SELL_EXOTIC_GOODS"> 
@@ -122902,7 +122777,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANGKOR"> 
 			<Text>
-				Receive a Free Baray and Granary in the [ICON_CAPITAL] Capital.
+				Receive a Free Baray in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANGKOR_SHORT"> 
@@ -122990,11 +122865,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Iklwa
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_BYZ"> 
-			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness per religion with at least one follower in each city.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CAPITAL_BUILDINGS_CHEAPER"> 
 			<Text>
 				+25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any buildings that already exist in the [ICON_CAPITAL] Capital.
@@ -123007,7 +122877,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL"> 
 			<Text>
-				+100% [ICON_TOURISM] Tourism and +100% Great Artist, Writer and Musician rates during a Golden Age.
+				+100% [ICON_TOURISM] Tourism and +100% Great [ICON_GREAT_ARTIST] Artist, [ICON_GREAT_WRITER] Writer, and [ICON_GREAT_MUSICIAN] Musician rates during a Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CARNIVAL_SHORT"> 
@@ -123047,7 +122917,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP"> 
 			<Text>
-				Units receive +1 XP based off the [ICON_PEACE] Faith generation of the city in which they are trained. 
+				Start with the Philosophy technology researched. Start with 1 Hoplite and 1 Scout instead of 2 Warriors. +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from strategic resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT"> 
@@ -123147,7 +123017,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DREAMTIME"> 
 			<Text>
-				+5 [COLOR_BEIGEK][ICON_CULTURE] Culture[ENDCOLOR] from Natural Wonders.
+				+5 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Natural Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DREAMTIME_SHORT"> 
@@ -123167,7 +123037,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE"> 
 			<Text>
-				Receive a free [ICON_GREAT_ARTIST] Artist at Guilds. +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Museum and World Wonder theming bonuses are doubled in the capital.
+				Receive a free [ICON_GREAT_ARTIST] Artist at Guilds. +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT"> 
@@ -123282,7 +123152,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK"> 
 			<Text>
-				Free Settler after founding the [ICON_CAPITAL] Capital.
+				+1 [ICON_FOOD] Food from non-freshwater farms.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREATTREK_SHORT"> 
@@ -123362,7 +123232,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE"> 
 			<Text>
-				+1 [ICON_PEACE] Faith from Farms.
+				+1 [ICON_PEACE] Faith from Farms. Frankish Units receive +25% additional movement when traveling along friendly and neutral Roads and Railroads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_HOLY_ROMAN_EMPIRE_SHORT"> 
@@ -123472,7 +123342,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
 			<Text>
-				Melee and Gunpowder units heal +25 HP whenever it kills a unit.
+				Melee and Gunpowder Receive +1 [ICON_MOVES] Movement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK_SHORT"> 
@@ -123512,7 +123382,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON"> 
 			<Text>
-				Barracks, Armories and Military Academies provides +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. Units gain [ICON_GREAT_GENERAL] Great Generals I promotion.
+				Barracks and Armories provide +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness in the City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MACEDON_SHORT"> 
@@ -123602,7 +123472,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT"> 
 			<Text>
-				Receive +3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Writer Specialists. +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] buildings.
+				Receive +3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Writer Specialists. +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Libraries, +2 [ICON_CULTURE] Culture from Universities and Observatories, +3 [ICON_CULTURE] Culture from Public Schools, and +4 [ICON_CULTURE] Culture from Research Labs.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ONSLAUGHT_SHORT"> 
@@ -123622,7 +123492,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE"> 
 			<Text>
-				Receive a [ICON_GREAT_GENERAL] Great General at Horseback Riding.
+				Units may cross mountains, taking 25 HP damage if they end a turn on a mountain.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT"> 
@@ -123712,7 +123582,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL"> 
 			<Text>
-				May build a second palace in the Capital at Philosophy. +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for all specialists and +1 [ICON_RESEARCH] from Great Person tiles.
+				+1 [ICON_RESEARCH] Science in the [ICON_CAPITAL] Capital. +15% [ICON_PRODUCTION] Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL_SHORT"> 
@@ -123737,7 +123607,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SIEGE"> 
 			<Text>
-				Siege units receive Mobility and Ranged units receive +25% [ICON_STRENGTH] bonus against Cities.
+				Siege units receive 1 extra [ICON_MOVES] Movement. Receive a free [ICON_GREAT_WRITER] Great Writer after researching Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SIEGE_SHORT"> 
@@ -123747,7 +123617,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SKOL"> 
 			<Text>
-				All units receive the Amphibious promotion.
+				+1 [ICON_PRODUCTION] Production on tiles which yield at least 4 base [ICON_PRODUCTION] Production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SKOL_SHORT"> 
@@ -125257,6 +125127,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Crusader
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_CRUSADER"> 
+			<Text>
+				Unique Longswordsman replacement. Only Jerusalem may build it. Available at Theology and receives bonus [ICON_STRENGTH] Combat Strength in foreign lands.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DALAILAMA_HELP"> 
 			<Text>
 				The Dalai Lama is the Tibetan replacement for the Great Prophet. It has 1 additional religion spread, no limited vision and can found cities. Purchasing a Great Prophet as Tibet will result in getting a Dalai Lama.
@@ -125504,7 +125379,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GOTH_GADRAUHT_STRATEGY"> 
 			<Text>
-				The Gadrauht is the Gothic unique unit. It does not require any Iron resources and is cheaper to build.
+				The Gadrauht is the Gothic unique unit. It does not require any Iron resources, May use enemy roads, is stronger, and is cheaper to build.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GREAT_ADMIRAL"> 
@@ -126375,6 +126250,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Hetairoi
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HETAIROI_STRATEGY"> 
+			<Text>
+				Unique [ICON_GREAT_GENERAL] Great General. Only Macedonia may earn it. Base [ICON_STRENGTH] Combat Strength scales with era.[NEWLINE]Ancient = 12[NEWLINE]Classical = 15[NEWLINE]Medieval =23[NEWLINE]Renaissance =30[NEWLINE]Industrial = 40[NEWLINE]Modern = 65[NEWLINE]Atomic = 80[NEWLINE]Information = 100
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HITTITE_WARCHARIOT"> 
 			<Text>
 				Heavy Chariot
@@ -126540,6 +126420,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_KHMER_WARELEPHANT"> 
 			<Text>
 				Ballista Elephant
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_KHMER_WARELEPHANT_HELP"> 
+			<Text>
+				Replaces the Trebuchet. Available at Machinery. Has a much Higher Melee and Ranged strength, receives an additional [ICON_MOVES] Movement, no vision penalty and has the Feared Elephant promotion. However, it has a weaker combat bonus against Cities and is more expensive to train.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_KNIGHT"> 
@@ -126856,6 +126741,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_NELAYAN"> 
 			<Text>
 				Nelayan
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_NELAYAN_HELP"> 
+			<Text>
+				Brunei unique Warrior replacement. Gain 100% of a defeated enemy's [ICON_STRENGTH] Combat Strength as [ICON_GOLD] Gold. May construct Ayers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NEWWORLD_SCENARIO_HELP_INQUISITOR"> 
@@ -130908,7 +130798,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 7 [ICON_CITIZEN] Population.
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 8 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -131511,7 +131401,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_APO">
 			<Text>
-				The Grand Temple Provides +5 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
+				The Grand Temple Provides +5 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3 [ICON_RESEARCH] Science, and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_APO_SHORT">
@@ -131931,7 +131821,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Synagogues[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings)
+				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Synagogues[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -132006,7 +131896,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VIHARAS">
 			<Text>
-				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Viharas[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Merchant Specialist)
+				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Viharas[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Merchant Specialist)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VIHARAS_SHORT">
@@ -132146,7 +132036,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT">
 			<Text>
-				+2 [ICON_GOLD] Gold from the Palace. +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3% [ICON_GOLD] Gold, and 1% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] per Follower of this religion up to a combined maximum of 15% in cities following this religion. 
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3% [ICON_GOLD] Gold, and 1% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] per Follower of this religion up to a combined maximum of 13% in cities following this religion. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT_SHORT">
@@ -133744,7 +133634,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The Hussite Wars</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_BOHEMIA_VACLAV_II">
-			<Text>Cities gain +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards military units per [ICON_CITIZEN] Specialist being worked by that city.</Text>
+			<Text>Choose a Reformation belief upon enhancing a religion.</Text>
 		</Row>
 		<!--Alerts-->
 		<!--Dummies-->
@@ -135209,12 +135099,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Just War</Text>
 		</Row>
 		
-		<Row Tag="TXT_KEY_BELIEF_FAITHSITES">
-			<Text>+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from buildings enabled by Follower religious beliefs.</Text>
-		</Row>
-        <Row Tag="TXT_KEY_BELIEF_FAITHSITES_SHORT">
-			<Text>Faith Sites</Text>
-		</Row>
+
 		<Row Tag="TXT_KEY_BELIEF_MONA">
 			<Text>Use 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Monasteries (+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PEACE] Faith, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PEACE] Faith from each Luxury Resource)</Text>
 		</Row>
@@ -135249,22 +135134,22 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hof</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOFS">
-			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Hofs[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 70 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Hofs[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_HOFS_SHORT">
 			<Text>Hofs</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BELIEF_KIVAS">
-			<Text>Use 120 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Kivas[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [ICON_CITIZEN] Population)</Text>
+		<Row Tag="TXT_KEY_BELIEF_SHINSENS">
+			<Text>Use 120 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
 		</Row>
-        <Row Tag="TXT_KEY_BELIEF_KIVAS_SHORT">
-			<Text>Kivas</Text>
+        <Row Tag="TXT_KEY_BELIEF_SHINSENS_SHORT">
+			<Text>Shinsens</Text>
 		</Row>
-		<Row Tag="TXT_KEY_KIVA_HELP">
-			<Text>Kiva. </Text>
+		<Row Tag="TXT_KEY_SHINSENS_HELP">
+			<Text>Provides +1 [ICON_CITIZEN] Population in this city.</Text>
 		</Row>
-        <Row Tag="TXT_KEY_BUILDING_KIVA">
-			<Text>Kiva</Text>
+        <Row Tag="TXT_KEY_BUILDING_SHINSENS">
+			<Text>Shinsen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JIZYA">
 			<Text>+4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from the Palace. +3 [ICON_RESEARCH] Science from the National College and Oxford University. +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Ironworks. +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the East India Company. +5[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the National Epic.</Text>
@@ -135345,7 +135230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
 		</Row>
 	    <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city with one faith building worth at least 100 [ICON_PEACE] Faith; gain an additional +2 of each of those yields for each city with two.</Text>
+			<Text>+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with at least 2 buildings which are enabled by Follower religious beliefs and cost greater than or equal to 80 [ICON_PEACE] Faith.</Text>
 		</Row>
 		 <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
 			<Text>Sacred Sites</Text>
@@ -135414,7 +135299,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Stupa</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Stupas[ENDCOLOR] (+2 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith; affected by Sacred Sites)</Text>
+			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Stupas[ENDCOLOR] (+2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -135438,7 +135323,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jaeger</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_JAEGER">
-			<Text>Begins with Scouting 1 and Survivalism 1. </Text>
+			<Text>Begins with Scouting 1 and Survivalism 1. Is counted as a Recon unit and may only take Recon upgrades.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS">
 			<Text>+10 [ICON_PEACE] Faith from Aqueducts</Text>
@@ -137316,7 +137201,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>One of the most remarkable qualities of the Akkadian Empire was its level of organization. The empire was bound together by roads and cadastral surveys, while the year was measured with advanced astronomical observations and calendric systems. This organization extended to both Akkad's military and domestic workforce. The term "laputtu" was used to designate the position of overseer, both in regard to civilian work projects and military campaigns. The laputtu, then, represented an experienced military captain that would command a company of "redu" (soldiers). In fact, the Akkadian Empire was amongst the first to organize military expeditions (both on land and sea) in history. The end result was one of the most well trained armies of the period, ready to support Akkad's campaigns of expansion.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AKKAD_SPEARMAN_HELP">
-			<Text>Replaces the [COLOR_YELLOW]Spearmen[ENDCOLOR]. Unique to Akkad. This is slightly weaker than the Spearman, but it may set up to perform a ranged attack.</Text>
+			<Text>Replaces the [COLOR_YELLOW]Spearmen[ENDCOLOR]. Unique to Akkad. This unit gains an extra [ICON_MOVES] Movement.</Text>
 		</Replace>
 		<!-- -->
 		<Replace Tag="TXT_KEY_TRAIT_AKKAD_SHORT">
@@ -138275,7 +138160,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in your [ICON_CAPITAL] Capital for every 5[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
+			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 2[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">
@@ -138681,7 +138566,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Colorado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LEU_COLORADO_HELP">
-			<Text>Unique Rifleman replacement for Bolivia. This unit is unlocked at Dynamite technology and has a much higher base strength.</Text>
+			<Text>Unique Anti-Rank Rifle replacement for Bolivia. This unit is unlocked at Dynamite technology and gains +2 [ICON_STRENGTH] Combat Strength for every 5 [ICON_HAPPINESS_1] Happiness the Empire has.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LEU_COLORADO_STRATEGY">
 			<Text>Unique unit for Bolivia. Much weaker against armored units than the Anti-Tank Rifle (100% versus 200%) that it replaces, but has a significant higher base [ICON_STRENGTH] Combat Strength of 38. +2 [ICON_STRENGTH] Combat Strength for every 5 excess [ICON_HAPPINESS_1] Happiness in the Empire.</Text>
@@ -140580,6 +140465,241 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 
 
+
+        <Row Tag="TXT_KEY_CIV_SPARTA_DESC">
+			<Text>Kingdom of Sparta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_SPARTA_SHORT_DESC">
+			<Text>Sparta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_SPARTA_ADJECTIVE">
+			<Text>Spartan</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_DESC">
+			<Text>Leonidas</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_DAWN_SPARTA_TEXT">
+			<Text>
+				Hail to you, Leonidas, King of Sparta and all her domains and colonies. Greece savors the blessings from Ares that every victory brings. And your people applaud your thoughtful governance and cultural marvels. Stand proud, for the legacy of Greece, and of your achievements, will be told over and over again for generations.
+
+				[NEWLINE][NEWLINE]Leonidas, your people stand ready to march to war, to spread the great Greek culture to millions and to bring you everlasting glory. Are you ready to accept your destiny, King Leonidas? Will you lead your people to triumph and greatness? Can you build a civilization that will stand the test of time?
+			</Text>
+		</Row>
+		
+	
+		
+		
+		<Row Tag="TXT_KEY_TRAIT_SPARTAN_TRAINING_SHORT">
+			<Text>Agoge</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_SPARTAN_TRAINING">
+			<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold in cities with a garrisoned unit. Start with 2 Helots instead of 2 Warriors.</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_MESSENE">
+			<Text>Messene</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_TEGEA">
+			<Text>Tegea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_CORINTH">
+			<Text>Corinth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_ELIS">
+			<Text>Elis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_OLYMPIA">
+			<Text>Olympia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_MANTINEA">
+			<Text>Mantinea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_EPIDAUROS">
+			<Text>Epidauros</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_PHIGALEIA">
+			<Text>Phigaleia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_AMYKLAI">
+			<Text>Amyklai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_THERAPNE">
+			<Text>Therapne</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_GYTHEION">
+			<Text>Gytheion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_GERONTHRAI">
+			<Text>Geronthrai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_HELOS">
+			<Text>Helos</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_KYTHERA">
+			<Text>Kythera</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_PYLOS">
+			<Text>Pylos</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_PHARAI">
+			<Text>Pharai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_OITYLOS">
+			<Text>Oitylos</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_PELLANA">
+			<Text>Pellana</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_THOURIA">
+			<Text>Thouria</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_THALAMAI">
+			<Text>Thalamai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_KYPARISSIA">
+			<Text>Kyparissia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_KYPHANTA">
+			<Text>Kyphanta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_METHONI">
+			<Text>Methoni</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_SIKYON">
+			<Text>Sikyon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_AMBRAKIA">
+			<Text>Ambrakia</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA">
+			<Text>Sparta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TITLE">
+			<Text>Sparta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_1">
+			<Text>The idea of Sparta is one of the most evocative in the Western consciousness. A proud warrior society, the original army with a state, Sparta has become almost mythologized over the millennia as the exemplar of a laconic martial discipline. Sparta built this reputation in the Hellenistic mediterranean through the development of a rigid communal military culture, a nearly single-minded focus on preparing the young men of the state for service as soldiers. Though Sparta would decline and fade after the rise of Macedon and Rome, the idea of Sparta has lived on into modernity in a romanticised form.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_2">
+			<Text>Terrain and Climate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_2">
+			<Text>Sparta is found in the Peloponnese peninsula of Greece, in an area now known as Laconia. Laconia is surrounded, much like other Greek regions, by mountains and sea— the western Taygetus range and the Northeastern Parnon massif, and the Mediterranean sea to the South and East. The Evrotas river valley where Sparta itself was founded is one of the most fertile regions of Greece, and its natural defenses protected Sparta throughout its history.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_3">
+			<Text>Early Settlement of the Region</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_3">
+			<Text>Sparta was first settled by the Mycenaeans who settled much of the rest of Greece. The principal Mycenaean settlement in Laconia was Therapne, founded in approximately 1450 BCE. A shrine known as the Melanion, founded in honor of Menelaus and Helen and maintained for centuries, is the main archeological relic of the Mycenaean period in Laconia.[NEWLINE][NEWLINE]The history of Sparta truly begins, though, with the rise of Doric civilization in Greece. While it is a subject of historical debate whether the Dorian Invasion written about in traditional Greek histories actually occurred, or if the Dorian people simply rose to power after the collapse of Mycenaean civilization, the settlement of Sparta lines up roughly with the Bronze Age Collapse that included the end of Mycenae. In Greek myth, the first kings of Dorian Sparta were the descendants of Heracles, known as the Heraclides. Regardless of the true origin of these rulers, they did set up a few important institutions of Spartan society, most notably the dual kingship of the houses of Agiad and Eurypontid.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_4">
+			<Text>Spartan Society</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_4">
+			<Text>Spartan society began to take its uniquely militaristic form in the 7th, 8th and 9th centuries BCE, due to the reforms of Lycurgus. Lycurgus is considered to be the great law-giver of Spartan society, organizing the city-state under an oral constitution known as the Great Rhetra, passed down to him by the Oracle of Delphi. Lycurgus also studied the governments of Crete and the states described in Homer’s works, and developed further plans to shape Sparta into an efficiently governed city-state.[NEWLINE][NEWLINE]Lycurgus instituted a wide range of reforms that affected every aspect of Spartan society. At the highest level, he created the Gerousia, an elected council of elders that advised and could even overturn the decisions of the dual monarchy. More important for Spartan society, though, was his implementation of the agoge and the syssitia hall, two institutions that would shape Spartan culture for centuries. The agoge was the program through which the male citizens of Sparta were molded into loyal soldiers of Sparta, through intensive training from ages 7 to 20. The agoge was harsh and at times cruel, intentionally depriving young Spartiates of proper food and lodging in order to train them for conditions in the field. Upon reaching adulthood and completing training, the young men of Sparta would attempt to join a Syssitia, a communal feast of men at the heart of Spartan society. Membership in a Syssitia was a prerequisite for Spartan citizenship.[NEWLINE][NEWLINE]In classical Sparta, society was largely divided into three groups: the Spartiates, the Perioikoi, and the Helots. The Spartiates were the elite class of the city-state, those who could trace their lineage back to the founding families of the city. Only Spartiate men could go through the Agoge and join in a Syssitia hall, though there were some exceptions in the cases of foreign families of note (like the children of the Athenian general Xenophon) or in the case of Helots sponsored by Spartiates. Perioikoi were the free denizens of Spartan territory that were not Spartiates. Typically living in the other towns of the Evrotas valley, or other conquered territory, Perioikoi typically participated in commerce and manufacturing, as Spartiates were forbidden from doing so, and also contributed their own hoplites to the Spartan military. Helots were a class of serfs or slaves within Spartan society consisting of many of the subjugated peoples of Laconia. Helots, like all land in Sparta, were owned by the state and distributed equally to Spartiate families. Helots were treated with extreme disdain and distrust by the citizens of Sparta— disdain due to their low status and distrust due to their high population. Spartan policy towards Helots was designed to prevent disobedience and cultivate fear in the Helot population. Most notably, the killing of Helots was allowed during the Autumn without recrimination, a task that was typically performed by members of the crypteria, the Spartan secret police. Of course, this harsh treatment naturally begot uprisings, typically after calamity or defeat struck Sparta.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_5">
+			<Text>Sparta's Expansion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_5">
+			<Text>Spartan expansion began with the Messenian wars at the end of the 8th Century and the middle of the 7th. The wars, possibly caused by a dispute over land and cattle between two prominent citizens of Sparta and Messenia gone awry, pitted Sparta against its Eastern neighbors. The Messenians, beyond just being a neighboring people with conquerable land, were also Achaeans, a pseudo-ethnic group often pitted against Dorians in classical Greek history. The wars lasted 40 years total, and despite the most valiant efforts of the Messenian forces, the region was incorporated into Sparta.[NEWLINE][NEWLINE]The conquest of Messenia and the Spartan dominance over Laconian gave the city-state an overall territory of 8,500 square kilometers. This was by a significant margin the greatest area of a city state in Greece at this time. The Messenians were subjugated by their new Spartan rulers, and the base of the Helot class was these conquered Messenians. Those who weren’t enslaved were forced to emigrate. From this dominance over Messenia, Sparta became the undisputed hegemon of the Peloponnese, with not even Argos able to challenge Spartan might.[NEWLINE][NEWLINE]It was over the next two centuries that Spartan regional dominance would solidify. The most obvious example of Laconian dominance in the Peloponnese is the establishment of the Peloponnesian League. The Peloponnesian league was a loose alliance of the city-states of the Peloponnese, save for Argos. Unlike other leagues in Classical Greece, where all the members of the league agreed on a single compact, the Peloponnesian league was based around individual treaties that the smaller states of the region made with Sparta. The league was founded in 550 BCE, and achieved near-complete regional dominance by the end of the century. Its military exploits served to quell Messenian rebellions in Sparta and defeat Argos, the lone holdout of the Peloponnese, multiple times. By the second century of its existence, the league had expanded to contain even polities beyond the peninsula, like Megara.[NEWLINE][NEWLINE]Even beyond the league, Sparta showed considerable influence in the Greek world of the late 6th and early 5th century. Sparta allied with the Lydians in the mid-6th century and aided an ultimately unsuccessful rebellion against the tyrant Polycrates of Samos in 525 BCE. Fatefully, Sparta also assisted Athens in the overthrow of the dictator Hippias in the late 6th century. The Athenian democracy that ensued after his fall would ultimately become Sparta’s greatest foe.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_6">
+			<Text>War With Persia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_6">
+			<Text>Sparta largely remained aloof from the first years of the Persian Wars. During the Ionian revolt, Athens was the primary backer of the rebellious Greeks, with King Cleomenes of Sparta refusing to give aid after hearing of the long distance between Sparta and Persian Anatolia. However, by the end of the first decade of the 5th Century, Sparta had begun to take steps against Persia, with an attack on Persian-sympathizing Argos and a raid on Aegina, a island that had pledged allegiance to Persia.[NEWLINE][NEWLINE]After a decade of relative peace following the battle of Marathon in 490 BCE, Greece and Persia both prepared for war at the close of the 5th Century’s second decade. In Greece, an alliance of city-states formed a military confederation to protect against Xerxes’ incursions. With Sparta and Athens at its head, these 70 city-states began to prepare a defense against the Persian army, which began its march in early 480 BCE. Key to the initial Greek defense was the blockading of the two passes Persia could use to enter Greece. On land, a formation of Hoplites would defend the narrow mountain pass at Thermopylae. On sea, the straits of Artemisium were to be blockaded by the Greek navies. Following the historical dispositions of the two states, Sparta headed up the defense of Thermopylae, while Athens sailed to Artemisium.[NEWLINE][NEWLINE]It was at Thermopylae that King Leonidas of Sparta, his Hippeis of 300 Spartans, and about 1000 Thebans and Thespians held off the advance of the Persian army. Leonidas initially brought a force of several thousand troops to hold off Xerxes’ army, and for the first two days of the battle the two forces engaged in a number of assaults. However, on the third day, the Persians managed to lead a force of 20,000 through a secret trail revealed to them by a Greek traitor by the name of Ephialtes. Leonidas’ Hippeis then lead the defense of the retreating Greek army, managing to hold the pass for long enough to allow for the escape of thousands of Greek soldiers. The last stand of the Spartans at Thermopylae has been memorialized throughout Western culture for centuries.[NEWLINE][NEWLINE]Xerxes continued his advance through the Balkans, capturing Boeotia and much of Attica in 480 BCE while being stopped for advancing further by the destruction of the Persian navy by the Athenian trireme fleet at Salamis. This defeat at Salamis was a turning point in the war—the next year, Greek armies led by Spartan commanders like Leotychidas and Pausanias won resounding victories against Persia at Mycale and Plataea, forcing Persia out of Greece. Sparta would only play a limited role in the next phase of the war, wherein a largely Athenian-led coalition of states would attempt to fight Persia in Asia minor; after Pausanias was deposed as ruler of Byzantium by Athens, Sparta would fully withdraw from the conflict.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_7">
+			<Text>The Peloponnesian Wars</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_7">
+			<Text>Though Sparta returned to a period of relative peace after its exit from the Greco-Persian wars, the decades to come would represent some of the pivotal moments in Spartan history. This tumultuous time began with a war against one-time Peloponnesian league member Tegea, and its ally Argos. The Tegean War, fought between 473 and 471 BCE, ultimately was a Spartan victory, but losses were heavy, especially in the Battle of Tegea in 473. Sparta’s troubles continued with the earthquake and Helot revolt of 464 BCE. While Athens initially helped suppress the revolt, Spartan worry about an alliance between the Athenians and the Helots led to Athens’ dismissal from the conflict, a major diplomatic snub.[NEWLINE][NEWLINE]This snub led directly to Athens and the Delian League allying with Argos for the first Peloponnesian war. Sparta, despite being a major instigator of the conflict, remained aloof for its first few years, as Athens defeated many of the Peloponnesian allies, as well as Thebes, on land and sea. In 457, though, a conflict between Phocis and Doris drew Sparta into open battle with Athens at Tanagra, with Sparta achieving victory. Athens responded to the defeat with a campaign in Boeotia, conquering most of the area and achieving dominance elsewhere. Athens had to call a truce in 451, though, in order to deal with Egypt and Persia.[NEWLINE][NEWLINE]After the truce, Sparta and Athens faced off once more, in the 2nd Sacred War. This conflict was largely based around the independence of the prophetic city of Delphi, with Sparta backing its independence and Athens supporting Phocis. This conflict was short and resulted in a Spartan defeat, but soon after the tide of the war would shift, with Athens losing Boeotia in 446, and a 30-year truce being signed shortly after.[NEWLINE][NEWLINE]The truce would not prove to live up to its name, as a mere 15 years later the two leagues would erupt into conflict once more. In 431 BCE, King Archidamus II of Sparta began his invasion of Athens. Over the next few years, Archidamus would attempt to surround the city of Athens, starving out the populace. This strategy was inconclusive, but a plague that killed 30,000 in Athens, including Pericles, led to a shift in the tenor of the war. Both sides would become more aggressive, with Cleon and Demosthenes leading the Athenians and Brasidas leading the Spartans.The next eight years of the war had Spartan defeats, like at Pylos, and victories, like at Amphipolis, in roughly equal measure, and ultimately led to another truce after the deaths of many of the war hawks on both sides.[NEWLINE][NEWLINE]The next phase of the war began with the Athenian expedition to Sicily, a war with the principal goal of defending Athens’ Ionian allies from Doric Syracuse. A variety of missteps, from the Athenian refusal to retreat to their lack of Cavalry, led to Sparta and Syracuse defeating Athens handily. The Spartans also disrupted Athenian shipping and mining, and, upon Athens’ second attempt to capture Syracuse, destroyed and enslaved the Athenian fleet. After the fleet’s destruction, Athens was in disarray, with many of its Ionian allies rebelling. While Athens did have a minor resurgence under Alcibiades, the Spartan commander Lysander brought Athens to heel with a skillful alliance with Persia and the destruction of Athenian grain reserves. Athens and its allies surrendered by 404 BCE, and Athens was made a tributary state of Sparta.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_8">
+			<Text>Spartan Hegemony</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_8">
+			<Text>After the defeat of Athens, Sparta achieved a period of sustained dominance in Greece from 404 to 371 BCE. The principal events of this period were Sparta’s incursions into Persian affairs, the Corinthian War, and the Boeotian War. Sparta’s incursions into Persia included its support for Cyrus the younger’s unsuccessful bid for the throne and an attempt to defend the Ionian colonies in Anatolia that also ended in Spartan defeat.[NEWLINE][NEWLINE]The Corinthian War simultaneously revealed the cracks in Spartan dominance and further solidified it. The course of the conflict pitted Sparta against all five other major powers of the region: Thebes, Argos, Athens, Corinth, and Persia, though the Persians did switch sides by the conflict’s end. While Sparta was able to fight these powers to a stalemate on land, it suffered severe losses at sea, ending Spartan ambition to a truly thalassocratic empire. In fact, Athens would regain much of its own naval empire during the war, after those colonies were left undefended after the Persian destruction of the Spartan navy. However, Spartan hegemony was reinforced by the war’s end, with the King’s Peace of 387 giving Sparta power to enforce the peace in Greece, and the cost of the Ionian colonies.[NEWLINE][NEWLINE]The Boeotian War spelled the end of Spartan hegemony. In 378 BC, Thebes began its revolt against Sparta. Athens aided the rebellious Thebans, and Sparta proved unable to bring them to heel. The affair worsened for Sparta as the war waged, with the Spartan fleet being defeated by Athens and independent Thebes increasingly claiming hegemony over all of Boeotia. In 371, after the breakdown of peace negotiations due to Thebes signing as a representative of all Boeotia, Sparta was defeated handily by Thebes at the Battle of Leuctra. Never again would Sparta dominate Greek affairs.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_HEADING_9">
+			<Text>Sparta after Hegemony</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_TEXT_9">
+			<Text>Over the next two centuries, under Theban, Macedonian, and Roman Hegemony, Sparta would remain proud and independent, or at the very least more independent than most Greek states. It would struggle mightily under these yokes, and would always remain devoted to its Lycurgian rites and custom. Sparta’s ultimate subjugation would come in the second half of the 2nd Century BCE, wherein it was forced into the Achaean League and then conquered after that group’s unsuccessful revolt against Rome.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_FACTOID_HEADING">
+			<Text>Factoids</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_SPARTA_FACTOID_TEXT">
+			<Text>Contrary to popular belief, Sparta was in fact ruled by two kings - one from each historial lineage of the throne.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_LIVED">
+			<Text>c. 540 BC - 480 BC</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_NAME">
+			<Text>Leonidas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_SUBTITLE">
+			<Text>King of Sparta</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_TEXT_1">
+			<Text>Leonidas I was one of two Kings of Sparta during the middle phase of the Persian War. An able and respected commander, Leonidas was chosen to head up the defense of the pass at Thermopylae, the bulwark that would decide whether or not the armies of Xerxes could enter Boeotia, and then the rest of the Greek mainland. The outnumbered Greek forces held off the Persians for three days, but it was Leonidas’ heroic last stand with his Hippeis of 300 Spartans on the last day that allowed for the escape of the remainder of the Greek force. Though he perished in battle, his sacrifice allowed for the eventual defeat of the Persians.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_HEADING_2">
+			<Text>Early Life</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_TEXT_2">
+			<Text>Leonidas was born the third son of the Agiad Spartan King Anaxandridas I, though only the second from his first wife. As such, Leonidas was not expected to take the Spartan throne, and received the typical education of a Spartan boy. Unlike most kings of Sparta, Leonidas went through the full agoge, and lived as a normal, albeit noble Spartan for most of his life. Meanwhile, his two older brothers, Cleomenes and Dorieus, squabbled over the throne. Tensions rose between the half-brothers to the point that Dorieus abandoned Sparta to colonize North Africa and Sicily. His expeditions proved to be his doom— Dorieus was expelled from Libya by Carthage, and killed by Segesta in Sicily.[NEWLINE][NEWLINE]Cleomenes ascended to the Agiad throne in around 519 BCE and proved to be a dynamic ruler of Sparta. He was one of the first Spartan kings to be truly interested in global affairs, interceding in Athenian politics to overthrow the tyrant Hippias and involving himself in the Ionian Revolt, the first stage of the Persian War. In his efforts to suss out Persian collaborateurs in Greece, he ran afoul of his co-king, Demaratus. Cleomenes then plotted to assassinate Demaratus, but was found out. Cleomenes was exiled, and only re-admitted when he threatened to invade Sparta. He was then imprisoned, where he died, likely by suicide. He was survived by no male heir, leaving behind only his daughter Gorgo, the wife of Leonidas.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_HEADING_3">
+			<Text>The Kingship</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_TEXT_3">
+			<Text>Leonidas ascended to the throne in 490 BCE, at the start of a ten year interbellum between the first and second stages of the Persian Wars. Not much is known about Leonidas’ kingship during this period, though it is clear that Sparta did much to prepare for the coming war. It is known that Sparta likely received a wax tablet with a hidden message from the former king Demaratus, who had taken refuge in Persia after being deposed. The tablet likely helped forewarn the Persian invasion of 480 BCE. Before the formal beginning of that phase of the conflict, Leonidas was elected military commander of the entirety of the Greek force, a move that was as much a vindication of Sparta’s prestige within Greece as Leonidas’ renown as an honorable and loyal commander.[NEWLINE][NEWLINE]The Persian army began its invasion of Greece in earnest in August 480, an inopportune time for the Greek Army. Two ceremonial commitments stymied full participation in the defense of the pass at Thermopylae at the time: the Olympic games and a Spartan Lunar festival known as the Carnea. To fully commit military forces during either of those occasions was highly irregular. Nevertheless, when reports of a Persian advance to the pass became known, the ephors of Sparta allowed Leonidas to lead his Hippeis of 300 bodyguards to defend the pass, the gateway into Greece.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_HEADING_4">
+			<Text>Thermopylae</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_TEXT_4">
+			<Text>While pop culture has mythologized the valiant last stand of 300 Spartans against the myriad forces of Persia, the Battle of Thermopylae was actually a longer, more diverse affair. To wit: the 300 Spartans made up a relatively small fraction of the total Greek force. According to Herodotus, the Spartans were joined by 900 Helots or Perioeci, around 3000 other Peloponnesians, 700 Thespians, 400 Thebans, 1000 Phocians, and assorted other Greeks to create a force of 6000 to 7000 soldiers. Of course, this force was still dwarfed by a Persian force that was, even at the smallest estimate, 10 times the size.[NEWLINE][NEWLINE]Even at a large disadvantage in terms of numerical strength, the Greeks managed to hold their own for two days of battle, largely due to Leonidas’ able command of the phalanx of Spartans that formed the front lines of the Greek force. The positioning of the Greek army, safely ensconced in the mountain pass of Thermopylae, allowed them to avoid dealing with the brunt of the Persian assault at once. The Persians instead had to face a near-impenetrable phalanx head-on.[NEWLINE][NEWLINE]Unfortunately for the Greeks, there was one flaw in their seemingly-impenetrable mountain fortress. A local shepherd led the Persians to a mountain path from the Persian position that led to the Greek camp. When Persia took this path, Leonidas immediately sprung into action. The vast majority of the Greek force retreated, to ensure the strength of the army in future battles. Leonidas and his 300 Spartans, as well as the Helots, 700 Thespians, and 400 Thebans, remained to hold off the Persians for as long as possible. While Leonidas’ forces held off the Persians valiantly, and allowed for the escape of the remainder of the Greek force, the Persians eventually defeated them, killing all of them save for the Thebans, who surrendered. The Persians, in an act of extreme disrespect, made plans to desecrate Leonidas’ body, crucifying him and putting his severed head on a stake.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_HEADING_5">
+			<Text>Judgement of History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LEONIDAS_TEXT_5">
+			<Text>Leonidas was memorialized throughout Sparta and Greece for his valiant sacrifice, especially after the Greek victory in the Persian Wars. At the site of the battle, a monument of a stone lion was erected in honor of the Spartan forces, and Leonidas is believed to be depicted as part of the Acropolis in Athens. His remains were also exhumed and reburied in a hero’s grave in Sparta, and a hero cult existed around his legend for centuries after his death. Western pop culture has remained fascinated with Leonidas’ last stand even to the present day. Two quotations principally define the legacy of Leonidas: “Stranger! To Sparta say, her faithful band / Here lie in death, remembering her command,” the epigram written by the lyric poet Simonides, and “Molon Labe” (“Come and Take It!”), the defiant response of Leonidas to the advancing Persians.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_SPARTA_HOPLITE">
+			<Text>Spartiate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_SPARTA">
+			<Text>Unique Spearman replacement. Only the Spartans may build it. Gains a 20% [ICON_STRENGTH] Combat Strength bonus when defending. Gains +2 [ICON_STRENGTH] Combat Strength when it moves adjacent to 3 enemy units and +5 [ICON_STRENGTH] Combat Strength when it moves adjacent to at least 4 enemy units.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_SPARTAN_BARRACKS">
+			<Text>Spartan Barracks</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_SPARTAN_BARRACKS_HELP">
+			<Text>Unique Barracks replacement. Only the Spartans may build it. Spawns a free [COLOR_POSITIVE_TEXT]Helot[ENDCOLOR] unit in its city upon finishing construction. Provides +3% Military Unit [ICON_PRODUCTION] Production for every 5 [ICON_PEACE] Faith per turn this city generates.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELOT">
+			<Text>Helot</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_HELOT">
+			<Text>Relatively weak unit that may not melee attack with 1 [ICON_RANGE_STRENGTH] Range.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELOT_STRATEGY">
+			<Text>May only be acquired by building a Spartan Barracks. Use as garrison units or to supplement your military.</Text>
+		</Row>
 
 
 

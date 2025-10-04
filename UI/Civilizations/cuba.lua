@@ -30,15 +30,14 @@ function CubaCultureYoink(player_id)
             and other_player:GetCapitalCity() ~= nil
             and Teams[player:GetTeam()]:IsHasMet(other_player:GetTeam())
             then
-               print(number_to_add)
                local other_capital = other_player:GetCapitalCity()
-               number_to_add = (number_to_add + math.floor(other_capital:GetBaseJONSCulturePerTurn() * .20) )
-               print(number_to_add)
+               number_to_add = (number_to_add + math.floor(other_capital:GetBaseJONSCulturePerTurn() * .50) )
             end
          end
 
       end
-      capital:SetNumRealBuilding(GameInfoTypes["BUILDING_DUMMY_CULTURE1"], number_to_add)
+	  --new function, maybe unstable?
+      player:SetJONSCulturePerTurnForFree(number_to_add)
    end
 
 end
