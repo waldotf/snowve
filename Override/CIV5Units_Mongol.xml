@@ -18285,7 +18285,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL_HELP"> 
 			<Text>
-				Spawns a Great General.
+				-1 [ICON_CITIZEN] Population. Spawns a Mongolian Khan.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE_HELP"> 
@@ -142983,7 +142983,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ALT" />
 		<Row Tag="TXT_KEY_BELIEF_ALT">
-			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [ICON_TRADE] City Connections</Text>
+			<Text>+3 [ICON_PEACE] Faith from [ICON_TRADE] City Connections</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ALT_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ALT_SHORT">
@@ -143306,7 +143306,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] from Stables. +1 [ICON_HAPPINESS_1] Happiness and +3 [ICON_PRODUCTION] Production from Forges.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture from Forges.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_FUKUJIN_SHORT">
 			<Text>Fukujin</Text>

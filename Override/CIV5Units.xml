@@ -28662,9 +28662,21 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
@@ -44758,7 +44770,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GOLEM_SACRIFICE_GENERAL</BuildingType> 
-			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
+			<UnitType>UNIT_MONGOL_KHAN</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
 	</Building_FreeUnits>
@@ -91604,7 +91616,7 @@ Fruitstrike
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -97349,7 +97361,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield> 
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<LocalPopulationChange>0</LocalPopulationChange>
+			<LocalPopulationChange>-1</LocalPopulationChange>
 		</Row>
 	</Buildings>
 
@@ -278702,7 +278714,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ROCKET_CORPS</UnitType>
-			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
+			<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_TANK</UnitType>
@@ -307878,8 +307890,8 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_DYNAMITE</PrereqTech>
-			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_ROCKET_ARTILLERY</GoodyHutUpgradeUnitClass>
+			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_HEAVY_ARTILLERY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>40</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -311876,11 +311888,6 @@ Fruitstrike
 			<BeliefType>BELIEF_ALT</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ALT</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 
