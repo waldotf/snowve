@@ -44770,7 +44770,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GOLEM_SACRIFICE_GENERAL</BuildingType> 
-			<UnitType>UNIT_MONGOL_KHAN</UnitType> 
+			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
 	</Building_FreeUnits>

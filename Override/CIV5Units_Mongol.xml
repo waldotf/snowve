@@ -18285,7 +18285,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL_HELP"> 
 			<Text>
-				-1 [ICON_CITIZEN] Population. Spawns a Mongolian Khan.
+				-1 [ICON_CITIZEN] Population. Spawns a Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE_HELP"> 
