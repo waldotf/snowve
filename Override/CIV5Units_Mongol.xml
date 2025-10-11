@@ -143483,6 +143483,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_KIVA">
 			<Text>Kiva</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_HUACA">
+			<Text>Use 90 [ICON_PEACE] Faith to purchase Huaca (+3 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_HUACA_SHORT">
+			<Text>Huaca</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HUACA">
+			<Text>Huaca</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSEN_SHORT">
 			<Text>Shinsen</Text>
 		</Row>
