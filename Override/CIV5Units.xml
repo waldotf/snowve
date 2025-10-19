@@ -28662,9 +28662,21 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ANOINTED_DEFENDERS</BeliefType>
@@ -28712,7 +28724,13 @@ Fruitstrike
 			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>8</YieldChange>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SACRED_WATERS</BeliefType>
@@ -36261,6 +36279,12 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
+			<Type>BELIEF_HUACA</Type>
+			<Description>TXT_KEY_BELIEF_HUACA</Description>
+			<ShortDescription>TXT_KEY_BELIEF_HUACA_SHORT</ShortDescription>
+			<Follower>true</Follower>
+		</Row>
+		<Row>
 			<Type>BELIEF_MAN</Type>
 			<Description>TXT_KEY_BELIEF_MAN</Description>
 			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
@@ -40090,6 +40114,11 @@ Fruitstrike
 			<Type>BUILDINGCLASS_SHINSEN</Type>
 			<DefaultBuilding>BUILDING_SHINSEN</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_HUACA</Type>
+			<DefaultBuilding>BUILDING_HUACA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HUACA</Description>
 		</Row>
 		<Row>
 			<Type>BUILDINGCLASS_MAN</Type>
@@ -44758,7 +44787,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GOLEM_SACRIFICE_GENERAL</BuildingType> 
-			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
+			<UnitType>UNIT_MONGOLIAN_KHAN</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
 	</Building_FreeUnits>
@@ -50254,6 +50283,16 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_KIVA</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HUACA</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HUACA</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
@@ -91604,7 +91643,7 @@ Fruitstrike
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
 			<HolyCity>false</HolyCity>
-			<NumCityCostMod>30</NumCityCostMod>
+			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
@@ -93881,6 +93920,25 @@ Fruitstrike
 			<PortraitIndex>32</PortraitIndex>
 			<FaithBuilding>true</FaithBuilding>
 			<LocalPopulationChange>1</LocalPopulationChange>
+		</Row>
+		<Row>
+			<Type>BUILDING_HUACA</Type>
+			<BuildingClass>BUILDINGCLASS_HUACA</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>120</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<Happiness>0</Happiness>
+			<Description>TXT_KEY_BUILDING_HUACA</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_HUACA_STRATEGY</Strategy>
+			<ConquestProb>100</ConquestProb>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>32</PortraitIndex>
+			<FaithBuilding>true</FaithBuilding>
+			<LocalPopulationChange>0</LocalPopulationChange>
 		</Row>
 		<Row>
 			<Type>BUILDING_SIAM_TRAIT</Type>
@@ -97349,7 +97407,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield> 
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<LocalPopulationChange>0</LocalPopulationChange>
+			<LocalPopulationChange>-1</LocalPopulationChange>
 		</Row>
 	</Buildings>
 
@@ -278702,7 +278760,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_ROCKET_CORPS</UnitType>
-			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
+			<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_TANK</UnitType>
@@ -307878,8 +307936,8 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_DYNAMITE</PrereqTech>
-			<ObsoleteTech>TECH_ROCKETRY</ObsoleteTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_ROCKET_ARTILLERY</GoodyHutUpgradeUnitClass>
+			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_HEAVY_ARTILLERY</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>40</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -310459,6 +310517,10 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_SHINSEN</BuildingClassType>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_HUACA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HUACA</BuildingClassType>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_MAN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MAN</BuildingClassType>
 		</Row>
@@ -311876,11 +311938,6 @@ Fruitstrike
 			<BeliefType>BELIEF_ALT</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ALT</BeliefType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 
