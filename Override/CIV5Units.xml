@@ -309908,7 +309908,7 @@ Fruitstrike
 			<ResearchPercent>100</ResearchPercent>
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent>
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod>
-			<NumCitiesTechCostMod>5</NumCitiesTechCostMod>
+			<NumCitiesTechCostMod>0</NumCitiesTechCostMod>
 			<AdvancedStartPointsMod>80</AdvancedStartPointsMod>
 			<EstimatedNumCities>13</EstimatedNumCities>
 			<PortraitIndex>0</PortraitIndex>
@@ -310020,7 +310020,7 @@ Fruitstrike
 			<ResearchPercent>120</ResearchPercent>
 			<NumCitiesUnhappinessPercent>80</NumCitiesUnhappinessPercent>
 			<NumCitiesPolicyCostMod>7.5</NumCitiesPolicyCostMod>
-			<NumCitiesTechCostMod>3.75</NumCitiesTechCostMod>
+			<NumCitiesTechCostMod>0</NumCitiesTechCostMod>
 			<AdvancedStartPointsMod>110</AdvancedStartPointsMod>
 			<EstimatedNumCities>80</EstimatedNumCities>
 			<PortraitIndex>4</PortraitIndex>
@@ -310048,7 +310048,7 @@ Fruitstrike
 			<ResearchPercent>130</ResearchPercent>
 			<NumCitiesUnhappinessPercent>60</NumCitiesUnhappinessPercent>
 			<NumCitiesPolicyCostMod>5</NumCitiesPolicyCostMod>
-			<NumCitiesTechCostMod>2.5</NumCitiesTechCostMod>
+			<NumCitiesTechCostMod>0</NumCitiesTechCostMod>
 			<AdvancedStartPointsMod>120</AdvancedStartPointsMod>
 			<EstimatedNumCities>132</EstimatedNumCities>
 			<PortraitIndex>5</PortraitIndex>
