@@ -28724,7 +28724,7 @@ Fruitstrike
 			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>5</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
