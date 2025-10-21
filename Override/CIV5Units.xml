@@ -29283,6 +29283,11 @@ Fruitstrike
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_KABBALAH</BeliefType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
