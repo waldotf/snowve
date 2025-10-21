@@ -36349,7 +36349,7 @@ Fruitstrike
 			<Enhancer>true</Enhancer>
 		</Row>
 		<Row>
-			<Type>BELIEF_DHARMA</Type>
+		<Type>BELIEF_DHARMA</Type>
 			<Description>TXT_KEY_BELIEF_DHARMA</Description>
 			<ShortDescription>TXT_KEY_BELIEF_DHARMA_SHORT</ShortDescription>
 			<Enhancer>true</Enhancer>
@@ -36384,6 +36384,7 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_ALAMR_SHORT</ShortDescription>
 			<Enhancer>true</Enhancer>
 		</Row>
+
 		<Delete Type="BELIEF_CHORAL_MUSIC" />
 		<Delete Type="BELIEF_MONASTERIES" />
 		<Delete Type="BELIEF_PEACE_GARDENS" />
@@ -36590,6 +36591,15 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
 		</Row>
+
+		<Row>
+			<Type>BELIEF_FERTILITY_RITES</Type>
+			<Description>TXT_KEY_BELIEF_FERTILITY_RITES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_FERTILITY_RITES_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+			<CityGrowthModifier>5</CityGrowthModifier>
+		</Row>
+
 	</Beliefs>
 
 	<Table name="BuildFeatures">
