@@ -2596,3 +2596,115 @@ end
 
 -- Hook the function to building construction events
 GameEvents.CityConstructed.Add(GolemSacrificeNotification)
+
+-- Fertility Rites Pantheon City Growth Reward
+local fertilityRitesBeliefID = GameInfoTypes["BELIEF_FERTILITY_RITES"]
+local fertilityRitesFaithReward = 10
+local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
+
+local function ReligionHasFertilityRites(religionID)
+	if not religionID or religionID == -1 or religionID == pantheonReligionID then
+		print("FertilityRites: ReligionHasFertilityRites -> invalid religion", religionID)
+		return false
+	end
+
+	local beliefs = {}
+	Game.GetReligionBeliefs(religionID, beliefs)
+	print(string.format("FertilityRites: Checking religion %d for Fertility Rites (%d beliefs)", religionID, #beliefs))
+	for _, beliefID in ipairs(beliefs) do
+		if beliefID == fertilityRitesBeliefID then
+			print("FertilityRites: Religion", religionID, "contains Fertility Rites")
+			return true
+		end
+	end
+
+	print("FertilityRites: Religion", religionID, "does not contain Fertility Rites")
+	return false
+end
+
+	local function PlayerHasFertilityRites(player)
+		if not player or not player:IsAlive() then
+			return false
+		end
+
+		if player.HasBelief then
+			local success, result = pcall(player.HasBelief, player, fertilityRitesBeliefID)
+			if success and result then
+				print("FertilityRites: Player", player:GetID(), "has Fertility Rites via HasBelief")
+				return true
+			end
+		end
+
+		local pantheonBelief = player:GetBeliefInPantheon()
+		if pantheonBelief and pantheonBelief ~= -1 and pantheonBelief == fertilityRitesBeliefID then
+			print("FertilityRites: Player", player:GetID(), "has Fertility Rites pantheon belief")
+			return true
+		end
+
+		local foundedReligion = player:GetReligionCreatedByPlayer()
+		if foundedReligion and foundedReligion ~= -1 and ReligionHasFertilityRites(foundedReligion) then
+			print("FertilityRites: Player", player:GetID(), "founded religion with Fertility Rites")
+			return true
+		end
+
+		return false
+	end
+
+local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPopulation)
+	local plot = Map.GetPlot(cityX, cityY)
+	if not plot then
+		print("FertilityRites: Plot nil at", cityX, cityY)
+		return
+	end
+
+	local city = plot:GetPlotCity()
+	if not city then
+		print("FertilityRites: No city at plot", cityX, cityY)
+		return
+	end
+
+	local ownerID = city:GetOwner()
+	local owner = Players[ownerID]
+	if not owner or not owner:IsAlive() then
+		print("FertilityRites: Owner invalid or dead", ownerID)
+		return
+	end
+
+	if not oldPopulation or not newPopulation or newPopulation <= oldPopulation then
+		print(string.format("FertilityRites: Population change not a growth (old: %s, new: %s)", tostring(oldPopulation), tostring(newPopulation)))
+		return
+	end
+
+	print(string.format("FertilityRites: City growth detected - Player %d (%s), City %s (%d -> %d)", ownerID, owner:GetName(), city:GetName(), oldPopulation, newPopulation))
+
+	local hasFertilityRites = PlayerHasFertilityRites(owner)
+	if hasFertilityRites then
+		print("FertilityRites: Owner already has Fertility Rites pantheon or religion")
+	end
+
+	if not hasFertilityRites then
+		local majorityReligion = city:GetReligiousMajority()
+		print("FertilityRites: City majority religion", majorityReligion)
+		if ReligionHasFertilityRites(majorityReligion) then
+			hasFertilityRites = true
+			print("FertilityRites: Majority religion grants Fertility Rites to city owner")
+		end
+	end
+
+	if not hasFertilityRites then
+		print("FertilityRites: No Fertility Rites found for this growth")
+		return
+	end
+
+	print("FertilityRites: Granting", fertilityRitesFaithReward, "faith to player", ownerID)
+	owner:ChangeFaith(fertilityRitesFaithReward)
+
+	if ownerID == Game.GetActivePlayer() then
+		local hexPosition = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
+		local worldPosition = HexToWorld(hexPosition)
+		Events.AddPopupTextEvent(worldPosition, Locale.ConvertTextKey("[COLOR_YIELD_FAITH]+{1_Num}[ENDCOLOR] [ICON_PEACE]", fertilityRitesFaithReward))
+	end
+end
+
+GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
+

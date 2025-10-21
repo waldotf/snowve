@@ -13631,7 +13631,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				10% faster [ICON_FOOD] Growth Rate
+				5% faster [ICON_FOOD] Growth Rate. +10 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
@@ -13881,7 +13881,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
+				+1 [ICON_PEACE] Fatih, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -142866,7 +142866,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+3 [ICON_CULTURE] Culture in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
+			<Text>+3 [ICON_CULTURE] Culture and +2 [ICON_GOLD] in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
@@ -143342,7 +143342,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawk's Spirit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT">
-			<Text>+2 [ICON_FOOD] Food and +5 [ICON_PEACE] Faith from Aqueducts.</Text>
+			<Text>+2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Aqueducts.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
@@ -143484,7 +143484,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kiva</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HUACA">
-			<Text>Use 90 [ICON_PEACE] Faith to purchase Huaca (+3 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold)</Text>
+			<Text>Use 80 [ICON_PEACE] Faith to purchase Huaca (+3 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HUACA_SHORT">
 			<Text>Huaca</Text>
