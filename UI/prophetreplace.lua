@@ -2652,11 +2652,6 @@ end
 
 local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPopulation)
 	local plot = Map.GetPlot(cityX, cityY)
-	if not plot then
-		print("FertilityRites: Plot nil at", cityX, cityY)
-		return
-	end
-
 	local city = plot:GetPlotCity()
 	if not city then
 		print("FertilityRites: No city at plot", cityX, cityY)
@@ -2665,12 +2660,8 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 
 	local ownerID = city:GetOwner()
 	local owner = Players[ownerID]
-	if not owner or not owner:IsAlive() then
-		print("FertilityRites: Owner invalid or dead", ownerID)
-		return
-	end
 
-	if not oldPopulation or not newPopulation or newPopulation <= oldPopulation then
+	if newPopulation <= oldPopulation or newPopulation == 1 then
 		print(string.format("FertilityRites: Population change not a growth (old: %s, new: %s)", tostring(oldPopulation), tostring(newPopulation)))
 		return
 	end
