@@ -28724,7 +28724,7 @@ Fruitstrike
 			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>5</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HAWKS_SPIRIT</BeliefType>
@@ -29243,7 +29243,7 @@ Fruitstrike
 
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 
@@ -29281,6 +29281,11 @@ Fruitstrike
 			<BeliefType>BELIEF_KABBALAH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_KABBALAH</BeliefType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -36349,7 +36354,7 @@ Fruitstrike
 			<Enhancer>true</Enhancer>
 		</Row>
 		<Row>
-			<Type>BELIEF_DHARMA</Type>
+		<Type>BELIEF_DHARMA</Type>
 			<Description>TXT_KEY_BELIEF_DHARMA</Description>
 			<ShortDescription>TXT_KEY_BELIEF_DHARMA_SHORT</ShortDescription>
 			<Enhancer>true</Enhancer>
@@ -36384,6 +36389,7 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_ALAMR_SHORT</ShortDescription>
 			<Enhancer>true</Enhancer>
 		</Row>
+
 		<Delete Type="BELIEF_CHORAL_MUSIC" />
 		<Delete Type="BELIEF_MONASTERIES" />
 		<Delete Type="BELIEF_PEACE_GARDENS" />
@@ -36590,6 +36596,15 @@ Fruitstrike
 			<ShortDescription>TXT_KEY_BELIEF_ECUMENICAL_PATRIARCHATE_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
 		</Row>
+
+		<Row>
+			<Type>BELIEF_FERTILITY_RITES</Type>
+			<Description>TXT_KEY_BELIEF_FERTILITY_RITES</Description>
+			<ShortDescription>TXT_KEY_BELIEF_FERTILITY_RITES_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+			<CityGrowthModifier>5</CityGrowthModifier>
+		</Row>
+
 	</Beliefs>
 
 	<Table name="BuildFeatures">
@@ -309908,7 +309923,7 @@ Fruitstrike
 			<ResearchPercent>100</ResearchPercent>
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent>
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod>
-			<NumCitiesTechCostMod>5</NumCitiesTechCostMod>
+			<NumCitiesTechCostMod>0</NumCitiesTechCostMod>
 			<AdvancedStartPointsMod>80</AdvancedStartPointsMod>
 			<EstimatedNumCities>13</EstimatedNumCities>
 			<PortraitIndex>0</PortraitIndex>
@@ -310020,7 +310035,7 @@ Fruitstrike
 			<ResearchPercent>120</ResearchPercent>
 			<NumCitiesUnhappinessPercent>80</NumCitiesUnhappinessPercent>
 			<NumCitiesPolicyCostMod>7.5</NumCitiesPolicyCostMod>
-			<NumCitiesTechCostMod>3.75</NumCitiesTechCostMod>
+			<NumCitiesTechCostMod>0</NumCitiesTechCostMod>
 			<AdvancedStartPointsMod>110</AdvancedStartPointsMod>
 			<EstimatedNumCities>80</EstimatedNumCities>
 			<PortraitIndex>4</PortraitIndex>
@@ -310048,7 +310063,7 @@ Fruitstrike
 			<ResearchPercent>130</ResearchPercent>
 			<NumCitiesUnhappinessPercent>60</NumCitiesUnhappinessPercent>
 			<NumCitiesPolicyCostMod>5</NumCitiesPolicyCostMod>
-			<NumCitiesTechCostMod>2.5</NumCitiesTechCostMod>
+			<NumCitiesTechCostMod>0</NumCitiesTechCostMod>
 			<AdvancedStartPointsMod>120</AdvancedStartPointsMod>
 			<EstimatedNumCities>132</EstimatedNumCities>
 			<PortraitIndex>5</PortraitIndex>
