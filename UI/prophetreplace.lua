@@ -2686,9 +2686,13 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 	print("FertilityRites: Granting", fertilityRitesFaithReward, "faith to player", ownerID)
 	owner:ChangeFaith(fertilityRitesFaithReward)
 
-	local hexPosition = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
-	local worldPosition = HexToWorld(hexPosition)
-	Events.AddPopupTextEvent(worldPosition, Locale.ConvertTextKey("[COLOR_YIELD_FAITH]+{1_Num}[ENDCOLOR] [ICON_PEACE]", fertilityRitesFaithReward))
+	if owner:IsHuman() and ownerID == Game.GetActivePlayer() then
+		local hexPosition = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
+		local worldPosition = HexToWorld(hexPosition)
+		Events.AddPopupTextEvent(worldPosition, Locale.ConvertTextKey("[COLOR_YIELD_FAITH]+{1_Num}[ENDCOLOR] [ICON_PEACE]", fertilityRitesFaithReward))
+	else
+		print("FertilityRites: Popup skipped for the player who did not grow", ownerID)
+	end
 
 end
 
