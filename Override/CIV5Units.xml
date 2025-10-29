@@ -42,7 +42,7 @@
 			<Amount>1</Amount>
 			<OnlyMajority>false</OnlyMajority>
 		</Row>
-		<!-- On Fully converting bonus -->
+		<!-- On Fully converting bonus, adds to false amounts -->
 		<Row>
 			<PromotionType>PROMOTION_CONVERSION_PAYOUT</PromotionType>
 			<Yield>YIELD_FAITH</Yield>
@@ -259124,9 +259124,9 @@
 			<NumInterceptionChange>0</NumInterceptionChange> 
 			<EvasionChange>0</EvasionChange> 
 			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>5</EnemyHealChange> 
-			<NeutralHealChange>5</NeutralHealChange> 
-			<FriendlyHealChange>5</FriendlyHealChange> 
+			<EnemyHealChange>10</EnemyHealChange> 
+			<NeutralHealChange>10</NeutralHealChange> 
+			<FriendlyHealChange>10</FriendlyHealChange> 
 			<SameTileHealChange>0</SameTileHealChange> 
 			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
 			<EnemyDamageChance>0</EnemyDamageChance> 
