@@ -135433,7 +135433,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ"> 
 			<Text>
-				Sea [ICON_INTERNATIONAL_TRADE] Trade Routes cannot be plundered. Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital. Gain +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture for each net import or export of a luxury.
+				Recieve +1 [ICON_CULTURE] Culture for each net import or export of a luxury.[NEWLINE]Units may embark without sailing, recieve one bonus movement embarked, and may disembark for only one movement.[NEWLINE]Upon the discovery of Compass, receive a free [ICON_INTERNATIONAL_TRADE] trade route and a Cargo Ship appears in the [ICON_CAPITAL] Capital. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VENEZ_SHORT"> 
