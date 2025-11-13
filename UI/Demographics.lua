@@ -30,7 +30,7 @@ function BuildTables()
         m_ApprovalTable[ i ] = 0;
         m_LiteracyTable[ i ] = 0;
         
-        if iTurn <= 10 then
+        if iTurn >= 10 then
             m_PopulationTable[ i ] = GetPopulationValue( i );
             m_FoodTable[ i ] = GetFoodValue( i );
             m_ProductionTable[ i ] = GetProductionValue( i );
