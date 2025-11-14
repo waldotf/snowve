@@ -19,6 +19,7 @@ local m_bIsEndGame = (ContextPtr:GetID() == "EndGameDemographics");
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function BuildTables()
+    local iTurn = Game.GetGameTurn();
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
         m_PopulationTable[ i ] = 0;
         m_FoodTable[ i ] = 0;
@@ -29,14 +30,16 @@ function BuildTables()
         m_ApprovalTable[ i ] = 0;
         m_LiteracyTable[ i ] = 0;
         
-        m_PopulationTable[ i ] = GetPopulationValue( i );
-        m_FoodTable[ i ] = GetFoodValue( i );
-        m_ProductionTable[ i ] = GetProductionValue( i );
-        m_GoldTable[ i ] = GetGoldValue( i );
-        m_LandTable[ i ] = GetLandValue( i );
-        m_ArmyTable[ i ] = GetArmyValue( i );
-        m_ApprovalTable[ i ] = GetApprovalValue( i );
-        m_LiteracyTable[ i ] = GetLiteracyValue( i );
+        if iTurn >= 10 then
+            m_PopulationTable[ i ] = GetPopulationValue( i );
+            m_FoodTable[ i ] = GetFoodValue( i );
+            m_ProductionTable[ i ] = GetProductionValue( i );
+            m_GoldTable[ i ] = GetGoldValue( i );
+            m_LandTable[ i ] = GetLandValue( i );
+            m_ArmyTable[ i ] = GetArmyValue( i );
+            m_ApprovalTable[ i ] = GetApprovalValue( i );
+            m_LiteracyTable[ i ] = GetLiteracyValue( i );
+        end
     end
 end
 
