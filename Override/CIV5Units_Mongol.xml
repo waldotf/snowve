@@ -18275,12 +18275,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE"> 
 			<Text>
-				Cherish: Golem
+				Golem: Cherish the Golem
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL"> 
 			<Text>
-				Sacrifice: General
+				Golem: Sacrifice for General
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL_HELP"> 
