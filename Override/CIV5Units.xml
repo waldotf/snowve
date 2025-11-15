@@ -259874,11 +259874,6 @@ Fruitstrike
 		<Delete />
 		<Row>
 			<TraitType>TRAIT_VENEZ</TraitType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_VENEZ</TraitType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -259892,12 +259887,6 @@ Fruitstrike
 
 	<Trait_YieldChangesPerExportedLuxury>
 		<Delete />
-
-		<Row>
-			<TraitType>TRAIT_VENEZ</TraitType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
-		</Row>
 		<Row>
 			<TraitType>TRAIT_VENEZ</TraitType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -265757,7 +265746,7 @@ Fruitstrike
 			<GoldenAgeGreatArtistRateModifier>0</GoldenAgeGreatArtistRateModifier>
 			<GoldenAgeGreatMusicianRateModifier>0</GoldenAgeGreatMusicianRateModifier>
 			<GoldenAgeGreatWriterRateModifier>0</GoldenAgeGreatWriterRateModifier>
-			<ExtraEmbarkMoves>0</ExtraEmbarkMoves>
+			<ExtraEmbarkMoves>1</ExtraEmbarkMoves>
 			<NaturalWonderFirstFinderGold>0</NaturalWonderFirstFinderGold>
 			<NaturalWonderSubsequentFinderGold>0</NaturalWonderSubsequentFinderGold>
 			<NaturalWonderYieldModifier>0</NaturalWonderYieldModifier>
@@ -265787,8 +265776,8 @@ Fruitstrike
 			<MoveFriendlyWoodsAsRoad>false</MoveFriendlyWoodsAsRoad>
 			<FasterAlongRiver>false</FasterAlongRiver>
 			<FasterInHills>false</FasterInHills>
-			<EmbarkedAllWater>false</EmbarkedAllWater>
-			<EmbarkedToLandFlatCost>false</EmbarkedToLandFlatCost>
+			<EmbarkedAllWater>true</EmbarkedAllWater>
+			<EmbarkedToLandFlatCost>true</EmbarkedToLandFlatCost>
 			<NoHillsImprovementMaintenance>false</NoHillsImprovementMaintenance>
 			<TechBoostFromCapitalScienceBuildings>false</TechBoostFromCapitalScienceBuildings>
 			<StaysAliveZeroCities>false</StaysAliveZeroCities>
@@ -265806,7 +265795,6 @@ Fruitstrike
 			<FreeUnit>UNITCLASS_MERCHANT</FreeUnit> 
 			<FreeUnitPrereqTech>TECH_COMPASS</FreeUnitPrereqTech>
 			-->
-			<SeaTradeRoutesArePlunderImmune>true</SeaTradeRoutesArePlunderImmune>
 			<TradePartnerYieldFlatBonusPerEra>0</TradePartnerYieldFlatBonusPerEra>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
