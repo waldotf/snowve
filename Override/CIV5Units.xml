@@ -36220,6 +36220,7 @@ Fruitstrike
 		<Delete Type="BELIEF_MONASTERIES" />
 		<Delete Type="BELIEF_MANDIRS" />
 		<Delete Type="BELIEF_GURDWARAS" />
+		<Delete Type="BELIEF_STARLIGHT" />
 		<Row>
 			<ID>120</ID>
 			<Type>BELIEF_GOD_OF_LUCK</Type>
