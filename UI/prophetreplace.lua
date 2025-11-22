@@ -2713,7 +2713,7 @@ function InitializeTweakedScoringOverride()
 end
 
 function CheckTweakedScoringReset()
-    local currentTurn = Game.GetGameTurn()
+    local currentTurn = Game.GetElapsedGameTurns()
     
     -- After turn 10, restore the original setting
     if currentTurn >= 10 and not hasRestoredTweakedScoring then
