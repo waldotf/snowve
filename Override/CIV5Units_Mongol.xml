@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.10.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.10.9[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -18275,12 +18275,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE"> 
 			<Text>
-				Cherish: Golem
+				Golem: Cherish the Golem
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL"> 
 			<Text>
-				Sacrifice: General
+				Golem: Sacrifice for General
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_GENERAL_HELP"> 
@@ -66765,7 +66765,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.10.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.10.9[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101445,7 +101445,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.10.8[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.10.9[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -143342,7 +143342,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawk's Spirit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT">
-			<Text>+2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Aqueducts.</Text>
+			<Text>+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Aqueducts and Granaries.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
