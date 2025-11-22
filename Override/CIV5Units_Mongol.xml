@@ -143342,7 +143342,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawk's Spirit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SPIRIT">
-			<Text>+2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Aqueducts.</Text>
+			<Text>+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Aqueducts and Granaries.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
 			<Text>Covenant</Text>
