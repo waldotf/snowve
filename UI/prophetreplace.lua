@@ -2698,32 +2698,3 @@ end
 
 GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
 
-
--- Ensures score is hidden for first 10 turns, then restores original setting
-local originalTweakedScoringValue = nil
-local hasRestoredTweakedScoring = false
-
-function InitializeTweakedScoringOverride()
-    originalTweakedScoringValue = Game.IsOption("GAMEOPTION_TWEAKED_SCORING")
-    print(string.format("TweakedScoring: Original value stored: %s", tostring(originalTweakedScoringValue)))
-    if not originalTweakedScoringValue then
-        Game.SetOption("GAMEOPTION_TWEAKED_SCORING", true)
-        print("TweakedScoring: Temporarily enabled for first 10 turns")
-    end
-end
-
-function CheckTweakedScoringReset()
-    local currentTurn = Game.GetElapsedGameTurns()
-    
-    -- After turn 10, restore the original setting
-    if currentTurn >= 10 and not hasRestoredTweakedScoring then
-        if originalTweakedScoringValue ~= nil then
-            Game.SetOption("GAMEOPTION_TWEAKED_SCORING", originalTweakedScoringValue)
-            hasRestoredTweakedScoring = true
-            print(string.format("TweakedScoring: Restored to original value (%s) after turn 10", tostring(originalTweakedScoringValue)))
-        end
-    end   
-end
-
-Events.SequenceGameInitComplete.Add(InitializeTweakedScoringOverride)
-GameEvents.PlayerDoTurn.Add(CheckTweakedScoringReset)
