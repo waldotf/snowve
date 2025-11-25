@@ -10,6 +10,16 @@
 include( "FLuaVector" );
 include( "InstanceManager" );
 include( "Bombardment");
+-------------------------------------------------
+function OutputVersionChecker()
+    if Game.IsNetworkMultiPlayer() and Game.GetGameTurn(33) then
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.6[ENDCOLOR]"
+    Network.SendChat(message)  
+	end
+end
+
+Events.SequenceGameInitComplete.Add(OutputVersionChecker)
+-------------------------------------------------
 
 local g_InstanceManager = InstanceManager:new( "AlertMessageInstance", "AlertMessageLabel", Controls.AlertStack );
 local g_PopupIM = InstanceManager:new( "PopupText", "Anchor", Controls.PopupTextContainer );
@@ -108,7 +118,7 @@ end
 
 -- add all of the Interface Mode specific handling
 
-----------------------------------------------------------
+
 ----------------------------------------------------------
 function ClickSelect( wParam, lParam )
 
@@ -1286,7 +1296,6 @@ ContextPtr:LoadNewContext("nebraska")
 ContextPtr:LoadNewContext("tibet")
 ContextPtr:LoadNewContext("revealsides")
 ContextPtr:LoadNewContext("ethiopia")
---ContextPtr:LoadNewContext("greece")
 ContextPtr:LoadNewContext("blackfoot")
 ContextPtr:LoadNewContext("california")
 ContextPtr:LoadNewContext("greatbritain")
@@ -1310,5 +1319,6 @@ ContextPtr:LoadNewContext("england")
 ContextPtr:LoadNewContext("sparta")
 ContextPtr:LoadNewContext("macedonia")
 ContextPtr:LoadNewContext("korea")
+
 
 

@@ -9,7 +9,10 @@
 
 
 <Button ID="kRandomizerButton" Anchor="C,T" Size="500,20" Offset="0,25">
-    <Label Anchor="C,T" String="Random Civ List" Font="TwCenMT24" />
+    <Label Anchor="C,T" String="Random Civ" Font="TwCenMT24" />
+</Button>
+<Button ID="kSimpleRandomizerButton" Anchor="R,T" Size="500,20" Offset="150,25">
+    <Label Anchor="R,T" String="Random Civ List" Font="TwCenMT24" />
 </Button>
 
 

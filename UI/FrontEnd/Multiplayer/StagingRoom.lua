@@ -2012,11 +2012,34 @@ end);
 -------------------------------------------------
 -- Define a table with all available civilizations
 local civilizations = {
-    "Afghanistan", "Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Ayyubids", "Aztecs", "Babylon", "Bavaria", "Belgium", "Blackfoot", "Boers", "Bohemia", "Bolivia", "Brazil", "Brunei", "Brunei", "Bulgaria", "Burma",
+    "Afghanistan", "Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Ayyubids", "Aztecs", "Babylon", "Bavaria", "Belgium", "Blackfoot", "Boers", "Bohemia", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma",
 	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
 	"Hawai'i", "Hittites", "Hungary", "Huns", "Iceland", "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy", "Japan", "Jerusalem", "Khmer", "Kongo", "Korea", "Lithuania", "Macedonia", "Madagascar", "Manchuria", "Maori", 
 	"Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
 	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus", "Ethiopia", "Greece", "Morocco", "Polynesia", "United Kingdom"
+}
+
+local simplecivs = {
+    "Afghanistan", "Aksum", "America", "Arabia", "Argentina", "Assyria", "Ayyubids", "Aztecs",
+	"Babylon", "Belgium", "Boers", "Bulgaria", "Bolivia", 
+	"Canada", "Celts", "China", "Colombia",
+	"Egypt", "England", 
+	"Finland", "Franks",
+	"Gauls", "Goths", 
+	"Hittites", "Hungary", "Huns",
+	"Inca", "India", "Ireland", "Iroquois", "Italy", 
+	"Japan", "Japan", "Jerusalem",
+	"Korea",
+	"Macedonia", "Maori", "Maurya", "Mexico", "Moors", 
+	"Netherlands", "Normandy", "Norway", 
+	"Palmyra", "Papal States", "Persia", "Poland", "Prussia",
+	"Romania", "Rome", "Russia",
+	"Scotland", "Shoshone", 
+	"Portugal",
+	"Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Switzerland", 
+	"Tibet",
+	"Wales",
+	"Zimbabwe"
 }
 
 
@@ -2049,6 +2072,36 @@ function InitializeRandomizerButton()
 end
 
 InitializeRandomizerButton()
+
+
+function GetRandomSimpleCivilizations()
+    local chosenCivs = {}
+    local civPool = { unpack(simplecivs) }  
+
+    for i = 1, 5 do
+        local randomIndex = math.random(#civPool)
+        table.insert(chosenCivs, civPool[randomIndex])
+        table.remove(civPool, randomIndex)  -- Remove selected civilization to avoid duplicates
+    end
+
+    return table.concat(chosenCivs, ", ")
+end
+
+
+function OutputSimpleRandomCivsToChat()
+    local randomCivs = GetRandomSimpleCivilizations()
+    local message = "Random Civilizations: " .. randomCivs
+    Network.SendChat(message, -1)  
+end
+
+
+function InitializeSimpleRandomizerButton()
+    local simplerandomizerButton = Controls.kSimpleRandomizerButton
+    simplerandomizerButton:RegisterCallback(Mouse.eLClick, OutputSimpleRandomCivsToChat)
+    simplerandomizerButton:SetHide(false)
+end
+
+InitializeSimpleRandomizerButton()
 
 -------------------------------------------------
 AdjustScreenSize();
