@@ -2,7 +2,7 @@
 function NQMP_Exploration_Colonialism_OnFoundCity(iPlayer, iCityX, iCityY)
 print("NQMP_Exploration_Colonialism_OnFoundCity");
 	local player = Players[iPlayer]
-	local currentTurn = Game.GetGameTurn()
+	local currentTurn = Game.GetElapsedGameTurns()
 	if (player:HasPolicy(GameInfo.Policies["POLICY_HONOR"].ID) and currentTurn <= 80) then
 		local pPlot = Map.GetPlot(iCityX, iCityY)
 		local pCity = pPlot:GetPlotCity()
