@@ -414,6 +414,7 @@ function BuildControls()
             teamEntry.Root:SetSizeY( teamEntry.TeamStack:GetSizeY() + teamEntry.TeamName:GetSizeY() );
 
             g_TeamEntries[ iTeam ] = teamEntry;
+			
             g_SortTable[ tostring( teamEntry.Root ) ] = pTeam:GetScore();
         end
     end
@@ -440,25 +441,25 @@ function UpdateAndSort()
 	
   for iTeam, teamEntry in pairs( g_TeamEntries ) do
 		local pTeam = Teams[ iTeam ];
-    local score = pTeam:GetScore();
-	local iTurn = Game.GetGameTurn();
-	if iTurn == 33 then
-	teamEntry.Score:SetText( 0 );
-	else
-    teamEntry.Score:SetText( score );
-	end
+		local score = pTeam:GetScore();
+		local iTurn = Game.GetGameTurn();
+		if iTurn <= 10 then
+			teamEntry.Score:SetText( 0 );
+		else
+			teamEntry.Score:SetText( score );
+		end
 		teamEntry.TeamClickEntry:SetHide( not bIsNetworkMP );
 	
-    teamEntry.TeamStack:CalculateSize();
+		teamEntry.TeamStack:CalculateSize();
 		teamEntry.TeamBox:SetSizeX( teamEntry.TeamStack:GetSizeX() );
-    teamEntry.Root:SetSizeX( teamEntry.TeamStack:GetSizeX() );
-    teamEntry.TeamSeparator:SetSizeX( teamEntry.TeamStack:GetSizeX() - SEPARATOR_MARGIN);
-    teamEntry.TeamHeaderSeparator:SetSizeX( teamEntry.TeamStack:GetSizeX() - SEPARATOR_MARGIN);
-                  
-    g_SortTable[ tostring( teamEntry.Root ) ] = score;
-        
-    -- sort all the players on the team
-    teamEntry.TeamStack:SortChildren( MPListSort );
+		teamEntry.Root:SetSizeX( teamEntry.TeamStack:GetSizeX() );
+		teamEntry.TeamSeparator:SetSizeX( teamEntry.TeamStack:GetSizeX() - SEPARATOR_MARGIN);
+		teamEntry.TeamHeaderSeparator:SetSizeX( teamEntry.TeamStack:GetSizeX() - SEPARATOR_MARGIN);
+					
+		g_SortTable[ tostring( teamEntry.Root ) ] = score;
+			
+		-- sort all the players on the team
+		teamEntry.TeamStack:SortChildren( MPListSort );
 	end
     
   -- sort all of the teams
