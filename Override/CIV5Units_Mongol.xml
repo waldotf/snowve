@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.7[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -52164,7 +52164,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_ERA_1"> 
 			<Text>
-				Classical Era
+				[COLOR_POSITIVE_TEXT]Classical Era[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_ERA_1_ABBREV"> 
@@ -54959,7 +54959,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAMESPEED_QUICK"> 
 			<Text>
-				Quick
+				[COLOR_POSITIVE_TEXT]Quick[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAMESPEED_QUICK_HELP"> 
@@ -62368,7 +62368,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_DEITY"> 
 			<Text>
-				Perfect Dark
+				[COLOR_RED]PerfectDark[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_DEITY_HELP"> 
@@ -62413,7 +62413,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_PRINCE"> 
 			<Text>
-				Malros
+				[COLOR_POSITIVE_TEXT]Malros[ENDCOLOR
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_HANDICAP_PRINCE_HELP"> 
@@ -84216,7 +84216,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_FOUR_BILLION_YEARS"> 
 			<Text>
-				4 Billion Years
+				[COLOR_POSITIVE_TEXT]4 Billion Years[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_FOUR_CORNERS"> 
@@ -84436,7 +84436,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_NORMAL"> 
 			<Text>
-				Normal
+				[COLOR_POSITIVE_TEXT]Normal[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_NO_BUFFER_ZONES_HELP"> 
@@ -84706,7 +84706,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_TEMPERATE"> 
 			<Text>
-				Temperate
+				[COLOR_POSITIVE_TEXT]Temperate[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MAP_OPTION_TEMPERATURE"> 
@@ -101272,7 +101272,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Granaries.[NEWLINE][ICON_MINUS] Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Granaries.[NEWLINE][ICON_MINUS] Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +3 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101567,7 +101567,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GOODS_EXCHANGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Caravan[ENDCOLOR] and a free [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards [COLOR_POSITIVE_TEXT]Caravans[ENDCOLOR].[NEWLINE][ICON_MINUS] Allows for the [ICON_CAPITAL] Capital to send [ICON_FOOD] Food and [ICON_PRODUCTION] Production Trade Routes without a prerequisite building.
+				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Caravan[ENDCOLOR] and a free [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards [COLOR_POSITIVE_TEXT]Caravans[ENDCOLOR].[NEWLINE][ICON_MINUS] Allows for the [ICON_CAPITAL] Capital to send [ICON_FOOD] Food and [ICON_PRODUCTION] Production Trade Routes without a prerequisite building.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION"> 
@@ -102252,7 +102252,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_MINUS] Garrisoned units provide +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][ICON_MINUS] Provides 1 free [COLOR_POSITIVE_TEXT]Scout[ENDCOLOR] and [ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] near the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_MINUS] Garrisoned units provide +1 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][ICON_MINUS] Provides 1 free [COLOR_POSITIVE_TEXT]Scout[ENDCOLOR] and [ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] near the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102262,7 +102262,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.[NEWLINE][ICON_MINUS] 2 units are maintenance free.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102677,7 +102677,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] +3 [ICON_FOOD] Food in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.
+				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 
@@ -103107,7 +103107,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] equal to 75% of a defeated enemy's [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] Provides 1 free [COLOR_POSITIVE_TEXT]Warrior[ENDCOLOR] near the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] equal to 75% of a defeated enemy's [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] Provides 2 free [COLOR_POSITIVE_TEXT]Warrior[ENDCOLOR] near the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES"> 
@@ -141177,6 +141177,15 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_MONOLITH">
 			<Text>Monolith</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_MONOLITH_TEXT">
+			<Text>Provides -20% [ICON_STRENGTH] Combat Strength to units standing on this tile.[NEWLINE]Standing on a Monolith provides a team-wide small [ICON_RESEARCH] Science boost.[NEWLINE]Standing on 1 = 2% in all cities.[NEWLINE]Standing on 2 = 5% in all cities.[NEWLINE]Standing on 3 = 10% in all cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE">
+			<Text>Upgrade Now, Pay Never</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE_HELP">
+			<Text>Upgrades a military unit on top of this tile the same as if that unit had been upgraded by an ancient ruin. [COLOR_RED]Only upgrade unlocked by a tech that you currently have.[ENDCOLOR]</Text>
 		</Row>
 
 
