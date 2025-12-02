@@ -12,25 +12,25 @@
 	<Language_en_US>
 		<!-- Version Number, Leave at top -->
 		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD v34.9</Text>
+			<Text>LEKMOD v34.10</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.9[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.10[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.9[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.10[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.9[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.10[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.9[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.10[ENDCOLOR]</Text>
 		</Row>
 		<!-- END VERSION -->
 
@@ -9484,7 +9484,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 		<!-- Trait tags -->
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM_SHORT">
-			<Text>Skillful Traders</Text>
+			<Text>Colonizers of the Mediterranean</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
 			<Text>Upon the discovery of [ICON_TECH_SAILING] Sailing, receive a free Square Sail Ship. After the Discovery of [ICON_TECH_OPTICS] Optics, newly found cities start with +1 [ICON_CITIZEN] Population and award 50 [ICON_GOLD] Gold.</Text>
