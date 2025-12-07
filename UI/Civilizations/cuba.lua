@@ -31,7 +31,7 @@ function CubaCultureYoink(player_id)
             and Teams[player:GetTeam()]:IsHasMet(other_player:GetTeam())
             then
                local other_capital = other_player:GetCapitalCity()
-               number_to_add = (number_to_add + math.floor(other_capital:GetBaseJONSCulturePerTurn() * .50) )
+               number_to_add = (number_to_add + math.floor(other_capital:GetBaseJONSCulturePerTurn() * .25) )
             end
          end
 

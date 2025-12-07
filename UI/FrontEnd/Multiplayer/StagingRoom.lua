@@ -2015,7 +2015,7 @@ local civilizations = {
     "Afghanistan", "Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Ayyubids", "Aztecs", "Babylon", "Bavaria", "Belgium", "Blackfoot", "Boers", "Bohemia", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma",
 	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
 	"Hawai'i", "Hittites", "Hungary", "Huns", "Iceland", "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy", "Japan", "Jerusalem", "Khmer", "Kongo", "Korea", "Lithuania", "Macedonia", "Madagascar", "Manchuria", "Maori", 
-	"Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
+	"Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
 	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus", "Ethiopia", "Greece", "Morocco", "Polynesia", "United Kingdom"
 }
 
@@ -2042,6 +2042,135 @@ local simplecivs = {
 	"Zimbabwe"
 }
 
+local scivs = {
+    "Afghanistan", "Argentina", "Aztecs",
+	"Burma", "Byzantium", 
+	"Commonwealth", "China",
+	"England",
+	"Gauls", "Goths",
+	"Huns",
+	"Jerusalem",
+	"Macedonia", "Maurya", "Maya",
+	"Rome", "Russia",
+	"Sparta",
+	"Wales"
+}
+
+local acivs = {
+    "Akkad", "Aksum", "America", "Ayyubids",
+	"Bolivia", 
+	"California", "Celts", "Colombia",
+	"Denmark",
+	"Germany", "Greece",
+	"Hungary",
+	"Iroquois", "Italy",
+	"Khmer", "Korea",
+	"Maori", "Mexico", "Moors",
+	"Netherlands", "Normandy",
+	"Persia", "Prussia",
+	"Shoshone", "Siam",
+	"United Kingdom",
+	"Zulu"
+}
+
+local ccivs = {
+    "Arabia", "Armenia",
+	"Babylon", "Bavaria", "Belgium", "Bohemia", "Brazil", "Brunei", "Bulgaria",
+	"Carthage",
+	"France", "Franks", 
+	"Inca", "Ireland",
+	"Japan",
+	"Nebraska", "Norway",
+	"Poland",
+	"Romania",
+	"Songhai", "Spain", "Sumeria", "Switzerland"
+}
+
+local fcivs = {
+    "Assyria", "Australia", "Austria",
+	"Blackfoot", "Boers",
+	"Canada",
+	"Egypt",
+	"Finland",
+	"Greenland",
+	"Hittites",
+	"Iceland", "India", "Israel",
+	"Kongo",
+	"Lithuania",
+	"Scotland", 
+	"Mysore",
+	"Palmyra", "Papal States",
+	"Sweden",
+	"Tibet", "Timurids", "Turkey",
+	"Zimbabwe"
+}
+
+local g_TierPools = {
+    S = scivs,
+    A = acivs,
+    C = ccivs,
+    F = fcivs
+}
+
+-- Helper: get N unique random civs from a given list
+local function GetRandomCivsFromList(list, count)
+    local pool = {}
+    for i, v in ipairs(list) do
+        pool[i] = v
+    end
+
+    local chosen = {}
+    local maxCount = math.min(count, #pool)
+
+    for i = 1, maxCount do
+        local idx = math.random(#pool)
+        table.insert(chosen, pool[idx])
+        table.remove(pool, idx)
+    end
+
+    return chosen
+end
+
+function OutputRandomTierChoicesToChat()
+    -- Equal 25% chance for each tier
+    local tierOrder = { "S", "A", "C", "F" }
+    local randomTierKey = tierOrder[math.random(#tierOrder)]
+    local civList = g_TierPools[randomTierKey]
+
+    if not civList then
+        print("ERROR: No civ list for tier " .. tostring(randomTierKey))
+        return
+    end
+
+    -- We need 4 unique civs from that tier (2 per player)
+    local civs = GetRandomCivsFromList(civList, 4)
+    if #civs < 4 then
+        print("ERROR: Not enough civs in tier " .. tostring(randomTierKey) .. " to pick 4 unique civs.")
+        return
+    end
+
+    local p1civ1, p1civ2 = civs[1], civs[2]
+    local p2civ1, p2civ2 = civs[3], civs[4]
+
+    local tierLabel = string.upper(randomTierKey) .. " Tier"
+
+    local message = string.format(
+        "%s | Player 1: %s, %s | Player 2: %s, %s",
+        tierLabel, p1civ1, p1civ2,
+        p2civ1, p2civ2
+    )
+
+    Network.SendChat(message, -1)
+end
+
+-- Hook up to your button
+function InitializeTierRandomizerButton()
+    local TierrandomizerButton = Controls.kTierRandomizerButton
+    TierrandomizerButton:RegisterCallback(Mouse.eLClick, OutputRandomTierChoicesToChat)
+    TierrandomizerButton:SetHide(false)
+end
+
+InitializeTierRandomizerButton()
 
 
 function GetRandomCivilizations()

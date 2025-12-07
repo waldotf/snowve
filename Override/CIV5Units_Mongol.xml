@@ -2598,7 +2598,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_NO_BARBARIANS"> 
 			<Text>
-				No Barbarians
+				[COLOR_POSITIVE_TEXT]No Barbarians[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_NO_BARBARIANS_TT"> 
@@ -5286,7 +5286,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COTHON_HELP"> 
 			<Text>
-				Only the Carthaginians may built it. Compared to the Watermill it costs less [ICON_PRODUCTION] Production, costs no [ICON_GOLD] Gold maintenance, provides 1 less [ICON_FOOD] Food, and Provides +1 [ICON_CULTURE] Culture.
+				Only the Carthaginians may built it. May be built on all freshwater, including lakes. Compared to the Watermill it costs less [ICON_PRODUCTION] Production, costs no [ICON_GOLD] Gold maintenance, and Provides +1 [ICON_CULTURE] Culture.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COURTHOUSE"> 
@@ -7529,7 +7529,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TEXTILE_HELP"> 
 			<Text>
-				Requires an improved source of Silk, Cotton, Dyes, Rubber, or Furs. Provides +2 [ICON_PRODUCTION] from those resources.
+				Requires an improved source of [ICON_RES_SILK] Silk, [ICON_RES_COTTON] Cotton, [ICON_RES_DYE] Dyes, [ICON_RES_RUBBER] Rubber, or [ICON_RES_FUR] Furs. Provides +1 [ICON_PRODUCTION] from those resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_THEATRE"> 
@@ -55184,7 +55184,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS"> 
 			<Text>
-				All Players Can Found Religions
+				[COLOR_POSITIVE_TEXT]All Players Can Found Religions[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS_HELP"> 
@@ -55234,7 +55234,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_END_TURN_TIMER_ENABLED"> 
 			<Text>
-				Enable Turn Timer
+				[COLOR_POSITIVE_TEXT]Enable Turn Timer[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_END_TURN_TIMER_ENABLED_HELP"> 
@@ -55304,7 +55304,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_ESPIONAGE"> 
 			<Text>
-				No Espionage
+				[COLOR_POSITIVE_TEXT]No Espionage[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_ESPIONAGE_HELP"> 
@@ -55314,7 +55314,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_GOODY_HUTS"> 
 			<Text>
-				No Ancient Ruins
+				[COLOR_POSITIVE_TEXT]No Ancient Ruins[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_GOODY_HUTS_HELP"> 
@@ -55374,7 +55374,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER"> 
 			<Text>
-				No Known Tech Cost Discount
+				[COLOR_POSITIVE_TEXT]No Known Tech Cost Discount[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER_HELP"> 
@@ -55444,7 +55444,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_QUICK_COMBAT"> 
 			<Text>
-				Quick Combat
+				[COLOR_POSITIVE_TEXT]Quick Combat[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_QUICK_COMBAT_HELP"> 
@@ -55454,7 +55454,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_QUICK_MOVEMENT"> 
 			<Text>
-				Quick Movement
+				[COLOR_POSITIVE_TEXT]Quick Movement[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_QUICK_MOVEMENT_HELP"> 
@@ -55484,7 +55484,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS"> 
 			<Text>
-				Custom Turn Timer is Relative
+				[COLOR_POSITIVE_TEXT]Custom Turn Timer is Relative[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS_HELP"> 
@@ -55514,7 +55514,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SIMULTANEOUS_TURNS"> 
 			<Text>
-				Simultaneous
+				[COLOR_POSITIVE_TEXT]Simultaneous[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SIMULTANEOUS_TURNS_HELP"> 
@@ -90079,7 +90079,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_PITBOSS_GAME"> 
 			<Text>
-				Pitboss
+				[COLOR_POSITIVE_TEXT]Pitboss[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_PITBOSS_GAME_TT"> 
@@ -101887,7 +101887,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +6 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold from the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +4 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold from the Grand Temple.[NEWLINE][ICON_MINUS] Temples and The Grand Temple may be constructed without Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -102262,7 +102262,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.[NEWLINE][ICON_MINUS] The Heroic Epic may be constructed without Iron Working.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -130811,7 +130811,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 8 [ICON_CITIZEN] Population.
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 7 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -130978,7 +130978,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA">
 			<Text>
-				Starts a 6 turn [ICON_GOLDEN_AGE] Golden Age
+				Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA_SHORT">
@@ -131003,7 +131003,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DARMA">
 			<Text>
-				+10 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the Grand Temple
+				+12 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the Grand Temple
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DARMA_SHORT">
@@ -131038,7 +131038,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ">
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Great Person tile improvements
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_RESEARCH] Science, +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Great Person tile improvements
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DISCIPLEZ_SHORT">
@@ -131193,7 +131193,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP">
 			<Text>
-				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities working any Specialist
+				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities working any Specialist
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GURUSHIPP_SHORT">
@@ -131339,7 +131339,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -131474,7 +131474,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MANDIRS">
 			<Text>
-				Use 60 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Mandirs[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from each Luxury Resource)
+				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Mandirs[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MANDIRS_SHORT">
@@ -131949,7 +131949,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC">
 			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +2[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Groceries, Censer Makers and Textile Mills.
+				+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
@@ -132029,7 +132029,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -135219,7 +135219,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Taking their name from the tree from which they crafted their diverse weaponry, the koa were feared above all other warriors in Hawaii. Their rigorous training, undertaken secretly in the night, honed their skills against enemy formations. Each sought mastery of Kapu Ku'ialua, often known simply as lua. Hawaii's indigenous martial art, lua focuses on joint locks, pressure points, and bone-shattering techniques, with an emphasis on strategy to compliment its role in oceanic warfare. Armed with this style, the koa fought with spears, staffs, slings, daggers, and hoe leiomano--an iconic shark-toothed weapon. In order to preserve the traditions of the koa, Kamehameha formed the pa ku'ialua--schools where young men continued to be trained in lua for decades after. </Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
-			<Text>Reveal Wonders</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Reveal Wonders[ENDCOLOR]</Text>
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP">
@@ -138456,7 +138456,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 2[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
+			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">

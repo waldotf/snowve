@@ -7,7 +7,9 @@
 </Button>
 
 
-
+<Button ID="kTierRandomizerButton" Anchor="C,T" Size="500,20" Offset="-500, 25">
+    <Label Anchor="C,T" String="Tiered Random Civ" Font="TwCenMT24" />
+</Button>
 <Button ID="kRandomizerButton" Anchor="C,T" Size="500,20" Offset="0,25">
     <Label Anchor="C,T" String="Random Civ" Font="TwCenMT24" />
 </Button>

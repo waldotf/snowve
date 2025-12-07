@@ -12,7 +12,10 @@ include( "InstanceManager" );
 include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.7[ENDCOLOR]"
+    if Game.IsNetworkMultiPlayer() and Game.GetGameTurn(33) then
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.8[ENDCOLOR]"
+    Network.SendChat(message)  
+	end
 end
 
 Events.SequenceGameInitComplete.Add(OutputVersionChecker)
