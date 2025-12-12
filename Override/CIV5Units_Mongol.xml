@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.7[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.8.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -2598,7 +2598,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_NO_BARBARIANS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]No Barbarians[ENDCOLOR]
+				No Barbarians
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_NO_BARBARIANS_TT"> 
@@ -7089,7 +7089,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_HELP"> 
 			<Text>
-				Unique Assyrian Library replacement. +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for every 2 [ICON_CITIZEN] Citizens in this City. Also has a slot for a Great Work of Writing which, when filled, gives 15 extra XP to trained Units.
+				Unique Assyrian Library replacement. +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for every 2 [ICON_CITIZEN] Citizens in this City. Also has a slot for a Great Work of Writing which, when filled, gives 15 extra XP to trained Units. The first Royal Library built automatically has its great work filled.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_STRATEGY"> 
@@ -55264,7 +55264,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_BARBARIANS"> 
 			<Text>
-				No Barbarians
+				[COLOR_POSITIVE_TEXT]No Barbarians[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_BARBARIANS_HELP"> 
@@ -55414,7 +55414,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_PITBOSS"> 
 			<Text>
-				Pitboss
+				[COLOR_POSITIVE_TEXT]Pitboss[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_PITBOSS_HELP"> 
@@ -90079,7 +90079,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_PITBOSS_GAME"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Pitboss[ENDCOLOR]
+				Pitboss
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_PITBOSS_GAME_TT"> 
@@ -101352,7 +101352,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE][ICON_MINUS] +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes.[NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, Banks, Breweries, and Mints.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Markets and Banks.
+				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE][ICON_MINUS] +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from all your foreign and internal trade routes.[NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, Banks, Breweries, and Mints.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Markets and Banks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_TEXT"> 
@@ -125442,7 +125442,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GREAT_MERCHANT_STRATEGY"> 
 			<Text>
-				The Great Merchant can construct the special Custom House improvement which, when worked, produces loads of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. The Great Merchant can also journey to a city-state and perform a "trade mission" which produces gobs of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and garners many Influence Points with the city-state. The Great Merchant is expended when used in either of these ways.
+				[ICON_POSITIVE_TEXT]*NEW*[ENDCOLOR] The merchant has a new mission in which it may expend itself to upgrade the unit on the same tile as it, even if you don't have the tech to upgrade that unit.[NEWLINE][NEWLINE]The Great Merchant can construct the special Custom House improvement which, when worked, produces loads of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. The Great Merchant can also journey to a city-state and perform a "trade mission" which produces gobs of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and garners many Influence Points with the city-state. The Great Merchant is expended when used in either of these ways.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN"> 
@@ -126896,7 +126896,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PIONEER_STRATEGY"> 
 			<Text>
-				Use Pioneers to expand quickly and get your empire running faster than other civilizations.
+				Costs 2 less [ICON_PRODUCTION] Production than the Settler, which it replaces. Use Pioneers to expand quickly and get your empire running faster than other civilizations.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_POLISH_WINGED_HUSSAR"> 
@@ -129110,7 +129110,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP"> 
 			<Text>
-				Receive a free Great Merchant. Each source of [ICON_RES_MARBLE] Marble or [ICON_RES_STONE] Stone worked by this City produces +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
+				Receive 67 [ICON_GOLD] Gold whenever you expend a Great Person inside your own borders. Each source of [ICON_RES_MARBLE] Marble or [ICON_RES_STONE] Stone worked by this City produces +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE"> 
@@ -130597,7 +130597,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_SMALL"> 
 			<Text>
-				Small
+				[COLOR_POSITIVE_TEXT]Small[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_SMALL_HELP"> 
@@ -133095,48 +133095,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
 		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT">
-			<Text>Gain 2 Inquisitors, 2 mounted units, 2 ranged units, and 2 siege units</Text>
+			<Text>Gain 1 Missionary, 2 melee units, 2 ranged units, and 1 mounted unit.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT_SHORT">
 			<Text>Deus Vult</Text>

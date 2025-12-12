@@ -31210,6 +31210,18 @@
 			<Enhancer>false</Enhancer>
 			<Reformation>false</Reformation>
 		</Row>
+		<Row>
+			<ID>532</ID>
+			<Type>BELIEF_DEUSVULT</Type>
+			<Description>TXT_KEY_BELIEF_DEUS_VULT</Description>
+			<ShortDescription>TXT_KEY_BELIEF_DEUS_VULT_SHORT</ShortDescription>
+			<Pantheon>false</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>true</Enhancer>
+			<Reformation>false</Reformation>
+			<DeusVult>true</DeusVult>
+		</Row>
 	</Beliefs>
 
 	<Table name="BuildFeatures">
@@ -37642,11 +37654,6 @@
 		<Row> 
 			<BuildingType>BUILDING_STPETERS</BuildingType> 
 			<UnitType>UNIT_PROPHET</UnitType> 
-			<NumUnits>1</NumUnits> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType> 
-			<UnitType>UNIT_MERCHANT</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
 		<Row> 
@@ -56380,7 +56387,7 @@
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier> 
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier> 
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier> 
-			<GreatPersonExpendGold>0</GreatPersonExpendGold> 
+			<GreatPersonExpendGold>67</GreatPersonExpendGold> 
 			<GoldenAgeModifier>0</GoldenAgeModifier> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
 			<Experience>0</Experience> 
@@ -65910,7 +65917,7 @@
 			<InstantSpyRankChange>0</InstantSpyRankChange> 
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>3</NumTradeRouteBonus> 
+			<NumTradeRouteBonus>2</NumTradeRouteBonus> 
 			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
@@ -74626,7 +74633,7 @@
 			<InstantSpyRankChange>0</InstantSpyRankChange> 
 			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus> 
 			<TradeRouteTargetBonus>0</TradeRouteTargetBonus> 
-			<NumTradeRouteBonus>2</NumTradeRouteBonus> 
+			<NumTradeRouteBonus>3</NumTradeRouteBonus> 
 			<LandmarksTourismPercent>0</LandmarksTourismPercent> 
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease> 
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier> 
@@ -138073,8 +138080,8 @@
 			<ImprovementPercent>100</ImprovementPercent> 
 			<GreatPeoplePercent>100</GreatPeoplePercent> 
 			<CulturePercent>100</CulturePercent> 
-			<TradeRouteFoodBonusTimes100>50</TradeRouteFoodBonusTimes100> 
-			<TradeRouteProductionBonusTimes100>50</TradeRouteProductionBonusTimes100> 
+			<TradeRouteFoodBonusTimes100>0</TradeRouteFoodBonusTimes100> 
+			<TradeRouteProductionBonusTimes100>0</TradeRouteProductionBonusTimes100> 
 			<EventChancePerTurn>2</EventChancePerTurn> 
 			<SpiesGrantedForPlayer>0</SpiesGrantedForPlayer> 
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone> 
@@ -300449,7 +300456,7 @@
 			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>0</Cost> 
+			<Cost>123</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -300751,7 +300758,7 @@
 			<NukeDamageLevel>-1</NukeDamageLevel> 
 			<WorkRate>1</WorkRate> 
 			<NumFreeTechs>0</NumFreeTechs> 
-			<BaseBeakersTurnsToCount>6</BaseBeakersTurnsToCount> 
+			<BaseBeakersTurnsToCount>7</BaseBeakersTurnsToCount> 
 			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount> 
 			<RushBuilding>false</RushBuilding> 
 			<BaseHurry>0</BaseHurry> 
@@ -303998,7 +304005,7 @@
 			<Help>TXT_KEY_UNIT_HELP_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -304088,7 +304095,7 @@
 			<Help>TXT_KEY_UNIT_HELP_COSSACK</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -304176,9 +304183,9 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_RIFLEMAN</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -308471,9 +308478,9 @@
 			<Civilopedia>TXT_KEY_CIV5_DENMARK_SKI_INFANTRY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_CIV5_DENMARK_SKI_INFANTRY_STRATEGY</Strategy> 
 			<Help>TXT_KEY_CIV5_DENMARK_SKI_INFANTRY_HELP</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -309193,7 +309200,7 @@
 			<Help>TXT_KEY_UNIT_HELP_AUSTRIAN_HUSSAR</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -309281,9 +309288,9 @@
 			<Civilopedia>TXT_KEY_CIV5_MEHAL_SEFARI_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_MEHAL_SEFARI_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_MEHAL_SEFARI</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -310616,9 +310623,9 @@
 			<Civilopedia>TXT_KEY_CIV5_GATLINGGUN_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_GATLINGGUN_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_GATLINGGUN</Help> 
-			<Combat>30</Combat> 
-			<RangedCombat>30</RangedCombat> 
-			<Cost>260</Cost> 
+			<Combat>28</Combat> 
+			<RangedCombat>28</RangedCombat> 
+			<Cost>245</Cost> 
 			<FaithCost>563</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -311417,9 +311424,9 @@
 			<Civilopedia>TXT_KEY_CIV5_BRAZILIAN_PRACINHA_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_BRAZILIAN_PRACINHA_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_BRAZILIAN_PRACINHA</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -311598,7 +311605,7 @@
 			<Help>TXT_KEY_UNIT_HELP_BERBER_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -311688,7 +311695,7 @@
 			<Help>TXT_KEY_UNIT_HELP_SHOSHONE_COMANCHE_RIDERS</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>250</Cost> 
+			<Cost>240</Cost> 
 			<FaithCost>563</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -312310,9 +312317,9 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_FORCE_PUBLIQUE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_FORCE_PUBLIQUE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_FORCE_PUBLIQUE</Help> 
-			<Combat>38</Combat> 
+			<Combat>36</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -312400,9 +312407,9 @@
 			<Civilopedia>TXT_KEY_CIV5_GREAT_WAR_INFANTRY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_GREAT_WAR_INFANTRY_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_GREAT_WAR_INFANTRY</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -314100,9 +314107,9 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_RCE_HELP</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -314370,7 +314377,7 @@
 			<Help>TXT_KEY_UNIT_HELP_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -314728,7 +314735,7 @@
 			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements> 
 			<Combat>0</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>0</Cost> 
+			<Cost>123</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -315265,7 +315272,7 @@
 			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements> 
 			<Combat>7</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>0</Cost> 
+			<Cost>118</Cost> 
 			<FaithCost>0</FaithCost> 
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -315440,7 +315447,7 @@
 			<Help>TXT_KEY_UNIT_HELP_TOTENKOPF</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -315528,9 +315535,9 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_LANDWHER</Help> 
-			<Combat>34</Combat> 
+			<Combat>33</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>260</Cost> 
+			<Cost>245</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -316336,7 +316343,7 @@
 			<Help>TXT_KEY_UNIT_TURKISH_GWI_HELP</Help>
 			<Combat>28</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>235</Cost> 
+			<Cost>225</Cost> 
 			<FaithCost>625</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -316424,9 +316431,9 @@
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_RIFLEMEN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_IRISH_RIFLEMAN_HELP</Help>
-			<Combat>40</Combat>
+			<Combat>37</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>260</Cost>
+			<Cost>245</Cost>
 			<FaithCost>675</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -317227,7 +317234,7 @@
 			<Help>TXT_KEY_UNIT_HELP_JEZA</Help> 
 			<Combat>30</Combat> 
 			<RangedCombat>34</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -317941,9 +317948,9 @@
 			<Civilopedia>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MC_ROMANIAN_VINATOR_HELP</Help>
-			<Combat>31</Combat> 
-			<RangedCombat>31</RangedCombat> 
-			<Cost>260</Cost> 
+			<Combat>29</Combat> 
+			<RangedCombat>29</RangedCombat> 
+			<Cost>245</Cost> 
 			<FaithCost>563</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -318479,7 +318486,7 @@
 			<Help>TXT_KEY_UNIT_HELP_COLOMBIAN_CAVALRY</Help> 
 			<Combat>34</Combat> 
 			<RangedCombat>0</RangedCombat> 
-			<Cost>285</Cost> 
+			<Cost>275</Cost> 
 			<FaithCost>675</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<PurchaseOnly>false</PurchaseOnly> 
@@ -319528,7 +319535,7 @@
 			<MaxActiveReligions>2</MaxActiveReligions> 
 			<TerrainGrainChange>-1</TerrainGrainChange> 
 			<FeatureGrainChange>-1</FeatureGrainChange> 
-			<ResearchPercent>112</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -319556,7 +319563,7 @@
 			<MaxActiveReligions>3</MaxActiveReligions> 
 			<TerrainGrainChange>-1</TerrainGrainChange> 
 			<FeatureGrainChange>-1</FeatureGrainChange> 
-			<ResearchPercent>112</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -319584,7 +319591,7 @@
 			<MaxActiveReligions>4</MaxActiveReligions> 
 			<TerrainGrainChange>0</TerrainGrainChange> 
 			<FeatureGrainChange>0</FeatureGrainChange> 
-			<ResearchPercent>112</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -319612,7 +319619,7 @@
 			<MaxActiveReligions>5</MaxActiveReligions> 
 			<TerrainGrainChange>0</TerrainGrainChange> 
 			<FeatureGrainChange>0</FeatureGrainChange> 
-			<ResearchPercent>112</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -319640,7 +319647,7 @@
 			<MaxActiveReligions>6</MaxActiveReligions> 
 			<TerrainGrainChange>1</TerrainGrainChange> 
 			<FeatureGrainChange>1</FeatureGrainChange> 
-			<ResearchPercent>112</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>80</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>7.5</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 
@@ -319668,7 +319675,7 @@
 			<MaxActiveReligions>7</MaxActiveReligions> 
 			<TerrainGrainChange>1</TerrainGrainChange> 
 			<FeatureGrainChange>1</FeatureGrainChange> 
-			<ResearchPercent>112</ResearchPercent> 
+			<ResearchPercent>105</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>60</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>5</NumCitiesPolicyCostMod> 
 			<NumCitiesTechCostMod>0</NumCitiesTechCostMod> 

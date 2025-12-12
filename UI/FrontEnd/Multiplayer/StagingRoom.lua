@@ -2045,12 +2045,13 @@ local simplecivs = {
 local scivs = {
     "Afghanistan", "Argentina", "Aztecs",
 	"Burma", "Byzantium", 
-	"Commonwealth", "China",
+	"Commonwealth", "China", "Cuba",
 	"England",
 	"Gauls", "Goths",
 	"Huns",
 	"Jerusalem",
 	"Macedonia", "Maurya", "Maya",
+	"Nubia",
 	"Rome", "Russia",
 	"Sparta",
 	"Wales"
@@ -2059,16 +2060,18 @@ local scivs = {
 local acivs = {
     "Akkad", "Aksum", "America", "Ayyubids",
 	"Bolivia", 
-	"California", "Celts", "Colombia",
+	"Celts", "Colombia",
 	"Denmark",
+	"France",
 	"Germany", "Greece",
 	"Hungary",
 	"Iroquois", "Italy",
 	"Khmer", "Korea",
-	"Maori", "Mexico", "Moors",
+	"Maori", "Mexico", "Moors", "Madagascar",
 	"Netherlands", "Normandy",
-	"Persia", "Prussia",
-	"Shoshone", "Siam",
+	"Ottomans",
+	"Persia", "Prussia", "Philippines",
+	"Shoshone", "Siam", "Sioux",
 	"United Kingdom",
 	"Zulu"
 }
@@ -2076,14 +2079,18 @@ local acivs = {
 local ccivs = {
     "Arabia", "Armenia",
 	"Babylon", "Bavaria", "Belgium", "Bohemia", "Brazil", "Brunei", "Bulgaria",
-	"Carthage",
-	"France", "Franks", 
-	"Inca", "Ireland",
+	"Carthage", "California",
+	"Franks", 
+	"Golden Horde",
+	"Inca", "Ireland", "Indonesia",
 	"Japan",
+	"Mongolia", "Manchuria",
 	"Nebraska", "Norway",
 	"Poland",
 	"Romania",
-	"Songhai", "Spain", "Sumeria", "Switzerland"
+	"Songhai", "Spain", "Sumeria", "Switzerland",
+	"Ukraine",
+	"Venice"
 }
 
 local fcivs = {
