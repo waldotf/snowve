@@ -459,11 +459,15 @@ function UpdateAndSort()
 		g_SortTable[ tostring( teamEntry.Root ) ] = score;
 			
 		-- sort all the players on the team
-		teamEntry.TeamStack:SortChildren( MPListSort );
+		if (Game.GetGameTurn() > 10) then
+			teamEntry.TeamStack:SortChildren( MPListSort );
+		end				
 	end
     
   -- sort all of the teams
-  Controls.MPListStack:SortChildren( MPListSort );
+  if (Game.GetGameTurn() > 10) then
+		Controls.MPListStack:SortChildren( MPListSort );
+	end
 end
 
 Events.MultiplayerGamePlayerDisconnected.Add( UpdateAndSort );
