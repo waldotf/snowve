@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.8.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.9[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -4288,7 +4288,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AQUEDUCT_HELP"> 
 			<Text>
-				40% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
+				35% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AQUEDUCT_STRATEGY"> 
@@ -5117,7 +5117,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CENSER_HELP"> 
 			<Text>
-				Requires an improved source of Incense, Perfume or Tobacco. Provides +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from those resources.
+				Requires an improved source of Incense, Perfume, Citrus, Olives or Tobacco. Provides +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from those resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CENTER_OF_PROGRESS_HELP"> 
@@ -5742,7 +5742,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GROCKER_HELP"> 
 			<Text>
-				Requires an improved source of Sugar, Spices, Truffles, Citrus, Olives, Coconut or Cocoa. Provides +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from those resources.
+				Requires an improved source of Sugar, Spices, Truffles, Coconut or Cocoa. Provides +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from those resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GUG"> 
@@ -6771,6 +6771,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_OUTREMER"> 
 			<Text>
 				Outremer
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OUTREMER_STRATEGY"> 
+			<Text>
+				Unique Courthouse for Jerusalem. In addition to the typical effects of a Courthouse, the Outremer costs no maintenance and provides +2 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture, and +2 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY"> 
@@ -8104,12 +8109,12 @@
 		</Row>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA"> 
 			<Text>
-				Construct a [LINK=IMPROVEMENT_FEITORIA]Feitoria[\LINK]
+				Construct a [LINK=IMPROVEMENT_FEITORIA]Entrepot[\LINK]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA_HELP"> 
 			<Text>
-				Constructs an Feitoria which improves all but pasture resources, and provides a defensive bonus.
+				Constructs an Entrepot which improves all but pasture resources, and provides a defensive bonus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA_REC"> 
@@ -44177,7 +44182,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_POLYNESIA_SHORT_DESC"> 
 			<Text>
-				zzPolynesia
+				Polynesia
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_PORTUGAL_ADJECTIVE"> 
@@ -44192,7 +44197,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_PORTUGAL_SHORT_DESC"> 
 			<Text>
-				zzPortugal
+				Portugal
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_PRUSSIA_ADJECTIVE"> 
@@ -62902,7 +62907,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_FEITORIA"> 
 			<Text>
-				Feitoria
+				Entrepot
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_FISHING_BOATS"> 
@@ -101227,7 +101232,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold from Barracks.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science and [ICON_CULTURE] Culture equal to 75% of a defeated enemy's [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PRODUCTION] Production from the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold from Barracks.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science and [ICON_CULTURE] Culture equal to 75% of a defeated enemy's [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101242,7 +101247,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in every city.[NEWLINE][ICON_MINUS] Unlocks building the Pyramids.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS]Grants a free Great Person of your choice EXCEPT a [ICON_GREAT_GENERAL] [COLOR_POSITIVE_TEXT]Great General[ENDCOLOR] near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders.[NEWLINE][ICON_MINUS] +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
+				[COLOR_POSITIVE_TEXT]Liberty[ENDCOLOR] is best for civilizations which desire rapid expansion.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in every city.[NEWLINE][ICON_MINUS] Unlocks building the Pyramids.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS]Grants a free Great Person of your choice EXCEPT a [ICON_GREAT_GENERAL] [COLOR_POSITIVE_TEXT]Great General[ENDCOLOR] near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards National Wonders.[NEWLINE][ICON_MINUS] +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards any building required for a National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_ORDER"> 
@@ -101887,7 +101892,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +4 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold from the Grand Temple.[NEWLINE][ICON_MINUS] Temples and The Grand Temple may be constructed without Philosophy.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +2 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold from the Grand Temple.[NEWLINE][ICON_MINUS] A Temple and The Grand Temple may be constructed in the [ICON_CAPITAL] Capital without Philosophy (Note: The Grand Temple still requires Temples in all cities).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -102127,7 +102132,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -102217,7 +102222,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +20% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] income from [ICON_CONNECTED] City Connections.
+				[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] income from [ICON_CONNECTED] City Connections.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARISM"> 
@@ -102262,7 +102267,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.[NEWLINE][ICON_MINUS] The Heroic Epic may be constructed without Iron Working.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] The Heroic Epic provides a further +10% [ICON_STRENGTH] Combat Strength to units trained in its city after this policy is adopted.[NEWLINE][ICON_MINUS] The Heroic Epic may be constructed in the [ICON_CAPITAL] Capital without Iron Working.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102427,7 +102432,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Shrines and Temples.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OVERSEAS_EMPIRE"> 
@@ -102692,7 +102697,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE][ICON_MINUS] Each city you found will increase the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 33% less than normal.[NEWLINE][ICON_MINUS] Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age.
+				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE][ICON_MINUS] Each city you found will increase the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 25% less than normal.[NEWLINE][ICON_MINUS] Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC"> 
@@ -102982,7 +102987,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Grand Canals[ENDCOLOR][NEWLINE][ICON_MINUS] All cities are able to work 1 additional Engineer [ICON_CITIZEN] Specialist.[NEWLINE][ICON_MINUS] +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from [ICON_CITIZEN] Specialists.
+				[COLOR_POSITIVE_TEXT]Grand Canals[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from [ICON_CITIZEN] Specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_TEXT"> 
@@ -105078,6 +105083,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PRODMOD_BUILDING_POLICY"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Policy Modifier for Buildings: {1_Num}%
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PRODMOD_BUILDING_BUILDING"> 
+			<Text>
+				[NEWLINE][ICON_BULLET]Building Modifier for Buildings: {1_Num}%
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PRODMOD_BUILDING_POLICY_PLAYER"> 
@@ -122960,12 +122970,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				+2 [ICON_PRODUCTION] in every City after Civil Service. 
+				Units receive +1xp when trained per [ICON_PEACE] Faith per turn of the city which trained them.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
 			<Text>
-				Ottoman Classical Age
+				The Janissary System
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CRADLE_OF_CIVILIZATION"> 
@@ -123425,7 +123435,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MASTERS_OF_IRON_DESC"> 
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from mines.
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from mines. Mines adjacent to at least 3 other owned mines receive an additional +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_MASTERS_OF_IRON_SHORT"> 
@@ -123820,7 +123830,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ULUG"> 
 			<Text>
-				+10% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +5 [ICON_STRENGTH] Combat Strength in the [ICON_CAPITAL] Capital.
+				+15% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +5 [ICON_STRENGTH] Combat Strength in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ULUG_SHORT"> 
@@ -123865,7 +123875,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WAYFINDING"> 
 			<Text>
-				Can embark and move over Oceans immediately. +1 Sight, +1 Movement, and extra defense when embarked. +10% [ICON_STRENGTH] Combat Strength bonus if within 2 tiles of a Moai.
+				Receive a free Settler in the [ICON_CAPITAL] Capital after researching Construction.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WAYFINDING_SHORT"> 
@@ -123881,11 +123891,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_GUER"> 
 			<Text>
 				May Paradrop 2 Tiles away
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_POLY"> 
-			<Text>
-				Land units except mounted units can use Enemy Roads. Land units gain Amphibious promotion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR"> 
@@ -125142,12 +125147,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CRUSADER"> 
 			<Text>
-				Unique Longswordsman replacement. Only Jerusalem may build it. Available at Theology and receives bonus [ICON_STRENGTH] Combat Strength in foreign lands.
+				Unique Longswordsman replacement. Only Jerusalem may build it. Purchaseable with [ICON_PEACE] Faith. Available at Theology and receives bonus [ICON_STRENGTH] Combat Strength in foreign lands.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DALAILAMA_HELP"> 
 			<Text>
-				The Dalai Lama is the Tibetan replacement for the Great Prophet. It has 1 additional religion spread and can be expended to start a 9 turn [ICON_GOLDEN_AGE] Golden Age.
+				The Dalai Lama is the Tibetan replacement for the Great Prophet. It has 1 additional religion spread and can be expended to start a 9 turn [ICON_GOLDEN_AGE] Golden Age as long as you have founded a [ICON_RELIGION] Religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DALAI_LAMA"> 
@@ -129010,7 +129015,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJI_CASTLE_HELP"> 
 			<Text>
-				+15% [ICON_STRENGTH] combat strength for units fighting in friendly territory. Provides a free Castle in the city in which it is built.
+				+10% [ICON_PRODUCTION] Production towards military units in this city. Provides a free Military Academy in this city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_DESC"> 
@@ -130035,7 +130040,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				Lands units trained in this city cost an extra 66% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.
+				Lands units trained in this city cost an extra 80% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.[NEWLINE][NEWLINE][COLOR_RED]Units trained in this city start with 15 less xp than they otherwise would have.[ENDCOLOR
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 
@@ -130834,7 +130839,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_ART_HOUSE">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to Purchase [COLOR_POSITIVE_TEXT]Art Houses[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]), [COLOR_POSITIVE_TEXT]Music Houses[ENDCOLOR] (+2[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 Artist Specialist Slot), and [COLOR_POSITIVE_TEXT]Drama Houses[ENDCOLOR] (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +5 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]). These buildings are excluded from Sacred Sites/ Faith Sites.
+				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to Purchase [COLOR_POSITIVE_TEXT]Art Houses[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]), [COLOR_POSITIVE_TEXT]Music Houses[ENDCOLOR] (+3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 Artist Specialist Slot), and [COLOR_POSITIVE_TEXT]Drama Houses[ENDCOLOR] (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +5 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]). These buildings are excluded from Sacred Sites/ Faith Sites.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ART_HOUSE_SHORT">
@@ -130878,7 +130883,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_CONNECTED] City Connections
+				+2 [ICON_RESEARCH] Science and +1 [ICON_PEACE] Faith from [ICON_CONNECTED] City Connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER_SHORT">
@@ -131206,42 +131211,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Guruship
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_HAJJ">
-			<Text>
-				+5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_HAJJJJ">
-			<Text>
-				+5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Palace. +3 [ICON_PRODUCTION] Production from the Ironworks.
-			</Text>
-		</Replace>
 		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH_HELP">
 			<Text>Replaces the Mint. Provides additional yields and does not require any improved resources nearby. Each source of [ICON_RES_GOLD] Gold, [ICON_RES_SILVER] Silver, and [ICON_RES_COPPER] Copper worked by this City produces +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH">
 			<Text>Silversmith</Text>
 		</Row>
-		<Replace Tag="TXT_KEY_BELIEF_HAJJJJ_SHORT">
-			<Text>
-				Hajj
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_HAJJ_SHORT">
-			<Text>
-				Hajj
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_HANUKA">
-			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Great Person tile improvements
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_HANUKA_SHORT">
-			<Text>
-				Hanukkah
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_HARVEST_FESTIVAL">
 			<Text>
 				Placeholder
@@ -131327,19 +131302,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Iconography
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_INDULGENCES">
-			<Text>
-				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from each [ICON_CONNECTED] Trade Route
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_INDULGENCES_SHORT">
-			<Text>
-				Indulgences
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -131669,7 +131634,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3% [ICON_PRODUCTION] Production, and +1% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] per follower up to a combined maximum of 10% in cities following this religion
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] per follower up to a combined maximum of 10% in cities following this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY_SHORT">
@@ -131720,26 +131685,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_WATERS_SHORT">
 			<Text>
 				Sacred Waters
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SALAT">
-			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Shrines and Temples
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SALATMA">
-			<Text>
-				Holy City provides +8 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SALATMA_SHORT">
-			<Text>
-				Salat
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SALAT_SHORT">
-			<Text>
-				Salat
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SEDNA">
@@ -131804,7 +131749,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] per city, as well as +25% excess [ICON_FOOD] growth.
+				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] per city, as well as +25% excess [ICON_FOOD] growth.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT">
@@ -131899,7 +131844,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VIHARAS">
 			<Text>
-				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Viharas[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Merchant Specialist)
+				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Viharas[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [ICON_HAPPINESS_1] Happiness, +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Merchant Specialist)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VIHARAS_SHORT">
@@ -131919,7 +131864,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WALLS">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Walls, +25% City Bombardment Strength
+				Cities receive +2 [ICON_STRENGTH] Strength and +25% Bombardment Strength
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WALLS_SHORT">
@@ -131949,7 +131894,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC">
 			<Text>
-				+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
+				+3 [ICON_PEACE] Faith, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
@@ -132039,7 +131984,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT">
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3% [ICON_GOLD] Gold, and 1% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] per Follower of this religion up to a combined maximum of 13% in cities following this religion. 
+				+10 [ICON_GOLD] Gold from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT_SHORT">
@@ -132047,21 +131992,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Zakat
 			</Text>
 		</Replace>
-
-		<Replace Tag="TXT_KEY_BELIEF_SALATK">
-			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Palace.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SALATK_SHORT">
-			<Text>
-				Salat
-			</Text>
-		</Replace>
-		
-		
-		
-		
 		<Row Tag="TXT_KEY_CITY_NAME_TURKEY_0">
 			<Text>Ankara</Text>
 		</Row>
@@ -133880,7 +133810,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawaiian Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_HAWAII_SHORT_DESC">
-			<Text>zzHawai'i</Text>
+			<Text>Hawai'i</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_JFD_HAWAII_HEADING_1">
 			<Text>History</Text>
@@ -134133,7 +134063,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Icelandic Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_ICELAND_ARNARSON_SHORT_DESC">
-			<Text>Iceland</Text>
+			<Text>zzIceland</Text>
 		</Row>
 		<!--TAL-->
 		<Replace Tag="TXT_KEY_JFD_TAL_ICELAND">
@@ -135103,7 +135033,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hofs</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSENS">
-			<Text>Use 120 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
+			<Text>Use 100 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_SHINSENS_SHORT">
 			<Text>Shinsens</Text>
@@ -135193,7 +135123,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
 		</Row>
 	    <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with at least 2 buildings which are enabled by Follower religious beliefs and cost greater than or equal to 80 [ICON_PEACE] Faith.</Text>
+			<Text>+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with at least 2 buildings which are enabled by Follower religious beliefs.</Text>
 		</Row>
 		 <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
 			<Text>Sacred Sites</Text>
@@ -135274,7 +135204,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Scholars in Residence</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SCHOLARS">
-			<Text>+1 [ICON_RESEARCH] Science from luxury resources. +2 [ICON_RESEARCH] Science from city connections.</Text>
+			<Text>+3 [ICON_RESEARCH] Science from luxury resources.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Temples. +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_GOLD] Gold from Monuments.</Text>
@@ -135295,7 +135225,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hawk's Spirit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_AURORA">
-			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Tundra tiles.</Text>
+			<Text>+1 [ICON_PEACE] Faith from Tundra tiles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_AURORA_SHORT">
 			<Text>Dance of the Aurora</Text>
@@ -135793,18 +135723,15 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Defence of Joy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_SENSHI_URUGUAY">
-			<Text>Half of your excess [ICON_HAPPINESS_1] Happiness is provided as [ICON_PRODUCTION] Production, divided equally between your cities. Specialists provide an additional +1 of their primary yield while the empire is [ICON_HAPPINESS_1] Happy.</Text>
+			<Text>-1 [ICON_FOOD] Food & +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle. A node of [ICON_RES_COW] Cattle will spawn on a random tile around every current city after you have researched Chivalry.</Text>
 		</Row>
 
 		<!--Unique Units-->
 		<Row Tag="TXT_KEY_UNIT_SENSHI_BLANDENGUE">
 			<Text>Blandengue</Text>
 		</Row>
-		<Row Tag="TXT_KEY_UNIT_SENSHI_BLANDENGUE_STRATEGY">
-			<Text>Unique Uruguayan replacement for the Lancer. In addition to the normal effects of the Lancer, which it replaces, the Blandengue begins with the Amphibious promotion and may construct Forts and Pastures at the same speed as a Worker. While at war, the Blandengue additionally receives +5% Combat Strength for every city the enemy owns in excess of its owner.</Text>
-		</Row>
 		<Row Tag="TXT_KEY_UNIT_SENSHI_BLANDENGUE_HELP">
-			<Text>Unique Uruguayan replacement for the Lancer. In addition to the normal effects of the Lancer, which it replaces, the Blandengue begins with the Amphibious promotion and may construct Forts and Pastures at the same speed as a Worker. While at war, the Blandengue additionally receives +5% Combat Strength for every city the enemy owns in excess of its owner.</Text>
+			<Text>Unique Uruguayan replacement for the Knight. In addition to the normal effects of the Knight, receives the Blitz promotion.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_UNIT_SENSHI_BLANDENGUE_TEXT">
 			<Text>Blandengues were small milities created during the colonial region in South America’s pampas region. For the most part, they were men with no military background, doing frontier police work while receiving monthly payment from their bosses. They were formed by criollos, gauchos, mestizos and blacks. They fought against the natives from the Pampa and the Chaco, was well as Portuguese and later Brazilian incursions against the Banda Oriental.</Text>
@@ -135814,11 +135741,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_SENSHI_SALADERO">
 			<Text>Saladero</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BUILDING_SENSHI_SALADERO_STRATEGY">
-			<Text>Unique Uruguayan replacement for the Workshop. Upon being constructed, the Saladero converts a random Pasture resource (prioritizing Bonus resources) into a copy of the unique Charque Luxury Resource. In addition, Trade Routes to and from a city with a Saladero provide +1 Happiness to both the origin and destination cities.</Text>
-		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_SENSHI_SALADERO_HELP">
-			<Text>Unique Uruguayan replacement for the Workshop. Upon being constructed, the Saladero converts a random Pasture resource (prioritizing Bonus resources) into a copy of the unique Charque Luxury Resource. In addition, Trade Routes to and from a city with a Saladero provide +1 Happiness to both the origin and destination cities.</Text>
+			<Text>Unique Uruguayan replacement for the Granary. Provides +1 [ICON_PRODUCTION] Production to [ICON_RES_WHEAT] Wheat, [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, and [ICON_RES_BANANA] Banana.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDING_SENSHI_SALADERO_TEXT">
 			<Text>Saladero is a basic industry that produces salted meat such as charqui. It was one of the earliest industries of Argentina and Uruguay after the Argentine War of Independence, benefiting from the availability of cattle in the Humid Pampas and the low technology and manpower requirements. Most of the production was sold to Cuba and Brazil to feed slaves. In time, it expanded into other areas, such as extracting the leather, horns and fat from cows (fat was useful for public lighting, soaps and candles). Saladero declined at the end of the 19th century, with the lowering numbers of foreign slaves (and thus the smaller demand for food for them) and the expansion of refrigeration techniques.</Text>
@@ -141090,6 +141015,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 <Row Tag="TXT_KEY_SPY_NAME_FELINE_9">
 	<Text>Sammy</Text>
 </Row>
+<Row Tag="TXT_KEY_CIV_FELINE_ADJECTIVE">
+	<Text>Feline</Text>
+</Row>
 
 
 
@@ -141147,10 +141075,1465 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE_HELP">
 			<Text>Upgrades a military unit on top of this tile the same as if that unit had been upgraded by an ancient ruin. [COLOR_RED]Only upgrade unlocked by a tech that you currently have.[ENDCOLOR]</Text>
 		</Row>
+		
+		
+		
+<Row Tag="TXT_KEY_CITY_NAME_BARBS1">
+    <Text>Camp Kacke</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS2">
+	<Text>Camp Durchfall</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS3">
+	<Text>Camp Lesbisch</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS4">
+	<Text>Camp Metzger</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS5">
+	<Text>Camp Ausweiden</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS6">
+	<Text>Camp Titten</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS7">
+	<Text>Camp Vernichten</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS8">
+	<Text>Camp Völkermord</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS9">
+	<Text>Camp Axlord</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS10">
+	<Text>Camp Orgasmus</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS11">
+	<Text>Camp Somalia</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS12">
+	<Text>Camp Endziel</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS13">
+	<Text>Camp Hubschrauber</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS14">
+	<Text>Camp Platzwunde</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS15">
+	<Text>Camp Autismus</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS16">
+	<Text>Camp Hodensack</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS17">
+	<Text>Camp Schrecken</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS18">
+	<Text>Camp Zuckerkrankheit</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS19">
+	<Text>Camp Running Out of Ideas</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS20">
+	<Text>Camp Wakanda</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS21">
+	<Text>Camp Some Racist Shit</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS22">
+	<Text>Camp Yo Pussy on This Dick, Bitch</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS23">
+	<Text>Summer Camp</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS24">
+	<Text>Camp Meow</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS25">
+	<Text>Camp Peerless</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS26">
+	<Text>Camp Poopfart</Text>
+</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BARBS27">
+	<Text>AUTOCATS ROLL OUT</Text>
+</Row>
 
 
+<Row Tag="TXT_KEY_CIV_BARBS_SHORT_DESC">
+	<Text>zzBarbarians</Text>
+</Row>
+<Row Tag="TXT_KEY_CIV_BARBS_ADJECTIVE">
+	<Text>Barbarian</Text>
+</Row>
+<Row Tag="TXT_KEY_CIV_BARBS_DESC">
+	<Text>Barbarian</Text>
+</Row>
+<Row Tag="TXT_KEY_LEADER_BARBS">
+	<Text>Arvius</Text>
+</Row>
+<Row Tag="TXT_KEY_TRAIT_BARBS_SHORT">
+	<Text>Rip and Tear</Text>
+</Row>
+<Row Tag="TXT_KEY_TRAIT_BARBS">
+	<Text>???????</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_0">
+	<Text>Barbarian Billy</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_1">
+	<Text>Barbarian Bobby</Text>
+</Row>
+
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_2">
+	<Text>Barbarian Benny</Text>
+</Row>
+
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_3">
+	<Text>Barbarian Barby</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_4">
+	<Text>Barbarian Barbas</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_5">
+	<Text>Barbarian Buffy</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_6">
+	<Text>Barbarian Bippy</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_7">
+	<Text>Barbarian Bonny</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_8">
+	<Text>Barbarian Beanie</Text>
+</Row>
+<Row Tag="TXT_KEY_SPY_NAME_BARBS_9">
+	<Text>Barbarian Bleachy</Text>
+</Row>
+
+		
+		<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_DESC">
+      <Text>Province of Quebec</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_1">
+      <Text>History</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_10">
+      <Text>Canadian Confederation</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_2">
+      <Text>Climate and Terrain</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_3">
+      <Text>Indigenous Peoples and European Exploration</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_4">
+      <Text>New France</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_5">
+      <Text>Seven Years' War and Capitulation of New Francel</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_6">
+      <Text>Quebec Act</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_7">
+      <Text>Effects of the American Revolution</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_8">
+      <Text>Separation of the Province of Quebec</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_9">
+      <Text>Patriotes' Rebellion in Lower Canada</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_1">
+      <Text>Quebec is a province in east-central Canada. It is the only Canadian province that has a predominantly French-speaking population, and the only one to have French as its sole provincial official language.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_10">
+      <Text>In the 1860s, the delegates from the colonies of British North America (Canada, New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland) met in a series of conferences to discuss self-governing status for a new confederation. The first Charlottetown Conference took place in Charlottetown, Prince Edward Island, followed by the Quebec Conference in Quebec City which led to a delegation going to London, Britain, to put forth a proposal for a national union.[NEWLINE][NEWLINE]As a result of those deliberations, in 1867 the Parliament of the United Kingdom passed the British North America Acts, providing for the Confederation of most of these provinces. The former Province of Canada was divided into its two previous parts as the provinces of Ontario (Upper Canada) and Quebec (Lower Canada). New Brunswick and Nova Scotia joined Ontario and Quebec in the new Dominion of Canada. The other provinces then joined the Confederation, one after the other: Manitoba and the Northwest Territories in 1870, British Columbia in 1871, Prince Edward Island in 1873, Yukon in 1898, Alberta and Saskatchewan in 1905, Newfoundland in 1949 and finally Nunavut in 1999.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_2">
+      <Text>Located in the eastern part of Canada, and (from a historical and political perspective) part of Central Canada, Quebec occupies a territory nearly three times the size of France or Texas, most of which is very sparsely populated. Its topography is very different from one region to another due to the varying composition of the ground, the climate (latitude and altitude), and the proximity to water. The Saint Lawrence Lowland (south) and the Canadian Shield (north) are the two main topographic regions, and are radically different.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_3">
+      <Text>At the time of first European contact and later colonization, Algonquian, Iroquois and Inuit nations controlled what is now Quebec. Their lifestyles and cultures reflected the land on which they lived. Algonquians organized into seven political entities lived nomadic lives based on hunting, gathering, and fishing in the rugged terrain of the Canadian Shield: (James Bay Cree, Innu, Algonquins) and Appalachian Mountains (Mi'kmaq, Abenaki). St. Lawrence Iroquoians, a branch of the Iroquois, lived more settled lives, growing corn, beans and squash in the fertile soils of the St. Lawrence Valley. They appear to have been later supplanted by the Mohawk nation. The Inuit continue to fish and hunt whale and seal in the harsh Arctic climate along the coasts of Hudson and Ungava Bay. These people traded fur and food and sometimes warred with each other.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_4">
+      <Text>Around 1522–1523, the Italian navigator Giovanni da Verrazzano persuaded King Francis I of France to commission an expedition to find a western route to Cathay (China). In 1534, Jacques Cartier planted a cross in the Gaspé Peninsula and claimed the land in the name of King Francis I. It was the first province of New France. However, initial French attempts at settling the region met with failure. French fishing fleets, however, continued to sail to the Atlantic coast and into the St. Lawrence River, making alliances with First Nations that would become important once France began to occupy the land.[NEWLINE][NEWLINE]Samuel de Champlain was part of a 1603 expedition from France that travelled into the St. Lawrence River. In 1608, he returned as head of an exploration party and founded Quebec City with the intention of making the area part of the French colonial empire. Champlain's Habitation de Québec, built as a permanent fur trading outpost, was where he would forge a trading, and ultimately a military alliance, with the Algonquin and Huron nations. First Nations traded their furs for many French goods such as metal objects, guns, alcohol, and clothing.[NEWLINE][NEWLINE]Coureurs des bois, voyageurs and Catholic missionaries used river canoes to explore the interior of the North American continent. They establishing fur trading forts on the Great Lakes (Étienne Brûlé 1615), Hudson Bay (Radisson and Groseilliers 1659–60), Ohio River and Mississippi River (La Salle 1682), as well as the Saskatchewan River and Missouri River (de la Verendrye 1734–1738)[NEWLINE][NEWLINE]After 1627, King Louis XIII of France allowed the Company of New France to introduced the seigneurial system and forbade settlement in New France by anyone other than Roman Catholics. New France became a Royal Province in 1663 under King Louis XIV of France with a Sovereign Council that included intendant Jean Talon. The population grew slowly under French rule, thus remained relatively low as growth was largely achieved through natural births, rather than by immigration. To encourage population growth and to redress the severe imbalance between single men and women, King Louis XIV sponsored the passage of approximately 800 young French women (known as les filles du roi) to the colony. Most of the French were farmers ("Canadiens" or "Habitants"), and the rate of population growth among the settlers themselves was very high.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_5">
+      <Text>Authorities in New France became more aggressive in their efforts to expel British traders and colonists from the Ohio Valley. They began construction of a series of fortifications to protect the area. In 1754, George Washington launched a surprise attack on a group of Canadien soldiers sleeping in the early morning hours. It came at a time when no declaration of war had been issued by either country. This frontier aggression known as the Jumonville affair set the stage for the French and Indian War (a US designation; in Canada it is usually referred to as the Seven Years' War, although French Canadians often call it La guerre de la Conquête ["The War of Conquest"]) in North America. By 1756, France and Britain were battling the Seven Years' War worldwide. In 1758, the British mounted an attack on New France by sea and took the French fort at Louisbourg.[NEWLINE][NEWLINE]On September 13, 1759, the British forces of General James Wolfe defeated those of French General Louis-Joseph de Montcalm on the Plains of Abraham outside Quebec City. With the exception of the small islands of Saint Pierre and Miquelon, located off the coast of Newfoundland, France ceded its North American possessions to Great Britain through the Treaty of Paris (1763) in favour of gaining the island of Guadeloupe for its then-lucrative sugar cane industry. The British Royal Proclamation of 1763 renamed Canada (part of New France) as the Province of Quebec.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_6">
+      <Text>With unrest growing in the colonies to the south, which would one day grow into the American Revolution, the British were worried that the French-speaking Canadians might also support the growing rebellion. At that time, French-speaking Canadians formed the vast majority of the population of the province of Quebec (more than 99%) and British immigration was not going well. To secure the allegiance of the approximately 90,000 French-speaking Canadians to the British crown, first Governor James Murray and later Governor Guy Carleton promoted the need for change. There was also a need to compromise between the conflicting demands of the French-speaking Canadian subjects and those of newly arrived British subjects. These efforts by the colonial governors eventually resulted in enactment of the Quebec Act of 1774.[NEWLINE][NEWLINE]The Quebec Act provided the people of Quebec their first Charter of Rights and paved the way to later official recognition of the French language and French culture. The act also allowed Canadiens to maintain French civil law and sanctioned freedom of religion, allowing the Roman Catholic Church to remain, one of the first cases in history of state-sanctioned freedom of religious practice.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_7">
+      <Text>Although the Quebec Act was unrelated to the events in Boston of 1773, and was not regarded as one of the Coercive Acts, the timing of its passage led British colonists to the south to believe that it was part of the program to punish them. The Quebec Act offended a variety of interest groups in the British colonies. Land speculators and settlers objected to the transfer of western lands previously claimed by the colonies to a non-representative government. Many feared the establishment of Catholicism in Quebec, and that the French Canadians were being courted to help oppress British Americans.[NEWLINE][NEWLINE]On June 27, 1775, General George Washington decided to attempt an invasion of Canada by the American Continental Army to wrest Quebec and the St. Lawrence River from the British. the invasion failed when British reinforcements came down the St. Lawrence in May 1776 and the Battle of Trois-Rivières turned into a disaster for the Americans. The army withdrew to Ticonderoga. Although some help was given to the Americans by the locals, Governor Carleton punished American sympathizers and public support of the American cause came to an end. In 1778, Frederick Haldimand took over for Guy Carleton as governor of Quebec.[NEWLINE][NEWLINE]The arrival of 10,000 Loyalists at Quebec in 1784 destroyed the political balance that Haldimand (and Carleton before him) had worked so hard to achieve. The swelling numbers of English encouraged them to make greater demands for recognition with the colonial government. To restore stability to his largest remaining North American colony, King George III sent Carleton back to Quebec to remedy the situation.[NEWLINE][NEWLINE]In ten years, Quebec had undergone a dramatic change. What worked for Carleton in 1774 was not likely to succeed in 1784. Specifically, there was no possibility of restoring the previous political balance – there were simply too many English people unwilling to reach a compromise with the 145,000 Canadiens or their colonial governor. The situation called for a more creative approach to problem solving.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_8">
+      <Text>Loyalists soon petitioned the government to be allowed to use the British legal system they were used to in the American colonies. The creation of Upper and Lower Canada in 1791 allowed most Loyalists to live under British laws and institutions, while the French-speaking population of Lower Canada could maintain their familiar French civil law and the Catholic religion. Therefore, Governor Haldimand (at the suggestion of Carleton) drew Loyalists away from Quebec City and Montreal by offering free land on the northern shore of Lake Ontario to anyone willing to swear allegiance to George III. The Loyalists were thus given land grants of 200 acres (81 ha) per person. Basically, this approach was designed with the intent of keeping French and English as far apart as possible. Therefore, after the separation of the Province of Quebec, Lower Canada and Upper Canada were formed, each with its own government.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_9">
+      <Text>In 1837, residents of Lower Canada – led by Louis-Joseph Papineau and Robert Nelson – formed an armed resistance group to seek an end to the unilateral control of the British governors. They made a Declaration of Rights with equality for all citizens without discrimination and a Declaration of Independence of Lower-Canada in 1838. Their actions resulted in rebellions in both Lower and Upper Canada. An unprepared British Army had to raise militia force; the rebel forces scored a victory in Saint-Denis but were soon defeated.[NEWLINE][NEWLINE]After the rebellions, Lord Durham was asked to undertake a study and prepare a report on the matter and to offer a solution for the British Parliament to assess. Following Durham's report, the British government merged the two colonial provinces into one Province of Canada in 1840 with the Act of Union.[95] The two colonies remained distinct in administration, election, and law.[NEWLINE][NEWLINE]In 1848, Baldwin and LaFontaine, allies and leaders of the Reformist party, were asked by Lord Elgin to form an administration together under the new policy of responsible government. The French language subsequently regained legal status in the Legislature.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TITLE">
+      <Text>Quebec</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_ROC_QUEBEC_SHORT_DESC">
+      <Text>zzQuebec</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_ROC_QUEBEC_ADJECTIVE">
+      <Text>Québécois</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_DAWN_ROC_QUEBEC_TEXT">
+      <Text>Long life and triumph to you, Sameul de Champlain, founder and governor of Quebec.  Born to a family of mariners, you explored North America at an early age. As you grew older, you helped found Port Royal, the first permenant Europena settlement  north of Florida, and what would come to be known as Quebec City.  You were also the first European to explore and describe the Great Lakes. When your king ordered you to cease exploring, you turned your efforts to improving New France, helping in it's growth and administration until your death in 1635.[NEWLINE][NEWLINE]Sameul de Champlain, Quebec yearns for you to rebuild your settlements, to help her thrive in a harsh world.  Governor, will you reclaim your title of Father of New France?  Can you build a civilization that will stand the test of time?</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_0">
+      <Text>Ville de Québec</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_1">
+      <Text>Ville-Marie</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_2">
+      <Text>Trois-Rivières</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_3">
+      <Text>Sorel-Tracy</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_4">
+      <Text>Saint-Jean</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_6">
+      <Text>Matane</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_7">
+      <Text>Rivière-du-Loup</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_8">
+      <Text>Chicoutimi</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_9">
+      <Text>Sept-Îles</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_10">
+      <Text>Rimouski</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_11">
+      <Text>La Chute</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_12">
+      <Text>Saint-Georges</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_13">
+      <Text>Hyatt's Mills</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_14">
+      <Text>Nelsonville</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_15">
+      <Text>Granby</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_16">
+      <Text>Drummondville</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_17">
+      <Text>Wrightstown</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_18">
+      <Text>Joliette</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_19">
+      <Text>Victoriaville</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_20">
+      <Text>Laterrière</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_21">
+      <Text>Jonquière</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_22">
+      <Text>Saint-Hyacinthe</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_23">
+      <Text>Shawinigan</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_24">
+      <Text>La Tuque</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_25">
+      <Text>St-Joseph-d'Alma</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_26">
+      <Text>Salaberry-de-Valleyfield</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_27">
+      <Text>Thetford Mines</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_28">
+      <Text>Dolbeau-Mistassini</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_0">
+      <Text>Maurice</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_1">
+      <Text>Celine</Text>
+      <Gender>feminine</Gender>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_2">
+      <Text>Loui-Joseph</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_3">
+      <Text>Henri</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_4">
+      <Text>Marie</Text>
+      <Gender>feminine</Gender>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_5">
+      <Text>Jaques</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_6">
+      <Text>Pierre</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_7">
+      <Text>Sieur</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_8">
+      <Text>Denise</Text>
+      <Gender>feminine</Gender>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_9">
+      <Text>Armamd</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_CHAMPLAIN">
+      <Text>Samuel de Champlain</Text>
+    </Row>
+    <Row Tag="TXT_KEY_LEADER_CHAMPLAIN_PEDIA">
+      <Text><!-- Add Civilopedia text here --></Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_HEADING_1">
+      <Text>History</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_LIVED">
+      <Text>1574 – 1635</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_NAME">
+      <Text>Samuel de Champlain</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_SUBTITLE">
+      <Text>Leader of Quebec</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TEXT_1">
+      <Text>Samuel de Champlain (born Samuel Champlain; on or before August 13, 1574 – December 25, 1635), "The Father of New France", was a French navigator, cartographer, draughtsman, soldier, explorer, geographer, ethnologist, diplomat, and chronicler. He founded New France and Quebec City on July 3, 1608. He is important to Canadian history because he made the first accurate map of the coast and he helped establish the settlements.[NEWLINE][NEWLINE]Born into a family of mariners, Champlain, while still a young man, began exploring North America in 1603 under the guidance of François Gravé Du Pont, From 1604 to 1607 Champlain participated in the exploration and settlement of the first permanent European settlement north of Florida, Port Royal, Acadia (1605). Then, in 1608, he established the French settlement that is now Quebec City. Champlain was the first European to explore and describe the Great Lakes, and published maps of his journeys and accounts of what he learned from the natives and the French living among the Natives. He formed relationships with local Montagnais and Innu and later with others farther west (Ottawa River, Lake Nipissing, or Georgian Bay), with Algonquin and with Huron Wendat, and agreed to provide assistance in their wars against the Iroquois.[NEWLINE][NEWLINE]In 1620, Louis XIII ordered Champlain to cease exploration, return to Quebec, and devote himself to the administration of the country. In every way but formal title, Samuel de Champlain served as Governor of New France, a title that may have been formally unavailable to him owing to his non-noble status. He established trading companies that sent goods, primarily fur, to France, and oversaw the growth of New France in the St. Lawrence River valley until his death in 1635.[NEWLINE][NEWLINE]Champlain is memorialized as the "Father of New France" and "Father of Acadia", and many places, streets, and structures in northeastern North America bear his name, or have monuments established in his memory. The most notable of these is Lake Champlain, which straddles the border between northern New York and Vermont, extending slightly across the border into Canada. In 1609 he led an expedition up the Richelieu River and explored a long, narrow lake situated between the Green Mountains of present-day Vermont and the Adirondack Mountains of present-day New York; he named the lake after himself as the first European to map and describe it.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_1">
+      <Text>Governor of New France</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_2">
+      <Text>Father of New France</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
+      <Text>Luxury resources provide +1 [ICON_FOOD] Food. [ICON_CULTURE] Culture cost for claiming new tiles decreased by 25%.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
+      <Text>Company of One Hundred Associates</Text>
+    </Row>
+		
+	<Row Tag="TXT_KEY_PROMOTION_GEORGIA_GOLDEN_HELP"> 
+			<Text>
+				When killing [COLOR_CYAN]Pre-Industrial[ENDCOLOR] units, earn 100% of their Strength as [ICON_GOLDEN_AGE] Golden Age Points.
+			</Text>
+		</Row>
+		
+	<Row Tag="TXT_KEY_DAWN_OF_MAN_GEORGIA_TEXT">			
+		<Text>The roots of the Georgian people extend deep in history; their cultural heritage is equally ancient and rich. During the medieval period a powerful Georgian kingdom existed, reaching its height between the 10th and 13th centuries. After a long period of Turkish and Persian domination, Georgia was annexed by the Russian Empire in the 19th century. An independent Georgian state existed from 1918 to 1921, when it was incorporated into the Soviet Union. In 1936 Georgia became a constituent (union) republic and continued as such until the collapse of the Soviet Union. During the Soviet period the Georgian economy was modernized and diversified. One of the most independence-minded republics, Georgia declared sovereignty on November 19, 1989, and independence on April 9, 1991. (Wikipedia)</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_BUILDING_GEORGIA_TSIKHE">				
+		<Text>Tsikhe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_GEORGIA_TSIKHE_PEDIA">			
+		<Text>The Okros Tsikhe fortress was built in the late 13th or early 14th century and was one of the principal fortifications in possession of the Jaqeli dynasty of the Principality of Samtskhe. Owing to its dominant position in the Kvabliani valley, the fortress played a prominent role in the defense of Samtskhe against the invading Ottoman army during Lala Mustafa Pasha's Caucasian campaign in 1578. It was where the princess Dedisimedi had entrenched herself before negotiating a peace agreement with the Ottoman commander. After the final Ottoman conquest of the province, the fortress was known by its Turkish name, Altunkal'a, and served as the center of the homonymous district (liva). It served as a functional fortification till the end of the 18th century.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_GEORGIA_TSIKHE_HELP">			
+		<Text>Unique building for Georgia. In addition to the typical defensive perks, provides +1 [ICON_CULTURE] Culture from Strategic Resource tiles. Units trained in Cities with a Tsikhe will generate points towards the next [ICON_GOLDEN_AGE] Golden Age equal to the strength of defeated foes.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_GEORGIA_TSIKHE_STRATEGY">			
+		<Text>If looking to take full advantage of the Tsikhe's bonus yields, try to place settlements in a manner that maximizes the Strategic Resources (such as [ICON_RES_HORSE] Horses or [ICON_RES_IRON] Iron) available to each. These resources do not need to improved to reap the [ICON_CULTURE] Culture bonuses!
+		[NEWLINE][NEWLINE]
+		Units trained in a Tsikhe's home City will additionally earn points towards your next [ICON_GOLDEN_AGE] Golden Age when they score a kill, giving reason to control and farm nearby Barbarian Encampments if you can spare a few Units; a rival Civilization, however, might be a more target-rich environment...</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_PROMOTION_GEORGIA_KHEVSUR_GA">			
+		<Text>Golden Age Strength</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_GEORGIA_KHEVSUR_GA_HELP">			
+		<Text>+33% [ICON_STRENGTH] combat strength</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_GEORGIA_KHEVSUR">			
+		<Text>Ignore Terrain Cost</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_GEORGIA_KHEVSUR_HELP">			
+		<Text>Ignores terrain movement penalties.</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_CIV_GEORGIA_DESC">				
+		<Text>Kingdom of Georgia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_GEORGIA_SHORT_DESC">			
+		<Text>Georgia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_GEORGIA_ADJECTIVE">			
+		<Text>Georgian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_GEORGIA_PEDIA_HEADING_1">			
+		<Text>Medieval History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_GEORGIA_PEDIA_TEXT_1">			
+		<Text>The Kingdom of Georgia reached its zenith in the 12th to early 13th centuries. This period during the reigns of David IV (r. 1089–1125) and his great-granddaughter Tamar (r. 1184–1213) has been widely termed as Georgia's Golden Age or the Georgian Renaissance. This early Georgian renaissance, which preceded its Western European analogue, was characterized by impressive military victories, territorial expansion, and a cultural renaissance in architecture, literature, philosophy and the sciences. The Golden age of Georgia left a legacy of great cathedrals, romantic poetry and literature, and the epic poem The Knight in the Panther's Skin, the latter which is considered a national epic. (Wikipedia)</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_UNIT_GEORGIA_KHEVSUR">			
+		<Text>Khevsur</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GEORGIA_KHEVSUR_PEDIA">			
+		<Text>Historically, Georgian highlander communities enjoyed a degree of autonomy. Khevsurs never accepted local lords; they elected their leaders or Khevisberi (ხევისბერი, elder) and council of elders and submitted themselves only to the monarch (see List of the Kings of Georgia). They were exceptional warriors with traditional Georgian qualities of courage, openness and honesty, fraternity, independence and love of freedom, who were often promoted as royal bodyguards. Kings regarded them as reliable guardians of the Caucasus Mountains and the northern border of the kingdom. In the battles Khevsurs wore flags adorned with crosses and considered themselves permanent members of the army of the sacred flags and guardians of Georgian Kings.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GEORGIA_KHEVSUR_HELP">			
+		<Text>Unique Unit for Georgia. Available at Guilds (instead of Iron Working). Receives a significant Combat Bonus during [ICON_GOLDEN_AGE] Golden Ages and also ignores terrain movement penalties as a Scout may.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GEORGIA_KHEVSUR_STRATEGY">			
+		<Text>While the Khevsur arrives later than the typical Swordsman, its unique bonuses are more than enough to compensate, and its required technology makes it a more natural component of wars fought with Composite and Crossbowmen. When planning to use the Khevsur, consider raising a force of Warriors to upgrade when the time is right; despite being stronger than its counterpart, the Khevsur is no more costly to upgrade into.</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_DESC">			
+		<Text>Buildings unlocked by religious beliefs (with the exception of Art Houses) can only be built using [ICON_PRODUCTION] Production (cost equal to half of the otherwise required [ICON_PEACE] Faith); these buildings provide +1 [ICON_PRODUCTION] Production.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_SHORT_DESC">			
+		<Text>Ecclesiastical Architecture</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_TAMAR">			
+		<Text>Tamar</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_TAMAR_PEDIA_HEADING_1">			
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_TAMAR_PEDIA_TEXT_1">			
+		<Text>Tamar was proclaimed heir and co-ruler by her reigning father George III in 1178, but she faced significant opposition from the aristocracy upon her ascension to full ruling powers after George's death. Tamar was successful in neutralizing this opposition and embarked on an energetic foreign policy aided by the decline of the hostile Seljuq Turks. Relying on a powerful military élite, Tamar was able to build on the successes of her predecessors to consolidate an empire which dominated the Caucasus until its collapse under the Mongol attacks within two decades after Tamar's death. Stand time test. (Wikipedia)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_TAMAR_PEDIA_NAME">			
+		<Text>Tamar</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_TAMAR_PEDIA_SUBTITLE">			
+		<Text>Mepe (King) of Georgia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_TAMAR_PEDIA_LIVED">			
+		<Text>1160-1213 AD</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_0">			
+		<Text>Tbilisi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_1">			
+		<Text>Kutaisi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_2">			
+		<Text>Batumi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_3">			
+		<Text>Sokhumi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_4">			
+		<Text>Zugdidi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_5">			
+		<Text>Rust'avi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_6">			
+		<Text>P'ot'i</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_7">			
+		<Text>Gori</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_8">			
+		<Text>Ts'khinvali</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_9">			
+		<Text>Samtredia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_10">			
+		<Text>Khashuri</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_11">			
+		<Text>Senak'i</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_12">			
+		<Text>Zestap'oni</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_13">			
+		<Text>Telavi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_14">			
+		<Text>Ozurgeti</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_15">			
+		<Text>Marneuli</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_16">			
+		<Text>Kobuleti</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_17">			
+		<Text>Tqvarch'eli</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_18">			
+		<Text>Akhaltsikhe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_19">			
+		<Text>Tsqaltubo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_GEORGIA_20">			
+		<Text>Kaspi</Text>
+	</Row>
+	
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_0">			
+		<Text>Giorgi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_1">			
+		<Text>Nino</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_2">			
+		<Text>Davit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_3">			
+		<Text>Mariam</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_4">			
+		<Text>Zurab</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_5">			
+		<Text>Maia</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_6">			
+		<Text>Levan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_7">			
+		<Text>Aleksandre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_8">			
+		<Text>Natela</Text>
+		<Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_GEORGIA_9">			
+		<Text>Tamaz</Text>
+	</Row>
+		
+<Row Tag="TXT_KEY_CIV_SOMISSOURI_DESC">
+      <Text>Missourian Empire</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_FACTOID_HEADING">
+      <Text>Factoids</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_FACTOID_TEXT">
+      <Text>[TAB][ICON_BULLET]The small town of Ste. Genevieve in southeast Missouri was founded in 1735 as the first permanent settlement west of the Mississippi. It was settled by French-Canadian colonists who mined for salt, and though the original village was flooded and moved to higher ground, the area lays claim to "a large and rare collection of French vernacular vertical log houses," according to a National Park Service study. One of these homes, the Bequette-Ribault House from 1808, is one of only five remaining houses in the country to feature a "poteaux-en-terre" (meaning "post-in-ground") design.[NEWLINE][ICON_BULLET]Missouri shares a border with eight other states, including Tennessee, the only other state to boast that many. And though Iowa, Kansas, Arkansas, and Illinois each account for the majority of Missouri's borders, Nebraska, Oklahoma, Kentucky, and Tennessee each share roughly 50 miles worth of border space with Missouri as well.[NEWLINE][ICON_BULLET]Missouri shares a border with eight other states, including Tennessee, the only other state to boast that many. And though Iowa, Kansas, Arkansas, and Illinois each account for the majority of Missouri's borders, Nebraska, Oklahoma, Kentucky, and Tennessee each share roughly 50 miles worth of border space with Missouri as well.[NEWLINE][ICON_BULLET] Speaking of pronunciations, Missouri has quite a number of towns with internationally recognizable names, but these small communities have completely different ways of saying the town's name. Cairo, for example, is not pronounced like the Egyptian capital (even though it was named after it), but as CAY-ro. New Madrid is named for the Spanish city, but is pronounced New MAD-rid rather than Ma-DRID. Versailles is pronounced as Ver-SAILS, which sounds nothing like the famed French palace; Nevada is said Ne-VAY-da instead of like the state; and in Missouri, Lebanon is Lebah-nun.[NEWLINE][ICON_BULLET]At one time, Missouri was the nation's second-largest producer of wine, just after California. The state's native Norton grape was cultivated by German immigrants, and after decades of production, Stone Hill Winery in Hermann was the third-largest winery in the world in 1900, shipping 1.25 million gallons of wine per year. And then Prohibition happened. The entirety of Missouri's vineyards were destroyed and many local economies were ruined. They never quite recovered. Today, there are plenty of small, local wineries (one exception: Stone Hill, which was bought and refurbished in the 1960s; they now produce 260,000 gallons a year). Though the state isn't the powerhouse it once was, it does have nine different wine trails you can tour to do tastings at multiple wineries.[NEWLINE][ICON_BULLET]"King of Ragtime Writers" Scott Joplin wasn't a native Missourian, but he did spend a significant amount of time in Sedalia, where he wrote many of his early pieces, including "Maple Leaf Rag" (he later moved to St. Louis, where his other opus, "The Entertainer," was written). Sedalia now hosts an annual Scott Joplin Festival each summer.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_1">
+      <Text>Overview and Geography</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_2">
+      <Text>Toponymy</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_3">
+      <Text>Indigenous History (5,000 BC - 1400 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_4">
+      <Text>Exploration and Settlement (1600 - 1800 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_5">
+      <Text>Louisiana Purchase (1800 - 1812 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_6">
+      <Text>Statehood (1821 - 1860 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_7">
+      <Text>Civil War (1861 - 1880s AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_8">
+      <Text>Twentieth Century (1890s - 1960s AD)</Text>
+    </Row>
+	  <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_9">
+		  <Text>Contemporary Missouri (2014 AD - Present)</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_10">
+		  <Text>Culture</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIV5_SOMISSOURI_HEADING_11">
+		  <Text>Economy</Text>
+	  </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_1">
+      <Text>Missouri is a state in the Midwestern United States. With more than six million residents, it is the 18th-most populous state of the country. The largest urban areas are St. Louis, Kansas City, Springfield and Columbia; the capital is Jefferson City. The state is the 21st-most extensive in area. Missouri is bordered by eight states (tied for the most with Tennessee): Iowa to the north, Illinois, Kentucky and Tennessee (via the Mississippi River) to the east, Arkansas to the south and Oklahoma, Kansas and Nebraska to the west. In the south are the Ozarks, a forested highland, providing timber, minerals, and recreation. The Missouri River, after which the state is named, flows through the center of the state into the Mississippi River, which makes up Missouri's eastern border.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_2">
+      <Text>The state is named for the Missouri River, which was named after the indigenous Missouri Indians, a Siouan-language tribe. It is said they were called the ouemessourita (wimihsoorita), meaning "those who have dugout canoes", by the Miami-Illinois language speakers. This appears to be folk etymology—the Illinois spoke an Algonquian language and the closest approximation that can be made in that of their close neighbors, the Ojibwe, is "You Ought to Go Downriver and Visit Those People." This would be an odd occurrence, as the French who first explored and attempted to settle the Mississippi River usually got their translations during that time fairly accurate, often giving things French names that were exact translations of the native tongue(s).[NEWLINE][NEWLINE]Assuming Missouri were deriving from the Siouan language, it would translate as "It connects to the side of it," in reference to the river itself. This is not entirely likely either, as this would be coming out as "Maya Sunni" (Mah-yah soo-nee). Most likely, though, the name Missouri comes from Chiwere, a Siouan language spoken by people who resided in the modern-day states of Wisconsin, Iowa, South Dakota, Missouri and Nebraska.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_3">
+      <Text>Indigenous peoples inhabited Missouri for thousands of years before European exploration and settlement. Archaeological excavations along the rivers have shown continuous habitation for more than 7,000 years. Beginning before 1000 CE, there arose the complex Mississippian culture, whose people created regional political centers at present-day St. Louis and across the Mississippi River at Cahokia, near present-day Collinsville, Illinois. Their large cities included thousands of individual residences. Still, they are known for their surviving massive earthwork mounds, built for religious, political and social reasons, in platform, ridgetop and conical shapes. Cahokia was the center of a regional trading network that reached from the Great Lakes to the Gulf of Mexico. The civilization declined by 1400 CE, and most descendants left the area long before the arrival of Europeans. St. Louis was at one time known as Mound City by the European Americans because of the numerous surviving prehistoric mounds since lost to urban development. The Mississippian culture left mounds throughout the middle Mississippi and Ohio river valleys, extending into the southeast and the upper river.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_4">
+      <Text>The land that became the state of Missouri was part of numerous different territories possessed changing and often indeterminate borders and had many different Native American and European names between the 1600s and statehood. For much of the first half of the 1700s, the west bank of the Mississippi River that would become Missouri was mostly uninhabited, something of a no man's land that kept peace between the Illinois on the east bank of the Mississippi River and to the North, and the Osage and Missouri Indians of the lower Missouri Valley. In the early 1700s, French traders and missionaries explored the whole of the Mississippi Valley, named the region “Louisiana.” Around the same time, a different group of French Canadians who established five villages on the east bank of the Mississippi River placed their settlements in the le pays des Illinois, “the country of the Illinois.” When habitants - settlers of French Canadian descent - began crossing the Mississippi River to establish settlements such as Ste. Genevieve, they continued to place their settlements in the Illinois Country. At the same time, the French settlements on both sides of the Mississippi River were part of the French province of Louisiana. To distinguish the settlements in the Middle Mississippi Valley from French settlements in the lower Mississippi Valley around New Orleans, French officials and inhabitants referred to the Middle Mississippi Valley as La Haute Louisiane, “The High Louisiana,” or “Upper Louisiana.”[NEWLINE][NEWLINE]The first European settlers were mostly ethnic French Canadians, who created their first settlement in Missouri at present-day Ste. Genevieve, about an hour south of St. Louis. They had migrated about 1750 from the Illinois Country. They came from colonial villages on the east side of the Mississippi River, where soils were becoming exhausted, and there was insufficient river bottom land for the growing population. The early Missouri settlements included many enslaved Africans and Native Americans, and slave labor was central to both commercial agriculture and the fur trade. Sainte-Geneviève became a thriving agricultural center, producing enough surplus wheat, corn and tobacco to ship tons of grain annually downriver to Lower Louisiana for trade. Grain production in the Illinois Country was critical to the survival of Lower Louisiana and especially the city of New Orleans.[NEWLINE][NEWLINE]St. Louis was founded soon after by French fur traders, Pierre Laclède and stepson Auguste Chouteau from New Orleans in 1764. From 1764 to 1803, European control of the area west of the Mississippi to the northernmost part of the Missouri River basin, called Louisiana, was assumed by the Spanish as part of the Viceroyalty of New Spain, due to Treaty of Fontainebleau (in order to have Spain join with France in the war against England). The arrival of the Spanish in St. Louis was in September 1767.[NEWLINE][NEWLINE]St. Louis became the center of a regional fur trade with Native American tribes that extended up the Missouri and Mississippi rivers, which dominated the regional economy for decades. Trading partners of major firms shipped their furs from St. Louis by river down to New Orleans for export to Europe. They provided a variety of goods to traders for sale and trade with their Native American clients. The fur trade and associated businesses made St. Louis an early financial center and provided the wealth for some to build fine houses and import luxury items. Its location near the confluence of the Illinois River meant it also handled produce from the agricultural areas. River traffic and trade along the Mississippi were integral to the state's economy. As the area's first major city, St. Louis expanded greatly after the invention of the steamboat and the increased river trade.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_5">
+      <Text>Napoleon Bonaparte had gained Louisiana for French ownership from Spain in 1800 under the Treaty of San Ildefonso after it had been a Spanish colony since 1762. But the treaty was kept secret. Louisiana remained nominally under Spanish control until a transfer of power to France on November 30, 1803, just three weeks before the cession to the United States.[NEWLINE][NEWLINE]Part of the 1803 Louisiana Purchase by the United States, Missouri earned the nickname Gateway to the West because it served as a significant departure point for expeditions and settlers heading to the West during the 19th century. St. Charles, just west of St. Louis, was the starting point and the return destination of the Lewis and Clark Expedition, which ascended the Missouri River in 1804, to explore the western lands to the Pacific Ocean. St. Louis was a major supply point for decades, for parties of settlers heading west.[NEWLINE][NEWLINE]As many of the early settlers in western Missouri migrated from the Upper South, they brought enslaved African Americans as agricultural laborers, and they desired to continue their culture and the institution of slavery. They settled predominantly in 17 counties along the Missouri River, in an area of flatlands that enabled plantation agriculture and became known as "Little Dixie."[NEWLINE][NEWLINE]The state was rocked by the 1811–12 New Madrid earthquakes. Casualties were few due to the sparse population.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_6">
+      <Text>In 1821, the former Missouri Territory was admitted as a slave state, under the Missouri Compromise, and with a temporary state capital in St. Charles. In 1826, the capital was shifted to its current, permanent location of Jefferson City, also on the Missouri River.[NEWLINE][NEWLINE]Originally the state's western border was a straight line, defined as the meridian passing through the Kawsmouth, the point where the Kansas River enters the Missouri River. The river has moved since this designation. This line is known as the Osage Boundary. In 1836 the Platte Purchase was added to the northwest corner of the state after purchase of the land from the native tribes, making the Missouri River the border north of the Kansas River. This addition increased the land area of what was already the largest state in the Union at the time (about 66,500 square miles to Virginia's 65,000 square miles, which then included West Virginia).[NEWLINE][NEWLINE]In the early 1830s, Mormon migrants from northern states and Canada began settling near Independence and areas just north of there. Conflicts over religion and slavery arose between the 'old settlers' (mainly from the South) and the Mormons (mainly from the North). The Mormon War erupted in 1838. By 1839, with the help of an "Extermination Order" by Governor Lilburn Boggs, the old settlers forcefully expelled the Mormons from Missouri and confiscated their lands.[NEWLINE][NEWLINE]Conflicts over slavery exacerbated border tensions among the states and territories. From 1838 to 1839, a border dispute with Iowa over the so-called Honey Lands resulted in both states' calling-up of militias along the border.[NEWLINE][NEWLINE]With increasing migration, from the 1830s to the 1860s, Missouri's population almost doubled with every decade. Most newcomers were American-born, but many Irish and German immigrants arrived in the late 1840s and 1850s. As a majority were Catholic, they set up their own religious institutions in the state, which had been mostly Protestant. Many settled in cities, creating a regional and then state network of Catholic churches and schools. Nineteenth-century German immigrants created the wine industry along the Missouri River and the beer industry in St. Louis.[NEWLINE][NEWLINE]While many German immigrants were strongly anti-slavery, many Irish immigrants living in cities were pro-slavery, fearing that liberating African-American slaves would create a glut of unskilled labor, driving wages down.[NEWLINE][NEWLINE]Most Missouri farmers practiced subsistence farming before the American Civil War. The majority of those who held slaves had fewer than five each. Planters, defined by some historians as those holding twenty slaves or more, were concentrated in the counties known as "Little Dixie," in the central part of the state along the Missouri River. The tensions over slavery chiefly had to do with the future of the state and nation. In 1860, enslaved African Americans made up less than 10% of the state's population of 1,182,012. In order to control the flooding of farmland and low-lying villages along the Mississippi, the state had completed construction of 140 miles of levees along the river by 1860.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_7">
+      <Text>After the secession of Southern states began in 1861, the Missouri legislature called for the election of a special convention on secession. Pro-Southern Governor Claiborne F. Jackson ordered the mobilization of several hundred members of the state militia who had gathered in a camp in St. Louis for training. Alarmed at this action, Union General Nathaniel Lyon struck first, encircling the camp and forcing the state troops to surrender. Lyon directed his soldiers, largely non-English-speaking German immigrants, to march the prisoners through the streets, and they opened fire on the largely hostile crowds of civilians who gathered around them. Soldiers killed unarmed prisoners as well as men, women, and children of St. Louis in the incident that became known as the "St. Louis Massacre."[NEWLINE][NEWLINE]These events heightened Confederate support within the state. Governor Jackson appointed Sterling Price, president of the convention on secession, as head of the new Missouri State Guard. In the face of Union General Lyon's rapid advance through the state, Jackson and Price were forced to flee the capital of Jefferson City on June 14, 1861. In Neosho, Missouri, Jackson called the state legislature into session to call for secession. However, the elected legislative body was split between pro-Union and pro-Confederate. As such, few of the pro-unionist attended the session called in Neosho, and the ordinance of secession was quickly adopted. The Confederacy recognized Missouri secession on October 30, 1861.[NEWLINE][NEWLINE]With the elected governor absent from the capital and the legislators largely dispersed, the state convention was reassembled with most of its members present, save twenty who fled south with Jackson's forces. The convention declared all offices vacant and installed Hamilton Gamble as the new governor of Missouri. President Lincoln's administration immediately recognized Gamble's government as the legal Missouri government. The federal government's decision enabled raising pro-Union militia forces for service within the state and volunteer regiments for the Union Army.[NEWLINE][NEWLINE]Fighting ensued between Union forces and a combined army of General Price's Missouri State Guard and Confederate troops from Arkansas and Texas under General Ben McCulloch. After winning victories at the battle of Wilson's Creek and the siege of Lexington, Missouri and suffering losses elsewhere, the Confederate forces retreated to Arkansas and later Marshall, Texas, in the face of a largely reinforced Union Army.[NEWLINE][NEWLINE]Though regular Confederate troops staged some large-scale raids into Missouri, the fighting in the state for the next three years consisted chiefly of guerrilla warfare. "Citizen soldiers" or insurgents such as Captain William Quantrill, Frank and Jesse James, the Younger brothers, and William T. Anderson made use of quick, small-unit tactics. Pioneered by the Missouri Partisan Rangers, such insurgencies also arose in portions of the Confederacy occupied by the Union during the Civil War. Historians have portrayed stories of the James brothers' outlaw years as an American "Robin Hood" myth. The vigilante activities of the Bald Knobbers of the Ozarks in the 1880s were an unofficial continuation of insurgent mentality long after the official end of the war, and they are a favorite theme in Branson's self-image.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_8">
+      <Text>The Progressive Era (1890s to 1920s) saw numerous prominent leaders from Missouri trying to end corruption and modernize politics, government, and society. Joseph "Holy Joe" Folk was a key leader who made a strong appeal to the middle class and rural evangelical Protestants. Folk was elected governor as a progressive reformer and Democrat in the 1904 election. He promoted what he called "the Missouri Idea," the concept of Missouri as a leader in public morality through popular control of law and strict enforcement. He successfully conducted antitrust prosecutions, ended free railroad passes for state officials, extended bribery statutes, improved election laws, required formal registration for lobbyists, made racetrack gambling illegal and enforced the Sunday-closing law. He helped enact Progressive legislation, including an initiative and referendum provision, regulation of elections, education, employment and child labor, railroads, food, business, and public utilities. Several efficiency-oriented examiner boards and commissions were established during Folk's administration, including many agricultural boards and the Missouri library commission.[NEWLINE][NEWLINE]Between the Civil War and the end of World War II, Missouri transitioned from a rural economy to a hybrid industrial-service-agricultural economy as the Midwest rapidly industrialized. The expansion of railroads to the West transformed Kansas City into a major transportation hub within the nation. The growth of the Texas cattle industry along with this increased rail infrastructure and the invention of the refrigerated boxcar also made Kansas City a major meatpacking center, as large cattle drives from Texas brought herds of cattle to Dodge City and other Kansas towns. There, the cattle were loaded onto trains destined for Kansas City, where they were butchered and distributed to the eastern markets. The first half of the twentieth century was the height of Kansas City's prominence, and its downtown became a showcase for stylish Art Deco skyscrapers as construction boomed.[NEWLINE][NEWLINE]In 1930, there was a diphtheria epidemic in the area around Springfield, which killed approximately 100 people. Serum was rushed to the area, and medical personnel stopped the epidemic.[NEWLINE][NEWLINE]During the mid-1950s and 1960s, St. Louis and Kansas City suffered deindustrialization and loss of jobs in railroads and manufacturing, as did other Midwestern industrial cities. In 1956 St. Charles claims to be the site of the first interstate highway project. Such highway construction made it easy for middle-class residents to leave the city for newer housing developed in the suburbs, often former farmland where land was available at lower prices. These major cities have gone through decades of readjustment to develop different economies and adjust to demographic changes. Suburban areas have developed separate job markets, both in knowledge industries and services, such as major retail malls.</Text>
+    </Row>
+	  <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_9">
+		  <Text>In 2014, Missouri received national attention for the protests and riots that followed the shooting of Michael Brown by a police officer of Ferguson, which led Governor Jay Nixon to call out the Missouri National Guard. A grand jury declined to indict the officer, and the U.S. Department of Justice concluded, after careful investigation, that the police officer legitimately feared for his safety. However, in a separate investigation, the Department of Justice also found that the Ferguson Police Department and the City of Ferguson relied on unconstitutional practices in order to balance the city's budget through racially motivated excessive fines and punishments, that the Ferguson police "had used excessive and dangerous force and had disproportionately targeted blacks," and that the municipal court "emphasized revenue over public safety, leading to routine breaches of citizens' constitutional guarantees of due process and equal protection under the law."[NEWLINE][NEWLINE]A series of student protests at the University of Missouri against what the protesters viewed as poor response by the administration to racist incidents on campus began in September 2015.[NEWLINE][NEWLINE]On June 7, 2017, the National Association for the Advancement of Colored People issued a warning to prospective African-American travelers to Missouri. This is the first NAACP warning ever covering an entire state. According to a 2018 report by the Missouri Attorney General's office, for the past 18 years, "African Americans, Hispanics and other people of color are disproportionately affected by stops, searches and arrests."The same report found that the biggest discrepancy was in 2017, when "black motorists were 85% more likely to be pulled over in traffic stops."[NEWLINE][NEWLINE]In 2018 the USDA announced its plans to relocate Economic Research Service (ERS) and National Institute of Food and Agriculture (NIFA) to Kansas City. They have since decided on a specific location in downtown Kansas City, MO. With the addition of the KC Streetcar project and construction of the Sprint Center Arena, the downtown area in KC has attracted investment in new offices, hotels, and residential complexes. Both Kansas City and Saint Louis are undergoing a rebirth in their downtown areas with the addition of the new Power and Light (KC) and Ballpark Village (STL) districts and the renovation of existing historical buildings in each downtown area. The 2019 announcement of an MLS expansion team in Saint Louis is driving even more development in the downtown west area of Saint Louis.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_10">
+		  <Text>Missouri is the native state of Mark Twain. His novels The Adventures of Tom Sawyer and The Adventures of Huckleberry Finn are set in his boyhood hometown of Hannibal. Authors Kate Chopin, T. S. Eliot and Tennessee Williams were from St. Louis. Kansas City-born writer William Least Heat-Moon resides in Rocheport. He is best known for Blue Highways, a chronicle of his travels to small towns across America, which was on The New York Times Bestseller list for 42 weeks in 1982–1983. Novelist Daniel Woodrell, known for depicting life in the Missouri Ozarks, was born in Springfield and lives in West Plains.[NEWLINE][NEWLINE]Many well-known musicians were born or have lived in Missouri. These include guitarist and rock pioneer Chuck Berry, singer and actress Josephine Baker, "Queen of Rock" Tina Turner, pop singer-songwriter Sheryl Crow, Michael McDonald of the Doobie Brothers, and rappers Nelly, Chingy and Akon, all of whom are either current or former residents of St. Louis.[NEWLINE][NEWLINE]Filmmaker, animator, and businessman Walt Disney spent part of his childhood in the Linn County town of Marceline before settling in Kansas City. Disney began his artistic career in Kansas City, where he founded the Laugh-O-Gram Studio.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TEXT_11">
+		  <Text>The U.S. Department of Commerce's Bureau of Economic Analysis estimated Missouri's 2016 gross state product at $299.1 billion, ranking 22nd among U.S. states. Per capita personal income in 2006 was $32,705, ranking 26th in the nation. Major industries include aerospace, transportation equipment, food processing, chemicals, printing/publishing, electrical equipment, light manufacturing, financial services and beer.[NEWLINE][NEWLINE]The agriculture products of the state are beef, soybeans, pork, dairy products, hay, corn, poultry, sorghum, cotton, rice, and eggs. Missouri is ranked 6th in the nation for the production of hogs and 7th for cattle. Missouri is ranked in the top five states in the nation for production of soy beans, and it is ranked fourth in the nation for the production of rice. In 2001, there were 108,000 farms, the second-largest number in any state after Texas. Missouri actively promotes its rapidly growing wine industry. According to the Missouri Partnership, Missouri's agriculture industry contributes $33 billion in GDP to Missouri's economy, and generates $88 billion in sales and more than 378,000 jobs.[NEWLINE][NEWLINE]Missouri has vast quantities of limestone. Other resources mined are lead, coal, and crushed stone. Missouri produces the most lead of all the states. Most of the lead mines are in the central eastern portion of the state. Missouri also ranks first or near first in the production of lime, a key ingredient in Portland cement.[NEWLINE][NEWLINE]Missouri also has a growing science, agricultural technology, and biotechnology field. Monsanto, formerly one of the largest biotech companies in America, was based in St. Louis until it was acquired by Bayer AG in 2018. It is now part of the Crop Science Division of Bayer Corporation, Bayer’s U.S. subsidiary.</Text>
+	  </Row>
+    <Row Tag="TXT_KEY_CIV5_SOMISSOURI_TITLE">
+      <Text>Missouri</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_SOMISSOURI_SHORT_DESC">
+      <Text>Missouri</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_SOMISSOURI_ADJECTIVE">
+      <Text>Missourian</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_DAWN_SOMISSOURI_TEXT">
+	  <Text>A nation of eager warriors stands at your back, most noble and mighty Truman. You stood as a towering figure in your native Missouri, rising to national prominence, having enjoyed a decorated military career. You were a man of war who would go on to lead your country as a wartime president. When the weight of duty fell on you like all stars and planets in God's heaven, you did not back away, and you did not shrug: you were ready to defend the interests of your people, and to this day, a grateful America - and a grateful Missouri - honor you.[NEWLINE][NEWLINE]Wise and mighty Truman, Missourians look to you once more to fight for and defend their interests. Are you prepared to mete out the deadly force necessary to honor your duties to your people? Can you build a civilization that will stand the test of time?</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_0">
+      <Text>St. Louis</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_1">
+      <Text>Kansas City</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_2">
+      <Text>Jefferson City</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_3">
+      <Text>Springfield</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_4">
+      <Text>Columbia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_5">
+      <Text>Independence</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_6">
+      <Text>Lee's Summit</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_7">
+      <Text>O'Fallon</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_8">
+      <Text>St. Joseph</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_9">
+      <Text>St. Charles</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_10">
+      <Text>St. Peters</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_11">
+      <Text>Blue Springs</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_12">
+      <Text>Florissant</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_13">
+      <Text>Joplin</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_14">
+      <Text>Chesterfield</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_15">
+      <Text>Wentzville</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_16">
+      <Text>Cape Girardeau</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_17">
+      <Text>Wildwood</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_18">
+      <Text>University City</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_19">
+      <Text>Liberty</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_20">
+      <Text>Ballwin</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_21">
+      <Text>Raytown</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_22">
+      <Text>Kirkwood</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_23">
+      <Text>Gladstone</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_24">
+      <Text>Maryland Heights</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_25">
+      <Text>Hazelwood</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_26">
+      <Text>Grandview</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_27">
+      <Text>Belton</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_28">
+      <Text>Webster Groves</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_29">
+      <Text>Nixa</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_30">
+      <Text>Raymore</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_31">
+      <Text>Sedalia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_32">
+      <Text>Ferguson</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOMISSOURI_33">
+      <Text>Ozark</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_0">
+      <Text>Ferdinand</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_1">
+      <Text>Carl</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_2">
+      <Text>Sharon</Text>
+      <Gender>feminine</Gender>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_3">
+      <Text>Kenneth</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_4">
+      <Text>Zachary</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_5">
+      <Text>Rane</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_6">
+      <Text>Christie</Text>
+      <Gender>feminine</Gender>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_7">
+      <Text>Agent Lonnie</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_8">
+      <Text>Madame Andanda</Text>
+      <Gender>feminine</Gender>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOMISSOURI_9">
+      <Text>Dr. Fleischer</Text>
+      <Gender>feminine</Gender>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_SOTRUMAN">
+      <Text>Harry Truman</Text>
+    </Row>
+    <Row Tag="TXT_KEY_LEADER_SOTRUMAN_PEDIA">
+      <Text>Harry Truman</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_FACT_1">
+      <Text>He was named for his maternal uncle, Harrison "Harry" Young. His middle name "S" honors his grandfathers, Anderson Shipp Truman and Solomon Young.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_1">
+      <Text>Summary</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_2">
+      <Text>Early Life and Education</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_3">
+      <Text>Pre-Political Career</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_4">
+      <Text>Military Career</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_5">
+      <Text>Early Political Career</Text>
+    </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_6">
+		  <Text>Senatorship</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_7">
+		  <Text>Vice Presidency</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_8">
+		  <Text>Presidency I</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_9">
+		  <Text>Presidency II</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_10">
+		  <Text>Post-Presidency</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_HEADING_11">
+		  <Text>Death and Legacy</Text>
+	  </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_LIVED">
+      <Text>1884 - 1972 AD</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_NAME">
+      <Text>Harry Truman</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_SUBTITLE">
+      <Text>33rd President of the U.S.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_1">
+      <Text>Harry S. Truman was the 33rd president of the United States from 1945 to 1953, succeeding upon the death of Franklin D. Roosevelt after serving as the 34th vice president. He implemented the Marshall Plan to rebuild the economy of Western Europe, and established the Truman Doctrine and NATO.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_2">
+      <Text>Truman was born in Lamar, Missouri, on May 8, 1884, the oldest child of John Anderson Truman and Martha Ellen Young Truman.[NEWLINE][NEWLINE]John Truman was a farmer and livestock dealer. The family lived in Lamar until Harry was ten months old, when they moved to a farm near Harrisonville, Missouri. The family next moved to Belton, and in 1887 to his grandparents' 600-acre (240 ha) farm in Grandview. When Truman was six, his parents moved to Independence, Missouri, so he could attend the Presbyterian Church Sunday School. He did not attend a conventional school until he was eight. While living in Independence, he served as a Shabbos goy for Jewish neighbors, doing tasks for them on Shabbat that their religion prevented them from doing on that day.[NEWLINE][NEWLINE]Truman was interested in music, reading, and history, all encouraged by his mother, with whom he was very close. As president, he solicited political as well as personal advice from her. He rose at five every morning to practice the piano, which he studied more than twice a week until he was fifteen, becoming quite a skilled player. Truman worked as a page at the 1900 Democratic National Convention in Kansas City; his father had many friends who were active in the Democratic Party and helped young Harry to gain his first political position.[NEWLINE][NEWLINE]After graduating from Independence High School in 1901, Truman enrolled in Spalding's Commercial College, a Kansas City business school. He studied bookkeeping, shorthand, and typing, but left after a year.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_3">
+      <Text>Truman made use of his business college experience to obtain a job as a timekeeper on the Atchison, Topeka and Santa Fe Railway, sleeping in hobo camps near the rail lines. He then took on a series of clerical jobs, and was employed briefly in the mail room of The Kansas City Star. Truman and his brother Vivian later worked as clerks at the National Bank of Commerce in Kansas City.[NEWLINE][NEWLINE]He returned to the Grandview farm in 1906, where he lived until entering the army in 1917. During this period, he courted Bess Wallace. He proposed in 1911, but she turned him down. Truman later said he intended to propose again, but he wanted to have a better income than that earned by a farmer. To that end, during his years on the farm and immediately after World War I, he became active in several business ventures, including a lead and zinc mine near Commerce, Oklahoma, a company that bought land and leased the oil drilling rights to prospectors, and speculation in Kansas City real estate. Truman occasionally derived some income from these enterprises, but none proved successful in the long term.[NEWLINE][NEWLINE]Truman is the only president since William McKinley (elected in 1896) who did not earn a college degree. In addition to having briefly attended business college, from 1923 to 1925 he took night courses toward an LL.B. at the Kansas City Law School (now the University of Missouri–Kansas City School of Law), but dropped out after losing reelection as county judge. He was informed by attorneys in the Kansas City area that his education and experience were probably sufficient to receive a license to practice law. However, he did not pursue it, because he won election as presiding judge.[NEWLINE][NEWLINE]While serving as president in 1947, Truman applied for a license to practice law. A friend who was an attorney began working out the arrangements, and informed Truman that his application had to be notarized. By the time Truman received this information he had changed his mind, so he never sought notarization. After rediscovery of Truman's application, in 1996 the Missouri Supreme Court issued Truman a posthumous honorary law license.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_4">
+      <Text>Because he lacked the funds for college, Truman considered attending the United States Military Academy at West Point, New York, which had no tuition, but he was refused an appointment because of poor eyesight. He enlisted in the Missouri National Guard in 1905, and served until 1911 in the Kansas City-based Battery B, 2nd Missouri Field Artillery Regiment, in which he attained the rank of corporal.[NEWLINE][NEWLINE]When the United States entered World War I, Truman rejoined Battery B, successfully recruiting new soldiers for the expanding unit, for which he was elected as their first lieutenant. The war was a transformative experience in which Truman manifested his leadership qualities. He had entered the service in 1917 as a family farmer who had worked in clerical jobs that did not require the ability to motivate and direct others, but during the war he gained leadership experience and a record of success that greatly enhanced and supported his post-war political career in Missouri.[NEWLINE][NEWLINE]Truman was honorably discharged from the Army as a captain on May 6, 1919. In 1920 he was appointed a major in the Officers Reserve Corps. He became a lieutenant colonel in 1925 and a colonel in 1932. In the 1920s and 1930s he commanded 1st Battalion, 379th Field Artillery, 102d Infantry Division. After promotion to colonel, Truman advanced to command of the same regiment.[NEWLINE][NEWLINE]Truman was awarded a World War I Victory Medal with two battle clasps (for St. Mihiel and Meuse-Argonne) and a Defensive Sector Clasp. He was also the recipient of two Armed Forces Reserve Medals.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_5">
+      <Text>After his wartime service, Truman returned to Independence, where he married Bess Wallace on June 28, 1919. The couple had one child, Mary Margaret Truman.[NEWLINE][NEWLINE]With the help of the Kansas City Democratic machine led by Tom Pendergast, Truman was elected in 1922 as County Court judge of Jackson County's eastern district—Jackson County's three-judge court included judges from the western district (Kansas City), the eastern district (the county outside Kansas City), and a presiding judge elected countywide. This was an administrative rather than a judicial court, similar to county commissioners in many other jurisdictions. Truman lost his 1924 reelection campaign in a Republican wave led by President Calvin Coolidge's landslide election to a full term. Two years selling automobile club memberships convinced him that a public service career was safer for a family man approaching middle age, and he planned a run for presiding judge in 1926.[NEWLINE][NEWLINE]Truman won the job in 1926 with the support of the Pendergast machine, and he was re-elected in 1930. As presiding judge, Truman helped coordinate the Ten Year Plan, which transformed Jackson County and the Kansas City skyline with new public works projects, including an extensive series of roads and construction of a new Wight and Wight-designed County Court building. Also in 1926, he became president of the National Old Trails Road Association. He oversaw the dedication in the late 1920s of a series of Madonna of the Trail monuments honoring 12 pioneer women.[NEWLINE][NEWLINE]In 1933, Truman was named Missouri's director for the Federal Re-Employment program (part of the Civil Works Administration) at the request of Postmaster General James Farley. This was payback to Pendergast for delivering the Kansas City vote to Franklin D. Roosevelt in the 1932 presidential election. The appointment confirmed Pendergast's control over federal patronage jobs in Missouri and marked the zenith of his power. It also created a relationship between Truman and Roosevelt's aide Harry Hopkins and assured Truman's avid support for the New Deal.</Text>
+    </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_6">
+		  <Text>After serving as a county judge, Truman wanted to run for Governor or Congress, but Pendergast rejected these ideas. Truman then thought he might serve out his career in some well-paying county sinecure; circumstances changed when Pendergast reluctantly backed him as the machine's choice in the 1934 Democratic primary for the U.S. Senate from Missouri, after Pendergast's first four choices had declined to run. In the primary, Truman defeated Congressmen John J. Cochran and Jacob L. Milligan with the solid support of Jackson County, which was crucial to his candidacy. Also critical were the contacts he had made statewide in his capacity as a county official, member of the Masons, military reservist, and member of the American Legion. In the general election, Truman defeated incumbent Republican Roscoe C. Patterson by nearly 20 percentage points in a continuing wave of pro-New Deal Democrats elected following the Great Depression.[NEWLINE][NEWLINE]Truman assumed office with a reputation as "the Senator from Pendergast". He referred patronage decisions to Pendergast, but maintained that he voted with his own conscience. He later defended the patronage decisions by saying that "by offering a little to the machine, [he] saved a lot". In his first term, Truman spoke out against corporate greed and the dangers of Wall Street speculators and other moneyed special interests attaining too much influence in national affairs. Though he served on the high-profile Appropriations and Interstate Commerce Committees, he was largely ignored by President Roosevelt and had trouble getting calls returned from the White House.[NEWLINE][NEWLINE]During the U.S. Senate election in 1940, United States Attorney Maurice Milligan (former opponent Jacob Milligan's brother) and former governor Lloyd Stark both challenged Truman in the Democratic primary. Truman was politically weakened by Pendergast's imprisonment for income tax evasion the previous year; the senator had remained loyal, having claimed that Republican judges (not the Roosevelt administration) were responsible for the boss's downfall. St. Louis party leader Robert E. Hannegan's support of Truman proved crucial; he later brokered the deal that put Truman on the national ticket. In the end, Stark and Milligan split the anti-Pendergast vote in the Senate Democratic primary and Truman won by a total of 8,000 votes. In the November election, Truman defeated Republican Manvel H. Davis by 51–49 percent. As Senator, Truman opposed both Nazi Germany and Communist Russia.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_7">
+		  <Text>Roosevelt's advisors knew that Roosevelt might not live out a fourth term, and that his vice president would very likely become the next president. Henry Wallace had served as Roosevelt's vice president for four years and was popular among Democratic voters, but he was viewed as too far to the left and too friendly to labor for some of Roosevelt's advisers. The President and several of his confidantes wanted to replace Wallace with someone more acceptable to Democratic Party leaders. Outgoing Democratic National Committee chairman Frank C. Walker, incoming chairman Hannegan, party treasurer Edwin W. Pauley, Bronx party boss Ed Flynn, Chicago Mayor Edward Joseph Kelly, and lobbyist George E. Allen all wanted to keep Wallace off the ticket. Roosevelt told party leaders that he would accept either Truman or Supreme Court Justice William O. Douglas.[NEWLINE][NEWLINE]State and city party leaders strongly preferred Truman, and Roosevelt agreed. Truman did not campaign for the vice-presidential spot, though he welcomed the attention as evidence that he had become more than the "Senator from Pendergast". Truman's nomination was dubbed the "Second Missouri Compromise" and was well received. The Roosevelt–Truman ticket achieved a 432–99 electoral-vote victory in the election, defeating the Republican ticket of Governor Thomas E. Dewey of New York and running mate Governor John Bricker of Ohio. Truman was sworn in as vice president on January 20, 1945.[NEWLINE][NEWLINE]Truman's brief vice-presidency was relatively uneventful. On April 10, 1945, Truman cast his only tie-breaking vote as president of the Senate, against a Robert A. Taft amendment that would have blocked the postwar delivery of Lend-Lease Act items contracted for during the war. Roosevelt rarely contacted him, even to inform him of major decisions; the president and vice president met alone together only twice during their time in office.[NEWLINE][NEWLINE]In one of his first acts as vice president, Truman created some controversy when he attended the disgraced Pendergast's funeral. He brushed aside the criticism, saying simply, "He was always my friend and I have always been his." He had rarely discussed world affairs or domestic politics with Roosevelt; he was uninformed about major initiatives relating to the war and the top-secret Manhattan Project, which was about to test the world's first atomic bomb. In an event that generated negative publicity for Truman, he was photographed with actress Lauren Bacall sitting atop the piano at the National Press Club as he played for soldiers.[NEWLINE][NEWLINE]Truman had been vice president for 82 days when President Roosevelt died on April 12, 1945. Truman, presiding over the Senate as usual, had just adjourned the session for the day and was preparing to have a drink in House Speaker Sam Rayburn's office when he received an urgent message to go immediately to the White House, where Eleanor Roosevelt told him that her husband had died after a massive cerebral hemorrhage. Truman asked her if there was anything he could do for her; she replied, "Is there anything we can do for you? For you are the one in trouble now!" He was sworn in as president at 7:09 pm in the West Wing of the White House, by Chief Justice Harlan F. Stone.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_8">
+		  <Text>Shortly after taking the oath of office, Truman spoke to reporters: "Boys, if you ever pray, pray for me now. I don't know if you fellas ever had a load of hay fall on you, but when they told me what happened yesterday, I felt like the moon, the stars, and all the planets had fallen on me."[NEWLINE][NEWLINE]Upon assuming the presidency, Truman asked all the members of Roosevelt's cabinet to remain in place, and told them he was open to their advice. He emphasized a central principle of his administration: he would be the one making decisions, and they were to support him. Although Truman was told briefly on the afternoon of April 12 that the Allies had a new, highly destructive weapon, it was not until April 25 that Secretary of War Henry Stimson told him the details. Truman benefited from a honeymoon period after Roosevelt's death, and from the Allies' success in Europe, ending the war against Nazi Germany. Truman was pleased to issue the proclamation of V-E Day on May 8, 1945, his 61st birthday.[NEWLINE][NEWLINE]In August, the Japanese government refused surrender demands as specifically outlined in the Potsdam Declaration. With the invasion of Japan imminent, Truman approved the schedule for dropping the two available bombs. Truman always said attacking Japan with atomic bombs saved many lives on both sides; military estimates for the invasion of Japan were that it could take a year and result in 250,000 to 500,000 U.S. casualties. Hiroshima was bombed on August 6, and Nagasaki three days later, leaving 105,000 dead. The Soviet Union declared war on Japan on August 9 and invaded Manchuria. Japan agreed to surrender the following day.[NEWLINE][NEWLINE]Supporters of Truman's decision argue that, given the tenacious Japanese defense of the outlying islands, the bombings saved hundreds of thousands of lives of prisoners, civilians, and combatants on both sides that would have been lost in an invasion of Japan. Critics have argued that the use of nuclear weapons was unnecessary, given that conventional attacks or a demonstrative bombing of an uninhabited area would have forced Japan's surrender and therefore assert that the attack constituted a crime of war.[NEWLINE][NEWLINE]After the war, Truman's first term focused on international rebuilding efforts (the Marshall Plan) as well as ensuring America's place on the world stage relative to the Soviet Union.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_9">
+		  <Text>Truman ran for a full term as President in the 1948 election. The final tally showed the president had secured 303 electoral votes, Dewey 189, and Thurmond only 39. Henry Wallace got none. The defining image of the campaign came after Election Day, when an ecstatic Truman held aloft the erroneous front page of the Chicago Tribune with a huge headline proclaiming "Dewey Defeats Truman." Truman's second inauguration was the first ever televised nationally.[NEWLINE][NEWLINE]The president set forth an ambitious social reform agenda, known as the Fair Deal, which included national medical insurance, federal housing programs, a higher minimum wage, assistance for farmers, repeal of the Taft-Hartley labor act, increases in Social Security and civil rights reforms. Truman’s proposals were largely blocked by conservatives in Congress; however, he had some legislative successes, such as the Housing Act of 1949, and also issued executive orders (at the end of his first term) to end segregation in the U.S. armed forces and to prohibit discrimination in federal government jobs.[NEWLINE][NEWLINE]The threat of communism continued to be a major focus of Truman’s second administration. The president supported the creation in 1949 of the North Atlantic Treaty Organization (NATO), a military alliance of democratic nations, including the United States, Canada, France, the United Kingdom and eight other countries, and appointed Dwight Eisenhower (1890-1969) as its first commander. Also that year, a revolution in China brought the Communists to power, and the Soviets tested their first nuclear weapon. Additionally, during his second term Truman had to contend with unproven accusations made by U.S. Senator Joseph McCarthy (1908-1957) of Wisconsin that the president’s administration and the U.S. State Department, among other organizations, had been infiltrated by communist spies.[NEWLINE][NEWLINE]In June 1950, when communist forces from North Korea invaded South Korea, Truman sent in U.S. planes, ships and ground troops to aid the South Koreans. The conflict turned into a lengthy stalemate that left Americans frustrated and hurt Truman’s popularity; however, his decision to intervene ultimately preserved South Korea’s independence.[NEWLINE][NEWLINE]Although he was eligible to run for another presidential term, Truman announced in March 1952 that he would not do so. In that year’s general election, Democrat Adlai Stevenson (1900-1965), the governor of Illinois, was defeated by Republican Dwight Eisenhower.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_10">
+		  <Text>Upon leaving the presidency, Truman returned to Independence, Missouri, to live at the Wallace home he and Bess had shared for years with her mother. He taught occasional courses at universities, including Yale, where he was a Chubb Fellow visiting lecturer in 1958. In 1962, Truman was a visiting lecturer at Canisius College. As a former president, Truman decided that he did not wish to be on any corporate payroll, believing that taking advantage of such financial opportunities would diminish the integrity of the nation's highest office. He also turned down numerous offers for commercial endorsements. Since his earlier business ventures had proved unsuccessful, he had no personal savings.[NEWLINE][NEWLINE]As a result, he faced financial challenges. Once Truman left the White House, his only income was his old army pension: $112.56 per month (equivalent to $1,076 in 2019). Former members of Congress and the federal courts received a federal retirement package; President Truman himself ensured that former servants of the executive branch of government received similar support. In 1953, however, there was no such benefit package for former presidents, and he received no pension for his Senate service.[NEWLINE][NEWLINE]Truman had taken out a personal loan from a Washington bank shortly before leaving office. He then found a potentially lucrative book deal for his memoirs. The writing was a struggle for Truman and he went through a dozen collaborators during the project, not all of whom served him well, but he remained heavily involved in the end result. For the memoirs, Truman received a flat payment of $670,000, and had to pay two-thirds of that in tax; he calculated he got $37,000 after he paid his assistants. However, the memoirs were a commercial and critical success.They were published in two volumes: Memoirs by Harry S. Truman: Year of Decisions (1955) and Memoirs by Harry S. Truman: Years of Trial and Hope (1956).[NEWLINE][NEWLINE]The former president told House Majority Leader John McCormack in 1957, "Had it not been for the fact that I was able to sell some property that my brother, sister, and I inherited from our mother, I would practically be on relief, but with the sale of that property I am not financially embarrassed." The following year, Congress passed the Former Presidents Act, offering a $25,000 yearly pension to each former president, and it is likely that Truman's financial status played a role in the law's enactment. The only other living former president at the time, Herbert Hoover, also took the pension, even though he did not need the money; reportedly, he did so to avoid embarrassing Truman.</Text>
+	  </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TEXT_11">
+		  <Text>After hospitalization for lung congestion, heart irregularity, kidney blockages and digestive system failure, Truman died at age 88 on December 26, 1972, in Kansas City, Missouri. He was buried in the courtyard of the Truman Library. His wife, who died at age 97 in 1982, was buried beside him.[NEWLINE][NEWLINE]Citing continuing divisions within the Democratic Party, the ongoing Cold War, and the boom and bust cycle, journalist Samuel Lubell in 1952 stated: "After seven years of Truman's hectic, even furious, activity the nation seemed to be about on the same general spot as when he first came to office ... Nowhere in the whole Truman record can one point to a single, decisive break-through ... All his skills and energies—and he was among our hardest-working Presidents—were directed to standing still." When he left office in 1953, Truman was one of the most unpopular chief executives in history. His job approval rating of 22% in the Gallup Poll of February 1952 was lower than Richard Nixon's 24% in August 1974, the month Nixon resigned, but matched by Nixon's all-time low in January 1974.[NEWLINE][NEWLINE]U.S. public feeling towards Truman grew steadily warmer with the passing years; as early as 1962, a poll of 75 historians conducted by Arthur M. Schlesinger Sr. ranked Truman among the "near great" presidents. The period following his death consolidated a partial rehabilitation of his legacy among both historians and members of the public. Truman died when the nation was consumed with crises in Vietnam and Watergate, and his death brought a new wave of attention to his political career. In the early and mid-1970s, Truman captured the popular imagination much as he had in 1948, this time emerging as a kind of political folk hero, a president who was thought to exemplify an integrity and accountability which many observers felt was lacking in the Nixon White House. This public reassessment of Truman was aided by the popularity of a book of reminiscences Truman had recounted to journalist Merle Miller beginning in 1961, with the agreement that they would not be published until after Truman's death.[NEWLINE][NEWLINE]In 1984, Truman was posthumously awarded the United States Congressional Gold Medal. In 1991, he was inducted into the Hall of Famous Missourians, and a bronze bust depicting him is on permanent display in the rotunda of the Missouri State Capitol.</Text>
+	  </Row>
+
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOTRUMAN_TITLES_1">
+      <Text>34th Vice President of the U.S.[NEWLINE][NEWLINE]U.S. Senator from Missouri</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_TRAIT_SHOWTIME">
+      <Text>Cities may not lose stored [ICON_FOOD] Food and may not starve.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_SHOWTIME_SHORT">
+      <Text>Rough Livin'</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ROW_HOSPITAL">
+      <Text>Rowboat Private Practice</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ROW_HOSPITAL_STRATEGY">
+      <Text>Unique Granary available to Missouri. In addition to its base yields, all units trained in a city with a Rowboat Private Practice receive the March promotion, but also may not gain any experience from combat.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_MISSOURI">
+      <Text>Frontiersman</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_MISSOURI">
+      <Text>Unique Pikeman replacement for Missouri. In addition to the normal effects of a Pikeman, The Frontiersman doubles its movement when starting its turn along a river.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_MATATO">
+      <Text>Matato'a</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_MATATO">
+      <Text>Unique Composite Bowman available to Polynesia. In addition to the regular attributes of a Composite Bowman, the Matato'a receives +1 Sight & +1 [ICON_MOVES] Movement.</Text>
+    </Row>
 
 
+<!-- Civilization -->
+		<Row Tag="TXT_KEY_CIV5_JWW_TEXAS_TITLE">
+			<Text>Texas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_JWW_TEXAS_DESC">
+			<Text>Republic of Texas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_JWW_TEXAS_SHORT_DESC">
+			<Text>Texas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_JWW_TEXAS_ADJECTIVE">
+			<Text>Texian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_DAWN_JWW_TEXAS_TEXT">
+			<Text>Mirabeau Lamar, it's no secret that you helped create a future for Texas, in some ways positive and some ways negative. In humble beginnings, you distinguished yourself as a man who would fight for all Texans at the Battle of San Jacinto. The people had admired you so much in battle, you were deemed fit to lead as a Vice President, and then even as a President! As a President, you were no slouch either, with a clear goal to make Texas stand out as a Republic. You fought for other nations to recognize Texas, you relocated the capital to a central location, and you were adamant on Texas lands being secure. You ordered attacks against the Natives of the land, where the Texas Rangers were successful in driving them away from Texas, of which many Natives and Rangers lost their lives. You also continued to push for the Rio Grande, sending expeditions and peace talks into Mexico. The future of Texas Education was paved under you as well, and in those schools you helped create, they taught about you and your legacy. You also showed great valor in the Mexican-American War following the Republic of Texas, finally securing the Rio Grande for Texas.[NEWLINE][NEWLINE]Lamar, it's time to show that Texas can stand their ground as a nation once more. Will you secure lands of great size to Texas? Will you build an empire that can stand the test of time?</Text>
+		</Row>
+	<!-- Trait -->
+		<Row Tag="TXT_KEY_TRAIT_JWW_COUNCIL_HOUSE_FIGHT_SHORT">
+			<Text>Onwards! To the Rio Grande!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_JWW_COUNCIL_HOUSE_FIGHT">
+			<Text>+2 [ICON_CULTURE] Culture from cities settled on a river.</Text>
+		</Row>
+	<!-- Leader -->
+		<Row Tag="TXT_KEY_LEADER_JWW_MIRABEAU_LAMAR">
+			<Text>Mirabeau B. Lamar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_LIVED">
+			<Text>1798 - 1859 AD</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_NAME">
+			<Text>Mirabeau B. Lamar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_SUBTITLE">
+			<Text>2nd President of the Republic of Texas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TITLES_1">
+			<Text>Father of Texas Education</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TITLES_2">
+			<Text>Founder of the "Columbus Enquirer"</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_JWW_TEXAS_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_JWW_TEXAS_TEXT_1">
+			<Text>The Republic of Texas was a nation that existed on the frontier between Mexico and the United States of America between 1836 and 1845. The recorded history of Texas begins with the arrival of the first Spanish conquistadors in the region now known as Texas in 1519, who found the region populated by numerous Native American tribes, whose ancestors had been there for thousands of years. During the period from 1519 to 1848, all or parts of Texas were claimed by six countries: France, Spain, Mexico, the Republic of Texas, the United States of America--as well as the Confederate States of America in 1861–65. The first European base was established in 1682, when a French colony, Fort Saint Louis, was established near Matagorda Bay. The colony was killed off by Native Americans after three years, but Spanish authorities felt pressed to establish settlements to keep their claim to the land. Several missions were established in East Texas; they were abandoned in 1691. Twenty years later, concerned with the French presence in neighboring Louisiana, Spanish authorities again tried to colonize Texas. Over the next 110 years, Spain established numerous villages, fortresses, and missions in the province. A small number of Spanish settlers arrived, in addition to missionaries and soldiers. Spain signed agreements with colonizers from the United States.[NEWLINE][NEWLINE]When Mexico won its independence from Spain in 1821, Mexican Texas was part of the new nation. To encourage settlement, Mexican authorities allowed organized immigration from the United States, and by 1834, over 30,000 Anglos lived in Texas, compared to 7,800 Mexicans. Tensions between American settlers and the Mexican government rose sharply following Santa Anna's 1824 dissolution of the constitution, culminating in the Battle of Gonzales. At Gonzales, the Mexican army was dispatched to retrieve a single cannon from Texan dissidents who famously told them to "come and take it". This battle sparked the Texas Revolution, which was won at the Battle of San Jacinto in 1836, earning the state independence as a Republic. 9 years later, Texas was voluntarily annexed by the growing United States, becoming that country's 28th state.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_JWW_TEXAS_HEADING_2">
+			<Text>Climate and Terrain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_JWW_TEXAS_TEXT_2">
+			<Text>Located at both the border between the United States and Mexico, and with that the border of North and Central America, Texas is a warm region, bordered by the Gulf of Mexico in the east and the Rio Grande river on the southern border. Very diverse geography-wise, it is part of the Great Plains to the north, touching the Sierra Madre Mountain range in the south.[NEWLINE][NEWLINE]Texas's climate varies widely, from arid in the west to humid in the east. The huge expanse of Texas encompasses several regions with distinctly different climates: Northern Plains, Trans-Pecos Region, Texas Hill Country, Piney Woods, and South Texas. Generally speaking, the eastern half of Texas is humid subtropical, while the western half is semi-arid (with some arid regions). While snowfall is more common across northern Texas than in its southern sections, snow has fallen heavily near and along the middle and upper Texas coastline. Texas ranks first in tornado occurrence with an average of 139 per year. Tropical cyclones can affect the state, either from the Gulf of Mexico or from an overland trajectory originating in the eastern Pacific Ocean. Those originating from the Gulf of Mexico are more likely to strike the upper Texas coast than elsewhere. Significant floods have occurred across the state throughout history, both from tropical cyclones and from stalled weather fronts.[NEWLINE][NEWLINE]With bountiful natural resources, Texas is a major agricultural and industrial state. It leads all other US states in such categories as oil, cattle, sheep, and cotton. Texas also produces poultry, eggs, dairy products, greenhouse and nursery products, wheat, hay, rice, sugar cane, and peanuts, and a range of fruits and vegetables.</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_HEADING_1">
+			<Text>Overview</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TEXT_1">
+			<Text>Mirabeau Buonaparte Lamar was an American attorney, politician, poet, and leading political figure during the Texas Republic era. He was elected as the second president of the Republic of Texas after Sam Houston. He was known for waging war against bands of Cherokee and Comanche peoples to push them out of Texas, and for establishing a fund to support public education.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_HEADING_2">
+			<Text>Early Life</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TEXT_2">
+			<Text>Lamar was born in 1798 in Louisville, Georgia, as the second eldest of nine siblings, growing up at Fairfield, his father's cotton plantation near Milledgeville, then the state capital.[1] His family was descended from French Huguenot Thomas Lamar, who had settled in Maryland in 1660. His parents, John and Rebecca (Lamar) Lamar, who were first cousins through Thomas' sons John and Thomas, had allowed his mother's brother Zachariah to name their sons; he named them after his favorite historical heroes. The elder brother, Lucius, was named for the Roman statesman Lucius Quinctius Cincinnatus; the younger, Mirabeau Buonaparte Lamar, for French heroes Napoleon Bonaparte and Honoré Gabriel Riqueti, comte de Mirabeau. The family had connections with other families throughout Georgia and the South. Confederate politician John Basil Lamar was a first cousin to Lamar. As a child, Lamar loved to read. Although he was accepted to Princeton University (then called the College of New Jersey), he chose not to attend. He started work as a merchant and then ran a newspaper, but both of those enterprises failed. In 1823, Lamar's family connections helped him to gain a position as the private secretary to the newly elected Georgia Governor George M. Troup. In this position, Lamar issued press releases and toured the state, giving speeches on behalf of the governor. On one of his trips, he met Tabitha Burwell Jordan, whom he married in 1826. They had a daughter together. When Troup lost his re-election bid in 1828, Lamar moved with his family to Columbus, Georgia, where he established the Columbus Enquirer. This venture was much more successful than his previous business attempts. In 1830, his wife Tabitha died of tuberculosis. Lamar was deeply affected and took time to recover his drive. He withdrew his name from consideration for re-election to the Georgia Senate, in which he had served one term. After traveling, Lamar began to study law. He was admitted to the bar in 1833 and ran an unsuccessful campaign for a seat in the U.S. Congress.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_HEADING_3">
+			<Text>Texas Revolution</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TEXT_3">
+			<Text>Lamar's brother Lucius committed suicide in 1834. A grief-stricken Lamar began traveling again to ease his sorrow. In the summer of 1835, he reached Texas, then part of Mexico. He decided to stay, where he was visiting his friend James Fannin. Fannin had recently settled there and was working as a slave trader in Velasco. After a trip back to Georgia, Lamar returned to Texas. Learning of a battle for independence, he traveled with his horse and sword to join Sam Houston's army in spring 1836, and distinguished himself with bravery at the Battle of San Jacinto. On the eve of the battle, Lamar courageously rescued two surrounded Texians, an act that drew a salute from the Mexican lines. One of those rescued was Thomas Jefferson Rusk, later appointed as Texas Secretary of War. Lamar was promoted that night from private to colonel and given command of the cavalry during the battle the following day. Houston noted in his battle report: "Our cavalry, 61 in number, commanded by Mirabeau B. Lamar, (whose gallant and daring conduct on the previous day had attracted the admiration of his comrades and called him to that station), placed on our right, completed our line." After Texas achieved independence from Mexico, Lamar was appointed as the Secretary of War in the interim Texian government. In 1836, he was elected to the position of Vice President of Texas.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_HEADING_4">
+			<Text>Early Presidency</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TEXT_4">
+			<Text>Lamar, the unanimous choice as the nominee of the Democratic Party for the president to succeed Houston, was elected. He was inaugurated on December 1, 1838. Houston talked for three hours in his farewell address, "which so unnerved Lamar that he was unable to read his inaugural speech." It was given by his aide, Algernon P. Thompson. Lamar's vice president was David G. Burnet.[NEWLINE][NEWLINE]Several weeks later, in his first formal address to the Texas Congress, Lamar urged that the Cherokee and Comanche tribes be driven from their lands in Texas, even if the tribes had to be destroyed. He proposed to create a national bank and to secure a loan from either the United States or Europe. Finally, he stated his opposition to potential annexation to the United States and desire to gain recognition of the Republic of Texas by European nations.[NEWLINE][NEWLINE]He ordered attacks against the Indian tribes. In 1839, Texian troops drove the Cherokee bands from the state. Houston's friend, Chief Bowles, was killed in battle, and Houston was furious with Lamar. The government conducted a similar campaign against the Comanche. Although losing many lives, the Comanche resisted leaving the area. Lamar believed the "total extinction" of the Indian tribes was necessary to make the lands available to whites. He drove the Indians out at the Battle of the Neches, where 500 Texans attacked 800 American Indians of several different tribes. Of these 800, between 400 and 500 were women, children, and elders. The Texians and Rangers who attacked the tribes were fully armed, while the Indians had an estimated 16–24 rifles and pistols. Before the attack, Duwali, Gatunwali, Big Mush, and other chiefs and leaders asked for time to gather their crops, then they would go in peace, but Lamar would not wait. Lamar ordered Secretary of War Albert Sidney Johnston and General Thomas J. Rusk to run them out of Texas.[NEWLINE][NEWLINE]Lamar appointed a commission to select a permanent site for the capital of the Republic. After two months of debate, they recommended the small town of Waterloo, along the Colorado River toward the center of the state. The town was renamed Austin after the pioneer Stephen F. Austin. By October 1839, all of the records and employees were relocated there from Houston. That same year, Lamar founded the Texas State Library.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_HEADING_5">
+			<Text>Putting the “Treasury” to Use</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TEXT_5">
+			<Text>During his administration, Lamar sent three separate agents to Mexico to negotiate a peace settlement, all of which failed. Lamar failed to gain official recognition for Texas from Great Britain, France, and Belgium; it always eluded the would-be nation. He did succeed in getting the three nations to send observers, who would provisionally investigate the issue. He did not succeed in getting loans approved from them. To fill the treasury, he authorized issuance of a large amount of Republic of Texas paper money, known as Redbacks. The paper money was virtually worthless. Spending doubled during Lamar's term, and combined with the worthless currency, caused financial difficulties for the government.[NEWLINE][NEWLINE]Lamar wanted the Rio Grande to be the western boundary of Texas. He wanted to send an expedition to New Mexico to conquer it, and convince the residents, still loyal to Mexico, to join the Republic. The Texas Congress refused to fund the expedition in 1839 and 1840. In June 1841, Lamar took $89,000 from the treasury and sent an expedition on his own initiative. It was questioned on constitutional grounds. Its members were arrested when they reached Santa Fe, and were told they would soon be released. Instead, under guard, they were marched to prison in Mexico City, and many died during the journey.[NEWLINE][NEWLINE]Lamar has also been called "the Father of Texas Education" because of his provisions of land to support it. But in keeping with other slave societies in the South, Texas prohibited free blacks from schools, even though the public school system was not firmly established until after the American Civil War.[NEWLINE][NEWLINE]When Lamar left office in 1841, Texas was almost $7 million in debt compared to $1.4 million when he was inaugurated in 1838. The majority of the debt was accrued from carrying out his policies.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_HEADING_6">
+			<Text>Post-Presidency and Death</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JWW_MIRABEAU_LAMAR_TEXT_6">
+			<Text>Houston was elected again as president after Lamar. Lamar returned to service in the army, and distinguished himself in the U.S. Army at the Battle of Monterrey during the Mexican–American War. During this time, money was tight in Texas; Lamar borrowed money from his banker cousin Gazaway Bugg Lamar. In late 1847, he was assigned as a post commander at Laredo, but disliked the job, as he wanted more action. Lamar was elected from Eagle Pass in the Texas Legislature for several years after Texas was annexed to the United States in 1845. In 1857, President James Buchanan appointed Lamar as the Minister to Nicaragua, and a few months later to Costa Rica. He served in Managua for 20 months before returning to Texas in October 1859 because of poor health. He died of a heart attack at his Richmond plantation on December 19, 1859.</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_BUILDINGS_JWW_MORILL_SCHOOL_TEXT">
+			<Text>During Lamar's presidency, Lamar convinced the legistature to set aside three leagues of land in each county to be devoted to school development. 50 leagues of land were also allotted for two universities, which would become Texas Agricultural and Mechanical University and the Univesity of Texas under the Morrill Land Grant Acts when Texas became a part of the United States. In total, around 18,000 acres of public land were set aside for school. No school or university facilities were constructed during Lamar's term, but it created the basis of the statewide public school system.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_UNIT_JWW_STEAMSHIP_O_WAR_TEXT">
+			<Text>The Steamship-O-War refers specifically to the Zavala, the first steamship-of-war in North America. The Zavala was part of the Navy of the Republic of Texas, also known as the Second Texas Navy. The Texas Navy was officially formed in January 1836, with the purchase of four schooners: Invincible, Brutus, Independence, and Liberty. These ships, under the command of Commodore Charles Hawkins, helped Texas win independence by preventing a Mexican blockade of the Texas coast, seizing Mexican ships carrying reinforcements and supplies to its army, and sending their cargoes to the Texas volunteer army. Nevertheless, Mexico refused to recognize Texas as an independent country. By the middle of 1837, all of the ships had been lost at sea, run aground, captured, or sold. With no ships to impede a possible invasion by Mexico, Texas was vulnerable to attack. In 1838, President Mirabeau B. Lamar responded to this threat by forming a second Texas Navy. Unlike Sam Houston, Lamar was an ardent supporter of the Texas Navy and saw the urgent need for its continuation. The second Texas Navy was placed under the command of Commodore Edwin Ward Moore, an Alexandria Academy graduate who was recruited from the United States Navy, the steamship-of-war being one of them. The Zavala was originally built in 1836 as a passenger ship, before being sold to the Texan Navy for $120,000. The Zavala was sent by Lamar to assist rebels in other parts of Mexico, specifically at the Yucatán Peninsula. Unfortunately after Lamar's term, the Zavala and other ships in the Texan Navy were no longer seen as a priority, which resulted in the Zavala being severely damaged and scuttled.</Text>
+		</Row>
+	<!-- City Names -->
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_0">
+			<Text>Austin</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_1">
+			<Text>Houston</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_2">
+			<Text>San Antonio</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_3">
+			<Text>El Paso</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_4">
+			<Text>Nacogdoches</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_5">
+			<Text>Waco</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_6">
+			<Text>Galveston</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_7">
+			<Text>Dallas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_8">
+			<Text>Corpus Christi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_9">
+			<Text>Gonzales</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_10">
+			<Text>Goliad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_11">
+			<Text>Laredo</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_12">
+			<Text>Velasco</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_13">
+			<Text>Brownsville</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_14">
+			<Text>Fort Worth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_15">
+			<Text>Victoria</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_16">
+			<Text>San Patricio</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_17">
+			<Text>McKinney</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_18">
+			<Text>Beaumont</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_19">
+			<Text>Harrisburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_20">
+			<Text>San Angelo</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_21">
+			<Text>New Braunfels</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_22">
+			<Text>Holford's Prairie</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_23">
+			<Text>Bastrop</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_24">
+			<Text>Columbia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_25">
+			<Text>Denton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_26">
+			<Text>Hidalgo</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_27">
+			<Text>Carollton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_28">
+			<Text>Presidio</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_29">
+			<Text>Tyler</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_30">
+			<Text>Port Isabel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_31">
+			<Text>Round Rock</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_32">
+			<Text>Linnville</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_JWW_TEXAS_33">
+			<Text>Breckenridge</Text>
+		</Row>
+	<!-- Spy Names -->
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_0">
+			<Text>David</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_1">
+			<Text>Lucius</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_2">
+			<Text>Shieldon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_3">
+			<Text>Tabitha</Text>
+			<gender>feminine</gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_4">
+			<Text>Anson</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_5">
+			<Text>Henrietta</Text>
+			<gender>feminine</gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_6">
+			<Text>Albert</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_7">
+			<Text>Thomas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_8">
+			<Text>Rebecca</Text>
+			<gender>feminine</gender>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_JWW_TEXAS_9">
+			<Text>Gazaway</Text>
+		</Row>
+		
+		
+		
+		
+		 <Row Tag="TXT_KEY_LEADER_SOBILLGATES">
+      <Text>Bill Gates</Text>
+    </Row>
+    <Row Tag="TXT_KEY_LEADER_SOBILLGATES_PEDIA">
+      <Text><!-- Add Civilopedia text here --></Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_FACT_1">
+      <Text>Gates made a guest appearance as himself on the Emmy Award winning TV show, The Big Bang Theory. The episode on which he appeared was appropriately entitled, "The Gates Excitation." He also appeared in a cameo role in 2019 on the series finale of Silicon Valley.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_HEADING_1">
+      <Text>Summary</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_HEADING_2">
+      <Text>Rise to Prominence</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_HEADING_3">
+      <Text>Legacy and Philanthropy</Text>
+    </Row>
+	  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_HEADING_4">
+		  <Text>Personal Life</Text>
+	  </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_LIVED">
+      <Text>c. 625 - 705 AD</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_NAME">
+      <Text>Bill Gates</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_SUBTITLE">
+      <Text>Leader of Washington</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_TEXT_1">
+      <Text>William Henry Gates III (born October 28, 1955) is an American business magnate, software developer, and philanthropist. He is best known as the co-founder of Microsoft Corporation. During his career at Microsoft, Gates held the positions of chairman, chief executive officer (CEO), president and chief software architect, while also being the largest individual shareholder until May 2014. He is one of the best-known entrepreneurs and pioneers of the microcomputer revolution of the 1970s and 1980s.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_TEXT_2">
+      <Text>Born and raised in Seattle, Washington, Gates co-founded Microsoft with childhood friend Paul Allen in 1975, in Albuquerque, New Mexico; it went on to become the world's largest personal computer software company. Gates led the company as chairman and CEO until stepping down as CEO in January 2000, but he remained chairman and became chief software architect. During the late 1990s, he had been criticized for his business tactics, which have been considered anti-competitive. This opinion has been upheld by numerous court rulings. In June 2006, Gates announced that he would be transitioning to a part-time role at Microsoft and full-time work at the Bill and Melinda Gates Foundation, the private charitable foundation that he and his wife, Melinda Gates, established in 2000. He gradually transferred his duties to Ray Ozzie and Craig Mundie. He stepped down as chairman of Microsoft in February 2014 and assumed a new post as technology adviser to support the newly appointed CEO Satya Nadella. In March 2020, Gates left his board positions at Microsoft and Berkshire Hathaway to focus on his philanthropic endeavors including climate change, global health and development, and education.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_TEXT_3">
+      <Text>Since 1987, he has been included in the Forbes list of the world's wealthiest people. From 1995 to 2017, he held the Forbes title of the richest person in the world all but four of those years. In October 2017, he was surpassed by Amazon founder and CEO Jeff Bezos, who had an estimated net worth of US$90.6 billion compared to Gates's net worth of US$89.9 billion at the time. As of November 2020, Gates had an estimated net worth of US$113.7 billion, making him the third-wealthiest person in the world, behind Bezos and Elon Musk.[NEWLINE][NEWLINE]Later in his career and since leaving day-to-day operations at Microsoft in 2008, Gates has pursued a number of philanthropic endeavors. He has given sizable amounts of money to various charitable organizations and scientific research programs through the Bill and Melinda Gates Foundation, reported to be the world's largest private charity. In 2009, Gates and Warren Buffett founded The Giving Pledge, whereby they and other billionaires pledge to give at least half of their wealth to philanthropy.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_TEXT_4">
+      <Text>Gates married Melinda French on a golf course on the Hawaiian island of Lanai on January 1, 1994. They have three children. The family's residence is an earth-sheltered mansion in the side of a hill overlooking Lake Washington in Medina, Washington. In 2009, property taxes on the mansion were reported to be US$1.063 million, on a total assessed value of US$147.5 million. The 66,000-square-foot estate has a 60-foot  swimming pool with an underwater music system, as well as a 2,500-square-foot gym and a 1,000-square-foot dining room.[NEWLINE][NEWLINE]Gates has held the top spot on the list of The World's Billionaires for 18 out of the past 23 years. Gates has several investments outside Microsoft, which in 2006 paid him a salary of $616,667 and $350,000 bonus totalling $966,667. In 1989, he founded Corbis, a digital imaging company. In 2004, he became a director of Berkshire Hathaway, the investment company headed by long-time friend Warren Buffett.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_SOBILLGATES_TITLES_1">
+      <Text>Multi-Billionaire[NEWLINE][NEWLINE]Technology Entrepreneur</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_CIV_SOWASHINGTON_DESC">
+      <Text>Washingtonian Empire</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_FACTOID_HEADING">
+      <Text>Factoids</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_FACTOID_TEXT">
+      <Text>[TAB][ICON_BULLET]A law in Washington states: “It is mandatory for a motorist with criminal intentions to stop at the city limits and telephone the chief of police as he is entering the town.”[NEWLINE][ICON_BULLET]The Mercer Island Floating Bridge (now I-90), built in 1950 was the first floating bridge in the world.[NEWLINE][ICON_BULLET]The Pike Place Market in Seattle is said to host a bevy of ghosts and just might be the most haunted place in the state of Washington.[NEWLINE][ICON_BULLET]In Washington it illegal to pretend that one’s parents are rich and to walk about in public if you have a cold.[NEWLINE][ICON_BULLET]Washington's Mount Rainier has more glacial ice than any other peak in the lower 48 states.[NEWLINE][ICON_BULLET]Washington state produces more apples than any other state in the union.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_1">
+      <Text>Overview and Geography</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_2">
+      <Text>Toponymy</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_3">
+      <Text>Indigenous History (13,000 BC - 1770 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_4">
+      <Text>Exploration (1775 - 1792 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_5">
+      <Text>Settlement (1790 - 1850 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_6">
+      <Text>Statehood (1853 - 1889 AD)</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_7">
+      <Text>Early 20th Century (1900 - 1929 AD)</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_8">
+		<Text>Great Depression (1929 - 1940 AD)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_9">
+		<Text>World War II (1940 - 1945 AD)</Text>
+	</Row>
+	  <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_10">
+		  <Text>Mt. St. Helens Eruption (1980 AD)</Text>
+	  </Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_11">
+		<Text>Culture</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_HEADING_12">
+		<Text>Economy</Text>
+	</Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_1">
+      <Text>Washington, officially the State of Washington, is a state in the Pacific Northwest region of the United States. The state was made out of the western part of the Washington Territory, which was ceded by the British Empire in 1846, in accordance with the Oregon Treaty in the settlement of the Oregon boundary dispute. The state, which is bordered on the west by the Pacific Ocean, Oregon to the south, Idaho to the east, and the Canadian province of British Columbia to the north, was admitted to the Union as the 42nd state in 1889. Olympia is the state capital; the state's largest city is Seattle. Washington is often referred to as Washington state to distinguish it from the nation's capital, Washington, D.C.[NEWLINE][NEWLINE]Washington is the 18th largest state, with an area of 71,362 square miles, and the 13th most populous state, with more than 7.6 million people. Approximately 60 percent of Washington's residents live in the Seattle metropolitan area, the center of transportation, business, and industry along Puget Sound, an inlet of the Pacific Ocean consisting of numerous islands, deep fjords, and bays carved out by glaciers. The remainder of the state consists of deep temperate rainforests in the west; mountain ranges in the west, central, northeast, and far southeast; and a semi-arid basin region in the east, central, and south, given over to intensive agriculture. Washington is the second most populous state on the West Coast and in the Western United States, after California. Mount Rainier, an active stratovolcano, is the state's highest elevation, at almost 14,411 feet, and is the most topographically prominent mountain in the contiguous U.S.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_2">
+      <Text>Washington is named for George Washington, the first U.S. president. The name itself is a name of origin and refers to place names in England, such as Washington, Tyne and Wear, from which the ancestors of George Washington are said to have come. The word became a surname in 1183 when William de Hertburn took the name William de Wassyngtona. In 1657 the name came to Virginia; from 1789 to 1797 George Washington was president. Since this time the given name spread throughout the US as patriotic.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_3">
+      <Text>Archaeological evidence shows that the Pacific Northwest was one of the first populated areas in North America. Both animal and human bones dating back to 13,000 years old have been found across Washington and evidence of human habitation in the Olympic Peninsula dates back to approximately 9,000 BCE, 3,000 to 5,000 years after massive flooding of the Columbia River which carved the Columbia Gorge.[NEWLINE][NEWLINE]Anthropologists estimate there were 125 distinct Northwest tribes and 50 languages and dialects in existence before the arrival of Euro-Americans in this region. Throughout the Puget Sound region, coastal tribes made use of the region's abundant natural resources, subsisting primarily on salmon, halibut, shellfish, and whale. Cedar was an important building material and was used by tribes to build both longhouses and large canoes. Clothing was also made from the bark of cedar trees. The Columbia River tribes became the richest of the Washington tribes through their control of Celilo Falls, historically the richest salmon fishing location in the Northwest. These falls on the Columbia River, east of present-day The Dalles, Oregon, were part of the path millions of salmon took to spawn. The presence of private wealth among the more aggressive coastal tribes encouraged gender divisions as women took on prominent roles as traders and men participated in warring and captive-taking with other tribes. The eastern tribes, called the Plateau tribes, survived through seasonal hunting, fishing, and gathering. Tribal work among the Plateau Indians was also gender-divided with both men and women responsible for equal parts of the food supply.[NEWLINE][NEWLINE]The principal tribes of the coastal areas include the Chinook, Lummi, Quinault, Makah, Quileute, and Snohomish. The Plateau tribes include the Klickitat, Cayuse, Nez Percé, Okanogan, Palouse, Spokane, Wenatchee, and Yakama. Today, Washington contains more than 20 Indian reservations, the largest of which is for the Yakama.[NEWLINE][NEWLINE]At Ozette, in the northwest corner of the state, an ancient village was covered by a mud slide, perhaps triggered by an earthquake about 500 years ago. More than 50,000 well-preserved artifacts have been found and cataloged, many of which are now on display at the Makah Cultural and Research Center in Neah Bay. Other sites have also revealed how long people have been there. Thumbnail-sized quartz knife blades found at the Hoko River site near Clallam Bay are believed to be 2,500 years old.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_4">
+      <Text>The first recorded European landing on the Washington coast was by Spanish Captain Don Bruno de Heceta in 1775, on board the Santiago, part of a two-ship flotilla with the Sonora. He claimed the coastal lands up to Prince William Sound for Spain as part of their claimed rights under the Treaty of Tordesillas, which they maintained made the Pacific a "Spanish lake" and all its shores part of the Spanish Empire.[NEWLINE][NEWLINE]In 1778, British explorer Captain James Cook sighted Cape Flattery, at the entrance to the Strait of Juan de Fuca, but Cook did not realize the strait existed. It was not discovered until Charles William Barkley, captain of the Imperial Eagle, sighted it in 1787. The straits were further explored by Spanish explorers Manuel Quimper in 1790 and Francisco de Eliza in 1791, and British explorer George Vancouver in 1792.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_5">
+      <Text>
+		  The British-Spanish Nootka Convention of 1790 ended Spanish claims of exclusivity and opened the Northwest Coast to explorers and traders from other nations, most notably Britain and Russia as well as the fledgling United States. American captain Robert Gray (for whom Grays Harbor County is named) then discovered the mouth of the Columbia River. He named the river after his ship, the Columbia. Beginning in 1792, Gray established trade in sea otter pelts. The Lewis and Clark Expedition entered the state on October 10, 1805.[NEWLINE][NEWLINE]Explorer David Thompson, on his voyage down the Columbia River, camped at the confluence with the Snake River on July 9, 1811, and erected a pole and a notice claiming the country for Great Britain and stating the intention of the North West Company to build a trading post at the site.[NEWLINE][NEWLINE]Britain and the United States agreed to what has since been described as "joint occupancy" of lands west of the Continental Divide to the Pacific Ocean as part of the Anglo-American Convention of 1818, which established the 49th Parallel as the international boundary west from Lake of the Woods to the Rocky Mountains. Resolution of the territorial and treaty issues, west to the Pacific, was deferred until a later time. Spain, in 1819, ceded their rights north of the 42nd Parallel to the United States, although these rights did not include possession.[NEWLINE][NEWLINE]Negotiations with Great Britain over the next few decades failed to settle upon a compromise boundary and the Oregon boundary dispute was highly contested between Britain and the United States. Disputed joint-occupancy by Britain and the U.S. lasted for several decades. With American settlers pouring into Oregon Country, Hudson's Bay Company, which had previously discouraged settlement because it conflicted with the fur trade, reversed its position in an attempt to maintain British control of the Columbia District.[NEWLINE][NEWLINE]Fur trapper James Sinclair, on orders from Sir George Simpson, Governor of the Hudson's Bay Company, led some 200 settlers from the Red River Colony west in 1841 to settle on Hudson Bay Company farms near Fort Vancouver. The party crossed the Rockies into the Columbia Valley, near present-day Radium Hot Springs, British Columbia, then traveled south-west down the Kootenai River and Columbia River. Despite such efforts, Britain eventually ceded all claims to land south of the 49th parallel to the United States in the Oregon Treaty on June 15, 1846.[NEWLINE][NEWLINE]In 1836, a group of missionaries, including Marcus Whitman, established several missions and Whitman's own settlement Waiilatpu, in what is now southeastern Washington state, near present day Walla Walla County, in territory of both the Cayuse and the Nez Perce Indian tribes. Whitman's settlement would in 1843 help the Oregon Trail, the overland emigration route to the west, get established for thousands of emigrants in the following decades. Marcus provided medical care for the Native Americans, but when Indian patients—lacking immunity to new, "European" diseases—died in striking numbers, while at the same time many white patients recovered, they held "medicine man" Marcus Whitman personally responsible, and murdered Whitman and twelve other white settlers in the Whitman massacre in 1847. This event triggered the Cayuse War between settlers and Indians.[NEWLINE][NEWLINE]Fort Nisqually, a farm and trading post of the Hudson's Bay Company and the first European settlement in the Puget Sound area, was founded in 1833. Black pioneer George Washington Bush and his Caucasian wife, Isabella James Bush, from Missouri and Tennessee, respectively, led four white families into the territory and founded New Market, now Tumwater, in 1846. They settled in Washington to avoid Oregon's Black Exclusion Law, which prohibited African Americans from entering the territory while simultaneously prohibiting slavery. After them, many more settlers, migrating overland along the Oregon Trail, wandered north to settle in the Puget Sound area.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_6">
+      <Text>The growing populace of Oregon Territory north of the Columbia River formally requested a new territory. As a result of the Monticello Convention, held in present-day Cowlitz County, Congress passed legislation and President Millard Fillmore signed into law on March 2, 1853, the creation of a new Washington Territory. The boundary of Washington Territory initially extended farther east than the present state's, including what is now the Idaho Panhandle and parts of western Montana, and picked up more land to the southeast that was left behind when Oregon was admitted as a state. The creation of Idaho Territory in 1863 established the final eastern border. A Washington State constitution was drafted and ratified in 1878, but it was never officially adopted. Although never approved by Congress, the 1878 constitution is an important historical document which shows the political thinking of the time. It was used extensively during the drafting of Washington State's 1889 constitution, the one and only official Constitution of the State of Washington. Washington became the 42nd state in the United States on November 11, 1889.[NEWLINE][NEWLINE]Early prominent industries in the state included agriculture and lumber. In eastern Washington, the Yakima River Valley became known for its apple orchards, while the growth of wheat using dry farming techniques became particularly productive. Heavy rainfall to the west of the Cascade Range produced dense forests, and the ports along Puget Sound prospered from the manufacturing and shipping of lumber products, particularly the Douglas fir. Other industries that developed in the state included fishing, salmon canning and mining.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_7">
+      <Text>The progressive force of the early 20th century in Washington stemmed partially from the women's club movement which offered opportunities for leadership and political power to tens of thousands of women in the Pacific Northwest region. Bertha Knight Landes was elected mayor of Seattle in 1926, the first woman mayor of a major city in the United States.[NEWLINE][NEWLINE]In 1924, Seattle's Sand Point Airfield was the endpoint of the first aerial circumnavigation of the world.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_8">
+		<Text>Vancouver became the endpoint for two ultra-long flights from Moscow, USSR over the North Pole. The first of these flights were performed by Valery Chkalov in 1937 on a Tupolev ANT-25RD airplane. Chkalov was originally scheduled to land at an airstrip in nearby Portland, Oregon but redirected at the last minute to Vancouver's Pearson Airfield.[NEWLINE][NEWLINE]During the depression era, a series of hydroelectric dams were constructed along the Columbia River as part of a project to increase the production of electricity. This culminated in 1941 with the completion of the Grand Coulee Dam, the largest in the United States.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_9">
+		<Text>During World War II, the Puget Sound area became a focus for war industries with the Boeing Company producing many of the nation's heavy bombers and ports in Seattle, Bremerton, Vancouver, and Tacoma available for the manufacturing of ships for the war effort. As the demand for labor and the number of young men drafted increased simultaneously, women entered the workforce in great numbers, recruited by local media. One-fourth of the laborers in shipyards were women, resulting in the installation of one of the first government-funded child-care centers in the workplace.[NEWLINE][NEWLINE]In eastern Washington, the Hanford Works nuclear power plant was opened in 1943 and played a major role in the construction of the nation's atomic bombs. One of the atomic bombs (nicknamed 'Fat Man' and dropped on Nagasaki, Japan on August 9, 1945) was fueled by Hanford plutonium and was transported in Boeing B-29s, also designed in Washington State.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_10">
+		<Text>On May 18, 1980, following a period of heavy tremors and eruptions, the northeast face of Mount St. Helens exploded outward, destroying a large part of the top of the volcano. This eruption flattened the forests for many miles, killed 57 people, flooded the Columbia River and its tributaries with ash and mud and blanketed large parts of Washington in ash, making day look like night.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_11">
+		<Text>Washington’s culture is diverse thanks to its relatively recent settlement and role as a major port for Pacific Ocean trade. There are large communities of Asians, Scandinavians, Native Americans, and more recently, Hispanics. Seattle is a genuine melting pot that prides itself on being rough around the edges but sophisticated and cosmopolitan at the same time.[NEWLINE][NEWLINE]Most other towns in Washington center around local industries like agriculture, fishing, or timber. Most folk in this state are easy-going but stubbornly independent. The outdoors plays a big role in most people’s lives, whether recreationally or for work. Washington is also fairly liberal and progressive, having helped to set the trend for new social policies like same-sex marriage and decriminalization of marijuana.</Text>
+	</Row>
+	  <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TEXT_12">
+		  <Text>Washington is well known for several prominent companies, the most notable of which are Microsoft, Amazon.com, Boeing, Nordstrom, The Bon Marché, Costco, and Starbucks. Monopolies have a long history in the state. Bill Boeing's namesake company grew from a small airplane company in 1916 to the national aircraft and airline conglomerate of Boeing and United Airlines, which was subsequently broken up by anti-trust regulators in 1934.</Text>
+	  </Row>
+    <Row Tag="TXT_KEY_CIV5_SOWASHINGTON_TITLE">
+      <Text>Washington</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_SOWASHINGTON_SHORT_DESC">
+      <Text>Washington</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_SOWASHINGTON_ADJECTIVE">
+      <Text>Washingtonian</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_DAWN_SOWASHINGTON_TEXT">
+      <Text>Praises and riches be unto you, wise and mighty William Henry Gates III. Your magnificent and regal splendor is matched only by your magniminity, perspicacious engineer and entrepreneur. Highly favored son of Washington, you have brought honor, glory, and riches previously unknown to your humble homeland, and you have made Washington the envy of the West. Generations will long remember your philanthropy: your penchant for bettering the world around you has garnered you countless accolades, and you continue to be lauded as a hero.[NEWLINE][NEWLINE]Noble Bill, the industrious Washingtonians once again are in need of shrewd leadership. Can you lead your people once more to a brighter, more advanced, and kinder future? Can you build a civilization to stand the test of time?</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_0">
+      <Text>Olympia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_1">
+      <Text>Seattle</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_2">
+      <Text>Spokane</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_3">
+      <Text>Tacoma</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_4">
+      <Text>Vancouver</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_5">
+      <Text>Bellevue</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_6">
+      <Text>Kent</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_7">
+      <Text>Everett</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_8">
+      <Text>Renton</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_9">
+      <Text>Spokane Valley</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_10">
+      <Text>Federal Way</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_11">
+      <Text>Yakima</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_12">
+      <Text>Kirkland</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_13">
+      <Text>Bellingham</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_14">
+      <Text>Kennewick</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_15">
+      <Text>Auburn</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_16">
+      <Text>Pasco</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_17">
+      <Text>Redmond</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_18">
+      <Text>Marysville</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_19">
+      <Text>Sammamish</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_20">
+      <Text>Lakewood</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_21">
+      <Text>Richland</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_22">
+      <Text>Shoreline</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_23">
+      <Text>Lacey</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_24">
+      <Text>Burien</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_25">
+      <Text>Bothell</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_26">
+      <Text>Edmonds</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_27">
+      <Text>Puyallup</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_28">
+      <Text>Bremerton</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_29">
+      <Text>Issaquah</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_SOWASHINGTON_30">
+      <Text>Lynnwood</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_0">
+      <Text>George</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_1">
+      <Text>Girgis</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_2">
+      <Text>Gorka</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_3">
+      <Text>Jerzy</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_4">
+      <Text>Jörg</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_5">
+      <Text>Jørgen</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_6">
+      <Text>Giorgio</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_7">
+      <Text>Jurgis</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_8">
+      <Text>Sjors</Text>
+    </Row>
+    <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_9">
+      <Text>György</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_RHODODENDRON">
+      <Text>Chopping Forests/Jungles/Marshes provides extra [ICON_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_RHODODENDRON_SHORT">
+      <Text>Chopping Down the Old Growths</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_BUILDING_COSTCO">
+      <Text>Costco</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_BUILDING_COSTCO_STRATEGY">
+      <Text>In addition to the regular effects of a Market, provides +1 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_STARBUCKS">
+      <Text>Starbucks</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_STARBUCKS_HELP">
+      <Text>Unique Caravansary available to Washington. Unlocked at Civil Service instead of Horseback Riding and costs a bit more [ICON_PRODUCTION] Production. Upon finishing construction, all Bonus resources part of this city will be converted to [ICON_RES_COFFEE] Coffee. +1 [ICON_GOLD] Gold from [ICON_RES_COFFEE] Coffee. Additionally, all units trained in this city receive the [COLOR_POSITIVE_TEXT]Coffee Rush[ENDCOLOR] promotion for 7 turns after they are trained.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_TEXAS_RANGER">
+      <Text>Texas Ranger</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_TEXAS_RANGER">
+      <Text>Unique Cavalry available to Texas. Slightly weaker, but unlocked at Metallurgy instead of Military Science.[NEWLINE][NEWLINE]Has access to a mission in which it may consume workers in friendly land to instantly heal this unit by +25hp for the cost of -1 [ICON_MOVES] Movement.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_MISSION_WORKER_EAT">
+      <Text>Conscription</Text>
+    </Row>
+	<Row Tag="TXT_KEY_MISSION_WORKER_EAT_HELP">
+      <Text>Spend 1 [ICON_MOVES] Movement to sacrifice the Worker on this tile to gain an instant +25hp for this unit. Only available in friendly land.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ALAMO">
+      <Text>The Alamo</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ALAMO_HELP">
+      <Text>Unique Shrine available to Texas. Costs no [ICON_GOLD] Gold maintenance, is a bit cheaper to construct, and provides +1 [ICON_GOLD] and +2 [ICON_PEACE] Faith. Additionally provides +1 [ICON_STRENGTH] Combat Strength to this city.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_MISSOURI">
+      <Text>Expeditioner of the Missouri</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_MISSOURI_HELP">
+      <Text>+2 [ICON_MOVES] Movement when beginning its turn along a river.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_MARATHI">
+      <Text>Marathi Rider</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_MARATHI">
+      <Text>Unique Knight available to the Timurids. Functions as a short range bomber unit.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_ROWBOAT">
+      <Text>Always Heals, -100% Experience</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_ROWBOAT_HELP">
+      <Text>This unit understands that, whatever difficult conundrum they may find themselves in, Rowboat will be right there to make them feel better, so they don't need to try particularly hard to improve themselves.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSH">
+      <Text>[ICON_POSITIVE_TEXT]Coffee Rush![ENDCOLOR]</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSH_HELP">
+      <Text>+1 Movement, +1 Attack, and +10% [ICON_STRENGTH] Combat Strength. Turns into [COLOR_RED]'Caffeine Crash'[ENDCOLOR] in 7 turns.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSHDOWNFALL">
+      <Text>[COLOR_RED]Caffeine Crash[ENDCOLOR]</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSHDOWNFALL_HELP">
+      <Text>-5% [ICON_STRENGTH] Combat Strength</Text>
+    </Row>
 
 
 

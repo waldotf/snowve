@@ -12,10 +12,8 @@ include( "InstanceManager" );
 include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
-    if Game.IsNetworkMultiPlayer() and Game.GetGameTurn(33) then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.8.1[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.9[ENDCOLOR]"
     Network.SendChat(message)  
-	end
 end
 
 Events.SequenceGameInitComplete.Add(OutputVersionChecker)
@@ -1285,7 +1283,6 @@ ContextPtr:LoadNewContext("expansion")
 ContextPtr:LoadNewContext("exchange")
 ContextPtr:LoadNewContext("bavaria")
 ContextPtr:LoadNewContext("bohemia")
-ContextPtr:LoadNewContext("lithuania")
 ContextPtr:LoadNewContext("germany")
 ContextPtr:LoadNewContext("poland")
 ContextPtr:LoadNewContext("ireland")
@@ -1293,7 +1290,6 @@ ContextPtr:LoadNewContext("commonwealth")
 ContextPtr:LoadNewContext("scotland")
 ContextPtr:LoadNewContext("turkey")
 ContextPtr:LoadNewContext("nebraska")
-ContextPtr:LoadNewContext("tibet")
 ContextPtr:LoadNewContext("revealsides")
 ContextPtr:LoadNewContext("ethiopia")
 ContextPtr:LoadNewContext("blackfoot")
@@ -1312,13 +1308,13 @@ ContextPtr:LoadNewContext("maori")
 ContextPtr:LoadNewContext("aksum")
 ContextPtr:LoadNewContext("honor")
 ContextPtr:LoadNewContext("revealcap")
-ContextPtr:LoadNewContext("cultureburst")
 ContextPtr:LoadNewContext("liberty")
 ContextPtr:LoadNewContext("palmyra")
 ContextPtr:LoadNewContext("england")
 ContextPtr:LoadNewContext("sparta")
 ContextPtr:LoadNewContext("macedonia")
 ContextPtr:LoadNewContext("korea")
-
-
+ContextPtr:LoadNewContext("georgia")
+ContextPtr:LoadNewContext("uruguay")
+ContextPtr:LoadNewContext("ottomans")
 

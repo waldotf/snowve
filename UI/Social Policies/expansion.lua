@@ -44,7 +44,7 @@ function NQMP_Exploration_TreasureFleets_OnFoundCity(iPlayer, iX, iY)
 end
 GameEvents.PlayerCityFounded.Add(NQMP_Exploration_TreasureFleets_OnFoundCity)
 
-function NQMP_Patronage_OnPolicyAdopted(playerID, policyID)
+--[[function NQMP_Patronage_OnPolicyAdopted(playerID, policyID)
 
 	local player = Players[playerID]
 	if (policyID == GameInfo.Policies["POLICY_TREASURE_FLEETS"].ID) then
@@ -54,7 +54,7 @@ function NQMP_Patronage_OnPolicyAdopted(playerID, policyID)
 	end
 
 end
-GameEvents.PlayerAdoptPolicy.Add(NQMP_Patronage_OnPolicyAdopted)
+GameEvents.PlayerAdoptPolicy.Add(NQMP_Patronage_OnPolicyAdopted)--]]
 
 
 function addExpansionBuilding(player, iX, iY)

@@ -2042,84 +2042,111 @@ local simplecivs = {
 	"Zimbabwe"
 }
 
+-- ====== Tier lists ======
+
 local scivs = {
-    "Afghanistan", "Argentina", "Aztecs",
+    "Afghanistan", "Argentina", 
 	"Burma", "Byzantium", 
-	"Commonwealth", "China", "Cuba",
+	"Commonwealth", "China", 
 	"England",
 	"Gauls", "Goths",
 	"Huns",
-	"Jerusalem",
-	"Macedonia", "Maurya", "Maya",
+	"Macedonia", "Maurya", 
 	"Nubia",
-	"Rome", "Russia",
+	"Philippines", 
+	"Rome", 
 	"Sparta",
+	"Uruguay",
 	"Wales"
 }
 
 local acivs = {
-    "Akkad", "Aksum", "America", "Ayyubids",
-	"Bolivia", 
-	"Celts", "Colombia",
-	"Denmark",
-	"France",
-	"Germany", "Greece",
-	"Hungary",
-	"Iroquois", "Italy",
-	"Khmer", "Korea",
-	"Maori", "Mexico", "Moors", "Madagascar",
-	"Netherlands", "Normandy",
-	"Ottomans",
-	"Persia", "Prussia", "Philippines",
-	"Shoshone", "Siam", "Sioux",
-	"United Kingdom",
-	"Zulu"
+    "Aksum", "America", "Ayyubids", "Aztecs",
+    "Bolivia",
+    "Colombia", "Cuba",
+    "Denmark",
+    "France",
+    "Germany", "Greece",
+    "Iroquois",
+    "Jerusalem",
+    "Khmer", "Korea",
+    "Maori", "Madagascar", "Maya",
+    "Netherlands",
+    "Persia", "Prussia",
+    "Russia",
+    "Siam",
+    "Zulu"
+}
+
+local bcivs = {
+    "Akkad",
+    "Celts",
+    "Hungary",
+    "Italy",
+    "Mexico", "Moors",
+    "Nebraska", "Normandy",
+    "Ottomans",
+    "Poland", "Portugal", "Polynesia",
+    "Shoshone", "Sioux",
+    "Ukraine", --"United Kingdom"
+    "Zimbabwe"
 }
 
 local ccivs = {
     "Arabia", "Armenia",
-	"Babylon", "Bavaria", "Belgium", "Bohemia", "Brazil", "Brunei", "Bulgaria",
-	"Carthage", "California",
-	"Franks", 
-	"Golden Horde",
-	"Inca", "Ireland", "Indonesia",
-	"Japan",
-	"Mongolia", "Manchuria",
-	"Nebraska", "Norway",
-	"Poland",
-	"Romania",
-	"Songhai", "Spain", "Sumeria", "Switzerland",
-	"Ukraine",
-	"Venice"
+    "Babylon", "Bavaria", "Belgium", "Bohemia", "Brazil", "Brunei", "Bulgaria",
+    "Carthage", "California",
+    "Franks",
+    "Golden Horde",
+    "Ireland", "Indonesia",
+    "Mongolia", "Manchuria", "Missouri", 
+    "Romania",
+    "Songhai", "Spain", "Sumeria", "Switzerland",
+    "Venice",
+    "Washington"
+}
+
+local dcivs = {
+    "Arabia", "Australia",
+    "Greenland",
+    "Hittites",
+    "Inca",
+    "Japan",
+    "Kongo",
+    "Norway",
+    "Texas"
 }
 
 local fcivs = {
-    "Assyria", "Australia", "Austria",
-	"Blackfoot", "Boers",
-	"Canada",
-	"Egypt",
-	"Finland",
-	"Greenland",
-	"Hittites",
-	"Iceland", "India", "Israel",
-	"Kongo",
-	"Lithuania",
-	"Scotland", 
-	"Mysore",
-	"Palmyra", "Papal States",
-	"Sweden",
-	"Tibet", "Timurids", "Turkey",
-	"Zimbabwe"
+    "Assyria", "Austria",
+    "Blackfoot", "Boers",
+    "Canada",
+    "Egypt",
+    "Finland",
+    --[["Iceland",--]] "India", "Israel",
+    "Lithuania",
+    "Scotland",
+    "Mysore",
+    "Palmyra", "Papal States",
+    --"Quebec",
+    "Sweden",
+    "Tibet", "Timurids", "Turkey"
 }
 
+
+
 local g_TierPools = {
-    S = scivs,
+    S = scivs,   
     A = acivs,
+    B = bcivs,
     C = ccivs,
+    D = dcivs,
     F = fcivs
 }
 
--- Helper: get N unique random civs from a given list
+-- ====== Helpers ======
+
+-- Get N unique random civs from a given list
 local function GetRandomCivsFromList(list, count)
     local pool = {}
     for i, v in ipairs(list) do
@@ -2138,12 +2165,48 @@ local function GetRandomCivsFromList(list, count)
     return chosen
 end
 
-function OutputRandomTierChoicesToChat()
-    -- Equal 25% chance for each tier
-    local tierOrder = { "S", "A", "C", "F" }
-    local randomTierKey = tierOrder[math.random(#tierOrder)]
-    local civList = g_TierPools[randomTierKey]
+-- Pick a tier key weighted by the number of civs in that tier (weight = #list)
+local function GetWeightedRandomTierKey(tierPools)
+    local totalWeight = 0
 
+    -- Compute totalWeight
+    for tierKey, list in pairs(tierPools) do
+        local w = (list and #list) or 0
+        if w > 0 then
+            totalWeight = totalWeight + w
+        end
+    end
+
+    if totalWeight <= 0 then
+        return nil
+    end
+
+    local roll = math.random(totalWeight)
+    local running = 0
+
+    for tierKey, list in pairs(tierPools) do
+        local w = (list and #list) or 0
+        if w > 0 then
+            running = running + w
+            if roll <= running then
+                return tierKey
+            end
+        end
+    end
+
+    return nil
+end
+
+-- ====== Main ======
+
+function OutputRandomTierChoicesToChat()
+    local randomTierKey = GetWeightedRandomTierKey(g_TierPools)
+    if not randomTierKey then
+        print("ERROR: No valid tier pools to choose from.")
+        return
+    end
+
+    local civList = g_TierPools[randomTierKey]
     if not civList then
         print("ERROR: No civ list for tier " .. tostring(randomTierKey))
         return
@@ -2160,14 +2223,12 @@ function OutputRandomTierChoicesToChat()
     local p2civ1, p2civ2 = civs[3], civs[4]
 
     local tierLabel = string.upper(randomTierKey) .. " Tier"
-
     local message = string.format(
         "%s | Player 1: %s, %s | Player 2: %s, %s",
-        tierLabel, p1civ1, p1civ2,
-        p2civ1, p2civ2
+        tierLabel, p1civ1, p1civ2, p2civ1, p2civ2
     )
 
-    Network.SendChat(message, -1)
+    Network.SendChat(message)
 end
 
 -- Hook up to your button
@@ -2178,7 +2239,6 @@ function InitializeTierRandomizerButton()
 end
 
 InitializeTierRandomizerButton()
-
 
 function GetRandomCivilizations()
     local chosenCivs = {}
@@ -2197,7 +2257,7 @@ end
 function OutputRandomCivsToChat()
     local randomCivs = GetRandomCivilizations()
     local message = "Random Civilizations: " .. randomCivs
-    Network.SendChat(message, -1)  
+    Network.SendChat(message)  
 end
 
 
@@ -2227,7 +2287,7 @@ end
 function OutputSimpleRandomCivsToChat()
     local randomCivs = GetRandomSimpleCivilizations()
     local message = "Random Civilizations: " .. randomCivs
-    Network.SendChat(message, -1)  
+    Network.SendChat(message)  
 end
 
 
