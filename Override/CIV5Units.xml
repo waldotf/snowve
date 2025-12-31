@@ -38069,6 +38069,36 @@
 		<Delete />
 
 		<Row> 
+			<BuildingType>BUILDING_ROW_HOSPITAL</BuildingType> 
+			<ResourceType>RESOURCE_WHEAT</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ROW_HOSPITAL</BuildingType> 
+			<ResourceType>RESOURCE_DEER</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ROW_HOSPITAL</BuildingType> 
+			<ResourceType>RESOURCE_BISON</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ROW_HOSPITAL</BuildingType> 
+			<ResourceType>RESOURCE_BANANA</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ROW_HOSPITAL</BuildingType> 
+			<ResourceType>RESOURCE_WHEAT</ResourceType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_MINT</BuildingType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
@@ -43675,7 +43705,6 @@
 		<Column name="Hill" type="boolean"  default="0"/>
 		<Column name="Flat" type="boolean"  default="0"/>
 		<Column name="FoundsReligion" type="boolean"  default="0"/>
-		<Column name="IsReligious" type="boolean"  default="0"/>
 		<Column name="BorderObstacle" type="boolean"  default="0"/>
 		<Column name="PlayerBorderObstacle" type="boolean"  default="0"/>
 		<Column name="Capital" type="boolean"  default="0"/>
@@ -43837,7 +43866,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -43972,7 +44000,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44107,7 +44134,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44243,7 +44269,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44379,7 +44404,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44516,7 +44540,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44653,7 +44676,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44790,7 +44812,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -44926,7 +44947,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45061,8 +45081,7 @@
 			<NearbyMountainRequired>false</NearbyMountainRequired> 
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			<FoundsReligion>false</FoundsReligion>  
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45199,7 +45218,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45336,7 +45354,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45471,7 +45488,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45606,7 +45623,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45741,7 +45757,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -45876,7 +45891,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46012,7 +46026,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46148,7 +46161,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46283,7 +46295,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46418,7 +46429,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46554,7 +46564,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46690,7 +46700,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46826,7 +46836,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -46963,7 +46973,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47099,7 +47109,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47236,7 +47246,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47373,7 +47383,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47509,7 +47519,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47644,7 +47654,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47781,7 +47791,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -47919,7 +47929,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48056,7 +48066,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48193,7 +48203,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48330,7 +48340,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48466,7 +48476,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48602,7 +48612,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48738,7 +48748,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -48874,7 +48884,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49010,7 +49020,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49146,7 +49156,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49283,7 +49293,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49419,7 +49429,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49579,7 +49589,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49716,7 +49726,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -49852,7 +49862,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50012,7 +50022,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50150,7 +50160,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50287,7 +50297,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50424,7 +50434,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50561,7 +50571,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50698,7 +50708,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -50835,7 +50845,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>true</Capital> 
@@ -50971,7 +50981,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51110,7 +51120,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51246,7 +51256,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51383,7 +51393,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51519,7 +51529,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51655,7 +51665,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51792,7 +51802,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -51930,7 +51940,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52067,7 +52077,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52209,7 +52219,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52350,7 +52360,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52492,7 +52502,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52633,7 +52643,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52773,7 +52783,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -52913,7 +52923,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53055,7 +53065,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53196,7 +53206,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53336,7 +53346,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53476,7 +53486,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53615,7 +53625,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53755,7 +53765,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -53896,7 +53906,7 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
+			
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
@@ -54038,7 +54048,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -54178,7 +54188,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -54317,7 +54327,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -54457,7 +54467,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -54596,7 +54606,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -54738,7 +54748,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -54878,7 +54888,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55018,7 +55028,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55157,7 +55167,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55295,7 +55305,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55436,7 +55446,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55576,7 +55586,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55715,7 +55725,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55851,7 +55861,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -55987,7 +55997,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56127,7 +56137,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56268,7 +56278,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56408,7 +56418,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56543,7 +56553,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56680,7 +56690,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56816,7 +56826,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -56953,7 +56963,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57111,7 +57121,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57247,7 +57257,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57383,7 +57393,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57519,7 +57529,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57655,7 +57665,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57791,7 +57801,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -57932,7 +57942,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58072,7 +58082,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58212,7 +58222,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58351,7 +58361,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58492,7 +58502,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58631,7 +58641,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58773,7 +58783,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -58914,7 +58924,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59053,7 +59063,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59190,7 +59200,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59326,7 +59336,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59461,7 +59471,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59617,7 +59627,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59753,7 +59763,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -59891,7 +59901,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60027,7 +60037,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60165,7 +60175,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60301,7 +60311,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60439,7 +60449,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60576,7 +60586,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60713,7 +60723,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -60850,7 +60860,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61008,7 +61018,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61145,7 +61155,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61286,7 +61296,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61428,7 +61438,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61567,7 +61577,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61708,7 +61718,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61847,7 +61857,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -61988,7 +61998,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62129,7 +62139,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62266,7 +62276,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62403,7 +62413,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62539,7 +62549,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62677,7 +62687,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62814,7 +62824,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -62949,7 +62959,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63085,7 +63095,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63220,7 +63230,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63358,7 +63368,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63493,7 +63503,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63628,7 +63638,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63766,7 +63776,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -63903,7 +63913,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64039,7 +64049,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64175,7 +64185,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64310,7 +64320,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64447,7 +64457,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64584,7 +64594,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64718,7 +64728,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64854,7 +64864,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -64988,7 +64998,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65123,7 +65133,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65258,7 +65268,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65394,7 +65404,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65529,7 +65538,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65647,7 +65655,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>198</ID> 
 			<Type>BUILDING_VILNIUS</Type> 
 			<Description>TXT_KEY_BUILDING_VILNIUS</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_GRAND_TEMPLE_TEXT</Civilopedia> 
@@ -65664,7 +65671,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65785,7 +65791,6 @@
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 		</Row>
 		<Row> 
-			<ID>199</ID> 
 			<Type>BUILDING_BARAY</Type> 
 			<Description>TXT_KEY_BUILDING_BARAY</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AQUEDUCT_TEXT</Civilopedia> 
@@ -65801,8 +65806,7 @@
 			<NearbyMountainRequired>false</NearbyMountainRequired> 
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			<FoundsReligion>false</FoundsReligion>  
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -65922,7 +65926,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>200</ID> 
 			<Type>BUILDING_GRANDCANAL</Type> 
 			<Description>TXT_KEY_BUILDING_GRANDCANAL</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_EAST_INDIA_TEXT</Civilopedia> 
@@ -65938,8 +65941,7 @@
 			<NearbyMountainRequired>false</NearbyMountainRequired> 
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			<FoundsReligion>false</FoundsReligion>  
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -66058,7 +66060,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>201</ID> 
 			<Type>BUILDING_BRUNE</Type> 
 			<Description>TXT_KEY_TRAIT_BRUNE_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_BRUNE</Civilopedia> 
@@ -66075,7 +66076,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -66193,7 +66193,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>202</ID> 
 			<Type>BUILDING_MEADHALLL</Type> 
 			<Description>TXT_KEY_BUILDING_MEAD_HALL</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MEAD_HALL_TEXT</Civilopedia> 
@@ -66210,7 +66209,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -66330,7 +66328,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>203</ID> 
 			<Type>BUILDING_CONVICT_PENITENTIARY</Type> 
 			<Description>TXT_KEY_BUILDING_CONVICT_PENITENTIARY</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_CONSTABLE_TEXT</Civilopedia> 
@@ -66347,7 +66344,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -66466,7 +66462,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>204</ID> 
 			<Type>BUILDING_DREAMTIME</Type> 
 			<Description>TXT_KEY_BUILDING_DREAMTIME</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_CONSTABLE_STRATEGY</Civilopedia> 
@@ -66483,7 +66478,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -66601,7 +66595,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>205</ID> 
 			<Type>BUILDING_ORSZ</Type> 
 			<Description>TXT_KEY_BUILDING_ORSZ</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PALACE_TEXT</Civilopedia> 
@@ -66618,7 +66611,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>true</Capital> 
@@ -66738,7 +66730,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>206</ID> 
 			<Type>BUILDING_VERSZ</Type> 
 			<Description>TXT_KEY_TRAIT_VERSZ_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_VERSZ_SHORT</Civilopedia> 
@@ -66755,7 +66746,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -66873,7 +66863,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>207</ID> 
 			<Type>BUILDING_KNYAZ</Type> 
 			<Description>TXT_KEY_BUILDING_KNYAZ</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia> 
@@ -66890,7 +66879,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67011,7 +66999,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>208</ID> 
 			<Type>BUILDING_PRAIRIE</Type> 
 			<Description>TXT_KEY_BUILDING_PRAIRIE_DESC</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_PRAIRIE_SHORT</Civilopedia> 
@@ -67028,7 +67015,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67146,7 +67132,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>209</ID> 
 			<Type>BUILDING_TIMMYS</Type> 
 			<Description>TXT_KEY_BUILDING_TIMMYS_DESC</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STOCK_EXCHANGE_TEXT</Civilopedia> 
@@ -67163,7 +67148,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67282,7 +67266,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>210</ID> 
 			<Type>BUILDING_TRADINGPOST</Type> 
 			<Description>TXT_KEY_BUILDING_TRADINGPOST_DESC</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_TRADINGPOST_PEDIA</Civilopedia> 
@@ -67299,7 +67282,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67417,7 +67399,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>211</ID> 
 			<Type>BUILDING_KONGO</Type> 
 			<Description>TXT_KEY_BUILDING_KONGO</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_COLISEUM_TEXT</Civilopedia> 
@@ -67434,7 +67415,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67554,7 +67534,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>212</ID> 
 			<Type>BUILDING_HEART</Type> 
 			<Description>TXT_KEY_TRAIT_HEART_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_HEART</Civilopedia> 
@@ -67571,7 +67550,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67689,7 +67667,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>214</ID> 
 			<Type>BUILDING_MACEDONIA</Type> 
 			<Description>TXT_KEY_TRAIT_MACEDON_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_MACEDON</Civilopedia> 
@@ -67706,7 +67683,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67824,7 +67800,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>215</ID> 
 			<Type>BUILDING_CANTON</Type> 
 			<Description>TXT_KEY_BUILDING_CANTON</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BANK_TEXT</Civilopedia> 
@@ -67840,8 +67815,7 @@
 			<NearbyMountainRequired>false</NearbyMountainRequired> 
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			<FoundsReligion>false</FoundsReligion>  
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -67962,7 +67936,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>216</ID> 
 			<Type>BUILDING_ROVA</Type> 
 			<Description>TXT_KEY_BUILDING_ROVA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WALLS_TEXT</Civilopedia> 
@@ -67979,7 +67952,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68098,7 +68070,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>217</ID> 
 			<Type>BUILDING_MALAGASY</Type> 
 			<Description>TXT_KEY_TRAIT_MALAGASY_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_MALAGASY_SHORT</Civilopedia> 
@@ -68115,7 +68086,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68233,7 +68203,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>218</ID> 
 			<Type>BUILDING_KYAWWAT</Type> 
 			<Description>TXT_KEY_BUILDING_KYAWWAT</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STONE_WORKS_TEXT</Civilopedia> 
@@ -68250,7 +68219,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68369,7 +68337,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>219</ID> 
 			<Type>BUILDING_HACIENDA</Type> 
 			<Description>TXT_KEY_BUILDING_HACIENDA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
@@ -68386,7 +68353,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68506,7 +68472,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>220</ID> 
 			<Type>BUILDING_JARLIQ</Type> 
 			<Description>TXT_KEY_BUILDING_JARLIQ</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_MONUMENT_PEDIA</Civilopedia> 
@@ -68523,7 +68488,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68643,7 +68607,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>221</ID> 
 			<Type>BUILDING_OUTREMER</Type> 
 			<Description>TXT_KEY_BUILDING_OUTREMER</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_DESC</Civilopedia> 
@@ -68660,7 +68623,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68796,7 +68758,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -68913,8 +68874,7 @@
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier> 
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
-		<Row> 
-			<ID>223</ID> 
+		<Row>  
 			<Type>BUILDING_STAVE</Type> 
 			<Description>TXT_KEY_BUILDING_STAVE_DESC</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STAVE_TEXT</Civilopedia> 
@@ -68930,7 +68890,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69051,7 +69010,6 @@
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 		</Row>
 		<Row> 
-			<ID>225</ID> 
 			<Type>BUILDING_STPETERS</Type> 
 			<Description>TXT_KEY_BUILDING_STPETERS</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_GRAND_TEMPLE_TEXT</Civilopedia> 
@@ -69068,7 +69026,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69189,7 +69146,6 @@
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 		</Row>
 		<Row> 
-			<ID>226</ID> 
 			<Type>BUILDING_VATICAN</Type> 
 			<Description>TXT_KEY_TRAIT_VATICAN_SHORT</Description> 
 			<Strategy>TXT_KEY_BUILDING_INFORMATION_CONSULATE_STRATEGY</Strategy> 
@@ -69205,7 +69161,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69323,7 +69278,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>227</ID> 
 			<Type>BUILDING_HIPPODROME</Type> 
 			<Description>TXT_KEY_BUILDING_HIPPODROME</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AMPHITHEATER_TEXT</Civilopedia> 
@@ -69339,7 +69293,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69477,7 +69430,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69596,7 +69548,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>230</ID> 
 			<Type>BUILDING_FEITORIA</Type> 
 			<Description>TXT_KEY_BUILDING_FEITORIA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WATERMILL_TEXT</Civilopedia> 
@@ -69613,7 +69564,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69732,7 +69682,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>231</ID> 
 			<Type>BUILDING_QARA</Type> 
 			<Description>TXT_KEY_BUILDING_QARA_DESC</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_QARA_TEXT</Civilopedia> 
@@ -69749,7 +69698,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -69868,7 +69816,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>232</ID> 
 			<Type>BUILDING_ALTHING</Type> 
 			<Description>TXT_KEY_BUILDING_ALTHING</Description> 
 			<Civilopedia>TXT_KEY_WONDER_PETRA_DESC</Civilopedia> 
@@ -69885,7 +69832,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70009,7 +69955,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>233</ID> 
 			<Type>BUILDING_LIGHT</Type> 
 			<Description>TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT</Civilopedia> 
@@ -70026,7 +69971,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70145,7 +70089,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>234</ID> 
 			<Type>BUILDING_GEMCUTTER</Type> 
 			<Description>TXT_KEY_BUILDING_GEMCUTTER</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
@@ -70162,7 +70105,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70282,7 +70224,6 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 		</Row>
 		<Row> 
-			<ID>235</ID> 
 			<Type>BUILDING_TEXTILE</Type> 
 			<Description>TXT_KEY_BUILDING_TEXTILE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
@@ -70299,7 +70240,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70419,7 +70359,6 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 		</Row>
 		<Row> 
-			<ID>236</ID> 
 			<Type>BUILDING_CENSER</Type> 
 			<Description>TXT_KEY_BUILDING_CENSER</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
@@ -70436,7 +70375,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70556,7 +70494,6 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 		</Row>
 		<Row> 
-			<ID>237</ID> 
 			<Type>BUILDING_BREWERY</Type> 
 			<Description>TXT_KEY_BUILDING_BREWERY</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
@@ -70573,7 +70510,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70693,7 +70629,6 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 		</Row>
 		<Row> 
-			<ID>238</ID> 
 			<Type>BUILDING_GROCER</Type> 
 			<Description>TXT_KEY_BUILDING_GROCKER</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
@@ -70709,8 +70644,7 @@
 			<NearbyMountainRequired>false</NearbyMountainRequired> 
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
-			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			<FoundsReligion>false</FoundsReligion>  
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70830,7 +70764,6 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 		</Row>
 		<Row> 
-			<ID>239</ID> 
 			<Type>BUILDING_REFINERY</Type> 
 			<Description>TXT_KEY_BUILDING_REFINERY</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
@@ -70847,7 +70780,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -70966,7 +70898,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>240</ID> 
 			<Type>BUILDING_BLAST_FURNACE</Type> 
 			<Description>TXT_KEY_BUILDING_BLAST_FURNACE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_FORGE_TEXT</Civilopedia> 
@@ -70983,7 +70914,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71103,7 +71033,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>241</ID> 
 			<Type>BUILDING_TA_SETI</Type> 
 			<Description>TXT_KEY_TRAIT_TA_SETI_SHORT</Description> 
 			<Civilopedia>TXT_KEY_TRAIT_TA_SETI</Civilopedia> 
@@ -71120,7 +71049,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71238,7 +71166,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>243</ID> 
 			<Type>BUILDING_HAMMAM</Type> 
 			<Description>TXT_KEY_BUILDING_HAMMAM</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AMPHITHEATER_TEXT</Civilopedia> 
@@ -71254,7 +71181,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71375,7 +71301,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>244</ID> 
 			<Type>BUILDING_STEAM</Type> 
 			<Description>TXT_KEY_BUILDING_STEAM</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_FACTORY_TEXT</Civilopedia> 
@@ -71392,7 +71317,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71512,7 +71436,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>245</ID> 
 			<Type>BUILDING_GER</Type> 
 			<Description>TXT_KEY_BUILDING_GER</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_GER</Civilopedia> 
@@ -71529,7 +71452,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71647,7 +71569,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>247</ID> 
 			<Type>BUILDING_RUNE</Type> 
 			<Description>TXT_KEY_BUILDING_RUNE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SHRINE_TEXT</Civilopedia> 
@@ -71663,7 +71584,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71785,7 +71705,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>250</ID> 
 			<Type>BUILDING_GUNT</Type> 
 			<Description>TXT_KEY_BUILDING_GUNT</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_GRANARY_TEXT</Civilopedia> 
@@ -71802,7 +71721,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -71922,7 +71840,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>251</ID> 
 			<Type>BUILDING_SIAM</Type> 
 			<Description>TXT_KEY_BUILDING_SIAM</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_POLY_TEXT</Civilopedia> 
@@ -71938,7 +71855,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -72057,7 +71973,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>253</ID>
 			<Type>BUILDING_SYNAGOGUE</Type>
 			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
@@ -72074,7 +71989,6 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>true</IsReligious>
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
@@ -72194,7 +72108,6 @@
 			<FaithBuilding>true</FaithBuilding>
 		</Row>
 		<Row> 
-			<ID>254</ID> 
 			<Type>BUILDING_VIHARA</Type> 
 			<Description>TXT_KEY_BUILDING_VIHARA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
@@ -72210,7 +72123,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -72330,7 +72242,6 @@
 			<FaithBuilding>true</FaithBuilding>
 		</Row>
 		<Row> 
-			<ID>255</ID> 
 			<Type>BUILDING_YESHIVA</Type> 
 			<Description>TXT_KEY_BUILDING_YESHIVA</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
@@ -72346,7 +72257,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -72464,7 +72374,6 @@
 			<FaithBuilding>true</FaithBuilding>
 		</Row>
 		<Row> 
-			<ID>256</ID> 
 			<Type>BUILDING_MANDIR</Type> 
 			<Description>TXT_KEY_BUILDING_MANDIR</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
@@ -72481,7 +72390,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -72617,7 +72525,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -72756,7 +72664,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -72892,7 +72800,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73027,7 +72935,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73162,7 +73070,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73297,7 +73205,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73432,7 +73340,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73567,7 +73475,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73702,7 +73610,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>true</Capital> 
@@ -73838,7 +73746,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -73973,7 +73881,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -74107,7 +74015,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -74303,7 +74211,7 @@
 			<FaithCost>270</FaithCost>
 			<Happiness>1</Happiness>
 			<LeagueCost>0</LeagueCost>
-			<IsReligious>true</IsReligious>
+			
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
@@ -74328,7 +74236,7 @@
 			<Happiness>1</Happiness>
 			<FaithCost>105</FaithCost>
 			<LeagueCost>0</LeagueCost>
-			<IsReligious>true</IsReligious>
+			
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
@@ -74353,7 +74261,6 @@
 			<FaithCost>150</FaithCost>
 			<Happiness>1</Happiness>
 			<LeagueCost>0</LeagueCost>
-			<IsReligious>true</IsReligious>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
@@ -74384,7 +74291,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -74518,7 +74425,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -74653,7 +74560,7 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
+			
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
@@ -74789,7 +74696,7 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
+			
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
@@ -74924,7 +74831,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75062,7 +74969,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75198,7 +75105,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75333,7 +75240,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75468,7 +75375,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75603,7 +75510,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75741,7 +75648,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -75876,7 +75783,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -76009,7 +75916,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -76144,7 +76051,7 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
+			
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
@@ -76274,7 +76181,7 @@
 			<Cost>-1</Cost>
 			<FaithCost>180</FaithCost>
 			<LeagueCost>0</LeagueCost>
-			<IsReligious>true</IsReligious>
+			
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
 			<Happiness>1</Happiness> 
@@ -76299,7 +76206,7 @@
 			<FaithCost>120</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
-			<IsReligious>true</IsReligious>
+			
 			<MinAreaSize>-1</MinAreaSize>
 			<Happiness>2</Happiness> 
 			<ConquestProb>100</ConquestProb>
@@ -76329,7 +76236,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -76466,7 +76373,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -76599,7 +76506,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -76731,7 +76638,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -76905,7 +76812,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77120,7 +77027,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77256,7 +77163,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77414,7 +77321,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77551,7 +77458,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77690,7 +77597,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77825,7 +77732,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -77961,7 +77868,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78128,7 +78035,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78264,7 +78171,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78399,7 +78306,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78534,7 +78441,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78670,7 +78577,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78805,7 +78712,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -78940,7 +78847,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79078,7 +78985,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79213,7 +79120,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79349,7 +79256,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79486,7 +79393,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79623,7 +79530,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79760,7 +79667,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -79967,7 +79874,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -80122,7 +80029,7 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
+			
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
@@ -80463,7 +80370,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -80685,7 +80592,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -80822,7 +80729,7 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
+			 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -80942,7 +80849,6 @@
 			<FreeFlatFaith>0</FreeFlatFaith> 
 		</Row>
 		<Row> 
-			<ID>593</ID> 
 			<Type>BUILDING_ROW_HOSPITAL</Type> 
 			<Description>TXT_KEY_BUILDING_ROW_HOSPITAL</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_HOSPITAL_PEDIA</Civilopedia> 
@@ -80959,7 +80865,6 @@
 			<Hill>false</Hill> 
 			<Flat>false</Flat> 
 			<FoundsReligion>false</FoundsReligion> 
-			<IsReligious>false</IsReligious> 
 			<BorderObstacle>false</BorderObstacle> 
 			<PlayerBorderObstacle>false</PlayerBorderObstacle> 
 			<Capital>false</Capital> 
@@ -81029,8 +80934,8 @@
 			<Gold>0</Gold> 
 			<AllowsRangeStrike>false</AllowsRangeStrike> 
 			<Espionage>false</Espionage> 
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes> 
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes> 
+			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes> 
+			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<Defense>0</Defense> 
 			<ExtraCityHitPoints>0</ExtraCityHitPoints> 
 			<GlobalDefenseMod>0</GlobalDefenseMod> 
@@ -81209,7 +81114,7 @@
 			<Hill>false</Hill>
 			<Flat>false</Flat>
 			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
+			
 			<BorderObstacle>false</BorderObstacle>
 			<PlayerBorderObstacle>false</PlayerBorderObstacle>
 			<Capital>false</Capital>
