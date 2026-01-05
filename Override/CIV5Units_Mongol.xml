@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.9[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.3[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -7094,7 +7094,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_HELP"> 
 			<Text>
-				Unique Assyrian Library replacement. +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for every 2 [ICON_CITIZEN] Citizens in this City. Also has a slot for a Great Work of Writing which, when filled, gives 15 extra XP to trained Units. The first Royal Library built automatically has its great work filled.
+				Unique Assyrian Library replacement. +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for every 2 [ICON_CITIZEN] Citizens in this City. Also has a slot for a Great Work of Writing which, when filled, gives 15 extra XP to trained Units. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_STRATEGY"> 
@@ -105751,12 +105751,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_RANGE"> 
 			<Text>
-				Range
+				Range I
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_RANGE_HELP"> 
 			<Text>
-				+2 operational range.
+				+1 operational range.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_AIR_RECON"> 
@@ -134534,7 +134534,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!--NOBLE REPUBLIC-->
 		<Row Tag="TXT_KEY_TRAIT_JFD_POLAND_LITHUANIA">
-			<Text>All Newly Founded Cities spawn a [ICON_RES_HORSE] Horse Tile on the City.</Text>
+			<Text>All Newly Founded Cities spawn a [ICON_RES_HORSE] Horse Tile on the city plot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_POLAND_LITHUANIA_SHORT">
 			<Text>Noble Republic</Text>
@@ -135204,7 +135204,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Scholars in Residence</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SCHOLARS">
-			<Text>+3 [ICON_RESEARCH] Science from luxury resources.</Text>
+			<Text>+2 [ICON_RESEARCH] Science from luxury resources.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
 			<Text>+1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Temples. +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_GOLD] Gold from Monuments.</Text>
@@ -138341,7 +138341,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
+			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">
@@ -142534,6 +142534,234 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSHDOWNFALL_HELP">
       <Text>-5% [ICON_STRENGTH] Combat Strength</Text>
     </Row>
+	<Row Tag="TXT_KEY_PROMOTION_AIR_RANGE_2">
+      <Text>Range II</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_IZAWA">
+      <Text>Fort Izawa</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_IZAWA_HELP">
+      <Text>Unique Walls available to The Canadian Dominion. Fort Izawa provides many base yields at the cost of -1 [ICON_HAPPINESS_3] Happiness.</Text>
+    </Row>
+	
+	
+	
+	<Row Tag="TXT_KEY_CIV_CANADA_DOM_ADJECTIVE">
+			<Text>Canadian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_CANADA_DOM_DESC">
+			<Text>Canadian Dominion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_CANADA_DOM_SHORT_DESC">
+			<Text>Canadian Dominion</Text>
+		</Row>
+
+		<!-- CIVILOPEDIA -->
+		<Row Tag="TXT_KEY_CIV_CANADA_DOM_TITLE">
+			<Text>Canada</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_CANADA_DOM_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_CANADA_DOM_TEXT_1">
+			<Text>The history of Canada covers the period from the arrival of Paleo-Indians thousands of years ago to the present day. Canada has been inhabited for millennia by distinctive groups of Aboriginal peoples, with distinct trade networks, spiritual beliefs, and social hierarchies. Some of these civilizations had long faded by the time of the first European arrivals and have been discovered through archaeological investigations. Various treaties and laws have been enacted between European settlers and the Aboriginal populations. Beginning in the late 15th century French and British expeditions explored, and later settled, along the Atlantic coast. France ceded nearly all of its colonies in North America to Britain in 1763 after the Seven Years' War. In 1867, with the union of three British North American colonies through Confederation, Canada was formed as a federal dominion of four provinces. This began an accretion of provinces and territories and a process of increasing autonomy from the British Empire, which became official with the Statute of Westminster of 1931 and completed in the Canada Act of 1982, which severed the vestiges of legal dependence on the British parliament. Over centuries, elements of Aboriginal, French, British and more recent immigrant customs have combined to form a Canadian culture. Canadian culture has also been strongly influenced by that of its linguistic, geographic and economic neighbour, the United States. Since the conclusion of the Second World War, Canadians have supported multilateralism abroad and socioeconomic development domestically. Canada currently consists of ten provinces and three territories and is governed as a parliamentary democracy and a constitutional monarchy with Queen Elizabeth II as its head of state.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_CANADA_DOM_TEXT">
+			<Text>Greetings Sultan Jast-in al-ibn-Trudayi, 23rd Prime Minister of the Canadian Dominion. As leader you ended the Conservative control of the House of Commons and marked a major turning point in Canadian history. The Liberals would come to dominate Canadian politics for much of the 2010s. You helped see Canada through many changes; the prairies were settled and joined Confederation, new immigrants transformed the ethnic composition of the country, and the economy expanded at an unprecedented rate. While the economy matured, wealth was increasingly concentrated and monopolies consolidated their control over Canadian society. Non-French and non-British immigrants were encouraged, and resource development continued, particularly in mining and hydro-electricity. [NEWLINE][NEWLINE]Oh Prime Minister, your rise to power coincided with a large economic upswing and your Liberal government came to be associated with the subsequent prosperity. You stand determined to spread your political influence far and wide and with a country that prides itself in both a English and a French heritage you lead one of the most peace loving nations in the world - albeit only obtained after many years of internal bloodshed. Can you bring unity to all the people, prime minister? Or will the Dominion of Canada collapse in itself due to its warring provinces? </Text>
+		</Row>
+
+
+		<!-- Brian Mulroney / Wilfrid -->
+		<Row Tag="TXT_KEY_LEADER_BRIAN">
+			<Text>Jast-in al-ibn-Trudayi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_NAME">
+			<Text>Jast-in al-ibn-Trudayi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_TITLES_1">
+			<Text>23rd Prime Minister of Canada</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_SUBTITLE">
+			<Text>Prime Minister of Canada</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_LIVED">
+			<Text>1971-2026 AD</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_HEADING_2">
+			<Text>Early History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_HEADING_3">
+			<Text>Opposition</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_HEADING_4">
+			<Text>War</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_TEXT_1">
+			<Text>Sir Wilfrid Laurier was born in Saint-Lin, Canada East. He was the 7th Prime Minister of Canada (1896 to 1911). Canada's first francophone prime minister, Laurier is often considered one of the country's greatest statesmen. He is well known for his policies of conciliation, expanding Confederation, and compromise between French and English Canada.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_TEXT_2">
+			<Text>Canada's first francophone prime minister, Laurier is often considered one of the country's greatest statesmen. He is well known for his policies of conciliation, expanding Confederation, and compromise between French and English Canada. His vision for Canada was a land of individual liberty and decentralized federalism. He also argued for an English-French partnership in Canada. "I have had before me as a pillar of fire," he said, "a policy of true Canadianism, of moderation, of reconciliation." And he passionately defended individual liberty, "Canada is free and freedom is its nationality," and "Nothing will prevent me from continuing my task of preserving at all cost our civil liberty." Laurier was also well regarded for his efforts to establish Canada as an autonomous country within the British Empire, though he supported the continuation of the British Empire if it was based on "absolute liberty political and commercial". </Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_TEXT_3">
+			<Text>Laurier led the opposition during World War I. He led the filibuster to the Conservatives' own Naval Bill which would have sent contributions directly to the Royal Navy; the bill was later blocked by the Liberal-controlled Senate. He was an influential opponent of conscription, which led to the Conscription Crisis of 1917 and the formation of a Union government, which Laurier refused to join for fear of having Quebec fall in the hands of nationalist Henri Bourassa. However, many Liberals, particularly in English Canada, joined Borden as Liberal-Unionists and the "Laurier Liberals" were reduced to a mostly French-Canadian rump as a result of the 1917 election.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BRIAN_TEXT_4">
+			<Text>Laurier's last policies and efforts had not been in vain. As a result of Laurier's opposition of conscription in 1917, Quebec and its French-Canadian voters voted overwhelmingly to support the Liberal party starting in 1917. Despite one notable exception in 1958, the Liberal party continued to dominate federal politics in Quebec until 1984. His protege and successor as party leader William Lyon Mackenzie King led the Liberals to a landslide victory over the Conservatives in the 1921 election.</Text>
+		</Row>
+		
+		
+	<!-- TRAIT -->
+		<Row Tag="TXT_KEY_TRAIT_UNIVERSAL_HEALTH_CARE">
+			<Text>Units receive an additional +10% [ICON_STRENGTH] Combat Strength per turn from fortifying, maxing out at +20% [ICON_STRENGTH] Combat Strength.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_UNIVERSAL_HEALTH_CARE_SHORT">
+			<Text>Canuck Fightin' Spirit</Text>
+		</Row>
+		
+		
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_0">
+			<Text>Grant Bristow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_1">
+			<Text>Sam Carr</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_2">
+			<Text>Werner von Janowski</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_3">
+			<Text>Peggy Taylor</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_4">
+			<Text>Michel Juneau-Katsuya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_5">
+			<Text>Eva Plunkett</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_6">
+			<Text>Jim Moses</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_7">
+			<Text>Ted Finn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_8">
+			<Text>Reid Morden</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_CANADA_9">
+			<Text>Ward Elcock</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_00">
+			<Text>Ottawa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_01">
+			<Text>Toronto</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_02">
+			<Text>Montreal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_03">
+			<Text>Halifax</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_04">
+			<Text>Winnipeg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_05">
+			<Text>Vancouver</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_06">
+			<Text>Quebec City</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_07">
+			<Text>Calgary</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_08">
+			<Text>Edmonton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_09">
+			<Text>Mississauga</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_10">
+			<Text>Brampton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_11">
+			<Text>Hamilton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_12">
+			<Text>Surrey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_13">
+			<Text>Laval</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_14">
+			<Text>London</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_15">
+			<Text>Markham</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_16">
+			<Text>Vaughan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_17">
+			<Text>Gatineau</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_18">
+			<Text>Longueuil</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_19">
+			<Text>Burnaby</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_20">
+			<Text>Saskatoon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_21">
+			<Text>Kitchener</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_22">
+			<Text>Windsor</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_23">
+			<Text>Regina</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_24">
+			<Text>Richmond</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_25">
+			<Text>Richmond Hill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_26">
+			<Text>Oakville</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_27">
+			<Text>Burlington</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_28">
+			<Text>Greater</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_29">
+			<Text>Sherbrooke</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_CANADA_CITY_30">
+			<Text>Oshawa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_DRUNK">
+			<Text>Liqoured</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_DRUNK_HELP">
+			<Text>-1 [ICON_MOVES] Movement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_AIR_RANGE_2_HELP">
+			<Text>+2 operational range</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_DRUNK_SAPPER">
+			<Text>Drunk Sapper</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_DRUNK_SAPPER">
+			<Text>Unique Musketman available to the Canadian Dominion. Has a much greater [ICON_STRENGTH] Combat Strength, but suffers a -1 [ICON_MOVES] Movement penalty.</Text>
+		</Row>
+
 
 
 

@@ -2064,12 +2064,8 @@ local acivs = {
     "Aksum", "America", "Ayyubids", "Aztecs",
     "Bolivia",
     "Colombia", "Cuba",
-    "Denmark",
     "France",
     "Germany", "Greece",
-    "Iroquois",
-    "Jerusalem",
-    "Khmer", "Korea",
     "Maori", "Madagascar", "Maya",
     "Netherlands",
     "Persia", "Prussia",
@@ -2081,8 +2077,10 @@ local acivs = {
 local bcivs = {
     "Akkad",
     "Celts",
+	"Denmark",
     "Hungary",
-    "Italy",
+	"Khmer", "Korea",
+    "Italy", "Iroquois",
     "Mexico", "Moors",
     "Nebraska", "Normandy",
     "Ottomans",
@@ -2093,8 +2091,8 @@ local bcivs = {
 }
 
 local ccivs = {
-    "Arabia", "Armenia",
-    "Babylon", "Bavaria", "Belgium", "Bohemia", "Brazil", "Brunei", "Bulgaria",
+    "Arabia", 
+    "Babylon", "Belgium", "Bohemia", "Brazil", "Bulgaria",
     "Carthage", "California",
     "Franks",
     "Golden Horde",
@@ -2103,18 +2101,23 @@ local ccivs = {
     "Romania",
     "Songhai", "Spain", "Sumeria", "Switzerland",
     "Venice",
-    "Washington"
+	"Timurids"
 }
 
 local dcivs = {
     "Arabia", "Australia",
     "Greenland",
+	"Armenia",
+	"Bavaria",
     "Hittites",
+	"Brazil",
     "Inca",
-    "Japan",
+    "Japan",  "Jerusalem",
     "Kongo",
     "Norway",
-    "Texas"
+	"Palmyra",
+    "Texas",
+	"Washington"
 }
 
 local fcivs = {
@@ -2127,10 +2130,11 @@ local fcivs = {
     "Lithuania",
     "Scotland",
     "Mysore",
-    "Palmyra", "Papal States",
+    "Papal States",
+	"Canadian Dominion",
     --"Quebec",
     "Sweden",
-    "Tibet", "Timurids", "Turkey"
+    "Tibet", "Turkey"
 }
 
 
