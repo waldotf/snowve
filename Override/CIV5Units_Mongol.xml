@@ -143036,7 +143036,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"/>
 		<Row Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +2 [ICON_HAPPINESS_1] Happiness from the Palace.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +1 [ICON_HAPPINESS_1] Happiness from the Palace.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE">
 			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>
