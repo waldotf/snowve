@@ -27525,7 +27525,7 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>2</Happiness>
+			<Happiness>1</Happiness>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDENZ</BeliefType>
