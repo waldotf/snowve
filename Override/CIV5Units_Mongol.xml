@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.5[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -130040,7 +130040,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				Lands units trained in this city cost an extra 80% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.[NEWLINE][NEWLINE][COLOR_RED]Units trained in this city start with 15 less xp than they otherwise would have.[ENDCOLOR
+				Lands units trained in this city cost an extra 75% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 
@@ -142553,7 +142553,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Canadian Dominion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_CANADA_DOM_SHORT_DESC">
-			<Text>Canadian Dominion</Text>
+			<Text>Canadian Empire</Text>
 		</Row>
 
 		<!-- CIVILOPEDIA -->

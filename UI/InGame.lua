@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.9.3[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v7.9.5[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end

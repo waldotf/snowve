@@ -19,52 +19,52 @@
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-			<CostModifier>80</CostModifier>
+			<CostModifier>75</CostModifier>
 		</Row>
 	</Building_UnitCombatProductionCostModifiers>
 
@@ -41469,46 +41469,6 @@
 			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
 			<Experience>15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<Experience>-15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
-			<Experience>-15</Experience> 
 		</Row>
 	</Building_UnitCombatFreeExperiences>
 
@@ -255858,7 +255818,7 @@
 			<ID>0</ID> 
 			<Type>TURNTIMER_STATIC</Type> 
 			<Description>TXT_KEY_TURNTIMER_STATIC</Description> 
-			<BaseTime>30</BaseTime> 
+			<BaseTime>20</BaseTime> 
 			<CityResource>6</CityResource> 
 			<UnitResource>2.85</UnitResource> 
 			<FirstTurnMultiplier>1</FirstTurnMultiplier> 
@@ -255867,7 +255827,7 @@
 			<ID>1</ID> 
 			<Type>TURNTIMER_SNAIL</Type> 
 			<Description>TXT_KEY_TURNTIMER_SNAIL</Description> 
-			<BaseTime>30</BaseTime> 
+			<BaseTime>20</BaseTime> 
 			<CityResource>6</CityResource> 
 			<UnitResource>2.75</UnitResource> 
 			<FirstTurnMultiplier>1</FirstTurnMultiplier> 
@@ -255876,7 +255836,7 @@
 			<ID>2</ID> 
 			<Type>TURNTIMER_SLOW</Type> 
 			<Description>TXT_KEY_TURNTIMER_SLOW</Description> 
-			<BaseTime>30</BaseTime> 
+			<BaseTime>20</BaseTime> 
 			<CityResource>6</CityResource> 
 			<UnitResource>2.85</UnitResource> 
 			<FirstTurnMultiplier>1</FirstTurnMultiplier> 
@@ -255885,7 +255845,7 @@
 			<ID>3</ID> 
 			<Type>TURNTIMER_MEDIUM</Type> 
 			<Description>TXT_KEY_TURNTIMER_MEDIUM</Description> 
-			<BaseTime>30</BaseTime> 
+			<BaseTime>20</BaseTime> 
 			<CityResource>6</CityResource> 
 			<UnitResource>2.85</UnitResource> 
 			<FirstTurnMultiplier>1</FirstTurnMultiplier> 
@@ -255894,7 +255854,7 @@
 			<ID>4</ID> 
 			<Type>TURNTIMER_FAST</Type> 
 			<Description>TXT_KEY_TURNTIMER_FAST</Description> 
-			<BaseTime>30</BaseTime> 
+			<BaseTime>20</BaseTime> 
 			<CityResource>6</CityResource> 
 			<UnitResource>2.85</UnitResource> 
 			<FirstTurnMultiplier>1</FirstTurnMultiplier> 
@@ -255903,7 +255863,7 @@
 			<ID>5</ID> 
 			<Type>TURNTIMER_BLAZING</Type> 
 			<Description>TXT_KEY_TURNTIMER_BLAZING</Description> 
-			<BaseTime>30</BaseTime> 
+			<BaseTime>20</BaseTime> 
 			<CityResource>6</CityResource> 
 			<UnitResource>2.85</UnitResource> 
 			<FirstTurnMultiplier>1</FirstTurnMultiplier> 
