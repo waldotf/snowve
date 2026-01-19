@@ -137705,6 +137705,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique Settler replacement. Only The United States may build it. Ignores terrain costs and can't be taken like a civilian unit.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BURMA_SETTLER"> 
+			<Text>
+				Unique Settler replacement. Only Burma may build it. This unit is 40% cheaper to construct, but removes a population from the city when finished.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_PORTUGUESE_NAU"> 
 			<Text>
 				Melee naval unit which excels at sea exploration. It has more [ICON_MOVES] Movement than the Caravel, which it replaces, and can perform a one-time ability next to foreign lands to earn [ICON_GOLD] Gold and XP. May only be built by the Portuguese.
@@ -138694,6 +138699,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_PIONEER_STRATEGY"> 
 			<Text>
 				Use Pioneers to expand quickly and get your empire running faster than other civilizations.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BURMA_SETTLER"> 
+			<Text>
+				Aahkyayhkya Sai
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BURMA_SETTLER_STRATEGY"> 
+			<Text>
+				Use the Aahkyayhkya Sai to expand your empire. It is 40% cheaper to construct than a regular Settler, but removes a population from the city when finished.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_POLISH_WINGED_HUSSAR"> 
