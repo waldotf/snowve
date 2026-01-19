@@ -142795,13 +142795,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +2 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
