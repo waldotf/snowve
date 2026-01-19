@@ -142710,7 +142710,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
