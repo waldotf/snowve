@@ -14371,7 +14371,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] from Hardwood.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
@@ -142866,7 +142866,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+3 [ICON_CULTURE] Culture and +1 [ICON_GOLD] in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
+			<Text>+3 [ICON_CULTURE] Culture and +1 [ICON_GOLD] in each cities with 3 or more [ICON_CITIZEN] population. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>

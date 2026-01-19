@@ -30486,6 +30486,12 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_SACRED_PATHS</BeliefType>
+			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SPRING</BeliefType>
 			<ResourceType>RESOURCE_DEER</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -36651,6 +36657,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_KABBALAH</Description>
 			<ShortDescription>TXT_KEY_BELIEF_KABBALAH_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
+			<MinPopulation>3</MinPopulation>
 		</Row>
 		<Row>
 			<Type>BELIEF_ECUMENICAL_PATRIARCHATE</Type>
