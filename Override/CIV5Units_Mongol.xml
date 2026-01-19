@@ -14486,7 +14486,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 1 or more [ICON_CITIZEN] Citizens
+				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 3 or more [ICON_CITIZEN] Citizens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
