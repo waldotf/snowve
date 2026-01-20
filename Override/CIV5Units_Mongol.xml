@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.12.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.12.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13396,7 +13396,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"> 
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +1 [ICON_HAPPINESS_1] Happiness from the Palace
+				+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL_SHORT"> 
@@ -13661,7 +13661,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK"> 
 			<Text>
-				+4 [ICON_GOLD] Gold from Salt, Cotton, Tea, Coffee, Copper, Silver, and Gold
+				+3 [ICON_GOLD] Gold and +1 [ICON_PEACE] Faith from Salt, Cotton, Tea, Coffee, Copper, Silver, and Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT"> 
@@ -14371,7 +14371,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] from Hardwood.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
@@ -14486,7 +14486,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 1 or more [ICON_CITIZEN] Citizens
+				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 3 or more [ICON_CITIZEN] Citizens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
@@ -66765,7 +66765,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.12.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.12.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101445,7 +101445,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.12.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.12.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113654,7 +113654,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. [COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
@@ -137705,6 +137705,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique Settler replacement. Only The United States may build it. Ignores terrain costs and can't be taken like a civilian unit.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BURMA_SETTLER"> 
+			<Text>
+				Unique Settler replacement. Only Burma may build it. This unit is 40% cheaper to construct, but removes a population from the city when finished.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_PORTUGUESE_NAU"> 
 			<Text>
 				Melee naval unit which excels at sea exploration. It has more [ICON_MOVES] Movement than the Caravel, which it replaces, and can perform a one-time ability next to foreign lands to earn [ICON_GOLD] Gold and XP. May only be built by the Portuguese.
@@ -138694,6 +138699,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_PIONEER_STRATEGY"> 
 			<Text>
 				Use Pioneers to expand quickly and get your empire running faster than other civilizations.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BURMA_SETTLER"> 
+			<Text>
+				Aahkyayhkya Sai
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BURMA_SETTLER_STRATEGY"> 
+			<Text>
+				Use the Aahkyayhkya Sai to expand your empire. It is 40% cheaper to construct than a regular Settler, but removes a population from the city when finished.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_POLISH_WINGED_HUSSAR"> 
@@ -142710,7 +142725,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
@@ -142795,13 +142810,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +2 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -142866,7 +142881,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+3 [ICON_CULTURE] Culture and +1 [ICON_GOLD] in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
+			<Text>+3 [ICON_CULTURE] Culture and +1 [ICON_GOLD] in each cities with 3 or more [ICON_CITIZEN] population. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
@@ -143036,7 +143051,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"/>
 		<Row Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +1 [ICON_HAPPINESS_1] Happiness from the Palace.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE">
 			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>
@@ -143365,7 +143380,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Deer, Bison, Sheep, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Deer, Bison, Sheep, Cow, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
@@ -143432,7 +143447,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster and +25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you 2 free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_GOLD] Gold from Trading Posts, Caers, Chateaus, Motte and Baileys, and Brazilwood Camps, gives 25% Internal Trade Route modifier, and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster and +25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you a free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_GOLD] Gold from Trading Posts, Caers, Chateaus, Motte and Baileys, and Brazilwood Camps, gives 25% Internal Trade Route modifier, and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
