@@ -915,4 +915,7 @@
 #define STRATEGICS_REVEAL
 /// free building yields fix from lekmod, thanks EAP
 #define LEKMOD_FREE_BUILDING_FIX
+/// some optimizations from skirm mod
+#define SKIRM_OPTIMIZATIONS
+
 #endif

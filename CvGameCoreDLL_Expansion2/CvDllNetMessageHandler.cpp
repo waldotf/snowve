@@ -1202,6 +1202,7 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 	}
 }
 //------------------------------------------------------------------------------
+#ifndef SKIRM_OPTIMIZATIONS
 #ifdef AUI_WARNING_FIXES
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes, int iData1, int iData2, int, bool bShift)
 #else
@@ -1258,6 +1259,57 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 	}
 	CvUnit::dispatchingNetMessage(false);
 }
+#endif
+#ifdef SKIRM_OPTIMIZATIONS
+void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
+{
+	CvUnit::dispatchingNetMessage(true);
+
+	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS)
+	{
+		CvUnit::dispatchingNetMessage(false);
+		return;
+	}
+
+	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+
+	if (pkUnit != NULL)
+	{
+		CvMap& kMap = GC.getMap();
+
+		if (kMap.isPlot(iData1, iData2))
+		{
+			CvPlot* pkTargetPlot = kMap.plot(iData1, iData2);
+			CvPlot* pkOriginationPlot = pkUnit->plot();
+
+			if (pkTargetPlot != NULL && pkOriginationPlot != NULL)
+			{
+				CvUnit* pkSwapTarget = NULL;
+
+				for (int iI = 0; iI < pkTargetPlot->getNumUnits(); iI++)
+				{
+					CvUnit* pkUnit2 = pkTargetPlot->getUnitByIndex(iI);
+					if (pkUnit2 && pkUnit2->AreUnitsOfSameType(*pkUnit))
+					{
+						pkSwapTarget = pkUnit2;
+						break; 
+					}
+				}
+
+		
+				if (pkSwapTarget != NULL)
+				{
+					pkUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), iData1, iData2, MOVE_IGNORE_STACKING, bShift, true);
+
+					pkSwapTarget->PushMission(CvTypes::getMISSION_MOVE_TO(), pkOriginationPlot->getX(), pkOriginationPlot->getY());
+				}
+			}
+		}
+	}
+	CvUnit::dispatchingNetMessage(false);
+}
+#endif
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseUpdateCityCitizens(PlayerTypes ePlayer, int iCityID)
 {

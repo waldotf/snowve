@@ -58,8 +58,24 @@ int        s_changeYieldFromTerreain;
 namespace FSerialization
 {
 std::set<CvCity*> citiesToCheck;
+#ifdef SKIRM_OPTIMIZATIONS
+    CRITICAL_SECTION g_CitySyncLock; 
+    bool g_bCitySyncLockInit = false; 
+    
+    // Helper to ensure initialization
+    void CheckInitLock() {
+        if (!g_bCitySyncLockInit) {
+            InitializeCriticalSection(&g_CitySyncLock);
+            g_bCitySyncLockInit = true;
+        }
+    }
+#endif
 void SyncCities()
 {
+#ifdef SKIRM_OPTIMIZATIONS
+	CheckInitLock();
+	EnterCriticalSection(&g_CitySyncLock); // LOCK START
+#endif
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
 		PlayerTypes authoritativePlayer = GC.getGame().getActivePlayer();
@@ -86,6 +102,9 @@ void SyncCities()
 			}
 		}
 	}
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&g_CitySyncLock); 
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -325,7 +344,15 @@ CvCity::CvCity() :
 	, m_bOwedCultureBuilding(false)
 {
 	OBJECT_ALLOCATED
+
+#ifdef SKIRM_OPTIMIZATIONS
+	FSerialization::CheckInitLock();
+	EnterCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 	FSerialization::citiesToCheck.insert(this);
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 
 	reset(0, NO_PLAYER, 0, 0, true);
 }
