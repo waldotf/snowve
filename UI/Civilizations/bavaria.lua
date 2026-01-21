@@ -15,7 +15,7 @@ function OnWonderCompleted(playerID, cityID, buildingID, isCapital)
     local buildingClass = GameInfo.BuildingClasses[building.BuildingClass]
 
     -- Check if the building is a wonder (global wonder)
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_JFD_BAVARIA_LUDWIG_II"] then
+	if player:GetCivilizationType() == iCivBavaria then
     if buildingClass.MaxGlobalInstances == 1 then
      
 

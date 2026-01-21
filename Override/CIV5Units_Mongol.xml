@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.6[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -102192,7 +102192,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from [ICON_CONNECTED] Connected Cities.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from [ICON_CONNECTED] Connected Cities.[NEWLINE][ICON_MINUS] +2 [ICON_GOLD] Gold from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
@@ -109770,7 +109770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_RESOURCE_SLAVES"> 
 			<Text>
-				Slaves
+				Cat Workers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_RESOURCE_SPICES"> 
@@ -137424,7 +137424,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>History</Text>
 		</Replace>	
 		<Replace Tag="TXT_KEY_LEADER_AKKAD_TEXT_1">
-			<Text>One of the greatest rulers in Mesopotamia, or perhaps even world history, Sargon of Akkad was the founder of the world’s first empire, invading several Sumerian settlements in the 23rd century BC. Though details about his origins and rise to power are mostly lost in the mists of time, it can be said that he came to carve out this vast kingdom himself. Reportedly stretching from Syria to Iran, the scale of Sargon’s conquests were vast; greater than most monarchs to this day can boast. After creating this empire - the first ever empire, at that - Sargon constructed the city of Akkad to rule from, albeit the exact location of this allegedly marvelous city is unknown to this day. His ability to create the first ever state on such a scale, subduing people from coast to coast, of all different cultures, makes him a very notable historically.[NEWLINE]1st Ring IB: (10 [ICON_PRODUCTION], 5 [ICON_FOOD])[NEWLINE]2nd Ring IB: (10 [ICON_PRODUCTION], 5 [ICON_FOOD])[NEWLINE]3rd Ring IB : (6 [ICON_PRODUCTION], 2 [ICON_FOOD])[NEWLINE]2nd Ring OB:(6 [ICON_PRODUCTION], 3 [ICON_FOOD])[NEWLINE]3rd Ring OB:(4 [ICON_PRODUCTION], 1 [ICON_FOOD])</Text>
+			<Text>One of the greatest rulers in Mesopotamia, or perhaps even world history, Sargon of Akkad was the founder of the world’s first empire, invading several Sumerian settlements in the 23rd century BC. Though details about his origins and rise to power are mostly lost in the mists of time, it can be said that he came to carve out this vast kingdom himself. Reportedly stretching from Syria to Iran, the scale of Sargon’s conquests were vast; greater than most monarchs to this day can boast. After creating this empire - the first ever empire, at that - Sargon constructed the city of Akkad to rule from, albeit the exact location of this allegedly marvelous city is unknown to this day. His ability to create the first ever state on such a scale, subduing people from coast to coast, of all different cultures, makes him a very notable historically.[NEWLINE]1st Ring IB: 5 [ICON_FOOD][NEWLINE]2nd Ring IB: 5 [ICON_FOOD][NEWLINE]3rd Ring IB : 2 [ICON_FOOD][NEWLINE]2nd Ring OB: 3 [ICON_FOOD][NEWLINE]3rd Ring OB: 1 [ICON_FOOD]</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADER_AKKAD_HEADING_2">
 			<Text>Early Life</Text>
@@ -140969,7 +140969,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 
 
 <Row Tag="TXT_KEY_CIV_FELINE_SHORT_DESC">
-	<Text>zzFeline Empire</Text>
+	<Text>Feline Empire</Text>
 </Row>
 <Row Tag="TXT_KEY_CIV_FELINE_DESC">
 	<Text>Feline</Text>
@@ -142760,6 +142760,72 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_DRUNK_SAPPER">
 			<Text>Unique Musketman available to the Canadian Dominion. Has a much greater [ICON_STRENGTH] Combat Strength, but suffers a -1 [ICON_MOVES] Movement penalty.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOURCE_CATNIP">
+			<Text>Catnip</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_RESOURCE_CATNIP_TEXT">
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food base. Gain an additional +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food when improved with a Plantation.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MEOWGUARD">
+			<Text>Royal Meowguard</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_MEOWGUARD">
+			<Text>Unique Longswordsman available to the Feline Empire. May only be produced in the [ICON_CAPITAL] Capital and may not be upgraded from a Swordsman. Costs more [ICON_PRODUCTION] Production than the Longswordsman. Requires 2 [ICON_RES_IRON] Iron to maintain. +15% [ICON_STRENGTH] Combat Strength when it's on the same tile as a [ICON_GREAT_GENERAL] Great General.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CATNIP">
+			<Text>Catnip Factory</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CATNIP_HELP">
+			<Text>Unique Windmill available to the Feline Empire. In addition to the normal effects of a Windmill, spawns a Catnip tile on a random resourceless tile near the city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MAGPIE">
+			<Text>[COLOR_POSITIVE_TEXT]Magpie[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MAGPIE_HELP">
+			<Text>[ICON_PEACE] Faith purchases cost 50% less team-wide.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CUBS">
+			<Text>[COLOR_POSITIVE_TEXT]Cubs[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CUBS_HELP">
+			<Text>+100% [ICON_GREAT_PEOPLE] Great Person generation. Has 1 Artist slot.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_POUNCER">
+			<Text>[COLOR_POSITIVE_TEXT]Pouncer[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_POUNCER_HELP">
+			<Text>Units produced in this city receive +1 [ICON_MOVES] Movement and +10% [ICON_STRENGTH] Combat Strength.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_SAMMY">
+			<Text>[COLOR_POSITIVE_TEXT]Sammy[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_SAMMY_HELP">
+			<Text>+2 [ICON_INTERNATIONAL_TRADE] Trade route slots and receive 2 free Caravans. Allows sending [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes from this city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TICKLES">
+			<Text>[COLOR_POSITIVE_TEXT]Tickles[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TICKLES_HELP">
+			<Text>+4 [ICON_CULTURE] Culture. All policy branches may be picked without their prerequisite era.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_STARLA">
+			<Text>[COLOR_POSITIVE_TEXT]Starla[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_STARLA_HELP">
+			<Text>2 Settlers and 2 Workers instantly spawn near this city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_LUNA">
+			<Text>[COLOR_POSITIVE_TEXT]Luna[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_LUNA_HELP">
+			<Text>Provides 1 free technology. +25% [ICON_RESEARCH] Science in this city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_POUNCER">
+			<Text>Pouncer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_POUNCER_HELP">
+			<Text>+1 [ICON_MOVES] Movement and +10% [ICON_STRENGTH] Combat Strength.</Text>
 		</Row>
 
 

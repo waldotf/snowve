@@ -2010,14 +2010,6 @@ Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
 end);
 
 -------------------------------------------------
--- Define a table with all available civilizations
-local civilizations = {
-    "Afghanistan", "Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Ayyubids", "Aztecs", "Babylon", "Bavaria", "Belgium", "Blackfoot", "Boers", "Bohemia", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma",
-	"Byzantium", "California", "Canada", "Carthage", "Celts", "China", "Colombia", "Commonwealth", "Denmark", "Egypt", "England", "Finland", "France", "Franks", "Gauls", "Germany", "Golden Horde", "Goths", "Greenland",
-	"Hawai'i", "Hittites", "Hungary", "Huns", "Iceland", "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy", "Japan", "Jerusalem", "Khmer", "Kongo", "Korea", "Lithuania", "Macedonia", "Madagascar", "Manchuria", "Maori", 
-	"Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Mysore", "Nebraska", "Netherlands", "Normany", "Norway", "Nubia", "Ottomans", "Papal States", "Persia", "Philippines", "Poland", "Portugal", "Prussia", "Romania",
-	"Rome", "Russia", "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland", "Tibet", "Timurids", "Turkey", "Ukraine", "Venice", "Vietnam", "Wales", "Zimbabwe", "Zulus", "Ethiopia", "Greece", "Morocco", "Polynesia", "United Kingdom"
-}
 
 local simplecivs = {
     "Afghanistan", "Aksum", "America", "Arabia", "Argentina", "Assyria", "Ayyubids", "Aztecs",
@@ -2052,10 +2044,10 @@ local scivs = {
 	"Gauls", "Goths",
 	"Huns",
 	"Macedonia", "Maurya", 
-	"Nubia",
-	"Philippines", 
+	"Nubia", 
 	"Rome", 
 	"Sparta",
+	"Greece",
 	"Uruguay",
 	"Wales"
 }
@@ -2065,9 +2057,12 @@ local acivs = {
     "Bolivia",
     "Colombia", "Cuba",
     "France",
-    "Germany", "Greece",
+	"Nebraska",
+    "Germany", 
     "Maori", "Madagascar", "Maya",
     "Netherlands",
+	"Feline Empire",
+	"Philippines", 
     "Persia", "Prussia",
     "Russia",
     "Siam",
@@ -2079,10 +2074,11 @@ local bcivs = {
     "Celts",
 	"Denmark",
     "Hungary",
+	"Texas",
 	"Khmer", "Korea",
     "Italy", "Iroquois",
     "Mexico", "Moors",
-    "Nebraska", "Normandy",
+    "Normandy",
     "Ottomans",
     "Poland", "Portugal", "Polynesia",
     "Shoshone", "Sioux",
@@ -2095,6 +2091,7 @@ local ccivs = {
     "Babylon", "Belgium", "Bohemia", "Brazil", "Bulgaria",
     "Carthage", "California",
     "Franks",
+	"Canadian Empire",
     "Golden Horde",
     "Ireland", "Indonesia",
     "Mongolia", "Manchuria", "Missouri", 
@@ -2116,7 +2113,7 @@ local dcivs = {
     "Kongo",
     "Norway",
 	"Palmyra",
-    "Texas",
+	"Ethiopia",
 	"Washington"
 }
 
@@ -2131,13 +2128,12 @@ local fcivs = {
     "Scotland",
     "Mysore",
     "Papal States",
-	"Canadian Dominion",
     --"Quebec",
     "Sweden",
     "Tibet", "Turkey"
 }
 
-
+-- missing Vietnam, Barbs, Iceland, Quebec, UK, Morocco, Hawai'i
 
 local g_TierPools = {
     S = scivs,   
@@ -2243,35 +2239,6 @@ function InitializeTierRandomizerButton()
 end
 
 InitializeTierRandomizerButton()
-
-function GetRandomCivilizations()
-    local chosenCivs = {}
-    local civPool = { unpack(civilizations) }  
-
-    for i = 1, 1 do
-        local randomIndex = math.random(#civPool)
-        table.insert(chosenCivs, civPool[randomIndex])
-        table.remove(civPool, randomIndex)  -- Remove selected civilization to avoid duplicates
-    end
-
-    return table.concat(chosenCivs, ", ")
-end
-
-
-function OutputRandomCivsToChat()
-    local randomCivs = GetRandomCivilizations()
-    local message = "Random Civilizations: " .. randomCivs
-    Network.SendChat(message)  
-end
-
-
-function InitializeRandomizerButton()
-    local randomizerButton = Controls.kRandomizerButton
-    randomizerButton:RegisterCallback(Mouse.eLClick, OutputRandomCivsToChat)
-    randomizerButton:SetHide(false)
-end
-
-InitializeRandomizerButton()
 
 
 function GetRandomSimpleCivilizations()
