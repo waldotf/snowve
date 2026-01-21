@@ -5200,6 +5200,7 @@ void CvPlayer::DoUnitReset()
 
 		// Finally (now that healing is done), restore movement points
 		pLoopUnit->setMoves(pLoopUnit->maxMoves());
+		pLoopUnit->setHasMoved(false);
 		if(pLoopUnit->IsGreatGeneral())
 		{
 			// NQMP GJS - fix Hakkapeliitta reducing Great General movement if they would normally have more BEGIN

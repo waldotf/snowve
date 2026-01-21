@@ -14920,6 +14920,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 				if (!pUnit->getUnitInfo().CanMoveAfterPurchase())
 				{
 					pUnit->setMoves(0);
+					pUnit->setHasMoved(true);
 				}
 
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
