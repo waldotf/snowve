@@ -142749,7 +142749,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN" />
 		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 225 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
+			<Text>Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
@@ -143594,7 +143594,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
+				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
@@ -143630,7 +143630,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House and Holy Site. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company. +25% Internal Trade Route yield modifier.
+				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House and Holy Site. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Citadels. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company. +25% Internal Trade Route yield modifier.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_HELP">

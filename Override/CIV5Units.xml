@@ -76583,7 +76583,7 @@ Fruitstrike
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
 			<Cost>-1</Cost>
-			<FaithCost>400</FaithCost>
+			<FaithCost>375</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
@@ -93899,7 +93899,7 @@ Fruitstrike
 			<Type>BUILDING_MAN</Type>
 			<BuildingClass>BUILDINGCLASS_MAN</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>300</FaithCost>
+			<FaithCost>375</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_MAN</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
@@ -314521,6 +314521,11 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<CultureChange>2</CultureChange>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
+			<CultureChange>2</CultureChange>
+		</Row>
 	</Policy_ImprovementCultureChanges>
 	<Policy_ImprovementYieldChanges>
 		<!-- Holy site improvements -->
@@ -314535,6 +314540,18 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
@@ -314564,6 +314581,12 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_DIPLOMACY</PolicyType>
+			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
