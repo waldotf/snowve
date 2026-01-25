@@ -13986,7 +13986,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MANDIRS"> 
 			<Text>
-				Use 180 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from each Luxury Resource)
+				Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MANDIRS_SHORT"> 
