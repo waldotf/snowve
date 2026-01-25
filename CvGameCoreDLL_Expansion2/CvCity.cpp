@@ -58,8 +58,24 @@ int        s_changeYieldFromTerreain;
 namespace FSerialization
 {
 std::set<CvCity*> citiesToCheck;
+#ifdef SKIRM_OPTIMIZATIONS
+    CRITICAL_SECTION g_CitySyncLock; 
+    bool g_bCitySyncLockInit = false; 
+    
+    // Helper to ensure initialization
+    void CheckInitLock() {
+        if (!g_bCitySyncLockInit) {
+            InitializeCriticalSection(&g_CitySyncLock);
+            g_bCitySyncLockInit = true;
+        }
+    }
+#endif
 void SyncCities()
 {
+#ifdef SKIRM_OPTIMIZATIONS
+	CheckInitLock();
+	EnterCriticalSection(&g_CitySyncLock); // LOCK START
+#endif
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
 		PlayerTypes authoritativePlayer = GC.getGame().getActivePlayer();
@@ -86,6 +102,9 @@ void SyncCities()
 			}
 		}
 	}
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&g_CitySyncLock); 
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -325,7 +344,15 @@ CvCity::CvCity() :
 	, m_bOwedCultureBuilding(false)
 {
 	OBJECT_ALLOCATED
+
+#ifdef SKIRM_OPTIMIZATIONS
+	FSerialization::CheckInitLock();
+	EnterCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 	FSerialization::citiesToCheck.insert(this);
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 
 	reset(0, NO_PLAYER, 0, 0, true);
 }
@@ -5421,14 +5448,20 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER", true /*bHideAssert*/))
 					{
-						iNum = kPlayer.getEngineersFromFaith();
+						iNum = kPlayer.getEngineersFromFaith() + kPlayer.getGeneralsFromFaith();
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
-										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
+										iNum == 0);
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_HONOR", true /*bHideAssert*/);
+						bPolicyCanBuy = (bPolicyCanBuy ||
+										kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) &&
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) && 
+										iNum == 0);
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true /*bHideAssert*/))
 					{
-						iNum = kPlayer.getGeneralsFromFaith();
+						iNum = kPlayer.getGeneralsFromFaith() + kPlayer.getEngineersFromFaith();
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
 										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch) &&
@@ -14887,6 +14920,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 				if (!pUnit->getUnitInfo().CanMoveAfterPurchase())
 				{
 					pUnit->setMoves(0);
+					pUnit->setHasMoved(true);
 				}
 
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();

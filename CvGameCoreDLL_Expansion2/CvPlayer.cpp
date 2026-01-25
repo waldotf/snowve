@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -76,53 +76,37 @@ namespace FSerialization
 {
 void SyncPlayer()
 {
-    if(GC.getGame().isNetworkMultiPlayer())
-    {
-        PlayerTypes eAuthoritativePlayerID = GC.getGame().getActivePlayer();
-        CvPlayer& authoritativePlayer = GET_PLAYER(eAuthoritativePlayerID);
-        
-        // Existing archive sync
-        const FAutoArchive& archive = authoritativePlayer.getSyncArchive();
-        if(archive.hasDeltas())
-        {
-            FMemoryStream ms;
-            std::vector<std::pair<std::string, std::string> > callStacks;
-            archive.saveDelta(ms, callStacks);
-            gDLL->sendPlayerSyncCheck(eAuthoritativePlayerID, ms, callStacks);
-        }
+	if(GC.getGame().isNetworkMultiPlayer())
+	{
+		PlayerTypes eAuthoritativePlayerID = GC.getGame().getActivePlayer();
+		CvPlayer& authoritativePlayer = GET_PLAYER(eAuthoritativePlayerID);
+		const FAutoArchive& archive = authoritativePlayer.getSyncArchive();
+		if(archive.hasDeltas())
+		{
+			FMemoryStream ms;
+			std::vector<std::pair<std::string, std::string> > callStacks;
+			archive.saveDelta(ms, callStacks);
+			gDLL->sendPlayerSyncCheck(eAuthoritativePlayerID, ms, callStacks);
+		}
 
-        // NEW: Manual sync check for gold, faith, and culture
-        {
-            FMemoryStream resourceStream;
-            resourceStream << authoritativePlayer.GetTreasury()->GetGold();
-            resourceStream << authoritativePlayer.GetFaith();
-            resourceStream << authoritativePlayer.getJONSCulture();
+		// host is authoritative for AI players
 
-            std::vector<std::pair<std::string, std::string> > callStacks;
-            callStacks.push_back(std::make_pair("Gold", "GetGold()"));
-            callStacks.push_back(std::make_pair("Faith", "GetFaith()"));
-            callStacks.push_back(std::make_pair("Culture", "getJONSCulture()"));
-
-            gDLL->sendPlayerSyncCheck(eAuthoritativePlayerID, resourceStream, callStacks);
-        }
-
-        // Existing AI sync code...
-        if(gDLL->IsHost())
-        {
-            for(int i = 0; i < MAX_PLAYERS; ++i)
-            {
-                CvPlayer& player = GET_PLAYER(static_cast<PlayerTypes>(i));
-                if(!player.isHuman() && player.isAlive())
-                {
-                    const FAutoArchive& aiArchive = player.getSyncArchive();
-                    FMemoryStream ms;
-                    std::vector<std::pair<std::string, std::string> > callStacks;
-                    aiArchive.saveDelta(ms, callStacks);
-                    gDLL->sendPlayerSyncCheck(static_cast<PlayerTypes>(i), ms, callStacks);
-                }
-            }
-        }
-    }
+		if(gDLL->IsHost())
+		{
+			for(int i = 0; i < MAX_PLAYERS; ++i)
+			{
+				CvPlayer& player = GET_PLAYER(static_cast<PlayerTypes>(i));
+				if(!player.isHuman() && player.isAlive())
+				{
+					const FAutoArchive& aiArchive = player.getSyncArchive();
+					FMemoryStream ms;
+					std::vector<std::pair<std::string, std::string> > callStacks;
+					aiArchive.saveDelta(ms, callStacks);
+					gDLL->sendPlayerSyncCheck(static_cast<PlayerTypes>(i), ms, callStacks);
+				}
+			}
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -5216,6 +5200,7 @@ void CvPlayer::DoUnitReset()
 
 		// Finally (now that healing is done), restore movement points
 		pLoopUnit->setMoves(pLoopUnit->maxMoves());
+		pLoopUnit->setHasMoved(false);
 		if(pLoopUnit->IsGreatGeneral())
 		{
 			// NQMP GJS - fix Hakkapeliitta reducing Great General movement if they would normally have more BEGIN

@@ -11901,7 +11901,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.10.10[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.13.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13396,7 +13396,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"> 
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +1 [ICON_HAPPINESS_1] Happiness from the Palace
+				+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL_SHORT"> 
@@ -13661,7 +13661,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK"> 
 			<Text>
-				+4 [ICON_GOLD] Gold from Salt, Cotton, Tea, Coffee, Copper, Silver, and Gold
+				+3 [ICON_GOLD] Gold and +1 [ICON_PEACE] Faith from Salt, Cotton, Tea, Coffee, Copper, Silver, and Gold
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_OF_LUCK_SHORT"> 
@@ -13986,7 +13986,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MANDIRS"> 
 			<Text>
-				Use 180 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from each Luxury Resource)
+				Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MANDIRS_SHORT"> 
@@ -14371,7 +14371,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] from Hardwood.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
@@ -14486,7 +14486,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES"> 
 			<Text>
-				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 1 or more [ICON_CITIZEN] Citizens
+				+2 [ICON_FOOD] Food and +15% [ICON_FOOD] Growth (excess Food) in cities with 3 or more [ICON_CITIZEN] Citizens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT"> 
@@ -66765,7 +66765,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.10.10[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.13.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101445,7 +101445,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.10.10[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.13.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113654,7 +113654,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. [COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
@@ -137705,6 +137705,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Unique Settler replacement. Only The United States may build it. Ignores terrain costs and can't be taken like a civilian unit.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BURMA_SETTLER"> 
+			<Text>
+				Unique Settler replacement. Only Burma may build it. This unit is 40% cheaper to construct, but removes a population from the city when finished.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_PORTUGUESE_NAU"> 
 			<Text>
 				Melee naval unit which excels at sea exploration. It has more [ICON_MOVES] Movement than the Caravel, which it replaces, and can perform a one-time ability next to foreign lands to earn [ICON_GOLD] Gold and XP. May only be built by the Portuguese.
@@ -138694,6 +138699,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_PIONEER_STRATEGY"> 
 			<Text>
 				Use Pioneers to expand quickly and get your empire running faster than other civilizations.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BURMA_SETTLER"> 
+			<Text>
+				Aahkyayhkya Sai
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BURMA_SETTLER_STRATEGY"> 
+			<Text>
+				Use the Aahkyayhkya Sai to expand your empire. It is 40% cheaper to construct than a regular Settler, but removes a population from the city when finished.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_POLISH_WINGED_HUSSAR"> 
@@ -142710,7 +142725,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_PAGODA" />
 		<Row Tag="TXT_KEY_BELIEF_PAGODA">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_HAPPINESS_1] Happiness, +2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food, +10% [ICON_FOOD] Food is carried over after a new [ICON_CITIZEN] citizen is born. )</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_PAGODA_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
@@ -142734,7 +142749,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN" />
 		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 225 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
+			<Text>Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
@@ -142795,13 +142810,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +2 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -142866,7 +142881,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Walayah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH">
-			<Text>+3 [ICON_CULTURE] Culture and +1 [ICON_GOLD] in each city. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
+			<Text>+3 [ICON_CULTURE] Culture and +1 [ICON_GOLD] in each cities with 3 or more [ICON_CITIZEN] population. Additional +1 [ICON_CULTURE] Culture for each 4 [ICON_CITIZEN] Population in that city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_KABBALAH_SHORT">
 			<Text>Kabbalah</Text>
@@ -143036,7 +143051,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"/>
 		<Row Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion and +2 [ICON_HAPPINESS_1] Happiness from the Palace.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE">
 			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>
@@ -143194,7 +143209,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also gives +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from National Wonders, and allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also gives +2 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness from National Wonders, and allows the purchase of one [ICON_GREAT_ENGINEER] Great Engineer or one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
@@ -143365,12 +143380,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_ANIMALS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith for each Deer, Bison, Sheep, Ivory, Truffles and Furs
+				+1 [ICON_PEACE] Faith for each Deer, Bison, Sheep, Cow, Ivory, Truffles and Furs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]Purchasing items in Cities requires 20% less [ICON_GOLD] Gold, purchasing Buildings in Cities requires an additional 20% less [ICON_GOLD] Gold. Maintenance paid on Buildings reduced by 25%.
+				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]Purchasing items in Cities requires 20% less [ICON_GOLD] Gold, purchasing Buildings in Cities requires an additional 10% less [ICON_GOLD] Gold. Maintenance paid on Buildings reduced by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
@@ -143390,7 +143405,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor grants +1 [ICON_CULTURE] Culture in the capital. +1 [ICON_PRODUCTION] Production from Citadels, and a free [ICON_GREAT_GENERAL] Great General. Newly founded cities start with a [ICON_GREAT_GENERAL] Great General. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will cause Citadels provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. One [ICON_GREAT_GENERAL] Great General can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor grants +1 [ICON_CULTURE] Culture in the capital. +1 [ICON_PRODUCTION] Production from Citadels, and a free [ICON_GREAT_GENERAL] Great General. Newly founded cities start with a [ICON_GREAT_GENERAL] Great General. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will cause Citadels provide +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. One [ICON_GREAT_GENERAL] Great General or [ICON_GREAT_ENGINEER] Great Engineer can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
@@ -143432,7 +143447,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster and +25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you 2 free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_GOLD] Gold from Trading Posts, Caers, Chateaus, Motte and Baileys, and Brazilwood Camps, gives 25% Internal Trade Route modifier, and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster and +25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you a free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_GOLD] Gold from Trading Posts, Caers, Chateaus, Motte and Baileys, and Brazilwood Camps, gives 25% Internal Trade Route modifier, and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
@@ -143579,7 +143594,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
+				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
@@ -143615,7 +143630,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House and Holy Site. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company. +25% Internal Trade Route yield modifier.
+				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House and Holy Site. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Citadels. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company. +25% Internal Trade Route yield modifier.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_HELP">
