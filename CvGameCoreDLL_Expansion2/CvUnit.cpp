@@ -134,6 +134,7 @@ CvUnit::CvUnit() :
 	, m_iGameTurnCreated("CvUnit::m_iGameTurnCreated", m_syncArchive)
 	, m_iDamage("CvUnit::m_iDamage", m_syncArchive, true)
 	, m_iMoves("CvUnit::m_iMoves", m_syncArchive, true)
+	, m_bHasMoved("CvUnit::m_bHasMoved", m_syncArchive)
 	, m_bImmobile("CvUnit::m_bImmobile", m_syncArchive)
 	, m_iExperience("CvUnit::m_iExperience", m_syncArchive)
 	, m_iLevel("CvUnit::m_iLevel", m_syncArchive)
@@ -925,6 +926,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iGameTurnCreated = 0;
 	m_iDamage = 0;
 	m_iMoves = 0;
+	m_bHasMoved = false;
 	m_bImmobile = false;
 	m_iExperience = 0;
 	m_iLevel = 1;
@@ -3781,7 +3783,9 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 #endif
 
 	if(bShouldDeductCost)
+	{
 		changeMoves(-iMoveCost);
+	}
 	setXY(targetPlot.getX(), targetPlot.getY(), true, true, bShow && targetPlot.isVisibleToWatchingHuman(), bShow);
 }
 
@@ -6940,6 +6944,7 @@ bool CvUnit::changeAdmiralPort(int iX, int iY)
 
 	setXY(iX, iY);
 	setMoves(0);
+	setHasMoved(true);
 	return true;
 }
 
@@ -11464,14 +11469,6 @@ bool CvUnit::canMove() const
 {
 	VALIDATE_OBJECT
 	return (getMoves() > 0);
-}
-
-
-//	--------------------------------------------------------------------------------
-bool CvUnit::hasMoved()	const
-{
-	VALIDATE_OBJECT
-	return (getMoves() < maxMoves());
 }
 
 
@@ -16379,6 +16376,10 @@ void CvUnit::changeMoves(int iChange)
 {
 	VALIDATE_OBJECT
 	setMoves(getMoves() + iChange);
+	if(iChange < 0)
+	{
+		setHasMoved(true);
+	}
 }
 
 
@@ -16387,6 +16388,7 @@ void CvUnit::finishMoves()
 {
 	VALIDATE_OBJECT
 	setMoves(0);
+	setHasMoved(true);
 }
 
 #if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
@@ -16432,6 +16434,20 @@ void CvUnit::SetImmobile(bool bValue)
 	{
 		m_bImmobile = bValue;
 	}
+}
+
+//  --------------------------------------------------------------------------------
+/// Has this unit moved this turn?
+bool CvUnit::hasMoved() const
+{
+	return m_bHasMoved;
+}
+
+//  --------------------------------------------------------------------------------
+/// Mark the unit as having moved or not
+void CvUnit::setHasMoved(bool bValue)
+{
+	m_bHasMoved = bValue;
 }
 
 //	--------------------------------------------------------------------------------
