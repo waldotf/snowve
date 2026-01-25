@@ -143385,7 +143385,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]Purchasing items in Cities requires 20% less [ICON_GOLD] Gold, purchasing Buildings in Cities requires an additional 20% less [ICON_GOLD] Gold. Maintenance paid on Buildings reduced by 25%.
+				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]Purchasing items in Cities requires 20% less [ICON_GOLD] Gold, purchasing Buildings in Cities requires an additional 10% less [ICON_GOLD] Gold. Maintenance paid on Buildings reduced by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 

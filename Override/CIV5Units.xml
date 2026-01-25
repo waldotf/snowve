@@ -224437,7 +224437,7 @@ Fruitstrike
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier>
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier>
-			<BuildingPurchaseCostModifier>-20</BuildingPurchaseCostModifier>
+			<BuildingPurchaseCostModifier>-10</BuildingPurchaseCostModifier>
 			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier>
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier>
 			<FaithCostModifier>0</FaithCostModifier>
