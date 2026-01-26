@@ -447,6 +447,7 @@ public:
 	int maxMoves() const;
 	int movesLeft() const;
 	bool canMove() const;
+	void setHasMoved(bool bValue);
 	bool hasMoved() const;
 
 	int GetRange() const;
@@ -1403,6 +1404,7 @@ protected:
 	FAutoVariable<int, CvUnit> m_iGameTurnCreated;
 	FAutoVariable<int, CvUnit> m_iDamage;
 	FAutoVariable<int, CvUnit> m_iMoves;
+	FAutoVariable<bool, CvUnit> m_bHasMoved;
 	FAutoVariable<bool, CvUnit> m_bImmobile;
 	FAutoVariable<int, CvUnit> m_iExperience;
 	FAutoVariable<int, CvUnit> m_iLevel;
