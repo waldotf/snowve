@@ -5331,6 +5331,27 @@
 		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_27">
 			<Text>Sivas</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_28">
+			<Text>Kutahya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_29">
+			<Text>Corum</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_30">
+			<Text>Corlu</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_31">
+			<Text>Adiyaman</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_32">
+			<Text>Osmaniye</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_33">
+			<Text>Kirikkale</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_34">
+			<Text>Antakya</Text>
+		</Row>
 		<Row Tag="TXT_KEY_SPY_NAME_UC_TURKEY_0">
 			<Text>Shahnaz</Text>
 			<Gender>feminine</Gender>
@@ -23519,6 +23540,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CITY_NAME_ARMANT"> 
 			<Text>
 				Armant
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ARMANT"> 
+			<Text>
+				Armavir
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ARMINIUM"> 
