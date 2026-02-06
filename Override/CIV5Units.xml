@@ -50621,11 +50621,6 @@ Fruitstrike
 			<Yield>50</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_TERAKOYA</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_PUBLIC_SCHOOL</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>50</Yield>
@@ -50669,6 +50664,36 @@ Fruitstrike
 			<BuildingType>BUILDING_TONGA_TRAIT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>25</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STEAM</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SUPERMARKET</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>25</Yield>
 		</Row>
 	</Building_YieldChangesPerPop>
 
@@ -312943,29 +312968,6 @@ Fruitstrike
 			<Yield>1</Yield> 
 		</Row>
 	</Improvement_TechYieldChanges>
-
-	<Building_YieldChangesPerPop>
-		<Row>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STEAM</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>50</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SEOWON</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</Yield>
-		</Row>
-	</Building_YieldChangesPerPop>
 	<Building_LocalResourceOrs>
 		<Row>
 			<BuildingType>BUILDING_GER</BuildingType>
@@ -314416,13 +314418,6 @@ Fruitstrike
 			<YieldMod>10</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
-	<Building_YieldChangesPerPop>
-		<Row>
-			<BuildingType>BUILDING_SUPERMARKET</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>20</Yield>
-		</Row>
-	</Building_YieldChangesPerPop>
 	<Policy_PrereqPolicies>
 		<Row>
 			<PolicyType>POLICY_PHILANTHROPY</PolicyType>

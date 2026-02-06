@@ -15768,7 +15768,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to Japan. Provides less 20% Science modifier rather than the usual 25%, but provides 1 [ICON_RESEARCH] per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to Japan. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
