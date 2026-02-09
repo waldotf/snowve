@@ -380,6 +380,28 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 		CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanFoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
 		if(eResult == CvGameReligions::FOUNDING_OK)
 			pkGameReligions->FoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
+			// Pick a Reformation belief?
+			ReligionTypes eReligionCreated = pkGameReligions->GetReligionCreatedByPlayer(ePlayer);
+			CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+			if (eReligionCreated > RELIGION_PANTHEON && !pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetPlayerPolicies()->HasPolicyGrantingReformationBelief())
+			{
+				if (!kPlayer.isHuman())
+				{
+					BeliefTypes eReformationBelief = kPlayer.GetReligionAI()->ChooseReformationBelief();
+					pkGameReligions->AddReformationBelief(ePlayer, eReligionCreated, eReformationBelief);
+				}
+				else
+				{
+					CvNotifications* pNotifications;
+					pNotifications = kPlayer.GetNotifications();
+					if(pNotifications)
+					{
+						CvString strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_ADD_REFORMATION_BELIEF");
+						CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ADD_REFORMATION_BELIEF");
+						pNotifications->Add(NOTIFICATION_ADD_REFORMATION_BELIEF, strBuffer, strSummary, -1, -1, -1);
+					}
+				}
+			}
 		else
 		{
 			CvGameReligions::NotifyPlayer(ePlayer, eResult);
