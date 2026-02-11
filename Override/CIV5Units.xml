@@ -246306,6 +246306,14 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALSCIENCE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNPAUSES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNPAUSES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNRESETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

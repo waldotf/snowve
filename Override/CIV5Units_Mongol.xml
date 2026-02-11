@@ -120362,6 +120362,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Total [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
+			<Text>
+				Turn Pauses
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNRESETS">
+			<Text>
+				Turn Resets
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data

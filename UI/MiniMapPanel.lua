@@ -49,7 +49,12 @@ Controls.StrategicViewButton:RegisterCallback( Mouse.eLClick, OnStrategicView );
 function OnResetTurnTimer()
 	local bIsObserver = PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER;
 	if (not bIsObserver) then
-			Game.DoControl(GameInfoTypes.CONTROL_SCORES);
+		Game.DoControl(GameInfoTypes.CONTROL_SCORES);
+		-- Track turn resets for enhanced graphs
+		local pPlayer = Players[Game.GetActivePlayer()];
+		if pPlayer then
+			pPlayer:SetTurnResetCount(pPlayer:GetTurnResetCount() + 1);
+		end
 	end		
 end
 Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnResetTurnTimer );
@@ -57,7 +62,12 @@ Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnResetTurnTimer 
 function OnPauseTurnTimer()
 	local bIsObserver = PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER;
 	if (not bIsObserver) then
-			Game.DoControl(GameInfoTypes.CONTROL_UNIT_ICONS);
+		Game.DoControl(GameInfoTypes.CONTROL_UNIT_ICONS);
+		-- Track turn pauses for enhanced graphs
+		local pPlayer = Players[Game.GetActivePlayer()];
+		if pPlayer then
+			pPlayer:SetTurnPauseCount(pPlayer:GetTurnPauseCount() + 1);
+		end
 	end		
 end
 Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eRClick, OnPauseTurnTimer );
