@@ -292778,7 +292778,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_SIAMESEWARELEPHANT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SIAMESE_WARELEPHANT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_SIAMESE_WARELEPHANT</Help>
-			<Combat>25</Combat>
+			<Combat>22</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>120</Cost>
 			<FaithCost>240</FaithCost>
