@@ -944,17 +944,17 @@ Powerful Ancient melee unit strong in open terrain. Starts with the Shock I prom
 **Leader**: Stephen I
 
 ### Unique Ability: Verszerzodes
-+1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from Walls, Castles, Arsenals and Military Bases.
++1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Walls, Castles, Arsenals and Military Bases.
 
 ### Unique Buildings
 
 #### Orszaggyules (Replaces: Palace)
-Replaces the Palace. A second Palace may be constructed to move the [ICON_CAPITAL] Capital and it may be sold. Provides +25% [ICON_GREAT_PEOPLE] Great People generation, +10% [ICON_PRODUCTION] Production towards buildings, and after Chivalry is researched grants +3 [ICON_CULTURE] Culture, [ICON_FOOD] Food and [ICON_PRODUCTION] Production.
+Replaces the Palace. A second Palace may be constructed to move the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital and it may be sold. Provides +25% <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People generation, +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards buildings, and after Chivalry is researched grants +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production.
 
 ### Unique Units
 
 #### Black Arquebusier (Replaces: Musketman)
-Replaces the Musketman. Can perform both [ICON_RANGE_STRENGTH] Ranged and Melee attacks. Must be set up prior to firing. Has a combat bonus in open terrain.
+Replaces the Musketman. Can perform both <img alt="Ranged Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/RangedStrength.png" width="16" height="16" /> Ranged and Melee attacks. Must be set up prior to firing. Has a combat bonus in open terrain.
 
 ---
 
@@ -1144,7 +1144,7 @@ Replaces the Mech unit. Advanced war machine.
 ### Unique Buildings
 
 #### Outremer (Replaces: Caravansary)
-Replaces the Caravansary. In addition to the usual effects, provides +2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith.
+Replaces the Caravansary. In addition to the usual effects, provides +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith.
 
 ---
 
@@ -1154,12 +1154,12 @@ Replaces the Caravansary. In addition to the usual effects, provides +2 [ICON_CU
 **Leader**: Nurhaci
 
 ### Unique Ability: Eight Banners
-All Manchu Mounted and Bomber units receive the Volley promotion (+50% [ICON_STRENGTH] Combat strength vs fortified units and cities) and cost no maintenance. +100% [ICON_PRODUCTION] Production bonus towards Stables and they yield +1 [ICON_GOLD] Gold.
+All Manchu Mounted and Bomber units receive the Volley promotion (+50% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat strength vs fortified units and cities) and cost no maintenance. +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus towards Stables and they yield +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold.
 
 ### Unique Buildings
 
 #### East India Company (Replaces: National Treasury)
-Replaces the National Treasury. Increases [ICON_GOLD] Gold output and grants +1 Trade Route. Trade routes to this City yield +4 [ICON_GOLD] Gold for the owner and +2 [ICON_GOLD] Gold for the trade route owner.
+Replaces the National Treasury. Increases <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold output and grants +1 Trade Route. Trade routes to this City yield +4 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for the owner and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for the trade route owner.
 
 ### Unique Units
 
@@ -1319,7 +1319,7 @@ Replaces Walls. Provides +2 Food and +2 Faith, and can be purchased with Faith.
 **Leader**: Te Rauparaha
 
 ### Unique Ability: Wayfinding
-Can embark and move over Oceans immediately. +1 Sight, +1 [ICON_MOVES] Movement, and extra defense when embarked. +10% [ICON_STRENGTH] Combat Strength bonus if within 2 tiles of a Moai.
+Can embark and move over Oceans immediately. +1 Sight, +1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement, and extra defense when embarked. +10% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength bonus if within 2 tiles of a Moai.
 
 ### Unique Units
 
@@ -1339,7 +1339,7 @@ Haha! You wanted more?!
 ### Unique Building
 
 #### Pillar of Ashoka (Replaces: Monument)
-Replaces the Monument. Costs no [ICON_GOLD] Gold maintenance and costs half as much [ICON_PRODUCTION] to build.
+Replaces the Monument. Costs no <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance and costs half as much <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> to build.
 
 ### Unique Unit
 
@@ -1414,7 +1414,7 @@ Replaces the Knight. Mounted archer from Genghis Khan's era.
 **Leader**: Abd-al-Rahman III
 
 ### Unique Ability: Glory of Al-Andalus
-All Cities have a 30% [ICON_PRODUCTION] Production bonus towards buildings (except Wonders) in the Medieval Era and a 15% [ICON_PRODUCTION] Production bonus in the Renaissance Era.
+All Cities have a 30% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus towards buildings (except Wonders) in the Medieval Era and a 15% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus in the Renaissance Era.
 
 ### Unique Building
 
@@ -1454,20 +1454,20 @@ Replaces the Cavalry. Bonuses in desert terrain.
 **Leader**: Tipu Sultan
 
 ### Unique Ability: Brahmin Elite
-Receive a free Mysore Walls in the [ICON_CAPITAL] Capital at the discovery of Masonry.
+Receive a free Mysore Walls in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital at the discovery of Masonry.
 
 ### Unique Buildings
 
 #### Mysore Palace (Replaces: Hermitage)
-Unique National Wonder. Only Mysore may build it. +50% [ICON_CULTURE] Culture in this City. Must have built Walls in all Cities instead of Opera Houses. Provides more yields similar to the Palace in the [ICON_CAPITAL] Capital. Gives +1 [ICON_PRODUCTION] Production to each specialist worked in the city. Starts a [ICON_GOLDEN_AGE] Golden Age. The cost goes up the more cities there are in the empire.
+Unique National Wonder. Only Mysore may build it. +50% <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in this City. Must have built Walls in all Cities instead of Opera Houses. Provides more yields similar to the Palace in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital. Gives +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production to each specialist worked in the city. Starts a <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" /> Golden Age. The cost goes up the more cities there are in the empire.
 
 #### Mysore Walls (Replaces: Walls)
-In addition to the effects of normal Walls, Mysore Walls provide +1 [ICON_CULTURE] Culture and give +1 [ICON_FOOD] Food for each specialist worked in the city.
+In addition to the effects of normal Walls, Mysore Walls provide +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and give +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food for each specialist worked in the city.
 
 ### Unique Units
 
 #### Rocket Corps (Replaces: Artillery)
-Unique unit for the Mysoreans. Unlike the Artillery that it replaces, this unit does not have to be set-up prior to firing, has increased [ICON_STRENGTH] Melee strength and has a +25% [ICON_STRENGTH] Combat bonus against Melee and Gunpowder units.
+Unique unit for the Mysoreans. Unlike the Artillery that it replaces, this unit does not have to be set-up prior to firing, has increased <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Melee strength and has a +25% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat bonus against Melee and Gunpowder units.
 
 ---
 
@@ -1482,7 +1482,7 @@ Receive a free Rock-Cut Tomb in your capital.
 ### Unique Buildings
 
 #### Rock-Cut Tomb (Replaces: Circus)
-Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 [ICON_FOOD] Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.
+Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food.
 
 ---
 
@@ -1535,7 +1535,7 @@ Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fi
 **Leader**: William the Conqueror
 
 ### Unique Ability: Castle Builders
-All cities have +5 [ICON_STRENGTH] Strength.
+All cities have +5 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Strength.
 
 ### Unique Units
 
@@ -1545,7 +1545,7 @@ Replaces the Longswordsman. Cheaper to produce and available at Metal Casting. H
 ### Unique Improvements
 
 #### Motte and Bailey
-Motte and Baileys are buildiable on any terrain, but they're not allowed to be next to each other. Available at Construction, they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold and +25% defense. Additionally they gain an extra +1 [ICON_PRODUCTION] Production on Machinery and +2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold at Flight.
+Motte and Baileys are buildiable on any terrain, but they're not allowed to be next to each other. Available at Construction, they provide +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +25% defense. Additionally they gain an extra +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production on Machinery and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold at Flight.
 
 ---
 
@@ -1595,12 +1595,12 @@ Unique unit which replaces the Scout. It's a Ranged unit with 3 range.
 **Leader**: (Leader information not available)
 
 ### Unique Ability: Chain of the Earth
-All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport. Cities get +5% [ICON_PRODUCTION] Production for each other city building the same building; they get -5% [ICON_PRODUCTION] for each other city building the same military unit.
+All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport. Cities get +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for each other city building the same building; they get -5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> for each other city building the same military unit.
 
 ### Unique Buildings
 
 #### Minaa' (Replaces: Harbor)
-Unique Building for Oman. Unlike the Harbor that it replaces, this building gives the City additional defense and causes damage (30) to enemy naval units ending their turn next to this city. It does not require that the city is coastal, and provides +1 [ICON_HAPPINESS_1] Happiness. +2 [ICON_PRODUCTION] Production for every Trade Route departing this city. Forms a [ICON_CONNECTED] City Connection with the [ICON_CAPITAL] Capital over water (if they're not already [ICON_CONNECTED] connected by land). Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 [ICON_GOLD] Gold when connecting to another civilization.
+Unique Building for Oman. Unlike the Harbor that it replaces, this building gives the City additional defense and causes damage (30) to enemy naval units ending their turn next to this city. It does not require that the city is coastal, and provides +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness. +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for every Trade Route departing this city. Forms a <img alt="City Connection" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/CityConnection.png" width="16" height="16" /> City Connection with the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital over water (if they're not already <img alt="City Connection" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/CityConnection.png" width="16" height="16" /> connected by land). Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold when connecting to another civilization.
 
 ---
 
@@ -1650,12 +1650,12 @@ Replaces the Swordsman. Receives healing bonuses.
 **Leader**: Emilio Aguinaldo
 
 ### Unique Ability: The Good Fight
-All Civilian and Naval units have +2 [ICON_MOVES] Movement in your own Territory. Your first 2 Expands Receive +1 [ICON_CITIZEN] Population.
+All Civilian and Naval units have +2 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement in your own Territory. Your first 2 Expands Receive +1 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Population.
 
 ### Unique Buildings
 
 #### National Church (Replaces: Zoo)
-Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith and +15 xp to Units trained in this City.
+Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +4 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +15 xp to Units trained in this City.
 
 ### Unique Unit
 
@@ -1830,7 +1830,7 @@ The Cossack is a Russian unique unit, replacing the Cavalry. They are the same s
 **Leader**: Robert the Bruce
 
 ### Unique Ability: Flower of Scotland
-+2 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science and +2 [ICON_CULTURE] Culture from Writer's, Artist's and Musician's Guilds. +33% [ICON_GREAT_PEOPLE] Great person generation in the [ICON_CAPITAL] Capital.
++2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Writer's, Artist's and Musician's Guilds. +33% <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great person generation in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 
 ### Unique Building
 
@@ -1950,7 +1950,7 @@ Receive free Great Scientist when you discover Writing. All units pay just 1 mov
 ### Unique Buildings
 
 #### Ziggurat (Replaces: Library)
-Replaces the Library. Costs 1 less [ICON_GOLD] Gold maintenance and provides +5% [ICON_PRODUCTION] Production.
+Replaces the Library. Costs 1 less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance and provides +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production.
 
 ### Unique Units
 
@@ -1993,7 +1993,7 @@ Merchant specialists provide +1 Production and +1 Science. Engineer specialists 
 ### Unique Buildings
 
 #### Reisläufer Post (Replaces: Armory)
-Replaces the Armory. Units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Upon completion, a Reisläufer appears in the City. Costs no [ICON_GOLD] Gold maintenance.
+Replaces the Armory. Units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Upon completion, a Reisläufer appears in the City. Costs no <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance.
 
 #### Ski Resort (Replaces: Stadium)
 Available earlier at Electricity. Provides extra Happiness and Culture, lower construction cost, no Gold maintenance, and no Colosseum/Zoo prerequisite.
@@ -2031,7 +2031,7 @@ The Dalai Lama is the Tibetan replacement for the Prophet. It has 1 religion spr
 ### Unique Buildings
 
 #### Serai (Replaces: Caravansary)
-In addition to the regular effects of a Caravansary, provides +1 [ICON_GOLD] Gold per 4 [ICON_CITIZEN] Citizens, increases the city's air unit capacity by 1 and allows airlift between cities with Serais.
+In addition to the regular effects of a Caravansary, provides +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per 4 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizens, increases the city's air unit capacity by 1 and allows airlift between cities with Serais.
 
 ### Unique Units
 
@@ -2086,17 +2086,17 @@ This Unit replaces the Great War Infantry. It is weaker, but receives +1 Movemen
 **Leader**: (Leader information not available)
 
 ### Unique Ability: Yallah Habibi
-Upon completing a National or Team Wonder, start a We Love The King Day and get +3 [ICON_CULTURE] Culture in the city where it is built. All Military Units gain 3 [ICON_GOLD] Gold per turn and +1 Experience on tiles with a Trading Route.
+Upon completing a National or Team Wonder, start a We Love The King Day and get +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the city where it is built. All Military Units gain 3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per turn and +1 Experience on tiles with a Trading Route.
 
 ### Unique Buildings
 
 #### Burj (Replaces: Opera House)
-Cheaper Opera House replacement. Every non-Citadel Great Person Tile Improvement and Desert tile in the City yields +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture.
+Cheaper Opera House replacement. Every non-Citadel Great Person Tile Improvement and Desert tile in the City yields +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture.
 
 ### Unique Units
 
 #### Qasimi Raider (Replaces: Privateer)
-Unique Unit for the U.A.E. Replaces the Privateer. +2 [ICON_MOVES] Movement and gains +100% [ICON_GOLD] Gold when pillaging enemy trade routes and Cities.
+Unique Unit for the U.A.E. Replaces the Privateer. +2 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement and gains +100% <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold when pillaging enemy trade routes and Cities.
 
 ---
 
@@ -2174,7 +2174,7 @@ The Merchant of Venice is a unique Great Merchant replacement. Aside from the no
 ### Unique Buildings
 
 #### Vokhi (Replaces: Workshop)
-In addition to the regular effects of a Workshop, provides +10% Production to all land military units, +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Jungle, and +1 [ICON_CULTURE] Culture, [ICON_PRODUCTION] Production and [ICON_FOOD] Food from Marsh. Cheaper than a normal Workshop.
+In addition to the regular effects of a Workshop, provides +10% Production to all land military units, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Jungle, and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from Marsh. Cheaper than a normal Workshop.
 
 ### Unique Units
 
