@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_FAITH] Faith and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -142952,7 +142952,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Peace Gardens</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SERVANTS">
-			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
+			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SERVANTS_SHORT">
 			<Text>Servants of God</Text>
@@ -142965,7 +142965,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Shrines. +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+4 [ICON_CULTURE] Culture +4 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
