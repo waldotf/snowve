@@ -29228,6 +29228,11 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
