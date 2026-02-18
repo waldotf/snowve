@@ -138214,7 +138214,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NONCOMBAT_UNIT_RANGED_DAMAGE</Name>
-			<Value>40</Value>
+			<Value>100</Value>
 		</Row>
 		<Row>
 			<Name>NAVAL_COMBAT_DEFENDER_STRENGTH_MULTIPLIER</Name>
