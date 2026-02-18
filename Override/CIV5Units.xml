@@ -28767,25 +28767,13 @@ Fruitstrike
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
@@ -29237,6 +29225,11 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
@@ -138214,7 +138207,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NONCOMBAT_UNIT_RANGED_DAMAGE</Name>
-			<Value>40</Value>
+			<Value>100</Value>
 		</Row>
 		<Row>
 			<Name>NAVAL_COMBAT_DEFENDER_STRENGTH_MULTIPLIER</Name>
@@ -246306,6 +246299,14 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALSCIENCE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNPAUSES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNPAUSES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNRESETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
@@ -291151,7 +291152,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_GUN</Help>
-			<Combat>55</Combat>
+			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>575</Cost>
 			<FaithCost>830</FaithCost>
@@ -292770,7 +292771,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_SIAMESEWARELEPHANT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SIAMESE_WARELEPHANT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_SIAMESE_WARELEPHANT</Help>
-			<Combat>25</Combat>
+			<Combat>22</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>120</Cost>
 			<FaithCost>240</FaithCost>
@@ -311723,6 +311724,11 @@ Fruitstrike
 			<BeliefType>BELIEF_SERVANTS</BeliefType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SERVANTS</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeAnySpecialist>
 
