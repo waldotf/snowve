@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -119,6 +119,14 @@ public:
 	int GetMaxNumBuilders() const;
 	void SetMaxNumBuilders(int iNum);
 	void ChangeMaxNumBuilders(int iChange);
+
+	// Turn pause and reset tracking for enhanced graphs
+	int GetTurnPauseCount() const;
+	void SetTurnPauseCount(int iNum);
+	void ChangeTurnPauseCount(int iChange);
+	int GetTurnResetCount() const;
+	void SetTurnResetCount(int iNum);
+	void ChangeTurnResetCount(int iChange);
 
 	int GetNumUnitsWithUnitAI(UnitAITypes eUnitAIType, bool bIncludeBeingTrained = false, bool bIncludeWater = true);
 	int GetNumUnitsWithDomain(DomainTypes eDomain, bool bMilitaryOnly);
@@ -2291,6 +2299,10 @@ protected:
 
 	std::vector<CvString> m_ReplayDataSets;
 	std::vector< TurnData > m_ReplayDataSetValues;
+
+	// Turn timer statistics for enhanced graphs
+	int m_iTurnPauseCount;
+	int m_iTurnResetCount;
 
 	void doResearch();
 	void doWarnings();
