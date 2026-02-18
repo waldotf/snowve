@@ -311725,6 +311725,11 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_SERVANTS</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Belief_YieldChangeAnySpecialist>
 
 
