@@ -586,12 +586,15 @@ Panels = {
 				
 				for i,v in ipairs(playerInfos) do
 					local graphLegend = panel.GraphLegendsByPlayer[i];
-					local isHidden = not graphLegend.ShowHide:IsChecked();
-				
+					local isHidden = false;
+					if graphLegend then
+						isHidden = not graphLegend.ShowHide:IsChecked();
+					end
+
 					panel.SegmentsByPlayer[i] = DrawGraph(v, panel.PlayerGraphColors[i], indexName, graphWidth, minTurn, maxTurn, YScale, minScore); 
 					if(isHidden == true) then
 						for _, instance in ipairs(panel.SegmentsByPlayer[i]) do
-							instance.LineSegment:SetHide(true);					
+							instance.LineSegment:SetHide(true);                    
 						end
 					end
 				end

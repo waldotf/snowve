@@ -28767,25 +28767,13 @@ Fruitstrike
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
@@ -29237,6 +29225,11 @@ Fruitstrike
 		<Row>
 			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DEVOTED_ELITE</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
@@ -41521,6 +41514,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_DARBAS</BuildingType>
+			<FeatureType>FEATURE_POTOSI</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DARBAS</BuildingType>
 			<FeatureType>FEATURE_ARARAT_MOUNTAIN</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
@@ -50615,11 +50614,6 @@ Fruitstrike
 			<Yield>50</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_TERAKOYA</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_PUBLIC_SCHOOL</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>50</Yield>
@@ -50663,6 +50657,36 @@ Fruitstrike
 			<BuildingType>BUILDING_TONGA_TRAIT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_VOLK</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>25</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_STEAM</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SUPERMARKET</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>20</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>25</Yield>
 		</Row>
 	</Building_YieldChangesPerPop>
 
@@ -121169,7 +121193,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ARMENIA</CivilizationType>
-			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
 			<UnitType>UNIT_SPARAPET</UnitType>
 		</Row>
 		<Row>
@@ -138183,7 +138207,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>NONCOMBAT_UNIT_RANGED_DAMAGE</Name>
-			<Value>40</Value>
+			<Value>100</Value>
 		</Row>
 		<Row>
 			<Name>NAVAL_COMBAT_DEFENDER_STRENGTH_MULTIPLIER</Name>
@@ -246275,6 +246299,14 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALSCIENCE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNPAUSES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNPAUSES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TURNRESETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
@@ -278836,7 +278868,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_SPARAPET</UnitType>
-			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ANACHRONISM</UnitType>
@@ -291120,7 +291152,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_GUN</Help>
-			<Combat>55</Combat>
+			<Combat>50</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>575</Cost>
 			<FaithCost>830</FaithCost>
@@ -292739,7 +292771,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_SIAMESEWARELEPHANT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SIAMESE_WARELEPHANT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_SIAMESE_WARELEPHANT</Help>
-			<Combat>25</Combat>
+			<Combat>22</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>120</Cost>
 			<FaithCost>240</FaithCost>
@@ -300505,9 +300537,9 @@ Fruitstrike
 			<Description>TXT_KEY_UNIT_SPARAPET</Description>
 			<Strategy>TXT_KEY_UNIT_GAUCHO_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_SPARAPET</Help>
-			<Combat>17</Combat>
+			<Combat>26</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>120</Cost>
+			<Cost>150</Cost>
 			<FaithCost>300</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -300516,7 +300548,7 @@ Fruitstrike
 			<Immobile>false</Immobile>
 			<Range>0</Range>
 			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_HORSEMAN</Class>
+			<Class>UNITCLASS_KNIGHT</Class>
 			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
@@ -300538,8 +300570,9 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_KNIGHT</GoodyHutUpgradeUnitClass>
+			<PrereqTech>TECH_CHIVALRY</PrereqTech>
+			<ObsoleteTech>TECH_METALLURGY</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_CAV</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>20</HurryCostModifier>
 			<AdvancedStartCost>20</AdvancedStartCost>
 			<MinAreaSize>-1</MinAreaSize>
@@ -311692,6 +311725,11 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_SERVANTS</BeliefType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Belief_YieldChangeAnySpecialist>
 
 
@@ -312937,29 +312975,6 @@ Fruitstrike
 			<Yield>1</Yield> 
 		</Row>
 	</Improvement_TechYieldChanges>
-
-	<Building_YieldChangesPerPop>
-		<Row>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VOLK</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>25</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_STEAM</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>50</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SEOWON</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>50</Yield>
-		</Row>
-	</Building_YieldChangesPerPop>
 	<Building_LocalResourceOrs>
 		<Row>
 			<BuildingType>BUILDING_GER</BuildingType>
@@ -314410,13 +314425,6 @@ Fruitstrike
 			<YieldMod>10</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
-	<Building_YieldChangesPerPop>
-		<Row>
-			<BuildingType>BUILDING_SUPERMARKET</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>20</Yield>
-		</Row>
-	</Building_YieldChangesPerPop>
 	<Policy_PrereqPolicies>
 		<Row>
 			<PolicyType>POLICY_PHILANTHROPY</PolicyType>

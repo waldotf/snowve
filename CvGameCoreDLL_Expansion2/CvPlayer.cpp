@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -1112,6 +1112,8 @@ void CvPlayer::uninit()
 	m_iCostNextPolicy = 0;
 	m_iNumBuilders = 0;
 	m_iMaxNumBuilders = 0;
+	m_iTurnPauseCount = 0;
+	m_iTurnResetCount = 0;
 	m_iCityStrengthMod = 0;
 	m_iCityGrowthMod = 0;
 	m_iCapitalGrowthMod = 0;
@@ -4139,6 +4141,60 @@ void CvPlayer::ChangeMaxNumBuilders(int iChange)
 	if(iChange != 0)
 	{
 		SetMaxNumBuilders(GetMaxNumBuilders() + iChange);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// The number of times the player paused the turn
+int CvPlayer::GetTurnPauseCount() const
+{
+	return m_iTurnPauseCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Sets the number of times the player paused the turn
+void CvPlayer::SetTurnPauseCount(int iNum)
+{
+	if(GetTurnPauseCount() != iNum)
+	{
+		m_iTurnPauseCount = iNum;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Changes the number of times the player paused the turn
+void CvPlayer::ChangeTurnPauseCount(int iChange)
+{
+	if(iChange != 0)
+	{
+		SetTurnPauseCount(GetTurnPauseCount() + iChange);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// The number of times the player reset the turn timer
+int CvPlayer::GetTurnResetCount() const
+{
+	return m_iTurnResetCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Sets the number of times the player reset the turn timer
+void CvPlayer::SetTurnResetCount(int iNum)
+{
+	if(GetTurnResetCount() != iNum)
+	{
+		m_iTurnResetCount = iNum;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Changes the number of times the player reset the turn timer
+void CvPlayer::ChangeTurnResetCount(int iChange)
+{
+	if(iChange != 0)
+	{
+		SetTurnResetCount(GetTurnResetCount() + iChange);
 	}
 }
 
@@ -28664,6 +28720,10 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMCITIESREL"), iGameTurn, calculateNumCitiesFollowingReligion());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALSCIENCE"), iGameTurn, GetTotalScience());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNPAUSES"), iGameTurn, GetTurnPauseCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNRESETS"), iGameTurn, GetTurnResetCount());
 
 		/*const char* szDataSetName;
 		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)

@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_FAITH] Faith and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -5330,6 +5330,27 @@
 		</Row>
 		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_27">
 			<Text>Sivas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_28">
+			<Text>Kutahya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_29">
+			<Text>Corum</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_30">
+			<Text>Corlu</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_31">
+			<Text>Adiyaman</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_32">
+			<Text>Osmaniye</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_33">
+			<Text>Kirikkale</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_UC_TURKEY_34">
+			<Text>Antakya</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SPY_NAME_UC_TURKEY_0">
 			<Text>Shahnaz</Text>
@@ -11901,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.13.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15747,7 +15768,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to Japan. Provides less 20% Science modifier rather than the usual 25%, but provides 1 [ICON_RESEARCH] per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to Japan. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
@@ -23519,6 +23540,11 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CITY_NAME_ARMANT"> 
 			<Text>
 				Armant
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ARMANT"> 
+			<Text>
+				Armavir
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ARMINIUM"> 
@@ -66765,7 +66791,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.13.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101445,7 +101471,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.13.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -120334,6 +120360,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
 			<Text>
 				Total [ICON_RESEARCH] Science
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
+			<Text>
+				Turn Pauses
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNRESETS">
+			<Text>
+				Turn Resets
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -142916,7 +142952,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Peace Gardens</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SERVANTS">
-			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
+			<Text>+2 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] gold in cities working any Specialist</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SERVANTS_SHORT">
 			<Text>Servants of God</Text>
@@ -142929,7 +142965,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Shrines. +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+4 [ICON_CULTURE] Culture +4 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
