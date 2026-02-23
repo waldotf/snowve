@@ -94014,7 +94014,7 @@ Fruitstrike
 			<Type>BUILDING_SHINSEN</Type>
 			<BuildingClass>BUILDINGCLASS_SHINSEN</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>180</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Happiness>1</Happiness>
 			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
