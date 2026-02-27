@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_FAITH] Faith and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -11922,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.15.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66791,7 +66791,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.15.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101471,7 +101471,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.15.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113174,7 +113174,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fascism[ENDCOLOR][NEWLINE]+12 [ICON_HAPPINESS_1] Global Happiness in the Empire.
+				[COLOR_POSITIVE_TEXT]Fascism[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness and +5% [ICON_PRODUCTION] Production towards units for each National Wonder in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT"> 
@@ -113249,7 +113249,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Futurism[ENDCOLOR][NEWLINE]Receive 250 [ICON_TOURISM] Tourism (on quick speed) immediately whenever a [ICON_GREAT_MUSICIAN] Musician, [ICON_GREAT_WRITER] Writer or [ICON_GREAT_ARTIST] Artist is born. 
+				[COLOR_POSITIVE_TEXT]Futurism[ENDCOLOR][NEWLINE]Receive 3 turns of [ICON_GOLDEN_AGE] Golden Age immediately whenever a [ICON_GREAT_MUSICIAN] Musician, [ICON_GREAT_WRITER] Writer or [ICON_GREAT_ARTIST] Artist is born. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM_TEXT"> 
