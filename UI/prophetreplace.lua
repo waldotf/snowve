@@ -2271,6 +2271,32 @@ function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Trad_AddGlobalHappinessFromWondersOnPolicy);
 
+local FASCISM_DUMMY_BUILDING = GameInfoTypes["BUILDING_FASCISM_NATIONAL_WONDER"]
+
+function Fascism_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
+	local player = Players[playerID]
+	if (player:HasPolicy(GameInfo.Policies["POLICY_FORTIFIED_BORDERS"].ID)) then
+		if (isNationalWonder(buildingID)) then
+			print('National Wonder constructed, applying fascism happiness')
+			local city = player:GetCityByID(cityID)
+			local iNumToSet = city:GetNumBuilding(FASCISM_DUMMY_BUILDING) + 1
+			city:SetNumRealBuilding(FASCISM_DUMMY_BUILDING, iNumToSet)
+		end
+	end
+end
+GameEvents.CityConstructed.Add(Fascism_CheckBuiltBuildingIsNationalWonder);
+
+function Fascism_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
+	local player = Players[playerID]
+	if (player:IsEverAlive() and policyID == GameInfo.Policies["POLICY_FORTIFIED_BORDERS"].ID) then
+		for city in player:Cities() do
+			local numNationalWonders = countNationalWondersInCity(city)
+			city:SetNumRealBuilding(FASCISM_DUMMY_BUILDING, numNationalWonders)
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Fascism_AddGlobalHappinessFromWondersOnPolicy);
+
 
 -- piety reformation food changes
 -- author: Ashwin

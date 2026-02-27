@@ -2,11 +2,9 @@
 <!-- Created by ModBuddy on 2016-09-21 13:09:50 -->
 <GameData>
 
-	<!-- Old policy - Fortified Borders: Removed. -->
-	<!-- New policy - Fascism: +12 Happiness in the Empire. -->
 	<Policies>
 		<Update>
-			<Set ExtraHappiness="12" />
+			<Set ExtraHappiness="0" />
 			<Where Type="POLICY_FORTIFIED_BORDERS" />
 		</Update>
 	</Policies>

@@ -113174,7 +113174,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fascism[ENDCOLOR][NEWLINE]+12 [ICON_HAPPINESS_1] Global Happiness in the Empire.
+				[COLOR_POSITIVE_TEXT]Fascism[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness and +5% [ICON_PRODUCTION] Production towards units for each National Wonder in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT"> 
