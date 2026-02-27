@@ -40151,6 +40151,17 @@ Fruitstrike
 			<Monument>false</Monument> 
 		</Row>
 
+		<Row>
+			<Type>BUILDINGCLASS_FASCISM_NATIONAL_WONDER</Type>
+			<DefaultBuilding>BUILDING_FASCISM_NATIONAL_WONDER</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
+
 		<Row> 
 			<Type>BUILDINGCLASS_CITY_SCIENCE_PENALTY</Type> 
 			<DefaultBuilding>BUILDING_CITY_SCIENCE_PENALTY</DefaultBuilding> 
@@ -41302,6 +41313,21 @@ Fruitstrike
 			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
 			<DomainType>DOMAIN_LAND</DomainType>
 			<Modifier>15</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FASCISM_NATIONAL_WONDER</BuildingType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<Modifier>5</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FASCISM_NATIONAL_WONDER</BuildingType>
+			<DomainType>DOMAIN_AIR</DomainType>
+			<Modifier>5</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FASCISM_NATIONAL_WONDER</BuildingType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<Modifier>5</Modifier>
 		</Row>
 	</Building_DomainProductionModifiers>
 
@@ -63182,7 +63208,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>905</Cost>
+			<Cost>1203</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -63269,7 +63295,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_PENTAGON</BuildingClass>
 			<ArtDefineTag>PENTAGON</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -93820,7 +93846,22 @@ Fruitstrike
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
-
+		<Row>
+			<Type>BUILDING_FASCISM_NATIONAL_WONDER</Type>
+			<BuildingClass>BUILDINGCLASS_FASCISM_NATIONAL_WONDER</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>52</PortraitIndex>
+			<UnmoddedHappiness>2</UnmoddedHappiness>
+			<GreatWorkCount>-1</GreatWorkCount>
+		</Row>
 		<Row> 
 			<Type>BUILDING_CITY_SCIENCE_PENALTY</Type> 
 			<Description>Number of City Science Penalty Conected</Description> 
@@ -94014,7 +94055,7 @@ Fruitstrike
 			<Type>BUILDING_SHINSEN</Type>
 			<BuildingClass>BUILDINGCLASS_SHINSEN</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
+			<FaithCost>180</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Happiness>1</Happiness>
 			<Description>TXT_KEY_BUILDING_SHINSEN</Description>
@@ -234495,7 +234536,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -244986,7 +245027,7 @@ Fruitstrike
 	<Policy_TourismOnUnitCreation>
 		<Delete />
 
-		<Row>
+		<!-- <Row>
 			<PolicyType>POLICY_FUTURISM</PolicyType>
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
 			<Tourism>375</Tourism>
@@ -245000,7 +245041,7 @@ Fruitstrike
 			<PolicyType>POLICY_FUTURISM</PolicyType>
 			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
 			<Tourism>375</Tourism>
-		</Row>
+		</Row> -->
 
 	</Policy_TourismOnUnitCreation>
 

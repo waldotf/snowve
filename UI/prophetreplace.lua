@@ -1769,6 +1769,7 @@ if bIsActive then
 	Events.SerialEventUnitCreated.Add(TibetOverride)
 end
 
+
 -- mpiambina
 -- Author: lek10
 -- DateCreated: 11/21/2018 5:29:36 PM
@@ -2270,6 +2271,32 @@ function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Trad_AddGlobalHappinessFromWondersOnPolicy);
 
+local FASCISM_DUMMY_BUILDING = GameInfoTypes["BUILDING_FASCISM_NATIONAL_WONDER"]
+
+function Fascism_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
+	local player = Players[playerID]
+	if (player:HasPolicy(GameInfo.Policies["POLICY_FORTIFIED_BORDERS"].ID)) then
+		if (isNationalWonder(buildingID)) then
+			print('National Wonder constructed, applying fascism happiness')
+			local city = player:GetCityByID(cityID)
+			local iNumToSet = city:GetNumBuilding(FASCISM_DUMMY_BUILDING) + 1
+			city:SetNumRealBuilding(FASCISM_DUMMY_BUILDING, iNumToSet)
+		end
+	end
+end
+GameEvents.CityConstructed.Add(Fascism_CheckBuiltBuildingIsNationalWonder);
+
+function Fascism_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
+	local player = Players[playerID]
+	if (player:IsEverAlive() and policyID == GameInfo.Policies["POLICY_FORTIFIED_BORDERS"].ID) then
+		for city in player:Cities() do
+			local numNationalWonders = countNationalWondersInCity(city)
+			city:SetNumRealBuilding(FASCISM_DUMMY_BUILDING, numNationalWonders)
+		end
+	end
+end
+GameEvents.PlayerAdoptPolicy.Add(Fascism_AddGlobalHappinessFromWondersOnPolicy);
+
 
 -- piety reformation food changes
 -- author: Ashwin
@@ -2698,3 +2725,26 @@ end
 
 GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
 
+local iPolicyFuturism = GameInfoTypes["POLICY_FUTURISM"]
+local iWriter = GameInfoTypes["UNIT_WRITER"]
+local iArtist = GameInfoTypes["UNIT_ARTIST"]
+local iMusician = GameInfoTypes["UNIT_MUSICIAN"]
+
+function FuturismGoldenAgeOnGreatWorkUnitSpawn(iPlayer, iUnit)
+	local pPlayer = Players[iPlayer]
+
+	if not pPlayer:HasPolicy(iPolicyFuturism) then
+		return
+	end
+
+	local pUnit = pPlayer:GetUnitByID(iUnit)
+	if not pUnit then
+		return
+	end
+	local unitType = pUnit:GetUnitType()
+	if unitType == iWriter or unitType == iArtist or unitType == iMusician then
+		pPlayer:ChangeGoldenAgeTurns(3)
+	end
+end
+
+Events.SerialEventUnitCreated.Add(FuturismGoldenAgeOnGreatWorkUnitSpawn)
