@@ -42182,7 +42182,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TEPE_HELP"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith. Can only be built on flat plains or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison and must be adjacent to luxuries. +1 [ICON_CULTURE] Culture when adjacent to a city, +1 [ICON_GOLD] Gold when adjacent to a river.
+				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith. Can only be built on flat plains or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison and must be adjacent to luxuries. +1 [ICON_CULTURE] Culture when adjacent to a city, +1 [ICON_GOLD] Gold when adjacent to a river. +1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from adjacent Tipis.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP"> 
