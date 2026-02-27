@@ -1769,6 +1769,7 @@ if bIsActive then
 	Events.SerialEventUnitCreated.Add(TibetOverride)
 end
 
+
 -- mpiambina
 -- Author: lek10
 -- DateCreated: 11/21/2018 5:29:36 PM
@@ -2698,3 +2699,26 @@ end
 
 GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
 
+local iPolicyFuturism = GameInfoTypes["POLICY_FUTURISM"]
+local iWriter = GameInfoTypes["UNIT_WRITER"]
+local iArtist = GameInfoTypes["UNIT_ARTIST"]
+local iMusician = GameInfoTypes["UNIT_MUSICIAN"]
+
+function FuturismGoldenAgeOnGreatWorkUnitSpawn(iPlayer, iUnit)
+	local pPlayer = Players[iPlayer]
+
+	if not pPlayer:HasPolicy(iPolicyFuturism) then
+		return
+	end
+
+	local pUnit = pPlayer:GetUnitByID(iUnit)
+	if not pUnit then
+		return
+	end
+	local unitType = pUnit:GetUnitType()
+	if unitType == iWriter or unitType == iArtist or unitType == iMusician then
+		pPlayer:ChangeGoldenAgeTurns(3)
+	end
+end
+
+Events.SerialEventUnitCreated.Add(FuturismGoldenAgeOnGreatWorkUnitSpawn)

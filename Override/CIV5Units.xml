@@ -234495,7 +234495,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>2</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -244986,7 +244986,7 @@ Fruitstrike
 	<Policy_TourismOnUnitCreation>
 		<Delete />
 
-		<Row>
+		<!-- <Row>
 			<PolicyType>POLICY_FUTURISM</PolicyType>
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
 			<Tourism>375</Tourism>
@@ -245000,7 +245000,7 @@ Fruitstrike
 			<PolicyType>POLICY_FUTURISM</PolicyType>
 			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
 			<Tourism>375</Tourism>
-		</Row>
+		</Row> -->
 
 	</Policy_TourismOnUnitCreation>
 
