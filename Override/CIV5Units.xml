@@ -234890,7 +234890,7 @@ Fruitstrike
 			<GreatMerchantRateModifier>0</GreatMerchantRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier>
-			<ExtraHappiness>12</ExtraHappiness>
+			<ExtraHappiness>0</ExtraHappiness>
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity>
 			<UnhappinessMod>0</UnhappinessMod>
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
