@@ -172047,7 +172047,21 @@ Fruitstrike
 	</Table>
 	<Improvement_AdjacentSameTypeYieldChanges>
 		<Delete />
-
+		<Row>
+			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -174711,12 +174725,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
-			<TechType>TECH_CIVIL_SERVICE</TechType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<TechType>TECH_MACHINERY</TechType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -174974,13 +174982,6 @@ Fruitstrike
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
-			<TechType>TECH_THEOLOGY</TechType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-
 	</Improvement_TechYieldChanges>
 
 	<Table name="Improvement_ValidFeatures">
@@ -234536,7 +234537,7 @@ Fruitstrike
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>-1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -234889,7 +234890,7 @@ Fruitstrike
 			<GreatMerchantRateModifier>0</GreatMerchantRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier>
-			<ExtraHappiness>12</ExtraHappiness>
+			<ExtraHappiness>0</ExtraHappiness>
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity>
 			<UnhappinessMod>0</UnhappinessMod>
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
