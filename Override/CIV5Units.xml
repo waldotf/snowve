@@ -97323,7 +97323,7 @@ Fruitstrike
 			<HurryCostModifier>-75</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_GOLEM_SACRIFICE_GENERAL</BuildingClass> 
 			<LocalPopulationChange>-1</LocalPopulationChange>
-			
+			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech> 
 			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>61</PortraitIndex>
