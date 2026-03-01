@@ -172049,11 +172049,6 @@ Fruitstrike
 		<Delete />
 		<Row>
 			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TEPE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
