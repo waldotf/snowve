@@ -13902,7 +13902,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_PEACE] Fatih, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
+				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -113680,7 +113680,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all melee attacks. All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
