@@ -103402,6 +103402,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PYONGYANG</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_SEOUL</CityName>
 		</Row>
 		<Row>
@@ -103415,10 +103419,6 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_DAEGU</CityName>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_PYONGYANG</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_KOREA</CivilizationType>
