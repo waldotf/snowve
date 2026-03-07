@@ -50573,7 +50573,7 @@ Fruitstrike
 		<Row> 
 			<BuildingType>BUILDING_SWISS_SKI_RESORT</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LAKE_WONDER</BuildingType> 
@@ -50614,6 +50614,16 @@ Fruitstrike
 			<BuildingType>BUILDING_BURIAL_TOMB</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_SKI_RESORT_MOUNTAIN</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SWISS_SKI_RESORT_MOUNTAIN</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 	</Building_YieldChanges>
 
@@ -94583,17 +94593,36 @@ Fruitstrike
 			<Help>TXT_KEY_BUILDING_SWISS_SKI_RESORT_HELP</Help> 
 			<GoldMaintenance>0</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
-			<Cost>250</Cost>
+			<Cost>180</Cost>
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
 			<Happiness>3</Happiness> 
-			<BuildingClass>BUILDINGCLASS_STADIUM</BuildingClass> 
-			<PrereqTech>TECH_ELECTRICITY</PrereqTech> 
+			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass> 
+			<PrereqTech>TECH_PRINTING_PRESS</PrereqTech> 
 			<PortraitIndex>2</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas>
-			<EnhancedYieldTech>TECH_ELECTRICITY</EnhancedYieldTech> 
-			<TechEnhancedTourism>5</TechEnhancedTourism>			
+			<IconAtlas>SWISS_ICON_ATLAS</IconAtlas>		
+		</Row>
+		<Row> 
+			<Type>BUILDING_SWISS_SKI_RESORT_MOUNTAIN</Type> 
+			<Description>TraitSwiss</Description> 
+			<Civilopedia>Trait</Civilopedia> 
+			<Strategy>Trait</Strategy> 
+			<Help>Trait</Help> 
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost>  
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_SWISS_TRAIT</BuildingClass> 
+			<ArtDefineTag>MONUMENT</ArtDefineTag> 
+			<GreatWorkCount>-1</GreatWorkCount> 
+			<DisplayPosition>0</DisplayPosition> 
+			<PortraitIndex>2</PortraitIndex> 
+			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
+			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_SWISS_TRAIT</Type> 
@@ -99207,7 +99236,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_SWISS</CivilizationType> 
-			<BuildingClassType>BUILDINGCLASS_STADIUM</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType> 
 			<BuildingType>BUILDING_SWISS_SKI_RESORT</BuildingType> 
 		</Row>
 		<Row> 
