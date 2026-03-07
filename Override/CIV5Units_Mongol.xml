@@ -9295,10 +9295,10 @@
 			<Text>Lahti</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FINNS_SHORT">
-			<Text>Finnish Mobility</Text>
+			<Text>Havumetsä Pact</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FINNS">
-			<Text>All Melee and Mounted Units have a 50% increased flanking bonus. +1 [ICON_CULTURE] Culture from unimproved forest tiles. +1 [ICON_FOOD] Food from lumbermills. </Text>
+			<Text>All Melee and Mounted Units have a 50% increased flanking bonus. +1 [ICON_CULTURE] Culture from unimproved Forest tiles. Cities receive +1 [ICON_HAPPINESS_1] Local Happiness and +1 [ICON_CULTURE] Culture for each neighbouring allied Civilization (touching borders).</Text>
 		</Replace>
 		
 		<!-- CIVILOPEDIA -->
