@@ -24,3 +24,5 @@ end
 if bIsActive then
     Events.SequenceGameInitComplete.Add(LexicoDummyPolicy)
 end
+
+

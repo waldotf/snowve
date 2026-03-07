@@ -1,6 +1,7 @@
-include("snowveutilities.lua")
+﻿include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_MAORI"]
+local iPol = GameInfoTypes["POLICY_DUMMY_MAORI"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 local unitPromotionStaticID = GameInfoTypes["PROMOTION_MAORI_DULL"]
@@ -28,20 +29,7 @@ function EAP_Maori_Turn(playerID)
     end
 end
 
-function MaoriDummyPolicy(player)
-    for playerID, loopPlayer in pairs(Players) do
-        local loopPlayer = Players[playerID]
-        if loopPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_MAORI"] then
-            if not loopPlayer:HasPolicy(GameInfoTypes["POLICY_DUMMY_MAORI"]) then
-                loopPlayer:SetNumFreePolicies(1)
-                loopPlayer:SetNumFreePolicies(0)
-                loopPlayer:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_MAORI"], true)
-            end
-        end
-    end
-end
-
 if bIsActive then
+    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(EAP_Maori_Turn)
-    Events.SequenceGameInitComplete.Add(MaoriDummyPolicy)
 end

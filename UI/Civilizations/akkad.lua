@@ -1,21 +1,9 @@
-include("snowveutilities.lua")
+﻿include("snowveutilities.lua")
 include("PlotIterators")
 
 local iCiv = GameInfoTypes["CIVILIZATION_LITE_AKKAD"]
+local iPol = GameInfoTypes["POLICY_DUMMY_AKKAD"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-function AkkadDummyPolicy(player)
-    for playerID, loopPlayer in pairs(Players) do
-        local loopPlayer = Players[playerID]
-        if loopPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_LITE_AKKAD"] then
-            if not loopPlayer:HasPolicy(GameInfoTypes["POLICY_DUMMY_AKKAD"]) then
-                loopPlayer:SetNumFreePolicies(1)
-                loopPlayer:SetNumFreePolicies(0)
-                loopPlayer:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_AKKAD"], true)
-            end
-        end
-    end
-end
 
 local Laputtu = GameInfoTypes.UNIT_LITE_AKKAD_LAPUTTU
 local Pyramids = GameInfoTypes.BUILDINGCLASS_PYRAMID
@@ -117,7 +105,7 @@ function liteGreatGeneralPointsfromImproving(playerID, plotX, plotY, improvement
 end
 
 if bIsActive then
-    Events.SequenceGameInitComplete.Add(AkkadDummyPolicy)
+    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(AkkadOverseer)
     GameEvents.PlayerDoTurn.Add(liteGreatGeneralBonusReset)
     GameEvents.UnitSetXY.Add(liteGreatGeneralBonusAgainstCities)

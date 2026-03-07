@@ -25,3 +25,5 @@ if bIsActive then
 	Events.SequenceGameInitComplete.Add(VietDummyPolicy)
 end
 
+
+

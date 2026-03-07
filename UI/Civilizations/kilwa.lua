@@ -1,6 +1,7 @@
-include("snowveutilities.lua")
+﻿include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_KILWA"]
+local iPol = GameInfoTypes["POLICY_DUMMY_KILWA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function GetTradeRoutesNumber(player, city)
@@ -25,20 +26,7 @@ function KilwaTrait(playerID)
     end
 end
 
-function KilwaDummyPolicy(player)
-    for playerID, loopPlayer in pairs(Players) do
-        local loopPlayer = Players[playerID]
-        if loopPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_KILWA"] then
-            if not loopPlayer:HasPolicy(GameInfoTypes["POLICY_DUMMY_KILWA"]) then
-                loopPlayer:SetNumFreePolicies(1)
-                loopPlayer:SetNumFreePolicies(0)
-                loopPlayer:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_KILWA"], true)
-            end
-        end
-    end
-end
-
 if bIsActive then
+    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(KilwaTrait)
-    Events.SequenceGameInitComplete.Add(KilwaDummyPolicy)
 end

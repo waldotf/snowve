@@ -19,3 +19,5 @@ end
 if bIsActive then
     Events.SequenceGameInitComplete.Add(JurchenDummyPolicy)
 end
+
+

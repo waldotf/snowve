@@ -1,7 +1,7 @@
-include("snowveutilities.lua")
+﻿include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_KOREA"]
-local koreaIsActive = JFD_IsCivilisationActive(iCiv)
+local iPol = GameInfoTypes["POLICY_DUMMY_KOREA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 
 function KoreaUA(iTeam, iTech, bAdopted)
@@ -36,23 +36,7 @@ function KoreaUA(iTeam, iTech, bAdopted)
     end
 end
 
-function KoreaDummyPolicy(player)
-    for playerID, loopPlayer in pairs(Players) do
-        local loopPlayer = Players[playerID]
-        if loopPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_KOREA"] then
-            if not loopPlayer:HasPolicy(GameInfoTypes["POLICY_DUMMY_KOREA"]) then
-                loopPlayer:SetNumFreePolicies(1)
-                loopPlayer:SetNumFreePolicies(0)
-                loopPlayer:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_KOREA"], true)
-            end
-        end
-    end
-end
-
-if koreaIsActive then
-    GameEvents.TeamSetHasTech.Add(KoreaUA)
-end
-
 if bIsActive then
-    Events.SequenceGameInitComplete.Add(KoreaDummyPolicy)
+    GiveDummyPolicy(iCiv, iPol)
+    GameEvents.TeamSetHasTech.Add(KoreaUA)
 end

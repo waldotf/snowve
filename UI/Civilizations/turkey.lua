@@ -1,13 +1,14 @@
-include("snowveutilities.lua")
+﻿include("snowveutilities.lua")
 include("PlotIterators")
 
-local civID = GameInfoTypes["CIVILIZATION_UC_TURKEY"]
-local bIsActive = JFD_IsCivilisationActive(civID)
+local iCiv = GameInfoTypes["CIVILIZATION_UC_TURKEY"]
+local iPol = GameInfoTypes["POLICY_DUMMY_TURKEY"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
 local promoID = GameInfoTypes["PROMOTION_UNIT_TURKISH_GWI"]
 
 function TurksGeneralreset(playerID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == civID then
+    if player:GetCivilizationType() == iCiv then
         local greatGenerals = {}
         for unit in player:Units() do
             if unit:IsHasPromotion(promoID) then
@@ -33,7 +34,7 @@ end
 
 function TurksGeneralbonus(playerID, unitID, unitX, unitY)
     local player = Players[playerID]
-    if player:GetCivilizationType() == civID and (player:GetUnitClassCount(GameInfoTypes["UNITCLASS_GREAT_GENERAL"]) > 0) then
+    if player:GetCivilizationType() == iCiv and (player:GetUnitClassCount(GameInfoTypes["UNITCLASS_GREAT_GENERAL"]) > 0) then
         local unit = player:GetUnitByID(unitID)
         local plot = unit:GetPlot()
         if unit:IsHasPromotion(GameInfoTypes["PROMOTION_GREAT_GENERAL"]) then
@@ -59,21 +60,8 @@ function TurksGeneralbonus(playerID, unitID, unitX, unitY)
     end
 end
 
-function TurkeyDummyPolicy(player)
-    for playerID, loopPlayer in pairs(Players) do
-        local loopPlayer = Players[playerID]
-        if loopPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_TURKEY"] then
-            if not loopPlayer:HasPolicy(GameInfoTypes["POLICY_DUMMY_TURKEY"]) then
-                loopPlayer:SetNumFreePolicies(1)
-                loopPlayer:SetNumFreePolicies(0)
-                loopPlayer:SetHasPolicy(GameInfoTypes["POLICY_DUMMY_TURKEY"], true)
-            end
-        end
-    end
-end
-
 if bIsActive then
+    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(TurksGeneralreset)
     GameEvents.UnitSetXY.Add(TurksGeneralbonus)
-    Events.SequenceGameInitComplete.Add(TurkeyDummyPolicy)
 end
