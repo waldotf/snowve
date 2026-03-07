@@ -58,3 +58,8 @@ if bIsActive then
   GameEvents.PlayerCityFounded.Add(onCitySettled)
   GameEvents.TeamSetHasTech(onTechResearched)
 end
+
+local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_ZULU_WORKER.ID
+local iCivId = GameInfo.Civilizations["CIVILIZATION_ZULU"].ID
+replaceUnitType(oldUnitID, newUnitID, zuluCivID, iCivId)

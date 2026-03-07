@@ -46,3 +46,8 @@ if bIsActive then
     end
   end)
 end
+
+local oldUnitID = GameInfo.Units.UNIT_INQUISITOR.ID
+local newUnitID = GameInfo.Units.UNIT_MPIAMBINA.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_MALAGASY"].ID
+replaceUnitType(oldUnitID, newUnitID, iCiv, iCivType)
