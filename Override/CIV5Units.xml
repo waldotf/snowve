@@ -44879,11 +44879,12 @@ Fruitstrike
 			<UnitType>UNIT_CARAVAN</UnitType>
 			<NumUnits>1</NumUnits>
 		</Row>
+		<!--
 		<Row> 
 			<BuildingType>BUILDING_SWISS_REISLAUFER</BuildingType> 
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType> 
 			<NumUnits>1</NumUnits> 
-		</Row>
+		</Row> -->
 		<Row>
 			<BuildingType>BUILDING_KRIVIS_POLICY</BuildingType>
 			<UnitType>UNIT_KRIVIS</UnitType>
