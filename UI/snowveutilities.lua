@@ -134,6 +134,7 @@ local function GrantPolicyToPlayer(player, policyID)
   end
 
   if not player:HasPolicy(policyID) then
+    print("Granting policy " .. policyID .. " to player " .. player:GetID())
     player:SetNumFreePolicies(1)
     player:SetNumFreePolicies(0)
     player:SetHasPolicy(policyID, true)

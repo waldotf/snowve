@@ -1,4 +1,4 @@
-﻿include("snowveutilities.lua")
+include("snowveutilities.lua")
 include("PlotIterators")
 
 local iCiv = GameInfoTypes["CIVILIZATION_UC_TURKEY"]
