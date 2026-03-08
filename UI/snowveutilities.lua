@@ -105,6 +105,106 @@ function countNationalWondersInCity(city)
 	return numNationalWonders
 end
 
+local function ResolvePolicyID(policyTypeOrID)
+  local policyID = policyTypeOrID
+  if type(policyTypeOrID) == "string" then
+    policyID = GameInfoTypes[policyTypeOrID]
+  end
+  return policyID
+end
+
+local function ResolveCivForDummyPolicy(policyID)
+  local policyInfo = GameInfo.Policies[policyID]
+  if not policyInfo then
+    return nil
+  end
+
+  local policyType = policyInfo.Type
+  local suffix = string.match(policyType, "^POLICY_DUMMY_(.+)$")
+  if suffix then
+    return GameInfoTypes["CIVILIZATION_" .. suffix]
+  end
+
+  return nil
+end
+
+local function GrantPolicyToPlayer(player, policyID)
+  if not player or not policyID then
+    return false
+  end
+
+  if not player:HasPolicy(policyID) then
+    player:SetNumFreePolicies(1)
+    player:SetNumFreePolicies(0)
+    player:SetHasPolicy(policyID, true)
+    return true
+  end
+
+  return false
+end
+
+-- Usage:
+-- GiveDummyPolicy(player, policyID or "POLICY_TYPE")
+-- GiveDummyPolicy(civilizationID, policyID or "POLICY_TYPE") -- auto-hooks SequenceGameInitComplete
+-- GiveDummyPolicy(policyID or "POLICY_TYPE") -- resolves civ and grants to matching players
+function GiveDummyPolicy(playerOrPolicy, policyTypeOrID)
+  if policyTypeOrID ~= nil then
+    local policyID = ResolvePolicyID(policyTypeOrID)
+
+    if type(playerOrPolicy) == "number" then
+      local civID = playerOrPolicy
+      if not civID or not policyID then
+        return false
+      end
+      if not JFD_IsCivilisationActive(civID) then
+        return false
+      end
+
+      local function ApplyDummyPolicyForCiv()
+        local didGrant = false
+        for playerID, player in pairs(Players) do
+          local loopPlayer = Players[playerID]
+          if loopPlayer and loopPlayer:IsEverAlive() and loopPlayer:GetCivilizationType() == civID then
+            if GrantPolicyToPlayer(loopPlayer, policyID) then
+              didGrant = true
+            end
+          end
+        end
+        return didGrant
+      end
+
+      Events.SequenceGameInitComplete.Add(ApplyDummyPolicyForCiv)
+      -- Also try immediately in case this is called after init.
+      ApplyDummyPolicyForCiv()
+      return true
+    end
+
+    return GrantPolicyToPlayer(playerOrPolicy, policyID)
+  end
+
+  local policyID = ResolvePolicyID(playerOrPolicy)
+  if not policyID then
+    return false
+  end
+
+  local civID = ResolveCivForDummyPolicy(policyID)
+  if not civID then
+    return false
+  end
+
+  local didGrant = false
+  for playerID, player in pairs(Players) do
+    local loopPlayer = Players[playerID]
+    if loopPlayer and loopPlayer:IsEverAlive() and loopPlayer:GetCivilizationType() == civID then
+      if GrantPolicyToPlayer(loopPlayer, policyID) then
+        didGrant = true
+      end
+    end
+  end
+
+  return didGrant
+end
+
 function replaceUnitType(originalUnitId, newUnitId, civType, civId)
   local bIsActive = JFD_IsCivilisationActive(civType)
 
