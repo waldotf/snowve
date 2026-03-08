@@ -1,4 +1,4 @@
-﻿include("snowveutilities.lua")
+include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_PRUSSIA"]
 local iPol = GameInfoTypes["POLICY_DUMMY_PRUSSIA"]
