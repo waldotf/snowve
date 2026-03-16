@@ -24,7 +24,7 @@ Pantheon beliefs are the first religious choices available to civilizations and 
 - **Effect**: +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Fish, Whale, Crab, Pearls, and Coral resources
 
 #### **Tears of the Gods** (BELIEF_TEARS_OF_NOOBS)
-- **Effect**: +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Gems, Lapis, Amber, Jade, Dye, Silk, and Perfume
+- **Effect**: +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Gems, Lapis Lazuli, Amber, Jade, Dye, Silk, and Perfume
 
 #### **God of Festivals**
 - **Effect**: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Silk, Dyes, Perfume, Incense, Sugar, Wine, Spices, and Tobacco
@@ -39,10 +39,10 @@ Pantheon beliefs are the first religious choices available to civilizations and 
 - **Effect**: +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Deer, Bison, Sheep, Cow, Ivory, Truffles, and Furs
 
 #### **Formal Liturgy**
-- **Effect**: +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Obsidian, <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, Silver, Copper, Fur, Truffles, and Ivory
+- **Effect**: +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Obsidian, <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, Silver, Copper, Furs, Truffles, and Ivory
 
 #### **Ritual Sacrifice** (BELIEF_RITUAL_SACRIFICE)
-- **Effect**: +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Ivory, Truffles, Fur, Amber, Jade, and Lapis
+- **Effect**: +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Ivory, Truffles, Furs, Amber, Jade, and Lapis Lazuli
 
 #### **Earth Mother**
 - **Effect**: +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from improved Mining Resources
@@ -62,7 +62,7 @@ Pantheon beliefs are the first religious choices available to civilizations and 
 ### Improvement-Based Pantheons
 
 #### **Goddess of the Hunt**
-- **Effect**: +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from Camp improvements, +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Granaries
+- **Effect**: +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Camp improvements, +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Granaries
 
 #### **Open Sky**
 - **Effect**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Pastures
@@ -125,7 +125,10 @@ Pantheon beliefs are the first religious choices available to civilizations and 
 - **Effect**: +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from Wheat and Maize
 
 #### **God of War** (BELIEF_WAR)
-- **Effect**: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Barracks, gain <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith when winning battles within 4 tiles of your city
+- **Effect**: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Barracks
+
+#### **God of War — Battle Blessing** (BELIEF_GOD_WAR)
+- **Effect**: Gain <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith when winning battles within 4 tiles of your city
 
 #### **Sages and Analects** (BELIEF_ANALECT)
 - **Effect**: +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Libraries
@@ -183,21 +186,21 @@ These beliefs allow the construction of special <img alt="Faith" src="https://ra
 - **Note**: Cannot be picked with Choral Music or Religious Center
 
 #### **Choral Music** (BELIEF_CHORAL_MUSIQ)
-- **Effect**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Shrines, +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +3 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, and +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness from Temples
+- **Effect**: +4 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +4 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, and +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness from Temples
 - **Note**: Cannot be picked with Feed the World or Religious Center
 
 #### **Religious Center**
-- **Effect**: +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Temples
+- **Effect**: +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness, and +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Temples
 - **Note**: Cannot be picked with Feed the World or Choral Music
 
 #### **Liturgical Drama**
-- **Effect**: +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Amphitheaters and Opera Houses
+- **Effect**: +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Amphitheaters and Opera Houses; +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness from Opera Houses
 
 #### **Divine Inspiration**
 - **Effect**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from World and National Wonders
 
 #### **Sacred Waters**
-- **Effect**: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Watermills and Lighthouses
+- **Effect**: +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness, +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Watermills and Lighthouses
 
 ### Specialist-Based Beliefs
 
@@ -254,7 +257,7 @@ Founder beliefs provide benefits to the player who founded the religion, regardl
 ### <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith & <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold Generation
 
 #### **Ceremonial Burial**
-- **Effect**: +0.5 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness per city following this religion
+- **Effect**: +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness for every 2 cities following this religion
 
 #### **Church Property**
 - **Effect**: +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from each city following this religion, +6 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from the Palace
@@ -278,7 +281,7 @@ Founder beliefs provide benefits to the player who founded the religion, regardl
 - **Effect**: +3 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith for every Trade Route sent to Foreign Cities, +1 Trade Route
 
 #### **Underground Sect**
-- **Effect**: +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science for every 2 followers of this religion in other civilizations
+- **Effect**: +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith in every city; +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith for every city that follows this religion in other civilizations
 
 ---
 
@@ -332,7 +335,7 @@ Reformation beliefs are unlocked later in the game through the Reformation socia
 - **Effect**: +3 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Libraries and Universities
 
 #### **Apostolic Palace**
-- **Effect**: +6 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +6 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +6 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Grand Temple; +6 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +6 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science, +6 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Ironworks
+- **Effect**: Grand Temple provides +6 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +6 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +6 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +3 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness; Ironworks provides +6 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +6 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science, +6 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold
 
 #### **Houses of Worship**
 - **Effect**: Use 100 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith to buy Houses of Worship: +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +3 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production), and Vocal Chamber (+1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness)
@@ -344,7 +347,7 @@ Reformation beliefs are unlocked later in the game through the Reformation socia
 - **Effect**: +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +3 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, and +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in cities with two or more <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> faith purchased buildings
 
 #### **Kabbalah**
-- **Effect**: +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> culture from cities, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture per 4 population (requires 3+ population)
+- **Effect**: +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold in cities with 3+ population; +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture per 4 population
 
 #### **Covenant**
 - **Effect**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Luxury Resources; +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Cities
@@ -355,4 +358,4 @@ Reformation beliefs are unlocked later in the game through the Reformation socia
 #### **Ecumenical Patriarchate**
 - **Effect**: Grand Temple provides +6 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +6 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science, +6 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +3 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness; Ironworks provides +6 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +6 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +6 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture
 
-*Last Updated: Based on current GIT_SNOWVE mod files*
+*Last Updated: Corrected against CIV5Units_Mongol.xml and CIV5Units.xml — March 2026*
