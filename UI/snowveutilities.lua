@@ -241,6 +241,7 @@ function replaceUnitType(originalUnitId, newUnitId, civType, civId)
   end
 
   if bIsActive then
+    print("Unit replacement active for civ " .. civId)
     Events.SerialEventUnitCreated.Add(replaceOldUnit)
     Events.SerialEventUnitCreated.Add(replaceNewUnit)
   end
