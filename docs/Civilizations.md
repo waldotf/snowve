@@ -121,7 +121,7 @@ This document provides comprehensive information about the civilizations availab
 **Leader**: Sargon of Akkad
 
 ### Unique Ability: The Great Unification
-Chops yield both Production and Food. Conquered cities receive the Akkad's Unification building (+3 Culture, +1 Production, +2 Happiness).
+Chops yield both Production and Food.
 
 ### Unique Building
 
@@ -283,8 +283,8 @@ Unique Australian Worker replacement with +1 Movement.
 ## Austria
 **Leader**: Maria Theresa
 
-### Unique Ability: Diplomatic Marriage
-Can spend Gold to annex or puppet a City-State that has been your ally for 5 turns.
+### Unique Ability: Noble Patronage
++20% Great Person points in all Cities.
 
 ### Unique Building
 
@@ -343,8 +343,8 @@ Replaces the Warrior. Stronger in forest and jungle terrain.
 ## Babylon
 **Leader**: Nebuchadnezzar II
 
-### Unique Ability: Ingenuity
-Receive a free Great Scientist on the discovery of Philosophy. Great Scientist slots provide +1 Production when worked.
+### Unique Ability: Cradle of Civilization
+Receive a free Great Scientist when you discover Writing. All units pay just 1 movement point to enter any tile adjacent to a river.
 
 ### Unique Buildings
 
@@ -366,8 +366,8 @@ Replaces the Archer. Stronger ranged unit.
 ## Belgium
 **Leader**: Leopold II
 
-### Unique Ability: Belgian Linguistic Compromise
-+1 Production from Plantations. +1 Gold from Strategic Resources.
+### Unique Ability: New World Order
+Adopting new Social Policies costs 10% less Culture.
 
 ### Unique Building
 
@@ -507,8 +507,8 @@ Available earlier and receives +1 Range. Costs the same and has the same combat 
 ## Byzantium
 **Leader**: Theodora
 
-### Unique Ability: Patriarchate of Constantinople
-Gain +2 Faith and +2 Culture per turn for every great person expended (besides generals).
+### Unique Ability: Theodosian Legacy
++10% Combat Strength bonus if within 2 tiles of a Fort. Great Generals spawn 50% faster and provide an additional 10% combat bonus.
 
 ### Unique Building
 
@@ -566,7 +566,7 @@ Cheaper Rifleman replacement with +1 Movement that can also construct improvemen
 **Leader**: Dido
 
 ### Unique Ability: Phoenician Heritage
-All coastal Cities get a free Harbor. Civilian units may cross mountains.
+The number of available Trade Routes is increased by 25% and Sea Trade Routes have a 50% Extended Range. Start with a Square Sail Ship.
 
 ### Unique Buildings
 
@@ -631,8 +631,8 @@ Unique Unit for Chile. Similar to the Helicopter Gunship it replaces, but receiv
 ## China
 **Leader**: Wu Zetian
 
-### Unique Ability: Art of War
-The Great General combat bonus is increased by 15%, and their spawn rate is increased by 50%.
+### Unique Ability: Scholars of the Jade Hall
++1 Science from the Palace, and +15% Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the Capital.
 
 ### Unique Buildings
 
@@ -675,7 +675,7 @@ Unique unit for Cuba. Different from the standard Great War Infantry it replaces
 **Leader**: Christian IX
 
 ### Unique Ability: Viking Fury
-Embarked units have +1 Movement and pay just 1 movement point to move from sea to land. Melee units pay no movement point cost to pillage. +1 Production from Fish. +1 Production from Fish.
+Embarked units have +1 Movement and pay just 1 movement point to move from sea to land. Melee units pay no movement point cost to pillage. +1 Production from Fish.
 
 ### Unique Buildings
 
@@ -697,8 +697,8 @@ Strong, front-line land Unit of the Medieval Era that specializes in attacks fro
 ## Egypt
 **Leader**: Ramesses II
 
-### Unique Ability: Monument Builders
-+15% Production towards Wonder construction.
+### Unique Ability: Cult of Osiris
++1 Culture from all buildings that provide Culture.
 
 ### Unique Building
 
@@ -718,7 +718,7 @@ Fast ranged units, deadly on open terrain. Slightly more powerful than the Arche
 **Leader**: Elizabeth I
 
 ### Unique Ability: Sun Never Sets
-+1 Movement for all civilian units.
++2 Movement for all naval units. Receives 1 extra Spy.
 
 ### Unique Building
 
@@ -744,7 +744,7 @@ The Huscarl is the Unique Unit for Anglo-Saxon England, replacing the Longswords
 **Leader**: Haile Selassie
 
 ### Unique Ability: Spirit of Adwa
-+20% Production towards Steles, Shrines, and Temples.
+Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia.
 
 ### Unique Building
 
@@ -764,7 +764,7 @@ Replaces the Rifleman. Strong defensive unit of the Modern Era.
 **Leader**: Carl Gustaf Emil Mannerheim
 
 ### Unique Ability: Finnish Mobility
-All Melee and Mounted units have a 50% increased flanking bonus. +1 Culture from unimproved Forest tiles. +1 Food from Lumber Mills.
+All Melee and Mounted units have a 50% increased flanking bonus. +1 Culture from unimproved Forest tiles. Cities receive +1 Local Happiness and +1 Culture for each neighbouring allied Civilization (touching borders).
 
 ### Unique Buildings
 
@@ -803,8 +803,8 @@ Replaces the Musketman. Combat bonus against mounted units.
 ## Franks
 **Leader**: Charlemagne
 
-### Unique Ability: Holy Roman Empire
-+1 Faith from Farms. All units move faster through Roads and Railroads.
+### Unique Ability: Frankish Conquest
+Units ignore terrain costs when moving into any tile with Hills and move faster along rivers.
 
 ### Unique Building
 
@@ -884,7 +884,7 @@ Weaker than the Tank it replaces, but receives a 25% combat bonus vs. Armor unit
 **Leader**: Alaric
 
 ### Unique Ability: Drauhtinon
-Melee and gunpowder units have +1 Movement and heal 25 HP upon killing a unit.
++1 Culture from Horse tiles. Upon discovering Chivalry, a Horse tile is revealed in each city, and all Horse tiles yield +1 Food. All mounted and armor units receive +1 Movement.
 
 ### Unique Improvement
 
@@ -1004,7 +1004,7 @@ Replaces the Archer. Available earlier and effective in mountains.
 **Leader**: Mahatma Gandhi
 
 ### Unique Ability: Population Growth
--1 Food and +2 Production from Cattle tiles. These tiles receive an additional +2 Faith and +1 Culture at Theology. Spawn a Cattle tile in each city at Chivalry.
+20% less Unhappiness from Population.
 
 ### Unique Building
 
@@ -1083,8 +1083,8 @@ Replaces the Warrior. Stronger in forests.
 ## Israel
 **Leader**: David Ben-Gurion
 
-### Unique Ability: Promised Land
-+1 Culture from Pastures.
+### Unique Ability: Holy Land
++1 Faith from Luxury Resources upon the discovery of Philosophy.
 
 ### Unique Buildings
 
@@ -1138,8 +1138,8 @@ Replaces the Mech unit. Advanced war machine.
 ## Jerusalem
 **Leader**: Solomon
 
-### Unique Ability: The Holy Land
-+1 Faith from Luxury Resources upon the discovery of Philosophy.
+### Unique Ability: The Good Fight
+All Civilian and Naval units have +2 Movement in your own Territory. Your first 2 Expands receive +1 Population.
 
 ### Unique Buildings
 
@@ -1194,7 +1194,7 @@ Replaces the Trebuchet. Available at Machinery. It is considered a ranged mounte
 **Leader**: Ali ibn al-Hassan
 
 ### Unique Ability: Swahili Trade Empire
-Embarked units have +1 Movement. Naval Units receive +1 Experience per turn. City-States provide +1 more Luxury Resource to Kilwa.
+Trade Route Gold bonus from Caravansaries and Harbors is doubled.
 
 ### Unique Building
 
@@ -1214,7 +1214,7 @@ Fast Medieval exploration Unit. Weaker, but available earlier, cheaper to produc
 **Leader**: Nzinga Mbemba
 
 ### Unique Ability: Heart of Africa
-Borders expand with Culture 33% faster.
+Completing a building provides a one-time +5 Food in that City.
 
 ### Unique Buildings
 
@@ -1233,8 +1233,8 @@ Unique Kongo unit which replaces the Swordsman. Has a higher Combat Strength and
 ## Korea
 **Leader**: Sejong
 
-### Unique Ability: Scholars of the Jade Hall
-National Wonder techs give a copy of the prerequisite building in the Capital.
+### Unique Ability: Righteous Army
+Never eliminated from the game, even when they lose their last city. Periodically receive free units to retake their captured cities. These include Turtle Ships and Archers with the ability to withdraw before facing a melee attack.
 
 ### Unique Building
 
@@ -1334,7 +1334,7 @@ Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fi
 **Leader**: Ashoka
 
 ### Unique Ability: Inscriptions of the Dharma
-Haha! You wanted more?! 
+Tile improvement construction rate doubled.
 
 ### Unique Building
 
@@ -1394,7 +1394,7 @@ Unlike the Settler it replaces, the Ranchero does not stop growth while being bu
 **Leader**: Genghis Khan
 
 ### Unique Ability: Mongol Terror
-+1 Culture from Horse tiles. Upon discovering Chivalry, a Horse tile is revealed in each city, and all Horse tiles yield +1 Food. All mounted and armor units receive +1 Movement.
+Upon destroying a Barbarian encampment, the former camp guard joins your side.
 
 ### Unique Building
 
@@ -1477,7 +1477,7 @@ Unique unit for the Mysoreans. Unlike the Artillery that it replaces, this unit 
 **Leader**: Obodas I
 
 ### Unique Ability: Spring of Moses
-Receive a free Rock-Cut Tomb in your capital.
+All units have a +10% Combat bonus against wounded units. Cities generate 25% more Culture during Golden Ages.
 
 ### Unique Buildings
 
@@ -1511,8 +1511,8 @@ Replaces the Privateer. Dutch naval raider specializing in commerce disruption.
 ## New Zealand
 **Leader**: Te Rauparaha
 
-### Unique Ability: Maori Warrior Spirit
-Units receive +15% Combat Strength for 5 turns after defeating an enemy unit.
+### Unique Ability: By Reason or By Force
+Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Artist at the Astronomy technology. Melee and Gunpowder units reduce nearby enemy Naval units' Combat Strength, and Naval Melee units reduce nearby enemy Land units' Combat Strength.
 
 ### Unique Buildings
 
@@ -1535,7 +1535,7 @@ Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fi
 **Leader**: William the Conqueror
 
 ### Unique Ability: Castle Builders
-All cities have +5 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Strength.
+Swordsmen can construct the Motte and Bailey unique improvement in the same time it takes a Worker to build a Fort.
 
 ### Unique Units
 
@@ -1554,8 +1554,8 @@ Motte and Baileys are buildiable on any terrain, but they're not allowed to be n
 ## Norway
 **Leader**: Harald Hardrada
 
-### Unique Ability: Nordic Bounty
-+1 Production and Food from Snow. +1 Production from Tundra upon the discovery of Philosophy. Civilian, Recon, Range, Melee, Gunpowder, and Paratrooper units receive double movement in Tundra and Snow.
+### Unique Ability: Norse Sea Kings
+Embarked units have +1 Movement and pay just 1 movement point to move from sea to land.
 
 ### Unique Building
 
@@ -1594,8 +1594,8 @@ Unique unit which replaces the Scout. It's a Ranged unit with 3 range.
 ## Oman
 **Leader**: (Leader information not available)
 
-### Unique Ability: Chain of the Earth
-All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport. Cities get +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for each other city building the same building; they get -5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> for each other city building the same military unit.
+### Unique Ability: Omani Merchants
++5% Food for every International Trade Route departing the city. +4 Gold from Internal Trade Routes.
 
 ### Unique Buildings
 
@@ -1610,7 +1610,7 @@ Unique Building for Oman. Unlike the Harbor that it replaces, this building give
 **Leader**: Suleiman
 
 ### Unique Ability: Millets
-Completing a building provides one time +5 Food in that City.
+-1 Food and +2 Production from Cattle tiles. These tiles receive an additional +2 Faith and +1 Culture at Theology. A Cattle tile is spawned in each city at Chivalry.
 
 ### Unique Buildings
 
@@ -1670,7 +1670,7 @@ Available earlier than the Marine, with +1 Movement and +3 additional Movement w
 **Leader**: (Leader information not available)
 
 ### Unique Ability: Phoenician Heritage
-All coastal Cities get a free Harbor. Civilian units may cross mountains.
+The number of available Trade Routes is increased by 25% and Sea Trade Routes have a 50% Extended Range. Start with a Square Sail Ship.
 
 ### Unique Building
 
@@ -1769,8 +1769,8 @@ Unique Building replacing the Factory. This building is cheaper; building three 
 ## Romania
 **Leader**: Vlad III
 
-### Unique Ability: Population Growth
--1 Food and +2 Production from Cattle tiles. These tiles receive an additional +2 Faith and +1 Culture at Theology. Spawn a Cattle tile in each city at Chivalry.
+### Unique Ability: Vlad's Legacy
+All units have a +10% Combat bonus against wounded units. Cities generate 25% more Culture during Golden Ages.
 
 ### Unique Building
 
@@ -1870,7 +1870,7 @@ Replaces the Cavalry. Native American mounted warriors renowned for horse archer
 **Leader**: Ramkhamhaeng
 
 ### Unique Ability: Father Governs Children
-+1 Food from rivers in the Capital.
+City-State Influence degrades at two-thirds the usual rate and recovers 50% faster than normal.
 
 ### Unique Building
 
@@ -1905,7 +1905,7 @@ Replaces the Composite Bowman and uses its base stats. Can build the Tepe improv
 **Leader**: Askia Muhammad
 
 ### Unique Ability: River Warlord
-Receive triple Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers.
+The Great General combat bonus is increased by 15%, and their spawn rate is increased by 50%.
 
 ### Unique Building
 
@@ -1925,7 +1925,7 @@ This is a Songhai unique unit, replacing the Knight. This unit has the same stat
 **Leader**: Isabella
 
 ### Unique Ability: Seven Cities of Gold
-+2 Culture, +2 Food and +100% Happiness from Natural Wonders.
+Gain 100 Gold whenever you discover a Natural Wonder. Culture, Happiness, and tile yields from Natural Wonders are doubled.
 
 ### Unique Building
 
@@ -1945,7 +1945,7 @@ Replaces the Musketman. Spanish pike and shot formation unit.
 **Leader**: Gilgamesh
 
 ### Unique Ability: Cradle of Civilization
-Receive free Great Scientist when you discover Writing. All units pay just 1 movement point to enter any tile adjacent to a river.
+When a city is conquered, gain a free Great Work if you have any available slots. This can only happen once per enemy city.
 
 ### Unique Buildings
 
@@ -1965,7 +1965,7 @@ Replaces the Spearman. +50% combat bonus vs Mounted Units, +50% bonus to flankin
 **Leader**: Gustavus Adolphus
 
 ### Unique Ability: Nobel Prize
-+20% Great Person points in all Cities.
+Golden Ages last 50% longer.
 
 ### Unique Building
 
@@ -2254,4 +2254,4 @@ This documentation is now comprehensive and covers all playable civilizations in
 
 **Data Source**: Extracted from CIV5Units.xml and CIV5Units_Mongol.xml files (109 civilization definitions processed).
 
-**Last Updated**: February 18, 2026
+**Last Updated**: March 2026 — Corrected against CIV5Units_Mongol.xml and CIV5Units.xml
