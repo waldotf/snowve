@@ -353,6 +353,31 @@ end
 
 GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
 
+local biologyTechID = GameInfoTypes["TECH_BIOLOGY"]
+local snowTerrainID = TerrainTypes.TERRAIN_SNOW
+
+function BiologySnowAttrition(playerID)
+	local player = Players[playerID]
+
+	if not Game.IsOption("GAMEOPTION_SNOW_PENALTY") then
+		return
+	end
+
+	local team = Teams[player:GetTeam()]
+	if team:IsHasTech(biologyTechID) then
+		return
+	end
+
+	for unit in player:Units() do
+		local unitPlot = unit:GetPlot()
+		if unitPlot and unitPlot:GetTerrainType() == snowTerrainID then
+			unit:ChangeDamage(50)
+		end
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(BiologySnowAttrition)
+
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	local player = Players[playerId]
 	if player:HasPolicy(GameInfo.Policies["POLICY_FOUR_YEAR_PLAN"].ID) then
