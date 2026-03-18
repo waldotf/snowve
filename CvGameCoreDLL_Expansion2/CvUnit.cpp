@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -5940,6 +5940,10 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	if (pPlot->getFeatureType() == FEATURE_OASIS)
 	{
 		iTerrainHeal += GC.getOASIS_HEAL_RATE();
+	}
+	if (pPlot->getTerrainType() == TERRAIN_SNOW)
+	{
+		iTerrainHeal += GC.getSNOW_HEAL_RATE();
 	}
 
 	// Base healing rate mod

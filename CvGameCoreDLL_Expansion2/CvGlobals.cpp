@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -1616,6 +1616,7 @@ CvGlobals::CvGlobals() :
 	m_iINSTA_HEAL_RATE(50),
 	m_iCITY_HEAL_RATE(15),
 	m_iOASIS_HEAL_RATE(10),
+	m_iSNOW_HEAL_RATE(5),
 	m_iATTACK_SAME_STRENGTH_MIN_DAMAGE(400),
 	m_iRANGE_ATTACK_RANGED_DEFENDER_MOD(125),
 	m_iATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE(400),
@@ -6430,6 +6431,7 @@ void CvGlobals::cacheGlobals()
 	m_iINSTA_HEAL_RATE = getDefineINT("INSTA_HEAL_RATE");
 	m_iCITY_HEAL_RATE = getDefineINT("CITY_HEAL_RATE");
 	m_iOASIS_HEAL_RATE = getDefineINT("OASIS_HEAL_RATE");
+	m_iSNOW_HEAL_RATE = getDefineINT("SNOW_HEAL_RATE");
 	m_iATTACK_SAME_STRENGTH_MIN_DAMAGE = getDefineINT("ATTACK_SAME_STRENGTH_MIN_DAMAGE");
 	m_iRANGE_ATTACK_RANGED_DEFENDER_MOD = getDefineINT("RANGE_ATTACK_RANGED_DEFENDER_MOD");
 	m_iATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE = getDefineINT("ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE");

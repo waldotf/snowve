@@ -139371,6 +139371,10 @@ Fruitstrike
 			<Value>10</Value>
 		</Row>
 		<Row>
+			<Name>SNOW_HEAL_RATE</Name>
+			<Value>5</Value>
+		</Row>
+		<Row>
 			<Name>ATTACK_SAME_STRENGTH_MIN_DAMAGE</Name>
 			<Value>2400</Value>
 		</Row>
