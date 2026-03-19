@@ -143691,7 +143691,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH">
 			<Text>
-				+20% [ICON_PRODUCTION] towards Steles, Shrines, and Temples.
+				Whenever a National Wonder is completed, gain +1 [ICON_FOOD] Food in all Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SCHOLARS_JADE_HALL">
