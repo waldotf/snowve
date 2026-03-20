@@ -94852,7 +94852,7 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas>
-			<GoldMaintenance>2</GoldMaintenance>
+			<GoldMaintenance>1</GoldMaintenance>
 		</Row>
 		<!-- Huey from LEKMOD, thanks EAP!-->
 		<Row> 
