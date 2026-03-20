@@ -93,6 +93,7 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
     <File md5="38D02F944A4B021C55AF3597F5E49723" import="0">gameplay/CIV5GameOptions_Randomized_Turn_Activation.xml</File>
     <File md5="E76E1F3CCCDDB38FCBA1D179BE698FF6" import="0">gameplay/CIV5GameOptions_Ranged_Counterattacks.xml</File>
     <File md5="86D9304804B2D89E8CC18F9151C34CEB" import="0">gameplay/CIV5GameOptions_Relative_TurnTimers.xml</File>
+    <File md5="A1F2B3A9F97A83446A822E2D0895230D" import="0">gameplay/CIV5GameOptions_Snow_Penalty.xml</File>
     <File md5="8257E75C2CBAD69DF4661DE835C6888D" import="0">gameplay/FlatlandCityExtraFood.xml</File>
     <File md5="9D45FED6F2C9238A98937C937329EE3A" import="0">gameplay/GoodyHutChanges.xml</File>
     <File md5="5E6F195ECEC029016EF413575CE7C7FF" import="1">CvGameCore_Expansion2.dll</File>
@@ -542,6 +543,7 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
       <UpdateDatabase>technologies/EmbassyTechChange.xml</UpdateDatabase>
       <UpdateDatabase>technologies/IronTechChanges.xml</UpdateDatabase>
       <UpdateDatabase>technologies/OpenBordersTechChange.xml</UpdateDatabase>
+      <UpdateDatabase>gameplay/CIV5GameOptions_Snow_Penalty.xml</UpdateDatabase>
       <UpdateDatabase>ui/GameSetupUI.xml</UpdateDatabase>
       <UpdateDatabase>ui/StagingRoomVersioning.xml</UpdateDatabase>
       <UpdateDatabase>unit_promotions/AirRepairChanges.xml</UpdateDatabase>

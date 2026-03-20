@@ -26,54 +26,25 @@ if bIsActive then
 end
 
 if bIsActive then
+local tTibetTechBuildings = {
+    [GameInfoTypes["TECH_DRAMA"]] = GameInfoTypes["BUILDING_TIBET"],
+    [GameInfoTypes["TECH_ACOUSTICS"]] = GameInfoTypes["BUILDING_TIBET2"],
+    [GameInfoTypes["TECH_RADIO"]] = GameInfoTypes["BUILDING_TIBET3"],
+    [GameInfoTypes["TECH_GLOBALIZATION"]] = GameInfoTypes["BUILDING_TIBET4"]
+}
+
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-    for playerID, player in pairs(Players) do
-        local player = Players[playerID];
-        if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_TIBET"] then
-            if player:GetTeam() == iTeam then
-                if (iTech == GameInfoTypes["TECH_DRAMA"]) then
-                    local pCity = player:GetCapitalCity();
-                    pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TIBET"], 1);
-                end
-            end
-        end
+    local iBuilding = tTibetTechBuildings[iTech]
+    if not iBuilding then
+        return
     end
-end)
-GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
+
     for playerID, player in pairs(Players) do
         local player = Players[playerID];
         if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_TIBET"] then
             if player:GetTeam() == iTeam then
-                if (iTech == GameInfoTypes["TECH_ACOUSTICS"]) then
-                    local pCity = player:GetCapitalCity();
-                    pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TIBET2"], 1);
-                end
-            end
-        end
-    end
-end)
-GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-    for playerID, player in pairs(Players) do
-        local player = Players[playerID];
-        if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_TIBET"] then
-            if player:GetTeam() == iTeam then
-                if (iTech == GameInfoTypes["TECH_RADIO"]) then
-                    local pCity = player:GetCapitalCity();
-                    pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TIBET3"], 1);
-                end
-            end
-        end
-    end
-end)
-GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-    for playerID, player in pairs(Players) do
-        local player = Players[playerID];
-        if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_TIBET"] then
-            if player:GetTeam() == iTeam then
-                if (iTech == GameInfoTypes["TECH_GLOBALIZATION"]) then
-                    local pCity = player:GetCapitalCity();
-                    pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_TIBET4"], 1);
-                end
+                local pCity = player:GetCapitalCity();
+                pCity:SetNumRealBuilding(iBuilding, 1);
             end
         end
     end
