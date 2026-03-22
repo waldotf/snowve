@@ -39,10 +39,14 @@ if bIsActive then
     if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() then
       if not pPlayer:HasPolicy(malagacyReformation) then
         print("working: malagasy reformation")
-        pPlayer:SetNumFreePolicies(1)
-        pPlayer:SetNumFreePolicies(0)
-        pPlayer:SetHasPolicy(malagacyReformation, true)
+        GiveDummyPolicy(pPlayer, malagacyReformation)
       end 
     end
   end)
 end
+
+local oldUnitID = GameInfo.Units.UNIT_INQUISITOR.ID
+local newUnitID = GameInfo.Units.UNIT_MPIAMBINA.ID
+local iCivType = GameInfo.Civilizations["CIVILIZATION_MALAGASY"].ID
+replaceUnitType(oldUnitID, newUnitID, iCiv, iCivType)
+

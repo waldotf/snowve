@@ -1,0 +1,23 @@
+include("snowveutilities.lua")
+
+local iCiv = GameInfoTypes["CIVILIZATION_MC_NABATEA"]
+local bIsActive = JFD_IsCivilisationActive(iCiv)
+local iZabonah = GameInfoTypes.UNIT_MC_ZABONAH
+
+function JFD_TombProduction(playerID)
+	local player = Players[playerID]
+	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NABATEA"] and player:IsAlive() then
+		for city in player:Cities() do
+			if city:IsHasBuilding(GameInfoTypes["BUILDING_MC_KOKH"]) then
+				local numDomesticRoutes = JFD_GetNumDomesticRoutesFromThisCity(player, city)
+				if city and city:IsHasBuilding(GameInfoTypes["BUILDING_MC_KOKH"]) then
+					city:SetNumRealBuilding(GameInfoTypes["BUILDING_NABATEA_TRAIT"], numDomesticRoutes) 
+				end
+			end
+		end
+	end
+end
+
+if bIsActive then
+	GameEvents.PlayerDoTurn.Add(JFD_TombProduction)
+end

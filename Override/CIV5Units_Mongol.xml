@@ -62,7 +62,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_FAITH] Faith and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -130,7 +130,7 @@
 		<Text>Swiss mercenaries (Reisläufer) were notable for their service in foreign armies, especially the armies of the Kings of France, throughout the Early Modern period of European history, from the Later Middle Ages into the Age of Enlightenment. Their service as mercenaries was at its peak during the Renaissance, when their proven battlefield capabilities made them sought-after mercenary troops. There followed a period of decline, as technological and organizational advances counteracted the Swiss' advantages. Switzerland's military isolationism largely put an end to organized mercenary activity; the principal remnant of the practice is the Pontifical Swiss Guard at the Vatican. (Wikipedia)</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_SWISS_REISLAUFER_HELP">			
-		<Text>Unique building for Switzerland. Replaces the Armory. In addition to the typical perks, units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Upon completion, a Reisläufer appears in the City. Costs no [ICON_GOLD] Gold maintenance. </Text>
+		<Text>Unique building for Switzerland. Replaces the Armory. In addition to the typical perks, units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Costs no [ICON_GOLD] Gold maintenance. </Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_SWISS_REISLAUFER_STRATEGY">			
 		<Text>The Reisläufer Post's granted combat bonuses vary in usefulness depending on available terrain but will aid on both offense and defense, weakening your opponents' attempts at using Mountains as choke points and enabling you to do the same with greater ease. The Reisläufer recruited upon completion can help round out your forces no matter the circumstance, comparable to a Longswordsman.</Text>
@@ -143,7 +143,7 @@
 		<Text>Tourists are drawn to Switzerland's diverse landscape as well as the available activities, which take advantage of the Alpine climate and landscapes, in particular for skiing and mountaineering. Tourism began in Switzerland with British mountaineers climbing the main peaks of the Bernese Alps in the early 19th century. The Alpine Club in London was founded in 1857. Reconvalescence in the Alpine climate, in particular from tuberculosis, was another important branch of tourism in the 19th and early 20th centuries: for example in Davos, Graubünden. Due to the prominence of the Bernese Alps in British mountaineering, the Bernese Oberland was long especially known as a tourist destination. Meiringen's Reichenbach Falls achieved literary fame as the site of the fictional death of Sir Arthur Conan Doyle's Sherlock Holmes. The first organised tourist holidays to Switzerland were offered during the 19th century by the Thomas Cook and Lunn Travel companies. Tourism in Switzerland had been exclusively for the rich until the 20th century. It started to become more popular and accessible to others from the early 1900s. (Wikipedia)</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_HELP">			
-		<Text>Unique building for Switzerland. Replaces the Stadium. Available at Electricity (instead of Refrigeration). In addition to the typical perks, provides an additional +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture. Costs less to construct, costs no [ICON_GOLD] Gold maintenance, and may be built without a Colosseum or Zoo in the City.</Text>
+		<Text>Unique building for Switzerland. Replaces the Zoo. In addition to the typical perks, provides an additional +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_CULTURE] Culture, and an additional +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture for each Mountain within 2 tiles of the city. Costs less to construct, costs no [ICON_GOLD] Gold maintenance, and may be built without a Colosseum in the City.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_SWISS_SKI_RESORT_STRATEGY">			
 		<Text>Available significantly earlier, the Ski Resort most notably provides a significant [ICON_HAPPINESS_1] Happiness injection upon its arrival, and, without building prerequisites, can be constructed immediately if you skimped on earlier [ICON_HAPPINESS_1] Happiness buildings. Combined with its halved [ICON_PRODUCTION] Production cost, the Ski Resort becomes significantly easier to justify building sooner rather than later.</Text>
@@ -9295,10 +9295,10 @@
 			<Text>Lahti</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FINNS_SHORT">
-			<Text>Finnish Mobility</Text>
+			<Text>Havumetsä Pact</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FINNS">
-			<Text>All Melee and Mounted Units have a 50% increased flanking bonus. +1 [ICON_CULTURE] Culture from unimproved forest tiles. +1 [ICON_FOOD] Food from lumbermills. </Text>
+			<Text>All Melee and Mounted Units have a 50% increased flanking bonus. +1 [ICON_CULTURE] Culture from unimproved Forest tiles. Cities receive +1 [ICON_HAPPINESS_1] Local Happiness and +1 [ICON_CULTURE] Culture for each neighbouring allied Civilization (touching borders).</Text>
 		</Replace>
 		
 		<!-- CIVILOPEDIA -->
@@ -11922,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.15.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13902,7 +13902,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ"> 
 			<Text>
-				+1 [ICON_PEACE] Fatih, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
+				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in cities following this religion at 3 or more population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT"> 
@@ -42182,7 +42182,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TEPE_HELP"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith. Can only be built on flat plains or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison and must be adjacent to luxuries. +1 [ICON_CULTURE] Culture when adjacent to a city, +1 [ICON_GOLD] Gold when adjacent to a river.
+				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith. Can only be built on flat plains or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison and must be adjacent to luxuries. +1 [ICON_CULTURE] Culture when adjacent to a city, +1 [ICON_GOLD] Gold when adjacent to a river. +1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from adjacent Tipis.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP"> 
@@ -66791,7 +66791,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.15.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101471,7 +101471,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.14.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.15.3[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113174,7 +113174,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fascism[ENDCOLOR][NEWLINE]+12 [ICON_HAPPINESS_1] Global Happiness in the Empire.
+				[COLOR_POSITIVE_TEXT]Fascism[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness and +5% [ICON_PRODUCTION] Production towards units for each National Wonder in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT"> 
@@ -113249,7 +113249,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Futurism[ENDCOLOR][NEWLINE]Receive 250 [ICON_TOURISM] Tourism (on quick speed) immediately whenever a [ICON_GREAT_MUSICIAN] Musician, [ICON_GREAT_WRITER] Writer or [ICON_GREAT_ARTIST] Artist is born. 
+				[COLOR_POSITIVE_TEXT]Futurism[ENDCOLOR][NEWLINE]Receive 3 turns of [ICON_GOLDEN_AGE] Golden Age immediately whenever a [ICON_GREAT_MUSICIAN] Musician, [ICON_GREAT_WRITER] Writer or [ICON_GREAT_ARTIST] Artist is born. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM_TEXT"> 
@@ -113680,7 +113680,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all Military Units. All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
+				[COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Receive a 25% attack bonus to all melee attacks. All Units earn [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_RESEARCH] Science from Kills. Provides one [ICON_GREAT_GENERAL] Great General.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_ORDER_TEXT"> 
