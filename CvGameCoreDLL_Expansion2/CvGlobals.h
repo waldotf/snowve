@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -6518,6 +6518,10 @@ public:
 	{
 		return m_iOASIS_HEAL_RATE;
 	}
+	inline int getSNOW_HEAL_RATE()
+	{
+		return m_iSNOW_HEAL_RATE;
+	}
 	inline int getATTACK_SAME_STRENGTH_MIN_DAMAGE()
 	{
 		return m_iATTACK_SAME_STRENGTH_MIN_DAMAGE;
@@ -9414,6 +9418,7 @@ protected:
 	int m_iINSTA_HEAL_RATE;
 	int m_iCITY_HEAL_RATE;
 	int m_iOASIS_HEAL_RATE;
+	int m_iSNOW_HEAL_RATE;
 	int m_iATTACK_SAME_STRENGTH_MIN_DAMAGE;
 	int m_iRANGE_ATTACK_RANGED_DEFENDER_MOD;
 	int m_iATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE;

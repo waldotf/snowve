@@ -23,7 +23,6 @@ local m_bIsHost;
 local m_PlayerNames = {};
 local m_bLaunchReady = false;
 local m_bTeamsValid = false;
-local m_bSentVersionAnnouncement = false;
 
 local m_bEditOptions = false;
 
@@ -1012,7 +1011,6 @@ Controls.HotJoinCancelButton:RegisterCallback( Mouse.eLClick, BackButtonClick );
 function HandleExitRequest()
 	
 	StopCountdown(); -- Make sure there is no countdown going.
-	m_bSentVersionAnnouncement = false;
 	
 	local isHost = Matchmaking.IsHost();
 	Matchmaking.LeaveMultiplayerGame();
@@ -1047,19 +1045,12 @@ end
 ----------------------------------------------------------------
 function OnConnect( playerID )
     if( ContextPtr:IsHidden() == false ) then
-
-		if( not m_bSentVersionAnnouncement ) then
-			local versionText = Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_STAGING_ROOM" );
-			if( versionText ~= nil and string.len( versionText ) > 0 ) then
-				Network.SendChat( "Mod version: " .. versionText );
-			end
-			m_bSentVersionAnnouncement = true;
-		end
-
     	UpdateDisplay();
       BuildPlayerNames();
     	OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_CONNECTED" ) );
 
+			local versionText = Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_STAGING_ROOM" );
+			OnChat(playerID, -1, "Mod version: " .. versionText );
     end
 end
 Events.ConnectedToNetworkHost.Add( OnConnect );
@@ -2077,7 +2068,7 @@ end
 function OutputRandomCivsToChat()
     local randomCivs = GetRandomCivilizations()
     local message = "Random Civilization: " .. randomCivs
-    Network.SendChat(message, -1)  
+	OnChat(Matchmaking.GetLocalID(), -1, message)
 end
 
 

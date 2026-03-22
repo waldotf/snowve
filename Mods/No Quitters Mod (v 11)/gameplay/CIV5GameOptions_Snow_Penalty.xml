@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<GameOptions>
+		<Row>
+			<Type>GAMEOPTION_SNOW_PENALTY</Type>
+			<Description>TXT_KEY_GAME_OPTION_SNOW_PENALTY</Description>
+			<Help>TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP</Help>
+			<Visible>true</Visible>
+			<Default>true</Default>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+	</GameOptions>
+	<Language_en_US>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
+			<Text>Snow Penalty</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
+			<Text>Units on snow take 50 damage at the start of their turn until their team discovers Biology.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

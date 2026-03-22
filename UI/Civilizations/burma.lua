@@ -15,8 +15,11 @@ function BurmaSettlerPopulationCost(playerID, cityID, unitID)
 	local unitType = unit:GetUnitType()
 	if unitType == burmaSettlerID and player:GetCivilizationType() == iCiv then
 		local city = player:GetCityByID(cityID)
+
 		local currentPop = city:GetPopulation()
-		city:ChangePopulation(-1, true)
+		if currentPop > 1 then
+			city:SetPopulation(currentPop - 1, true)
+		end
 	end
 end
 

@@ -3,6 +3,9 @@ include("snowveutilities.lua")
 local zuluCivID = GameInfoTypes["CIVILIZATION_ZULU"]
 local wheelTechID = GameInfoTypes["TECH_THE_WHEEL"]
 local buildingID = GameInfoTypes["BUILDING_ZULU_CITY_CONNECTION"]
+local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
+local newUnitID = GameInfo.Units.UNIT_ZULU_WORKER.ID
+local iCivId = GameInfo.Civilizations["CIVILIZATION_ZULU"].ID
 
 function AddBuildingToZuluCity(playerID, cityID)
   local player = Players[playerID]
@@ -56,10 +59,7 @@ if bIsActive then
 
   GameEvents.PlayerDoTurn.Add(CheckAllCitiesForConnection)
   GameEvents.PlayerCityFounded.Add(onCitySettled)
-  GameEvents.TeamSetHasTech(onTechResearched)
-end
+  GameEvents.TeamSetHasTech.Add(onTechResearched)
 
-local oldUnitID = GameInfo.Units.UNIT_WORKER.ID
-local newUnitID = GameInfo.Units.UNIT_ZULU_WORKER.ID
-local iCivId = GameInfo.Civilizations["CIVILIZATION_ZULU"].ID
-replaceUnitType(oldUnitID, newUnitID, zuluCivID, iCivId)
+  replaceUnitType(oldUnitID, newUnitID, zuluCivID, iCivId)
+end
