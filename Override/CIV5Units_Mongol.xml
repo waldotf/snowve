@@ -13417,7 +13417,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"> 
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion
+				+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion. +1 [ICON_HAPPINESS_1] Happiness from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL_SHORT"> 
@@ -113580,7 +113580,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] production to building buildings, however all buildings constructed with this bonus cost an additional -2 [ICON_GOLD] Gold maintenance. Workers improve tiles 50% faster.
+				[COLOR_POSITIVE_TEXT]Four Year Plan[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] production to building buildings, however all buildings constructed with this bonus cost an additional -1 [ICON_GOLD] Gold maintenance. Workers improve tiles 50% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FOUR_YEAR_PLAN_TEXT"> 
@@ -114145,7 +114145,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
+				[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_TEXT"> 
@@ -143087,7 +143087,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL"/>
 		<Row Tag="TXT_KEY_BELIEF_CEREMONIAL_BURIAL">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness for every 2 Cities following this Religion. +1 [ICON_HAPPINESS_1] Happiness from the Palace.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_WVE">
 			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.</Text>

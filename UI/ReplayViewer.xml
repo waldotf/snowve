@@ -215,6 +215,10 @@
 			</Box>
 
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="500,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldown" />
+			<Label Anchor="L,T" Offset="170,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphStartTurnLabel" String="Start: Turn 0" />
+			<Slider ID="GraphStartTurnSlider" Anchor="L,T" Offset="290,3" Length="250" Style="Slider" WheelSteps="10" />
+			<Label Anchor="L,T" Offset="550,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphEndTurnLabel" String="End: Turn 0" />
+			<Slider ID="GraphEndTurnSlider" Anchor="L,T" Offset="650,3" Length="230" Style="Slider" WheelSteps="10" />
 
 		</Box>
 
