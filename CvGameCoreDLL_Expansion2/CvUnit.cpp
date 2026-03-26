@@ -16314,18 +16314,19 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 #ifdef DEL_RANGED_COUNTERATTACKS
 	if (iChange != 0)
 #endif
+	const int iActualChange = setDamage((getDamage() + iChange), ePlayer, fAdditionalTextDelay, pAppendText);
 #ifdef ENHANCED_GRAPHS
-	if (ePlayer != NO_PLAYER && IsCombatUnit() && iChange > 0)
+	if (ePlayer != NO_PLAYER && IsCombatUnit() && iActualChange > 0)
 	{
-		GET_PLAYER(ePlayer).ChangeUnitsDamageDealt(iChange);
-		GET_PLAYER(getOwner()).ChangeUnitsDamageTaken(iChange);
+		GET_PLAYER(ePlayer).ChangeUnitsDamageDealt(iActualChange);
+		GET_PLAYER(getOwner()).ChangeUnitsDamageTaken(iActualChange);
 	}
-	if (IsCombatUnit() && iChange < 0)
+	if (IsCombatUnit() && iActualChange < 0)
 	{
-		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(-iChange);
+		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(-iActualChange);
 	}
 #endif
-	return setDamage((getDamage() + iChange), ePlayer, fAdditionalTextDelay, pAppendText);
+	return iActualChange;
 #ifdef DEL_RANGED_COUNTERATTACKS
 	else
 		return 0;

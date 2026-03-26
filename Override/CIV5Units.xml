@@ -27635,7 +27635,7 @@ Fruitstrike
 			<Happiness>2</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_FUK2</BeliefType>
+			<BeliefType>BELIEF_WFUK2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -28823,13 +28823,13 @@ Fruitstrike
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_FUK2</BeliefType>
+			<BeliefType>BELIEF_WFUK2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_FUK2</BeliefType>
+			<BeliefType>BELIEF_WFUK2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
@@ -36386,7 +36386,7 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
-			<Type>BELIEF_FUK2</Type>
+			<Type>BELIEF_WFUK2</Type>
 			<Description>TXT_KEY_BELIEF_FUK2</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FUK2_SHORT</ShortDescription>
 			<Follower>true</Follower>
@@ -94852,7 +94852,7 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas>
-			<GoldMaintenance>2</GoldMaintenance>
+			<GoldMaintenance>1</GoldMaintenance>
 		</Row>
 		<!-- Huey from LEKMOD, thanks EAP!-->
 		<Row> 
