@@ -596,6 +596,8 @@ Panels = {
 				print("min and max turn set to default values")
 			end
 
+			minTurn = 0;
+
 			panel.XRangeBoundsMin = minTurn;
 			panel.XRangeBoundsMax = maxTurn;
 
@@ -627,9 +629,39 @@ Panels = {
 			RefreshHorizontalScales(graphMinTurn, graphMaxTurn)
 			panel:UpdateRangeControls();
 
+			-- Recalculate min/max score for only the visible turn range
+			if(graphMinTurn ~= minTurn or graphMaxTurn ~= maxTurn) then
+				local rangeMaxScore = 0;
+				local rangeMinScore = nil;
+				for i,v in ipairs(playerInfos) do
+					for turn, score in pairs(v.Scores) do
+						if(turn >= graphMinTurn and turn <= graphMaxTurn) then
+							local s = score[indexName];
+							if(s) then
+								if(s > rangeMaxScore) then
+									rangeMaxScore = s;
+								end
+								if(rangeMinScore == nil or s < rangeMinScore) then
+									rangeMinScore = s;
+								end
+							end
+						end
+					end
+				end
+				if(rangeMinScore ~= nil) then
+					minScore = rangeMinScore;
+					maxScore = rangeMaxScore;
+				end
+			end
+
 			if(minScore ~= nil) then	-- this usually means that there were no values for that dataset.
 				
 				Controls.NoGraphData:SetHide(true);
+				
+				-- Add 5% buffer above the peak and below the minimum
+				local buffer = (maxScore - minScore) * 0.05;
+				maxScore = math.ceil(maxScore + buffer);
+				minScore = math.floor(minScore - buffer);
 				
 				--We want a value that is nicely divisible by the number of vertical markers
 				local numSegments = #g_GraphVerticalMarkers - 1;
