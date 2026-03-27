@@ -259604,7 +259604,7 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<TraitType>TRAIT_VATICAN</TraitType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -259639,7 +259639,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 	</Trait_ImprovementYieldChanges>
 
 	<Table name="Trait_MaintenanceModifierUnitCombats">
