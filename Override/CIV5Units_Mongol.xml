@@ -141018,7 +141018,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP"> 
 			<Text>
-				Gain 75 [ICON_GOLD] Gold each time a Great Person is expended. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold.
+				Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +3 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE"> 
