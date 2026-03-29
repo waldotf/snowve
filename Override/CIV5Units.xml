@@ -55877,6 +55877,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
 		</Row>
 		<Row>
 			<ID>35</ID>
@@ -56013,6 +56014,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
 		</Row>
 		<Row>
 			<ID>36</ID>
