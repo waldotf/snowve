@@ -12,28 +12,38 @@
 	<Language_en_US>
 		<!-- Version Number, Leave at top -->
 		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD v34.11</Text>
+			<Text>LEKMOD v34.12</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.11[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.12[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.11[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.12[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.11[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.12[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.11[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.12[ENDCOLOR]</Text>
 		</Row>
 		<!-- END VERSION -->
 
+		<Replace Tag="TXT_KEY_CO_OPINION_TT_UNHAPPINESS_LINE5">
+			<Text>
+				[NEWLINE]Policies and traits modify this unhappiness by {1_Num}% (applied as ×(100% + this) after the base; negative reduces, positive increases).
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CO_OPINION_TT_UNHAPPINESS_LINE5_LEKMOD">
+			<Text>
+				[NEWLINE]Ideology pressure unhappiness modifier: {1_Num}%
+			</Text>
+		</Replace>
 		<Row Tag="TXT_KEY_UNIT_MAURYA_MISSIONARY"> 
 			<Text>
 				Ashoka's Envoy
@@ -41,7 +51,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MAURA_MISSIONARY_HELP"> 
 			<Text>
-				Replaces the [ICON_UNIT_MISSIONARY] Missionary. Unique to [COLOR_POSITIVE_TEXT]Maurya[ENDCOLOR]. Has an additional [ICON_MOVES] Movement and ignores terrain cost. Yields 1 [ICON_RESEARCH] Science, [ICON_CULTURE] Culture, [ICON_GOLD] Gold, and [ICON_PEACE] Faith per [ICON_CITIZEN] Citizen converted to a [ICON_RELIGION] Religion upon spreading one; fully converting a city to a [ICON_RELIGION] Religion awards and additional 4 of those yields.
+				Replaces the [ICON_UNIT_MISSIONARY] Missionary. Unique to [COLOR_POSITIVE_TEXT]Maurya[ENDCOLOR]. Has an additional [ICON_MOVES] Movement, ignores terrain cost, and may move immediately after being purchased. Yields 1 [ICON_RESEARCH] Science, [ICON_CULTURE] Culture, [ICON_GOLD] Gold, and [ICON_PEACE] Faith per [ICON_CITIZEN] Citizen converted to a [ICON_RELIGION] Religion upon spreading one; fully converting a city to a [ICON_RELIGION] Religion awards and additional 8 of those yields.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_CONVERSION_PAYOUT"> 
@@ -830,6 +840,11 @@
 				Bonus vs Different Ideology
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_LEKMOD_TOURISM_INFLUENCE_BONUS">
+			<Text>
+				[ICON_TOURISM] Tourism Influence
+			</Text>
+		</Row>
 		
 		<Replace Tag="TXT_KEY_GAME_OPTION_NO_MP_POLICY_SAVING"> 
 			<Text>
@@ -1282,7 +1297,7 @@
 			<Text>If Known Tech Discount is enabled, AI will no longer reduce the research cost of technologies they have researched for other players.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS">
-			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]</Text>
+			<Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, and +1 [ICON_PEACE] Faith from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]. May purchase [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR] with [ICON_PEACE] Faith. This cost goes up the more cities there are in the empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS_SHORT">
 			<Text>Sanctified Innovations</Text>
@@ -2549,7 +2564,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith, +3 [ICON_TOURISM] Tourism), Writing Auditorium (+2 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science) and a Vocal Chamber (+4 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, 1 [ICON_GREAT_MUSICIAN] Great Musician Slot) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy an Art Hall (+1 [ICON_CULTURE] Culture, +4 [ICON_PEACE] Faith, +3 [ICON_TOURISM] Tourism), Writing Auditorium (+2 [ICON_CULTURE] Culture, +1 [ICON_RESEARCH] Science) and a Vocal Chamber (+3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, 1 [ICON_GREAT_MUSICIAN] Great Musician Slot) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -2564,7 +2579,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_CULTURE] Culture from each [COLOR_POSITIVE_TEXT]Circus[ENDCOLOR] and +1 [ICON_CULTURE] Culture from each [COLOR_POSITIVE_TEXT]Colosseum[ENDCOLOR]. +3 [ICON_HAPPINESS_1] Happiness and +4 [ICON_CULTURE] Culture from the [COLOR_POSITIVE_TEXT]Circus Maximus[ENDCOLOR]</Text>
+			<Text>+1 [ICON_CULTURE] Culture from each [ICON_BUILDING_CIRCUS] Circus and [ICON_BUILDING_COLOSSEUM] Colosseum. +5 [ICON_HAPPINESS_1] Happiness and +4 [ICON_CULTURE] Culture from the [COLOR_POSITIVE_TEXT]Circus Maximus[ENDCOLOR]</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -7406,7 +7421,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Westernization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
-			<Text>[ICON_BUILDING_AMPHITHEATER] Amphitheaters, [ICON_BUILDING_OPERA_HOUSE] Opera Houses, [ICON_BUILDING_MUSEUM] Museums and [ICON_BUILDING_BROADCAST_TOWER] Broadcast Towers are built 50% faster. These [COLOR_GREEN]buildings[ENDCOLOR] and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production</Text>
+			<Text>[ICON_BUILDING_AMPHITHEATER] Amphitheaters, [ICON_BUILDING_OPERA_HOUSE] Opera Houses, [ICON_BUILDING_MUSEUM] Museums and [ICON_BUILDING_BROADCAST_TOWER] Broadcast Towers are built 50% faster. These [COLOR_GREEN]buildings[ENDCOLOR] and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science, +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
 			<Text>Ataturk</Text>
@@ -15985,9 +16000,19 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Kotel
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_LEKMOD_NATWONDER_FAITH_PURCHASE"> 
+			<Text>
+				May purchase National Wonders with [ICON_PEACE] Faith. Cost is 200 [ICON_PEACE] Faith plus 50 [ICON_PEACE] Faith per city in your empire (before other modifiers).
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_LEKMOD_NATWONDER_FAITH_PURCHASE_SHORT"> 
+			<Text>
+				National Wonder Faith Purchase
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA"> 
 			<Text>
-				+2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]Amphitheaters[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Opera Houses[ENDCOLOR]
+				+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold from [ICON_BUILDING_AMPHITHEATER] Amphitheaters and [ICON_BUILDING_OPERA_HOUSE] Opera Houses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA_SHORT"> 
@@ -16027,7 +16052,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER_GODS"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science and +1 [ICON_PEACE] Faith in Cities with a [ICON_CONNECTED] City Connection
+				+1 [ICON_RESEARCH] Science, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith in Cities with a [ICON_CONNECTED] City Connection
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER_GODS_SHORT"> 
@@ -16087,7 +16112,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES"> 
 			<Text>
-				Use 100 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Mosques[ENDCOLOR] (+3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CULTURE] Culture)
+				Use 100 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Mosques[ENDCOLOR] (+2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness, and +2 [ICON_CULTURE] Culture)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES_SHORT"> 
@@ -16237,7 +16262,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROMISED_LAND"> 
 			<Text>
-				[ICON_RELIGION] Religion spreads 100% faster to your Cities.
+				[ICON_RELIGION] Religion spreads 100% faster to your Cities. +67 [ICON_GOLD] Gold (on Quick Speed) when each city first converts to this [ICON_RELIGION] Religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROMISED_LAND_SHORT"> 
@@ -16332,7 +16357,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_UNITY"> 
 			<Text>
-				[ICON_RELIGION] Religion spreads to friendly city-states at double rate and +45 [ICON_INFLUENCE] Influence resting point with City-States following this [ICON_RELIGION] Religion
+				[ICON_RELIGION] Religion spreads to friendly [ICON_CITY_STATE] City-States at double rate. [ICON_INFLUENCE] Influence resting point with [ICON_CITY_STATE] City-States following this [ICON_RELIGION] Religion is increased by 45. [ICON_INFLUENCE] Influence with those [ICON_CITY_STATE] City-States degrades half as slowly and recovers at twice the normal rate.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_UNITY_SHORT"> 
@@ -19639,7 +19664,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SPACESHIP_FACTORY_HELP"> 
 			<Text>
-				+50% [ICON_PRODUCTION] Production when building Spaceship Parts. Requires 1 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE][NEWLINE]City must have a Factory.
+				+100% [ICON_PRODUCTION] Production when building Spaceship Parts. Requires 1 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE][NEWLINE]City must have a Factory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SPACESHIP_FACTORY_STRATEGY"> 
@@ -19820,7 +19845,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STPETERS_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral and Great Prophet.[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free [ICON_BUILDING_CATHEDRAL] Cathedral and [ICON_PROPHET] Great Prophet. +2 Delegates in the [COLOR_POSITIVE_TEXT]World Congress[ENDCOLOR].[NEWLINE][NEWLINE]Must be built in a Holy City. Must have built a Temple in all Cities. The cost goes up the more cities there are in the empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_SUBTERRANEAN_COLONY"> 
@@ -20021,12 +20046,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_TIBET_STRATEGY"> 
 			<Text>
-				Given in cities founded by Dalai Lama, and the Tibetan [ICON_CAPITAL] Capital. Provides significant yields that grow with each Era passed
+				Given in a city founded by Dalai Lama, and the Tibetan [ICON_CAPITAL] Capital. Provides significant yields that grow with each Era passed
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_TIBET_HELP"> 
 			<Text>
-				Given in cities founded by Dalai Lama, and the Tibetan [ICON_CAPITAL] Capital after the discovery of [ICON_TECH_DRAMA] [COLOR_CYAN]Drama and Poetry[ENDCOLOR]. Provides +2 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_RESEARCH] Science, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith. Additionally gives +1 to all of those for each Era beyond the Classical Era.
+				Given in a city founded by Dalai Lama, and the Tibetan [ICON_CAPITAL] Capital after the discovery of [ICON_TECH_DRAMA] [COLOR_CYAN]Drama and Poetry[ENDCOLOR]. Provides +2 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_RESEARCH] Science, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith. Additionally gives +1 to all of those for each Era beyond the Classical Era.
 			</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BUILDING_TIMMYS_DESC"> 
@@ -20100,21 +20125,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_TRADINGPOST_STRATEGY"> 
 			<Text>
 				Free Building for Canada. +2 [ICON_GOLD]  Gold from Camps. +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Lakes.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TREASURE_FLEETS_DESC"> 
-			<Text>
-				Warehouse
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TREASURE_FLEETS_PEDIA"> 
-			<Text>
-				A Warehouse is automatically constructed in every city after you have adopted the Treasure Fleets social policy.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TREASURE_FLEETS_STRATEGY"> 
-			<Text>
-				Provides +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold from all Coast and Ocean tiles without sea resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TURKISH_BATH_DESC"> 
@@ -20690,6 +20700,9 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Build a Monastery
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_IMPROVEMENT_TIBET_BUILD_HELP">
+			<Text>+1 [ICON_CULTURE] Culture from each adjacent Mountain. Preserves Forest and Jungle. Extra [ICON_PEACE] Faith / [ICON_CULTURE] Culture from [COLOR_CYAN]Theology[ENDCOLOR] and [COLOR_CYAN]Acoustics[ENDCOLOR]; extra [ICON_CULTURE] Culture and [ICON_GOLD] Gold at [COLOR_CYAN]Flight[ENDCOLOR].</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BUILD_MOTTE_BAILEY"> 
 			<Text>
 				Construct a Motte and Bailey
@@ -76182,6 +76195,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Monastery
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_IMPROVEMENT_TIBET_HELP">
+			<Text>Unique to Tibet. Unlocked at the [COLOR_CYAN]Calendar[ENDCOLOR] Technology. Can only be built on [COLOR_POSITIVE_TEXT]Hills[ENDCOLOR]. Provides +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture; an additional +1 [ICON_PEACE] Faith at [COLOR_CYAN]Theology[ENDCOLOR] and +1 [ICON_CULTURE] Culture at [COLOR_CYAN]Acoustics[ENDCOLOR]. +1 [ICON_CULTURE] Culture for each adjacent Mountain tile. At [COLOR_CYAN]Flight[ENDCOLOR], receives +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold. May be built on [COLOR_GREEN]Forest[ENDCOLOR] and [COLOR_GREEN]Jungle[ENDCOLOR] without removing the feature.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_TIPI"> 
 			<Text>
 				Tipi
@@ -114410,7 +114426,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [COLOR_POSITIVE_TEXT]Tower of Belem[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_GREAT_ADMIRAL] Great Admiral to appear. [ICON_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] enhances your abilties to spread your empire, especially over the seas.[NEWLINE][NEWLINE]Adopting Exploration gives +1 [ICON_MOVES] Movement and +1 Sight for naval [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units. It also allows you to train [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors and unlocks building the [COLOR_POSITIVE_TEXT]Tower of Belem[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] yields +1 [ICON_GOLD] Gold from all [COLOR_POSITIVE_TEXT]Coast[ENDCOLOR], [COLOR_POSITIVE_TEXT]Ocean[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Lake[ENDCOLOR] tiles without Resources or Improvements. Provides +1 [ICON_HAPPINESS_1] Happiness from each [COLOR_POSITIVE_TEXT]Luxury[ENDCOLOR] resource and causes a [ICON_GREAT_ADMIRAL] Great Admiral to appear. [ICON_GREAT_ADMIRAL] Great Admirals are earned twice as fast and may be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -114440,7 +114456,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives a +33% combat bonus VS [COLOR_POSITIVE_TEXT]Barbarians[ENDCOLOR]. Gain [ICON_CULTURE] Culture for the empire for each enemy unit killed. Unlocks building the [COLOR_POSITIVE_TEXT]Temple of Artemis[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Honor tree will grant [ICON_RESEARCH] Science for each enemy unit killed. All cities receive +10% [ICON_FOOD] Food. [ICON_GREAT_GENERAL] Great Generals can be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives a +33% combat bonus VS [COLOR_POSITIVE_TEXT]Barbarians[ENDCOLOR]. Gain [ICON_CULTURE] Culture for the empire for each enemy unit killed. Unlocks building the [COLOR_POSITIVE_TEXT]Temple of Artemis[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Honor tree will grant [ICON_RESEARCH] Science for each enemy unit killed. +1 [ICON_FOOD] Food from [ICON_BUILDING_BARRACKS] Barracks, [ICON_BUILDING_ARMORY] Armories, and [ICON_BUILDING_MILITARY_ACADEMY] Military Academies. [ICON_GREAT_GENERAL] Great Generals can be purchased with [ICON_PEACE] Faith starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -114500,7 +114516,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital +100% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Temples[ENDCOLOR]. Unlocks building the [COLOR_POSITIVE_TEXT]Great Mosque of Djenne[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Piety tree causes a [ICON_PROPHET] Great Prophet to appear. [COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free [COLOR_POSITIVE_TEXT]Garden[ENDCOLOR] in your first 4 cities and allows [ICON_PEACE] Faith purchasing of 1 [ICON_GREAT_PEOPLE] Great Person of every kind with exception to a [ICON_GREAT_SCIENTIST] Great Scientist starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +2 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital. +50% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Shrines[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Temples[ENDCOLOR]. Unlocks building the [COLOR_POSITIVE_TEXT]Great Mosque of Djenne[ENDCOLOR].[NEWLINE][NEWLINE]Adopting all [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] in the Piety tree causes a [ICON_PROPHET] Great Prophet to appear. [COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a free [COLOR_POSITIVE_TEXT]Garden[ENDCOLOR] in your first 4 cities and allows [ICON_PEACE] Faith purchasing of 1 [ICON_GREAT_PEOPLE] Great Person of every kind with exception to a [ICON_GREAT_SCIENTIST] Great Scientist starting in the [COLOR_CYAN]Industrial Era[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -114855,7 +114871,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards the [COLOR_POSITIVE_TEXT]Heroic Epic[ENDCOLOR] and it provides +4 [ICON_HAPPINESS_1] Happiness, +4 [ICON_PRODUCTION] Production, +4 [ICON_GOLD] Gold and +4 [ICON_CULTURE] Culture. Non-Airplane [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units gain 50% more [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR] from combat.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards the [COLOR_POSITIVE_TEXT]Heroic Epic[ENDCOLOR] and it provides +4 [ICON_HAPPINESS_1] Happiness, +4 [ICON_FOOD] Food, +4 [ICON_PRODUCTION] Production, +4 [ICON_GOLD] Gold and +4 [ICON_CULTURE] Culture. Non-Airplane [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units gain 50% more [COLOR_POSITIVE_TEXT]Experience[ENDCOLOR] from combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -115150,7 +115166,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE]Gain 6 more [ICON_INFLUENCE] Influence (at Standard speed) per turn with City-States you could demand tribute from.  Your military forces are 50% more effective at intimidating City-States.
+				[COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Military Units[ENDCOLOR] are 50% more effective at intimidating [ICON_CITY_STATE] City-States. Tributing a [ICON_CITY_STATE] City-State increases [ICON_INFLUENCE] Influence with it by 50 (rather than decreasing it), and no longer clears given [COLOR_POSITIVE_TEXT]Quests[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_TEXT"> 
@@ -115320,7 +115336,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production in all Cities, increasing to +3 [ICON_PRODUCTION] Production in [COLOR_POSITIVE_TEXT]Coastal[ENDCOLOR] Cities. +50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_LIGHTHOUSE] Lighthouses, [ICON_BUILDING_HARBOR] Harbors, and [ICON_BUILDING_SEAPORT] Seaports.
+				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR][NEWLINE]+2 [ICON_PRODUCTION] Production in all Cities. +50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_LIGHTHOUSE] Lighthouses, [ICON_BUILDING_HARBOR] Harbors, and [ICON_BUILDING_SEAPORT] Seaports.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -115541,7 +115557,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Landmarks[ENDCOLOR] and [ICON_GREAT_PEOPLE] Great Person improvements produce +5 of the appropriate yield. [COLOR_POSITIVE_TEXT]Sacred Groves[ENDCOLOR] produce +1 of the appropriate yields.
+				[COLOR_POSITIVE_TEXT]New Deal[ENDCOLOR][NEWLINE]+5 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]Landmarks[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Sacred Groves[ENDCOLOR] receive +1 of each yield they give. Other [ICON_GREAT_PEOPLE] Great Person tile improvements produce +4 of their appropriate yield. This bonus is increased by 1 for each adjacent [ICON_GREAT_PEOPLE] Great Person tile improvement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NEW_DEAL_TEXT"> 
@@ -115646,7 +115662,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PARTY_LEADERSHIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science, and +2 [ICON_GOLD] Gold per city.
+				[COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_RESEARCH] Science, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold per city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PARTY_LEADERSHIP_TEXT"> 
@@ -115786,7 +115802,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards [COLOR_POSITIVE_TEXT]Barracks[ENDCOLOR], [COLOR_POSITIVE_TEXT]Armories[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Military Academies[ENDCOLOR]. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards [ICON_BUILDING_BARRACKS] Barracks, and +50% [ICON_PRODUCTION] Production towards [ICON_BUILDING_ARMORY] Armories and [ICON_BUILDING_MILITARY_ACADEMY] Military Academies. They each provide +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -116176,7 +116192,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Treasure Fleets[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold from [COLOR_POSITIVE_TEXT]Coast[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Ocean[ENDCOLOR] tiles without [COLOR_POSITIVE_TEXT]Sea[ENDCOLOR] Resources or Improvements.
+				[COLOR_POSITIVE_TEXT]Treasure Fleets[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from [COLOR_POSITIVE_TEXT]Coast[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Ocean[ENDCOLOR] tiles without Resources or Improvements. +1 [ICON_PRODUCTION] Production from [COLOR_POSITIVE_TEXT]Lake[ENDCOLOR] tiles without Resources or Improvements
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_TEXT"> 
@@ -136126,7 +136142,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				[ICON_PROPHET] Great Prophets may not be used to [ICON_MISSION_FOUND_RELIGION] [COLOR_WARNING_TEXT]Found or [ICON_MISSION_ENHANCE_RELIGION] Enhance[ENDCOLOR] a [ICON_RELIGION] Religion also cannot [COLOR_WARNING_TEXT]Create [ICON_BUILD_HOLY_SITE] Holy Sites[ENDCOLOR]. Instead they may Create Sacred Groves.  
+				Cost of the first [ICON_PROPHET] Great Prophet earned or bought with [ICON_PEACE] Faith is reduced by 50%. [ICON_PROPHET] Great Prophets may not be used to [ICON_MISSION_FOUND_RELIGION] [COLOR_WARNING_TEXT]Found or [ICON_MISSION_ENHANCE_RELIGION] Enhance[ENDCOLOR] a [ICON_RELIGION] Religion and may not [COLOR_WARNING_TEXT]Create [ICON_BUILD_HOLY_SITE] Holy Sites[ENDCOLOR]. Instead they may Create [COLOR_POSITIVE_TEXT]Sacred Groves[ENDCOLOR].  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TREASURY_RESOURCE_FOUND"> 
@@ -136806,7 +136822,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TIBET"> 
 			<Text>
-				The [ICON_CAPITAL] Capital and Cities founded by [COLOR_GREEN]Dalai Lama[ENDCOLOR] receive +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith upon the discovery of [ICON_TECH_DRAMA] [COLOR_CYAN]Drama and Poetry[ENDCOLOR]. Receive +1 of those yields for every Era you advance to after the Classical Era.
+				The [ICON_CAPITAL] Capital and the first City founded by a [COLOR_GREEN]Dalai Lama[ENDCOLOR] receive +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith upon the discovery of [ICON_TECH_DRAMA] [COLOR_CYAN]Drama and Poetry[ENDCOLOR]. Receive +1 of those yields for every Era you advance to after the Classical Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TIBET_SHORT"> 
@@ -137086,7 +137102,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN"> 
 			<Text>
-				Owned [ICON_OCCUPIED] Occupied Cities that follow your [ICON_RELIGION] Religion instantly receive a Courthouse. +2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from every Great Person Tile Improvement. Receive 2 free World Congress Delegates.
+				All units earn [ICON_PEACE] Faith from kills. Owned [ICON_OCCUPIED] Occupied Cities that follow your [ICON_RELIGION] Religion instantly receive a Courthouse. +2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from every Great Person Tile Improvement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VATICAN_SHORT"> 
@@ -142422,7 +142438,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
 			<Text>
-				Provides a free Recycling Center in the city in which it is built. +200% [ICON_PRODUCTION] Production when building Spaceship Parts.
+				Provides a free Recycling Center in the city in which it is built. +100% [ICON_PRODUCTION] Production when building Spaceship Parts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_QUOTE"> 
