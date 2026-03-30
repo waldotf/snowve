@@ -5,10 +5,7 @@
 			<Type>GAMEOPTION_SNOW_PENALTY</Type>
 			<Description>TXT_KEY_GAME_OPTION_SNOW_PENALTY</Description>
 			<Help>TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP</Help>
-			<Visible>true</Visible>
-			<Default>true</Default>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 	</GameOptions>
 	<Language_en_US>
