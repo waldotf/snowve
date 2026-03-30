@@ -661,7 +661,7 @@ Panels = {
 				-- Add 5% buffer above the peak and below the minimum
 				local buffer = (maxScore - minScore) * 0.05;
 				maxScore = math.ceil(maxScore + buffer);
-				minScore = math.floor(minScore - buffer);
+				-- minScore = math.floor(minScore - buffer);
 				
 				--We want a value that is nicely divisible by the number of vertical markers
 				local numSegments = #g_GraphVerticalMarkers - 1;
