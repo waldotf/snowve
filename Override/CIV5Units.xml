@@ -45737,19 +45737,19 @@ Fruitstrike
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<ResourceType>RESOURCE_MARBLE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<ResourceType>RESOURCE_STONE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_DUCAL_STABLE</BuildingType>
@@ -50565,12 +50565,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
@@ -55877,6 +55877,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
 		</Row>
 		<Row>
 			<ID>35</ID>
@@ -56013,6 +56014,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
 		</Row>
 		<Row>
 			<ID>36</ID>
@@ -64100,7 +64102,7 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>75</GreatPersonExpendGold>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<Experience>0</Experience>
@@ -240227,7 +240229,7 @@ Fruitstrike
 			<MedianTechPercentChange>0</MedianTechPercentChange>
 			<StrategicResourceMod>0</StrategicResourceMod>
 			<WonderProductionModifier>0</WonderProductionModifier>
-			<BuildingProductionModifier>50</BuildingProductionModifier>
+			<BuildingProductionModifier>30</BuildingProductionModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier>
@@ -259604,7 +259606,7 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<TraitType>TRAIT_VATICAN</TraitType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -259639,7 +259641,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 	</Trait_ImprovementYieldChanges>
 
 	<Table name="Trait_MaintenanceModifierUnitCombats">
@@ -311849,7 +311851,7 @@ Fruitstrike
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>

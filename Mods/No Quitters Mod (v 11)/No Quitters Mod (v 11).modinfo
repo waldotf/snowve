@@ -543,7 +543,6 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
       <UpdateDatabase>technologies/EmbassyTechChange.xml</UpdateDatabase>
       <UpdateDatabase>technologies/IronTechChanges.xml</UpdateDatabase>
       <UpdateDatabase>technologies/OpenBordersTechChange.xml</UpdateDatabase>
-      <UpdateDatabase>gameplay/CIV5GameOptions_Snow_Penalty.xml</UpdateDatabase>
       <UpdateDatabase>ui/GameSetupUI.xml</UpdateDatabase>
       <UpdateDatabase>ui/StagingRoomVersioning.xml</UpdateDatabase>
       <UpdateDatabase>unit_promotions/AirRepairChanges.xml</UpdateDatabase>
@@ -697,6 +696,7 @@ Big thanks to Delnar_Ersike for all of his code, fixes, and knowledge!!</Descrip
       <UpdateDatabase>gameplay/CIV5GameOptions_Relative_TurnTimers.xml</UpdateDatabase>
       <UpdateDatabase>gameplay/CIV5GameOptions_AutoPause_on_Active_Disconnect.xml</UpdateDatabase>
       <UpdateDatabase>gameplay/CIV5GameOptions_Randomized_Turn_Activation.xml</UpdateDatabase>
+      <UpdateDatabase>gameplay/CIV5GameOptions_Snow_Penalty.xml</UpdateDatabase>
       <UpdateDatabase>gameplay/CIV5GameOptions_Capitol_Gifting.xml</UpdateDatabase>
       <UpdateDatabase>gameplay/CIV5GameOptions_No_Tech_Cost_Total_Known_Team_Modifier.xml</UpdateDatabase>
       <UpdateDatabase>gameplay/AdjustKnownTechCostDiscount.xml</UpdateDatabase>
