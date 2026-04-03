@@ -2897,7 +2897,7 @@
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_HELP">
-		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, you only need 1 Cooperative building to unlock your Ideology. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
+		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, it unlocks at Economics. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_STRATEGY">
 		<Text>Unique Chilean Replacement for the Factory. As a normal Factory, it provides +4 Production, +10% Production and 2 Engineer Specialists. Unlike a normal Factory however, only 1 is needed to choose an Ideology. Requires 1 Coal.</Text>
