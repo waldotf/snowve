@@ -10,6 +10,109 @@
 
 <GameData>
 
+	<Table name="Trait_BuildingClassProductionModifiers">
+		<Column name="TraitType" type="text"  />
+		<Column name="BuildingClassType" type="text"  />
+		<Column name="ProductionModifier" type="integer"  />
+	</Table>
+	<Trait_BuildingClassProductionModifiers>
+		<Delete />
+		<!-- Manchuria Trait -->
+		<Row>
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<!-- England Trait -->
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<!-- Ireland Trait -->
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_GAELIC</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<!-- Turkey Trait -->
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WESTERNIZATION</TraitType> 
+			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
+			<ProductionModifier>50</ProductionModifier> 
+		</Row>
+	</Trait_BuildingClassProductionModifiers>
+
 	<Table name="Policy_GreatPersonImprovement_Adjacency_YieldBonus">
 		<Column name="PolicyType" type="text" reference="Policies(Type)" />
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" />
@@ -588,7 +691,6 @@
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
 	</Table>
 	<Civilization_Dummy_Policies>
-		
 		<Row>
 			<Type>CIVILIZATION_ENGLAND</Type>
 			<PolicyType>POLICY_DUMMY_ENGLAND</PolicyType>
@@ -608,10 +710,6 @@
 		<Row>
 			<Type>CIVILIZATION_TURKEY</Type>
 			<PolicyType>POLICY_DUMMY_TURKEY</PolicyType>
-		</Row>
-		<Row>
-			<Type>CIVILIZATION_IRELAND</Type>
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType>
 		</Row>
 	</Civilization_Dummy_Policies>
 
@@ -816,6 +914,13 @@
 			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
+			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_ImprovementYieldChanges>
 
@@ -40581,27 +40686,27 @@
 		<Row> 
 			<BuildingType>BUILDING_CARAVANSARY</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
-			<Quantity>1</Quantity> 
+			<Quantity>2</Quantity> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_SERAI</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
-			<Quantity>1</Quantity> 
+			<Quantity>2</Quantity> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MC_KOKH</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
-			<Quantity>1</Quantity> 
+			<Quantity>2</Quantity> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_HORDE_YAM_ROUTE</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
-			<Quantity>1</Quantity> 
+			<Quantity>2</Quantity> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MUGHALS_CARAVANSARY</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
-			<Quantity>1</Quantity> 
+			<Quantity>2</Quantity> 
 		</Row>
 	</Building_ResourceQuantity> 
 
@@ -42120,16 +42225,6 @@
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
 			<Experience>15</Experience> 
 		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
-			<Experience>15</Experience> 
-		</Row>
 
 	</Building_UnitCombatFreeExperiences> 
 
@@ -42157,11 +42252,6 @@
 			<Modifier>15</Modifier> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
-			<Modifier>15</Modifier> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_DUCAL_STABLE</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
 			<Modifier>15</Modifier> 
@@ -42189,11 +42279,6 @@
 		<Row> 
 			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<Modifier>15</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
 			<Modifier>15</Modifier> 
 		</Row>
 		<Row> 
@@ -42275,81 +42360,6 @@
 			<BuildingType>BUILDING_ZIMBABWE_TRAIT</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 			<Modifier>25</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
-			<Modifier>10</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType> 
-			<Modifier>10</Modifier> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType>
@@ -42997,7 +43007,17 @@
 		<Row> 
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_AMPHITHEATER</BuildingType> 
@@ -43415,11 +43435,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_CARAVANSARY</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
@@ -43471,18 +43486,8 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>3</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>3</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MURUS_GALLICUS</BuildingType> 
@@ -44142,6 +44147,8 @@
 		<Column name="TourismPerMountain" type="INTEGER" default="0" /> <!-- Gives X Tourism for each mountain in territory owned by the player, and within 3 tiles of this city -->
 		<Column name="GarrisonStrengthBonus" type="INTEGER" default="0" /> <!-- Raw strength added to the city if it has a garrison, regardless of the unit. Only effects defensive strenght and not Ranfed Strikes. Not In Hundredths, unlike <Defense> -->
 		<Column name="FreeGreatWorkCount" type="integer" default="0" /> <!-- Spawns X free great works of the kind the building can hold, of the Era the player is currently in. -->
+		<Column name="ExcessGrowth" type="integer" default="0"/> <!-- A local excess food modifier for the city. Excess food is food left over after citizens subract 2 per pop. -->
+		<Column name="MilitaryProductionMod" type="integer" default="0"/> <!-- Production modifier for all military units that also have a combat strength -->
     </Table>
 	<!-- NOTE: This table is organized, but don't feel like you need to follow it as it uses manually assigned IDs which can be combersome to change. Just add to the end. 
 	Most normal buildings are organized by when the base version appears on the tech tree, and have all the variants below them. Same with other kinds of buildings. 
@@ -46563,8 +46570,8 @@
 			<ConquestProb>66</ConquestProb> 
 			<PrereqTech>TECH_BIOLOGY</PrereqTech> 
 			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag> 
-			<PortraitIndex>49</PortraitIndex> 
-			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
+			<PortraitIndex>4</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
 			<ID>124</ID> 
@@ -47587,15 +47594,13 @@
 			<ConquestProb>100</ConquestProb> 
 			<MaxStartEra>ERA_CLASSICAL</MaxStartEra> 
 			<PrereqTech>TECH_ARCHERY</PrereqTech> 
-			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType> 
-			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
-			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
 			<ArtDefineTag>TEMPLE ARTEMIS</ArtDefineTag> 
 			<DisplayPosition>4</DisplayPosition> 
 			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashImage>WonderTempleArtemis.dds</WonderSplashImage> 
 			<WonderSplashAudio>AS2D_WONDER_SPEECH_TEMPLE_OF_ARTEMIS</WonderSplashAudio> 
-			<IconAtlas>WONDERS_DLC_ATLAS</IconAtlas> 
+			<IconAtlas>WONDERS_DLC_ATLAS</IconAtlas>
+			<ExcessGrowth>15</ExcessGrowth>
 		</Row>
 		<Row> 
 			<ID>178</ID> 
@@ -47713,13 +47718,17 @@
 			<ConquestProb>100</ConquestProb> 
 			<MaxStartEra>ERA_CLASSICAL</MaxStartEra> 
 			<FreePromotion>PROMOTION_STATUE_ZEUS</FreePromotion> 
-			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>  
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<PolicyBranchType>POLICY_BRANCH_HONOR</PolicyBranchType> 
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 
+			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
 			<ArtDefineTag>STATUE ZEUS</ArtDefineTag> 
 			<DisplayPosition>4</DisplayPosition> 
 			<PortraitIndex>2</PortraitIndex> 
 			<WonderSplashImage>WonderConceptTempleZues.dds</WonderSplashImage> 
 			<WonderSplashAudio>AS2D_WONDER_SPEECH_STATUE_OF_ZEUS</WonderSplashAudio> 
-			<IconAtlas>WONDERS_DLC_ATLAS</IconAtlas> 
+			<IconAtlas>WONDERS_DLC_ATLAS</IconAtlas>
+			<MilitaryProductionMod>10</MilitaryProductionMod> 
 		</Row>
 		<Row> 
 			<ID>183</ID> 
@@ -115698,6 +115707,11 @@
 		 <IconFontTexture>ICON_BUILDING1_FONT</IconFontTexture>
 		 <IconMapping>4</IconMapping>
 	  </Row>
+	   <Row>
+		 <IconName>ICON_BUILDING_REFINERY</IconName>
+		 <IconFontTexture>ICON_BUILDING1_FONT</IconFontTexture>
+		 <IconMapping>5</IconMapping>
+	  </Row>
 	  <Row>
 		 <IconName>ICON_BUILDING_BARRACKS</IconName>
 		 <IconFontTexture>ICON_BUILDING1_FONT</IconFontTexture>
@@ -115963,10 +115977,25 @@
          <IconFontTexture>ICON_BUILDING1_FONT</IconFontTexture>
          <IconMapping>63</IconMapping>
       </Row>
-      <Row>
+	   <Row>
          <IconName>ICON_BUILDING_COURTHOUSE</IconName>
          <IconFontTexture>ICON_BUILDING1_FONT</IconFontTexture>
          <IconMapping>64</IconMapping>
+      </Row>
+		<Row>
+         <IconName>ICON_WONDER_CIRCUS_MAXIMUS</IconName>
+         <IconFontTexture>ICON_BUILDING2_FONT</IconFontTexture>
+         <IconMapping>1</IconMapping>
+      </Row>
+	  <Row>
+         <IconName>ICON_BUILDING_AQUEDUCT</IconName>
+         <IconFontTexture>ICON_BUILDING3_FONT</IconFontTexture>
+         <IconMapping>1</IconMapping>
+      </Row>
+	   <Row>
+         <IconName>ICON_BUILDING_STONEWORKS</IconName>
+         <IconFontTexture>ICON_BUILDING3_FONT</IconFontTexture>
+         <IconMapping>2</IconMapping>
       </Row>
 	   <Row>
          <IconName>ICON_WONDER_PYRAMID</IconName>
@@ -118363,6 +118392,71 @@
       <IconFontTexture>ICON_EXP01_WONDER_FONT</IconFontTexture>
       <IconMapping>8</IconMapping>
     </Row>
+	<Row>
+      <IconName>ICON_WONDER_NATIONAL_TREASURY</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>1</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_NATIONAL_VISITING_CENTRE</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>2</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_FEATURE_SOLOMON</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>3</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_FEATURE_LAKE_VICTORIA</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>4</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_FEATURE_KILI</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>5</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_BOROBODUR</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>6</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_BROADWAY</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>7</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_GLOBE_THEATRE</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>8</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_TELESCOPE</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>9</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_RED_FORT</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>10</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_PARTHENON</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>11</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_PRORA</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>12</IconMapping>
+    </Row>
+	<Row>
+      <IconName>ICON_WONDER_UFFIZI</IconName>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconMapping>13</IconMapping>
+    </Row>
     <Row>
       <IconName>ICON_BUILDING_GRAND_TEMPLE</IconName>
       <IconFontTexture>ICON_EXP01_WONDER2_FONT</IconFontTexture>
@@ -119460,7 +119554,11 @@
       <IconFontTexture>ICON_EXP01_SCEN_UNIT_FONT</IconFontTexture>
       <IconFontTextureFile>unitatlas_scenario_exp_32</IconFontTextureFile>
     </Row>
-	 <Row>
+	<Row>
+      <IconFontTexture>ICON_EXP02_WONDER_FONT</IconFontTexture>
+      <IconFontTextureFile>wonderatlas_expansion2_32</IconFontTextureFile>
+    </Row>
+	<Row>
       <IconFontTexture>ICON_DLC05_ACTIONS_FONT</IconFontTexture>
       <IconFontTextureFile>UnitAction45_DLC_Korea</IconFontTextureFile>
     </Row>
@@ -205659,17 +205757,6 @@
 			<IconAtlas>POLICY_ATLAS</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved> 
 		</Row>
-		<Row> 
-			<ID>137</ID>
-			<Type>POLICY_DUMMY_ENGLAND</Type> 
-			<Description>Dummy</Description> 
-			<Civilopedia>Dummy</Civilopedia> 
-			<Help>NotVisible</Help>
-			<CultureCost>-1</CultureCost> 
-			<PortraitIndex>24</PortraitIndex> 
-			<IconAtlas>POLICY_ATLAS</IconAtlas> 
-			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
-		</Row>
 	</Policies> 
 
 	<Table name="PolicyBranchTypes">
@@ -206648,94 +206735,6 @@
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType> 
 			<ProductionModifier>50</ProductionModifier> 
 		</Row>
-		<!-- England Trait -->
-		<Row> 
-			<PolicyType>POLICY_DUMMY_ENGLAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_ENGLAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType> 
-			<ProductionModifier>100</ProductionModifier> 
-		</Row>
-		<!-- Ireland Trait -->
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
-			<ProductionModifier>15</ProductionModifier> 
-		</Row>
-		<!-- Turkey Trait -->
-		<Row> 
-			<PolicyType>POLICY_DUMMY_TURKEY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_TURKEY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_TURKEY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DUMMY_TURKEY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
 		<Row> 
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType> 
@@ -207053,18 +207052,12 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<YieldChange>2</YieldChange> 
 		</Row>
-		<Row> 
-			<PolicyType>POLICY_HONOR_FINISHER</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<YieldChange>2</YieldChange> 
-		</Row>
 		<!-- Piety Opener -->
 		 <Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<YieldChange>2</YieldChange> 
+			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 
@@ -223171,12 +223164,14 @@
 	<Trait_CapitalTechYieldChange>
 		<Delete />
 		<!-- France -->
+		<!-- v34.13 change
 		<Row>
 			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
 			<TechType>TECH_ACOUSTICS</TechType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>15</YieldChange>
 		</Row>
+		-->
 	</Trait_CapitalTechYieldChange>
 
 	<Table name="Trait_CapitalYieldChange">
@@ -223265,6 +223260,42 @@
             <TraitType>TRAIT_ARGENTINA</TraitType>
             <BuildType>BUILD_FARM</BuildType>
             <Time>400</Time>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_MINE</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+        <Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_QUARRY</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_CAMP</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_FISHING_BOATS</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_PLANTATION</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
+        </Row>
+		<Row>
+            <TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
+            <BuildType>BUILD_RUBBER_PLANTATION</BuildType>
+            <Time>400</Time>
+			<ResourceClassRequired>RESOURCECLASS_LUXURY</ResourceClassRequired>
         </Row>
     </Trait_BuildImprovementBuildTimeOverride>
 	
@@ -225790,128 +225821,128 @@
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAND_TRADE_GOLD</TraitType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<!-- Scotland -->
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		 <Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		 <Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
 			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<!-- Mughals -->
 		<Row>
@@ -226224,6 +226255,319 @@
 			<TraitType>TRAIT_MUGHALS</TraitType>
 			<BuildingClassType>BUILDINGCLASS_INTERNATIONAL_SPACE_STATION</BuildingClassType>
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<!-- France -->
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE_ARTEMIS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_STONEHENGE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GREAT_LIBRARY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PYRAMID</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MAUSOLEUM_HALICARNASSUS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_STATUE_ZEUS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GREAT_LIGHTHOUSE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HANGING_GARDEN</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TERRACOTTA_ARMY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ORACLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MOSQUE_OF_DJENNE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PARTHENON</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PETRA</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GREAT_WALL</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSUS</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HAGIA_SOPHIA</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BOROBUDUR</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CHICHEN_ITZA</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_LAKE_WONDER</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_MACHU_PICHU</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ALTHING</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TOWER_OF_BELEM</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ANGKOR_WAT</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ALHAMBRA</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_NOTRE_DAME</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_SISTINE_CHAPEL</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_LEANING_TOWER</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GLOBE_THEATER</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HIMEJI_CASTLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL_OF_VENICE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PORCELAIN_TOWER</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_TAJ_MAHAL</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_UFFIZI</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_RED_FORT</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_LOUVRE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BIG_BEN</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_NEUSCHWANSTEIN</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BRANDENBURG_GATE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_EIFFEL_TOWER</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_BROADWAY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_STATUE_OF_LIBERTY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PRORA_RESORT</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_KREMLIN</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PANAMA</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CRISTO_REDENTOR</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_CN_TOWER</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_PENTAGON</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_SYDNEY_OPERA_HOUSE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row> 
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_GREAT_FIREWALL</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_HUBBLE</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ENHANCED_CULTURE</TraitType>
+			<BuildingClassType>BUILDINGCLASS_INTERNATIONAL_SPACE_STATION</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
 		</Row> 
 		<!-- Hungary -->
@@ -227309,7 +227653,7 @@
 			<Type>TRAIT_GAELIC</Type>
 			<Description>TXT_KEY_TRAIT_GAELIC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_GAELIC_SHORT</ShortDescription>
-			<!-- Uses a Dummy Policy "POLICY_DUMMY_IRELAND" -->
+			<!-- Trait_BuildingClassProductionModifiers -->
 			<!-- Trait_BuildingClassHappinessChanges -->
 		</Row>
 		<Row> 
