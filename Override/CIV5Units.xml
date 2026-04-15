@@ -33,8 +33,9 @@ Fruitstrike
 		<Row>
 			<DamageLevel>1</DamageLevel>
 			<Radius>1</Radius>
-			<Damage>50</Damage>
+			<Damage>75</Damage>
 			<Turns>1</Turns>
+			<CityDamage>25</CityDamage>
 		</Row>
 		<Row>
 			<DamageLevel>2</DamageLevel>
@@ -60,14 +61,14 @@ Fruitstrike
 			<Radius>1</Radius>
 			<Damage>100</Damage>
 			<Turns>3</Turns>
-			<CityDamage>100</CityDamage>
+			<CityDamage>75</CityDamage>
 		</Row>
 		<Row>
 			<DamageLevel>3</DamageLevel>
 			<Radius>2</Radius>
-			<Damage>100</Damage>
+			<Damage>75</Damage>
 			<Turns>3</Turns>
-			<CityDamage>100</CityDamage>
+			<CityDamage>75</CityDamage>
 		</Row>
 	</NukeDamage>
 	<!-- new tables from the community patch dll -->

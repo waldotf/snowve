@@ -143827,7 +143827,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY">
 			<Text>
-				The Tactical Nuke is the spot removal of the Information Era. Use it to annihilate a particular unit to get past it.
+				The Tactical Nuke deals: [NEWLINE] Target tile: 100 damage, 50 if in city [NEWLINE]Radius 1: 75 damage, 25 if in city [NEWLINE]Leaves 2 turns of fallout on the target tile and 1 on the first ring.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
@@ -143847,7 +143847,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE_STRATEGY">
 			<Text>
-				The Dirty Nuke is an area-denial weapon. Use it to poison the land and make it so your opponent doesn't want to stand there.
+				The Dirty Nuke deals 30 damage to each unit in a 1-tile radius, or 0 to any unit in a city. It leaves 3 turns of fallout on affected tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
@@ -143887,7 +143887,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE_STRATEGY">
 			<Text>
-				The ICBM is the last word in nuclear units.
+			The ICBM deals:
+			[NEWLINE]Target tile: 100 damage [NEWLINE]Radius 1: 100 damage, 75 to units in cities [NEWLINE]Radius 2: 75 damage, 75 to units in cities [NEWLINE]Leaves 3 turns of fallout.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
