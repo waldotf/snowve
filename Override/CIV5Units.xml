@@ -240199,7 +240199,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>POLICY_FOUR_YEAR_PLAN</Type>
 			<Description>TXT_KEY_POLICY_FOUR_YEAR_PLAN</Description>
 			<Civilopedia>TXT_KEY_POLICY_FOUR_YEAR_PLAN_TEXT</Civilopedia>
@@ -240358,7 +240358,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>POLICY_DUMMY_REFORMATION</Type>
 			<Description>TXT_KEY_POLICY_REFORMATION</Description>
