@@ -275218,6 +275218,10 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
@@ -275232,6 +275236,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_EMBARKATION</PromotionType>
