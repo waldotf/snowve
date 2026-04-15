@@ -4393,7 +4393,7 @@
 			<Text>[COLOR_CYAN]Fast Hand[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE][NEWLINE]With this option enabled, given the turns are simultaneous and the turn timer is active, Units may no longer paradrop and Airplanes may no longer be set to intercept during the second half of the Turn Timer (planes still intercept enemy aircraft if set before).</Text>
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE][NEWLINE]With this option enabled, given the turns are simultaneous and the turn timer is active, Units may no longer paradrop during the second half of the turn timer and Airplanes may no longer be set to intercept after the first quarter of the Turn Timer (planes still intercept enemy aircraft if set before).</Text>
 		</Row>
 	
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN">
@@ -141018,7 +141018,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP"> 
 			<Text>
-				Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +3 [ICON_GOLD] Gold.
+				Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold. Gain 75 [ICON_GOLD] Gold upon spawning a Great Person.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE"> 

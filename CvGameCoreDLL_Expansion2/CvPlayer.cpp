@@ -15362,44 +15362,6 @@ void CvPlayer::DoUnitKilledCombat(PlayerTypes eKilledPlayer, UnitTypes eUnitType
 /// Do effects when a GP is consumed
 void CvPlayer::DoGreatPersonExpended(UnitTypes eGreatPersonUnit)
 {
-	// Gold gained
-	int iExpendGold = GetGreatPersonExpendGold();
-	if(iExpendGold > 0)
-	{
-		GetTreasury()->ChangeGold(iExpendGold);
-
-		if(isHuman() && !GC.getGame().isGameMultiPlayer() && GET_PLAYER(GC.getGame().getActivePlayer()).isLocalPlayer())
-		{
-			// Update Steam stat and check achievement
-			const int HALICARNASSUS_ACHIEVEMENT_GOLD = 1000;
-			int iHalicarnassus = GC.getInfoTypeForString("BUILDINGCLASS_MAUSOLEUM_HALICARNASSUS");
-			// Does player have DLC_06, and if so, do they have the Mausoleum of Halicarnassus?
-			if(iHalicarnassus != -1 && getBuildingClassCount((BuildingClassTypes)iHalicarnassus) >= 1)
-			{
-				BuildingTypes eHalicarnassus = (BuildingTypes)GC.getInfoTypeForString("BUILDING_MAUSOLEUM_HALICARNASSUS");
-				CvBuildingEntry* pHalicarnassusInfo = GC.getBuildingInfo(eHalicarnassus);
-#ifdef AUI_WARNING_FIXES
-				int iHalicarnassusGold = 0;
-				if (pHalicarnassusInfo)
-					iHalicarnassusGold = pHalicarnassusInfo->GetGreatPersonExpendGold();
-#else
-				int iHalicarnassusGold = pHalicarnassusInfo->GetGreatPersonExpendGold();
-#endif
-#ifdef STEAM_REPORTING
-				int32 iTotalHalicarnassusGold = 0;
-				if(gDLL->GetSteamStat(ESTEAMSTAT_HALICARNASSUSGOLDEARNED, &iTotalHalicarnassusGold))
-				{
-					iTotalHalicarnassusGold += iHalicarnassusGold;
-					gDLL->SetSteamStat(ESTEAMSTAT_HALICARNASSUSGOLDEARNED, iTotalHalicarnassusGold);
-					if(iTotalHalicarnassusGold >= HALICARNASSUS_ACHIEVEMENT_GOLD)
-					{
-						gDLL->UnlockAchievement(ACHIEVEMENT_SPECIAL_HALICARNASSUS_GOLD);
-					}
-				}
-#endif
-			}
-		}
-	}
 
 	// Faith gained
 	ReligionTypes eReligionFounded = GetReligions()->GetReligionCreatedByPlayer();
@@ -24856,6 +24818,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #else
 										incrementGreatGeneralsCreated();
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 #ifdef NQ_WAR_HERO
 										if (IsWarHero())
@@ -24871,6 +24839,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #else
 										incrementGreatAdmiralsCreated();
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										CvPlot *pSpawnPlot = GetGreatAdmiralSpawnPlot(pNewUnit);
 										if (pNewUnit->plot() != pSpawnPlot)
 										{
@@ -24891,6 +24865,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumProphetsTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_WRITER"))
 									{
@@ -24899,6 +24879,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumWritersTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 
 										if (pNewUnit->getUnitInfo().GetOneShotTourism() > 0)
 										{
@@ -24914,6 +24900,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumArtistsTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 									}							
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
@@ -24923,6 +24915,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumMusiciansTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
 									// GJS: begin separation of great people
@@ -24935,6 +24933,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumScientistsTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
@@ -24944,6 +24948,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumEngineersTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
@@ -24953,6 +24963,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumMerchantsTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PATRON"))
@@ -24962,6 +24978,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef ENHANCED_GRAPHS
 										ChangeNumProphetsTotal(1);
 #endif
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
@@ -24972,6 +24994,12 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 									// GJS: end separation of great people
 									else if(pNewUnit->IsGreatPerson())
 									{
+										// Gold gained
+										int iExpendGold = GetGreatPersonExpendGold();
+										if(iExpendGold > 0)
+										{
+											GetTreasury()->ChangeGold(iExpendGold);
+										}
 										incrementGreatPeopleCreated();
 										pNewUnit->jumpToNearestValidPlot();
 									}

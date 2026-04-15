@@ -6568,6 +6568,12 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 				eLoopUnit = (UnitTypes)playerCivilization.getCivilizationUnits(iUnitClass);
 				iDefaultAI = GC.GetGameUnits()->GetEntry(eLoopUnit)->GetDefaultUnitAIType();
 				pNewUnitPlot = kPlayer.addFreeUnit(eLoopUnit,(UnitAITypes)iDefaultAI);
+				// Gold gained
+				int iExpendGold = kPlayer.GetGreatPersonExpendGold();
+				if(iExpendGold > 0)
+				{
+					kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+				}
 #ifdef ENHANCED_GRAPHS
 				if (GC.GetGameUnits()->GetEntry(eLoopUnit)->GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
 				{

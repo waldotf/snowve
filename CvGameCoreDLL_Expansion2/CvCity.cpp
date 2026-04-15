@@ -6921,6 +6921,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #else
 								owningPlayer.incrementGreatGeneralsCreated();
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 #ifdef NQ_WAR_HERO
 								if (owningPlayer.IsWarHero())
 								{
@@ -6935,6 +6941,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #else
 								owningPlayer.incrementGreatAdmiralsCreated();
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								CvPlot *pSpawnPlot = owningPlayer.GetGreatAdmiralSpawnPlot(pFreeUnit);
 								if (pFreeUnit->plot() != pSpawnPlot)
 								{
@@ -6948,6 +6960,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumWritersTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}							
@@ -6958,6 +6976,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumArtistsTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}							
@@ -6968,6 +6992,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumMusiciansTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}
@@ -6979,6 +7009,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumScientistsTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}
@@ -6989,6 +7025,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumEngineersTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}
@@ -6999,11 +7041,23 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumMerchantsTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}
 							else if (pkUnitInfo->GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PATRON"))
 							{
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								// Ashwin - make the patron actually count
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false); // Could not find a valid spot! why am I duplicating comments I don't understand?
@@ -7015,12 +7069,24 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumProphetsTotal(1);
 #endif
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
 							}
 							// GJS: End separation of great people
 							else if (pFreeUnit->IsGreatPerson())
 							{
+								// Gold gained
+								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
+								if(iExpendGold > 0)
+								{
+									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+								}
 								// GJS NQMP - Free Great Person is now actually free
 								//owningPlayer.incrementGreatPeopleCreated();
 								if (!pFreeUnit->jumpToNearestValidPlot())
