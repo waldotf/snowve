@@ -33,8 +33,9 @@ Fruitstrike
 		<Row>
 			<DamageLevel>1</DamageLevel>
 			<Radius>1</Radius>
-			<Damage>50</Damage>
+			<Damage>75</Damage>
 			<Turns>1</Turns>
+			<CityDamage>25</CityDamage>
 		</Row>
 		<Row>
 			<DamageLevel>2</DamageLevel>
@@ -60,14 +61,14 @@ Fruitstrike
 			<Radius>1</Radius>
 			<Damage>100</Damage>
 			<Turns>3</Turns>
-			<CityDamage>100</CityDamage>
+			<CityDamage>75</CityDamage>
 		</Row>
 		<Row>
 			<DamageLevel>3</DamageLevel>
 			<Radius>2</Radius>
-			<Damage>100</Damage>
+			<Damage>75</Damage>
 			<Turns>3</Turns>
-			<CityDamage>100</CityDamage>
+			<CityDamage>75</CityDamage>
 		</Row>
 	</NukeDamage>
 	<!-- new tables from the community patch dll -->
@@ -45737,19 +45738,19 @@ Fruitstrike
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<ResourceType>RESOURCE_MARBLE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<ResourceType>RESOURCE_STONE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_DUCAL_STABLE</BuildingType>
@@ -50565,12 +50566,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MAUSOLEUM_HALICARNASSUS</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
@@ -64102,7 +64103,7 @@ Fruitstrike
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GreatPersonExpendGold>75</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<Experience>0</Experience>
@@ -89583,7 +89584,7 @@ Fruitstrike
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>1</XBuiltTriggersIdeologyChoice>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
 			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
@@ -89593,7 +89594,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_FACTORY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
+			<PrereqTech>TECH_ECONOMICS</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>2</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -139405,7 +139406,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>SNOW_HEAL_RATE</Name>
-			<Value>5</Value>
+			<Value>0</Value>
 		</Row>
 		<Row>
 			<Name>ATTACK_SAME_STRENGTH_MIN_DAMAGE</Name>
@@ -240198,7 +240199,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>POLICY_FOUR_YEAR_PLAN</Type>
 			<Description>TXT_KEY_POLICY_FOUR_YEAR_PLAN</Description>
 			<Civilopedia>TXT_KEY_POLICY_FOUR_YEAR_PLAN_TEXT</Civilopedia>
@@ -240357,7 +240358,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>POLICY_DUMMY_REFORMATION</Type>
 			<Description>TXT_KEY_POLICY_REFORMATION</Description>
@@ -245313,7 +245314,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<ProductionModifier>50</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 	</Policy_UnitCombatProductionModifiers>
 
@@ -275217,6 +275218,10 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
@@ -275231,6 +275236,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_EMBARKATION</PromotionType>

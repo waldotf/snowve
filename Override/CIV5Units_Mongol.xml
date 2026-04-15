@@ -2897,7 +2897,7 @@
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_HELP">
-		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, you only need 1 Cooperative building to unlock your Ideology. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
+		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, it unlocks at Economics. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_STRATEGY">
 		<Text>Unique Chilean Replacement for the Factory. As a normal Factory, it provides +4 Production, +10% Production and 2 Engineer Specialists. Unlike a normal Factory however, only 1 is needed to choose an Ideology. Requires 1 Coal.</Text>
@@ -4393,7 +4393,7 @@
 			<Text>[COLOR_CYAN]Fast Hand[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SPOILS_OF_WAR_HELP">
-			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE][NEWLINE]With this option enabled, given the turns are simultaneous and the turn timer is active, Units may no longer paradrop and Airplanes may no longer be set to intercept during the second half of the Turn Timer (planes still intercept enemy aircraft if set before).</Text>
+			<Text>[COLOR_CYAN]Experimental[ENDCOLOR][NEWLINE][NEWLINE]With this option enabled, given the turns are simultaneous and the turn timer is active, Units may no longer paradrop during the second half of the turn timer and Airplanes may no longer be set to intercept after the first quarter of the Turn Timer (planes still intercept enemy aircraft if set before).</Text>
 		</Row>
 	
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN">
@@ -11922,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.16.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.17[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66791,7 +66791,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.16.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.17[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101471,7 +101471,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.16.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.17[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112374,7 +112374,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters; +50% toward Nukes. Air and Helicopter Units recieve +15 Experience.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units recieve +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -141018,7 +141018,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_HELP"> 
 			<Text>
-				Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +3 [ICON_GOLD] Gold.
+				Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian or [ICON_RES_STONE] Stone worked by this City produces +2 [ICON_GOLD] Gold. Gain 75 [ICON_GOLD] Gold upon spawning a Great Person.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_QUOTE"> 
@@ -143827,7 +143827,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY">
 			<Text>
-				The Tactical Nuke is the spot removal of the Information Era. Use it to annihilate a particular unit to get past it.
+				The Tactical Nuke deals: [NEWLINE] Target tile: 100 damage, 50 if in city [NEWLINE]Radius 1: 75 damage, 25 if in city [NEWLINE]Leaves 2 turns of fallout on the target tile and 1 on the first ring.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
@@ -143847,7 +143847,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE_STRATEGY">
 			<Text>
-				The Dirty Nuke is an area-denial weapon. Use it to poison the land and make it so your opponent doesn't want to stand there.
+				The Dirty Nuke deals 30 damage to each unit in a 1-tile radius, or 0 to any unit in a city. It leaves 3 turns of fallout on affected tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
@@ -143887,7 +143887,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE_STRATEGY">
 			<Text>
-				The ICBM is the last word in nuclear units.
+			The ICBM deals:
+			[NEWLINE]Target tile: 100 damage [NEWLINE]Radius 1: 100 damage, 75 to units in cities [NEWLINE]Radius 2: 75 damage, 75 to units in cities [NEWLINE]Leaves 3 turns of fallout.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
