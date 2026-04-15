@@ -3667,6 +3667,12 @@ void CvCityCitizens::DoSpawnGreatPerson(UnitTypes eUnit, bool bIncrementCount, b
 	if (bSpawnWithNoExpendedTrigger)
 		newUnit->SetIgnoreExpended(true);
 #endif
+	// Gold gained
+	int iExpendGold = kPlayer.GetGreatPersonExpendGold();
+	if(iExpendGold > 0)
+	{
+		kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+	}
 
 	// Bump up the count
 	if(bIncrementCount && !bCountAsProphet)

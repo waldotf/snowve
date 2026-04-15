@@ -33,8 +33,9 @@ Fruitstrike
 		<Row>
 			<DamageLevel>1</DamageLevel>
 			<Radius>1</Radius>
-			<Damage>50</Damage>
+			<Damage>75</Damage>
 			<Turns>1</Turns>
+			<CityDamage>25</CityDamage>
 		</Row>
 		<Row>
 			<DamageLevel>2</DamageLevel>
@@ -60,14 +61,14 @@ Fruitstrike
 			<Radius>1</Radius>
 			<Damage>100</Damage>
 			<Turns>3</Turns>
-			<CityDamage>100</CityDamage>
+			<CityDamage>75</CityDamage>
 		</Row>
 		<Row>
 			<DamageLevel>3</DamageLevel>
 			<Radius>2</Radius>
-			<Damage>100</Damage>
+			<Damage>75</Damage>
 			<Turns>3</Turns>
-			<CityDamage>100</CityDamage>
+			<CityDamage>75</CityDamage>
 		</Row>
 	</NukeDamage>
 	<!-- new tables from the community patch dll -->
@@ -55877,6 +55878,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
 		</Row>
 		<Row>
 			<ID>35</ID>
@@ -56013,6 +56015,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
 		</Row>
 		<Row>
 			<ID>36</ID>
@@ -89581,7 +89584,7 @@ Fruitstrike
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>1</XBuiltTriggersIdeologyChoice>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
 			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
@@ -89591,7 +89594,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_FACTORY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech>
+			<PrereqTech>TECH_ECONOMICS</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>2</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -139403,7 +139406,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>SNOW_HEAL_RATE</Name>
-			<Value>5</Value>
+			<Value>0</Value>
 		</Row>
 		<Row>
 			<Name>ATTACK_SAME_STRENGTH_MIN_DAMAGE</Name>
@@ -240196,7 +240199,7 @@ Fruitstrike
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<Type>POLICY_FOUR_YEAR_PLAN</Type>
 			<Description>TXT_KEY_POLICY_FOUR_YEAR_PLAN</Description>
 			<Civilopedia>TXT_KEY_POLICY_FOUR_YEAR_PLAN_TEXT</Civilopedia>
@@ -240227,7 +240230,7 @@ Fruitstrike
 			<MedianTechPercentChange>0</MedianTechPercentChange>
 			<StrategicResourceMod>0</StrategicResourceMod>
 			<WonderProductionModifier>0</WonderProductionModifier>
-			<BuildingProductionModifier>50</BuildingProductionModifier>
+			<BuildingProductionModifier>30</BuildingProductionModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier>
@@ -240355,7 +240358,7 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
+		</Row> -->
 		<Row>
 			<Type>POLICY_DUMMY_REFORMATION</Type>
 			<Description>TXT_KEY_POLICY_REFORMATION</Description>
@@ -245311,7 +245314,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<ProductionModifier>50</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 	</Policy_UnitCombatProductionModifiers>
 
@@ -259604,7 +259607,7 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<TraitType>TRAIT_VATICAN</TraitType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -259639,7 +259642,7 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
-		</Row>
+		</Row> -->
 	</Trait_ImprovementYieldChanges>
 
 	<Table name="Trait_MaintenanceModifierUnitCombats">
@@ -275215,6 +275218,10 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
@@ -275229,6 +275236,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_EMBARKATION</PromotionType>
@@ -311849,7 +311860,7 @@ Fruitstrike
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
