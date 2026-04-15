@@ -245314,7 +245314,7 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
 			<UnitCombatType>UNITCOMBAT_NUKE</UnitCombatType>
-			<ProductionModifier>50</ProductionModifier>
+			<ProductionModifier>25</ProductionModifier>
 		</Row>
 	</Policy_UnitCombatProductionModifiers>
 
