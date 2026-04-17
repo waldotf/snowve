@@ -279,7 +279,7 @@
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<Cost>300</Cost>
 			<YieldType>YIELD_FAITH</YieldType>
-			<IncrementalCostPerCity>50</IncrementalCostPerCity>
+			<IncrementalCostPerCity>75</IncrementalCostPerCity>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
