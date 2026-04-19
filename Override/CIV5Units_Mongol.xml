@@ -12,25 +12,25 @@
 	<Language_en_US>
 		<!-- Version Number, Leave at top -->
 		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD v34.14</Text>
+			<Text>LEKMOD v34.15</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.14[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.15[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.14[ENDCOLOR]  
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.15[ENDCOLOR]  
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD v34.14[ENDCOLOR] 
+				[COLOR_POSITIVE_TEXT]LEKMOD v34.15[ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_GAME_OPTION_SCUFFED_VERSION_CHECKER">
-			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.14[ENDCOLOR]</Text>
+			<Text>[COLOR_POSITIVE_TEXT]LEKMOD v34.15[ENDCOLOR]</Text>
 		</Row>
 		<!-- END VERSION -->
 
@@ -19241,7 +19241,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ORSZ_HELP"> 
 			<Text>
-				Replaces the Palace. A second Palace may be constructed to move the [ICON_CAPITAL] Capital. It may be sold.[NEWLINE][NEWLINE]Provides +25% [ICON_GREAT_PEOPLE] Great People generation and +10% [ICON_PRODUCTION] Production towards buildings after Chivalry is researched.
+				Replaces the Palace. A second Palace may be constructed to move the [ICON_CAPITAL] Capital. It may be sold.[NEWLINE][NEWLINE]Provides +25% [ICON_GREAT_PEOPLE] Great People generation and +10% [ICON_PRODUCTION] Production towards buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OUTREMER"> 
@@ -136694,7 +136694,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Luxury Resources[ENDCOLOR] are improved twice as fast. +2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] from [COLOR_POSITIVE_TEXT]Breweries[ENDCOLOR], [COLOR_POSITIVE_TEXT]Censer Makers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Gem Cutters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Grocers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Mints[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Textile Mills[ENDCOLOR].[ICON_RES_OIL] Oil Resources are doubled.
+				[COLOR_POSITIVE_TEXT]Luxury Resources[ENDCOLOR] are improved twice as fast. +2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] from [COLOR_POSITIVE_TEXT]Breweries[ENDCOLOR], [COLOR_POSITIVE_TEXT]Censer Makers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Gem Cutters[ENDCOLOR], [COLOR_POSITIVE_TEXT]Grocers[ENDCOLOR], [COLOR_POSITIVE_TEXT]Mints[ENDCOLOR], and [COLOR_POSITIVE_TEXT]Textile Mills[ENDCOLOR]. [ICON_RES_OIL] Oil Resources are doubled.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2_SHORT"> 
