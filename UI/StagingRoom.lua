@@ -2047,8 +2047,10 @@ local scivs = {
 	"Nubia", 
 	"Rome", 
 	"Sparta",
+	"Feline Empire",
 	"Greece",
 	"Uruguay",
+	"Hawaii",
 	"Wales"
 }
 
@@ -2061,12 +2063,12 @@ local acivs = {
     "Germany", 
     "Maori", "Madagascar", "Maya",
     "Netherlands",
-	"Feline Empire",
 	"Philippines", 
     "Persia", "Prussia",
     "Russia",
     "Siam",
-    "Zulu"
+    "Zulu",
+	"Brunei"
 }
 
 local bcivs = {

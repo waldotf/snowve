@@ -304,6 +304,36 @@ Panels = {
 		SegmentsByPlayer = {},
 		GraphLegendsByPlayer = {},
 		PlayerGraphColors = {},
+		XRangeBoundsMin = nil,
+		XRangeBoundsMax = nil,
+		XRangeMinTurn = nil,
+		XRangeMaxTurn = nil,
+		SuppressRangeSliderCallbacks = false,
+
+		UpdateRangeControls = function(panel)
+			local minBound = panel.XRangeBoundsMin;
+			local maxBound = panel.XRangeBoundsMax;
+			local minTurn = panel.XRangeMinTurn;
+			local maxTurn = panel.XRangeMaxTurn;
+
+			if(minBound == nil or maxBound == nil or minTurn == nil or maxTurn == nil) then
+				return;
+			end
+
+			Controls.GraphStartTurnLabel:SetText("Start: " .. Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", minTurn));
+			Controls.GraphEndTurnLabel:SetText("End: " .. Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", maxTurn));
+
+			local turnRange = maxBound - minBound;
+			panel.SuppressRangeSliderCallbacks = true;
+			if(turnRange > 0) then
+				Controls.GraphStartTurnSlider:SetValue((minTurn - minBound) / turnRange);
+				Controls.GraphEndTurnSlider:SetValue((maxTurn - minBound) / turnRange);
+			else
+				Controls.GraphStartTurnSlider:SetValue(0);
+				Controls.GraphEndTurnSlider:SetValue(1);
+			end
+			panel.SuppressRangeSliderCallbacks = false;
+		end,
 		
 		
 		-- This method will pad the horizontal values if they are too small so that they show up correctly
@@ -447,8 +477,7 @@ Panels = {
 				if(color == nil) then
 					return
 				end
-									
-				local xScale = graphWidth / (maxX - minX);
+								
 				
 				local lineSegments = {};
 				
@@ -566,12 +595,73 @@ Panels = {
 				maxTurn = finalTurn;
 				print("min and max turn set to default values")
 			end
-			
-			RefreshHorizontalScales(minTurn, maxTurn)
+
+			minTurn = 0;
+
+			panel.XRangeBoundsMin = minTurn;
+			panel.XRangeBoundsMax = maxTurn;
+
+			if(panel.XRangeMinTurn == nil or panel.XRangeMaxTurn == nil) then
+				panel.XRangeMinTurn = minTurn;
+				panel.XRangeMaxTurn = maxTurn;
+			end
+
+			if(panel.XRangeMinTurn < minTurn) then
+				panel.XRangeMinTurn = minTurn;
+			end
+
+			if(panel.XRangeMaxTurn > maxTurn) then
+				panel.XRangeMaxTurn = maxTurn;
+			end
+
+			if(panel.XRangeMinTurn > panel.XRangeMaxTurn) then
+				panel.XRangeMinTurn = minTurn;
+				panel.XRangeMaxTurn = maxTurn;
+			end
+
+			if(panel.XRangeMaxTurn == panel.XRangeMinTurn and maxTurn > minTurn) then
+				panel.XRangeMaxTurn = panel.XRangeMinTurn + 1;
+			end
+
+			local graphMinTurn = panel.XRangeMinTurn;
+			local graphMaxTurn = panel.XRangeMaxTurn;
+
+			RefreshHorizontalScales(graphMinTurn, graphMaxTurn)
+			panel:UpdateRangeControls();
+
+			-- Recalculate min/max score for only the visible turn range
+			if(graphMinTurn ~= minTurn or graphMaxTurn ~= maxTurn) then
+				local rangeMaxScore = 0;
+				local rangeMinScore = nil;
+				for i,v in ipairs(playerInfos) do
+					for turn, score in pairs(v.Scores) do
+						if(turn >= graphMinTurn and turn <= graphMaxTurn) then
+							local s = score[indexName];
+							if(s) then
+								if(s > rangeMaxScore) then
+									rangeMaxScore = s;
+								end
+								if(rangeMinScore == nil or s < rangeMinScore) then
+									rangeMinScore = s;
+								end
+							end
+						end
+					end
+				end
+				if(rangeMinScore ~= nil) then
+					minScore = rangeMinScore;
+					maxScore = rangeMaxScore;
+				end
+			end
 
 			if(minScore ~= nil) then	-- this usually means that there were no values for that dataset.
 				
 				Controls.NoGraphData:SetHide(true);
+				
+				-- Add 5% buffer above the peak and below the minimum
+				local buffer = (maxScore - minScore) * 0.05;
+				maxScore = math.ceil(maxScore + buffer);
+				-- minScore = math.floor(minScore - buffer);
 				
 				--We want a value that is nicely divisible by the number of vertical markers
 				local numSegments = #g_GraphVerticalMarkers - 1;
@@ -586,12 +676,15 @@ Panels = {
 				
 				for i,v in ipairs(playerInfos) do
 					local graphLegend = panel.GraphLegendsByPlayer[i];
-					local isHidden = not graphLegend.ShowHide:IsChecked();
-				
-					panel.SegmentsByPlayer[i] = DrawGraph(v, panel.PlayerGraphColors[i], indexName, graphWidth, minTurn, maxTurn, YScale, minScore); 
+					local isHidden = false;
+					if graphLegend then
+						isHidden = not graphLegend.ShowHide:IsChecked();
+					end
+
+					panel.SegmentsByPlayer[i] = DrawGraph(v, panel.PlayerGraphColors[i], indexName, graphWidth, graphMinTurn, graphMaxTurn, YScale, minScore); 
 					if(isHidden == true) then
 						for _, instance in ipairs(panel.SegmentsByPlayer[i]) do
-							instance.LineSegment:SetHide(true);					
+							instance.LineSegment:SetHide(true);                    
 						end
 					end
 				end
@@ -1093,6 +1186,12 @@ end
 
 function Refresh()
 	print("Refreshing Replay Viewer");
+
+	local graphPanel = Panels[2];
+	graphPanel.XRangeBoundsMin = nil;
+	graphPanel.XRangeBoundsMax = nil;
+	graphPanel.XRangeMinTurn = nil;
+	graphPanel.XRangeMaxTurn = nil;
 	
 	for i,v in ipairs(Panels) do
 		v:Refresh();
@@ -1140,6 +1239,11 @@ function ShowHideHandler( bIsHide )
 		graphPanel.SegmentsByPlayer = {};
 		graphPanel.PlayerGraphColors = {};	
 		graphPanel.GraphLegendsByPlayer = {};			
+		graphPanel.XRangeBoundsMin = nil;
+		graphPanel.XRangeBoundsMax = nil;
+		graphPanel.XRangeMinTurn = nil;
+		graphPanel.XRangeMaxTurn = nil;
+		graphPanel.SuppressRangeSliderCallbacks = false;
 		graphPanel.OnUpdate = nil;
 		
 		-- Map Panel
@@ -1171,6 +1275,72 @@ function OnTurnSliderValueChanged(newValue)
 	
 end
 Controls.TurnSlider:RegisterSliderCallback(OnTurnSliderValueChanged);
+
+function OnGraphStartTurnSliderValueChanged(newValue)
+	local graphPanel = Panels[2];
+	if(graphPanel.SuppressRangeSliderCallbacks) then
+		return;
+	end
+
+	local minBound = graphPanel.XRangeBoundsMin;
+	local maxBound = graphPanel.XRangeBoundsMax;
+	if(minBound == nil or maxBound == nil) then
+		return;
+	end
+
+	if(graphPanel.XRangeMaxTurn == nil) then
+		graphPanel.XRangeMaxTurn = maxBound;
+	end
+
+	if(maxBound <= minBound) then
+		graphPanel.XRangeMinTurn = minBound;
+		graphPanel.XRangeMaxTurn = maxBound;
+		graphPanel:DrawGraph();
+		return;
+	end
+
+	local turn = math.floor(newValue * (maxBound - minBound)) + minBound;
+	if(turn >= graphPanel.XRangeMaxTurn) then
+		turn = graphPanel.XRangeMaxTurn - 1;
+	end
+
+	graphPanel.XRangeMinTurn = math.max(minBound, turn);
+	graphPanel:DrawGraph();
+end
+Controls.GraphStartTurnSlider:RegisterSliderCallback(OnGraphStartTurnSliderValueChanged);
+
+function OnGraphEndTurnSliderValueChanged(newValue)
+	local graphPanel = Panels[2];
+	if(graphPanel.SuppressRangeSliderCallbacks) then
+		return;
+	end
+
+	local minBound = graphPanel.XRangeBoundsMin;
+	local maxBound = graphPanel.XRangeBoundsMax;
+	if(minBound == nil or maxBound == nil) then
+		return;
+	end
+
+	if(graphPanel.XRangeMinTurn == nil) then
+		graphPanel.XRangeMinTurn = minBound;
+	end
+
+	if(maxBound <= minBound) then
+		graphPanel.XRangeMinTurn = minBound;
+		graphPanel.XRangeMaxTurn = maxBound;
+		graphPanel:DrawGraph();
+		return;
+	end
+
+	local turn = math.floor(newValue * (maxBound - minBound)) + minBound;
+	if(turn <= graphPanel.XRangeMinTurn) then
+		turn = graphPanel.XRangeMinTurn + 1;
+	end
+
+	graphPanel.XRangeMaxTurn = math.min(maxBound, turn);
+	graphPanel:DrawGraph();
+end
+Controls.GraphEndTurnSlider:RegisterSliderCallback(OnGraphEndTurnSliderValueChanged);
 
 ----------------------------------------------------------------
 -- Static Initialization

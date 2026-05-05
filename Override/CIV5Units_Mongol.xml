@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.6[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v7.9.7[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -102607,7 +102607,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Stock Speculation[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Trading Posts.[NEWLINE][ICON_MINUS] Receive 2 free [ICON_GREAT_MERCHANT] [COLOR_POSITIVE_TEXT]Great Merchants[ENDCOLOR].
+				[COLOR_POSITIVE_TEXT]Stock Speculation[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Trading Posts.[NEWLINE][ICON_MINUS] Receive 1 free [ICON_GREAT_MERCHANT] [COLOR_POSITIVE_TEXT]Great Merchants[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_TEXT"> 
@@ -108816,6 +108816,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
 			<Text>
 				Number of Killed Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE"> 
+			<Text>
+				Total [ICON_RESEARCH] Science
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_KINGSDAYCOUNT"> 
+			<Text>
+				King's Day Count
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES"> 
+			<Text>
+				Number of Turn Pauses
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNRESETS"> 
+			<Text>
+				Number of Turn Resets
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
@@ -122870,7 +122890,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE"> 
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Lakes. Starts with 1 Nelayan.
+				+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Lakes. Starts with 1 Nelayan.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE_SHORT"> 
@@ -130883,12 +130903,12 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER">
 			<Text>
-				+2 [ICON_RESEARCH] Science and +1 [ICON_PEACE] Faith from [ICON_CONNECTED] City Connections
+				+3 [ICON_PEACE] Faith from [ICON_CONNECTED] City Connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER_SHORT">
 			<Text>
-				Messenger to the Gods
+				Messenger of the Gods
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GOD_AGRICULTURE">
@@ -131469,7 +131489,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS">
 			<Text>
-				+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Ancient, Classical, and Medieval Wonders
+				+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Wonders.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS_SHORT">
@@ -131699,7 +131719,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from [ICON_RES_HARDWOOD] Hardwood.
+				+1 [ICON_FOOD] Food and +2 [COLOR_BEIGEK][ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] Culture from [ICON_RES_HARDWOOD] Hardwood.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPIRIT_TREES_SHORT">
@@ -135723,7 +135743,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Defence of Joy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_SENSHI_URUGUAY">
-			<Text>-1 [ICON_FOOD] Food & +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle. A node of [ICON_RES_COW] Cattle will spawn on a random tile around every current city after you have researched Chivalry.</Text>
+			<Text>-1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from [ICON_RES_COW] Cattle. A node of [ICON_RES_COW] Cattle will spawn on a random tile around every current city after you have researched Chivalry.</Text>
 		</Row>
 
 		<!--Unique Units-->
@@ -141963,7 +141983,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>Matato'a</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_HELP_MATATO">
-      <Text>Unique Composite Bowman available to Polynesia. In addition to the regular attributes of a Composite Bowman, the Matato'a receives +1 Sight & +1 [ICON_MOVES] Movement.</Text>
+      <Text>Unique Composite Bowman available to Polynesia. In addition to the regular attributes of a Composite Bowman, the Matato'a receives +1 Sight and +1 [ICON_MOVES] Movement.</Text>
     </Row>
 
 
@@ -142827,6 +142847,28 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_PROMOTION_POUNCER_HELP">
 			<Text>+1 [ICON_MOVES] Movement and +10% [ICON_STRENGTH] Combat Strength.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_POLICY_UNPICKABLE">
+			<Text>[COLOR_POSITIVE_TEXT]Random Policy Lock[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_POLICY_UNPICKABLE_HELP">
+			<Text>On game start, one policy tree is randomly selected to be unpickable for all players.</Text>
+		</Row>
+
+		<Replace Tag="TXT_KEY_WONDER_LAKE_QUOTE"> 
+			<Text>
+				Huey Teocalli
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_LAKE_WONDER"> 
+			<Text>
+				Huey Teocalli
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
+			<Text>
+				+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture from Lake tiles worked in this City.[NEWLINE][NEWLINE]City must be next to a Lake
+			</Text>
+		</Replace>
 
 
 
