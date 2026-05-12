@@ -127,7 +127,7 @@ end
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function GetPopulationValue( iPlayer )
-    return Players[iPlayer]:GetRealPopulation();
+    return Players[iPlayer]:GetTotalPopulation();
 end
 
 
@@ -268,7 +268,7 @@ end
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function GetLandValue( iPlayer )
-    return Players[iPlayer]:GetNumPlots() * 10000;
+    return Players[iPlayer]:GetNumPlots();
 end
 
 
@@ -303,7 +303,7 @@ end
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function GetArmyValue( iPlayer )
-    return math.sqrt( Players[iPlayer]:GetMilitaryMight() ) * 2000;
+    return Players[iPlayer]:GetMilitaryMightRight();
 end
 
 

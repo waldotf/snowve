@@ -2055,7 +2055,7 @@ local scivs = {
 }
 
 local acivs = {
-    "Aksum", "America", "Ayyubids", "Aztecs",
+    "Aksum", "America", "Ayyubids", "Aztecs", "Arabia", 
     "Bolivia",
     "Colombia", "Cuba",
     "France",
@@ -2063,6 +2063,7 @@ local acivs = {
     "Germany", 
     "Maori", "Madagascar", "Maya",
     "Netherlands",
+	"Georgia",
 	"Philippines", 
     "Persia", "Prussia",
     "Russia",
@@ -2089,17 +2090,17 @@ local bcivs = {
 }
 
 local ccivs = {
-    "Arabia", 
     "Babylon", "Belgium", "Bohemia", "Brazil", "Bulgaria",
     "Carthage", "California",
     "Franks",
-	"Canadian Empire",
+	"Canada 2",
     "Golden Horde",
     "Ireland", "Indonesia",
     "Mongolia", "Manchuria", "Missouri", 
     "Romania",
     "Songhai", "Spain", "Sumeria", "Switzerland",
     "Venice",
+	"Morocco",
 	"Timurids"
 }
 
@@ -2132,13 +2133,13 @@ local fcivs = {
     "Papal States",
     --"Quebec",
     "Sweden",
+	--"Vietnam", "Barbarians", "Morocco",
     "Tibet", "Turkey"
 }
 
--- missing Vietnam, Barbs, Iceland, Quebec, UK, Morocco, Hawai'i
-
+-- Tier pool map used by tiered drafter button callback.
 local g_TierPools = {
-    S = scivs,   
+    S = scivs,
     A = acivs,
     B = bcivs,
     C = ccivs,
@@ -2236,8 +2237,10 @@ end
 -- Hook up to your button
 function InitializeTierRandomizerButton()
     local TierrandomizerButton = Controls.kTierRandomizerButton
-    TierrandomizerButton:RegisterCallback(Mouse.eLClick, OutputRandomTierChoicesToChat)
-    TierrandomizerButton:SetHide(false)
+    if TierrandomizerButton then
+        TierrandomizerButton:RegisterCallback(Mouse.eLClick, OutputRandomTierChoicesToChat)
+        TierrandomizerButton:SetHide(false)
+    end
 end
 
 InitializeTierRandomizerButton()

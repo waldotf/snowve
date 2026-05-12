@@ -18,7 +18,6 @@
 	<GameplaySkin>
 		<Directory>UI</Directory>
 		<Directory>Mods</Directory>
-		<Directory>CultureOverview</Directory>
 		<Directory>Core</Directory>
 	</GameplaySkin>
   </UISkin>	
