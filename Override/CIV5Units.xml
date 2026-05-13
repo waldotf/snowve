@@ -40277,6 +40277,12 @@ Fruitstrike
 			<NoLimit>1</NoLimit>
 		</Row>
 		<Row>
+			<Type>BUILDINGCLASS_EXPLORATION_SEA_LUX_HAPPY</Type>
+			<DefaultBuilding>BUILDING_EXPLORATION_SEA_LUX_HAPPY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<NoLimit>1</NoLimit>
+		</Row>
+		<Row>
 			<Type>BUILDINGCLASS_SUPERMARKET</Type>
 			<DefaultBuilding>BUILDING_SUPERMARKET</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_SUPERMARKET_DESC</Description>
@@ -94685,6 +94691,21 @@ Fruitstrike
 			<PortraitIndex>52</PortraitIndex>
 			<UnmoddedHappiness>1</UnmoddedHappiness>
 			<GreatWorkCount>-1</GreatWorkCount>
+		</Row>
+		<Row>
+			<Type>BUILDING_EXPLORATION_SEA_LUX_HAPPY</Type>
+			<BuildingClass>BUILDINGCLASS_EXPLORATION_SEA_LUX_HAPPY</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>52</PortraitIndex>
+			<UnmoddedHappiness>1</UnmoddedHappiness>
 		</Row>
 		<Row>
 			<Type>BUILDING_SUPERMARKET</Type>
@@ -229335,7 +229356,7 @@ Fruitstrike
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit>
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute>
 			<HappinessPerXPopulation>0</HappinessPerXPopulation>
-			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury>
+			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
 			<PlotGoldCostMod>0</PlotGoldCostMod>

@@ -111,6 +111,48 @@ end
 GameEvents.PlayerDoTurn.Add(Economic_Union_OnPlayerDoTurn);
 GameEvents.PlayerAdoptPolicy.Add(Economic_Union_OnPlayerAdoptPolicy);
 
+-- Exploration finisher: +2 global happiness per improved sea luxury
+local EXPLORATION_FINISHER_POLICY = GameInfoTypes["POLICY_EXPLORATION_FINISHER"]
+local EXPLORATION_SEA_LUX_HAPPY_BUILDING = GameInfoTypes["BUILDING_EXPLORATION_SEA_LUX_HAPPY"]
+local RESOURCE_USAGE_LUXURY = GameInfo.ResourceUsageTypes["RESOURCEUSAGE_LUXURY"].ID
+
+local function CountImprovedSeaLuxuryPlots(player)
+	local iCount = 0
+	for iPlot = 0, Map.GetNumPlots() - 1 do
+		local plot = Map.GetPlotByIndex(iPlot)
+		if plot and plot:GetOwner() == player:GetID() and plot:IsWater() then
+			local resourceID = plot:GetResourceType(-1)
+			if resourceID ~= -1 then
+				local resource = GameInfo.Resources[resourceID]
+				if resource and resource.ResourceUsage == RESOURCE_USAGE_LUXURY then
+					local improvementID = plot:GetImprovementType()
+					if improvementID ~= -1 and not plot:IsImprovementPillaged() and plot:IsResourceConnectedByImprovement(improvementID) then
+						iCount = iCount + 1
+					end
+				end
+			end
+		end
+	end
+	return iCount
+end
+
+local function Exploration_UpdateSeaLuxuryHappiness(playerID)
+	local player = Players[playerID]
+
+	if not player:HasPolicy(EXPLORATION_FINISHER_POLICY) then
+		return
+	end
+
+	local pCapital = player:GetCapitalCity()
+	local iNumToSet = CountImprovedSeaLuxuryPlots(player)
+	if pCapital then
+		pCapital:SetNumRealBuilding(EXPLORATION_SEA_LUX_HAPPY_BUILDING, iNumToSet)
+	end
+end
+
+GameEvents.PlayerDoTurn.Add(Exploration_UpdateSeaLuxuryHappiness)
+GameEvents.PlayerAdoptPolicy.Add(Exploration_UpdateSeaLuxuryHappiness)
+
 -- Iron Fist
 -- Author: Ashwin
 -- DateCreated: March 3 2025
