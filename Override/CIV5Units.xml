@@ -150642,7 +150642,7 @@ Fruitstrike
 			<EventChancePerTurn>4</EventChancePerTurn>
 			<SpiesGrantedForPlayer>0</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>105</FaithCostMultiplier>
 			<DiploEmphasisReligion>5</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
@@ -150690,7 +150690,7 @@ Fruitstrike
 			<EventChancePerTurn>4</EventChancePerTurn>
 			<SpiesGrantedForPlayer>0</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>1</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>110</FaithCostMultiplier>
 			<DiploEmphasisReligion>5</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
@@ -150738,7 +150738,7 @@ Fruitstrike
 			<EventChancePerTurn>6</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>115</FaithCostMultiplier>
 			<DiploEmphasisReligion>2</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>7</DiploEmphasisLatePolicies>
 			<LeaguePercent>200</LeaguePercent>
@@ -150786,7 +150786,7 @@ Fruitstrike
 			<EventChancePerTurn>8</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>120</FaithCostMultiplier>
 			<DiploEmphasisReligion>0</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>9</DiploEmphasisLatePolicies>
 			<LeaguePercent>200</LeaguePercent>
@@ -150834,7 +150834,7 @@ Fruitstrike
 			<EventChancePerTurn>8</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>125</FaithCostMultiplier>
 			<DiploEmphasisReligion>0</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>9</DiploEmphasisLatePolicies>
 			<LeaguePercent>100</LeaguePercent>
@@ -150882,7 +150882,7 @@ Fruitstrike
 			<EventChancePerTurn>10</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>130</FaithCostMultiplier>
 			<DiploEmphasisReligion>0</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>7</DiploEmphasisLatePolicies>
 			<LeaguePercent>100</LeaguePercent>
