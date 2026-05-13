@@ -29085,61 +29085,61 @@ Fruitstrike
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 	<!-- faith sites yields -->
 		<Row>
@@ -29158,61 +29158,61 @@ Fruitstrike
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 	</Belief_FaithBuildingYieldChanges>
 
