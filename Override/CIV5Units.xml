@@ -150499,6 +150499,7 @@ Fruitstrike
 		<Column name="DiploEmphasisLatePolicies" type="integer" default="0" />
 		<Column name="LeaguePercent" type="integer" default="0" />
 		<Column name="WarmongerPercent" type="integer" default="0" />
+		<Column name="MinimumCityRange" type="integer" default="2" />
 		<Column name="SoundtrackSpace" type="integer" default="0" />
 		<Column name="CityBombardEffectTag" type="text" />
 		<Column name="AudioUnitVictoryScript" type="text" />
@@ -150551,6 +150552,7 @@ Fruitstrike
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>50</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>0</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_EARLY</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_EARLY</AudioUnitVictoryScript>
@@ -150599,6 +150601,7 @@ Fruitstrike
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>60</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>400</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_EARLY</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_EARLY</AudioUnitVictoryScript>
@@ -150647,6 +150650,7 @@ Fruitstrike
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>70</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>200</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_MID</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_MIDDLE</AudioUnitVictoryScript>
@@ -150695,6 +150699,7 @@ Fruitstrike
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>80</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>160</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_MID</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_MIDDLE</AudioUnitVictoryScript>
