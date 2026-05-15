@@ -5,6 +5,8 @@ include("PlotIterators")
 include("FLuaVector.lua")
 include("snowveutilities.lua")
 
+print("snowve: loaded UI/prophetreplace.lua (sea-lux fix v2026-05-14)")
+
 --=================================================================================================================
 --=================================================================================================================
 --									UA					UB				UU			
@@ -111,10 +113,10 @@ end
 GameEvents.PlayerDoTurn.Add(Economic_Union_OnPlayerDoTurn);
 GameEvents.PlayerAdoptPolicy.Add(Economic_Union_OnPlayerAdoptPolicy);
 
--- Exploration finisher: +2 global happiness per improved sea luxury
+-- Exploration finisher: +1 global happiness per improved sea luxury
 local EXPLORATION_FINISHER_POLICY = GameInfoTypes["POLICY_EXPLORATION_FINISHER"]
 local EXPLORATION_SEA_LUX_HAPPY_BUILDING = GameInfoTypes["BUILDING_EXPLORATION_SEA_LUX_HAPPY"]
-local RESOURCE_USAGE_LUXURY = GameInfo.ResourceUsageTypes["RESOURCEUSAGE_LUXURY"].ID
+local IMPROVEMENT_FISHING_BOATS = GameInfoTypes["IMPROVEMENT_FISHING_BOATS"]
 
 local function CountImprovedSeaLuxuryPlots(player)
 	local iCount = 0
@@ -124,9 +126,9 @@ local function CountImprovedSeaLuxuryPlots(player)
 			local resourceID = plot:GetResourceType(-1)
 			if resourceID ~= -1 then
 				local resource = GameInfo.Resources[resourceID]
-				if resource and resource.ResourceUsage == RESOURCE_USAGE_LUXURY then
+				if IsLuxuryResource(resource) then
 					local improvementID = plot:GetImprovementType()
-					if improvementID ~= -1 and not plot:IsImprovementPillaged() and plot:IsResourceConnectedByImprovement(improvementID) then
+					if improvementID == IMPROVEMENT_FISHING_BOATS and not plot:IsImprovementPillaged() then
 						iCount = iCount + 1
 					end
 				end
@@ -138,13 +140,14 @@ end
 
 local function Exploration_UpdateSeaLuxuryHappiness(playerID)
 	local player = Players[playerID]
-
+	print(string.format("Checking exploration finisher sea luxury happiness for Player %d (%s)", playerID, player:GetName()))
 	if not player:HasPolicy(EXPLORATION_FINISHER_POLICY) then
 		return
 	end
 
 	local pCapital = player:GetCapitalCity()
 	local iNumToSet = CountImprovedSeaLuxuryPlots(player)
+	print(string.format("Exploration finisher sea lux count - Player %d (%s): %d", playerID, player:GetName(), iNumToSet))
 	if pCapital then
 		pCapital:SetNumRealBuilding(EXPLORATION_SEA_LUX_HAPPY_BUILDING, iNumToSet)
 	end

@@ -67,6 +67,10 @@ function array_has_value(tab, val)
 	return false
 end
 
+function IsLuxuryResource(resource)
+  return resource and ((resource.ResourceUsage and resource.ResourceUsage == 2) or ((resource.Happiness or 0) > 0))
+end
+
 local NATIONAL_WONDER_CLASSES = {
 	'BUILDINGCLASS_HEROIC_EPIC',
 	'BUILDINGCLASS_NATIONAL_EPIC',
