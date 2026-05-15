@@ -11922,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.17.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.18.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -66791,7 +66791,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.17.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.18.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101471,7 +101471,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.17.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.18.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112519,7 +112519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] abundantly improves your coastal cities.[NEWLINE][NEWLINE]Adopting Exploration causes a free Great Admiral to appear and allows newly created work boats and Admirals to claim adjacent tiles when creating fishing boats and Drydocks. Unlocks building Great Lighthouse.[NEWLINE][NEWLINE]Adopting all policies starts a Golden Age and causes a Great Admiral to appear. Also gives 1 [ICON_HAPPINESS_1] Happiness per Luxury. Great Admirals may be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Exploration[ENDCOLOR] abundantly improves your coastal cities.[NEWLINE][NEWLINE]Adopting Exploration causes a free Great Admiral to appear and allows newly created work boats and Admirals to claim adjacent tiles when creating fishing boats and Drydocks. Unlocks building Great Lighthouse.[NEWLINE][NEWLINE]Adopting all policies starts a Golden Age and causes a Great Admiral to appear. Also gives +1 [ICON_HAPPINESS_1] Happiness per improved Coastal Luxury. Great Admirals may be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -142923,14 +142923,14 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Libraries and +3 [ICON_PEACE] Faith and +2 [ICON_PRODUCTION] Production from Universities.</Text>
+			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +2 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
 		</Row>
 		<!-- Followers -->
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
-			<Text>Barracks provide +3 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Barracks provide +4 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
@@ -143781,12 +143781,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FAITH_SITES">
 			<Text>
-				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture in a city which has a Faith building from a Follower belief.
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture per Follower belief Faith building in a city(up to 2).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PRAYER_SITES">
 			<Text>
-				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture in a city which has a Faith building from a Follower belief.
+				+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture per Follower belief Faith building in a city (up to 2).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_BUNKER_BUSTER">

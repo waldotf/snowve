@@ -152,6 +152,14 @@ bool CvCitySiteEvaluator::CanFound(CvPlot* pPlot, const CvPlayer* pPlayer, bool 
 	{
 		// look at same land mass
 		iRange = GC.getMIN_CITY_RANGE();
+		if(pPlayer)
+		{
+			const EraTypes eCurrentEra = pPlayer->GetCurrentEra();
+			if(eCurrentEra != NO_ERA)
+			{
+				iRange = GC.getEraInfo(eCurrentEra)->getMinimumCityRange();
+			}
+		}
 
 #ifdef AUI_HEXSPACE_DX_LOOPS
 		int iMaxDX;

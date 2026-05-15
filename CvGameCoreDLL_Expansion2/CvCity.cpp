@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -3771,64 +3771,47 @@ void CvCity::SetResourceDemanded(ResourceTypes eResource)
 
 //	--------------------------------------------------------------------------------
 /// Picks a Resource for this City to want
+//
+// HOW KING DAYS (WeLoveTheKingDay / WLTKD) WORK:
+//
+// 1. COUNTDOWN SEED
+//    When a city is founded, DoSeedResourceDemandedCountdown() sets a timer (ResourceDemandedCountdown).
+//    Each turn the timer ticks down. When it hits 0, this function is called to choose a demanded luxury.
+//
+// 2. DEMAND SELECTION (this function)
+//    A pool of "valid" luxury resources is built: any luxury present on the map that the owning player
+//    does not currently have access to (getNumResourceAvailable == 0), excluding minor-civ-only resources
+//    and, when NQ_NO_UNIQUE_LUX_REQUESTS is defined, civ-unique luxuries.
+//
+//    The index into that pool is chosen DETERMINISTICALLY:
+//      - slotPair  = (ownerID) / 2           (pairs slots 0&1, 2&3, 4&5, â€¦)
+//      - key       = elapsedTurns + slotPair
+//      - index     = key % poolSize
+//    This means all cities of the same player that proc on the same turn request the same luxury.
+//    Players in the same slot-pair with identical missing-luxury pools also get the same request.
+//
+//    If bCurrentResourceInvalid is true (re-pick after WLTKD ends) and the formula resolves to the
+//    same resource that was just active, the index is advanced by 1 to avoid consecutive repeats.
+//
+// 3. WLTKD TRIGGER
+//    DoTestResourceDemanded() runs every turn. If the player connects the demanded luxury to their
+//    trade network, SetWeLoveTheKingDayCounter() is set to CITY_RESOURCE_WLTKD_TURNS and the city
+//    enters WLTKD, gaining a food growth bonus (WLTKD_GROWTH_MULTIPLIER %).
+//
+// 4. WLTKD END
+//    Each turn the counter decrements. When it reaches 0, this function is called again
+//    (bCurrentResourceInvalid = true) to pick the next demanded resource immediately.
+//    When NQ_WLTKD_RESOURCE_DEMAND_EXPIRES is defined, an unfulfilled demand also eventually
+//    re-triggers this function via the ResourceDemandedCountdown timer.
+//
 void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 {
 	VALIDATE_OBJECT
 	AI_PERF_FORMAT("City-AI-perf.csv", ("CvCity::DoPickResourceDemanded, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()) );
-	// Create the list of invalid Luxury Resources
-	FStaticVector<ResourceTypes, 64, true, c_eCiv5GameplayDLL, 0> veInvalidLuxuryResources;
-	CvPlot* pLoopPlot;
 	ResourceTypes eResource;
+	const ResourceTypes eCurrentDemanded = GetResourceDemanded(/*bHideUnknown*/ false);
 
-	// Loop through all resource infos and invalidate resources that only come from minor civs
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
-	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
-	{
-		eResource = (ResourceTypes) iResourceLoop;
-		CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
-		if (pkResource && pkResource->getResourceUsage() == RESOURCEUSAGE_LUXURY)
-		{
-#ifdef NQ_NO_UNIQUE_LUX_REQUESTS
-			if (pkResource->isOnlyMinorCivs() || (pkResource->GetRequiredCivilization() != NULL && pkResource->GetRequiredCivilization() != NO_CIVILIZATION))
-#else
-			if (pkResource->isOnlyMinorCivs())
-#endif
-			{
-				veInvalidLuxuryResources.push_back(eResource);
-			}
-		}
-	}
-
-	// Loop through all Plots near this City to see if there's Luxuries we should invalidate
-	for(int iPlotLoop = 0; iPlotLoop < NUM_CITY_PLOTS; iPlotLoop++)
-	{
-		pLoopPlot = plotCity(getX(), getY(), iPlotLoop);
-
-		if(pLoopPlot != NULL)
-		{
-			eResource = pLoopPlot->getResourceType();
-
-			if(eResource != NO_RESOURCE)
-			{
-				if(GC.getResourceInfo(eResource)->getResourceUsage() == RESOURCEUSAGE_LUXURY)
-				{
-					veInvalidLuxuryResources.push_back(eResource);
-				}
-			}
-		}
-	}
-
-	// Current Resource demanded may not be a valid choice
-	ResourceTypes eCurrentResource = GetResourceDemanded(false);
-	if(bCurrentResourceInvalid && eCurrentResource != NO_RESOURCE)
-	{
-		veInvalidLuxuryResources.push_back(eCurrentResource);
-	}
-
-	// Create list of valid Luxuries
+	// Build a deterministic pool from all luxury resources this player does not currently have.
 	FStaticVector<ResourceTypes, 64, true, c_eCiv5GameplayDLL, 0> veValidLuxuryResources;
 #ifdef AUI_WARNING_FIXES
 	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
@@ -3848,6 +3831,13 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 				// Can't be a minor civ only resource!
 				if(!GC.getResourceInfo(eResource)->isOnlyMinorCivs())
 				{
+					// Do not request civ-unique luxuries when that option is enabled.
+#ifdef NQ_NO_UNIQUE_LUX_REQUESTS
+					if (pkResource->GetRequiredCivilization() != NULL && pkResource->GetRequiredCivilization() != NO_CIVILIZATION)
+					{
+						continue;
+					}
+#endif
 					// We must not have this already
 					if(GET_PLAYER(getOwner()).getNumResourceAvailable(eResource) == 0)
 						veValidLuxuryResources.push_back(eResource);
@@ -3886,10 +3876,7 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 	}
 
 	// Now pick a Luxury we can use
-	int iNumAttempts = 0;
-	int iVectorLoop;
 	int iVectorIndex;
-	bool bResourceValid;
 
 #ifdef WLKTD_STARTS_IF_NO_VALID_RESOURCES_TO_DEMAND
 	if(veValidLuxuryResources.size() == 0)
@@ -3898,64 +3885,44 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 	}
 #endif
 
-	do
+	const int iTurn = GC.getGame().getElapsedGameTurns();
+	const int iPlayerSlotOneBased = getOwner() + 1;
+	const int iSlotPair = (iPlayerSlotOneBased - 1) / 2;
+	const int iSelectionKey = iTurn + iSlotPair;
+	const int iPoolSize = (int) veValidLuxuryResources.size();
+	iVectorIndex = iSelectionKey % iPoolSize;
+	eResource = (ResourceTypes) veValidLuxuryResources[iVectorIndex];
+
+	// If the caller signalled the current demand is invalid (e.g. re-pick after WLTKD ends),
+	// and the pool has a choice, advance the index by one to avoid immediately re-demanding
+	// the same resource (this can happen when iPoolSize divides the WLTKD duration evenly).
+	if(bCurrentResourceInvalid && eCurrentDemanded != NO_RESOURCE && eResource == eCurrentDemanded && iPoolSize > 1)
 	{
-		iVectorIndex = GC.getGame().getJonRandNum(veValidLuxuryResources.size(), "Picking random Luxury for City to demand.");
+		iVectorIndex = (iVectorIndex + 1) % iPoolSize;
 		eResource = (ResourceTypes) veValidLuxuryResources[iVectorIndex];
-		bResourceValid = true;
+	}
 
-#ifdef WLKTD_STARTS_IF_NO_VALID_RESOURCES_TO_DEMAND
-		if(iNumAttempts < 50)
-#endif
-		// Look at all invalid Resources found to see if our randomly-picked Resource matches any
-		for(iVectorLoop = 0; iVectorLoop < (int) veInvalidLuxuryResources.size(); iVectorLoop++)
-		{
-			if(eResource == veInvalidLuxuryResources[iVectorLoop])
-			{
-				bResourceValid = false;
-				break;
-			}
-		}
-
-		// Not found nearby?
-		if(bResourceValid)
-		{
-			SetResourceDemanded(eResource);
+	SetResourceDemanded(eResource);
 #ifdef NQ_WLTKD_RESOURCE_DEMAND_EXPIRES
-			// after doing so, reset the timer so that this demand expires and a new one
-			// will replace it if it isn't fulfilled. The duration is 2x the length of the WTLKD
-			int iNumTurns = GC.getCITY_RESOURCE_WLTKD_TURNS() * 2;
-			iNumTurns = iNumTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
-			ChangeResourceDemandedCountdown(iNumTurns);
+	// after doing so, reset the timer so that this demand expires and a new one
+	// will replace it if it isn't fulfilled. The duration is 2x the length of the WTLKD
+	int iNumTurns = GC.getCITY_RESOURCE_WLTKD_TURNS() * 2;
+	iNumTurns = iNumTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
+	ChangeResourceDemandedCountdown(iNumTurns);
 #endif
 
-			// Notification
-			CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
-			if(pNotifications)
-			{
-				Localization::String strText = Localization::Lookup("TXT_KEY_NOTIFICATION_CITY_RESOURCE_DEMAND");
-				strText << getNameKey() << GC.getResourceInfo(eResource)->GetTextKey();
-				Localization::String strSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_CITY_RESOURCE_DEMAND");
-				strSummary << getNameKey() << GC.getResourceInfo(eResource)->GetTextKey();
-				pNotifications->Add(NOTIFICATION_REQUEST_RESOURCE, strText.toUTF8(), strSummary.toUTF8(), getX(), getY(), eResource);
-			}
-
-			return;
-		}
-
-		iNumAttempts++;
-	}
-#ifdef WLKTD_STARTS_IF_NO_VALID_RESOURCES_TO_DEMAND
-	while(iNumAttempts <= 50);
-#else
-	while(iNumAttempts < 500);
-#endif
-
-	// If we're on the debug map it's too small for us to care
-	if(GC.getMap().getWorldSize() != WORLDSIZE_DEBUG)
+	// Notification
+	CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
+	if(pNotifications)
 	{
-		CvAssertMsg(false, "Gameplay: Didn't find a Luxury for City to demand.");
+		Localization::String strText = Localization::Lookup("TXT_KEY_NOTIFICATION_CITY_RESOURCE_DEMAND");
+		strText << getNameKey() << GC.getResourceInfo(eResource)->GetTextKey();
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_CITY_RESOURCE_DEMAND");
+		strSummary << getNameKey() << GC.getResourceInfo(eResource)->GetTextKey();
+		pNotifications->Add(NOTIFICATION_REQUEST_RESOURCE, strText.toUTF8(), strSummary.toUTF8(), getX(), getY(), eResource);
 	}
+
+	return;
 }
 
 //	--------------------------------------------------------------------------------
