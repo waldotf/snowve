@@ -28647,7 +28647,7 @@ Fruitstrike
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
@@ -28929,25 +28929,25 @@ Fruitstrike
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>4</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
@@ -29085,61 +29085,61 @@ Fruitstrike
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PRAYER_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 	<!-- faith sites yields -->
 		<Row>
@@ -29158,61 +29158,61 @@ Fruitstrike
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>5</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FAITH_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 	</Belief_FaithBuildingYieldChanges>
 
@@ -40274,6 +40274,12 @@ Fruitstrike
 			<Type>BUILDINGCLASS_TRAD_GLOBAL_HAPPY</Type>
 			<DefaultBuilding>BUILDING_TRAD_GLOBAL_HAPPY</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_DESC</Description>
+			<NoLimit>1</NoLimit>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_EXPLORATION_SEA_LUX_HAPPY</Type>
+			<DefaultBuilding>BUILDING_EXPLORATION_SEA_LUX_HAPPY</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
 			<NoLimit>1</NoLimit>
 		</Row>
 		<Row>
@@ -94685,6 +94691,21 @@ Fruitstrike
 			<PortraitIndex>52</PortraitIndex>
 			<UnmoddedHappiness>1</UnmoddedHappiness>
 			<GreatWorkCount>-1</GreatWorkCount>
+		</Row>
+		<Row>
+			<Type>BUILDING_EXPLORATION_SEA_LUX_HAPPY</Type>
+			<BuildingClass>BUILDINGCLASS_EXPLORATION_SEA_LUX_HAPPY</BuildingClass>
+			<Cost>-1</Cost>
+			<NukeImmune>true</NukeImmune>
+			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
+			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>52</PortraitIndex>
+			<UnmoddedHappiness>1</UnmoddedHappiness>
 		</Row>
 		<Row>
 			<Type>BUILDING_SUPERMARKET</Type>
@@ -150478,6 +150499,7 @@ Fruitstrike
 		<Column name="DiploEmphasisLatePolicies" type="integer" default="0" />
 		<Column name="LeaguePercent" type="integer" default="0" />
 		<Column name="WarmongerPercent" type="integer" default="0" />
+		<Column name="MinimumCityRange" type="integer" default="2" />
 		<Column name="SoundtrackSpace" type="integer" default="0" />
 		<Column name="CityBombardEffectTag" type="text" />
 		<Column name="AudioUnitVictoryScript" type="text" />
@@ -150530,6 +150552,7 @@ Fruitstrike
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>50</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>0</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_EARLY</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_EARLY</AudioUnitVictoryScript>
@@ -150578,6 +150601,7 @@ Fruitstrike
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>60</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>400</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_EARLY</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_EARLY</AudioUnitVictoryScript>
@@ -150621,11 +150645,12 @@ Fruitstrike
 			<EventChancePerTurn>4</EventChancePerTurn>
 			<SpiesGrantedForPlayer>0</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>105</FaithCostMultiplier>
 			<DiploEmphasisReligion>5</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>70</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>200</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_MID</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_MIDDLE</AudioUnitVictoryScript>
@@ -150669,11 +150694,12 @@ Fruitstrike
 			<EventChancePerTurn>4</EventChancePerTurn>
 			<SpiesGrantedForPlayer>0</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>1</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>110</FaithCostMultiplier>
 			<DiploEmphasisReligion>5</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>0</DiploEmphasisLatePolicies>
 			<LeaguePercent>300</LeaguePercent>
 			<WarmongerPercent>80</WarmongerPercent>
+			<MinimumCityRange>3</MinimumCityRange>
 			<SoundtrackSpace>160</SoundtrackSpace>
 			<CityBombardEffectTag>CITY_BOMBARD_MID</CityBombardEffectTag>
 			<AudioUnitVictoryScript>AS2D_VICTORY_MIDDLE</AudioUnitVictoryScript>
@@ -150717,7 +150743,7 @@ Fruitstrike
 			<EventChancePerTurn>6</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>115</FaithCostMultiplier>
 			<DiploEmphasisReligion>2</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>7</DiploEmphasisLatePolicies>
 			<LeaguePercent>200</LeaguePercent>
@@ -150765,7 +150791,7 @@ Fruitstrike
 			<EventChancePerTurn>8</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>120</FaithCostMultiplier>
 			<DiploEmphasisReligion>0</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>9</DiploEmphasisLatePolicies>
 			<LeaguePercent>200</LeaguePercent>
@@ -150813,7 +150839,7 @@ Fruitstrike
 			<EventChancePerTurn>8</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>125</FaithCostMultiplier>
 			<DiploEmphasisReligion>0</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>9</DiploEmphasisLatePolicies>
 			<LeaguePercent>100</LeaguePercent>
@@ -150861,7 +150887,7 @@ Fruitstrike
 			<EventChancePerTurn>10</EventChancePerTurn>
 			<SpiesGrantedForPlayer>1</SpiesGrantedForPlayer>
 			<SpiesGrantedForEveryone>0</SpiesGrantedForEveryone>
-			<FaithCostMultiplier>100</FaithCostMultiplier>
+			<FaithCostMultiplier>130</FaithCostMultiplier>
 			<DiploEmphasisReligion>0</DiploEmphasisReligion>
 			<DiploEmphasisLatePolicies>7</DiploEmphasisLatePolicies>
 			<LeaguePercent>100</LeaguePercent>
@@ -229335,7 +229361,7 @@ Fruitstrike
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit>
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute>
 			<HappinessPerXPopulation>0</HappinessPerXPopulation>
-			<ExtraHappinessPerLuxury>1</ExtraHappinessPerLuxury>
+			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
 			<PlotGoldCostMod>0</PlotGoldCostMod>
