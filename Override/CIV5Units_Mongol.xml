@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.0.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.1.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -90104,7 +90104,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_PRIVATE_GAME"> 
 			<Text>
-				Private Game
+				[COLOR_POSITIVE_TEXT]Private Game[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_RECONNECT"> 
@@ -101037,7 +101037,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +25% [ICON_RESEARCH] Science in the city which completes your Next National Wonder.[NEWLINE][ICON_MINUS] +25% [ICON_PRODUCTION] Production towards National Wonders.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production in your first 3 cities for each owned National Wonder.
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +20% [ICON_RESEARCH] Science in the city which completes your Next National Wonder.[NEWLINE][ICON_MINUS] +25% [ICON_PRODUCTION] Production towards National Wonders.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production in your first 3 cities for each owned National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -101322,7 +101322,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 3 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Expanding to a plot requires 35% less [ICON_CULTURE] Culture. [NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] in your first 3 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 3 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Expanding to a plot requires 25% less [ICON_CULTURE] Culture. [NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] in your first 3 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -102267,7 +102267,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] Units trained by you gain +10% [ICON_STRENGTH] Combat Strength so long as you remain on 1 non-puppeted city.[NEWLINE][ICON_MINUS] Constructing a unit in the [ICON_CAPITAL] Capital adds +7 [ICON_PRODUCTION] Production to Settler production in that city.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] Units trained by you gain +10% [ICON_STRENGTH] Combat Strength so long as you remain on 1 non-puppeted city.[NEWLINE][ICON_MINUS] Constructing a unit in the [ICON_CAPITAL] Capital adds +5 [ICON_PRODUCTION] Production to Settler production in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102597,7 +102597,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +2 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -123758,16 +123758,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Mongolian Steppe Nomads
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_TERROR_HELP"> 
-			<Text>
-				-10% [ICON_STRENGTH] Strength to enemy units within 2 tiles of this unit.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_TERROR"> 
-			<Text>
-				Mongolian Terror
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TIRELESS_WATCH"> 
 			<Text>
 				Airship units get +2 [ICON_MOVES] Movement.
@@ -125417,7 +125407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GOTH_GADRAUHT_STRATEGY"> 
 			<Text>
-				The Gadrauht is the Gothic unique unit. It does not require any Iron resources, May use enemy roads, is stronger, and is cheaper to build.
+				The Gadrauht is the Gothic unique unit. May use enemy roads, is stronger, and is cheaper to build.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GREAT_ADMIRAL"> 
@@ -130587,7 +130577,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_DUEL"> 
 			<Text>
-				Duel
+				[COLOR_POSITIVE_TEXT]Duel[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_DUEL_HELP"> 
@@ -130597,7 +130587,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_HUGE"> 
 			<Text>
-				Huge
+				[COLOR_POSITIVE_TEXT]Huge[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_HUGE_HELP"> 
@@ -130607,7 +130597,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_LARGE"> 
 			<Text>
-				Large
+				[COLOR_POSITIVE_TEXT]Large[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_LARGE_HELP"> 
@@ -130632,7 +130622,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_STANDARD"> 
 			<Text>
-				Standard
+				[COLOR_POSITIVE_TEXT]Standard[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_STANDARD_HELP"> 
@@ -130642,7 +130632,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_TINY"> 
 			<Text>
-				Tiny
+				[COLOR_POSITIVE_TEXT]Tiny[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WORLD_TINY_HELP"> 
@@ -141064,40 +141054,30 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<Text>This unit is cheaper than the Pikeman, and can pillage without using any movement points. Steals Gold when attacking a city. Unlocked through the Mercenary Army social policy, these units may not be built; thy must be purchased through gold.</Text>
 </Row>
 <Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS">
-			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [ICON_PEACE] Faith, and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_SILK] Silk, [ICON_RES_DYE] Dyes, [ICON_RES_PERFUME] Perfume, [ICON_RES_RUBBER] Rubber, and  [ICON_RES_TOBACCO] Tobacco
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT">
-			<Text>
-				Mystic Rituals
-			</Text>
-		</Replace>
-		
+    <Text>
+		+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [ICON_PEACE] Faith, and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_SILK] Silk, [ICON_RES_DYE] Dyes, [ICON_RES_PERFUME] Perfume, [ICON_RES_RUBBER] Rubber, and  [ICON_RES_TOBACCO] Tobacco
+    </Text>
+</Replace>
+<Replace Tag="TXT_KEY_BELIEF_MYSTIC_RITUALS_SHORT">
+	<Text>
+		Mystic Rituals
+	</Text>
+</Replace>
 <Row Tag="TXT_KEY_BUILD_CONCERT">
-			<Text>Construct a [LINK=IMPROVEMENT_ROCK_HEWN]Festival[\LINK]</Text>
-		</Row>
-		<Row Tag="TXT_KEY_IMPROVEMENT_CONCERT">
-			<Text>Festival</Text>
-		</Row>
-		<Row Tag="TXT_KEY_IMPROVEMENT_CONCERT_HELP">
-			<Text>Can be build by a musician. Gives extra [ICON_CULTURE] Culture</Text>
-		</Row>
-		<Row Tag="TXT_KEY_IMPROVEMENT_MONOLITH">
-			<Text>Monolith</Text>
-		</Row>
-		<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_MONOLITH_TEXT">
-			<Text>Provides -20% [ICON_STRENGTH] Combat Strength to units standing on this tile.[NEWLINE]Standing on a Monolith provides a team-wide small [ICON_RESEARCH] Science boost.[NEWLINE]Standing on 1 = 2% in all cities.[NEWLINE]Standing on 2 = 5% in all cities.[NEWLINE]Standing on 3 = 10% in all cities.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE">
-			<Text>Upgrade Now, Pay Never</Text>
-		</Row>
-		<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE_HELP">
-			<Text>Upgrades a military unit on top of this tile the same as if that unit had been upgraded by an ancient ruin. [COLOR_RED]Only upgrade unlocked by a tech that you currently have.[ENDCOLOR]</Text>
-		</Row>
-		
-		
-		
+	<Text>Construct a [LINK=IMPROVEMENT_ROCK_HEWN]Festival[\LINK]</Text>
+</Row>
+<Row Tag="TXT_KEY_IMPROVEMENT_CONCERT">
+	<Text>Festival</Text>
+</Row>
+<Row Tag="TXT_KEY_IMPROVEMENT_CONCERT_HELP">
+	<Text>Can be build by a musician. Gives extra [ICON_CULTURE] Culture</Text>
+</Row>
+<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE">
+	<Text>Upgrade Now, Pay Never</Text>
+</Row>
+<Row Tag="TXT_KEY_MISSION_MERCHANT_UPGRADE_HELP">
+	<Text>Upgrades a military unit on top of this tile the same as if that unit had been upgraded by an ancient ruin. [COLOR_RED]Only upgrade unlocked by a tech that you currently have.[ENDCOLOR]</Text>
+</Row>	
 <Row Tag="TXT_KEY_CITY_NAME_BARBS1">
     <Text>Camp Kacke</Text>
 </Row>
@@ -142923,6 +142903,42 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_SKIRM_SCIENCE_GAINED">
 			<Text>[ICON_RESEARCH] Science Gained</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON">
+			<Text>Auto-promotions…</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT">
+			<Text>Set promotion order for units trained in this city (applied when the unit can promote).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
+			<Text>Auto-promotions</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
+			<Text>Choose a unit type this city can train.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_PROMO">
+			<Text>Tap promotions to add in order. The game still requires XP and valid branches at train time.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_UNDO">
+			<Text>Remove last</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_EMPTY">
+			<Text>Empty</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER">
+			<Text>Saved Wishlists</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
+			<Text>Clear Wishlist</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVE">
+			<Text>Save Wishlist</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_ORDER_PREFIX">
+			<Text>Order:</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_STATUS">
+			<Text>Last saved: {1} promotion(s) for {2}.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_CONFIRM_BUTTON">
 			<Text>Confirm</Text>
 		</Row>
@@ -142956,42 +142972,42 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_BORS">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:19[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:38</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_BORS">
 			<Text>[COLOR_POSITIVE_TEXT]Bors the Younger[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_LANCELOT">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:22[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:22[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:37</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LANCELOT">
 			<Text>[COLOR_POSITIVE_TEXT]Lancelot[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_GAWAIN">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:31</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GAWAIN">
 			<Text>[COLOR_POSITIVE_TEXT]Gawain[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_GERAINT">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:37</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GERAINT">
 			<Text>[COLOR_POSITIVE_TEXT]Geraint[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_PERCIVAL">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:20[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:35</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_PERCIVAL">
 			<Text>[COLOR_POSITIVE_TEXT]Percival[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_ARTHUR">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:23[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:25[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:39</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ARTHUR">
 			<Text>[COLOR_POSITIVE_TEXT]King Arthur[ENDCOLOR]</Text>
@@ -143042,9 +143058,14 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Gaining Prod from Connection</Text>
 		</Row>
 		<Row Tag="TXT_KEY_FOODMOD_MILITARY_PRODUCTION_POLICY">
-			<Text>Gaining Fiid from Something...</Text>
+			<Text>Gaining Food from Something...</Text>
 		</Row>
-
+		<Row Tag="TXT_KEY_TRADE_ROUTE_AUTO_RESEND">
+			<Text>Auto-resend</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL">
+			<Text>Copy to all Cities</Text>
+		</Row>
 
 
 		

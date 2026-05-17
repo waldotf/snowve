@@ -23,10 +23,29 @@ local m_bIsHost;
 local m_PlayerNames = {};
 local m_bLaunchReady = false;
 local m_bTeamsValid = false;
+local m_SlotPlayerIDs = {};
 
 local m_bEditOptions = false;
 
 local g_fCountdownTimer = -1;  --Start game countdown timer.  Set to -1 when not in use.
+
+-- CURSORSTART
+local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
+local MALROS_GAME_RANK_OPTION = "MALROS_GAME_RANK";
+local MALROS_TIER_DRAFT_REROLL_OPTION_PREFIX = "MALROS_TIER_DRAFT_REROLL_";
+local MALROS_TIER_DRAFT_PAIR_COUNT = 4;
+local MALROS_TIER_DRAFT_REROLL_SALT = 7919;
+local MALROS_GAME_RANK_ROLL_SALT = 524287;
+local MALROS_TIER_DISTANCE_LIMIT = 1;
+local g_LastDisplayedTierDraftKey = nil;
+local g_TierDraftPairIM = nil;
+local g_TierDraftTierOrder = { "S", "A", "B", "C", "D", "F" };
+local g_GameRankTierOrder = { "S", "A", "B", "C", "D" };
+local g_TierDraftTierIndex = {};
+for tierIndex, tierKey in ipairs( g_TierDraftTierOrder ) do
+	g_TierDraftTierIndex[ tierKey ] = tierIndex;
+end
+-- CURSOREND
 
 -- slot type pulldown options for the local player
 local g_localSlotTypeOptions = { "TXT_KEY_SLOTTYPE_OPEN", 
@@ -66,6 +85,145 @@ function IsInGameScreen()
 	
 	return false;
 end
+
+-- CURSORSTART
+-------------------------------------------------
+-- Skirmish staging room: list slots by player #, not local-on-top.
+-------------------------------------------------
+function ShouldUseFixedLocalSlot()
+	return PreGame.IsHotSeatGame();
+end
+
+function GetDefaultSkirmishTeam( playerID )
+	return playerID % 2;
+end
+
+function EnsureDefaultSkirmishTeam( playerID )
+	if( not Matchmaking.IsHost() or PreGame.GameStarted() ) then
+		return;
+	end
+
+	local slotStatus = PreGame.GetSlotStatus( playerID );
+	if( slotStatus == SlotStatus.SS_CLOSED ) then
+		return;
+	end
+
+	-- Only override vanilla per-slot default team (team == player #).
+	if( PreGame.GetTeam( playerID ) == playerID ) then
+		PreGame.SetTeam( playerID, GetDefaultSkirmishTeam( playerID ) );
+	end
+end
+
+function ApplyDefaultSkirmishTeams()
+	if( not Matchmaking.IsHost() or PreGame.GameStarted() ) then
+		return;
+	end
+
+	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		EnsureDefaultSkirmishTeam( playerID );
+	end
+end
+
+function ShouldShowPlayerSlotInList( playerID )
+	local maxMapPlayers = GetMaxPlayersForCurrentMap();
+
+	if( playerID < maxMapPlayers ) then
+		return true;
+	end
+
+	-- Engine fills slots beyond map capacity as empty observers; hide unless occupied.
+	local slotStatus = PreGame.GetSlotStatus( playerID );
+	if( slotStatus == SlotStatus.SS_OBSERVER and not Network.IsPlayerConnected( playerID ) ) then
+		return false;
+	end
+
+	if( slotStatus == SlotStatus.SS_CLOSED and not m_bIsHost ) then
+		return false;
+	end
+
+	return true;
+end
+
+function FindSlotInstanceForPlayerID( iPlayerID )
+	for iSlot, slotInstance in pairs( m_SlotInstances ) do
+		if( slotInstance.playerID == iPlayerID and not slotInstance.Root:IsHidden() ) then
+			return slotInstance;
+		end
+	end
+
+	return nil;
+end
+
+function GetLocalSlotCompensation()
+	if( ShouldUseFixedLocalSlot() ) then
+		return 113;
+	end
+
+	return 0;
+end
+
+local LISTING_PANEL_OFFSET_X = 18;
+local LISTING_PANEL_OFFSET_Y_WITH_HOST = 185;
+local LISTING_PANEL_OFFSET_Y_NO_HOST = 76;
+local LISTING_PANEL_ABOVE_CHAT_GAP = 20;
+local TIER_DRAFT_PANEL_WIDTH = 300;
+local TIER_DRAFT_PANEL_GAP = 26;
+local CHAT_BOX_BOTTOM_OFFSET = 110;
+local CHAT_BOX_HEIGHT = 164;
+
+function GetListingPanelOffsetY()
+	if( ShouldUseFixedLocalSlot() ) then
+		return LISTING_PANEL_OFFSET_Y_WITH_HOST;
+	end
+
+	return LISTING_PANEL_OFFSET_Y_NO_HOST;
+end
+
+function GetListingPanelBottomY( mainGridHeight )
+	if( Controls.ChatBox:IsHidden() ) then
+		return mainGridHeight - 80;
+	end
+
+	local chatTop = mainGridHeight - CHAT_BOX_BOTTOM_OFFSET - CHAT_BOX_HEIGHT;
+	return chatTop - LISTING_PANEL_ABOVE_CHAT_GAP;
+end
+
+function SyncPullDownButtonFromLabel( pullDown, label )
+	if( pullDown ~= nil and label ~= nil and not pullDown:IsHidden() ) then
+		local button = pullDown:GetButton();
+		if( button ~= nil ) then
+			button:SetText( label:GetText() );
+		end
+	end
+end
+
+function ApplyStagingRoomListLayout()
+	if( Controls.ListingScrollPanel == nil or Controls.MainGrid == nil ) then
+		return;
+	end
+
+	local listTop = GetListingPanelOffsetY();
+	local _, mainGridHeight = Controls.MainGrid:GetSizeVal();
+
+	-- MainGrid may not have a valid height until after the first SetSizeY in AdjustScreenSize.
+	if( mainGridHeight == nil or mainGridHeight < ( listTop + 140 ) ) then
+		local _, screenY = UIManager:GetScreenSizeVal();
+		local topCompensation = 52 + ( ( screenY - 768 ) * 0.3 );
+		mainGridHeight = screenY - topCompensation;
+	end
+
+	local listBottom = GetListingPanelBottomY( mainGridHeight );
+	local panelHeight = listBottom - listTop;
+
+	if( panelHeight < 120 ) then
+		panelHeight = 120;
+	end
+
+	Controls.ListingScrollPanel:SetOffsetVal( LISTING_PANEL_OFFSET_X, listTop );
+	Controls.ListingScrollPanel:SetSizeY( panelHeight );
+	Controls.ListingScrollPanel:CalculateInternalSize();
+end
+-- CURSOREND
 
 -------------------------------------------------
 -- retrieve player names
@@ -304,6 +462,12 @@ Events.MultiplayerGameLaunched.Add( OnGameLaunched );
 -------------------------------------------------
 -------------------------------------------------
 function GetPlayerIDBySelectionIndex(selectionIndex)
+	-- CURSORSTART
+	if( m_SlotPlayerIDs[selectionIndex] ~= nil ) then
+		return m_SlotPlayerIDs[selectionIndex];
+	end
+	-- CURSOREND
+
 	if(selectionIndex == 0) then
 		return Matchmaking.GetLocalID();
 	end
@@ -382,6 +546,15 @@ function OnReadyCheck( bChecked )
 	ShowHideSaveButton();	
 end
 Controls.LocalReadyCheck:RegisterCheckHandler( OnReadyCheck );
+
+-- CURSORSTART
+function OnSlotReadyCheck( bChecked, selectionIndex )
+	local playerID = GetPlayerIDBySelectionIndex( selectionIndex );
+	if( playerID == Matchmaking.GetLocalID() ) then
+		OnReadyCheck( bChecked );
+	end
+end
+-- CURSOREND
 
 
 -------------------------------------------------
@@ -539,6 +712,10 @@ function OnSlotType( playerID, id )
 		PreGame.SetReady(playerID, false);
 	end	
 
+	-- CURSORSTART
+	EnsureDefaultSkirmishTeam( playerID );
+	-- CURSOREND
+
 	UpdateDisplay();
 	Network.BroadcastPlayerInfo();
 end
@@ -554,29 +731,76 @@ function RefreshPlayerList()
 	
 	-- Get the Current Player List
 	local playerTable = Matchmaking.GetPlayerList();
+	m_SlotPlayerIDs = {};
+
+	-- CURSORSTART
+	ApplyDefaultSkirmishTeams();
+
+	if( playerTable ) then
+		table.sort( playerTable, function( a, b )
+			return a.playerID < b.playerID;
+		end );
+	end
+
+	local bUseFixedLocalSlot = ShouldUseFixedLocalSlot();
+	Controls.Host:SetHide( m_bEditOptions or not bUseFixedLocalSlot );
+	Controls.LocalReadyCheck:SetHide( m_bEditOptions or not bUseFixedLocalSlot );
+	-- CURSOREND
 	
 	for i = 1, #m_SlotInstances do
 		m_SlotInstances[i].Root:SetHide( true );
+		if( m_SlotInstances[i].ReadyCheck ~= nil ) then
+			m_SlotInstances[i].ReadyCheck:SetHide( true );
+		end
 	end
 
-	-- Display Each Player
-	if( playerTable ) then
-		for i, playerInfo in ipairs( playerTable ) do
-		  local playerID = playerInfo.playerID;
-		    
-		  m_SlotInstances[i].playerID = playerTable[i].playerID;
+	-- Display Each Player (slot row index == player #)
+	local shownPlayerIDs = {};
 
-			if( playerInfo.playerID == Matchmaking.GetLocalID() ) then
+	local function ShowPlayerSlot( playerInfo )
+		local playerID = playerInfo.playerID;
+
+		if( not ShouldShowPlayerSlotInList( playerID ) ) then
+			return;
+		end
+
+		local displayIndex = playerID + 1;
+
+		if( displayIndex <= #m_SlotInstances ) then
+			m_SlotInstances[ displayIndex ].playerID = playerID;
+			m_SlotPlayerIDs[ displayIndex ] = playerID;
+			shownPlayerIDs[ playerID ] = true;
+
+			if( bUseFixedLocalSlot and playerID == Matchmaking.GetLocalID() ) then
 				UpdateLocalPlayer( playerInfo );
-			else	
-				UpdatePlayer( m_SlotInstances[ i ], playerInfo );
+			else
+				UpdatePlayer( m_SlotInstances[ displayIndex ], playerInfo );
 			end
 		end
 	end
 
+	if( playerTable ) then
+		for i, playerInfo in ipairs( playerTable ) do
+			ShowPlayerSlot( playerInfo );
+		end
+	end
+
+	-- CURSORSTART
+	-- Host must see every map slot to set AI / open / closed before anyone else joins.
+	if( m_bIsHost and not bUseFixedLocalSlot and not PreGame.GameStarted() ) then
+		local maxMapPlayers = GetMaxPlayersForCurrentMap();
+		for playerID = 0, maxMapPlayers - 1 do
+			if( shownPlayerIDs[ playerID ] == nil ) then
+				ShowPlayerSlot( { playerID = playerID, playerName = nil } );
+			end
+		end
+	end
+	-- CURSOREND
+
 	Controls.SlotStack:CalculateSize();
 	Controls.SlotStack:ReprocessAnchoring();
-	Controls.ListingScrollPanel:CalculateInternalSize();
+	ApplyStagingRoomListLayout();
+	ApplyTierDraftPanelLayout();
 end
 
 
@@ -588,10 +812,18 @@ function UpdatePlayer( slotInstance, playerInfo )
 	
 	-- Player Listing Entry
 	if(slotInstance ~= nil) then
+		local playerID   = playerInfo.playerID;
+
+		-- CURSORSTART
+		if( not ShouldShowPlayerSlotInList( playerID ) ) then
+			slotInstance.Root:SetHide( true );
+			return;
+		end
+		-- CURSOREND
+
 		slotInstance.Root:SetHide( false );
 
 		local playerName = playerInfo.playerName or Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME", playerID + 1);
-		local playerID   = playerInfo.playerID;
 
 		--------------------------------------------------------------
 		-- Handle Civ Info
@@ -667,7 +899,12 @@ function UpdatePlayer( slotInstance, playerInfo )
 		
 		-------------------------------------------------------------
 		-- Refresh slottype pulldown
-		PopulateSlotTypePulldown( slotInstance.SlotTypePulldown, playerID, g_slotTypeOptions );
+		local bIsLocalPlayer = ( playerID == Matchmaking.GetLocalID() );
+		if( bIsLocalPlayer and not ShouldUseFixedLocalSlot() ) then
+			PopulateSlotTypePulldown( slotInstance.SlotTypePulldown, playerID, g_localSlotTypeOptions );
+		else
+			PopulateSlotTypePulldown( slotInstance.SlotTypePulldown, playerID, g_slotTypeOptions );
+		end
 		-------------------------------------------------------------
 	
         local bIsHuman  = (PreGame.GetSlotStatus( playerID ) == SlotStatus.SS_TAKEN);
@@ -701,13 +938,23 @@ function UpdatePlayer( slotInstance, playerInfo )
 						bIsReady = PreGame.IsReady( m_HostID ); -- same ready status as host (local player)
 						bCantChangeCiv = PreGame.IsReady( m_HostID );
 						bCantChangeTeam = PreGame.IsReady( m_HostID );
+					-- CURSORSTART
+					elseif( bIsLocalPlayer and not ShouldUseFixedLocalSlot() ) then
+						-- Local player row in ordered list: same controls as the old fixed Host slot.
+						bIsReady = PreGame.IsReady( playerID );
+						bCantChangeCiv = bIsReady or (PreGame.GetLoadFileName() ~= "") or bIsObserver or PreGame.GameStarted();
+						bCantChangeTeam = bIsReady or (PreGame.GetLoadFileName() ~= "") or bIsObserver or PreGame.GameStarted();
+						bSlotTypeDisabled = (PreGame.GetLoadFileName() ~= "") or bIsHotSeat or Network.IsDedicatedServer() or PreGame.GameStarted();
+					-- CURSOREND
 					else
 						bIsReady = PreGame.IsReady( playerID );
 						bCantChangeCiv = true;
 						bCantChangeTeam = not m_bIsHost or PreGame.IsReady( m_HostID ); -- The host can override human's team selection
 					end
 					
-					bSlotTypeDisabled = not m_bIsHost or PreGame.IsReady( m_HostID ); -- The host can override slot types
+					if( not ( bIsLocalPlayer and not ShouldUseFixedLocalSlot() ) ) then
+						bSlotTypeDisabled = not m_bIsHost or PreGame.IsReady( m_HostID ); -- The host can override slot types
+					end
         else
 					bIsReady = not bIsEmptyHumanRequiredSlot and -- Empty human required slots block game readiness.
 											(bIsObserver and (PreGame.IsReady( playerID ) or (not Network.IsPlayerConnected( playerID ) and PreGame.IsReady( m_HostID ))) or -- human observers manually ready up if occupied or ready up with the host if empty.
@@ -746,6 +993,13 @@ function UpdatePlayer( slotInstance, playerInfo )
 					bCantChangeTeam = true;
 					bSlotTypeDisabled = true;
 				end
+
+				-- CURSORSTART
+				-- Host configures slot types in the lobby before launch (including while ready).
+				if( m_bIsHost and not PreGame.GameStarted() and PreGame.GetLoadFileName() == "" and not bIsHotSeat and not Network.IsDedicatedServer() ) then
+					bSlotTypeDisabled = false;
+				end
+				-- CURSOREND
         
 				-- You can't auto launch the game if someone isn't ready.
         if( not bIsReady ) then
@@ -774,24 +1028,44 @@ function UpdatePlayer( slotInstance, playerInfo )
 		slotInstance.PlayerNameLabel:SetHide( false );
 	  slotInstance.InvitePulldown:SetHide( true );
 		   
-		-- Note: You can't change slot types, civs, or teams after the game has started.   
-    slotInstance.CivPulldown:SetHide( bCantChangeCiv or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted() );
-    slotInstance.TeamPulldown:SetHide( bCantChangeTeam or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted() );
-    slotInstance.SlotTypePulldown:SetHide( bSlotTypeDisabled or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted() );
-    
-    -- Hide Civ/Team labels for open/closed slots
-    slotInstance.TeamLabel:SetHide(bIsDisabled);
-		slotInstance.CivLabel:SetHide(bIsDisabled); 
+		-- Note: You can't change slot types, civs, or teams after the game has started.
+		local bHideCivPulldown = bCantChangeCiv or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted();
+		local bHideTeamPulldown = bCantChangeTeam or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted();
+		local bHideSlotTypePulldown = bSlotTypeDisabled or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted();
+		local bHideHandicapPulldown = true;
 
 		if ( bIsHuman ) then
-			slotInstance.HandicapLabel:SetHide( false );
-			slotInstance.HandicapPulldown:SetHide( bCantChangeCiv );
+			bHideHandicapPulldown = bCantChangeCiv or (PreGame.GetLoadFileName() ~= "") or PreGame.GameStarted();
 			slotInstance.PingTimeLabel:SetHide( false );
 		else
-			slotInstance.HandicapLabel:SetHide( true );
-			slotInstance.HandicapPulldown:SetHide( true );
 			slotInstance.PingTimeLabel:SetHide( true );
 		end
+
+		slotInstance.CivPulldown:SetHide( bHideCivPulldown );
+		slotInstance.TeamPulldown:SetHide( bHideTeamPulldown );
+		slotInstance.SlotTypePulldown:SetHide( bHideSlotTypePulldown );
+		slotInstance.HandicapPulldown:SetHide( bHideHandicapPulldown );
+
+		-- CURSORSTART
+		-- Label OR pulldown shows the value, never both (avoids double text before ready).
+		if( not bHideCivPulldown ) then
+			SyncPullDownButtonFromLabel( slotInstance.CivPulldown, slotInstance.CivLabel );
+		end
+		if( not bHideTeamPulldown ) then
+			SyncPullDownButtonFromLabel( slotInstance.TeamPulldown, slotInstance.TeamLabel );
+		end
+		if( not bHideSlotTypePulldown ) then
+			SyncPullDownButtonFromLabel( slotInstance.SlotTypePulldown, slotInstance.SlotTypeLabel );
+		end
+		if( not bHideHandicapPulldown ) then
+			SyncPullDownButtonFromLabel( slotInstance.HandicapPulldown, slotInstance.HandicapLabel );
+		end
+
+		slotInstance.CivLabel:SetHide( bIsDisabled or not bHideCivPulldown );
+		slotInstance.TeamLabel:SetHide( bIsDisabled or not bHideTeamPulldown );
+		slotInstance.SlotTypeLabel:SetHide( bIsDisabled or not bHideSlotTypePulldown );
+		slotInstance.HandicapLabel:SetHide( bIsDisabled or not bIsHuman or not bHideHandicapPulldown );
+		-- CURSOREND
 
         --slotInstance.DisableBlock:SetHide( not bIsDisabled );
         
@@ -805,7 +1079,7 @@ function UpdatePlayer( slotInstance, playerInfo )
 			else
 				--slotInstance.EnableCheck:SetHide( bIsHuman or bCantChangeCiv );
 				slotInstance.LockCheck:SetHide( bIsHuman or bCantChangeCiv );
-				slotInstance.KickButton:SetHide( not bIsHuman and not Network.IsPlayerConnected(playerID));
+				slotInstance.KickButton:SetHide( (playerID == m_HostID) or (not bIsHuman and not Network.IsPlayerConnected(playerID)) );
 				slotInstance.EditButton:SetHide( true );
 			end
 		else
@@ -815,11 +1089,13 @@ function UpdatePlayer( slotInstance, playerInfo )
 			slotInstance.EditButton:SetHide( true );
 		end
 		
-		-- Handle swap button highlight
-		local highlightSwap = (Network.GetPlayerDesiredSlot(Matchmaking.GetLocalID()) == playerID) -- We want to switch to this slot
-			or (Network.GetPlayerDesiredSlot(playerID) == Matchmaking.GetLocalID()); -- They want to switch with us.
+		-- Handle swap button highlight (cannot swap with your own slot)
+		local highlightSwap = ( not bIsLocalPlayer )
+			and ( (Network.GetPlayerDesiredSlot(Matchmaking.GetLocalID()) == playerID)
+				or (Network.GetPlayerDesiredSlot(playerID) == Matchmaking.GetLocalID()) );
 		slotInstance.SwapButtonHighAlpha:SetHide( not highlightSwap );
-    slotInstance.SwapButton:SetHide( bIsHotSeat or PreGame.IsReady(Matchmaking.GetLocalID()) or (PreGame.GetSlotStatus(playerID) == SlotStatus.SS_CLOSED));  
+		slotInstance.SwapButton:SetHide( bIsHotSeat or PreGame.IsReady(Matchmaking.GetLocalID())
+			or (PreGame.GetSlotStatus(playerID) == SlotStatus.SS_CLOSED) or bIsLocalPlayer );  
         
         --TEMP: S.S, hiding lock since it doesn't do anything and too many people believe it's the cause of MP probs.
         slotInstance.LockCheck:SetHide( true );
@@ -849,6 +1125,23 @@ function UpdatePlayer( slotInstance, playerInfo )
         if ( not bIsHotSeat and bIsHuman ) then
 			UpdatePingTimeLabel( slotInstance.PingTimeLabel, playerID );
         end
+
+		-- CURSORSTART
+		if( not ShouldUseFixedLocalSlot() and playerID == Matchmaking.GetLocalID() ) then
+			local bIsReady = PreGame.IsReady( playerID );
+			if( slotInstance.ReadyCheck ~= nil ) then
+				slotInstance.ReadyCheck:SetHide( false );
+				slotInstance.ReadyCheck:SetCheck( bIsReady );
+			end
+			if( PreGame.CanReadyLocalPlayer() ) then
+				slotInstance.ReadyCheck:LocalizeAndSetToolTip( "TXT_KEY_MP_READY_CHECK" );
+			else
+				slotInstance.ReadyCheck:LocalizeAndSetToolTip( "TXT_KEY_MP_READY_CHECK_UNAVAILABLE_DATA_HELP" );
+			end
+		elseif( slotInstance.ReadyCheck ~= nil ) then
+			slotInstance.ReadyCheck:SetHide( true );
+		end
+		-- CURSOREND
 	end
 end
 
@@ -856,21 +1149,14 @@ end
 function UpdateTurnStatusForPlayerID( iPlayerID )
 	if(Players ~= nil) then
 		local pPlayer = Players[iPlayerID];
-		if(iPlayerID == Matchmaking.GetLocalID()) then
-			UpdateTurnStatus(pPlayer, Controls.Icon, Controls.ActiveTurnAnim, m_SlotInstances);
-		else
-			local slotInstance = nil;
-			for iSlot, slotElement in pairs( m_SlotInstances ) do
-				local slotPlayerID = GetPlayerIDBySelectionIndex(iSlot);
-				if(slotPlayerID == iPlayerID) then
-					slotInstance = slotElement;
-					break;
-				end
-			end
-			if(slotInstance ~= nil) then -- minor civs don't have slot instances.
-				UpdateTurnStatus(pPlayer, slotInstance.Icon, slotInstance.ActiveTurnAnim, m_SlotInstances);
-			end
+		-- CURSORSTART
+		local slotInstance = FindSlotInstanceForPlayerID( iPlayerID );
+		if( slotInstance ~= nil ) then
+			UpdateTurnStatus( pPlayer, slotInstance.Icon, slotInstance.ActiveTurnAnim, m_SlotInstances );
+		elseif( iPlayerID == Matchmaking.GetLocalID() and ShouldUseFixedLocalSlot() ) then
+			UpdateTurnStatus( pPlayer, Controls.Icon, Controls.ActiveTurnAnim, m_SlotInstances );
 		end
+		-- CURSOREND
 	end
 end
 
@@ -1011,6 +1297,12 @@ Controls.HotJoinCancelButton:RegisterCallback( Mouse.eLClick, BackButtonClick );
 function HandleExitRequest()
 	
 	StopCountdown(); -- Make sure there is no countdown going.
+
+	-- CURSORSTART
+	if( Matchmaking.IsHost() and not PreGame.GameStarted() ) then
+		ClearLobbyTierDraft();
+	end
+	-- CURSOREND
 	
 	local isHost = Matchmaking.IsHost();
 	Matchmaking.LeaveMultiplayerGame();
@@ -1089,6 +1381,9 @@ Events.MultiplayerGamePlayerDisconnected.Add( OnDisconnect );
 function OnHostMigration( playerID )
     if( ContextPtr:IsHidden() == false ) then
     	OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_HOST_MIGRATION" ) );
+		-- CURSORSTART
+		SafeTryAutoUpdateTierDraftDisplay();
+		-- CURSOREND
 	end
 end
 Events.MultiplayerGameHostMigration.Add( OnHostMigration );
@@ -1119,6 +1414,10 @@ function UpdateDisplay()
 		else
 			Controls.LaunchButton:SetHide( true );
 		end
+
+		-- CURSORSTART
+		SafeTryAutoUpdateTierDraftDisplay();
+		-- CURSOREND
 	end
 end
 
@@ -1199,11 +1498,20 @@ function OnPingTimesChanged()
 		
 		-- Display Each Player
 		if( playerTable ) then
+			-- CURSORSTART
+			table.sort( playerTable, function( a, b )
+				return a.playerID < b.playerID;
+			end );
+			-- CURSOREND
 			for i, playerInfo in ipairs( playerTable ) do
 				local playerID = playerInfo.playerID;
 
-				if( playerID ~= Matchmaking.GetLocalID() ) then
-					local slotInstance = m_SlotInstances[ i ];				
+				-- CURSORSTART
+				local slotInstance = FindSlotInstanceForPlayerID( playerID );
+				if( slotInstance == nil ) then
+					slotInstance = m_SlotInstances[ i ];
+				end
+				-- CURSOREND
 					if (slotInstance ~= nil and not slotInstance.Root:IsHidden()) then
 
 						local bIsHuman  = (PreGame.GetSlotStatus( playerID ) == SlotStatus.SS_TAKEN ) or
@@ -1213,7 +1521,6 @@ function OnPingTimesChanged()
 							UpdatePingTimeLabel( slotInstance.PingTimeLabel, playerID );
 						end
 					end
-				end
 			end	
 		end
     end
@@ -1260,7 +1567,10 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function UpdatePageTabView(bUpdateOnly)
-	Controls.Host:SetHide( m_bEditOptions );
+	-- CURSORSTART
+	Controls.Host:SetHide( m_bEditOptions or not ShouldUseFixedLocalSlot() );
+	Controls.LocalReadyCheck:SetHide( m_bEditOptions or not ShouldUseFixedLocalSlot() );
+	-- CURSOREND
 	Controls.ListingScrollPanel:SetHide( m_bEditOptions );
 	Controls.OptionsScrollPanel:SetHide( not m_bEditOptions );
 	Controls.OptionsPageTabHighlight:SetHide( not m_bEditOptions );
@@ -1273,6 +1583,12 @@ function UpdatePageTabView(bUpdateOnly)
 	if (m_bEditOptions) then
 		Controls.OptionsScrollPanel:SetSizeY( Controls.VerticalTrim:GetSizeY() - 2);
 		Controls.OptionsScrollPanel:CalculateInternalSize();
+	elseif( not ShouldUseFixedLocalSlot() ) then
+		ApplyStagingRoomListLayout();
+		ApplyTierDraftPanelLayout();
+		-- CURSORSTART
+		SafeTryAutoUpdateTierDraftDisplay();
+		-- CURSOREND
 		
 		bIsModding = (ContextPtr:LookUpControl("../.."):GetID() == "ModMultiplayerSelectScreen");
 		if(bIsModding) then
@@ -1385,6 +1701,10 @@ function ShowHideHandler( bIsHide, bIsInit )
         BuildPlayerNames();
 		UpdateDisplay();
 		ShowHideSaveButton();
+		-- CURSORSTART
+		InitializeTierDraftPanel();
+		SafeTryAutoUpdateTierDraftDisplay();
+		-- CURSOREND
 		UIManager:SetUICursor( 0 );
 	end
 
@@ -1856,6 +2176,11 @@ function OnEnable( bIsCheck, slotNumber )
     		PreGame.SetSlotStatus( playerID, SlotStatus.SS_CLOSED );
 		end
 	end
+
+	-- CURSORSTART
+	EnsureDefaultSkirmishTeam( playerID );
+	-- CURSOREND
+
     UpdateDisplay();
     Network.BroadcastPlayerInfo();
 end
@@ -1896,6 +2221,13 @@ function CreateSlots()
 		instance.SwapButton:RegisterCallback( Mouse.eLClick, OnSwapPlayer );
 		instance.SwapButton:SetVoid1( i );
 
+		-- CURSORSTART
+		if( instance.ReadyCheck ~= nil ) then
+			instance.ReadyCheck:RegisterCheckHandler( OnSlotReadyCheck );
+			instance.ReadyCheck:SetVoid1( i );
+			instance.ReadyCheck:SetHide( true );
+		end
+		-- CURSOREND
 	    
 		m_SlotInstances[i] = instance;
 	end
@@ -1961,7 +2293,6 @@ function AdjustScreenSize()
     local TOP_COMPENSATION = 52 + ((screenY - 768) * 0.3 );
     local TOP_FRAME = 108;
     local BOTTOM_COMPENSATION = 240;
-    local LOCAL_SLOT_COMPENSATION = 113;
 
 	if ( Controls.ChatBox:IsHidden() ) then
 		BOTTOM_COMPENSATION = 80;
@@ -1969,9 +2300,11 @@ function AdjustScreenSize()
 	
     Controls.MainGrid:SetSizeY( screenY - TOP_COMPENSATION );
     
-    Controls.ListingScrollPanel:SetSizeY( screenY - TOP_COMPENSATION - LOCAL_SLOT_COMPENSATION - BOTTOM_COMPENSATION - TOP_FRAME );
-    Controls.ListingScrollPanel:CalculateInternalSize();
-    
+    -- CURSORSTART
+    ApplyStagingRoomListLayout();
+    ApplyTierDraftPanelLayout();
+    -- CURSOREND
+
     Controls.GameOptionsSummary:SetSizeY( screenY - TOP_COMPENSATION - BOTTOM_COMPENSATION - TOP_FRAME - 8 );
     Controls.GameOptionsSummary:CalculateInternalSize();
     
@@ -2008,31 +2341,6 @@ Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
 	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
 end);
-
--------------------------------------------------
-
-local simplecivs = {
-    "Afghanistan", "Aksum", "America", "Arabia", "Argentina", "Assyria", "Ayyubids", "Aztecs",
-	"Babylon", "Belgium", "Boers", "Bulgaria", "Bolivia", 
-	"Canada", "Celts", "China", "Colombia",
-	"Egypt", "England", 
-	"Finland", "Franks",
-	"Gauls", "Goths", 
-	"Hittites", "Hungary", "Huns",
-	"Inca", "India", "Ireland", "Iroquois", "Italy", 
-	"Japan", "Japan", "Jerusalem",
-	"Korea",
-	"Macedonia", "Maori", "Maurya", "Mexico", "Moors", 
-	"Netherlands", "Normandy", "Norway", 
-	"Palmyra", "Papal States", "Persia", "Poland", "Prussia",
-	"Romania", "Rome", "Russia",
-	"Scotland", "Shoshone", 
-	"Portugal",
-	"Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Switzerland", 
-	"Tibet",
-	"Wales",
-	"Zimbabwe"
-}
 
 -- ====== Tier lists ======
 
@@ -2122,7 +2430,7 @@ local dcivs = {
 
 local fcivs = {
     "Assyria", "Austria",
-    "Blackfoot", "Boers",
+    --[["Blackfoot",]] "Boers",
     "Canada",
     "Egypt",
     "Finland",
@@ -2168,112 +2476,505 @@ local function GetRandomCivsFromList(list, count)
     return chosen
 end
 
--- Pick a tier key weighted by the number of civs in that tier (weight = #list)
-local function GetWeightedRandomTierKey(tierPools)
-    local totalWeight = 0
+-- CURSORSTART
+local function NormalizeGameOptionInt( value )
+	if( value == nil ) then
+		return nil;
+	end
 
-    -- Compute totalWeight
-    for tierKey, list in pairs(tierPools) do
-        local w = (list and #list) or 0
-        if w > 0 then
-            totalWeight = totalWeight + w
-        end
-    end
-
-    if totalWeight <= 0 then
-        return nil
-    end
-
-    local roll = math.random(totalWeight)
-    local running = 0
-
-    for tierKey, list in pairs(tierPools) do
-        local w = (list and #list) or 0
-        if w > 0 then
-            running = running + w
-            if roll <= running then
-                return tierKey
-            end
-        end
-    end
-
-    return nil
+	return tonumber( value );
 end
 
--- ====== Main ======
+local function CreateTierDraftRNG( seed )
+	local state = NormalizeGameOptionInt( seed ) or 0;
+	state = state % 2147483647;
+	if( state <= 0 ) then
+		state = 1;
+	end
 
-function OutputRandomTierChoicesToChat()
-    local randomTierKey = GetWeightedRandomTierKey(g_TierPools)
-    if not randomTierKey then
-        print("ERROR: No valid tier pools to choose from.")
-        return
-    end
-
-    local civList = g_TierPools[randomTierKey]
-    if not civList then
-        print("ERROR: No civ list for tier " .. tostring(randomTierKey))
-        return
-    end
-
-    -- We need 4 unique civs from that tier (2 per player)
-    local civs = GetRandomCivsFromList(civList, 4)
-    if #civs < 4 then
-        print("ERROR: Not enough civs in tier " .. tostring(randomTierKey) .. " to pick 4 unique civs.")
-        return
-    end
-
-    local p1civ1, p1civ2 = civs[1], civs[2]
-    local p2civ1, p2civ2 = civs[3], civs[4]
-
-    local tierLabel = string.upper(randomTierKey) .. " Tier"
-    local message = string.format(
-        "%s | Player 1: %s, %s | Player 2: %s, %s",
-        tierLabel, p1civ1, p1civ2, p2civ1, p2civ2
-    )
-
-    Network.SendChat(message)
+	return function()
+		state = ( state * 1103515245 + 12345 ) % 2147483647;
+		return state;
+	end
 end
 
--- Hook up to your button
-function InitializeTierRandomizerButton()
-    local TierrandomizerButton = Controls.kTierRandomizerButton
-    if TierrandomizerButton then
-        TierrandomizerButton:RegisterCallback(Mouse.eLClick, OutputRandomTierChoicesToChat)
-        TierrandomizerButton:SetHide(false)
-    end
+local function GameRankValueFromTierKey( tierKey )
+	for rankIndex, rankKey in ipairs( g_GameRankTierOrder ) do
+		if( rankKey == tierKey ) then
+			return rankIndex;
+		end
+	end
+
+	return nil;
 end
 
-InitializeTierRandomizerButton()
+local function GameRankTierKeyFromValue( rankValue )
+	rankValue = NormalizeGameOptionInt( rankValue );
+	if( rankValue == nil or rankValue < 1 or rankValue > #g_GameRankTierOrder ) then
+		return nil;
+	end
 
-
-function GetRandomSimpleCivilizations()
-    local chosenCivs = {}
-    local civPool = { unpack(simplecivs) }  
-
-    for i = 1, 5 do
-        local randomIndex = math.random(#civPool)
-        table.insert(chosenCivs, civPool[randomIndex])
-        table.remove(civPool, randomIndex)  -- Remove selected civilization to avoid duplicates
-    end
-
-    return table.concat(chosenCivs, ", ")
+	return g_GameRankTierOrder[ rankValue ];
 end
 
+local function RollGameRankTierKeyFromSeed( seed )
+	seed = NormalizeGameOptionInt( seed );
+	if( seed == nil or seed <= 0 ) then
+		return nil;
+	end
 
-function OutputSimpleRandomCivsToChat()
-    local randomCivs = GetRandomSimpleCivilizations()
-    local message = "Random Civilizations: " .. randomCivs
-    Network.SendChat(message)  
+	local nextRand = CreateTierDraftRNG( seed + MALROS_GAME_RANK_ROLL_SALT );
+	local rankIndex = ( nextRand() % #g_GameRankTierOrder ) + 1;
+
+	return g_GameRankTierOrder[ rankIndex ];
 end
 
+local function GetGameRankTierKeyForSeed( seed )
+	seed = NormalizeGameOptionInt( seed );
+	if( seed == nil or seed <= 0 ) then
+		return nil;
+	end
 
-function InitializeSimpleRandomizerButton()
-    local simplerandomizerButton = Controls.kSimpleRandomizerButton
-    simplerandomizerButton:RegisterCallback(Mouse.eLClick, OutputSimpleRandomCivsToChat)
-    simplerandomizerButton:SetHide(false)
+	return RollGameRankTierKeyFromSeed( seed );
 end
 
-InitializeSimpleRandomizerButton()
+local function GetSyncedGameRankTierKey( seed )
+	seed = NormalizeGameOptionInt( seed );
+	if( seed == nil or seed <= 0 ) then
+		seed = NormalizeGameOptionInt( PreGame.GetGameOption( MALROS_TIER_DRAFT_SEED_OPTION ) );
+	end
 
+	if( seed == nil or seed <= 0 ) then
+		return nil;
+	end
+
+	local rankValue = NormalizeGameOptionInt( PreGame.GetGameOption( MALROS_GAME_RANK_OPTION ) );
+	local rankKeyFromOption = GameRankTierKeyFromValue( rankValue );
+	local rankKeyFromSeed = GetGameRankTierKeyForSeed( seed );
+
+	if( rankKeyFromOption ~= nil ) then
+		return rankKeyFromOption;
+	end
+
+	return rankKeyFromSeed;
+end
+
+local function IsTierAllowedForGameRank( tierKey, gameRankKey )
+	local tierIndex = g_TierDraftTierIndex[ tierKey ];
+	local gameRankIndex = g_TierDraftTierIndex[ gameRankKey ];
+
+	if( tierIndex == nil or gameRankIndex == nil ) then
+		return false;
+	end
+
+	return math.abs( tierIndex - gameRankIndex ) <= MALROS_TIER_DISTANCE_LIMIT;
+end
+
+local function BuildFilteredTierPoolsForGameRank( gameRankKey )
+	local filteredPools = {};
+
+	if( g_TierPools == nil or gameRankKey == nil ) then
+		return filteredPools;
+	end
+
+	for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+		if( IsTierAllowedForGameRank( tierKey, gameRankKey ) ) then
+			filteredPools[ tierKey ] = g_TierPools[ tierKey ];
+		else
+			filteredPools[ tierKey ] = {};
+		end
+	end
+
+	return filteredPools;
+end
+
+local function BuildAllowedCivPoolForGameRank( gameRankKey )
+	local pooledCivs = {};
+	local seenCivs = {};
+
+	if( g_TierPools == nil or gameRankKey == nil ) then
+		return pooledCivs;
+	end
+
+	for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+		if( IsTierAllowedForGameRank( tierKey, gameRankKey ) ) then
+			local tierList = g_TierPools[ tierKey ];
+			if( tierList ~= nil ) then
+				for _, civName in ipairs( tierList ) do
+					if( seenCivs[ civName ] == nil ) then
+						seenCivs[ civName ] = true;
+						table.insert( pooledCivs, civName );
+					end
+				end
+			end
+		end
+	end
+
+	return pooledCivs;
+end
+
+local function GetWeightedRandomTierKeyOrdered( tierPools, nextRand )
+	local totalWeight = 0;
+
+	for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+		local list = tierPools[ tierKey ];
+		local w = ( list and #list ) or 0;
+		if( w > 0 ) then
+			totalWeight = totalWeight + w;
+		end
+	end
+
+	if( totalWeight <= 0 ) then
+		return nil;
+	end
+
+	local roll = ( nextRand() % totalWeight ) + 1;
+	local running = 0;
+
+	for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+		local list = tierPools[ tierKey ];
+		local w = ( list and #list ) or 0;
+		if( w > 0 ) then
+			running = running + w;
+			if( roll <= running ) then
+				return tierKey;
+			end
+		end
+	end
+
+	return nil;
+end
+
+local function GetRandomCivsFromListSeeded( list, count, nextRand )
+	local pool = {};
+	for i, v in ipairs( list ) do
+		pool[ i ] = v;
+	end
+
+	local chosen = {};
+	local maxCount = math.min( count, #pool );
+
+	for i = 1, maxCount do
+		local idx = ( nextRand() % #pool ) + 1;
+		table.insert( chosen, pool[ idx ] );
+		table.remove( pool, idx );
+	end
+
+	return chosen;
+end
+
+local function GetTierDraftRerollOptionName( pairIndex )
+	return MALROS_TIER_DRAFT_REROLL_OPTION_PREFIX .. tostring( pairIndex );
+end
+
+local function GetSyncedTierDraftPairReroll( pairIndex )
+	local rerollCount = NormalizeGameOptionInt( PreGame.GetGameOption( GetTierDraftRerollOptionName( pairIndex ) ) );
+	if( rerollCount == nil or rerollCount < 0 ) then
+		return 0;
+	end
+
+	return rerollCount;
+end
+
+local function ResetTierDraftRerolls()
+	for pairIndex = 0, MALROS_TIER_DRAFT_PAIR_COUNT - 1 do
+		PreGame.SetGameOption( GetTierDraftRerollOptionName( pairIndex ), 0 );
+	end
+end
+
+function ClearLobbyTierDraft()
+	PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, 0 );
+	PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, 0 );
+	ResetTierDraftRerolls();
+	g_LastDisplayedTierDraftKey = nil;
+end
+
+local function BuildTierDraftDisplayKey( seed, gameRankKey )
+	local parts = { tostring( seed ), tostring( gameRankKey ) };
+
+	for pairIndex = 0, MALROS_TIER_DRAFT_PAIR_COUNT - 1 do
+		table.insert( parts, tostring( GetSyncedTierDraftPairReroll( pairIndex ) ) );
+	end
+
+	return table.concat( parts, ":" );
+end
+
+local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey )
+	rerollCount = rerollCount or 0;
+
+	if( gameRankKey == nil ) then
+		return nil;
+	end
+
+	local tierPools = BuildFilteredTierPoolsForGameRank( gameRankKey );
+	local nextRand = CreateTierDraftRNG( seed + ( pairIndex * 10007 ) + ( rerollCount * MALROS_TIER_DRAFT_REROLL_SALT ) );
+	local tierKey = GetWeightedRandomTierKeyOrdered( tierPools, nextRand );
+
+	if( tierKey == nil ) then
+		return nil;
+	end
+
+	local civList = tierPools[ tierKey ];
+	if( civList == nil ) then
+		return nil;
+	end
+
+	local civs = GetRandomCivsFromListSeeded( civList, 4, nextRand );
+	if( #civs < 4 ) then
+		local allowedPool = BuildAllowedCivPoolForGameRank( gameRankKey );
+		civs = GetRandomCivsFromListSeeded( allowedPool, 4, nextRand );
+	end
+
+	if( #civs < 4 ) then
+		return nil;
+	end
+
+	return {
+		pairIndex = pairIndex,
+		tierKey = tierKey,
+		player1Civs = { civs[ 1 ], civs[ 2 ] },
+		player2Civs = { civs[ 3 ], civs[ 4 ] },
+	};
+end
+
+local function GetSyncedTierDraftSeed()
+	local seed = NormalizeGameOptionInt( PreGame.GetGameOption( MALROS_TIER_DRAFT_SEED_OPTION ) );
+	if( seed == nil or seed <= 0 ) then
+		return nil;
+	end
+
+	return seed;
+end
+
+local function BuildTierDraftResults( seed, gameRankKey )
+	local results = {};
+
+	if( gameRankKey == nil or seed == nil ) then
+		return results;
+	end
+
+	for pairIndex = 0, MALROS_TIER_DRAFT_PAIR_COUNT - 1 do
+		local draft = GeneratePairTierDraft(
+			pairIndex,
+			seed,
+			GetSyncedTierDraftPairReroll( pairIndex ),
+			gameRankKey
+		);
+		if( draft ~= nil ) then
+			table.insert( results, draft );
+		end
+	end
+
+	return results;
+end
+
+function InitializeTierDraftPanel()
+	if( Controls.TierDraftPanel == nil or Controls.TierDraftStack == nil ) then
+		return;
+	end
+
+	if( g_TierDraftPairIM == nil ) then
+		g_TierDraftPairIM = InstanceManager:new( "TierDraftPair", "Root", Controls.TierDraftStack );
+	end
+
+	Controls.TierDraftPanel:SetHide( false );
+end
+
+function ApplyTierDraftPanelLayout()
+	if( Controls.TierDraftPanel == nil or Controls.TierDraftGrid == nil or Controls.MainGrid == nil ) then
+		return;
+	end
+
+	local listTop = GetListingPanelOffsetY();
+	local _, mainGridHeight = Controls.MainGrid:GetSizeVal();
+
+	if( mainGridHeight == nil or mainGridHeight < ( listTop + 140 ) ) then
+		local _, screenY = UIManager:GetScreenSizeVal();
+		local topCompensation = 52 + ( ( screenY - 768 ) * 0.3 );
+		mainGridHeight = screenY - topCompensation;
+	end
+
+	local listBottom = GetListingPanelBottomY( mainGridHeight );
+	local panelHeight = 375;
+
+	if( panelHeight < 120 ) then
+		panelHeight = 120;
+	end
+
+	local tierDraftX = LISTING_PANEL_OFFSET_X - TIER_DRAFT_PANEL_WIDTH - TIER_DRAFT_PANEL_GAP;
+
+	Controls.TierDraftPanel:SetOffsetVal( tierDraftX, listTop );
+	Controls.TierDraftPanel:SetSizeY( panelHeight );
+	Controls.TierDraftGrid:SetSizeY( panelHeight );
+
+	if( Controls.TierDraftScroll ~= nil ) then
+		Controls.TierDraftScroll:SetSizeY( panelHeight - 62 );
+		Controls.TierDraftScroll:CalculateInternalSize();
+	end
+end
+
+function RenderTierDraftPanel( draftResults, gameRankKey )
+	if( Controls.TierDraftPanel == nil or Controls.TierDraftStack == nil ) then
+		return;
+	end
+
+	InitializeTierDraftPanel();
+
+	if( g_TierDraftPairIM ~= nil ) then
+		g_TierDraftPairIM:ResetInstances();
+	end
+
+	if( draftResults == nil or #draftResults == 0 ) then
+		if( Controls.TierDraftTitle ~= nil ) then
+			if( gameRankKey ~= nil ) then
+				Controls.TierDraftTitle:SetText( string.format( "Drafter [%s Rank]", gameRankKey ) );
+			else
+				Controls.TierDraftTitle:SetText( "Drafter" );
+			end
+		end
+		if( Controls.TierDraftStatus ~= nil ) then
+			Controls.TierDraftStatus:SetHide( false );
+			if( gameRankKey ~= nil ) then
+				Controls.TierDraftStatus:SetText( "Draft failed to generate pairs." );
+			else
+				Controls.TierDraftStatus:SetText( "Waiting for lobby draft..." );
+			end
+		end
+		if( Controls.TierDraftScroll ~= nil ) then
+			Controls.TierDraftScroll:CalculateInternalSize();
+		end
+		return;
+	end
+
+	if( Controls.TierDraftTitle ~= nil and gameRankKey ~= nil ) then
+		Controls.TierDraftTitle:SetText( string.format( "Drafter [%s Rank]", gameRankKey ) );
+	end
+
+	if( Controls.TierDraftStatus ~= nil ) then
+		Controls.TierDraftStatus:SetHide( true );
+	end
+
+	for _, draft in ipairs( draftResults ) do
+		local instance = g_TierDraftPairIM:GetInstance();
+		local player1 = draft.pairIndex * 2;
+		local player2 = player1 + 1;
+		local tierLabel = string.upper( draft.tierKey ) .. " Tier";
+
+		instance.Header:SetText( string.format(
+			"Pair %d (%d & %d): %s",
+			draft.pairIndex + 1,
+			player1 + 1,
+			player2 + 1,
+			tierLabel
+		) );
+		instance.Player1Line:SetText( string.format(
+			"P%d: %s, %s",
+			player1 + 1,
+			draft.player1Civs[ 1 ],
+			draft.player1Civs[ 2 ]
+		) );
+		instance.Player2Line:SetText( string.format(
+			"P%d: %s, %s",
+			player2 + 1,
+			draft.player2Civs[ 1 ],
+			draft.player2Civs[ 2 ]
+		) );
+
+		if( instance.RerollButton ~= nil ) then
+			local bCanReroll = Matchmaking.IsHost() and not PreGame.GameStarted();
+			instance.RerollButton:SetHide( not bCanReroll );
+			instance.RerollButton:RegisterCallback( Mouse.eLClick, OnTierDraftPairRerollClicked );
+			instance.RerollButton:SetVoid1( draft.pairIndex + 1 );
+		end
+	end
+
+	Controls.TierDraftStack:CalculateSize();
+	if( Controls.TierDraftScroll ~= nil ) then
+		Controls.TierDraftScroll:CalculateInternalSize();
+	end
+end
+
+function OnTierDraftPairRerollClicked( voidPairIndex )
+	local pairIndex = voidPairIndex - 1;
+
+	if( not Matchmaking.IsHost() or PreGame.GameStarted() ) then
+		return;
+	end
+
+	if( pairIndex < 0 or pairIndex >= MALROS_TIER_DRAFT_PAIR_COUNT ) then
+		return;
+	end
+
+	if( GetSyncedTierDraftSeed() == nil ) then
+		return;
+	end
+
+	local rerollCount = GetSyncedTierDraftPairReroll( pairIndex );
+	PreGame.SetGameOption( GetTierDraftRerollOptionName( pairIndex ), rerollCount + 1 );
+	Network.BroadcastPlayerInfo();
+
+	g_LastDisplayedTierDraftKey = nil;
+	SafeTryAutoUpdateTierDraftDisplay();
+end
+
+function TryAutoUpdateTierDraftDisplay()
+	if( Controls.TierDraftPanel == nil ) then
+		return;
+	end
+
+	InitializeTierDraftPanel();
+
+	local hostSeed = nil;
+	local hostGameRankKey = nil;
+
+	if( Matchmaking.IsHost() and not PreGame.GameStarted() ) then
+		if( GetSyncedTierDraftSeed() == nil ) then
+			hostSeed = math.random( 1, 2147483646 );
+			hostGameRankKey = RollGameRankTierKeyFromSeed( hostSeed );
+			local gameRankValue = GameRankValueFromTierKey( hostGameRankKey ) or 0;
+
+			PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, hostSeed );
+			PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, gameRankValue );
+			ResetTierDraftRerolls();
+			Network.BroadcastPlayerInfo();
+		end
+	end
+
+	local seed = hostSeed or GetSyncedTierDraftSeed();
+	local gameRankKey = hostGameRankKey or GetSyncedGameRankTierKey( seed );
+	local displayKey = BuildTierDraftDisplayKey( seed, gameRankKey );
+
+	if( displayKey == g_LastDisplayedTierDraftKey ) then
+		return;
+	end
+
+	g_LastDisplayedTierDraftKey = displayKey;
+
+	if( seed == nil ) then
+		RenderTierDraftPanel( nil );
+		return;
+	end
+
+	if( gameRankKey == nil ) then
+		gameRankKey = GetGameRankTierKeyForSeed( seed );
+	end
+
+	if( gameRankKey == nil ) then
+		RenderTierDraftPanel( nil );
+		return;
+	end
+
+	RenderTierDraftPanel( BuildTierDraftResults( seed, gameRankKey ), gameRankKey );
+end
+
+function SafeTryAutoUpdateTierDraftDisplay()
+	local ok, err = pcall( TryAutoUpdateTierDraftDisplay );
+	if( not ok ) then
+		print( "TryAutoUpdateTierDraftDisplay error: " .. tostring( err ) );
+	end
+end
+-- CURSOREND
 -------------------------------------------------
-AdjustScreenSize();
+if( Controls.MainGrid ~= nil and Controls.ListingScrollPanel ~= nil ) then
+	AdjustScreenSize();
+end

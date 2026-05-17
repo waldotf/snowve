@@ -2,17 +2,22 @@
 <Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" >
 
 
-<Button ID="CivilopediaButton" Anchor="T,C" Size="200,30" Offset="0,10">
-    <Label Anchor="C,C" String="Civilopedia" Font="TwCenMT24" />
-</Button>
 
+<!-- CURSORSTART: lobby tier draft panel (host-synced seed via PreGame options) -->
+<Instance Name="TierDraftPair">
+  <Container Size="276,72" ID="Root">
+    <Stack Anchor="L,T" StackGrowth="Bottom" Padding="2" Offset="11,0" Size="210,68">
+      <Label ID="Header" Anchor="L,T" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" WrapWidth="204" />
+      <Label ID="Player1Line" Anchor="L,T" Offset="12,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" WrapWidth="196" />
+      <Label ID="Player2Line" Anchor="L,T" Offset="12,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" WrapWidth="196" />
+    </Stack>
+    <Button ID="RerollButton" Anchor="R,T" Offset="-4,4" Size="58,24">
+      <Label Anchor="C,C" String="Reroll" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+    </Button>
+  </Container>
+</Instance>
 
-<Button ID="kTierRandomizerButton" Anchor="C,T" Size="500,20" Offset="-500, 25">
-    <Label Anchor="C,T" String="Tiered Random Civ" Font="TwCenMT24" />
-</Button>
-<Button ID="kSimpleRandomizerButton" Anchor="R,T" Size="500,20" Offset="150,25">
-    <Label Anchor="R,T" String="Random Civ List" Font="TwCenMT24" />
-</Button>
+<!-- CURSOREND -->
 
 
 
@@ -55,22 +60,22 @@
       <!-- WaitOnPlayer -->
       <Image Anchor="L,C" Hidden="1" Size="32,32"  Texture="Assets/UI/Art/Icons/WaitOnPlayer32.dds"  ID="WaitOnPlayer" />
 
-      <!-- PlayerNameLabel -->
-      <Box ID="PlayerNameBox" Anchor="L,T" Size="260,32" Offset="128,38" Color="255.255.255.0" >
-				<Stack Anchor="L,B"  Offset="0,0" Padding="0" StackGrowth="Right" >
-					<Box ID="HostBox" Color="0,0,255,0" Anchor="L,C" Offset="0,0" Size="24,32">
-       			<Label Anchor="C,C"  String="[ICON_CAPITAL]" Offset="0,0" Hidden="1" ID="HostIcon" ToolTip="TXT_KEY_HOST" />
-					</Box>
-					<Box ID="ConnectedBox" Color="0,255,0,0" Anchor="L,C" Offset="0,0" Size="32,32">
-						<Image Anchor="C,C"  Offset="-2,2" ID="ConnectionStatus" Size="32,32" Texture="assets/UI/Art/Icons/MarcPips.DDS" ToolTip="TXT_KEY_MP_PLAYER_CONNECTED" hidden="1" />
-					</Box>
-        	<Label Anchor="L,C"  ID="PlayerNameLabel" Offset="0,0"  Font="TwCenMT20"  ColorSet="Beige_Black_Alpha" />
-				</Stack>
-      </Box>
-
+      <!-- CURSORSTART: match Host row layout (name above civ, avoids overlap) -->
       <Stack Anchor="L,T"  Offset="128,6" Padding="6" StackGrowth="Right" >
 
-        <Stack Anchor="L,B" Offset="0,0" Padding="6" StackGrowth="Top" >
+        <Stack Anchor="L,T" Offset="0,0" Padding="6" StackGrowth="Bottom" >
+          <!-- Player name -->
+          <Box ID="PlayerNameBox" Anchor="L,T" Size="260,27" Offset="0,0" Color="255.255.255.0" >
+            <Stack Anchor="L,B" Offset="0,0" Padding="0" StackGrowth="Right" >
+              <Box ID="HostBox" Color="0,0,255,0" Anchor="L,C" Offset="0,0" Size="24,27">
+                <Label Anchor="C,C" String="[ICON_CAPITAL]" Offset="0,0" Hidden="1" ID="HostIcon" ToolTip="TXT_KEY_HOST" />
+              </Box>
+              <Box ID="ConnectedBox" Color="0,255,0,0" Anchor="L,C" Offset="0,0" Size="24,27">
+                <Image Anchor="C,C" Offset="-2,2" ID="ConnectionStatus" Size="32,32" Texture="assets/UI/Art/Icons/MarcPips.DDS" ToolTip="TXT_KEY_MP_PLAYER_CONNECTED" hidden="1" />
+              </Box>
+              <Label Anchor="L,C" ID="PlayerNameLabel" Offset="0,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" />
+            </Stack>
+          </Box>
           <!-- Invite Option -->
           <Box Anchor="L,T" Size="260,27" Offset="0,0" Color="255.255.255.0" Hidden="1">
             <PullDown Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="110" Size="260,27" AutoSizePopUp="1" SpaceForScroll="1" ID="InvitePulldown" Hidden="0"/>
@@ -78,9 +83,10 @@
           <!-- Civ Dropdown -->
           <Box Anchor="L,T" Size="260,27" Offset="0,0" Color="255.255.255.0" >
             <PullDown Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="90" Size="260,27" AutoSizePopUp="1" SpaceForScroll="1" ID="CivPulldown" Offset="0,0" />
-            <Label Anchor="C,C" ID="CivLabel" Font="TwCenMT20" TruncateWidth="250" ColorSet="Beige_Black_Alpha"  Offset="0,0" />
+            <Label Anchor="C,C" ID="CivLabel" Font="TwCenMT20" TruncateWidth="250" ColorSet="Beige_Black_Alpha" Offset="0,0" />
           </Box>
         </Stack>
+        <!-- CURSOREND -->
 
         <!-- Team & Handicap Dropdowns -->
         <Stack Anchor="L,T" Offset="0,0" Padding="6" StackGrowth="Top" >
@@ -103,8 +109,11 @@
 
       </Stack>
 
+      <!-- Ready Checkbox (local player when list is ordered by slot #) -->
+      <CheckBox Anchor="R,T" String="" Offset="-13,6" ID="ReadyCheck" Hidden="1" ButtonTexture="assets/UI/Art/Icons/IconFrame32CheckOff.DDS" CheckTexture="assets/UI/Art/Icons/IconFrame32Check.DDS" ToolTip="TXT_KEY_MP_READY_CHECK" />
+
       <!-- Kick Button -->
-      <Button Hidden="0" Anchor="R,T" Size="32,32" Offset="5,3" ID="KickButton" Texture="assets/UI/Art/Icons/IconFrame32Delete.DDS" ToolTip="TXT_KEY_MP_KICK_PLAYER" />
+      <Button Hidden="0" Anchor="R,T" Size="32,32" Offset="-13,6" ID="KickButton" Texture="assets/UI/Art/Icons/IconFrame32Delete.DDS" ToolTip="TXT_KEY_MP_KICK_PLAYER" />
       
       <!-- Swap Button -->
       <GridButton Style="SmallButton" Hidden="0" Anchor="R,T" Size="42,32" Offset="165,8" ID="SwapButton" String="[ICON_SWAP]" ToolTip="TXT_KEY_MP_SWAP_BUTTON_TT" >
@@ -279,6 +288,19 @@
 
     </Grid>
 
+    <!-- CURSORSTART: tier draft panel (position synced in ApplyTierDraftPanelLayout) -->
+    <Box ID="TierDraftPanel" Anchor="L,T" Size="300,360" Offset="-288,185" Color="0,0,0,0" ConsumeMouse="0">
+      <Grid ID="TierDraftGrid" Style="Grid9DetailFive140" Size="300,360" Anchor="C,C" ConsumeMouse="0">
+        <Label ID="TierDraftTitle" Anchor="C,T" Offset="0,16" String="Drafter" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+        <Label ID="TierDraftStatus" Anchor="C,T" Offset="0,30" String="Waiting for pairs..." Font="TwCenMT16" ColorSet="Beige_Black_Alpha" WrapWidth="280" />
+        <ScrollPanel ID="TierDraftScroll" Anchor="C,T" Offset="0,52" Size="284,298" Vertical="1" AutoScrollBar="1">
+          <Stack ID="TierDraftStack" Anchor="L,T" StackGrowth="Bottom" Padding="4" />
+          <ScrollBar Style="VertSlider" Anchor="R,C" Length="280" ID="TierDraftScrollBar" />
+        </ScrollPanel>
+      </Grid>
+    </Box>
+    <!-- CURSOREND -->
+
     <!-- Player Listing Background -->
     <ScrollPanel Anchor="L,T" ID="ListingScrollPanel" Vertical="1" Offset="18,185" Size="588,360" AutoScrollBar="1" >
 
@@ -286,7 +308,7 @@
       <Stack Anchor="L,T" ID="SlotStack" StackGrowth="Bottom" Padding="0" />
 
       <!-- Scroll Controls -->
-      <ScrollBar  Style="VertSlider" Length="357" Offset="0.18" Anchor="R,T" AnchorSide="O,I" />
+      <ScrollBar  Style="VertSlider" Length="357" Offset="0.18" Anchor="R,T" AnchorSide="O,I" ID="ListingScrollBar" />
       <UpButton   Style="ScrollBarUp"   Anchor="R,T" AnchorSide="O,I" />
       <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I" />
 
@@ -440,6 +462,12 @@
         <GridButton Anchor="R,B"  Style="SmallButton" Size="150,32"  Offset="0,0" StateOffsetIncrement="0,0" ID="InviteButton" Hidden="1" >
           <Label Anchor="C,C"  Offset="0,0"  String="TXT_KEY_MULTIPLAYER_INVITE" ToolTip="TXT_KEY_MULTIPLAYER_INVITE_TT" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
         </GridButton>
+
+        <!-- CURSORSTART: Civilopedia in bottom button row -->
+        <GridButton Anchor="R,B"  Style="SmallButton" Size="150,32"  Offset="0,0" StateOffsetIncrement="0,0" ID="CivilopediaButton" >
+          <Label Anchor="C,C"  Offset="0,0"  String="Civilopedia" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
+        </GridButton>
+        <!-- CURSOREND -->
 
         <!-- Save Button  -->
         <GridButton Anchor="R,B"  Style="SmallButton" Size="150,32"  Offset="0,0" StateOffsetIncrement="0,0" ID="SaveButton" Hidden="0" >
