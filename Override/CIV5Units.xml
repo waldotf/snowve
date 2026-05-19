@@ -121124,26 +121124,26 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_IRONCLAD</UnitClassType>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
-		</Row> -->
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_SUBMARINE</UnitClassType>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
-		</Row> -->
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_NUCLEAR_SUBMARINE</UnitClassType>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_MISSILE_CRUISER</UnitClassType>
-		</Row> -->
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
@@ -271210,7 +271210,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_DESTROYER</DefaultUnit>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<ID>46</ID>
 			<Type>UNITCLASS_BATTLESHIP</Type>
 			<Description>TXT_KEY_UNIT_BATTLESHIP</Description>
@@ -271219,7 +271219,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_BATTLESHIP</DefaultUnit>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>47</ID>
 			<Type>UNITCLASS_SUBMARINE</Type>
@@ -271230,7 +271230,7 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_SUBMARINE</DefaultUnit>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<ID>48</ID>
 			<Type>UNITCLASS_CARRIER</Type>
 			<Description>TXT_KEY_UNIT_CARRIER</Description>
@@ -271239,7 +271239,7 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_CARRIER</DefaultUnit>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>49</ID>
 			<Type>UNITCLASS_NUCLEAR_SUBMARINE</Type>
@@ -278676,20 +278676,18 @@ Fruitstrike
 	<Unit_ClassUpgrades>
 		<Delete />
 
-		<!-- <Row>
+		<Row>
 			<UnitType>UNIT_ENGLISH_SHIPOFTHELINE</UnitType>
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_FRIGATE</UnitType>
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
-		</Row> -->
-		<!-- Lekmod v27 reverts 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_BATTLESHIP</UnitType> 
 			<UnitClassType>UNITCLASS_MISSILE_CRUISER</UnitClassType> 
 		</Row>
--->
 		<Row>
 			<UnitType>UNIT_CARAVEL</UnitType>
 			<UnitClassType>UNITCLASS_IRONCLAD</UnitClassType>
@@ -288783,7 +288781,7 @@ Fruitstrike
 			<IconAtlas>BW_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-		<!-- <Row>
+		<Row>
 			<ID>12</ID>
 			<Type>UNIT_MISSILE_CRUISER</Type>
 			<Description>TXT_KEY_UNIT_MISSILE_CRUISER</Description>
@@ -288872,8 +288870,8 @@ Fruitstrike
 			<PortraitIndex>33</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row> -->
-		<!-- <Row>
+		</Row>
+		<Row>
 			<ID>13</ID>
 			<Type>UNIT_NUCLEAR_SUBMARINE</Type>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE</Description>
@@ -288962,8 +288960,8 @@ Fruitstrike
 			<PortraitIndex>34</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row> -->
-		<!-- <Row>
+		</Row>
+		<Row>
 			<ID>14</ID>
 			<Type>UNIT_CARRIER</Type>
 			<Description>TXT_KEY_UNIT_CARRIER</Description>
@@ -289052,8 +289050,8 @@ Fruitstrike
 			<PortraitIndex>23</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row> -->
-		<!-- <Row>
+		</Row>
+		<Row>
 			<ID>15</ID>
 			<Type>UNIT_BATTLESHIP</Type>
 			<Description>TXT_KEY_UNIT_BATTLESHIP</Description>
@@ -289140,8 +289138,8 @@ Fruitstrike
 			<PortraitIndex>21</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row> -->
-		<!-- <Row>
+		</Row>
+		<Row>
 			<ID>16</ID>
 			<Type>UNIT_SUBMARINE</Type>
 			<Description>TXT_KEY_UNIT_SUBMARINE</Description>
@@ -289229,7 +289227,7 @@ Fruitstrike
 			<PortraitIndex>22</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>17</ID>
 			<Type>UNIT_DESTROYER</Type>
