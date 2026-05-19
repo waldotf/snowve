@@ -11360,7 +11360,6 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
 		</Row>
-		<!-- Ashwin: Removing naval bomber promotions because SnowVe doesn't have boats. Future modders can just un-comment if we ever go back.
 		<Row>
 			<ID>49</ID>
 			<Type>PROMOTION_AIR_TARGETING_1</Type>
@@ -11627,7 +11626,7 @@
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>51</ID>
 			<Type>PROMOTION_AIR_AMBUSH_1</Type>
@@ -38967,7 +38966,6 @@
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
 		</Row>
-		<!-- naval bomber promo remove
 		<Row>
 			<ID>270</ID>
 			<Type>PROMOTION_AIR_TARGETING_3</Type>
@@ -39101,7 +39099,7 @@
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
-		</Row> -->
+		</Row>
 		<Row>
 			<ID>271</ID>
 			<Type>PROMOTION_ANTI_NAVAL_1</Type>
