@@ -33,7 +33,22 @@ local g_fCountdownTimer = -1;  --Start game countdown timer.  Set to -1 when not
 local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
 local MALROS_GAME_RANK_OPTION = "MALROS_GAME_RANK";
 local MALROS_TIER_DRAFT_REROLL_OPTION_PREFIX = "MALROS_TIER_DRAFT_REROLL_";
-local MALROS_TIER_DRAFT_PAIR_COUNT = 4;
+
+local function GetMalrosTierDraftPairCount()
+	if PreGame.IsRandomWorldSize() then
+		return 4; -- Fallback for random map size
+	end
+	
+	local mapSize = PreGame.GetWorldSize();
+	if mapSize == nil or mapSize < 0 then
+		return 4; -- Fallback default
+	end
+	local count = mapSize + 1;
+	if count < 1 then count = 1 end
+	if count > 12 then count = 12 end
+	return count;
+end
+
 local MALROS_TIER_DRAFT_REROLL_SALT = 7919;
 local MALROS_GAME_RANK_ROLL_SALT = 524287;
 local MALROS_TIER_DISTANCE_LIMIT = 1;
@@ -2353,10 +2368,11 @@ local scivs = {
 	"Huns",
 	"Macedonia", "Maurya", 
 	"Nubia", 
+	"Ottomans",
 	"Rome", 
 	"Sparta",
 	"Feline Empire",
-	"Greece",
+	"Russia",
 	"Uruguay",
 	"Hawaii",
 	"Wales"
@@ -2372,10 +2388,11 @@ local acivs = {
     "Maori", "Madagascar", "Maya",
     "Netherlands",
 	"Georgia",
+	"Greece",
 	"Philippines", 
     "Persia", "Prussia",
-    "Russia",
     "Siam",
+	"Polynesia",
     "Zulu",
 	"Brunei"
 }
@@ -2390,8 +2407,7 @@ local bcivs = {
     "Italy", "Iroquois",
     "Mexico", "Moors",
     "Normandy",
-    "Ottomans",
-    "Poland", "Portugal", "Polynesia",
+    "Poland", "Portugal", 
     "Shoshone", "Sioux",
     "Ukraine", --"United Kingdom"
     "Zimbabwe"
@@ -2406,6 +2422,7 @@ local ccivs = {
     "Ireland", "Indonesia",
     "Mongolia", "Manchuria", "Missouri", 
     "Romania",
+	"Soviet Union",
     "Songhai", "Spain", "Sumeria", "Switzerland",
     "Venice",
 	"Morocco",
@@ -2420,6 +2437,7 @@ local dcivs = {
     "Hittites",
 	"Brazil",
     "Inca",
+	"Moldova",
     "Japan",  "Jerusalem",
     "Kongo",
     "Norway",
@@ -2677,7 +2695,7 @@ local function GetSyncedTierDraftPairReroll( pairIndex )
 end
 
 local function ResetTierDraftRerolls()
-	for pairIndex = 0, MALROS_TIER_DRAFT_PAIR_COUNT - 1 do
+	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		PreGame.SetGameOption( GetTierDraftRerollOptionName( pairIndex ), 0 );
 	end
 end
@@ -2692,7 +2710,7 @@ end
 local function BuildTierDraftDisplayKey( seed, gameRankKey )
 	local parts = { tostring( seed ), tostring( gameRankKey ) };
 
-	for pairIndex = 0, MALROS_TIER_DRAFT_PAIR_COUNT - 1 do
+	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		table.insert( parts, tostring( GetSyncedTierDraftPairReroll( pairIndex ) ) );
 	end
 
@@ -2753,7 +2771,7 @@ local function BuildTierDraftResults( seed, gameRankKey )
 		return results;
 	end
 
-	for pairIndex = 0, MALROS_TIER_DRAFT_PAIR_COUNT - 1 do
+	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		local draft = GeneratePairTierDraft(
 			pairIndex,
 			seed,
@@ -2795,7 +2813,13 @@ function ApplyTierDraftPanelLayout()
 	end
 
 	local listBottom = GetListingPanelBottomY( mainGridHeight );
-	local panelHeight = 375;
+	local pairCount = GetMalrosTierDraftPairCount();
+	local panelHeight = 72 + ( 76 * pairCount );
+	
+	local maxPanelHeight = listBottom - listTop;
+	if panelHeight > maxPanelHeight and maxPanelHeight > 120 then
+		panelHeight = maxPanelHeight;
+	end
 
 	if( panelHeight < 120 ) then
 		panelHeight = 120;
@@ -2901,7 +2925,7 @@ function OnTierDraftPairRerollClicked( voidPairIndex )
 		return;
 	end
 
-	if( pairIndex < 0 or pairIndex >= MALROS_TIER_DRAFT_PAIR_COUNT ) then
+	if( pairIndex < 0 or pairIndex >= GetMalrosTierDraftPairCount() ) then
 		return;
 	end
 

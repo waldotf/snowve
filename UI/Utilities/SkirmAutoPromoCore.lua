@@ -10,9 +10,19 @@ M.g_popupInited = M.g_popupInited or false;
 M.g_ctrl = M.g_ctrl;
 
 M.g_AutoPromoSelectedUnitType = M.g_AutoPromoSelectedUnitType or -1;
+M.g_AutoPromoSelectedUnitCombat = M.g_AutoPromoSelectedUnitCombat or -1;
+M.g_AutoPromoListMode = M.g_AutoPromoListMode or "unit";
+M.AUTO_PROMO_MODE_UNIT = "unit";
+M.AUTO_PROMO_MODE_UNIT_COMBAT = "unitCombat";
 M.g_AutoPromoCurrentSelection = M.g_AutoPromoCurrentSelection or {};
 M.g_AutoPromoCityCache = M.g_AutoPromoCityCache or {};
-M.g_AutoPromoTaskAvailable = (TaskTypes ~= nil and TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT ~= nil and TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION ~= nil);
+M.g_AutoPromoTaskAvailable = (
+	TaskTypes ~= nil
+	and TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT ~= nil
+	and TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION ~= nil
+	and TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT_COMBAT ~= nil
+	and TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION_FOR_UNIT_COMBAT ~= nil
+);
 M.g_AutoPromoPanelPlayerID = M.g_AutoPromoPanelPlayerID or -1;
 M.g_AutoPromoPanelCityID = M.g_AutoPromoPanelCityID or -1;
 M.g_AutoPromoPanelPlotX = M.g_AutoPromoPanelPlotX or -1;
@@ -98,18 +108,104 @@ function M.IsAutoPromoEditableCity(pCity)
 	return true;
 end
 
+local function NormalizeCityAutoPromoStore(cityStore)
+	if (cityStore.byUnit == nil and cityStore.byUnitCombat == nil) then
+		local byUnit = {};
+		for k, v in pairs(cityStore) do
+			if (type(k) == "number") then
+				byUnit[k] = v;
+				cityStore[k] = nil;
+			end
+		end
+		cityStore.byUnit = byUnit;
+		cityStore.byUnitCombat = {};
+	end
+	cityStore.byUnit = cityStore.byUnit or {};
+	cityStore.byUnitCombat = cityStore.byUnitCombat or {};
+	return cityStore;
+end
+
 local function GetCityAutoPromoStore(cityID)
 	if (M.g_AutoPromoCityCache[cityID] == nil) then
 		M.g_AutoPromoCityCache[cityID] = {};
 	end
-	return M.g_AutoPromoCityCache[cityID];
+	return NormalizeCityAutoPromoStore(M.g_AutoPromoCityCache[cityID]);
 end
 
-local function CommitCityAutoPromoWishlist(unitType, orderedPromotionIds)
+local function GetUnitCombatTypeId(unitInfo)
+	if (unitInfo == nil) then
+		return -1;
+	end
+	local combatKey = unitInfo.CombatClass or unitInfo.UnitCombatType;
+	if (combatKey ~= nil) then
+		if (GameInfo.UnitCombatInfos ~= nil and GameInfo.UnitCombatInfos[combatKey] ~= nil) then
+			return GameInfo.UnitCombatInfos[combatKey].ID;
+		end
+		if (GameInfo.UnitCombatClasses ~= nil and GameInfo.UnitCombatClasses[combatKey] ~= nil) then
+			return GameInfo.UnitCombatClasses[combatKey].ID;
+		end
+	end
+	return -1;
+end
+
+local function GetUnitCombatInfoById(unitCombatId)
+	if (unitCombatId == nil or unitCombatId < 0) then
+		return nil;
+	end
+	if (GameInfo.UnitCombatInfos ~= nil) then
+		for combatInfo in GameInfo.UnitCombatInfos() do
+			if (combatInfo.ID == unitCombatId) then
+				return combatInfo;
+			end
+		end
+	end
+	if (GameInfo.UnitCombatClasses ~= nil) then
+		for combatInfo in GameInfo.UnitCombatClasses() do
+			if (combatInfo.ID == unitCombatId) then
+				return combatInfo;
+			end
+		end
+	end
+	return nil;
+end
+
+local function IsAutoPromoSelectionActive()
+	if (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		return M.g_AutoPromoSelectedUnitCombat >= 0;
+	end
+	return M.g_AutoPromoSelectedUnitType >= 0;
+end
+
+local function ClearAutoPromoSelection()
+	M.g_AutoPromoSelectedUnitType = -1;
+	M.g_AutoPromoSelectedUnitCombat = -1;
+	M.g_AutoPromoCurrentSelection = {};
+end
+
+local function CommitCityAutoPromoWishlist(mode, targetId, orderedPromotionIds)
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		Game.SelectedCitiesGameNetMessage(
+			GameMessageTypes.GAMEMESSAGE_DO_TASK,
+			TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT_COMBAT,
+			targetId,
+			-1,
+			false, false, false, false
+		);
+		for _, promoId in ipairs(orderedPromotionIds) do
+			Game.SelectedCitiesGameNetMessage(
+				GameMessageTypes.GAMEMESSAGE_DO_TASK,
+				TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION_FOR_UNIT_COMBAT,
+				targetId,
+				promoId,
+				false, false, false, false
+			);
+		end
+		return;
+	end
 	Game.SelectedCitiesGameNetMessage(
 		GameMessageTypes.GAMEMESSAGE_DO_TASK,
 		TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT,
-		unitType,
+		targetId,
 		-1,
 		false, false, false, false
 	);
@@ -117,29 +213,47 @@ local function CommitCityAutoPromoWishlist(unitType, orderedPromotionIds)
 		Game.SelectedCitiesGameNetMessage(
 			GameMessageTypes.GAMEMESSAGE_DO_TASK,
 			TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION,
-			unitType,
+			targetId,
 			promoId,
 			false, false, false, false
 		);
 	end
 end
 
-local function CommitAutoPromoWishlistToCity(city, unitType, orderedPromotionIds)
+local function CommitAutoPromoWishlistToCity(city, mode, targetId, orderedPromotionIds)
 	if (city == nil or not M.g_AutoPromoTaskAvailable) then
 		return;
 	end
 	local cityID = city:GetID();
-	Network.SendDoTask(cityID, TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT, unitType, -1, false, false, false, false);
-	for _, promoId in ipairs(orderedPromotionIds) do
-		Network.SendDoTask(cityID, TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION, unitType, promoId, false, false, false, false);
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		Network.SendDoTask(cityID, TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT_COMBAT, targetId, -1, false, false, false, false);
+		for _, promoId in ipairs(orderedPromotionIds) do
+			Network.SendDoTask(cityID, TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION_FOR_UNIT_COMBAT, targetId, promoId, false, false, false, false);
+		end
+	else
+		Network.SendDoTask(cityID, TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT, targetId, -1, false, false, false, false);
+		for _, promoId in ipairs(orderedPromotionIds) do
+			Network.SendDoTask(cityID, TaskTypes.TASK_SKIRM_APPEND_AUTO_PROMOTION, targetId, promoId, false, false, false, false);
+		end
 	end
 	local cityStore = GetCityAutoPromoStore(cityID);
-	cityStore[unitType] = ClonePromotionList(orderedPromotionIds);
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		cityStore.byUnitCombat[targetId] = ClonePromotionList(orderedPromotionIds);
+	else
+		cityStore.byUnit[targetId] = ClonePromotionList(orderedPromotionIds);
+	end
 end
 
-local function FormatAutoPromoWishlistSummary(unitType, promoIDs)
-	local unitInfo = GameInfo.Units[unitType];
-	local unitName = unitInfo and Locale.ConvertTextKey(unitInfo.Description) or ("Unit " .. tostring(unitType));
+local function FormatAutoPromoWishlistSummary(mode, targetId, promoIDs)
+	local targetName;
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		local combatInfo = GetUnitCombatInfoById(targetId);
+		targetName = combatInfo and Locale.ConvertTextKey(combatInfo.Description) or ("Combat " .. tostring(targetId));
+		targetName = Locale.Lookup("TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX") .. " " .. targetName;
+	else
+		local unitInfo = GameInfo.Units[targetId];
+		targetName = unitInfo and Locale.ConvertTextKey(unitInfo.Description) or ("Unit " .. tostring(targetId));
+	end
 	local parts = {};
 	for i = 1, #promoIDs do
 		local promoInfo = GameInfo.UnitPromotions[promoIDs[i]];
@@ -148,12 +262,12 @@ local function FormatAutoPromoWishlistSummary(unitType, promoIDs)
 		end
 	end
 	if (#parts == 0) then
-		return unitName;
+		return targetName;
 	end
-	return unitName .. " -> " .. table.concat(parts, ", ");
+	return targetName .. " -> " .. table.concat(parts, ", ");
 end
 
-local function OnAutoPromoCopyWishlistToAllCities(unitType)
+local function OnAutoPromoCopyWishlistToAllCities(mode, targetId)
 	if (not M.g_AutoPromoTaskAvailable) then
 		return;
 	end
@@ -162,7 +276,7 @@ local function OnAutoPromoCopyWishlistToAllCities(unitType)
 		return;
 	end
 	local cityStore = GetCityAutoPromoStore(pSourceCity:GetID());
-	local promoIDs = cityStore[unitType];
+	local promoIDs = (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) and cityStore.byUnitCombat[targetId] or cityStore.byUnit[targetId];
 	if (promoIDs == nil or #promoIDs == 0) then
 		return;
 	end
@@ -172,7 +286,7 @@ local function OnAutoPromoCopyWishlistToAllCities(unitType)
 	end
 	for city in pPlayer:Cities() do
 		if (M.IsAutoPromoEditableCity(city)) then
-			CommitAutoPromoWishlistToCity(city, unitType, promoIDs);
+			CommitAutoPromoWishlistToCity(city, mode, targetId, promoIDs);
 		end
 	end
 	M.RefreshSummaryLabels();
@@ -234,7 +348,7 @@ local function IsExcludedFromAutoPromoUnitList(unitInfo, city)
 	return false;
 end
 
-local function OnAutoPromoClearSavedWishlist(unitType)
+local function OnAutoPromoClearSavedWishlist(mode, targetId)
 	if (not M.g_AutoPromoTaskAvailable) then
 		return;
 	end
@@ -242,12 +356,24 @@ local function OnAutoPromoClearSavedWishlist(unitType)
 	if (pCity == nil) then
 		return;
 	end
-	Network.SendDoTask(pCity:GetID(), TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT, unitType, -1, false, false, false, false);
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		Network.SendDoTask(pCity:GetID(), TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT_COMBAT, targetId, -1, false, false, false, false);
+	else
+		Network.SendDoTask(pCity:GetID(), TaskTypes.TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT, targetId, -1, false, false, false, false);
+	end
 	local cityStore = GetCityAutoPromoStore(pCity:GetID());
-	cityStore[unitType] = nil;
-	if (M.g_AutoPromoSelectedUnitType == unitType) then
-		M.g_AutoPromoCurrentSelection = {};
-		M.RefreshAutoPromoSelectedList();
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		cityStore.byUnitCombat[targetId] = nil;
+		if (M.g_AutoPromoSelectedUnitCombat == targetId) then
+			M.g_AutoPromoCurrentSelection = {};
+			M.RefreshAutoPromoSelectedList();
+		end
+	else
+		cityStore.byUnit[targetId] = nil;
+		if (M.g_AutoPromoSelectedUnitType == targetId) then
+			M.g_AutoPromoCurrentSelection = {};
+			M.RefreshAutoPromoSelectedList();
+		end
 	end
 	M.RefreshAutoPromoSavedWishlistsList();
 	M.RefreshSummaryLabels();
@@ -265,24 +391,30 @@ local function RefreshAutoPromoSavedWishlistsList()
 	end
 	local cityStore = GetCityAutoPromoStore(pCity:GetID());
 	local nRows = 0;
-	for unitType, promoIDs in pairs(cityStore) do
+	local function AddSavedWishlistRow(mode, targetId, promoIDs)
 		if (promoIDs ~= nil and #promoIDs > 0) then
 			nRows = nRows + 1;
 			local controlTable = M.g_AutoPromoSavedWishlistIM:GetInstance();
-			controlTable.AutoPromoSavedWishlistLabel:SetText(FormatAutoPromoWishlistSummary(unitType, promoIDs));
+			controlTable.AutoPromoSavedWishlistLabel:SetText(FormatAutoPromoWishlistSummary(mode, targetId, promoIDs));
 			controlTable.AutoPromoSavedClearButton:SetHide(false);
 			controlTable.AutoPromoSavedClearButton:SetDisabled(false);
 			controlTable.AutoPromoSavedClearButton:ClearCallback(Mouse.eLClick);
 			controlTable.AutoPromoSavedClearButton:RegisterCallback(Mouse.eLClick, function()
-				OnAutoPromoClearSavedWishlist(unitType);
+				OnAutoPromoClearSavedWishlist(mode, targetId);
 			end);
 			controlTable.AutoPromoSavedCopyAllButton:SetHide(false);
 			controlTable.AutoPromoSavedCopyAllButton:SetDisabled(false);
 			controlTable.AutoPromoSavedCopyAllButton:ClearCallback(Mouse.eLClick);
 			controlTable.AutoPromoSavedCopyAllButton:RegisterCallback(Mouse.eLClick, function()
-				OnAutoPromoCopyWishlistToAllCities(unitType);
+				OnAutoPromoCopyWishlistToAllCities(mode, targetId);
 			end);
 		end
+	end
+	for unitType, promoIDs in pairs(cityStore.byUnit) do
+		AddSavedWishlistRow(M.AUTO_PROMO_MODE_UNIT, unitType, promoIDs);
+	end
+	for unitCombat, promoIDs in pairs(cityStore.byUnitCombat) do
+		AddSavedWishlistRow(M.AUTO_PROMO_MODE_UNIT_COMBAT, unitCombat, promoIDs);
 	end
 	if (nRows == 0) then
 		local controlTable = M.g_AutoPromoSavedWishlistIM:GetInstance();
@@ -325,7 +457,7 @@ local function IsExcludedFromAutoPromoPromotionList(promoInfo)
 	return promoInfo ~= nil and promoInfo.Type == "PROMOTION_INSTA_HEAL";
 end
 
-local function FilterAutoPromoPromotionIDs(promoIDs, unitType)
+local function FilterAutoPromoPromotionIDs(promoIDs, mode, targetId)
 	local filtered = {};
 	if (promoIDs == nil) then
 		return filtered;
@@ -334,16 +466,33 @@ local function FilterAutoPromoPromotionIDs(promoIDs, unitType)
 	for i = 1, #promoIDs do
 		local promoInfo = GameInfo.UnitPromotions[promoIDs[i]];
 		if (not IsExcludedFromAutoPromoPromotionList(promoInfo)) then
-			if (pCity ~= nil and unitType ~= nil and unitType >= 0 and pCity.IsSkirmAutoTrainPromotionAllowed ~= nil) then
-				if (pCity:IsSkirmAutoTrainPromotionAllowed(unitType, promoIDs[i])) then
-					table.insert(filtered, promoIDs[i]);
+			local allowed = true;
+			if (pCity ~= nil and targetId ~= nil and targetId >= 0) then
+				if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT and pCity.IsSkirmAutoTrainPromotionAllowedForUnitCombat ~= nil) then
+					allowed = pCity:IsSkirmAutoTrainPromotionAllowedForUnitCombat(targetId, promoIDs[i]);
+				elseif (mode == M.AUTO_PROMO_MODE_UNIT and pCity.IsSkirmAutoTrainPromotionAllowed ~= nil) then
+					allowed = pCity:IsSkirmAutoTrainPromotionAllowed(targetId, promoIDs[i]);
 				end
-			else
+			end
+			if (allowed) then
 				table.insert(filtered, promoIDs[i]);
 			end
 		end
 	end
 	return filtered;
+end
+
+local function IsAutoPromoPromotionAllowed(pCity, mode, targetId, promoId)
+	if (pCity == nil or targetId == nil or targetId < 0) then
+		return false;
+	end
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT and pCity.IsSkirmAutoTrainPromotionAllowedForUnitCombat ~= nil) then
+		return pCity:IsSkirmAutoTrainPromotionAllowedForUnitCombat(targetId, promoId);
+	end
+	if (mode == M.AUTO_PROMO_MODE_UNIT and pCity.IsSkirmAutoTrainPromotionAllowed ~= nil) then
+		return pCity:IsSkirmAutoTrainPromotionAllowed(targetId, promoId);
+	end
+	return false;
 end
 
 local function SafeTrainBool(fn)
@@ -430,26 +579,40 @@ local function RefreshAutoPromoPromotionsList()
 		return;
 	end
 	M.g_AutoPromoPromotionIM:ResetInstances();
-	if (M.g_AutoPromoSelectedUnitType == -1) then
+	if (not IsAutoPromoSelectionActive()) then
 		ctrl.AutoPromoPromotionHeader:SetText("Eligible Promotions");
 		local hint = M.g_AutoPromoPromotionIM:GetInstance();
-		hint.AutoPromoPromotionLabel:SetText("(Choose a unit from the left column first.)");
+		if (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+			hint.AutoPromoPromotionLabel:SetText(Locale.Lookup("TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT"));
+		else
+			hint.AutoPromoPromotionLabel:SetText(Locale.Lookup("TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT"));
+		end
 		hint.AutoPromoPromotionButton:SetDisabled(true);
 		M.AutoPromoRefreshScrollPanel(ctrl.AutoPromoPromotionScroll, ctrl.AutoPromoPromotionStack);
 		return;
 	end
 
-	local selectedUnit = GameInfo.Units[M.g_AutoPromoSelectedUnitType];
-	if (selectedUnit ~= nil) then
-		ctrl.AutoPromoPromotionHeader:SetText("Eligible Promotions - " .. Locale.ConvertTextKey(selectedUnit.Description));
+	local targetName = "";
+	if (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		local combatInfo = GetUnitCombatInfoById(M.g_AutoPromoSelectedUnitCombat);
+		if (combatInfo ~= nil) then
+			targetName = Locale.ConvertTextKey(combatInfo.Description);
+		end
+	else
+		local selectedUnit = GameInfo.Units[M.g_AutoPromoSelectedUnitType];
+		if (selectedUnit ~= nil) then
+			targetName = Locale.ConvertTextKey(selectedUnit.Description);
+		end
+	end
+	if (targetName ~= "") then
+		ctrl.AutoPromoPromotionHeader:SetText("Eligible Promotions - " .. targetName);
 	end
 
 	local pCity = M.GetAutoPromoPanelCity();
+	local targetId = (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT) and M.g_AutoPromoSelectedUnitCombat or M.g_AutoPromoSelectedUnitType;
 	for promoInfo in GameInfo.UnitPromotions() do
 		if (not IsExcludedFromAutoPromoPromotionList(promoInfo)
-			and pCity ~= nil
-			and pCity.IsSkirmAutoTrainPromotionAllowed ~= nil
-			and pCity:IsSkirmAutoTrainPromotionAllowed(M.g_AutoPromoSelectedUnitType, promoInfo.ID)) then
+			and IsAutoPromoPromotionAllowed(pCity, M.g_AutoPromoListMode, targetId, promoInfo.ID)) then
 			local controlTable = M.g_AutoPromoPromotionIM:GetInstance();
 			local promoId = promoInfo.ID;
 			controlTable.AutoPromoPromotionButton:SetDisabled(false);
@@ -465,16 +628,59 @@ end
 M.RefreshAutoPromoPromotionsList = RefreshAutoPromoPromotionsList;
 
 local function SetAutoPromoUnitSelection(unitType)
+	M.g_AutoPromoListMode = M.AUTO_PROMO_MODE_UNIT;
 	M.g_AutoPromoSelectedUnitType = unitType;
+	M.g_AutoPromoSelectedUnitCombat = -1;
 
 	local pCity = M.GetAutoPromoPanelCity();
 	local cityStore = pCity and GetCityAutoPromoStore(pCity:GetID()) or nil;
-	local existingList = cityStore and cityStore[unitType] or nil;
-	M.g_AutoPromoCurrentSelection = existingList and FilterAutoPromoPromotionIDs(ClonePromotionList(existingList), unitType) or {};
+	local existingList = cityStore and cityStore.byUnit[unitType] or nil;
+	M.g_AutoPromoCurrentSelection = existingList and FilterAutoPromoPromotionIDs(ClonePromotionList(existingList), M.AUTO_PROMO_MODE_UNIT, unitType) or {};
 
 	RefreshAutoPromoPromotionsList();
 	M.RefreshAutoPromoSelectedList();
+	M.RefreshAutoPromoTabButtons();
 end
+
+local function SetAutoPromoUnitCombatSelection(unitCombatType)
+	M.g_AutoPromoListMode = M.AUTO_PROMO_MODE_UNIT_COMBAT;
+	M.g_AutoPromoSelectedUnitCombat = unitCombatType;
+	M.g_AutoPromoSelectedUnitType = -1;
+
+	local pCity = M.GetAutoPromoPanelCity();
+	local cityStore = pCity and GetCityAutoPromoStore(pCity:GetID()) or nil;
+	local existingList = cityStore and cityStore.byUnitCombat[unitCombatType] or nil;
+	M.g_AutoPromoCurrentSelection = existingList and FilterAutoPromoPromotionIDs(ClonePromotionList(existingList), M.AUTO_PROMO_MODE_UNIT_COMBAT, unitCombatType) or {};
+
+	RefreshAutoPromoPromotionsList();
+	M.RefreshAutoPromoSelectedList();
+	M.RefreshAutoPromoTabButtons();
+end
+
+local function RefreshAutoPromoTabButtons()
+	local ctrl = Controls();
+	if (ctrl == nil) then
+		return;
+	end
+	if (ctrl.AutoPromoUnitListHeader ~= nil) then
+		if (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+			ctrl.AutoPromoUnitListHeader:SetText(Locale.Lookup("TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT"));
+		else
+			ctrl.AutoPromoUnitListHeader:SetText(Locale.Lookup("TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS"));
+		end
+	end
+end
+M.RefreshAutoPromoTabButtons = RefreshAutoPromoTabButtons;
+
+local function SetAutoPromoListMode(mode)
+	if (mode ~= M.AUTO_PROMO_MODE_UNIT and mode ~= M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		return;
+	end
+	M.g_AutoPromoListMode = mode;
+	ClearAutoPromoSelection();
+	M.RefreshAutoPromoUnitList();
+end
+M.SetAutoPromoListMode = SetAutoPromoListMode;
 
 local function RefreshAutoPromoUnitList()
 	local ctrl = Controls();
@@ -482,10 +688,10 @@ local function RefreshAutoPromoUnitList()
 		return;
 	end
 	M.g_AutoPromoUnitIM:ResetInstances();
-	M.g_AutoPromoSelectedUnitType = -1;
-	M.g_AutoPromoCurrentSelection = {};
+	ClearAutoPromoSelection();
 	M.RefreshAutoPromoSelectedList();
 	RefreshAutoPromoPromotionsList();
+	M.RefreshAutoPromoTabButtons();
 
 	local pCity = M.GetAutoPromoPanelCity();
 	if (pCity == nil) then
@@ -524,36 +730,76 @@ local function RefreshAutoPromoUnitList()
 
 	local iTrainableCount = 0;
 	local scanErr = nil;
-	for unit in GameInfo.Units() do
-		local rowOk, rowErr = pcall(function()
-			if (IsExcludedFromAutoPromoUnitList(unit, pCity)) then
-				return;
-			end
-			local include = (trainInterestIDs[unit.ID] and IsTrainableMilitaryUnitForLeveller(unit))
-				or CanCityTrainForAutoPromo(pCity, unit);
-			if (include) then
+	if (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT and (GameInfo.UnitCombatInfos ~= nil or GameInfo.UnitCombatClasses ~= nil)) then
+		local seenCombat = {};
+		for unit in GameInfo.Units() do
+			local rowOk, rowErr = pcall(function()
+				if (IsExcludedFromAutoPromoUnitList(unit, pCity)) then
+					return;
+				end
+				local unitCombatId = GetUnitCombatTypeId(unit);
+				if (unitCombatId < 0 or seenCombat[unitCombatId]) then
+					return;
+				end
+				local include = (trainInterestIDs[unit.ID] and IsTrainableMilitaryUnitForLeveller(unit))
+					or CanCityTrainForAutoPromo(pCity, unit);
+				if (not include) then
+					return;
+				end
+				seenCombat[unitCombatId] = true;
+				local combatInfo = GetUnitCombatInfoById(unitCombatId);
+				if (combatInfo == nil) then
+					return;
+				end
 				iTrainableCount = iTrainableCount + 1;
 				local controlTable = M.g_AutoPromoUnitIM:GetInstance();
-				controlTable.AutoPromoUnitLabel:SetText(Locale.ConvertTextKey(unit.Description));
-				local unitId = unit.ID;
+				controlTable.AutoPromoUnitLabel:SetText(Locale.ConvertTextKey(combatInfo.Description));
+				local combatId = unitCombatId;
 				controlTable.AutoPromoUnitButton:SetDisabled(false);
 				controlTable.AutoPromoUnitButton:ClearCallback(Mouse.eLClick);
 				controlTable.AutoPromoUnitButton:RegisterCallback(Mouse.eLClick, function()
-					SetAutoPromoUnitSelection(unitId);
+					SetAutoPromoUnitCombatSelection(combatId);
 				end);
-				if (trainInterestIDs[unit.ID]) then
-					controlTable.AutoPromoUnitButton:SetToolTipString("Queued or current production — configure promotion path.");
-				end
+				controlTable.AutoPromoUnitButton:SetToolTipString("Configure promotion path for all trainable units in this combat class.");
+			end);
+			if (not rowOk) then
+				scanErr = tostring(rowErr);
 			end
-		end);
-		if (not rowOk) then
-			scanErr = tostring(rowErr);
+		end
+	else
+		for unit in GameInfo.Units() do
+			local rowOk, rowErr = pcall(function()
+				if (IsExcludedFromAutoPromoUnitList(unit, pCity)) then
+					return;
+				end
+				local include = (trainInterestIDs[unit.ID] and IsTrainableMilitaryUnitForLeveller(unit))
+					or CanCityTrainForAutoPromo(pCity, unit);
+				if (include) then
+					iTrainableCount = iTrainableCount + 1;
+					local controlTable = M.g_AutoPromoUnitIM:GetInstance();
+					controlTable.AutoPromoUnitLabel:SetText(Locale.ConvertTextKey(unit.Description));
+					local unitId = unit.ID;
+					controlTable.AutoPromoUnitButton:SetDisabled(false);
+					controlTable.AutoPromoUnitButton:ClearCallback(Mouse.eLClick);
+					controlTable.AutoPromoUnitButton:RegisterCallback(Mouse.eLClick, function()
+						SetAutoPromoUnitSelection(unitId);
+					end);
+					if (trainInterestIDs[unit.ID]) then
+						controlTable.AutoPromoUnitButton:SetToolTipString("Queued or current production — configure promotion path.");
+					end
+				end
+			end);
+			if (not rowOk) then
+				scanErr = tostring(rowErr);
+			end
 		end
 	end
 	if (iTrainableCount == 0) then
 		local controlTable = M.g_AutoPromoUnitIM:GetInstance();
 		if (scanErr ~= nil) then
 			controlTable.AutoPromoUnitLabel:SetText("Unit list error (check DLL CanTrain): " .. scanErr);
+		elseif (M.g_AutoPromoListMode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+			controlTable.AutoPromoUnitLabel:SetText("No trainable combat classes for current city state.");
 		else
 			controlTable.AutoPromoUnitLabel:SetText("No trainable units for current city state.");
 		end
@@ -570,13 +816,31 @@ function M.ComputeSummaryText()
 		return "";
 	end
 	local cityStore = GetCityAutoPromoStore(pCity:GetID());
-	for unitType, promoIDs in pairs(cityStore) do
-		local unitInfo = GameInfo.Units[unitType];
-		if (unitInfo ~= nil) then
-			return "Auto-promo: " .. tostring(#promoIDs) .. " picks for " .. Locale.ConvertTextKey(unitInfo.Description);
+	local nSaved = 0;
+	local firstSummary = "";
+	for unitType, promoIDs in pairs(cityStore.byUnit) do
+		if (promoIDs ~= nil and #promoIDs > 0) then
+			nSaved = nSaved + 1;
+			if (firstSummary == "") then
+				firstSummary = FormatAutoPromoWishlistSummary(M.AUTO_PROMO_MODE_UNIT, unitType, promoIDs);
+			end
 		end
 	end
-	return "";
+	for unitCombat, promoIDs in pairs(cityStore.byUnitCombat) do
+		if (promoIDs ~= nil and #promoIDs > 0) then
+			nSaved = nSaved + 1;
+			if (firstSummary == "") then
+				firstSummary = FormatAutoPromoWishlistSummary(M.AUTO_PROMO_MODE_UNIT_COMBAT, unitCombat, promoIDs);
+			end
+		end
+	end
+	if (nSaved == 0) then
+		return "";
+	end
+	if (nSaved == 1) then
+		return "Auto-promo: " .. firstSummary;
+	end
+	return "Auto-promo: " .. tostring(nSaved) .. " saved wishlists";
 end
 
 function M.RefreshSummaryLabels()
@@ -607,8 +871,7 @@ local function OnAutoPromoPanelClose()
 end
 
 local function OnAutoPromoPanelBack()
-	M.g_AutoPromoSelectedUnitType = -1;
-	M.g_AutoPromoCurrentSelection = {};
+	ClearAutoPromoSelection();
 	RefreshAutoPromoPromotionsList();
 	M.RefreshAutoPromoSelectedList();
 end
@@ -620,13 +883,19 @@ end
 
 local function OnAutoPromoPanelConfirm()
 	local pCity = M.GetAutoPromoPanelCity();
-	if (pCity == nil or M.g_AutoPromoSelectedUnitType == -1 or not M.g_AutoPromoTaskAvailable) then
+	if (pCity == nil or not IsAutoPromoSelectionActive() or not M.g_AutoPromoTaskAvailable) then
 		return;
 	end
-	CommitAutoPromoWishlistToCity(pCity, M.g_AutoPromoSelectedUnitType, M.g_AutoPromoCurrentSelection);
+	local mode = M.g_AutoPromoListMode;
+	local targetId = (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) and M.g_AutoPromoSelectedUnitCombat or M.g_AutoPromoSelectedUnitType;
+	CommitAutoPromoWishlistToCity(pCity, mode, targetId, M.g_AutoPromoCurrentSelection);
 
 	local cityStore = GetCityAutoPromoStore(pCity:GetID());
-	cityStore[M.g_AutoPromoSelectedUnitType] = ClonePromotionList(M.g_AutoPromoCurrentSelection);
+	if (mode == M.AUTO_PROMO_MODE_UNIT_COMBAT) then
+		cityStore.byUnitCombat[targetId] = ClonePromotionList(M.g_AutoPromoCurrentSelection);
+	else
+		cityStore.byUnit[targetId] = ClonePromotionList(M.g_AutoPromoCurrentSelection);
+	end
 	RefreshAutoPromoSavedWishlistsList();
 	M.RefreshSummaryLabels();
 end
@@ -692,7 +961,7 @@ function M.UpdateNativeButton(buttonCtrl, summaryCtrl)
 		lbl:SetHide(false);
 	end
 	btn:SetDisabled(not canUseAutoPromo);
-	btn:SetToolTipString("Configure city auto-promotion wishlist for unit types.");
+	btn:SetToolTipString("Configure city auto-promotion wishlists for unit types and combat classes.");
 	if (canUseAutoPromo) then
 		M.RefreshSummaryLabels();
 	elseif (lbl ~= nil) then
@@ -730,7 +999,7 @@ function M.UpdateOverlayButton()
 		lbl:SetHide(false);
 	end
 	btn:SetDisabled(not canUseAutoPromo);
-	btn:SetToolTipString("Configure city auto-promotion wishlist for unit types.");
+	btn:SetToolTipString("Configure city auto-promotion wishlists for unit types and combat classes.");
 	if (canUseAutoPromo) then
 		M.RefreshSummaryLabels();
 	elseif (lbl ~= nil) then
@@ -774,6 +1043,16 @@ function M.InitPopup(ctrl, overlayRoot)
 	ctrl.AutoPromoBackButton:RegisterCallback(Mouse.eLClick, OnAutoPromoPanelBack);
 	ctrl.AutoPromoConfirmButton:RegisterCallback(Mouse.eLClick, OnAutoPromoPanelConfirm);
 	ctrl.AutoPromoClearSelectionButton:RegisterCallback(Mouse.eLClick, OnAutoPromoPanelClearSelection);
+	if (ctrl.AutoPromoUnitTypeTabButton ~= nil) then
+		ctrl.AutoPromoUnitTypeTabButton:RegisterCallback(Mouse.eLClick, function()
+			SetAutoPromoListMode(M.AUTO_PROMO_MODE_UNIT);
+		end);
+	end
+	if (ctrl.AutoPromoUnitCombatTabButton ~= nil) then
+		ctrl.AutoPromoUnitCombatTabButton:RegisterCallback(Mouse.eLClick, function()
+			SetAutoPromoListMode(M.AUTO_PROMO_MODE_UNIT_COMBAT);
+		end);
+	end
 	ctrl.OverlayAutoPromotionButton:RegisterCallback(Mouse.eLClick, function()
 		M.OpenPanel(UI.GetHeadSelectedCity());
 	end);

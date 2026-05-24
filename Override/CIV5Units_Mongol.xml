@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.2[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -6793,7 +6793,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY"> 
 			<Text>
-				The Oxford University National Wonder provides +25% [COLOR_BLUEK][ICON_RESEARCH] Science [ENDCOLOR], +3 [COLOR_BLUEK][ICON_RESEARCH] Science [ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. The civilization must have a university in all cities before it can construct Oxford University.
+				Only 1 may be built per team. Requires a University in all of the team's cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PAGODA"> 
@@ -50865,6 +50865,11 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		<Replace Tag="TXT_KEY_DO_DEAL_DURATION"> 
 			<Text>
 				Deal Duration: {1_turn} Turns
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLO_EXTENDED_DEAL_DURATION">
+			<Text>
+				Extended deal duration (+50 turns)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DO_DEAL_HISTORY"> 
@@ -101122,7 +101127,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Guilds.[NEWLINE][ICON_MINUS] Scriptoriums, Conservatories, and Galleries provide +10xp to units if their Great Work slot is filled.[NEWLINE][ICON_MINUS]Unlocks building Uffizi.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Reveal Hidden Archaeological Sites.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Archaeologists.[NEWLINE][ICON_MINUS] Landmarks provide +3 [ICON_PRODUCTION] Production, +3 [ICON_GOLD] Gold, and +6 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a free Social Policy.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -101202,7 +101207,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [COLOR_POSITIVE_TEXT]Conquistador[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR].[NEWLINE][ICON_MINUS] Grants the ability to construct an Embassy in a non-capital city (+3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science, +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production).[NEWLINE][ICON_MINUS] Unlocks building the Louvre.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a [ICON_GREAT_ARTIST] Great Artist near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_GOLD] Gold, and +3 [ICON_CULTURE] Culture from Governor's Mansions.[NEWLINE][ICON_MINUS] Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR].[NEWLINE][ICON_MINUS] Grants the ability to construct an Embassy in a non-capital city (+3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science, +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production).[NEWLINE][ICON_MINUS] Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a [ICON_GREAT_ARTIST] Great Artist near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_GOLD] Gold, and +3 [ICON_CULTURE] Culture from Governor's Mansions.[NEWLINE][ICON_MINUS] Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -101232,7 +101237,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101277,7 +101282,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] Roads are one turned in friendly territory.[NEWLINE][ICON_MINUS] Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +3 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101307,7 +101312,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Feudalism[ENDCOLOR] improves the ability to use and generate [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_CULTURE] Culture from [ICON_RES_WINE] Luxury Resources.[NEWLINE][ICON_MINUS] Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_GENERAL] Great General appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] May purchase land units with [ICON_PEACE] Faith.
+				[COLOR_POSITIVE_TEXT]Feudalism[ENDCOLOR] improves the ability to use and generate [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_RES_HORSE] Horse quantity.[NEWLINE][ICON_MINUS] A Mounted unit spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Tintagel Castle.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_GENERAL] Great General appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] May purchase land units with [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION"> 
@@ -101492,7 +101497,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] [ICON_POSITIVE_TEXT]Settlers[ENDCOLOR] are produced using a city's [ICON_FOOD] Food per turn instead of its [ICON_PRODUCTION] Production.[NEWLINE][ICON_MINUS] Units ending their turn on a tile which one of your Caravans pass through will generate +1 [ICON_CULTURE] Culture.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.[NEWLINE][ICON_MINUS] May send out [ICON_CULTURE] Culture Caravans.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -101572,7 +101577,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_GOODS_EXCHANGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Caravan[ENDCOLOR] and a free [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards [COLOR_POSITIVE_TEXT]Caravans[ENDCOLOR].[NEWLINE][ICON_MINUS] Allows for the [ICON_CAPITAL] Capital to send [ICON_FOOD] Food and [ICON_PRODUCTION] Production Trade Routes without a prerequisite building.
+				[COLOR_POSITIVE_TEXT]Goods Exchange[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Caravan[ENDCOLOR] and a free [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +100% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards [COLOR_POSITIVE_TEXT]Caravans[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION"> 
@@ -102142,7 +102147,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food in all cities.[NEWLINE][ICON_MINUS] +2 [ICON_PRODUCTION] Production in cities working at least 1 [ICON_CITIZEN] Specialist.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.
+				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -102192,7 +102197,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.[NEWLINE][ICON_MINUS] Trade Routes you send out will provide +1 [ICON_HAPPINESS_1] Local Happiness to the receiving city.[NEWLINE][ICON_MINUS] +2 [ICON_GOLD] Gold from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.[NEWLINE][ICON_MINUS] +1 [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +2 [ICON_GOLD] Gold from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
@@ -102337,7 +102342,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Workshops and Aqueducts.
+				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Workshops, Windmills, and Factories.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -102502,7 +102507,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_WORKER] Worker appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Retain half the [ICON_HAPPINESS_1] Happiness when you trade out your last luxury.[NEWLINE][ICON_MINUS] +2 [ICON_GOLD] Gold for every extra luxury you possess.
+				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Caravansaries and they provide +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards the Grand Caravansary.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Internal Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_TEXT"> 
@@ -102747,7 +102752,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture from [ICON_CONNECTED] Connected Cities.[NEWLINE][ICON_MINUS] [ICON_CONNECTED] Connected Cities gain +1% [ICON_PRODUCTION] Production per tile away from the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Prospering Cities[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_WORKER] Worker spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from [ICON_CONNECTED] Connected Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROSPERING_CITIES_TEXT"> 
@@ -122960,7 +122965,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP"> 
 			<Text>
-				Start with the Philosophy technology researched. Start with 1 Hoplite and 1 Scout instead of 2 Warriors. +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from strategic resources.
+				+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from strategic resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT"> 
@@ -123215,7 +123220,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE"> 
 			<Text>
-				Founded cities start with additional territory. 15% [ICON_STRENGTH] Combat Bonus when attacking in grassland tiles.
+				Founded cities start with additional territory. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT"> 
@@ -125815,7 +125820,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_GOTH_GADRAUHT"> 
 			<Text>
-				Strong, front-line land Unit, which can only be built by the Goths is cheaper than a normal longsword and does not require [ICON_RES_IRON] Iron.
+				Strong, front-line land Unit, which can only be built by the Goths is cheaper than a normal longsword. May use enemy roads.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_GREAT_WAR_INFANTRY"> 
@@ -126911,7 +126916,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PIONEER_STRATEGY"> 
 			<Text>
-				Costs 2 less [ICON_PRODUCTION] Production than the Settler, which it replaces. Use Pioneers to expand quickly and get your empire running faster than other civilizations.
+				Costs less [ICON_PRODUCTION] Production than the Settler, which it replaces. Use Pioneers to expand quickly and get your empire running faster than other civilizations.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_POLISH_WINGED_HUSSAR"> 
@@ -128750,7 +128755,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BIG_BEN_HELP"> 
 			<Text>
-				Requires Commerce. Cost of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] purchasing in all cities reduced by 20%.
+				Requires Commerce. Cost of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] purchasing in all cities reduced by 15%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
@@ -128895,7 +128900,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP"> 
 			<Text>
-				Requires Exchange. +25% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +25% [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in this City. Grants an additional [ICON_TRADE] Trade Route Slot.
+				Requires Expansion. +50% [ICON_PRODUCTION] Production towards Workshops, Windmills, and Factories in all cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GLOBE_THEATER_HELP"> 
@@ -129090,7 +129095,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LOUVRE_HELP"> 
 			<Text>
-				Requires Expansion. 2 free Great Artist appears near the City where the Wonder was built. Contains 4 slots for Great Works of Art.
+				2 free Great Artist appears near the City where the Wonder was built. Contains 4 slots for Great Works of Art.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LOUVRE_QUOTE"> 
@@ -129270,7 +129275,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PORCELAIN_TOWER_HELP"> 
 			<Text>
-				Requires Rationalism. +3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] on all Luxury resource tiles worked by the city.
+				+3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] on all Luxury resource tiles worked by the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PRORA_RESORT_HELP"> 
@@ -130070,7 +130075,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_UFFIZI_HELP"> 
 			<Text>
-				Requires Aesthetics. 1 free Great Artist and 1 free Great Writer appears near the City where the Wonder was built. Contains 3 slots for Great Works of Art.
+				1 free Great Artist and 1 free Great Writer appears near the City where the Wonder was built. Contains 3 slots for Great Works of Art.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_UNITEDNATIONS_DESC"> 
@@ -131038,7 +131043,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE">
 			<Text>
-				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Desert
+				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Desert
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DESERT_FOLKLORE_NWS">
@@ -131334,7 +131339,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Luxury resources and +1 [ICON_PEACE] Faith from Cities.
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Luxury resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
@@ -131399,12 +131404,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KABALLAH">
 			<Text>
-				+3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in each city. Additional +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for each 3 [ICON_CITIZEN] Population in that city. +1 [ICON_CULTURE] Culture from the Palace.
+				+3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in each city. Additional +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for each 3 [ICON_CITIZEN] Population in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KABALLAH_SHORT">
 			<Text>
-				Kaballah
+				Kabbalah
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA">
@@ -131759,7 +131764,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
 			<Text>
-				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] per city, as well as +25% excess [ICON_FOOD] growth.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] per city, as well as +25% excess [ICON_FOOD] growth.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT">
@@ -131769,7 +131774,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, and +2 [ICON_PRODUCTION] and +2 [ICON_CULTURE] Culture from Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. +3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and +3 [ICON_HAPPINESS_1] Happiness from the East India Company.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture from Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN_SHORT">
@@ -131779,7 +131784,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
 			<Text>
-				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Synagogues[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +25% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings)
+				Use 150 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Synagogues[ENDCOLOR] (+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -131984,7 +131989,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -133036,7 +133041,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 		
 		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT">
-			<Text>Gain 1 Missionary, 2 melee units, 2 ranged units, and 1 mounted unit.</Text>
+			<Text>Gain 1 Missionary, 2 melee units, 1 ranged unit, and 1 mounted unit.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT_SHORT">
 			<Text>Deus Vult</Text>
@@ -135037,7 +135042,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hof</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HOFS">
-			<Text>Use 70 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Hofs[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +3 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 70 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Hofs[ENDCOLOR] (+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_HOFS_SHORT">
 			<Text>Hofs</Text>
@@ -135055,7 +135060,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Shinsen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JIZYA">
-			<Text>+4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from the Palace. +3 [ICON_RESEARCH] Science from the National College and Oxford University. +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Ironworks. +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the East India Company. +5[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the National Epic.</Text>
+			<Text>+4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from the Palace. +4 [ICON_RESEARCH] Science from the National College. +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from the Ironworks. +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the East India Company. +4[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from the National Epic.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JIZYA_SHORT">
 			<Text>Jizya</Text>
@@ -140649,7 +140654,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Embassy</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRAND_CARAVANSARY_HELP">
-			<Text>+10% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections. +1 [ICON_INTERNATIONAL_TRADE] Trade Route slot.</Text>
+			<Text>+1 [ICON_INTERNATIONAL_TRADE] Trade Route slot. Internal [ICON_INTERNATIONAL_TRADE] Trade Route sent to this city provide +2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ANTI_TANK_RIFLE">
 			<Text>Relatively weak Unit, but strong against armored units.</Text>
@@ -140686,7 +140691,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Agoge</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_SPARTAN_TRAINING">
-			<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold in cities with a garrisoned unit. Start with 2 Helots instead of 2 Warriors.</Text>
+			<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture, and +1 [ICON_GOLD] Gold in cities with a garrisoned unit.</Text>
 		</Row>
 		
 		<Row Tag="TXT_KEY_CITY_NAME_ISKA_SPARTA_MESSENE">
@@ -141942,7 +141947,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>34th Vice President of the U.S.[NEWLINE][NEWLINE]U.S. Senator from Missouri</Text>
     </Row>
 	 <Row Tag="TXT_KEY_TRAIT_SHOWTIME">
-      <Text>Cities may not lose stored [ICON_FOOD] Food and may not starve.</Text>
+      <Text>Cities may not lose stored [ICON_FOOD] Food and may not starve. Starving cities gain +10% [ICON_PRODUCTION] Production.</Text>
     </Row>
     <Row Tag="TXT_KEY_TRAIT_SHOWTIME_SHORT">
       <Text>Rough Livin'</Text>
@@ -141951,19 +141956,22 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>Rowboat Private Practice</Text>
     </Row>
 	<Row Tag="TXT_KEY_BUILDING_ROW_HOSPITAL_STRATEGY">
-      <Text>Unique Granary available to Missouri. In addition to its base yields, all units trained in a city with a Rowboat Private Practice receive the March promotion, but also may not gain any experience from combat.</Text>
+      <Text>Unique Granary available to Missouri. In addition to its base yields, all units trained in a city with a Rowboat Private Practice receive the March promotion, but also may not gain any experience from combat. +1 [ICON_FOOD] Food from [ICON_RES_WHEAT] Wheat, [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, and [ICON_RES_BANANA] Bananas.</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_MISSOURI">
       <Text>Frontiersman</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_HELP_MISSOURI">
-      <Text>Unique Pikeman replacement for Missouri. In addition to the normal effects of a Pikeman, The Frontiersman doubles its movement when starting its turn along a river.</Text>
+      <Text>Unique Pikeman replacement for Missouri. In addition to the normal effects of a Pikeman, The Frontiersman doubles its movement when starting its turn along a river. Gains +10% [ICON_STRENGTH] Combat Strength when built out of a starving city.</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_MATATO">
       <Text>Matato'a</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_HELP_MATATO">
       <Text>Unique Composite Bowman available to Polynesia. In addition to the regular attributes of a Composite Bowman, the Matato'a receives +1 Sight and +1 [ICON_MOVES] Movement.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PRODMOD_MILITARY_PER_GREAT_WORK">
+       <Text>Great Works: +{1_Num}%[NEWLINE]</Text>
     </Row>
 
 
@@ -142828,7 +142836,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>+1 [ICON_MOVES] Movement and +10% [ICON_STRENGTH] Combat Strength.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_POLICY_UNPICKABLE">
-			<Text>[COLOR_POSITIVE_TEXT]Random Policy Lock[ENDCOLOR]</Text>
+			<Text>[COLOR_PURPLEK]Random Policy Lock[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_POLICY_UNPICKABLE_HELP">
 			<Text>On game start, one policy tree is randomly selected to be unpickable for all players.</Text>
@@ -142857,7 +142865,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 
 		<Row Tag="TXT_KEY_POLICY_ROUND_TABLE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR][NEWLINE][ICON_MINUS] All wounded Mounted Units inflict 25% more damage than normal and gain an extra 10 HP when healing.[NEWLINE][ICON_MINUS] 6 Knights of the Round Table appear in the [ICON_CAPITAL] Capital.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR][NEWLINE][ICON_MINUS] All Mounted units gain +1 [ICON_MOVES] Movement.[NEWLINE][ICON_MINUS] 6 Knights of the Round Table appear in the [ICON_CAPITAL] Capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_ROUND_TABLE">
 			<Text>Knights of the Round Table</Text>
@@ -142871,21 +142879,21 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms.[NEWLINE][ICON_MINUS] +15 [ICON_CULTURE] Culture whenever a [ICON_CITIZEN] Citizen is born.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +1 [ICON_CULTURE] Culture from [ICON_RES_WINE] Luxuries when a city is producing a Mounted unit.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD">
 			<Text>Three-Field System</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_AFFINITY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Affinity[ENDCOLOR][NEWLINE][ICON_MINUS]Provides +10% [ICON_STRENGTH] Combat Strength and +50% [ICON_GREAT_GENERAL] Great General generation to all Mounted Units.[NEWLINE][ICON_MINUS] Mounted Units earn experience 50% faster.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Affinity[ENDCOLOR][NEWLINE][ICON_MINUS]Provides +10% [ICON_STRENGTH] Combat Strength to all Mounted Units.[NEWLINE][ICON_MINUS] Mounted Units earn experience 50% faster.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_AFFINITY">
 			<Text>Affinity</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_LANDED_KNIGHTS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Landed Knights[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_MOVES] Movement for Mounted Units.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Stables.[NEWLINE][ICON_MINUS] +100% [ICON_RES_HORSE] Horse quantity.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Landed Knights[ENDCOLOR][NEWLINE][ICON_MINUS]Mounted units gain +10hp when healing.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from Stables.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LANDED_KNIGHTS">
 			<Text>Landed Knights</Text>
@@ -142907,13 +142915,25 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Auto-promotions…</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT">
-			<Text>Set promotion order for units trained in this city (applied when the unit can promote).</Text>
+			<Text>Set promotion order for unit types or combat classes trained in this city (unit-type lists apply before combat-class lists).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
 			<Text>Auto-promotions</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
 			<Text>Choose a unit type this city can train.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT">
+			<Text>Choose a unit combat class this city can train.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS">
+			<Text>Unit Types</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT">
+			<Text>Combat Classes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX">
+			<Text>[Combat]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_PROMO">
 			<Text>Tap promotions to add in order. The game still requires XP and valid branches at train time.</Text>
@@ -142944,70 +142964,70 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_GOLDEN_WORKS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Golden Works[ENDCOLOR][NEWLINE][ICON_MINUS]Units Gain [ICON_GOLDEN_AGE] Golden Age points from kills.[NEWLINE][ICON_MINUS] Creating a Great Work starts a [ICON_GOLDEN_AGE] Golden Age for 2 turns.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Golden Works[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from [ICON_GREAT_WORK] Great Works.[NEWLINE][ICON_MINUS] Creating a Great Work starts a [ICON_GOLDEN_AGE] Golden Age for 2 turns.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_GOLDEN_WORKS">
 			<Text>Golden Works</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the National Epic.[NEWLINE][ICON_MINUS] Provides a free Scriptorium in all cities, which grants +25% extra flanking to newly trained units.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GREAT_WORK] Great Works provide +10XP.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS]Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, and +2 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] Receive a free Conservatory in all cities, which grant +10% attack bonus to newly trained units.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS]a [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, and +2 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY">
 			<Text>Rallying Cry</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_WAR_HEROES_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]War Heroes[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GOLDEN_AGE] Golden Ages last 50% longer.[NEWLINE][ICON_MINUS] Receive a free Gallery in all cities, which grant Heroism to all newly trained units.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]War Heroes[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GOLDEN_AGE] Golden Ages last 50% longer.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR] in all cities, which grants +3% [ICON_STRENGTH] Combat Strength per promotion to all newly trained units as well as an Artist Specialist and Great Work of Art slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_WAR_HEROES">
 			<Text>War Heroes</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_BORS">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:19[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:38</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:19[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:34</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_BORS">
 			<Text>[COLOR_POSITIVE_TEXT]Bors the Younger[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_LANCELOT">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:22[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:37</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:22[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:33</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LANCELOT">
 			<Text>[COLOR_POSITIVE_TEXT]Lancelot[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_GAWAIN">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:31</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:30</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GAWAIN">
 			<Text>[COLOR_POSITIVE_TEXT]Gawain[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_GERAINT">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:37</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:30</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GERAINT">
 			<Text>[COLOR_POSITIVE_TEXT]Geraint[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_PERCIVAL">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:20[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:35</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:20[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:31</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_PERCIVAL">
 			<Text>[COLOR_POSITIVE_TEXT]Percival[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_ARTHUR">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:23[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:25[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:39</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:23[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:25[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:35</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ARTHUR">
 			<Text>[COLOR_POSITIVE_TEXT]King Arthur[ENDCOLOR]</Text>
@@ -143017,7 +143037,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Enhanced Flank Attack</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_FLANK_ATTACK_BONUS_HELP_AOW">
-			<Text>Flank Bonus increased by 25%.</Text>
+			<Text>Flank Bonus increased by 50%.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -143031,21 +143051,21 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Landed Knights</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_LANDED_KNIGHTS_HELP">
-			<Text>+1 [ICON_MOVES] Movement</Text>
+			<Text>+10HP when healing.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_AFFINITY">
 			<Text>Affinity</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_AFFINITY_HELP">
-			<Text>+10% [ICON_STRENGTH] Combat Strength and +50% [ICON_GREAT_GENERAL] Great General generation.</Text>
+			<Text>+10% [ICON_STRENGTH] Combat Strength</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_ROUND_TABLE">
 			<Text>The Round Table</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ROUND_TABLE_HELP">
-			<Text>Inflict +25% more damage when attacking and gain an extra 10HP when healing.</Text>
+			<Text>+1 [ICON_MOVES] Movement.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_MOUNTED_FASTER_EXPERIENCE">
@@ -143068,7 +143088,413 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 
-		
+
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_0">
+			<Text>Suceava</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_1">
+			<Text>Iasi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_2">
+			<Text>Chisinau</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_3">
+			<Text>Galati</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_4">
+			<Text>Botosani</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_5">
+			<Text>Khotyn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_6">
+			<Text>Tiraspol</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_7">
+			<Text>Balti</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_8">
+			<Text>Bender</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_9">
+			<Text>Ribnita</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_10">
+			<Text>Ungheni</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_11">
+			<Text>Cahul</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_12">
+			<Text>Soroca</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_13">
+			<Text>Orhei</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_14">
+			<Text>Dubasari</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_15">
+			<Text>Comrat</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_16">
+			<Text>Straseni</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_17">
+			<Text>Durlesti</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_18">
+			<Text>Ceadir-Lunga</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_19">
+			<Text>Causeni</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_20">
+			<Text>Codru</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_21">
+			<Text>Edinet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_22">
+			<Text>Drochia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_MOLDOVA_23">
+			<Text>Ialoveni</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_TRAIT_MOLDOVA">
+			<Text>+12% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_MOLDOVA_SHORT">
+			<Text>Homeland Defense</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MOLDOVA_DESC">
+			<Text>Principality of Moldova</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MOLDOVA">
+			<Text>Homeland Defense</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MOLDOVA_SHORT_DESC">
+			<Text>Moldova</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_MOLDOVA_ADJECTIVE">
+			<Text>Moldovan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_MOLDOVA_TEXT">
+			<Text>Enemies shudder before the might of the great Stephen III, prince of Moldavia! Succeeding the treachery of your uncle and to the throne of your murdered father in 1451, your lengthly princedom would be one of both violent and strategic resistance to foreign rule. Time and again, your military greatness would be balanced by your diplomatic genius, and, though ruthless against your enemies, the age of stability and prosperity that you ushered in for your battered people would echo forward through Moldavia's history.[NEWLINE][NEWLINE]O' great and terrible prince, the people of your trodden nation look to your fierce wisdom to cast off the boots of their oppression. Can you be swift and merciless in fighting those that would subjugate your people? Can you rally all to raise Moldavia up above the heads of its enemies? Can you build a civilization that will stand the test of time?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_STEFAN">
+			<Text>Stefan the Great</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CASTEL">
+			<Text>Castel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_CASTEL_HELP">
+			<Text>Unique Castle Replacement for Moldova. 40% cheaper to build. Provides +2 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production from Strategic resources. +1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, and +3 [ICON_GOLD] Gold after discovering Printing Press.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_RAZESHI">
+			<Text>Razeshi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_RAZESHI">
+			<Text>Unique Longswordsman Replacement for Moldova. +1 [ICON_STRENGTH] Combat Strength. 30% of a city's excess [ICON_FOOD] Food is added to [ICON_PRODUCTION] Production while constructing this unit. Gain 50% of a defeated enemy's [ICON_STRENGTH] Combat Strength as [ICON_CULTURE] Culture when it is defeated in friendly territory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_AGLA_SOVIET_UNION_GORBY_ADJECTIVE">
+			<Text>Soviet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_AGLA_SOVIET_UNION_GORBY_DESC">
+			<Text>Soviet Union</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_AGLA_SOVIET_UNION_GORBY_SHORT_DESC">
+			<Text>Soviet Union</Text>
+		</Row>
+		<!--Cities-->
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_0">
+			<Text>Moscow</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_1">
+			<Text>Leningrad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_2">
+			<Text>Minsk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_3">
+			<Text>Rostov on Don</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_4">
+			<Text>Baku</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_5">
+			<Text>Smolensk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_6">
+			<Text>Tblisi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_7">
+			<Text>Chelyabinsk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_8">
+			<Text>Volgograd</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_9">
+			<Text>Tashkent</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_10">
+			<Text>Gorki</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_11">
+			<Text>Odessa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_12">
+			<Text>Gorld</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_13">
+			<Text>Kyiv</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_14">
+			<Text>Kharkov</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_15">
+			<Text>Novosibirsk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_16">
+			<Text>Yerevan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_17">
+			<Text>Kazan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_18">
+			<Text>Alma-Ata</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_19">
+			<Text>Dnepropetrovsk</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_20">
+			<Text>Perm</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_21">
+			<Text>Voronezh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_22">
+			<Text>Chernobyl</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_23">
+			<Text>Vladivostok</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_24">
+			<Text>Tula</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_AGLA_SOVIET_UNION_GORBY_25">
+			<Text>Orenburg</Text>
+		</Row>
+		<!--Spies-->
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0">
+			<Text>Vladimir</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1">
+			<Text>Josef</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2">
+			<Text>Igor</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3">
+			<Text>Nadya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4">
+			<Text>Ivan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5">
+			<Text>Pepsi Man</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6">
+			<Text>Sergey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7">
+			<Text>Cool Cold War Spy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8">
+			<Text>Gennady</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9">
+			<Text>Ivanka</Text>
+		</Row>
+		<!--LEADER-->
+		<Row Tag="TXT_KEY_LEADER_AGLA_SOVIET_UNION_GORBY">
+			<Text>Mikhail Gorbachev</Text>
+		</Row>
+		<!--Pedia-->
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_NAME">
+			<Text>Mikhail Gorbachev</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_1">
+			<Text>
+				Mikhail Sergeyevich Gorbachev was a Soviet and Russian politician who served as the last leader of the Soviet Union from 1985 to the country's dissolution in 1991. He served as General Secretary of the Communist Party of the Soviet Union from 1985 and as the only President of the Soviet Union from 1990 to 1991. Gorbachev was born in Privolnoye, Russian SFSR, to a poor peasant family of Russian and Ukrainian heritage. Although committed to preserving the Soviet state and its Marxist–Leninist ideals, Gorbachev believed significant reform was necessary for its survival. He withdrew troops from the Soviet–Afghan War and embarked on summits with United States president Ronald Reagan to limit nuclear weapons and end the Cold War. Domestically, his policy of glasnost allowed for enhanced freedom of speech and press, while his perestroika sought to decentralize economic decision-making to improve its efficiency. His democratization measures and formation of the elected Congress of People's Deputies undermined the one-party state. Gorbachev declined to intervene militarily when various Warsaw Pact countries abandoned Marxist–Leninist governance in 1989. Internally, Gorbachev wanted to transform the Soviet Union into a less centralized federation but moved towards supporting a loose confederation by April 1991, proposing the New Union Treaty. Growing nationalist sentiment within constituent republics threatened to break up the Soviet Union, leading the hardliners within the Communist Party to launch the unsuccessful coup against Gorbachev in August 1991. In the coup's wake, the Soviet Union dissolved against Gorbachev's wishes.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_2">
+			<Text>
+				A Peasant Man of the Worker State and
+				the Stavropol Secretary </Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_2">
+			<Text>
+				Gorbachev was born on 2 March 1931 in the village of Privolnoye, then in the North Caucasus Krai of the Russian Soviet Federative Socialist Republic, Soviet Union. Gorbachev's paternal family were ethnic Russians and had moved to the region from Voronezh several generations before; his maternal family were of ethnic Ukrainian heritage and had migrated from Chernihiv. Gorbachev, originally called Viktor, was secretly Christened Mikhail by his devout Orthodox mother. Gorbachev's maternal grandfather joined the Communist Party and helped form the village's first kolkhoz in 1929. Both of Gorbachev's grandfathers were arrested in the 1930s and spent time in Gulag labour camps before being released. In 1946, he joined the Komsomol, the Soviet political youth organization, becoming leader of his local group and then being elected to the Komsomol committee for the district. In June 1950, Gorbachev became a candidate member of the Communist Party. He also applied to study at the law school of Moscow State University. They accepted him without asking for an exam, likely because of his worker-peasant origins and his possession of the Order of the Red Banner of Labour. His choice of law was unusual; it was not a well-regarded subject in Soviet society at that time. He and other rural students felt at odds with their Muscovite counterparts, but he soon came to fit in. He gained a reputation as a mediator during disputes and was also known for being outspoken in class, and confided in some  students his opposition to the Soviet jurisprudential norm that a confession proved guilt, noting that confessions could have been forced. During his studies, an antisemitic campaign spread through the Soviet Union, culminating in the Doctors' plot; Gorbachev publicly defended Volodya Liberman, a Jewish student who was accused of disloyalty to the country by one of his fellows. In 1952, he was appointed a full member of the Communist Party. At MSU, Gorbachev met Raisa Titarenko, his future wife, who was studying in the university's philosophy department. She was engaged to another man, but after that engagement fell apart, she began a relationship with Gorbachev.[NEWLINE]
+				In August 1955, Gorbachev started work at the Stavropol regional procurator's office, but disliked the job and used his contacts to get a transfer to work for Komsomol, becoming deputy director of Komsomol's agitation and propaganda department for that region. In this position, he visited villages in the area and tried to improve the lives of their inhabitants. In 1961, Gorbachev pursued a second degree, in agricultural production; he took a correspondence course from the local Stavropol Agricultural Institute, receiving his diploma in 1967. Gorbachev rose steadily through the ranks of the local administration. The authorities regarded him as politically reliable, and he would flatter his superiors, for instance gaining favour with prominent local politician Fyodor Kulakov. With an ability to outmanoeuvre rivals, some colleagues resented his success. In September 1956, he was promoted First Secretary of the Stavropol city's Komsomol, placing him in charge of it. In 1969, he was elected as a deputy to the Supreme Soviet of the Soviet Union and made a member of its Standing Commission for the Protection of the Environment. In April 1970, Yefremov was promoted to a higher position in Moscow and Gorbachev succeeded him as the First Secretary of the Stavropol kraikom. This granted Gorbachev significant power over the Stavropol region. Aged 39, he was considerably younger than his predecessors in the position. As head of the Stavropol region, he automatically became a member of the Central Committee of the Communist Party of the Soviet Union (24th term) in 1971. Gorbachev's main task as regional leader was to raise agricultural production levels, a task hampered by severe droughts in 1975 and 1976. He oversaw the expansion of irrigation systems through construction of the Great Stavropol Canal. The government considered Gorbachev sufficiently reliable that he was sent as part of Soviet delegations to Western Europe; he made five trips there between 1970 and 1977.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_3">
+			<Text>The Hope of the Liberaliser, Ascendant and Uskoreniye, the Forgotten Policy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_3">
+			<Text>
+				In November 1978, Gorbachev was appointed a Secretary of the Central Committee. To fill this position, Gorbachev and his wife moved to Moscow. In 1978, Gorbachev was appointed to the Central Committee's Secretariat for Agriculture, replacing his old patron Kulakov, who had died of a heart attack. Gorbachev concentrated his attentions on agriculture: the harvests of 1979, 1980, and 1981 were all poor, due largely to weather conditions, and the country had to import increasing quantities of grain. He began to have concerns about other policies too. In December 1979, the Soviets sent the armed forces into neighbouring Afghanistan to support its Soviet-aligned government against Islamist insurgents; Gorbachev privately thought it a mistake. In October 1980, he was promoted from a candidate member to a full member of the Politburo. bAfter Brezhnev's death in November 1982, Andropov succeeded him as General Secretary of the Communist Party, the de facto leader in the Soviet Union. Gorbachev was enthusiastic about the appointment. However, although Gorbachev hoped that Andropov would introduce liberalizing reforms, the latter carried out only personnel shifts rather than structural change. Gorbachev became Andropov's closest ally in the Politburo. Andropov encouraged Gorbachev to expand into policy areas other than agriculture, preparing him for future higher office. In February 1984, Andropov died; on his deathbed he indicated his desire that Gorbachev succeed him. Many in the Central Committee nevertheless thought the 53-year-old Gorbachev was too young and inexperienced. Instead, Konstantin Chernenko was appointed general secretary, but he too was in very poor health. Chernenko was often too sick to chair Politburo meetings, with Gorbachev stepping in last minute.
+				[NEWLINE]
+				On 10 March 1985, Chernenko died. Gromyko proposed Gorbachev as the next general secretary; as a longstanding party member, Gromyko's recommendation carried great weight among the Central Committee. Gorbachev expected much opposition to his nomination as general secretary, but ultimately the rest of the Politburo supported him. Few in the government imagined that he would be as radical a reformer as he proved. Although he was not a well-known figure to the Soviet public, there was widespread relief that the new leader was not elderly and ailing. Gorbachev's first public appearance as leader was at Chernenko's Red Square funeral, held on 14 March. Gorbachev's leadership style differed from that of his predecessors. He would stop to talk to civilians on the street, forbade the display of his portrait at the 1985 Red Square holiday celebrations, and encouraged frank and open discussions at Politburo meetings. Gorbachev was aware that the Politburo could remove him from office, and that he could not pursue more radical reform without a majority of supporters in the Politburo. He sought to remove several older members from the Politburo, encouraging Grigory Romanov, Nikolai Tikhonov, and Viktor Grishin into retirement. He promoted Gromyko to head of state, a largely ceremonial role with little influence, and moved his own ally, Eduard Shevardnadze, to Gromyko's former post in charge of foreign policy. In his first year, 14 of the 23 heads of department in the Secretariat were replaced. Doing so, Gorbachev secured dominance in the Politburo within a year, faster than either Stalin, Khrushchev, or Brezhnev had achieved.
+
+				[NEWLINE]
+				Gorbachev recurrently employed the term perestroika, first used publicly in March 1984. He saw perestroika as encompassing a complex series of reforms to restructure society and the economy. He was concerned by the country's low productivity, poor work ethic, and inferior quality goods. The first stage of Gorbachev's perestroika was uskoreniye, meaning acceleration, a term he used regularly in the first two years of his leadership. The Soviet Union was behind the United States in many areas of production, but Gorbachev claimed that it would accelerate industrial output to match that of the US by 2000. The purpose of reform was to prop up the centrally planned economy, not to transition to market socialism. Gorbachev's perestroika also entailed attempts to move away from technocratic management of the economy by increasingly involving the labor force in industrial production. He was of the view that once freed from the strong control of central planners, state-owned enterprises would act as market agents. Gorbachev and other Soviet leaders did not anticipate opposition to the perestroika reforms; according to their interpretation of Marxism, they believed that in a socialist society like the Soviet Union there would not be "antagonistic contradictions". In the second year of his leadership, Gorbachev began speaking of glasnost, or "openness". Gorbachev saw glasnost as a necessary measure to ensure perestroika by alerting the Soviet populace to the nature of the country's problems in the hope that they would support his efforts to fix them. Particularly popular among the Soviet intelligentsia, who became key Gorbachev supporters, glasnost boosted his domestic popularity but alarmed many Communist Party hardliners. Some in the party thought Gorbachev was not going far enough in his reforms; a prominent liberal critic was Yeltsin. He had risen rapidly since 1985, attaining the role of party secretary in Moscow. Like many members of the government, Gorbachev was skeptical of Yeltsin, believing that he engaged in too much self-promotion. Yeltsin was also critical of Gorbachev, regarding him as patronizing. In early 1986, Yeltsin began sniping at Gorbachev in Politburo meetings. In the first years, Gorbachev also ran an anti-alcohol campaign, which failed miserably.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_4">
+			<Text>
+				Chernobyl, the Cold War,
+				Congresses, Communist Collapses and the End
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_4">
+			<Text>
+				In April 1986 the Chernobyl disaster occurred. In the immediate aftermath, officials fed Gorbachev incorrect information to downplay the incident. As the scale of the disaster became apparent, 336,000 people were evacuated from the area around Chernobyl. Gorbachev later described the incident as one which made him appreciate the scale of incompetence and cover-ups in the Soviet Union. From April to the end of the year, Gorbachev became increasingly open in his criticism of the Soviet system, including food production, state bureaucracy, the military draft, and the large size of the prison population. In a May 1985 speech given to the Soviet Foreign Ministry, the first time a Soviet leader had directly addressed his country's diplomats, Gorbachev spoke of a "radical restructuring" of foreign policy. A major issue facing his leadership was Soviet involvement in the Afghan Civil War, which had then been going on for over five years. On becoming leader, Gorbachev saw withdrawal from the war as a key priority. In October 1985, the Politburo approved Gorbachev's decision to withdraw combat troops from Afghanistan, although the last troops did not leave until February 1989. After a summit in 1985, in January 1986, Gorbachev publicly proposed a three-stage programme for abolishing the world's nuclear weapons by the end of the 20th century. Gorbachev sought improved relations with China, a country whose Marxist government had severed ties with the Soviets in the Sino-Soviet split and had since undergone its own structural reform, seeing many Eastern Bloc countries, North Korea, Vietnam, and Cuba, as being a drain on the Soviet Economy.
+				Reform, Further than Ever Before
+				[NEWLINE]
+				In January 1987, Gorbachev attended a Central Committee plenum where he talked about perestroika and democratization while criticizing widespread corruption. He considered putting a proposal to allow multi-party elections into his speech, but decided against doing so. After the plenum, he focused his attentions on economic reform, holding discussions with government officials and economists. By 1987, the ethos of glasnost had spread through Soviet society: journalists were writing increasingly openly, many economic problems were being publicly revealed, and studies appeared that critically reassessed Soviet history. Gorbachev was broadly supportive, describing glasnost as "the crucial, irreplaceable weapon of perestroika", but nevertheless urged caution to avoid sensationalism. In September 1987, the government stopped jamming the signal of the British Broadcasting Corporation and Voice of America. The reforms also included greater tolerance of religion, as an Easter service was broadcast on Soviet television for the first time and the millennium celebrations of the Russian Orthodox Church were given media attention. For the 70th anniversary of the October Revolution of 1917, Gorbachev produced a speech on "October and Perestroika: The Revolution Continues". Delivered to a ceremonial joint session of the Central Committee and the Supreme Soviet in the Kremlin Palace of Congresses, it praised Lenin but criticized Stalin for overseeing mass human rights abuses. Although the next party congress was not scheduled until 1991, Gorbachev convened the 19th Party Conference in its place in June 1988. He hoped that by allowing a broader range of people to attend than at previous conferences, he would gain additional support for his reforms.
+				[NEWLINE]
+				With sympathetic officials and academics, Gorbachev drafted plans for reforms that would shift power away from the Politburo and towards the soviets. While the soviets had become largely powerless bodies that rubber-stamped Politburo policies, he wanted them to become year-round legislatures. He proposed the formation of a new institution, the Congress of People's Deputies, whose members were to be elected in a largely free vote. This congress would in turn elect a USSR Supreme Soviet, which would do most of the legislating. These proposals reflected Gorbachev's desire for more democracy; however, in his view there was a major impediment in that the Soviet people had developed a "slave psychology" after centuries of Tsarist autocracy and Marxist–Leninist authoritarianism. In March and April 1989, elections to the new Congress were held. Of the 2,250 legislators to be elected, one hundred, termed the "Red Hundred" by the press, were directly chosen by the Communist Party, with Gorbachev ensuring many were reformists. Gorbachev was then elected its chair, the new de facto head of state, with 2,123 votes in favor to 87 against. Its sessions were televised live, and its members elected the new Supreme Soviet. Gorbachev tried to improve relations with the UK, France, and West Germany; like previous Soviet leaders, he was interested in pulling Western Europe away from US influence. Calling for greater pan-European co-operation, he publicly spoke of a "Common European Home" and of a Europe "from the Atlantic to the Urals". In March 1987, Thatcher visited Gorbachev in Moscow; despite their ideological differences, they liked one another. Gorbachev rejected the Brezhnev Doctrine, the idea that the Soviet Union had the right to intervene militarily in other Marxist–Leninist countries if their governments were threatened. In December 1987 he announced the withdrawal of 500,000 Soviet troops from Central and Eastern Europe. While pursuing domestic reforms, he did not publicly support reformers elsewhere in the Eastern Bloc.
+				[NEWLINE]
+				In the Revolutions of 1989, most of the Marxist–Leninist states of Central and Eastern Europe held multi-party elections resulting in regime change. In most countries, like Poland and Hungary, this was achieved peacefully, but in Romania, the revolution turned violent, and led to Ceaușescu's overthrow and execution. Gorbachev was too preoccupied with domestic problems to pay much attention to these events. He believed that democratic elections would not lead Eastern European countries into abandoning their commitment to socialism. In 1989, he visited East Germany for the fortieth anniversary of its founding; shortly after, in November, the East German government allowed its citizens to cross the Berlin Wall, a decision Gorbachev praised. Over the following years, much of the wall was demolished. Neither Gorbachev nor Thatcher or Mitterrand wanted a swift reunification of Germany, aware that it would likely become the dominant European power. Gorbachev wanted a gradual process of German integration but Kohl began calling for rapid reunification. With German reunification in 1990, many observers declared the Cold War over.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_5">
+			<Text>Presidency, 500 Days and the Coup ending all Hopes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_5">
+			<Text>
+				In February 1990, both liberalisers and Marxist–Leninist hardliners intensified their attacks on Gorbachev. A liberalizer march took place in Moscow criticizing Communist Party rule, while at a Central Committee meeting, the hardliner Vladimir Brovikov accused Gorbachev of reducing the country to "anarchy" and "ruin" and of pursuing Western approval at the expense of the Soviet Union and the Marxist–Leninist cause. Gorbachev was aware that the Central Committee could still oust him as general secretary, and so decided to reformulate the role of head of government to a presidency from which he could not be removed. In March, the Congress of People's Deputies held the first and only Soviet presidential election, in which Gorbachev was the only candidate. In the 1990 elections for the Russian Supreme Soviet, the Communist Party faced challengers from an alliance of liberalisers known as "Democratic Russia"; the latter did particularly well in urban centers. Yeltsin was elected the parliament's chair, something Gorbachev was unhappy about. That year, opinion polls showed Yeltsin overtaking Gorbachev as the most popular politician in the Soviet Union. The Russian Supreme Soviet was now out of Gorbachev's control; in June 1990, it declared that in the Russian Republic, its laws took precedence over those of the Soviet central government. In October 1990, Gorbachev was awarded the Nobel Peace Prize; he was flattered but acknowledged "mixed feelings" about the accolade. Polls indicated that 90% of Soviet citizens disapproved of the award, which was widely seen as a Western and anti-Soviet accolade. With the Soviet budget deficit climbing and no domestic money markets to provide the state with loans, Gorbachev looked elsewhere. Throughout 1991, Gorbachev requested sizable loans from Western countries and Japan, hoping to keep the Soviet economy afloat and ensure the success of perestroika.
+				[NEWLINE]
+				At the 28th Communist Party Congress in July 1990, hardliners criticized the reformists, but Gorbachev was re-elected party leader with the support of three-quarters of delegates, and his choice of deputy general secretary, Vladimir Ivashko, was also elected. Seeking compromise with the liberalizers, Gorbachev assembled a team of both his own and Yeltsin's advisers to come up with an economic reform package: the result was the "500 Days" programme. This called for further decentralization and some privatization. Gorbachev described the plan as "modern socialism" rather than a return to capitalism but had many doubts about it. In September, Yeltsin presented the plan to the Russian Supreme Soviet, which backed it. Many in the Communist Party and state apparatus warned against it, arguing that it would create marketplace chaos, rampant inflation, and unprecedented levels of unemployment. The 500 Days plan was abandoned. By mid-November 1990, much of the press was calling for Gorbachev to resign and predicting civil war. Hardliners were urging Gorbachev to disband the presidential council and arrest vocal liberals in the media. By the end of 1990 his allies had isolated themselves from him and his approval ratings had plummeted. Amid growing dissent in the Baltics, especially Lithuania, in January 1991 Gorbachev demanded that the Lithuanian Supreme Council rescind its pro-independence reforms. Soviet troops occupied several Vilnius buildings and attacked protesters, 15 of whom were killed. Gorbachev was widely blamed by liberalizers, with Yeltsin calling for his resignation. Wanting to preserve the Union, in April Gorbachev and the leaders of nine Soviet republics jointly pledged to prepare a treaty that would renew the federation under a new constitution; but six of the republics, Estonia, Latvia, Lithuania, Moldova, Georgia, and Armenia, did not endorse this. A referendum on the issue brought 76.4% in favor of continued federation but the six rebellious republics had not taken part.
+				[NEWLINE]
+				In August, Gorbachev and his family holidayed at their dacha, Zarya, meaning Dawn, in Foros, Crimea. Two weeks into his holiday, a group of senior Communist Party figures calling themselves the State Committee on the State of Emergency launched a coup d'état to seize control of the Soviet Union. The phone lines to his dacha were cut and a group arrived, including Boldin, Shenin, Baklanov, and General Varennikov, informing him of the take-over. The coup leaders demanded that Gorbachev formally declare a state of emergency in the country, but he refused. Gorbachev and his family were kept under house arrest in their dacha. The coup plotters publicly announced that Gorbachev was ill and thus Vice President Yanayev would take charge of the country. Yeltsin, now President of the Russian Soviet Federative Socialist Republic, went inside the Moscow White House. Tens of thousands of protesters massed outside it to prevent troops storming the building to arrest him. Outside of the White House, Yeltsin, atop a tank, gave a memorable speech condemning the coup. Gorbachev feared that the coup plotters would order him killed, so had his guards barricade his dacha. However, the coup's leaders realized that they lacked sufficient support and ended their efforts. That evening, Gorbachev returned to Moscow, where he thanked Yeltsin and the protesters for helping to undermine the coup. At a subsequent press conference, he pledged to reform the Soviet Communist Party. Two days later, he resigned as its general secretary and called on the Central Committee to dissolve. After the coup, the Supreme Soviet indefinitely suspended all Communist Party activity, effectively ending communist rule in the Soviet Union. From then on, the country collapsed with dramatic speed. To keep unity within the country, Gorbachev continued to pursue plans for a new union treaty but found increasing opposition to the idea of a continued federal state as the leaders of various Soviet republics bowed to growing nationalist pressure. Yeltsin stated that he would veto any idea of a unified state, instead favouring a confederation with little central authority. Only the leaders of Kazakhstan and Kyrgyzstan supported Gorbachev's approach. The referendum in Ukraine on 1 December with a 90% turnout for secession from the Union was a fatal blow; Gorbachev had expected Ukrainians to reject independence. Without Gorbachev's knowledge, Yeltsin met with Ukrainian president Leonid Kravchuk and Belarusian president Stanislav Shushkevich in Belovezha Forest, near Brest, Belarus, on 8 December and signed the Belavezha Accords, which declared the Soviet Union had ceased to exist and formed the Commonwealth of Independent States as its successor. Gorbachev reached a deal with Yeltsin that called for Gorbachev to formally announce his resignation as Soviet president and Commander-in-Chief on 25 December, before vacating the Kremlin by 29 December. He expressed regret for the breakup of the Soviet Union but cited what he saw as the achievements of his administration: political and religious freedom, the end of totalitarianism, the introduction of democracy and a market economy, and an end to the arms race and Cold War. Gorbachev was the third out of eight Soviet leaders, after Malenkov and Khrushchev, not to die in office. The following day, 26 December, the Soviet of the Republics, the upper house of the Supreme Soviet of the Soviet Union, formally voted the country out of existence. As of 31 December 1991, all Soviet institutions that had not been taken over by Russia ceased to function.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_6">
+			<Text>Later Years</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_6">
+			<Text>
+				Out of office, Gorbachev had more time to spend with his wife and family. He focused on establishing his International Foundation for Socio-Economic and Political Studies, or "Gorbachev Foundation", launched in March 1992. The foundation also tasked itself with monitoring and critiquing life in post-Soviet Russia, presenting alternative development forms to those pursued by Yeltsin. To finance his foundation, Gorbachev began lecturing internationally, charging large fees to do so. In 1993, Gorbachev launched Green Cross International, which focused on encouraging sustainable futures, and then the World Political Forum. In 1995, he initiated the World Summit of Nobel Peace Laureates. Gorbachev had promised to refrain from criticizing Yeltsin while the latter pursued democratic reforms, but soon the two men were publicly criticizing each other again. After Yeltsin's decision to lift price caps generated massive inflation and plunged many Russians into poverty, Gorbachev openly criticized him, comparing the reform to Stalin's policy of forced collectivization. After pro-Yeltsin parties did poorly in the 1993 legislative election, Gorbachev called on him to resign. The Russian presidential elections were scheduled for June 1996, and although his wife and most of his friends urged him not to run, Gorbachev decided to do so. He hated the idea that the election would result in a run-off between Yeltsin and Gennady Zyuganov, the Communist Party of the Russian Federation candidate whom Yeltsin saw as a Stalinist hardliner. After securing the necessary one million signatures of nomination, he announced his candidacy in March. Launching his campaign, he traveled across Russia giving rallies in twenty cities. He repeatedly faced anti-Gorbachev protesters, while some pro-Yeltsin local officials tried to hamper his campaign by banning local media from covering it or by refusing him access to venues. In the election, Gorbachev came seventh with approximately 386,000 votes, or around 0.5% of the total. In 2000, Gorbachev helped form the Russian United Social Democratic Party. In 2003, Gorbachev's party merged with the Social Democratic Party to form the Social Democratic Party of Russia. Gorbachev resigned as party leader in May 2004 following a disagreement with the party's chairman over the direction taken in the 2003 election campaign.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_HEADING_7">
+			<Text>Death and Legacy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_7">
+			<Text>
+				Gorbachev died at the Central Clinical Hospital in Moscow on 30 August 2022, at the age of 91. For a number of years before his death, Gorbachev suffered from severe diabetes and underwent several surgeries and hospital stays. A funeral for Gorbachev was held on 3 September 2022 from 10 a.m. to 12 noon in the Column Hall of the House of Unions. The ceremony included an honour guard but was not an official state funeral. Opinions on Gorbachev are deeply divided. According to a 2017 survey carried out by the independent institute Levada Center, 46% of Russian citizens have a negative opinion towards Gorbachev, 30% are indifferent, while only 15% have a positive opinion. Many, particularly in Western countries, see him as the greatest statesman of the second half of the 20th century. Time named him "Man of the Decade" in the 1980s. In the Soviet Union itself, opinion polls indicated that Gorbachev was the most popular politician from 1985 through to late 1989. For his domestic supporters, Gorbachev was seen as a reformer trying to modernise the Soviet Union, and to build a form of democratic socialism.</Text>
+		</Row>
+		<!--Lived-->
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_LIVED">
+			<Text> 2 March 1931 – 30 August 2022 </Text>
+		</Row>
+		<!--Titles-->
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_SUBTITLE">
+			<Text>Leader of the Soviet Union</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TITLES_1">
+			<Text>President</Text>
+		</Row>
+		<!--DOM-->
+		<Row Tag="TXT_KEY_CIV_DAWN_AGLA_SOVIET_UNION_GORBY_TEXT">
+			<Text>Hail, the great Soviet reformer and liberaliser, Mikhail Gorbachev. As General Secretary of the Communist Party of the Soviet Union and later the only President of the Soviet Union, you implemented radical reform in an ailing country. Your programs of Glasnost, Perestroika, and Uskorenie, saw the political and economic liberalisation of the Soviet Union in an attempt to save the country. For the first time, the working men and women of the great Soviet Union could express themselves. But you were beset by crises, such as the Chernobyl disaster and Spitak earthquake. But you could not balance those who wanted more, and for you to go further, and the hardliners who wished to return to the past, and the Soviet Union broke up, giving way to dictatorships, aggressors, and the oppressed, never to return to the powerful nation of the past.[NEWLINE][NEWLINE]Oh idealistic Mikhail Gorbachev, the time has come to fully see your vision implemented. To see the Soviet Union as an prosperous, open, and flourishing society, a vision that your predecessors could only see with the blinkers of oppression. Can you balance the wishes of further reformers against hardliners, striking a balance to take the Soviet Union into a new era? Will you build a civilization that can stand the test of time?</Text>
+		</Row>
+		<!--UNIQUE TRAIT-->
+		<Row Tag="TXT_KEY_TRAIT_AGLA_SOVIET_UNION_GORBY_SHORT">
+			<Text>Industrial Relocation</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_AGLA_SOVIET_UNION_GORBY">
+			<Text>When a city is captured, 50% of the [ICON_PRODUCTION] Production cost of all buildings in the city is redistributed evenly as [ICON_PRODUCTION] Production among all remaining cities. Workshops, Windmills, and Factories instead refunded 90% of their [ICON_PRODUCTION] Production cost. Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +2 [ICON_PRODUCTION] Production.</Text>
+		</Row>
+		<!--UNIQUE 1-->
+		<Row Tag="TXT_KEY_BUILDING_STATE_WORKSHOP">
+			<Text>State Workshop</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_STATE_WORKSHOP_HELP">
+			<Text>30% cheaper to construct. Provides +3 [ICON_PRODUCTION] Production instead of +2.</Text>
+		</Row>
+		<!--UNIQUE 2-->
+		<Row Tag="TXT_KEY_UNIT_NARO">
+			<Text>Narodnoe Opolcheniye</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_NARO">
+			<Text>Unique Rifleman available to The Soviet Union. 25% cheaper to produce. Upon death, deals 10 damage to enemy units on or adjacent to this unit's death tile.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_NO_RETREAT">
+			<Text>No Retreat!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_NO_RETREAT_HELP">
+			<Text>Deals 10 damage to enemy units on or adjacent to this unit's death tile.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SKIRM_EXCALIBUR_BLESSED">
+			<Text>Wielding [COLOR_POSITIVE_TEXT]Excalibur[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SKIRM_EXCALIBUR_BLESSED_HELP">
+			<Text>+25% bonus from attacking and gains +50HP when healing.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_EXCALIBUR">
+			<Text>Grant [COLOR_POSITIVE_TEXT]Excalibur[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_EXCALIBUR_HELP">
+			<Text>This unit will receive a +25% bonus from attacking and gains +50HP when healing.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_TINTAGEL">
+			<Text>Tintagel Castle</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_TINTAGEL_HELP">
+			<Text>Requires Feudalism. Provides 1 [ICON_RES_EXCALIBUR] Excalibur. May equip Excalibur to any Mounted unit. It gains +25% Attack bonus and +50HP when healing.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_APPIAN">
+			<Text>Via Appia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_APPIAN_HELP">
+			<Text>Requires Exchange. +1 [ICON_INTERNATIONAL_TRADE] Trade Route slot. +1 [ICON_CULTURE] Culture from roads in this city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_NINE_GARRISONS">
+			<Text>Nine Garrisons</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_NINE_GARRISONS_HELP">
+			<Text>Requires Art of War. Has 2 empty [ICON_GREAT_WORK] Great Work of Art slots. +5% Military [ICON_PRODUCTION] Production per Great Work in this city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOURCE_EXCALIBUR">
+			<Text>Excalibur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MOLDOVA">
+			<Text>Homeland Defense</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MOLDOVA_HELP">
+			<Text>+12% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MISSOURI_STRENGTH">
+			<Text>Homeland Defense</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MISSOURI_STRENGTH_HELP">
+			<Text>+12% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_WAR_HEROES">
+			<Text>War Heroes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_WAR_HEROES_HELP">
+			<Text>+3% [ICON_STRENGTH] Combat Strength per level.</Text>
+		</Row>
 
 
 	</Language_en_US>

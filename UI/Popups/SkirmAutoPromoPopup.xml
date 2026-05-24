@@ -3,7 +3,7 @@
   <!-- Overlay button for UI mods that replace CityView (same spot as TitlePanel auto-promo button). -->
   <Container ID="OverlayRoot" Size="Full,Full" Hidden="1" ConsumeMouseOver="0">
     <Container ID="AutoPromoTitleHook" Anchor="C,T" Offset="0,36" Size="512,128">
-      <Button ID="OverlayAutoPromotionButton" Anchor="R,C" Size="45,45" Offset="-6,-26" Texture="assets\UI\Art\Icons\45x45FrameButton.dds" ToolTip="Configure city auto-promotion wishlist for unit types." ConsumeMouse="1" NoStateChange="1" Hidden="1">
+      <Button ID="OverlayAutoPromotionButton" Anchor="R,C" Size="45,45" Offset="-6,-26" Texture="assets\UI\Art\Icons\45x45FrameButton.dds" ToolTip="Configure city auto-promotion wishlists for unit types and combat classes." ConsumeMouse="1" NoStateChange="1" Hidden="1">
         <Label Anchor="C,C" Offset="0,0" String="[ICON_WAR]" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
       </Button>
       <Label ID="OverlayAutoPromotionSummaryLabel" Anchor="R,C" Offset="-6,22" String="" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="200" Hidden="1"/>
@@ -44,10 +44,18 @@
     <Grid ID="AutoPromotionPanel" Size="760,640" Anchor="C,C" Style="Grid9DetailFive140">
       <Label Anchor="C,T" Offset="0,15" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TITLE"/>
       <Grid ID="AutoPromoUnitListBox" Anchor="L,T" Offset="26,58" Size="340,172" Style="GridBlack8">
-        <Label Anchor="C,T" Offset="0,10" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Trainable Units"/>
-        <ScrollPanel ID="AutoPromoUnitScroll" Anchor="L,T" Offset="8,36" Size="306,124" Vertical="1" AutoScrollBar="0" ConsumeMouseOver="1">
+        <Stack Anchor="C,T" Offset="0,8" Size="0,0" StackGrowth="Right" Padding="4">
+          <GridButton ID="AutoPromoUnitTypeTabButton" Size="118,24" Style="SmallButton">
+            <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS"/>
+          </GridButton>
+          <GridButton ID="AutoPromoUnitCombatTabButton" Size="118,24" Style="SmallButton">
+            <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT"/>
+          </GridButton>
+        </Stack>
+        <Label ID="AutoPromoUnitListHeader" Anchor="C,T" Offset="0,36" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS"/>
+        <ScrollPanel ID="AutoPromoUnitScroll" Anchor="L,T" Offset="8,62" Size="306,98" Vertical="1" AutoScrollBar="0" ConsumeMouseOver="1">
           <Stack ID="AutoPromoUnitStack" Anchor="L,T" Size="0,0" StackGrowth="Bottom" Padding="2"/>
-          <ScrollBar Style="VertSlider" Length="92" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
+          <ScrollBar Style="VertSlider" Length="66" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
           <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
           <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
         </ScrollPanel>

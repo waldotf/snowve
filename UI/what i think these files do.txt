@@ -1,8 +1,0 @@
-ChooseFreeItem == changed to disallow Liberty to pick a General
-Demographics == changed to track for end graphs, to hide turn 0, and to change from literacy rate to technologies
-InGame == loads civ-specific lua
-MinimapPanel xml && lua == Added the pause button
-MpList == changed to hide score on turn 0
-ReplayViewer == ??? (maybe for end graphs?)
-revealcap/sides == added an option to reveal cap/sides
-StagingRoom == For MP lobby Civilopedia button and civ randomizers
