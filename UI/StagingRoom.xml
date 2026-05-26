@@ -82,8 +82,18 @@
           </Box>
           <!-- Civ Dropdown -->
           <Box Anchor="L,T" Size="260,27" Offset="0,0" Color="255.255.255.0" >
-            <!-- CURSORSTART: taller leader list when opened -->
-            <PullDown Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="600" Size="260,27" AutoSizePopUp="1" SpaceForScroll="1" ID="CivPulldown" Offset="0,0" />
+            <!-- CURSORSTART: taller leader list when opened; search row in popup -->
+            <PullDown Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="600" Size="260,27" AutoSizePopUp="1" SpaceForScroll="1" ID="CivPulldown" Offset="0,0" >
+              <InstanceData Name="CivSearchEntry">
+                <GridButton Size="260,28" Style="ZoomButton" Anchor="C,C" ID="Button">
+                  <Box Anchor="C,C" Color="255,255,200,255" Size="252,24">
+                    <Box Anchor="C,C" Color="0,0,0,200" Size="250,22">
+                      <EditBox Size="240,20" Anchor="C,C" ID="SearchEdit" Font="TwCenMT16" CallOnChar="1" MaxLength="32" />
+                    </Box>
+                  </Box>
+                </GridButton>
+              </InstanceData>
+            </PullDown>
             <!-- CURSOREND -->
             <Label Anchor="C,C" ID="CivLabel" Font="TwCenMT20" TruncateWidth="250" ColorSet="Beige_Black_Alpha" Offset="0,0" />
           </Box>
@@ -250,8 +260,18 @@
           </Box>
           <!-- Civ Dropdown -->
           <Box Anchor="L,T" Size="260,27" Offset="0,0" Color="255.255.255.0" >
-            <!-- CURSORSTART: taller leader list when opened -->
-            <PullDown Anchor="C,C" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="600" Size="260,27" AutoSizePopUp="1" SpaceForScroll="1" ID="CivPulldown" Offset="0,0" />
+            <!-- CURSORSTART: taller leader list when opened; search row in popup -->
+            <PullDown Anchor="C,C" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="600" Size="260,27" AutoSizePopUp="1" SpaceForScroll="1" ID="CivPulldown" Offset="0,0" >
+              <InstanceData Name="CivSearchEntry">
+                <GridButton Size="260,28" Style="ZoomButton" Anchor="C,C" ID="Button">
+                  <Box Anchor="C,C" Color="255,255,200,255" Size="252,24">
+                    <Box Anchor="C,C" Color="0,0,0,200" Size="250,22">
+                      <EditBox Size="240,20" Anchor="C,C" ID="SearchEdit" Font="TwCenMT16" CallOnChar="1" MaxLength="32" />
+                    </Box>
+                  </Box>
+                </GridButton>
+              </InstanceData>
+            </PullDown>
             <!-- CURSOREND -->
             <Label Anchor="C,C" ID="CivLabel" Font="TwCenMT20" TruncateWidth="250"  ColorSet="Beige_Black_Alpha"  Offset="0,0" />
           </Box>

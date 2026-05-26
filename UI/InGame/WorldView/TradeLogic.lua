@@ -8,6 +8,10 @@ local g_UsTableCitiesIM     = InstanceManager:new( "CityInstance", "Button", Con
 local g_UsPocketCitiesIM    = InstanceManager:new( "CityInstance", "Button", Controls.UsPocketCitiesStack );
 local g_ThemTableCitiesIM   = InstanceManager:new( "CityInstance", "Button", Controls.ThemTableCitiesStack );
 local g_ThemPocketCitiesIM  = InstanceManager:new( "CityInstance", "Button", Controls.ThemPocketCitiesStack );
+local g_UsTableVoteIM		= InstanceManager:new( "TableVote", "Container", Controls.UsTableVoteStack );
+local g_UsPocketVoteIM		= InstanceManager:new( "PocketVote", "Button", Controls.UsPocketVoteStack );
+local g_ThemTableVoteIM		= InstanceManager:new( "TableVote", "Container", Controls.ThemTableVoteStack );
+local g_ThemPocketVoteIM	= InstanceManager:new( "PocketVote", "Button", Controls.ThemPocketVoteStack );
 
 local g_bAlwaysWar = Game.IsOption( GameOptionTypes.GAMEOPTION_ALWAYS_WAR );
 local g_bAlwaysPeace = Game.IsOption( GameOptionTypes.GAMEOPTION_ALWAYS_PEACE );
@@ -27,62 +31,7 @@ local g_iConcessionsPreviousDiploUIState = -1;
 local g_bHumanOfferingConcessions = false;
 
 local g_iDealDuration = Game.GetDealDuration();
-
-function RefreshDealDuration()
-	g_iDealDuration = Game.GetDealDuration();
-end
-
-function IsExtendedDealDurationAllowed()
-	return g_bPVPTrade and Game.IsNetworkMultiPlayer();
-end
-
-function ResetExtendedDealDurationUI()
-	if Game.SetExtendedDealDurationEnabled ~= nil then
-		Game.SetExtendedDealDurationEnabled(false);
-	end
-	if Controls.ExtendedDealDurationCheck ~= nil then
-		Controls.ExtendedDealDurationCheck:SetCheck(false);
-	end
-	RefreshDealDuration();
-end
-
-function SyncExtendedDealCheckboxFromDeal()
-	if not IsExtendedDealDurationAllowed() or Controls.ExtendedDealDurationCheck == nil or Game.SetExtendedDealDurationEnabled == nil then
-		return;
-	end
-
-	Game.SetExtendedDealDurationEnabled(false);
-	local iBaseDuration = Game.GetDealDuration();
-
-	local bExtended = false;
-	g_Deal:ResetIterator();
-	local itemType, duration = g_Deal:GetNextItem();
-	while itemType ~= nil do
-		if duration > iBaseDuration then
-			bExtended = true;
-			break;
-		end
-		itemType, duration = g_Deal:GetNextItem();
-	end
-
-	Game.SetExtendedDealDurationEnabled(bExtended);
-	Controls.ExtendedDealDurationCheck:SetCheck(bExtended);
-	RefreshDealDuration();
-end
-
-function OnExtendedDealDurationChecked(bChecked)
-	if not IsExtendedDealDurationAllowed() then
-		return;
-	end
-	if Game.SetExtendedDealDurationEnabled ~= nil then
-		Game.SetExtendedDealDurationEnabled(bChecked);
-	end
-	RefreshDealDuration();
-	if g_Deal.ChangeAllTimedTradeDurations ~= nil then
-		g_Deal:ChangeAllTimedTradeDurations(g_iDealDuration);
-	end
-	DisplayDeal();
-end
+local g_iPeaceDuration = Game.GetPeaceDuration();
 
 local g_iUs = -1; --Game.GetActivePlayer();
 local g_iThem = -1;
@@ -97,6 +46,7 @@ local g_ThemPocketResources = {};
 local g_UsTableResources    = {};
 local g_ThemTableResources  = {};
 local g_LuxuryList          = {};
+local g_LeagueVoteList		= {};
 
 local g_bMessageFromDiploAI = false;
 local g_bAIMakingOffer = false;
@@ -251,11 +201,6 @@ function LeaderMessageHandler( iPlayer, iDiploUIState, szLeaderMessage, iAnimati
 		    
 			DoClearTable();
 			DisplayDeal();
-			if not g_bPVPTrade then
-				ResetExtendedDealDurationUI();
-			else
-				SyncExtendedDealCheckboxFromDeal();
-			end
 			
 		-- Don't clear the table, leave things as they are
 		else
@@ -265,11 +210,6 @@ function LeaderMessageHandler( iPlayer, iDiploUIState, szLeaderMessage, iAnimati
 			g_bMessageFromDiploAI = true;
 			
 			Controls.DiscussionText:SetText( szLeaderMessage );
-			if g_bPVPTrade then
-				SyncExtendedDealCheckboxFromDeal();
-			else
-				ResetExtendedDealDurationUI();
-			end
 		end
 		
 		-- Resize the height of the box to fit the text
@@ -307,7 +247,7 @@ end
 ----------------------------------------------------------------
 function OnOpenPlayerDealScreen( iOtherPlayer )
     
-    print( "OpenPlayerDealScreen: " .. iOtherPlayer );
+    --print( "OpenPlayerDealScreen: " .. iOtherPlayer );
 
     -- open a new deal with iThem
 	g_iUs = Game.GetActivePlayer();
@@ -324,19 +264,18 @@ function OnOpenPlayerDealScreen( iOtherPlayer )
 	-- or they already have an outgoing deal, stop them here rather than at all the places we send this event
 	
     local iProposalTo = UI.HasMadeProposal( g_iUs );
-	print( "proposal: " .. iProposalTo );
-	print( "war: " .. tostring( g_pUsTeam:IsAtWar( g_iThemTeam ) ) );
-	print( "war: " .. tostring( g_bAlwaysWar or g_bNoChangeWar ) );
+	--print( "proposal: " .. iProposalTo );
+	--print( "war: " .. tostring( g_pUsTeam:IsAtWar( g_iThemTeam ) ) );
+	--print( "war: " .. tostring( g_bAlwaysWar or g_bNoChangeWar ) );
 	
 
 	  -- this logic should match OnOpenPlayerDealScreen in TradeLogic.lua, DiploCorner.lua, and DiploList.lua  
-    if( (g_pUsTeam:IsAtWar( g_iThemTeam ) and (g_bAlwaysWar or g_bNoChangeWar) ) or																			-- Always at War
-	    (iProposalTo ~= -1 and iProposalTo ~= iOtherPlayer and not UI.ProposedDealExists(iOtherPlayer, g_iUs)) ) then -- Only allow one proposal from us at a time.
+    if( (g_pUsTeam:IsAtWar( g_iThemTeam ) and (g_bAlwaysWar or g_bNoChangeWar) ) ) then							-- Always at War
 	    -- do nothing
 	    return;
     end
    
-    print( "where?" ); 
+    --print( "where?" ); 
 	if( g_iUs == g_iThem ) then
 	    print( "ERROR: OpenPlayerDealScreen called with local player" );
     end
@@ -367,11 +306,15 @@ function OnOpenPlayerDealScreen( iOtherPlayer )
 
     g_bPVPTrade = true;
 
+    -- Reset extended deal duration checkbox and state for new PvP trade
+    Controls.ExtendedDealDurationCheck:SetCheck( false );
+    Game.SetExtendedDealDurationEnabled( false );
+    g_iDealDuration = Game.GetDealDuration();
+
 	ContextPtr:SetHide( false );
     
 	DoClearTable();
 	DisplayDeal();
-	SyncExtendedDealCheckboxFromDeal();
 end
 
 
@@ -420,7 +363,6 @@ function OnBack( iType )
 	    ContextPtr:SetHide( true );
 	    ContextPtr:CallParentShowHideHandler( false );
 	else
-		
         g_Deal:ClearItems();
 		
     	-- Human refused to give into an AI demand - this button doubles as the Demand "Refuse" option
@@ -437,7 +379,11 @@ function OnBack( iType )
     		if (g_iDiploUIState == DiploUIStateTypes.DIPLO_UI_STATE_TRADE_AI_MAKES_DEMAND) then
     			Game.DoFromUIDiploEvent( FromUIDiploEventTypes.FROM_UI_DIPLO_EVENT_DEMAND_HUMAN_REFUSAL, g_iThem, 0, 0 );
     		elseif (g_iDiploUIState == DiploUIStateTypes.DIPLO_UI_STATE_TRADE_AI_MAKES_REQUEST) then
-    			Game.DoFromUIDiploEvent( FromUIDiploEventTypes.FROM_UI_DIPLO_EVENT_REQUEST_HUMAN_REFUSAL, g_iThem, 0, 0 );
+    			local iDealValue = 0;
+				if (g_Deal) then
+					iDealValue = g_pUs:GetDealMyValue(g_Deal);
+				end
+    			Game.DoFromUIDiploEvent( FromUIDiploEventTypes.FROM_UI_DIPLO_EVENT_REQUEST_HUMAN_REFUSAL, g_iThem, iDealValue, 0 );
     		end
     		
     		g_iDiploUIState = DiploUIStateTypes.DIPLO_UI_STATE_TRADE;
@@ -504,10 +450,7 @@ function OnShowHide( isHide, bIsInit )
 	
     if( not bIsInit ) then
     	-- Showing screen
-        if( not isHide ) then
-			if not g_bPVPTrade then
-				ResetExtendedDealDurationUI();
-			end
+        if( not isHide ) then		
     		oldCursor = UIManager:SetUICursor(0); -- make sure we start with the default cursor
     	    
     		if( g_iUs   ~= -1 ) then g_Deal:SetFromPlayer( g_iUs   ); end
@@ -518,10 +461,12 @@ function OnShowHide( isHide, bIsInit )
             Controls.ThemPocketCitiesStack:SetHide( true );
             Controls.UsPocketOtherPlayerStack:SetHide( true );
             Controls.ThemPocketOtherPlayerStack:SetHide( true );
-            Controls.UsPocketStrategicStack:SetHide( true );
-            Controls.ThemPocketStrategicStack:SetHide( true );
-            Controls.UsPocketLuxuryStack:SetHide( true );
-            Controls.ThemPocketLuxuryStack:SetHide( true );
+            Controls.UsPocketStrategicStack:SetHide( false );
+            Controls.ThemPocketStrategicStack:SetHide( false );
+            Controls.UsPocketLuxuryStack:SetHide( false );
+            Controls.ThemPocketLuxuryStack:SetHide( false );
+            Controls.UsPocketVoteStack:SetHide( true );
+            Controls.ThemPocketVoteStack:SetHide( true );
             
             Controls.UsPocketPanel:SetScrollValue( 0 );
             Controls.UsTablePanel:SetScrollValue( 0 );
@@ -567,6 +512,7 @@ function OnShowHide( isHide, bIsInit )
         else
     		UIManager:SetUICursor(oldCursor); -- make sure we retrun the cursor to the previous state
     		LuaEvents.TryDismissTutorial("DIPLO_TRADE_SCREEN");
+
         end
     end
     
@@ -581,13 +527,14 @@ function InputHandler( uiMsg, wParam, lParam )
     if( uiMsg == KeyEvents.KeyDown )
     then
         if( wParam == Keys.VK_ESCAPE ) then
-
+        
 			-- Don't allow any keys to exit screen when AI is asking for something - want to make sure the human has to click something
     		if (g_iDiploUIState ~= DiploUIStateTypes.DIPLO_UI_STATE_TRADE_AI_MAKES_DEMAND and
     			g_iDiploUIState ~= DiploUIStateTypes.DIPLO_UI_STATE_TRADE_AI_MAKES_REQUEST) then
-	    		OnBack();
+    				    		
+				OnBack();		
 			end
-			
+				
 			return true;
         end
     end
@@ -621,6 +568,9 @@ function DoUpdateButtons()
 		
         --print( "PVP Updating ProposeButton" );
 	    
+        -- Show extended deal duration checkbox for PvP trades
+        Controls.ExtendedDealDurationCheck:SetHide( false );
+        
         if( g_bNewDeal ) then
             Controls.ProposeButton:SetText( Locale.ConvertTextKey( "TXT_KEY_DIPLO_PROPOSE" ));
             Controls.ProposeButton:SetVoid1( PROPOSE_TYPE );
@@ -630,7 +580,7 @@ function DoUpdateButtons()
             Controls.Pockets:SetHide( false );
             Controls.ModificationBlock:SetHide( true );
             
-        elseif( UI.HasMadeProposal( g_iUs ) == g_iThem ) then
+        elseif( UI.ProposedDealExists( g_iUs, g_iThem ) ) then
             Controls.ProposeButton:SetText( Locale.ConvertTextKey( "TXT_KEY_DIPLO_WITHDRAW" ));
             Controls.ProposeButton:SetVoid1( WITHDRAW_TYPE );
             Controls.CancelButton:SetHide( true );
@@ -655,6 +605,9 @@ function DoUpdateButtons()
 
 	-- Dealing with an AI
 	elseif (g_bPVPTrade == false and g_bTradeReview == false) then
+		
+		-- Hide extended deal duration checkbox for AI trades
+		Controls.ExtendedDealDurationCheck:SetHide( true );
 		
 		-- Human is making a demand
         if( g_iDiploUIState == DiploUIStateTypes.DIPLO_UI_STATE_HUMAN_DEMAND ) then
@@ -708,10 +661,12 @@ function DoUpdateButtons()
 				local finalTurn;
 				local data1;
 				local data2;
+				local data3;
+				local flag1;
 				local fromPlayer;
 			    
 				g_Deal:ResetIterator();
-				itemType, duration, finalTurn, data1, data2, fromPlayer = g_Deal:GetNextItem();
+				itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayer = g_Deal:GetNextItem();
 			    
 				if( itemType ~= nil ) then
 				repeat
@@ -724,7 +679,7 @@ function DoUpdateButtons()
 						iNumItemsFromThem = iNumItemsFromThem + 1;
 					end
 					
-			        itemType, duration, finalTurn, data1, data2, fromPlayer = g_Deal:GetNextItem();
+			        itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayer = g_Deal:GetNextItem();
 			        
 				until( itemType == nil )
 				end
@@ -818,6 +773,15 @@ Controls.UsPocketOtherPlayer:SetVoid1( 1 );
 Controls.UsPocketStrategic:SetVoid1( 1 );
 Controls.UsPocketLuxury:SetVoid1( 1 );
 
+if (not Game.IsOption("GAMEOPTION_NO_LEAGUES")) then
+	g_SubStacks[ tostring( Controls.UsPocketVote		) ] = Controls.UsPocketVoteStack;
+	g_SubStacks[ tostring( Controls.ThemPocketVote		) ] = Controls.ThemPocketVoteStack;
+	g_SubLabels[ tostring( Controls.UsPocketVote		) ] = Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" );
+	g_SubLabels[ tostring( Controls.ThemPocketVote		) ] = Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" );
+
+	Controls.UsPocketVote:SetVoid1( 1 );
+end
+
 function SubStackHandler( bIsUs, none, control )
     local stack = g_SubStacks[ tostring( control ) ];
     local label = g_SubLabels[ tostring( control ) ];
@@ -847,6 +811,15 @@ Controls.UsPocketStrategic:RegisterCallback( Mouse.eLClick, SubStackHandler );
 Controls.ThemPocketStrategic:RegisterCallback( Mouse.eLClick, SubStackHandler );
 Controls.UsPocketLuxury:RegisterCallback( Mouse.eLClick, SubStackHandler );
 Controls.ThemPocketLuxury:RegisterCallback( Mouse.eLClick, SubStackHandler );
+
+if (not Game.IsOption("GAMEOPTION_NO_LEAGUES")) then
+	function VoteStackHandler( bIsUs, none, control )
+		RefreshPocketVotes(bIsUs);
+		SubStackHandler( bIsUs, none, control );
+	end
+	Controls.ThemPocketVote:RegisterCallback( Mouse.eLClick, VoteStackHandler );
+	Controls.UsPocketVote:RegisterCallback( Mouse.eLClick, VoteStackHandler );
+end
 
 
 ----------------------------------------------------------------
@@ -973,14 +946,26 @@ function ResetDisplay()
     Controls.ThemPocketGold:SetHide( false );
     Controls.UsPocketGoldPerTurn:SetHide( false );
     Controls.ThemPocketGoldPerTurn:SetHide( false );
+    Controls.UsPocketAllowEmbassy:SetHide( false );
+    Controls.ThemPocketAllowEmbassy:SetHide( false );
     Controls.UsPocketOpenBorders:SetHide( false );
     Controls.ThemPocketOpenBorders:SetHide( false );
     Controls.UsPocketDefensivePact:SetHide( false );
     Controls.ThemPocketDefensivePact:SetHide( false );
     Controls.UsPocketResearchAgreement:SetHide( false );
     Controls.ThemPocketResearchAgreement:SetHide( false );
-    --Controls.UsPocketTradeAgreement:SetHide( false );		Trade agreement disabled for now
-    --Controls.ThemPocketTradeAgreement:SetHide( false );		Trade agreement disabled for now
+    Controls.UsPocketTradeAgreement:SetHide( false );
+    Controls.ThemPocketTradeAgreement:SetHide( false );
+    if (Controls.UsPocketDoF ~= nil) then
+		Controls.UsPocketDoF:SetHide( false );
+		Controls.UsPocketDoF:RegisterCallback( Mouse.eLClick, PocketDoFHandler );
+		Controls.UsPocketDoF:SetVoid1( 1 );		
+	end
+    if (Controls.ThemPocketDoF ~= nil) then
+		Controls.ThemPocketDoF:SetHide( false );
+		Controls.ThemPocketDoF:RegisterCallback( Mouse.eLClick, PocketDoFHandler );
+		Controls.ThemPocketDoF:SetVoid1( 0 );
+	end
 
 	-- Propose button could have had its text changed to "ACCEPT" if the AI made an offer to the human 
 	DoUpdateButtons();
@@ -1084,9 +1069,11 @@ function ResetDisplay()
     if (not bGoldTradeAllowed) then
 	    Controls.UsPocketGold:SetDisabled(true);
 	    Controls.UsPocketGold:GetTextControl():SetColorByName("Gray_Black");
+	    Controls.UsPocketGold:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_DIPLO_NEED_DOF_TT_ONE_LINE"));
 	else
 	    Controls.UsPocketGold:SetDisabled(false);
 	    Controls.UsPocketGold:GetTextControl():SetColorByName("Beige_Black");
+	    Controls.UsPocketGold:SetToolTipString(nil);	    
     end
 
 	-- Them
@@ -1099,9 +1086,11 @@ function ResetDisplay()
     if (not bGoldTradeAllowed) then
 	    Controls.ThemPocketGold:SetDisabled(true);
 	    Controls.ThemPocketGold:GetTextControl():SetColorByName("Gray_Black");
+	    Controls.ThemPocketGold:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_DIPLO_NEED_DOF_TT_ONE_LINE"));
 	else
 	    Controls.ThemPocketGold:SetDisabled(false);
 	    Controls.ThemPocketGold:GetTextControl():SetColorByName("Beige_Black");
+	    Controls.ThemPocketGold:SetToolTipString(nil);	    
     end
     
     ---------------------------------------------------------------------------------- 
@@ -1137,6 +1126,62 @@ function ResetDisplay()
 	    Controls.ThemPocketGoldPerTurn:SetDisabled(false);
 	    Controls.ThemPocketGoldPerTurn:GetTextControl():SetColorByName("Beige_Black");
     end
+
+    ---------------------------------------------------------------------------------- 
+    -- pocket Allow Embassy
+    ---------------------------------------------------------------------------------- 
+    
+    local bAllowEmbassyAllowed = g_Deal:IsPossibleToTradeItem(g_iUs, g_iThem, TradeableItems.TRADE_ITEM_ALLOW_EMBASSY, g_iDealDuration);
+    
+    -- Are we not allowed to give Allow Embassy? (already providing it to them?)
+    strTooltip = Locale.ConvertTextKey("TXT_KEY_DIPLO_ALLOW_EMBASSY_TT", g_iDealDuration);
+    
+    local strOurTooltip = strTooltip;
+    local strTheirTooltip = strTooltip;
+    
+    if (not bAllowEmbassyAllowed) then
+		if (not g_pThemTeam:IsAllowEmbassyTradingAllowed()) then
+			strOurTooltip = strOurTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_ALLOW_EMBASSY_NO_TECH_OTHER_PLAYER" ) .. "[ENDCOLOR]";
+		end
+	end
+    
+    -- Are we not allowed to give Allow Embassy? (already providing it to them?)
+    if (not bAllowEmbassyAllowed) then
+		Controls.UsPocketAllowEmbassy:SetDisabled(true);
+		Controls.UsPocketAllowEmbassy:GetTextControl():SetColorByName("Gray_Black");
+		
+		if (g_pThemTeam:HasEmbassyAtTeam(g_iUsTeam)) then
+			strOurTooltip = strOurTooltip .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_ALLOW_EMBASSY_THEY_HAVE" );
+		end
+    else
+		Controls.UsPocketAllowEmbassy:SetDisabled(false);
+		Controls.UsPocketAllowEmbassy:GetTextControl():SetColorByName("Beige_Black");
+    end
+    
+    Controls.UsPocketAllowEmbassy:SetToolTipString(strOurTooltip);
+    
+    bEmbassyAllowed = g_Deal:IsPossibleToTradeItem(g_iThem, g_iUs, TradeableItems.TRADE_ITEM_ALLOW_EMBASSY, g_iDealDuration);
+
+    if (not bAllowEmbassyAllowed) then
+		if (not g_pUsTeam:IsAllowEmbassyTradingAllowed()) then
+			strTheirTooltip = strTheirTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_ALLOW_EMBASSY_NO_TECH_PLAYER" ) .. "[ENDCOLOR]";
+		end
+	end
+    
+    -- Are they not allowed to have an embassy? (perhaps they already have one established)
+    if (not bEmbassyAllowed) then
+		Controls.ThemPocketAllowEmbassy:SetDisabled(true);
+		Controls.ThemPocketAllowEmbassy:GetTextControl(): SetColorByName("Gray_Black");
+		
+		if (g_pUsTeam:HasEmbassyAtTeam(g_iThemTeam)) then
+			strTheirTooltip = strTheirTooltip .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_ALLOW_EMBASSY_HAVE" );
+		end
+	else
+		Controls.ThemPocketAllowEmbassy:SetDisabled(false);
+		Controls.ThemPocketAllowEmbassy:GetTextControl():SetColorByName("Beige_Black");
+	end
+    
+    Controls.ThemPocketAllowEmbassy:SetToolTipString(strTheirTooltip);
     
     ---------------------------------------------------------------------------------- 
     -- pocket Open Borders
@@ -1144,11 +1189,11 @@ function ResetDisplay()
     
     local bOpenBordersAllowed = g_Deal:IsPossibleToTradeItem(g_iUs, g_iThem, TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iDealDuration);
     
-    -- Are we not allowed to give Open Borders? (don't have tech, or are already providing it to them)
+    -- Are we not allowed to give Open Borders? (don't have tech)
     strTooltip = Locale.ConvertTextKey("TXT_KEY_DIPLO_OPEN_BORDERS_TT", g_iDealDuration );
-    if (not bResearchAgreementAllowed) then
+    if (not bOpenBordersAllowed) then
 		if (not g_pUsTeam:IsOpenBordersTradingAllowed() and not g_pThemTeam:IsOpenBordersTradingAllowed()) then
-			strTooltip = strTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_NEED_WRITING_TT" ) .. "[ENDCOLOR]";
+			strTooltip = strTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_OPEN_BORDERS_NO_TECH" ) .. "[ENDCOLOR]";
 		end
 	end
     
@@ -1159,9 +1204,11 @@ function ResetDisplay()
     if (not bOpenBordersAllowed) then
 		Controls.UsPocketOpenBorders:SetDisabled(true);
 		Controls.UsPocketOpenBorders:GetTextControl():SetColorByName("Gray_Black");
-		
+
 		if (g_pUsTeam:IsAllowsOpenBordersToTeam(g_iThemTeam)) then
 			strOurTooltip = strOurTooltip .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_HAVE" );
+		elseif (not g_pUsTeam:HasEmbassyAtTeam(g_iThemTeam)) then
+			strOurTooltip = strOurTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_YOU_NEED_EMBASSY_TT" ) .. "[ENDCOLOR]";
 		end
 		
 	else
@@ -1177,9 +1224,11 @@ function ResetDisplay()
     if (not bOpenBordersAllowed) then
 		Controls.ThemPocketOpenBorders:SetDisabled(true);
 		Controls.ThemPocketOpenBorders:GetTextControl():SetColorByName("Gray_Black");
-		
+
 		if (g_pUsTeam:IsAllowsOpenBordersToTeam(g_iThemTeam)) then
 			strTheirTooltip = strTheirTooltip .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_THEY_HAVE" );
+		elseif (not g_pThemTeam:HasEmbassyAtTeam(g_iUsTeam)) then
+			strTheirTooltip = strTheirTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_THEY_NEED_EMBASSY_TT" ) .. "[ENDCOLOR]";
 		end
 	else
 		Controls.ThemPocketOpenBorders:SetDisabled(false);
@@ -1199,9 +1248,11 @@ function ResetDisplay()
     if (not bDefensivePactAllowed) then
 		
 		local strDisabledTT = "";
-		
+
 		if (not g_pUsTeam:IsDefensivePactTradingAllowed() and not g_pThemTeam:IsDefensivePactTradingAllowed()) then
 			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_DEF_PACT_NO_TECH" );
+		elseif (not g_pUsTeam:HasEmbassyAtTeam(g_iThemTeam) or not g_pThemTeam:HasEmbassyAtTeam(g_iUsTeam)) then
+			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_BOTH_NEED_EMBASSY_TT" );
 		elseif (g_pUsTeam:IsDefensivePact(g_iThemTeam)) then
 			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_DEF_PACT_EXISTS" );
 		else
@@ -1253,15 +1304,28 @@ function ResetDisplay()
 		local pTheirTeamTechs = pTheirTeam:GetTeamTechs();
 
 		if (Game.IsOption(GameOptionTypes.GAMEOPTION_NO_SCIENCE)) then
-			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_SCIENCE_OFF" );
-		elseif (not g_pUsTeam:IsResearchAgreementTradingAllowed() and not g_pThemTeam:IsResearchAgreementTradingAllowed()) then
-			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_NO_TECH" );
-		elseif (g_pUsTeam:IsHasResearchAgreement(g_iThemTeam)) then
-			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_EXISTS" );
+			strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_SCIENCE_OFF" );
 		elseif (pUsTeamTechs:HasResearchedAllTechs() or pTheirTeamTechs:HasResearchedAllTechs()) then
-			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_ALL_TECHS_RESEARCHED" );
+			strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_ALL_TECHS_RESEARCHED" ) ;
+		elseif (g_pUsTeam:IsHasResearchAgreement(g_iThemTeam)) then
+			strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_EXISTS" ) ;
 		else
-			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_NO_AGREEMENT" );
+			local bEmptyTT = true;
+			if (not g_pUsTeam:IsResearchAgreementTradingAllowed() and not g_pThemTeam:IsResearchAgreementTradingAllowed()) then
+				strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_NO_TECH" ) ;
+				bEmptyTT = false;
+			end
+			if (not g_pUsTeam:HasEmbassyAtTeam(g_iThemTeam) or not g_pThemTeam:HasEmbassyAtTeam(g_iUsTeam)) then
+				strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_BOTH_NEED_EMBASSY_TT" ) ;
+				bEmptyTT = false;
+			end
+			if (not g_pUs:IsDoF(g_iThem) or not g_pThem:IsDoF(g_iUs)) then
+				strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_NEED_DOF_TT" ) ;
+				bEmptyTT = false;
+			end
+			if (Players[g_iUs]:GetGold() < iCost or Players[g_iThem]:GetGold() < iCost or bEmptyTT) then
+				strDisabledTT = strDisabledTT .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_RESCH_AGREEMENT_NO_AGREEMENT" ) ;
+			end
 		end
 		
 		strDisabledTT = "[COLOR_WARNING_TEXT]" .. strDisabledTT .. "[ENDCOLOR]";
@@ -1337,7 +1401,47 @@ function ResetDisplay()
 		Controls.ThemPocketTradeAgreement:GetTextControl():SetColorByName("Beige_Black");
     end
 
+    ---------------------------------------------------------------------------------- 
+    -- Pocket Declaration of Friendship
+    ---------------------------------------------------------------------------------- 
 
+	if ( Controls.UsPocketDoF ~= nil and Controls.ThemPocketDoF ~= nil) then
+		if (g_bPVPTrade) then	-- Only PvP trade, with the AI there is a dedicated interface for this trade.
+		
+			strTooltip = Locale.ConvertTextKey("TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEC_FRIENDSHIP_TT");
+		
+			local bDoFAllowed = g_Deal:IsPossibleToTradeItem(g_iUs, g_iThem, TradeableItems.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP, g_iDealDuration);
+		    
+			Controls.UsPocketDoF:SetHide(false);
+			Controls.ThemPocketDoF:SetHide(false);
+			
+			if (not bDoFAllowed) then
+				Controls.UsPocketDoF:SetDisabled(true);
+				Controls.UsPocketDoF:GetTextControl():SetColorByName("Gray_Black");
+				Controls.ThemPocketDoF:SetDisabled(true);
+				Controls.ThemPocketDoF:GetTextControl():SetColorByName("Gray_Black");
+				
+				if ( g_pUsTeam:IsAtWar( g_iThemTeam ) ) then
+					strTooltip = strTooltip .. "[NEWLINE][NEWLINE] [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_DECLARATION_OF_FRIENDSHIP_AT_WAR" ) .. "[ENDCOLOR]";
+				else
+					strTooltip = strTooltip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_DECLARATION_OF_FRIENDSHIP_ALREADY_EXISTS" );
+				end				
+			else
+				Controls.UsPocketDoF:SetDisabled(false);
+				Controls.UsPocketDoF:GetTextControl():SetColorByName("Beige_Black");
+				Controls.ThemPocketDoF:SetDisabled(false);
+				Controls.ThemPocketDoF:GetTextControl():SetColorByName("Beige_Black");
+			end
+			
+		    Controls.UsPocketDoF:SetToolTipString(strTooltip);
+		    Controls.ThemPocketDoF:SetToolTipString(strTooltip);
+			
+		else
+			Controls.UsPocketDoF:SetHide(true);
+			Controls.ThemPocketDoF:SetHide(true);
+		end
+	end
+	
     ---------------------------------------------------------------------------------- 
     -- Pocket Cities
     ---------------------------------------------------------------------------------- 
@@ -1443,7 +1547,7 @@ function ResetDisplay()
                 instance.Button:SetHide( false );
                 
                 pResource = GameInfo.Resources[resType];
-				iResourceCount = g_pUs:GetNumResourceAvailable( resType, false );
+				iResourceCount = g_Deal:GetNumResource(g_iUs, resType);
 			    strString = pResource.IconString .. " " .. Locale.ConvertTextKey(pResource.Description) .. " (" .. iResourceCount .. ")";
                 instance.Button:SetText( strString );
             else
@@ -1510,7 +1614,7 @@ function ResetDisplay()
                 instance.Button:SetHide( false );
                 
                 pResource = GameInfo.Resources[resType];
-				iResourceCount = g_pThem:GetNumResourceAvailable( resType, false );
+                iResourceCount = g_Deal:GetNumResource(g_iThem, resType);
 			    strString = pResource.IconString .. " " .. Locale.ConvertTextKey(pResource.Description) .. " (" .. iResourceCount .. ")";
                 instance.Button:SetText( strString );
             else
@@ -1549,23 +1653,76 @@ function ResetDisplay()
     end
    
    
+    ---------------------------------------------------------------------------------- 
+    -- Votes
+    ----------------------------------------------------------------------------------
+    if (not Game.IsOption("GAMEOPTION_NO_LEAGUES")) then
+		Controls.UsPocketVote:SetHide(false);
+		Controls.ThemPocketVote:SetHide(false);
+		
+		RefreshPocketVotes(1);
+		local bCanSellVote = g_pUs:CanCommitVote(g_pThem:GetID());
+		local sTooltipDetails = g_pUs:GetCommitVoteDetails(g_pThem:GetID());
+		Controls.UsPocketVote:SetDisabled( not bCanSellVote );
+		if (bCanSellVote) then
+			Controls.UsPocketVote:GetTextControl():SetColorByName("Beige_Black");
+			Controls.UsPocketVote:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_VOTE_TRADE_YES" ) .. sTooltipDetails);
+			if ( Controls.UsPocketVoteStack:IsHidden() ) then
+				Controls.UsPocketVote:SetText( "[ICON_PLUS]" .. Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" ));
+			else
+				Controls.UsPocketVote:SetText( "[ICON_MINUS]" .. Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" ));
+			end
+		else
+			Controls.UsPocketVote:GetTextControl():SetColorByName("Gray_Black");
+			Controls.UsPocketVote:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_VOTE_TRADE_NO" ) .. sTooltipDetails);
+			Controls.UsPocketVote:SetText( Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" ));
+		end
+		
+		RefreshPocketVotes(0);
+		local bCanBuyVote = g_pThem:CanCommitVote(g_pUs:GetID());
+		local sTooltipDetails = g_pThem:GetCommitVoteDetails(g_pUs:GetID());
+		Controls.ThemPocketVote:SetDisabled( not bCanBuyVote );
+		if (bCanBuyVote) then
+			Controls.ThemPocketVote:GetTextControl():SetColorByName("Beige_Black");
+			Controls.ThemPocketVote:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_VOTE_TRADE_YES_THEM" ) .. sTooltipDetails);
+			if ( Controls.ThemPocketVoteStack:IsHidden() ) then
+				Controls.ThemPocketVote:SetText( "[ICON_PLUS]" .. Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" ));
+			else
+				Controls.ThemPocketVote:SetText( "[ICON_MINUS]" .. Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" ));
+			end
+		else
+			Controls.ThemPocketVote:GetTextControl():SetColorByName("Gray_Black");
+			Controls.ThemPocketVote:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_VOTE_TRADE_NO_THEM" ) .. sTooltipDetails);
+			Controls.ThemPocketVote:SetText( Locale.ConvertTextKey( "TXT_KEY_TRADE_ITEM_VOTES" ));
+		end
+   
+    else
+		Controls.UsPocketVote:SetHide(true);
+		Controls.ThemPocketVote:SetHide(true);
+    end 
+	
+   
 	-- Hide things inappropriate for teammates
 	if (g_iUsTeam == g_iThemTeam) then
 		--print("Teams match!");
+		Controls.UsPocketAllowEmbassy:SetHide(true);
 		Controls.UsPocketOpenBorders:SetHide(true);
 		Controls.UsPocketDefensivePact:SetHide(true);
 		Controls.UsPocketResearchAgreement:SetHide(true);
 		Controls.UsPocketOtherPlayer:SetHide(true);
+		Controls.ThemPocketAllowEmbassy:SetHide(true);
 		Controls.ThemPocketOpenBorders:SetHide(true);
 		Controls.ThemPocketDefensivePact:SetHide(true);
 		Controls.ThemPocketResearchAgreement:SetHide(true);
 		Controls.ThemPocketOtherPlayer:SetHide(true);
 	else
 		--print("Teams DO NOT match!");
+		Controls.UsPocketAllowEmbassy:SetHide(false);
 		Controls.UsPocketOpenBorders:SetHide(false);
 		Controls.UsPocketDefensivePact:SetHide(false);
 		Controls.UsPocketResearchAgreement:SetHide(false);
 		Controls.UsPocketOtherPlayer:SetHide(false);
+		Controls.ThemPocketAllowEmbassy:SetHide(false);
 		Controls.ThemPocketOpenBorders:SetHide(false);
 		Controls.ThemPocketDefensivePact:SetHide(false);
 		Controls.ThemPocketResearchAgreement:SetHide(false);
@@ -1582,6 +1739,8 @@ end
 function DoClearTable()
     g_UsTableCitiesIM:ResetInstances();
     g_ThemTableCitiesIM:ResetInstances();
+    g_UsTableVoteIM:ResetInstances();
+    g_ThemTableVoteIM:ResetInstances();
     
 	Controls.UsTablePeaceTreaty:SetHide( true );
 	Controls.ThemTablePeaceTreaty:SetHide( true );
@@ -1589,6 +1748,8 @@ function DoClearTable()
 	Controls.ThemTableGold:SetHide( true );
 	Controls.UsTableGoldPerTurn:SetHide( true );
 	Controls.ThemTableGoldPerTurn:SetHide( true );
+	Controls.UsTableAllowEmbassy:SetHide( true );
+	Controls.ThemTableAllowEmbassy:SetHide( true );
 	Controls.UsTableOpenBorders:SetHide( true );
 	Controls.ThemTableOpenBorders:SetHide( true );
 	Controls.UsTableDefensivePact:SetHide( true );
@@ -1603,6 +1764,8 @@ function DoClearTable()
 	Controls.ThemTableStrategicStack:SetHide( true );
 	Controls.UsTableLuxuryStack:SetHide( true );
 	Controls.ThemTableLuxuryStack:SetHide( true );
+	Controls.UsTableVoteStack:SetHide( true );
+	Controls.ThemTableVoteStack:SetHide( true );
 	
 	Controls.UsTableMakePeaceStack:SetHide( true );
 	Controls.ThemTableMakePeaceStack:SetHide( true );
@@ -1624,6 +1787,16 @@ function DoClearTable()
 		instance.Container:SetHide( true );
 	end
 	
+    if (Controls.UsTableDoF ~= nil) then
+		Controls.UsTableDoF:SetHide(true);
+		Controls.UsTableDoF:RegisterCallback( Mouse.eLClick, TableDoFHandler );
+		Controls.UsTableDoF:SetVoid1( 1 );
+	end
+	if (Controls.ThemTableDoF ~= nil) then
+		Controls.ThemTableDoF:SetHide(true);
+		Controls.ThemTableDoF:RegisterCallback( Mouse.eLClick, TableDoFHandler );
+		Controls.ThemTableDoF:SetVoid1( 0 );
+	end
     
     ResizeStacks();
     
@@ -1642,6 +1815,11 @@ function ResizeStacks()
     Controls.ThemPocketLuxuryStack:CalculateSize();
     Controls.UsTableLuxuryStack:CalculateSize();
     Controls.ThemTableLuxuryStack:CalculateSize();
+    
+    Controls.UsPocketVoteStack:CalculateSize();
+    Controls.ThemPocketVoteStack:CalculateSize();
+    Controls.UsTableVoteStack:CalculateSize();
+    Controls.ThemTableVoteStack:CalculateSize();
     
 	Controls.UsTableCitiesStack:CalculateSize();
 	Controls.ThemTableCitiesStack:CalculateSize();
@@ -1676,6 +1854,8 @@ end
 function DisplayDeal()
     g_UsTableCitiesIM:ResetInstances();
     g_ThemTableCitiesIM:ResetInstances();
+    g_UsTableVoteIM:ResetInstances();
+    g_ThemTableVoteIM:ResetInstances();
 	
 	if g_iUs == -1 or g_iThem == -1 then
 		return;
@@ -1688,6 +1868,8 @@ function DisplayDeal()
 	local finalTurn;
 	local data1;
 	local data2;
+	local data3;
+	local flag1;
 	local fromPlayer;
     
     local strString;
@@ -1699,15 +1881,16 @@ function DisplayDeal()
 	local iNumItemsFromThem = 0;
     
     g_Deal:ResetIterator();
-    itemType, duration, finalTurn, data1, data2, fromPlayer = g_Deal:GetNextItem();
+    itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayer = g_Deal:GetNextItem();
     
     local iItemToBeChanged = -1;	-- This is -1 because we're not changing anything right now
-    
+   
+	--print("Going through check"); 
     if( itemType ~= nil ) then
     repeat
         local bFromUs = false;
         
-       -- print("Adding trade item to active deal: " .. itemType);
+		--print("Adding trade item to active deal: " .. itemType);
         
         if( fromPlayer == Game.GetActivePlayer() ) then
             bFromUs = true;
@@ -1717,10 +1900,12 @@ function DisplayDeal()
         end
         
         if( TradeableItems.TRADE_ITEM_PEACE_TREATY == itemType ) then
-        
+			local str = Locale.ConvertTextKey("TXT_KEY_DIPLO_PEACE_TREATY", g_iPeaceDuration);
             if( bFromUs ) then
+				Controls.UsTablePeaceTreaty:SetText(str);
                 Controls.UsTablePeaceTreaty:SetHide( false );
             else
+				Controls.ThemTablePeaceTreaty:SetText(str);
                 Controls.ThemTablePeaceTreaty:SetHide( false );
             end
         
@@ -1818,6 +2003,15 @@ function DisplayDeal()
         elseif( TradeableItems.TRADE_ITEM_THIRD_PARTY_WAR == itemType ) then
             DisplayOtherPlayerItem( bFromUs, itemType, duration, data1 );
         
+        elseif( TradeableItems.TRADE_ITEM_ALLOW_EMBASSY == itemType ) then
+			if( bFromUs ) then
+				Controls.UsPocketAllowEmbassy:SetHide( true );
+				Controls.UsTableAllowEmbassy:SetHide( false );
+			else
+				Controls.ThemPocketAllowEmbassy:SetHide( true );
+				Controls.ThemTableAllowEmbassy:SetHide( false );
+			end
+        
         elseif( TradeableItems.TRADE_ITEM_OPEN_BORDERS == itemType ) then
         
             if( bFromUs ) then
@@ -1886,8 +2080,57 @@ function DisplayDeal()
             
             g_UsPocketResources[ data1 ].Button:SetHide( true );
             g_ThemPocketResources[ data1 ].Button:SetHide( true );
+        elseif( TradeableItems.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP == itemType ) then
+			-- Declaration of Friendship must be mutual
+			if (Controls.UsPocketDoF ~= nil) then 
+				Controls.UsPocketDoF:SetHide( true );
+			end
+			if (Controls.UsTableDoF ~= nil) then
+				Controls.UsTableDoF:SetHide( false );
+			end
+			if (Controls.ThemPocketDoF ~= nil) then
+				Controls.ThemPocketDoF:SetHide( true );
+			end
+			if (Controls.ThemTableDoF ~= nil) then
+				Controls.ThemTableDoF:SetHide( false );
+			end
+        elseif( TradeableItems.TRADE_ITEM_VOTE_COMMITMENT == itemType ) then
+			print("==debug== VOTE_COMMITMENT found in DisplayDeal");
+			local iVoteIndex = GetLeagueVoteIndexFromData(data1, data2, flag1);
+			
+			if (Game.GetNumActiveLeagues() > 0) then
+				local pLeague = Game.GetActiveLeague();
+				if (pLeague ~= nil) then			
+					if (iVoteIndex ~= nil and g_LeagueVoteList[iVoteIndex] ~= nil) then
+						local tVote = g_LeagueVoteList[iVoteIndex];
+						local sProposalText = GetVoteText(pLeague, iVoteIndex, flag1, data3);
+						local sChoiceText = pLeague:GetTextForChoice(tVote.VoteDecision, tVote.VoteChoice);
+						local sTooltip = GetVoteTooltip(pLeague, iVoteIndex, flag1, data3);
+						
+						if ( bFromUs ) then
+							local cInstance = g_UsTableVoteIM:GetInstance();
+							cInstance.ProposalLabel:SetText(sProposalText);
+							cInstance.VoteLabel:SetText(sChoiceText);
+							cInstance.Button:SetToolTipString(sTooltip);
+							cInstance.Button:SetVoids( g_iUs, iVoteIndex );
+							cInstance.Button:RegisterCallback( Mouse.eLClick, OnChooseTableVote );
+							Controls.UsTableVoteStack:SetHide( false );
+						else
+							local cInstance = g_ThemTableVoteIM:GetInstance();
+							cInstance.ProposalLabel:SetText(sProposalText);
+							cInstance.VoteLabel:SetText(sChoiceText);
+							cInstance.Button:SetToolTipString(sTooltip);
+							cInstance.Button:SetVoids( g_iThem, iVoteIndex );
+							cInstance.Button:RegisterCallback( Mouse.eLClick, OnChooseTableVote );
+							Controls.ThemTableVoteStack:SetHide( false );
+						end
+					end
+				else
+					print("SCRIPTING ERROR: Could not find League when displaying a trade deal with a Vote Commitment");
+				end
+			end
         end
-        itemType, duration, finalTurn, data1, data2, fromPlayer = g_Deal:GetNextItem();
+        itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayer = g_Deal:GetNextItem();
     until( itemType == nil )
     end
 	
@@ -1899,19 +2142,36 @@ end
 
 -----------------------------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------
-function DisplayOtherPlayerItem( bFromUs, itemType, duration, OtherPlayer )
+function DisplayOtherPlayerItem( bFromUs, itemType, duration, iOtherTeam )
+
+	--print("iOtherTeam: " .. iOtherTeam);
+
+	local iOtherPlayer = -1;
+	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local player = Players[i];
+		local iTeam = player:GetTeam();
+		--print("iTeam: " .. iTeam);
+		if (player:GetTeam() == iOtherTeam and player:IsAlive()) then
+			--print("iOtherPlayer: " .. i);
+			iOtherPlayer = i;
+			break;
+		end
+	end
+	
+	--print("iOtherPlayer: " .. iOtherPlayer);
+	
     if( TradeableItems.TRADE_ITEM_THIRD_PARTY_PEACE == itemType ) then
         --print( "Displaying Peace" );
-    
+		
         if( bFromUs ) then
             --print( "    from us" );
-            g_OtherPlayersButtons[ OtherPlayer ].UsTablePeace.Button:SetHide( false );
+            g_OtherPlayersButtons[ iOtherPlayer ].UsTablePeace.Button:SetHide( false );
         	Controls.UsTableMakePeaceStack:SetHide( false );
         	Controls.UsTableMakePeaceStack:CalculateSize();
         	Controls.UsTableMakePeaceStack:ReprocessAnchoring();
         else
             --print( "    from them" );
-            g_OtherPlayersButtons[ OtherPlayer ].ThemTablePeace.Button:SetHide( false );
+            g_OtherPlayersButtons[ iOtherPlayer ].ThemTablePeace.Button:SetHide( false );
         	Controls.ThemTableMakePeaceStack:SetHide( false );
         	Controls.ThemTableMakePeaceStack:CalculateSize();
         	Controls.ThemTableMakePeaceStack:ReprocessAnchoring();
@@ -1922,13 +2182,13 @@ function DisplayOtherPlayerItem( bFromUs, itemType, duration, OtherPlayer )
     
         if( bFromUs ) then
             --print( "    from us" );
-            g_OtherPlayersButtons[ OtherPlayer ].UsTableWar.Button:SetHide( false );
+            g_OtherPlayersButtons[ iOtherPlayer ].UsTableWar.Button:SetHide( false );
         	Controls.UsTableDeclareWarStack:SetHide( false );
         	Controls.UsTableDeclareWarStack:CalculateSize();
         	Controls.UsTableDeclareWarStack:ReprocessAnchoring();
         else
             --print( "    from them" );
-            g_OtherPlayersButtons[ OtherPlayer ].ThemTableWar.Button:SetHide( false );
+            g_OtherPlayersButtons[ iOtherPlayer ].ThemTableWar.Button:SetHide( false );
         	Controls.ThemTableDeclareWarStack:SetHide( false );
         	Controls.ThemTableDeclareWarStack:CalculateSize();
         	Controls.ThemTableDeclareWarStack:ReprocessAnchoring();
@@ -2137,13 +2397,73 @@ Controls.UsGoldPerTurnAmount:SetVoid1( 1 );
 Controls.ThemGoldPerTurnAmount:RegisterCallback( ChangeGoldPerTurnAmount );
 Controls.ThemGoldPerTurnAmount:SetVoid1( 0 );
 
+-----------------------------------------------------------------------------------------------------------------------
+-- Allow Embassy Handlers
+-----------------------------------------------------------------------------------------------------------------------
+function PocketAllowEmbassyHandler( isUs )
+	print("PocketAllowEmbassyHandler");
+	if( isUs == 1 ) then
+		g_Deal:AddAllowEmbassy(g_iUs);
+	else
+		g_Deal:AddAllowEmbassy(g_iThem);
+	end
+	DisplayDeal();
+	DoUIDealChangedByHuman();
+end
+Controls.UsPocketAllowEmbassy:RegisterCallback( Mouse.eLClick, PocketAllowEmbassyHandler );
+Controls.ThemPocketAllowEmbassy:RegisterCallback( Mouse.eLClick, PocketAllowEmbassyHandler );
+Controls.UsPocketAllowEmbassy:SetVoid1( 1 );
+Controls.ThemPocketAllowEmbassy:SetVoid1( 0 );
 
+function TableAllowEmbassyHandler( isUs )
+	print("TableAllowEmbassyHandler");
+	if( isUs == 1 ) then
+		print( "remove: us " .. g_iUs );
+		g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_ALLOW_EMBASSY, g_iUs );
+	else
+		print( "remove: them " .. g_iThem );
+		g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_ALLOW_EMBASSY, g_iThem );
+	end
+	
+	DoClearTable();
+	DisplayDeal();
+	DoUIDealChangedByHuman();
+end
+Controls.UsTableAllowEmbassy:RegisterCallback( Mouse.eLClick, TableAllowEmbassyHandler );
+Controls.ThemTableAllowEmbassy:RegisterCallback( Mouse.eLClick, TableAllowEmbassyHandler );
+Controls.UsTableAllowEmbassy:SetVoid1( 1 );
+Controls.ThemTableAllowEmbassy:SetVoid1( 0 );
 
+-----------------------------------------------------------------------------------------------------------------------
+-- Declaration of Friendship Handlers
+-----------------------------------------------------------------------------------------------------------------------
+function PocketDoFHandler( isUs )
+	print("PocketDoFHandler");
+	-- The Declaration of Friendship must be on both sides of the deal
+	g_Deal:AddDeclarationOfFriendship(g_iUs);
+	g_Deal:AddDeclarationOfFriendship(g_iThem);
+	
+	DisplayDeal();
+	DoUIDealChangedByHuman();
+end
+
+----------------------------------------------------
+function TableDoFHandler( isUs )
+	print("TableDoFHandler");
+	-- If removing the Declaration of Friendship, it must be removed from both sides
+	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP, g_iUs );
+	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP, g_iThem );
+	
+	DoClearTable();
+	DisplayDeal();
+	DoUIDealChangedByHuman();
+end
 
 -----------------------------------------------------------------------------------------------------------------------
 -- Open Borders Handlers
 -----------------------------------------------------------------------------------------------------------------------
 function PocketOpenBordersHandler( isUs )
+
     if( isUs == 1 ) then
         g_Deal:AddOpenBorders( g_iUs, g_iDealDuration );
     else
@@ -2301,13 +2621,13 @@ function PocketResourceHandler( isUs, resourceId )
 	end
 	
     if( isUs == 1 ) then
-		if (iAmount > Players[g_iUs]:GetNumResourceAvailable(resourceId, false)) then
-			iAmount = Players[g_iUs]:GetNumResourceAvailable(resourceId, false);
+		if (iAmount > g_Deal:GetNumResource(g_iUs, resourceId)) then
+			iAmount = g_Deal:GetNumResource(g_iUs, resourceId);
 		end
         g_Deal:AddResourceTrade( g_iUs, resourceId, iAmount, g_iDealDuration );
     else
-		if (iAmount > Players[g_iThem]:GetNumResourceAvailable(resourceId, false)) then
-			iAmount = Players[g_iThem]:GetNumResourceAvailable(resourceId, false);
+		if (iAmount > g_Deal:GetNumResource(g_iThem, resourceId)) then
+			iAmount = g_Deal:GetNumResource(g_iThem, resourceId);
 		end
         g_Deal:AddResourceTrade( g_iThem, resourceId, iAmount, g_iDealDuration );
     end
@@ -2392,11 +2712,13 @@ function ChangeResourceAmount( string, control )
 	local iResourceID = control:GetVoid2();
 	
 	local pPlayer;
+	local iPlayer;
 	if (bIsUs) then
-		pPlayer = Players[ g_iUs ];
+		iPlayer = g_iUs;
 	else
-		pPlayer = Players[ g_iThem ];
+		iPlayer = g_iThem;
 	end
+	pPlayer = Players[iPlayer];
 
 	local iNumResource = 0;
 	if( string ~= nil and string ~= "" ) then
@@ -2406,9 +2728,8 @@ function ChangeResourceAmount( string, control )
     end
     
     -- Can't offer more than someone has
-    if (iNumResource > pPlayer:GetNumResourceAvailable(iResourceID, false)) then
-		iNumResource = pPlayer:GetNumResourceAvailable(iResourceID, false);
-		
+    if (iNumResource > g_Deal:GetNumResource(iPlayer, iResourceID)) then
+		iNumResource = g_Deal:GetNumResource(iPlayer, iResourceID);
 		control:SetText(iNumResource);
 	end
     
@@ -2440,6 +2761,186 @@ do
     AddTableLuxury(    row, 1, Controls.UsTableLuxuryStack    );
     AddTableLuxury(    row, 0, Controls.ThemTableLuxuryStack  );
 end 
+
+
+-----------------------------------------------------------------------------------------------------------------------
+-- Handle votes
+-----------------------------------------------------------------------------------------------------------------------
+
+-- Update a global table, refer to proposal and vote pair as a single integer index because of SetVoids limit
+function UpdateLeagueVotes()
+	g_LeagueVoteList = {};
+	
+	local pLeague = nil;
+	if (Game.GetNumActiveLeagues() > 0) then
+		pLeague = Game.GetActiveLeague();
+	end
+	
+	if (pLeague ~= nil) then
+		local tEnactProposals = pLeague:GetEnactProposals();
+		for i,t in ipairs(tEnactProposals) do
+			local iVoterDecision = GameInfo.ResolutionDecisions[GameInfo.Resolutions[t.Type].VoterDecision].ID;
+			local tVoterChoices = pLeague:GetChoicesForDecision(iVoterDecision);
+			for i,iChoice in ipairs(tVoterChoices) do
+				local tLeagueVote = { Type = t.Type, VoteDecision = iVoterDecision, ID = t.ID, ProposerChoice = t.ProposerDecision, VoteChoice = iChoice, Repeal = false };
+				table.insert(g_LeagueVoteList, tLeagueVote);
+			end
+		end
+		
+		local tRepealProposals = pLeague:GetRepealProposals();
+		for i,t in ipairs(tRepealProposals) do
+			local iVoterDecision = GameInfo.ResolutionDecisions["RESOLUTION_DECISION_REPEAL"].ID; --antonjs: temp
+			local tVoterChoices = pLeague:GetChoicesForDecision(iVoterDecision);
+			for i,iChoice in ipairs(tVoterChoices) do
+				local tLeagueVote = { Type = t.Type, VoteDecision = iVoterDecision, ID = t.ID, ProposerChoice = t.ProposerDecision, VoteChoice = iChoice, Repeal = true };
+				table.insert(g_LeagueVoteList, tLeagueVote);
+			end
+		end
+	end
+end
+
+function GetLeagueVoteIndexFromData(iID, iVoteChoice, bRepeal)
+	local iFound = nil;
+	for iIndex,tVote in ipairs(g_LeagueVoteList) do
+		if (tVote.ID == iID and tVote.VoteChoice == iVoteChoice and tVote.Repeal == bRepeal) then
+			iFound = iIndex;
+			break;
+		end
+	end
+	return iFound;
+end
+
+function OnChoosePocketVote(iFromPlayer, iVoteIndex)
+	local pLeague = nil;
+	if (Game.GetNumActiveLeagues() > 0) then
+		pLeague = Game.GetActiveLeague();
+	end
+	
+	if (pLeague ~= nil and g_LeagueVoteList[iVoteIndex] ~= nil) then
+		local iResolutionID = g_LeagueVoteList[iVoteIndex].ID;
+		local iVoteChoice = g_LeagueVoteList[iVoteIndex].VoteChoice;
+		local iNumVotes = pLeague:GetCoreVotesForMember(iFromPlayer);
+		local bRepeal = g_LeagueVoteList[iVoteIndex].Repeal;
+		print("==debug== Vote added to deal, ID=" .. iResolutionID .. ", VoteChoice=" .. iVoteChoice .. ", NumVotes=" .. iNumVotes);
+		g_Deal:AddVoteCommitment(iFromPlayer, iResolutionID, iVoteChoice, iNumVotes, bRepeal);
+	    
+		DisplayDeal();
+		DoUIDealChangedByHuman();
+	else
+		print("SCRIPTING ERROR: Could not find valid vote when pocket vote was selected");
+	end
+end
+
+function RefreshPocketVotes(iIsUs)
+	UpdateLeagueVotes();
+	if (iIsUs == 1) then
+		g_UsPocketVoteIM:ResetInstances();
+	else
+		g_ThemPocketVoteIM:ResetInstances();
+	end
+	
+	local pLeague = nil;
+	if (Game.GetNumActiveLeagues() > 0) then
+		pLeague = Game.GetActiveLeague();
+	end
+	
+	if (pLeague ~= nil) then
+		for i,tVote in ipairs(g_LeagueVoteList) do
+			-- Us to them?
+			if (iIsUs == 1) then
+				local iNumVotes = pLeague:GetCoreVotesForMember(g_iUs);
+				local sProposalText = GetVoteText(pLeague, i, tVote.Repeal, iNumVotes);
+				local sChoiceText = pLeague:GetTextForChoice(tVote.VoteDecision, tVote.VoteChoice);
+				local sTooltip = GetVoteTooltip(pLeague, i, tVote.Repeal, iNumVotes);
+				if (g_Deal:IsPossibleToTradeItem(g_iUs, g_iThem, TradeableItems.TRADE_ITEM_VOTE_COMMITMENT, tVote.ID, tVote.VoteChoice, iNumVotes, tVote.Repeal)) then
+					local cInstance = g_UsPocketVoteIM:GetInstance();
+					cInstance.ProposalLabel:SetText(sProposalText);
+					cInstance.VoteLabel:SetText(sChoiceText);
+					cInstance.Button:SetToolTipString(sTooltip);
+					cInstance.Button:SetVoids(g_iUs, i);
+					cInstance.Button:RegisterCallback( Mouse.eLClick, OnChoosePocketVote );
+				end
+			-- Them to us?
+			else
+				local iNumVotes = pLeague:GetCoreVotesForMember(g_iThem);
+				local sProposalText = GetVoteText(pLeague, i, tVote.Repeal, iNumVotes);
+				local sChoiceText = pLeague:GetTextForChoice(tVote.VoteDecision, tVote.VoteChoice);
+				local sTooltip = GetVoteTooltip(pLeague, i, tVote.Repeal, iNumVotes);
+				if (g_Deal:IsPossibleToTradeItem(g_iThem, g_iUs, TradeableItems.TRADE_ITEM_VOTE_COMMITMENT, tVote.ID, tVote.VoteChoice, iNumVotes, tVote.Repeal)) then
+					local cInstance = g_ThemPocketVoteIM:GetInstance();
+					cInstance.ProposalLabel:SetText(sProposalText);
+					cInstance.VoteLabel:SetText(sChoiceText);
+					cInstance.Button:SetToolTipString(sTooltip);
+					cInstance.Button:SetVoids(g_iThem, i);
+					cInstance.Button:RegisterCallback( Mouse.eLClick, OnChoosePocketVote );
+				end
+			end
+		end
+	end
+end
+
+function OnChooseTableVote(iFromPlayer, iVoteIndex)
+	local pLeague = nil;
+	if (Game.GetNumActiveLeagues() > 0) then
+		pLeague = Game.GetActiveLeague();
+	end
+	
+	if (pLeague ~= nil and g_LeagueVoteList[iVoteIndex] ~= nil) then
+		local iResolutionID = g_LeagueVoteList[iVoteIndex].ID;
+		local iVoteChoice = g_LeagueVoteList[iVoteIndex].VoteChoice;
+		local iNumVotes = pLeague:GetCoreVotesForMember(iFromPlayer);
+		local bRepeal = g_LeagueVoteList[iVoteIndex].Repeal;
+		print("==debug== Vote removed from deal, ID=" .. iResolutionID .. ", VoteChoice=" .. iVoteChoice .. ", NumVotes=" .. iNumVotes);
+		g_Deal:RemoveVoteCommitment(iFromPlayer, iResolutionID, iVoteChoice, iNumVotes, bRepeal);
+	    
+	    DoClearTable();
+		DisplayDeal();
+		DoUIDealChangedByHuman();
+	else
+		print("SCRIPTING ERROR: Could not find valid vote when pocket vote was selected");
+	end
+end
+
+function GetVoteText(pLeague, iVoteIndex, bRepeal, iNumVotes)
+	local s = "";
+	if (pLeague ~= nil and iVoteIndex ~= nil) then
+		if (g_LeagueVoteList[iVoteIndex] ~= nil) then
+			local tVote = g_LeagueVoteList[iVoteIndex];
+			s = pLeague:GetResolutionName(tVote.Type, tVote.ID, tVote.ProposerChoice, false);
+			if (tVote.Repeal) then
+				s = "[COLOR_WARNING_TEXT]" .. s .. "[ENDCOLOR]";
+			else
+				s = "[COLOR_POSITIVE_TEXT]" .. s .. "[ENDCOLOR]";
+			end
+		end
+	end
+	
+	return s;
+end
+
+function GetVoteTooltip(pLeague, iVoteIndex, bRepeal, iNumVotes)
+	local s = "";
+	if (pLeague ~= nil and iVoteIndex ~= nil) then
+		if (g_LeagueVoteList[iVoteIndex] ~= nil) then
+			local tVote = g_LeagueVoteList[iVoteIndex];
+			local sVoteChoice = pLeague:GetTextForChoice(tVote.VoteDecision, tVote.VoteChoice);
+			local sProposalInfo = "";
+			if (GameInfo.Resolutions[tVote.Type] ~= nil and GameInfo.Resolutions[tVote.Type].Help ~= nil) then
+				sProposalInfo = sProposalInfo .. Locale.Lookup(GameInfo.Resolutions[tVote.Type].Help);
+			end
+			
+			if (bRepeal) then
+				s = Locale.Lookup("TXT_KEY_DIPLO_VOTE_TRADE_REPEAL_TT", iNumVotes, sVoteChoice, sProposalInfo);
+			else
+				s = Locale.Lookup("TXT_KEY_DIPLO_VOTE_TRADE_ENACT_TT", iNumVotes, sVoteChoice, sProposalInfo);
+			end
+		end
+	end
+	
+	return s;
+end
+
+
 -----------------------------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------
 
@@ -2628,22 +3129,31 @@ function ShowOtherPlayerChooser( isUs, type )
 		pLoopPlayer = Players[ iLoopPlayer ];
 		iLoopTeam = pLoopPlayer:GetTeam();
 
+		local otherPlayerButton = g_OtherPlayersButtons[iLoopPlayer];
+		
 	    -- they're alive, not us, not them, we both know, and we can trade....
-		if( pLoopPlayer:IsAlive() ) then
+		if(pLoopPlayer:IsAlive() and otherPlayerButton ~= nil) then
+			
+			local otherPlayerButtonSubTableNameButton = otherPlayerButton[SubTableName].Button;
 			
 			local strToolTip = "";
 			local iFromTeam = Players[iFromPlayer]:GetTeam();
 			
-    		if( g_iUsTeam ~= iLoopTeam and g_iThemTeam ~= iLoopTeam and
-    		    g_pUsTeam:IsHasMet( iLoopTeam ) and g_pThemTeam:IsHasMet( iLoopTeam ) and
-                g_Deal:IsPossibleToTradeItem( iFromPlayer, iToPlayer, tradeType, iLoopTeam ) ) then
+     		if( g_iUsTeam == iLoopTeam or g_iThemTeam == iLoopTeam or
+    		    not g_pUsTeam:IsHasMet( iLoopTeam ) or not g_pThemTeam:IsHasMet( iLoopTeam ) ) then
+    		    
+    		    otherPlayerButtonSubTableNameButton:SetHide( true );
+
+   		    elseif( g_Deal:IsPossibleToTradeItem( iFromPlayer, iToPlayer, tradeType, iLoopTeam ) ) then
                 
-    		    g_OtherPlayersButtons[ iLoopPlayer ][ SubTableName ].Button:SetDisabled( false );
-    		    g_OtherPlayersButtons[ iLoopPlayer ][ SubTableName ].Button:SetAlpha( 1 );
+     		    otherPlayerButtonSubTableNameButton:SetHide( false );
+   				otherPlayerButtonSubTableNameButton:SetDisabled( false );
+    		    otherPlayerButtonSubTableNameButton:SetAlpha( 1 );
             else
-            
-    		    g_OtherPlayersButtons[ iLoopPlayer ][ SubTableName ].Button:SetDisabled( true );
-    		    g_OtherPlayersButtons[ iLoopPlayer ][ SubTableName ].Button:SetAlpha( 0.5 );
+                        
+     		    otherPlayerButtonSubTableNameButton:SetHide( false );
+    		    otherPlayerButtonSubTableNameButton:SetDisabled( true );
+    		    otherPlayerButtonSubTableNameButton:SetAlpha( 0.5 );
     		    
     		    -- Why won't they make peace?
     		    if (type == PEACE) then
@@ -2700,7 +3210,7 @@ function ShowOtherPlayerChooser( isUs, type )
     		end
 			
 			-- Tooltip
-			g_OtherPlayersButtons[ iLoopPlayer ][ SubTableName ].Button:SetToolTipString(strToolTip);
+			otherPlayerButtonSubTableNameButton:SetToolTipString(strToolTip);
 			
 		end
 	end
@@ -2773,10 +3283,13 @@ function LeaderSelected( iOtherPlayer, isUs )
         mode = g_ThemOtherPlayerMode;
     end
     
+    local pOtherPlayer = Players[ iOtherPlayer ];
+	local iOtherTeam = pOtherPlayer:GetTeam();
+
 	if( mode == WAR ) then
-    	g_Deal:AddThirdPartyWar( iWho, iOtherPlayer );
+    	g_Deal:AddThirdPartyWar( iWho, iOtherTeam );
 	else
-    	g_Deal:AddThirdPartyPeace( iWho, iOtherPlayer, GameDefines.PEACE_TREATY_LENGTH );
+    	g_Deal:AddThirdPartyPeace( iWho, iOtherTeam, GameDefines.PEACE_TREATY_LENGTH );
     end
     
     DisplayDeal();
@@ -2788,17 +3301,44 @@ end
 -----------------------------------------------------------------------------------------------------------------------
 function OnOtherPlayerTablePeace( iOtherPlayer, isUs )
     local firstParty;
-    if( isUs == 1 ) then
+    if (isUs == 1) then
         firstParty = g_iUs;
     else
         firstParty = g_iThem;
     end
     
-    g_Deal:RemoveThirdPartyPeace( firstParty, iOtherPlayer );
-   
-    DoClearTable();
-    DisplayDeal();
-    DoUIDealChangedByHuman();
+    local bRemoveDeal = true;
+    local iOtherTeam = Players[iOtherPlayer]:GetTeam();
+    
+    --print("iOtherPlayer: " .. iOtherPlayer);
+    
+    -- if this is a peace negotiation
+	if (g_pUsTeam:IsAtWar(g_iThemTeam )) then
+		--print("Peace negotiation");
+		-- if the player is a minor
+		if (Players[iOtherPlayer]:IsMinorCiv()) then
+			--print("Other civ is a minor civ");
+			local iAlly = Players[iOtherPlayer]:GetAlly();
+			--print("iAlly: " .. iAlly);
+			--print("g_iUs: " .. g_iUs);
+			--print("g_iThem: " .. g_iThem);
+			-- if the minor is allied with either us or them
+			if (iAlly == g_iUs or iAlly == g_iThem) then
+				-- don't allow the third party peace deal to be removed
+				--print("Don't allow removal because they are a third-party ally");
+				bRemoveDeal = false;
+			end
+		end
+	end
+	
+    if (bRemoveDeal) then
+		--print("Removing deal");
+		g_Deal:RemoveThirdPartyPeace( firstParty, iOtherTeam );
+
+		DoClearTable();
+		DisplayDeal();
+		DoUIDealChangedByHuman();    
+    end
 end
 
 
@@ -2812,7 +3352,9 @@ function OnOtherPlayerTableWar( iOtherPlayer, isUs )
         firstParty = g_iThem;
     end
     
-    g_Deal:RemoveThirdPartyWar( firstParty, iOtherPlayer );
+    local pOtherPlayer = Players[ iOtherPlayer ];
+	local iOtherTeam = pOtherPlayer:GetTeam();
+    g_Deal:RemoveThirdPartyWar( firstParty, iOtherTeam );
    
     DoClearTable();
     DisplayDeal();
@@ -2925,9 +3467,21 @@ Controls.UsDeclareWarDuration:LocalizeAndSetText( "TXT_KEY_DIPLO_TURNS", 10 );
 Controls.ThemMakePeaceDuration:LocalizeAndSetText( "TXT_KEY_DIPLO_TURNS", 10 );
 Controls.ThemDeclareWarDuration:LocalizeAndSetText( "TXT_KEY_DIPLO_TURNS", 10 );
 
-if Controls.ExtendedDealDurationCheck ~= nil then
-	Controls.ExtendedDealDurationCheck:RegisterCheckHandler( OnExtendedDealDurationChecked );
+----------------------------------------------------
+-- Extended Deal Duration Checkbox Handler
+----------------------------------------------------
+function OnExtendedDealDurationCheck( bIsChecked )
+    if (bIsChecked) then
+        Game.SetExtendedDealDurationEnabled(true);
+    else
+        Game.SetExtendedDealDurationEnabled(false);
+    end
+    -- Update the global deal duration variable
+    g_iDealDuration = Game.GetDealDuration();
+    DoClearTable();
+    DisplayDeal();
 end
+Controls.ExtendedDealDurationCheck:RegisterCheckHandler( OnExtendedDealDurationCheck );
 
 ResetDisplay();
 DisplayDeal();

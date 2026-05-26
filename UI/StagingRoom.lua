@@ -28,6 +28,7 @@ local m_SlotPlayerIDs = {};
 local m_bEditOptions = false;
 
 local g_fCountdownTimer = -1;  --Start game countdown timer.  Set to -1 when not in use.
+local CIV_PULLDOWN_SEARCH_VOID = -2;
 
 -- CURSORSTART
 local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
@@ -494,6 +495,10 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function CivSelected( selectionIndex, civID )
+	if( civID == CIV_PULLDOWN_SEARCH_VOID ) then
+		return;
+	end
+
 	local playerID = GetPlayerIDBySelectionIndex(selectionIndex);
 	if( playerID >= 0 ) then
 		PreGame.SetCivilization( playerID, civID );
@@ -1888,23 +1893,16 @@ function UpdateOptions()
 end
 
 
--------------------------------------------------
--------------------------------------------------
-function PopulateCivPulldown( pullDown, playerID )
+-- CURSORSTART: civ picker search inside GenericPullDown popup (InstanceOne buttons unchanged)
+local g_AllCivEntries = nil;
+local g_CivPulldownSearchText = {};
+local g_CivPulldownCivButtons = {};
+local g_CivPulldownCallbackRegistered = {};
 
-    local controlTable = {};
-
-	pullDown:ClearEntries();
-
-    ------------------------------------------------------------------------------------------------
-    -- set up the random slot
-    ------------------------------------------------------------------------------------------------
-    pullDown:BuildEntry( "InstanceOne", controlTable );
-    controlTable.Button:SetVoids( playerID, -1 );
-
-    controlTable.Button:SetText( Locale.Lookup( "TXT_KEY_RANDOM_LEADER" ) );
-    controlTable.Button:SetToolTipString( Locale.Lookup( "TXT_KEY_RANDOM_LEADER_HELP" ) );
-
+local function BuildAllCivEntries()
+	if( g_AllCivEntries ~= nil ) then
+		return g_AllCivEntries;
+	end
 
 	local civEntries = {};
 	for row in DB.Query([[SELECT 
@@ -1918,32 +1916,110 @@ function PopulateCivPulldown( pullDown, playerID )
 								Civilizations.Type = Civilization_Leaders.CivilizationType AND
 								Leaders.Type = Civilization_Leaders.LeaderheadType
 						]]) do
-						
-		local title = Locale.Lookup("TXT_KEY_RANDOM_LEADER_CIV", Locale.Lookup(row.LeaderDescription), Locale.Lookup(row.CivShortDescription)); 
 
-		table.insert(civEntries, {ID = row.CivID, Title = title, Description = Locale.Lookup(row.CivDescription)});						
-	end
-	
-	table.sort(civEntries, function(a,b) return Locale.Compare(a.Title, b.Title) == -1; end);
+		local title = Locale.Lookup( "TXT_KEY_RANDOM_LEADER_CIV", Locale.Lookup( row.LeaderDescription ), Locale.Lookup( row.CivShortDescription ) );
+		local description = Locale.Lookup( row.CivDescription );
+		local searchText = Locale.ToLower( title .. " " .. description );
 
-	for i,v in ipairs(civEntries) do
-		
-		local controlTable = {};
-        pullDown:BuildEntry( "InstanceOne", controlTable );
-        
-        controlTable.Button:SetVoids( playerID, v.ID );
-        controlTable.Button:SetText(v.Title);
-        
-        local bw,bh = (controlTable.Button:GetSizeVal() - 20);
-        
-        local textControl = controlTable.Button:GetTextControl();
-        textControl:SetTruncateWidth(bw);
-        
-        controlTable.Button:SetToolTipString(v.Description);
+		table.insert( civEntries, { ID = row.CivID, Title = title, Description = description, SearchText = searchText } );
 	end
 
-    pullDown:CalculateInternals();
-    pullDown:RegisterSelectionCallback( CivSelected );
+	table.sort( civEntries, function( a, b ) return Locale.Compare( a.Title, b.Title ) == -1; end );
+	g_AllCivEntries = civEntries;
+	return civEntries;
+end
+
+local function CivEntryMatchesFilter( entry, filterText )
+	if( filterText == nil or filterText == "" ) then
+		return true;
+	end
+
+	local lowerFilter = Locale.ToLower( filterText );
+	if( string.find( entry.SearchText, lowerFilter, 1, true ) ~= nil ) then
+		return true;
+	end
+
+	return false;
+end
+
+local function AddCivPulldownButtonEntry( pullDown, playerID, civID, title, description )
+	local controlTable = {};
+	pullDown:BuildEntry( "InstanceOne", controlTable );
+
+	controlTable.Button:SetVoids( playerID, civID );
+	controlTable.Button:SetText( title );
+
+	local bw, bh = ( controlTable.Button:GetSizeVal() - 20 );
+	local textControl = controlTable.Button:GetTextControl();
+	textControl:SetTruncateWidth( bw );
+
+	controlTable.Button:SetToolTipString( description );
+	return controlTable.Button;
+end
+
+local function ApplyCivPulldownFilter( pullDown )
+	local filterText = g_CivPulldownSearchText[ pullDown ] or "";
+	local civButtons = g_CivPulldownCivButtons[ pullDown ];
+
+	if( civButtons == nil ) then
+		return;
+	end
+
+	for i, item in ipairs( civButtons ) do
+		item.Button:SetHide( not CivEntryMatchesFilter( item.Entry, filterText ) );
+	end
+end
+
+local function BuildCivPulldownEntries( pullDown, playerID )
+	local filterText = g_CivPulldownSearchText[ pullDown ] or "";
+
+	pullDown:ClearEntries();
+	g_CivPulldownCivButtons[ pullDown ] = {};
+
+	local searchTable = {};
+	pullDown:BuildEntry( "CivSearchEntry", searchTable );
+	if( searchTable.Button ~= nil ) then
+		searchTable.Button:SetVoids( playerID, CIV_PULLDOWN_SEARCH_VOID );
+		searchTable.Button:SetText( "" );
+	end
+	if( searchTable.SearchEdit ~= nil ) then
+		searchTable.SearchEdit:SetText( filterText );
+		searchTable.SearchEdit:RegisterCallback(
+			function( text )
+				if( ValidateText ~= nil and text ~= nil and text ~= "" and not ValidateText( text ) ) then
+					return;
+				end
+				if( g_CivPulldownSearchText[ pullDown ] == text ) then
+					return;
+				end
+				g_CivPulldownSearchText[ pullDown ] = text;
+				ApplyCivPulldownFilter( pullDown );
+			end
+		);
+	end
+
+	AddCivPulldownButtonEntry( pullDown, playerID, -1, Locale.Lookup( "TXT_KEY_RANDOM_LEADER" ), Locale.Lookup( "TXT_KEY_RANDOM_LEADER_HELP" ) );
+
+	for i, entry in ipairs( BuildAllCivEntries() ) do
+		local button = AddCivPulldownButtonEntry( pullDown, playerID, entry.ID, entry.Title, entry.Description );
+		table.insert( g_CivPulldownCivButtons[ pullDown ], { Button = button, Entry = entry } );
+	end
+
+	ApplyCivPulldownFilter( pullDown );
+	pullDown:CalculateInternals();
+end
+-- CURSOREND
+
+-------------------------------------------------
+-------------------------------------------------
+function PopulateCivPulldown( pullDown, playerID )
+	g_CivPulldownSearchText[ pullDown ] = "";
+	BuildCivPulldownEntries( pullDown, playerID );
+
+	if( not g_CivPulldownCallbackRegistered[ pullDown ] ) then
+		pullDown:RegisterSelectionCallback( CivSelected );
+		g_CivPulldownCallbackRegistered[ pullDown ] = true;
+	end
 end
 
 
@@ -2277,6 +2353,8 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnDLCChanged()
+	g_AllCivEntries = nil;
+	g_CivPulldownCivButtons = {};
     if( ContextPtr:IsHidden() == false ) then
         ValidateCivSelections();
 	   	BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
@@ -2717,7 +2795,20 @@ local function BuildTierDraftDisplayKey( seed, gameRankKey )
 	return table.concat( parts, ":" );
 end
 
-local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey )
+local function FilterUsedCivs( list, usedCivs )
+	if( usedCivs == nil ) then
+		return list;
+	end
+	local filtered = {};
+	for _, civ in ipairs( list ) do
+		if( not usedCivs[ civ ] ) then
+			table.insert( filtered, civ );
+		end
+	end
+	return filtered;
+end
+
+local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey, usedCivs )
 	rerollCount = rerollCount or 0;
 
 	if( gameRankKey == nil ) then
@@ -2737,14 +2828,21 @@ local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey 
 		return nil;
 	end
 
-	local civs = GetRandomCivsFromListSeeded( civList, 4, nextRand );
+	local filteredCivList = FilterUsedCivs( civList, usedCivs );
+	local civs = GetRandomCivsFromListSeeded( filteredCivList, 4, nextRand );
 	if( #civs < 4 ) then
-		local allowedPool = BuildAllowedCivPoolForGameRank( gameRankKey );
+		local allowedPool = FilterUsedCivs( BuildAllowedCivPoolForGameRank( gameRankKey ), usedCivs );
 		civs = GetRandomCivsFromListSeeded( allowedPool, 4, nextRand );
 	end
 
 	if( #civs < 4 ) then
 		return nil;
+	end
+
+	if( usedCivs ~= nil ) then
+		for _, civ in ipairs( civs ) do
+			usedCivs[ civ ] = true;
+		end
 	end
 
 	return {
@@ -2771,12 +2869,15 @@ local function BuildTierDraftResults( seed, gameRankKey )
 		return results;
 	end
 
+	local usedCivs = {};
+
 	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		local draft = GeneratePairTierDraft(
 			pairIndex,
 			seed,
 			GetSyncedTierDraftPairReroll( pairIndex ),
-			gameRankKey
+			gameRankKey,
+			usedCivs
 		);
 		if( draft ~= nil ) then
 			table.insert( results, draft );

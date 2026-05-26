@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.2.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -45898,7 +45898,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CONCEPT_RELIGION_FAITH_SPENDING_SUMMARY"> 
 			<Text>
-				[COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] can be spent in several ways. It can be used to purchase religious units or buildings or it will get expended to spawn a Great Prophet, or, once you enter the Industrial Era, another Great Person.[NEWLINE][NEWLINE]The [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] you've accumulated will automatically be spent on spawning a Great Prophet once you've reached a certain threshold (to see this hover your mouse over the [ICON_PEACE] icon in the Status Bar). Once you enter the Industrial Era, you can spend Faith on other Great People as well, depending on which Social Policy branches you've unlocked.[NEWLINE][NEWLINE]You can also choose to spend your accumulated [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] on Units or buildings. This can be done in the Purchase menu of the City Screen. Missionaries and Inquisitors are available in every city that follows a Religion while the respective buildings are only available if the Majority Religion contains a Belief that unlocks the purchase of a Religious Building.
+				[COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] can be spent in several ways. It can be used to purchase religious units or buildings or it will get expended to spawn a Great Prophet, or, once you enter the Renaissance Era, another Great Person.[NEWLINE][NEWLINE]The [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] you've accumulated will automatically be spent on spawning a Great Prophet once you've reached a certain threshold (to see this hover your mouse over the [ICON_PEACE] icon in the Status Bar). Once you enter the Renaissance Era, you can spend Faith on other Great People as well, depending on which Social Policy branches you've unlocked.[NEWLINE][NEWLINE]You can also choose to spend your accumulated [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] on Units or buildings. This can be done in the Purchase menu of the City Screen. Missionaries and Inquisitors are available in every city that follows a Religion while the respective buildings are only available if the Majority Religion contains a Belief that unlocks the purchase of a Religious Building.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CONCEPT_RELIGION_FAITH_SPENDING_TOPIC"> 
@@ -101127,7 +101127,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a free Social Policy.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a free Social Policy.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -101187,7 +101187,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_WORKER] Workers construct Trading Posts 25% faster.[NEWLINE][ICON_MINUS] Purchasing a [ICON_WORKER] Worker with [ICON_GOLD] Gold costs 80% less.[NEWLINE][ICON_MINUS] Unlocks building Big Ben.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts.[NEWLINE][ICON_MINUS] May convert [ICON_GOLD] Gold to [ICON_RESEARCH] Science at a 1:1 ratio.[NEWLINE][ICON_MINUS] Allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_WORKER] Workers construct Trading Posts 25% faster.[NEWLINE][ICON_MINUS] Purchasing a [ICON_WORKER] Worker with [ICON_GOLD] Gold costs 80% less.[NEWLINE][ICON_MINUS] Unlocks building Big Ben.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Trading Posts.[NEWLINE][ICON_MINUS] May convert [ICON_GOLD] Gold to [ICON_RESEARCH] Science at a 1:1 ratio.[NEWLINE][ICON_MINUS] Allows the purchase of Great Merchants with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EUROPEAN"> 
@@ -101207,7 +101207,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR].[NEWLINE][ICON_MINUS] Grants the ability to construct an Embassy in a non-capital city (+3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science, +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production).[NEWLINE][ICON_MINUS] Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a [ICON_GREAT_ARTIST] Great Artist near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_GOLD] Gold, and +3 [ICON_CULTURE] Culture from Governor's Mansions.[NEWLINE][ICON_MINUS] Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Expansion[ENDCOLOR] enhances your abilties to spread your empire[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Allows you to train [COLOR_POSITIVE_TEXT]Conquistadors[ENDCOLOR].[NEWLINE][ICON_MINUS] Grants the ability to construct an Embassy in a non-capital city (+3 [ICON_FOOD] Food, +3 [ICON_RESEARCH] Science, +3 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production).[NEWLINE][ICON_MINUS] Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Receive a [ICON_GREAT_ARTIST] Great Artist near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_GOLD] Gold, and +3 [ICON_CULTURE] Culture from Governor's Mansions.[NEWLINE][ICON_MINUS] Great Admirals are may be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_FREEDOM"> 
@@ -101237,7 +101237,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101282,7 +101282,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Internal Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +50% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and[COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101297,7 +101297,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Shrines and Temples.[NEWLINE][ICON_MINUS] Cities with a majority religion also get the Pantheon belief bonus of that city's second most popular religion.[NEWLINE][ICON_MINUS] Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [ICON_PROPHET] [COLOR_POSITIVE_TEXT]Great Prophet[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Receive a free Garden in all cities.[NEWLINE][ICON_MINUS] Holy Sites provide +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Shrines and Temples.[NEWLINE][ICON_MINUS] Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [ICON_PROPHET] [COLOR_POSITIVE_TEXT]Great Prophet[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Receive a free Garden in all cities.[NEWLINE][ICON_MINUS] Holy Sites provide +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -101327,7 +101327,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 3 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Expanding to a plot requires 25% less [ICON_CULTURE] Culture. [NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] in your first 3 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Industrial Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 3 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Expanding to a plot requires 25% less [ICON_CULTURE] Culture. [NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] in your first 3 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -101897,7 +101897,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +2 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold from the Grand Temple.[NEWLINE][ICON_MINUS] A Temple and The Grand Temple may be constructed in the [ICON_CAPITAL] Capital without Philosophy (Note: The Grand Temple still requires Temples in all cities).
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Towards the Grand Temple and it provides +2 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -102032,7 +102032,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_CURTAIN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]Internal trade routes provide +10 more [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] or [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and an additional +1 extra per era after Industrial.
+				[COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]Trade routes provide +10 more [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] or [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and an additional +1 extra per era after Industrial.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_IRON_CURTAIN_TEXT"> 
@@ -102137,7 +102137,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -102197,7 +102197,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Internal Trade Routes.[NEWLINE][ICON_MINUS] +1 [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +2 [ICON_GOLD] Gold from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.[NEWLINE][ICON_MINUS] +1 [ICON_INTERNATIONAL_TRADE] Trade Route slot.[NEWLINE][ICON_MINUS] +2 [ICON_GOLD] Gold from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
@@ -102272,7 +102272,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] Units trained by you gain +10% [ICON_STRENGTH] Combat Strength so long as you remain on 1 non-puppeted city.[NEWLINE][ICON_MINUS] Constructing a unit in the [ICON_CAPITAL] Capital adds +5 [ICON_PRODUCTION] Production to Settler production in that city.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] Constructing a unit in the [ICON_CAPITAL] Capital adds +7 [ICON_PRODUCTION] Production to Settler production in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102507,7 +102507,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Caravansaries and they provide +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards the Grand Caravansary.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Internal Trade Routes.
+				[COLOR_POSITIVE_TEXT]Traders' Hub[ENDCOLOR][NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Caravansaries and they provide +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, and +1 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards the Grand Caravansary.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADERS_HUB_TEXT"> 
@@ -102602,7 +102602,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Armories and Military Academies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -102917,7 +102917,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_GOLD] Gold from Temples.[NEWLINE][ICON_MINUS] 10% discount on [ICON_PEACE] Faith purchases. 
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_GOLD] Gold from Temples.[NEWLINE][ICON_MINUS] 10% discount on [ICON_PEACE] Faith purchases. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 
@@ -113161,7 +113161,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GENERATING_HEADING3_BODY"> 
 			<Text>
-				Great Artists, Engineers, Merchants and Scientists are created in cities by specialists and Wonders which generate "Great People" (GP)  points. A city may generate no Great People points, or it may generate a single kind of GP points or it may generate multiple kinds of GP points. Each city's GP points are kept track of separately. (For example, Kyoto might generate 1 Artist and 2 Engineer GP pts each turn. After 3 turns it would have 3 Artist points and 6 Engineer GP pts. The two types of points are not pooled.)[NEWLINE][NEWLINE]When a city has enough of a specific type of GP points, the points are expended to generate a Great Person of that type. Once a Great Person is generated, the amount required for the next Great Person increases in all of that player's cities.[NEWLINE][NEWLINE]For instance, let's say that a player needs to acquire 10 GP pts to get a Great Person. From the previous example, in five turns Kyoto would have enough Engineer GP pts. to create a Great Engineer. After the Great Engineer was created, Kyoto would have 0 Great Engineer points and 5 Great Artist points left, and the amount required for the next Great Person would increase to say 15 points. Eight turns later Kyoto would have 13 Great Artist points and 16 Great Engineer points, and it would generate another Great Engineer.[NEWLINE][NEWLINE]Note that a Garden building increases the rate at which you generate Great People, and that the "Warrior Code" social policy immediately generates a Great General.[NEWLINE][NEWLINE]Additionally, once you advance into the Industrial Age, you will be able to expend unused Faith to purchase Great People, depending on what Social Policy branches you have open.
+				Great Artists, Engineers, Merchants and Scientists are created in cities by specialists and Wonders which generate "Great People" (GP)  points. A city may generate no Great People points, or it may generate a single kind of GP points or it may generate multiple kinds of GP points. Each city's GP points are kept track of separately. (For example, Kyoto might generate 1 Artist and 2 Engineer GP pts each turn. After 3 turns it would have 3 Artist points and 6 Engineer GP pts. The two types of points are not pooled.)[NEWLINE][NEWLINE]When a city has enough of a specific type of GP points, the points are expended to generate a Great Person of that type. Once a Great Person is generated, the amount required for the next Great Person increases in all of that player's cities.[NEWLINE][NEWLINE]For instance, let's say that a player needs to acquire 10 GP pts to get a Great Person. From the previous example, in five turns Kyoto would have enough Engineer GP pts. to create a Great Engineer. After the Great Engineer was created, Kyoto would have 0 Great Engineer points and 5 Great Artist points left, and the amount required for the next Great Person would increase to say 15 points. Eight turns later Kyoto would have 13 Great Artist points and 16 Great Engineer points, and it would generate another Great Engineer.[NEWLINE][NEWLINE]Note that a Garden building increases the rate at which you generate Great People, and that the "Warrior Code" social policy immediately generates a Great General.[NEWLINE][NEWLINE]Additionally, once you advance into the Renaissance Era, you will be able to expend unused Faith to purchase Great People, depending on what Social Policy branches you have open.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GENERATING_HEADING3_TITLE"> 
@@ -122260,7 +122260,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_FAITH_PANTHEONS_LOCKED"> 
 			<Text>
-				A religion has been enhanced and the number of pantheons formed is at least equal to the maximum number of religions. With these conditions, you may no longer found a Pantheon. Use your accumulated faith to buy religious units or buildings if a religion is spread to one of your cities. Or save it for the Industrial Era or later to generate Great People.
+				A religion has been enhanced and the number of pantheons formed is at least equal to the maximum number of religions. With these conditions, you may no longer found a Pantheon. Use your accumulated faith to buy religious units or buildings if a religion is spread to one of your cities. Or save it for the Renaissance Era or later to generate Great People.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_FAITH_RELIGIONS_LEFT"> 
@@ -130055,7 +130055,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				Lands units trained in this city cost an extra 75% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.
+				Lands units trained in this city cost an extra 80% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 
@@ -131829,7 +131829,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TO_GLORY_OF_GOD">
 			<Text>
-				Use [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase any type of [ICON_GREAT_PEOPLE] Great Person starting in Industrial Era.
+				Use [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase any type of [ICON_GREAT_PEOPLE] Great Person starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TO_GLORY_OF_GOD_SHORT">
@@ -142971,7 +142971,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GREAT_WORK] Great Works provide +10XP.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GREAT_WORK] Great Works provide +8XP.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>
@@ -142999,35 +142999,35 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_LANCELOT">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:22[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:33</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:22[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:37</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LANCELOT">
 			<Text>[COLOR_POSITIVE_TEXT]Lancelot[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_GAWAIN">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:30</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:24[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:36</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GAWAIN">
 			<Text>[COLOR_POSITIVE_TEXT]Gawain[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_GERAINT">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:30</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:21[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:35</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GERAINT">
 			<Text>[COLOR_POSITIVE_TEXT]Geraint[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_PERCIVAL">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:20[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:31</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:20[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:23[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:34</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_PERCIVAL">
 			<Text>[COLOR_POSITIVE_TEXT]Percival[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HELP_ARTHUR">
-			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:23[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:25[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:35</Text>
+			<Text>Acquired from the [ICON_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR] policy.[NEWLINE][NEWLINE][ICON_STRENGTH] Strength in Medieval Era:23[NEWLINE][ICON_STRENGTH] Strength in Renaissance Era:25[NEWLINE][ICON_STRENGTH] Strength in Industrial Era:38</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ARTHUR">
 			<Text>[COLOR_POSITIVE_TEXT]King Arthur[ENDCOLOR]</Text>
@@ -143484,16 +143484,19 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>+12% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_MISSOURI_STRENGTH">
-			<Text>Homeland Defense</Text>
+			<Text>Fight to Survive</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_MISSOURI_STRENGTH_HELP">
-			<Text>+12% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+			<Text>+10% [ICON_STRENGTH] Combat Strength</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_WAR_HEROES">
 			<Text>War Heroes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_WAR_HEROES_HELP">
 			<Text>+3% [ICON_STRENGTH] Combat Strength per level.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EXTENDED_DEAL_DURATION">
+			<Text>+50 Turns</Text>
 		</Row>
 
 
