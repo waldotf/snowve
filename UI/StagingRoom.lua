@@ -55,8 +55,9 @@ local MALROS_GAME_RANK_ROLL_SALT = 524287;
 local MALROS_TIER_DISTANCE_LIMIT = 1;
 local g_LastDisplayedTierDraftKey = nil;
 local g_TierDraftPairIM = nil;
+local g_HostLobbyDraftInitialized = false;
 local g_TierDraftTierOrder = { "S", "A", "B", "C", "D", "F" };
-local g_GameRankTierOrder = { "S", "A", "B", "C", "D" };
+local g_GameRankTierOrder = { "S", "A", "B", "C", "D", "F" };
 local g_TierDraftTierIndex = {};
 for tierIndex, tierKey in ipairs( g_TierDraftTierOrder ) do
 	g_TierDraftTierIndex[ tierKey ] = tierIndex;
@@ -1322,6 +1323,7 @@ function HandleExitRequest()
 	if( Matchmaking.IsHost() and not PreGame.GameStarted() ) then
 		ClearLobbyTierDraft();
 	end
+	g_HostLobbyDraftInitialized = false;
 	-- CURSOREND
 	
 	local isHost = Matchmaking.IsHost();
@@ -2457,19 +2459,18 @@ local scivs = {
 }
 
 local acivs = {
-    "Aksum", "America", "Ayyubids", "Aztecs", "Arabia", 
+    "America", "Ayyubids", "Aztecs", 
     "Bolivia",
-    "Colombia", "Cuba",
+    "Cuba",
     "France",
 	"Nebraska",
     "Germany", 
-    "Maori", "Madagascar", "Maya",
-    "Netherlands",
+    "Maori", "Madagascar", 
 	"Georgia",
 	"Greece",
 	"Philippines", 
-    "Persia", "Prussia",
-    "Siam",
+	"Soviet Union",
+    "Persia", 
 	"Polynesia",
     "Zulu",
 	"Brunei"
@@ -2478,16 +2479,21 @@ local acivs = {
 local bcivs = {
     "Akkad",
     "Celts",
+	"Arabia", 
 	"Denmark",
+	"Aksum", 
+	"Siam",
+	"Maya",
+	"Las Vegas",
     "Hungary",
-	"Texas",
-	"Khmer", "Korea",
-    "Italy", "Iroquois",
+	"Prussia",
+	"Netherlands",
+	"Colombia",
+	"Khmer", 
+    "Iroquois",
     "Mexico", "Moors",
     "Normandy",
-    "Poland", "Portugal", 
-    "Shoshone", "Sioux",
-    "Ukraine", --"United Kingdom"
+    "Sioux",
     "Zimbabwe"
 }
 
@@ -2496,15 +2502,17 @@ local ccivs = {
     "Carthage", "California",
     "Franks",
 	"Canada 2",
-    "Golden Horde",
-    "Ireland", "Indonesia",
+	"Texas",
+	"Korea",
+	"Poland", 
+    "Ireland",
     "Mongolia", "Manchuria", "Missouri", 
     "Romania",
-	"Soviet Union",
     "Songhai", "Spain", "Sumeria", "Switzerland",
     "Venice",
 	"Morocco",
-	"Timurids"
+	"Timurids",
+	"Shoshone"
 }
 
 local dcivs = {
@@ -2512,6 +2520,9 @@ local dcivs = {
     "Greenland",
 	"Armenia",
 	"Bavaria",
+	"Italy",
+	"Portugal",
+	"Golden Horde",
     "Hittites",
 	"Brazil",
     "Inca",
@@ -2521,23 +2532,26 @@ local dcivs = {
     "Norway",
 	"Palmyra",
 	"Ethiopia",
-	"Washington"
+	"Ukraine",
+	"Washington",
+	"United Kingdom"
 }
 
 local fcivs = {
     "Assyria", "Austria",
-    --[["Blackfoot",]] "Boers",
+    "Blackfoot", "Boers",
     "Canada",
     "Egypt",
+	"Indonesia",
     "Finland",
-    --[["Iceland",--]] "India", "Israel",
+    "Iceland", "India", "Israel",
     "Lithuania",
     "Scotland",
     "Mysore",
     "Papal States",
     --"Quebec",
     "Sweden",
-	--"Vietnam", "Barbarians", "Morocco",
+	--"Vietnam", "Barbarians", 
     "Tibet", "Turkey"
 }
 
@@ -2620,7 +2634,36 @@ local function RollGameRankTierKeyFromSeed( seed )
 	end
 
 	local nextRand = CreateTierDraftRNG( seed + MALROS_GAME_RANK_ROLL_SALT );
-	local rankIndex = ( nextRand() % #g_GameRankTierOrder ) + 1;
+	local totalWeight = 0;
+	local middleIndexLow = math.floor( ( #g_GameRankTierOrder + 1 ) / 2 );
+	local middleIndexHigh = math.ceil( ( #g_GameRankTierOrder + 1 ) / 2 );
+	local weights = {};
+
+	for rankIndex = 1, #g_GameRankTierOrder do
+		local weight = 1;
+		if( rankIndex == middleIndexLow or rankIndex == middleIndexHigh ) then
+			weight = 2;
+		end
+		weights[ rankIndex ] = weight;
+		totalWeight = totalWeight + weight;
+	end
+
+	local rawRand = nextRand();
+	local roll = math.floor( ( rawRand / 2147483647 ) * totalWeight ) + 1;
+	if( roll < 1 ) then
+		roll = 1;
+	elseif( roll > totalWeight ) then
+		roll = totalWeight;
+	end
+	local running = 0;
+	local rankIndex = 1;
+	for i = 1, #weights do
+		running = running + weights[ i ];
+		if( roll <= running ) then
+			rankIndex = i;
+			break;
+		end
+	end
 
 	return g_GameRankTierOrder[ rankIndex ];
 end
@@ -3036,7 +3079,7 @@ function OnTierDraftPairRerollClicked( voidPairIndex )
 
 	local rerollCount = GetSyncedTierDraftPairReroll( pairIndex );
 	PreGame.SetGameOption( GetTierDraftRerollOptionName( pairIndex ), rerollCount + 1 );
-	Network.BroadcastPlayerInfo();
+	SendGameOptionChanged();
 
 	g_LastDisplayedTierDraftKey = nil;
 	SafeTryAutoUpdateTierDraftDisplay();
@@ -3053,6 +3096,12 @@ function TryAutoUpdateTierDraftDisplay()
 	local hostGameRankKey = nil;
 
 	if( Matchmaking.IsHost() and not PreGame.GameStarted() ) then
+		if( not g_HostLobbyDraftInitialized ) then
+			-- Ensure fresh rank/seed for each newly created pregame lobby.
+			ClearLobbyTierDraft();
+			g_HostLobbyDraftInitialized = true;
+		end
+
 		if( GetSyncedTierDraftSeed() == nil ) then
 			hostSeed = math.random( 1, 2147483646 );
 			hostGameRankKey = RollGameRankTierKeyFromSeed( hostSeed );
@@ -3061,8 +3110,10 @@ function TryAutoUpdateTierDraftDisplay()
 			PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, hostSeed );
 			PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, gameRankValue );
 			ResetTierDraftRerolls();
-			Network.BroadcastPlayerInfo();
+			SendGameOptionChanged();
 		end
+	else
+		g_HostLobbyDraftInitialized = false;
 	end
 
 	local seed = hostSeed or GetSyncedTierDraftSeed();

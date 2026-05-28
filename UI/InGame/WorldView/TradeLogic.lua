@@ -3144,7 +3144,7 @@ function ShowOtherPlayerChooser( isUs, type )
     		    
     		    otherPlayerButtonSubTableNameButton:SetHide( true );
 
-   		    elseif( g_Deal:IsPossibleToTradeItem( iFromPlayer, iToPlayer, tradeType, iLoopTeam ) ) then
+   		    elseif( g_Deal:IsPossibleToTradeItem( iFromPlayer, iToPlayer, tradeType, iLoopTeam, g_iDealDuration ) ) then
                 
      		    otherPlayerButtonSubTableNameButton:SetHide( false );
    				otherPlayerButtonSubTableNameButton:SetDisabled( false );

@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.2.1[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.3[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -1312,8 +1312,6 @@ ContextPtr:LoadNewContext("liberty")
 ContextPtr:LoadNewContext("palmyra")
 ContextPtr:LoadNewContext("england")
 ContextPtr:LoadNewContext("sparta")
-ContextPtr:LoadNewContext("macedonia")
 ContextPtr:LoadNewContext("korea")
 ContextPtr:LoadNewContext("georgia")
 ContextPtr:LoadNewContext("uruguay")
-ContextPtr:LoadNewContext("ottomans")

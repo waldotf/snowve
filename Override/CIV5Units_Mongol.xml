@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.2.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.3[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -7590,24 +7590,6 @@
 		<Replace Tag="TXT_KEY_BUILDING_TORUS_DYNAMO_STRATEGY"> 
 			<Text>
 				The Torus Dynamo can only be built by Griggs.  It provides a boost to a city's [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] greater than the Tesla Coil, which it replaces.  This bonus can be very helpful for picking up older technologies you may have missed, or when working towards expensive Future Era technologies.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TOURIST_CENTER"> 
-			<Text>
-				National Visitor Center [COLOR_CYAN]*[ENDCOLOR]
-			</Text>
-			<Gender>
-				neuter:the
-			</Gender>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TOURIST_CENTER_HELP"> 
-			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Hotel in all Cities. The cost goes up the more cities there are in the empire. 100% of the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from World Wonders, Natural Wonders, and Improvements (Landmarks, Moai, Chateau) is added to the [ICON_TOURISM] Tourism output of the city. [ICON_TOURISM] Tourism output from Great Works +100%.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TOURIST_CENTER_STRATEGY"> 
-			<Text>
-				With its massive boost to [ICON_TOURISM] Tourism, the National Visitor Center is an excellent choice for civilizations that are trying to achieve a Culture victory, or attempting to increase your ideological impact on other civilizations. Build it in your top [ICON_TOURISM] Tourism city once all your cities have completed Hotels.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TRADE_COLLEGE"> 
@@ -27411,11 +27393,6 @@
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_TORUS_DYNAMO_TEXT"> 
 			<Text>
 				The scientists of Vedria were mesmerized by galvanomagnetic forces, and built entire research laboratories dedicated to it.  At the center of these laboratories was the Torus Dynamo, which crackled with electric current.  It served as both the subject of research and the energy source that powered research.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_TOURIST_CENTER_TEXT"> 
-			<Text>
-				A Visitor Center is a location that provides information to the travelers to a specific site or area. Most common are the government-run visitor centers which provide information and suggestions on visiting the area's attractions, lodging and costs as well as maps, brochures and memorabilia. The first simple visitor centers were located at railroad stations, and maintained by the railroad companies in the hopes of fostering repeated visits. Today, most towns and cities have a visitor center of some sort with the same aim.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_TRADE_COLLEGE_TEXT"> 
@@ -122865,7 +122842,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
 			<Text>
-				Lithuania can plant Sacred Groves instead of Holy Sites. May not spawn [ICON_PROPHET] Great Prophets. Receive a free Krivis at Philosophy.
+				May not spawn [ICON_PROPHET] Great Prophets. Receive a free Krivis at Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC_SHORT"> 
@@ -122995,7 +122972,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS"> 
 			<Text>
-				Units receive +1xp when trained per [ICON_PEACE] Faith per turn of the city which trained them.
+				Units receive +1xp when trained per 2 [ICON_PEACE] Faith per turn of the city which trained them.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT"> 
@@ -129250,7 +129227,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PETRA_HELP"> 
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] for all desert tiles worked by this city (except Flood Plains). Gains an additional trade route slot and a Caravan appears in the city. +6 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] once Archaeology is discovered. City must be built on or next to Desert.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [ICON_GOLD] Gold for all desert tiles worked by this city (except Flood Plains). Gain an additional +1 [ICON_PRODUCTION] Production from flat Desert tiles. Gains an additional trade route slot and a Caravan appears in the city. +6 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] once Archaeology is discovered. City must be built on or next to Desert.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PETRA_QUOTE"> 
@@ -134078,7 +134055,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Icelandic Empire</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV_JFD_ICELAND_ARNARSON_SHORT_DESC">
-			<Text>zzIceland</Text>
+			<Text>Iceland</Text>
 		</Row>
 		<!--TAL-->
 		<Replace Tag="TXT_KEY_JFD_TAL_ICELAND">
@@ -134218,7 +134195,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The Coming Storm</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_ICELAND_ARNARSON">
-			<Text>Cities get +5% Production for each other city building the same building; they get -5% Production for each other city building the same military unit. These values are determined at the start of production in the turn. Receive a free Skald when you research Guilds.</Text>
+			<Text>Cities get +5% Production for each other city building the same building; they get -5% Production for each other city building the same military unit. Receive a free [COLOR_POSITIVE_TEXT]Skald[ENDCOLOR] when you research Guilds.</Text>
 		</Row>
 		<!--Alerts-->
 
@@ -135362,7 +135339,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>To Speak For The Children</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_SAS_CROWFOOT">
-			<Text>Receive 80% less [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from chops. Spreading religion to cities reduces [ICON_CITIZEN] Population by 2, cities with religion generate 25% more [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].</Text>
+			<Text>Spreading religion to cities reduces [ICON_CITIZEN] Population by 2, cities with religion generate 25% more [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITY_NAME_SAS_BLACKFOOT_1">
 			<Text>Soyoohpawahko</Text>
@@ -136250,7 +136227,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jezailchi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_JEZA">
-			<Text>Performs a 1 range ranged attack instead of a melee attack.</Text>
+			<Text>Performs a 2 range ranged attack instead of a melee attack.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_FIELD_HOSPITAL">
 			<Text>Field Hospital</Text>
@@ -143498,6 +143475,178 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_EXTENDED_DEAL_DURATION">
 			<Text>+50 Turns</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SKIRM_RANDOM_UA_ACQUIRED">
+			<Text>{1_String} has acquired the {2_String} unique ability.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_RANDOM_UA_ACQUIRED_SUMMARY">
+			<Text>Random Unique Ability</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN">
+			<Text>Open Streamer Panel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE">
+			<Text>Close Streamer Panel</Text>
+		</Row>
+
+
+
+
+
+
+		 <Row Tag="TXT_KEY_CIV_VEGAS_DESC">
+      <Text>Las Vegas</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_FACTOID_HEADING">
+      <Text>Factoids</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_FACTOID_TEXT">
+      <Text><!-- Add Civilopedia text here --></Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_1">
+      <Text>History</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_2">
+      <Text>Terrain</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_3">
+      <Text>Tourism</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_4">
+      <Text>The Strip</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_5">
+      <Text>Government</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TEXT">
+      <Text>Las Vegas</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_1">
+      <Text>A young Mexican scout named Rafael Rivera is credited as the first non-Native American to encounter the valley, in 1829. Trader Antonio Armijo led a 60-man party along the Spanish Trail to Los Angeles, California in 1829. The area was named Las Vegas, which is Spanish for "the meadows", as it featured abundant wild grasses, as well as desert spring waters for westward travelers. The year 1844 marked the arrival of John C. Fremont, whose writings helped lure pioneers to the area. Downtown Las Vegas' Fremont Street is named after him.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_2">
+      <Text>Las Vegas is situated within Clark County in a basin on the floor of the Mojave Desert and is surrounded by mountain ranges on all sides. Much of the landscape is rocky and arid with desert vegetation and wildlife. It can be subjected to torrential flash floods, although much has been done to mitigate the effects of flash floods through improved drainage systems.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_3">
+      <Text>The major attractions in Las Vegas are the casinos and the hotels, although in recent years other new attractions have begun to emerge. Most casinos in the downtown area are located on the Fremont Street Experience, The Stratosphere being one of the exceptions. Fremont East, adjacent to the Fremont Street Experience, was granted variances to allow bars to be closer together, similar to the Gaslamp Quarter of San Diego, the goal being to attract a different demographic than the Strip attracts.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_4">
+      <Text>The center of the gambling and entertainment industry, however, is located on the Las Vegas Strip, outside the city limits in the surrounding unincorporated communities of Paradise and Winchester in Clark County. The largest and most notable casinos and buildings are located there.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_5">
+      <Text>The city of Las Vegas government operates as a council–manager government. The Mayor sits as a Council member-at-large and presides over all of the City Council meetings. In the event that the Mayor cannot preside over a City Council meeting, the Mayor Pro-Tem is the presiding officer of the meeting until such time as the Mayor returns to his/her seat. The City Manager is responsible for the administration and the day-to-day operations of all municipal services and city departments. The City Manager maintains intergovernmental relationships with federal, state, county and other local governments.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VEGAS_TITLE">
+      <Text>Las Vegas</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_VEGAS_SHORT_DESC">
+      <Text>Las Vegas</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_VEGAS_ADJECTIVE">
+      <Text>Mafia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_DAWN_VEGAS_TEXT">
+		<Text>Good Evening, Mr. Siegel, cunning and notorious kingpin of Las Vegas. Although your rise to power was cut short, your brash and defiant nature solidified your place as the face of a generation in America's city of lights. After taking part in the assassination of Salvatore Maranzano, the Boss of all Bosses in the American Mafia, you quickly established yourself as a ruthless and cutthroat capo in your own right. Your role as a Mafia power on the West Coast solidified organized crime presences not only in Las Vegas, but throughout California as well.[NEWLINE][NEWLINE]Bugsy, Las Vegas once again requires the service of a ruthless strongman, one who can return the family to its rightful reputation. Can you grease the palms of the powers-that-be, or will you work to conquer your enemies through illicit trade? Can you build a civilization that will stand the test of time?</Text>
+	</Row>
+    <Row Tag="TXT_KEY_CITY_NAME_VEGAS_0">
+      <Text>Las Vegas</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_1">
+      <Text>MGM Grand</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_2">
+      <Text>Bellagio</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_3">
+      <Text>Aria Resort</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_4">
+      <Text>Wynn</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_5">
+      <Text>The Venetian</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_6">
+      <Text>The Cosmpolitan</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_7">
+      <Text>Caesars Palace</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_8">
+      <Text>The Mirage</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_9">
+      <Text>Palazzo Resort</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_10">
+      <Text>Red Rock Casino</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_11">
+      <Text>Mandalay Bay</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_12">
+      <Text>Luxor</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_13">
+      <Text>Planet Hollywood</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_14">
+      <Text>Westgate</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_15">
+      <Text>Excalibur</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_16">
+      <Text>Flamingo</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_17">
+      <Text>El Cortez</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_18">
+      <Text>Casino Royal</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_19">
+      <Text>The Linq</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_20">
+      <Text>Ellis Island</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_21">
+      <Text>Paris Las Vegas</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_22">
+      <Text>New York - New York</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_23">
+      <Text>Red Rock</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_BUGSY_SIEGEL">
+      <Text>Bugsy Siegel</Text>
+    </Row>
+    <Row Tag="TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA">
+      <Text>Bugsy Siegel was shot to death in his girlfriend's home in Hollywood, California.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_FACT_1">
+      <Text>The Flamingo Hotel opened in 1946.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_LIVED">
+      <Text>1906 - 1947 AD</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_NAME">
+      <Text>Bugsy Siegel</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_SUBTITLE">
+      <Text>Capo of Las Vegas</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_TITLES_1">
+      <Text>Mob Boss</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_VEGAS">
+      <Text>On game start, receive a random existing UA, UB, and UU.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_VEGAS_SHORT">
+      <Text>Beating the Odds</Text>
+    </Row>
+
 
 
 	</Language_en_US>
