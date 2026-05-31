@@ -264,7 +264,6 @@
 				</Image>
 			</Container>
 			<Container Size="1,4"/>
-			<CheckBox Anchor="C,C" Size="478,30" ID="ExtendedDealDurationCheck" String="TXT_KEY_EXTENDED_DEAL_DURATION" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" TextOffset="20,0" Hidden="1" />
             <Button ID="ModifyButton" Anchor="C,B" Size="478,33" String="TXT_KEY_DIPLO_MODIFY" Font="TwCenMT18" >
                 <Grid   Size="478,30" Offset="0,0" Padding="0,0" Style="Grid9FrameTurns" />
 				<ShowOnMouseOver>

@@ -10,10 +10,11 @@
 include( "FLuaVector" );
 include( "InstanceManager" );
 include( "Bombardment");
+include( "MalrosYieldTooltipPatch" );
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.3[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.3.2[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -1280,38 +1281,8 @@ end
 ContextPtr:LoadNewContext("skirmutilities")
 ContextPtr:LoadNewContext("GoldScienceConvertPopup")
 ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
-ContextPtr:LoadNewContext("mountain")
-ContextPtr:LoadNewContext("expansion")
-ContextPtr:LoadNewContext("bavaria")
-ContextPtr:LoadNewContext("bohemia")
-ContextPtr:LoadNewContext("germany")
-ContextPtr:LoadNewContext("poland")
-ContextPtr:LoadNewContext("ireland")
-ContextPtr:LoadNewContext("commonwealth")
-ContextPtr:LoadNewContext("scotland")
-ContextPtr:LoadNewContext("turkey")
-ContextPtr:LoadNewContext("nebraska")
+ContextPtr:LoadNewContext("SkirmMpDiagnostics")
+ContextPtr:LoadNewContext("SkirmTileNotes")
+ContextPtr:LoadNewContext("SkirmTileNotePopup")
 ContextPtr:LoadNewContext("revealsides")
-ContextPtr:LoadNewContext("ethiopia")
-ContextPtr:LoadNewContext("blackfoot")
-ContextPtr:LoadNewContext("california")
-ContextPtr:LoadNewContext("greatbritain")
-ContextPtr:LoadNewContext("iceland")
-ContextPtr:LoadNewContext("mysore")
-ContextPtr:LoadNewContext("romania")
-ContextPtr:LoadNewContext("switzerland")
-ContextPtr:LoadNewContext("bolivia")
-ContextPtr:LoadNewContext("moors")
-ContextPtr:LoadNewContext("colombia")
-ContextPtr:LoadNewContext("cuba")
-ContextPtr:LoadNewContext("argentina")
-ContextPtr:LoadNewContext("maori")
-ContextPtr:LoadNewContext("aksum")
 ContextPtr:LoadNewContext("revealcap")
-ContextPtr:LoadNewContext("liberty")
-ContextPtr:LoadNewContext("palmyra")
-ContextPtr:LoadNewContext("england")
-ContextPtr:LoadNewContext("sparta")
-ContextPtr:LoadNewContext("korea")
-ContextPtr:LoadNewContext("georgia")
-ContextPtr:LoadNewContext("uruguay")

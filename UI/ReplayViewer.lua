@@ -557,14 +557,16 @@ Panels = {
 			local minScore = nil;
 			for i,v in ipairs(playerInfos) do
 				for turn, score in pairs(v.Scores) do
-					local s = score[indexName];
-					if(s) then
-						if(s > maxScore) then
-							maxScore = s;
-						end
-					
-						if(minScore == nil or s < minScore) then
-							minScore = s;
+					if(turn >= initialTurn and turn <= finalTurn) then
+						local s = score[indexName];
+						if(s) then
+							if(s > maxScore) then
+								maxScore = s;
+							end
+						
+							if(minScore == nil or s < minScore) then
+								minScore = s;
+							end
 						end
 					end
 				end
@@ -574,16 +576,16 @@ Panels = {
 			local maxTurn = initialTurn
 			for i,v in ipairs(playerInfos) do
 				for turn, score in pairs(v.Scores) do
-					local s = score[indexName];
-					if(s) then
-						if(s ~= 0) then
-							if turn < minTurn then
-								minTurn = turn;
-								print("updated min turn to " .. turn)
-							end
-							if turn > maxTurn then
-								maxTurn = turn;
-								print("updated max turn to " .. turn)
+					if(turn >= initialTurn and turn <= finalTurn) then
+						local s = score[indexName];
+						if(s) then
+							if(s ~= 0) then
+								if turn < minTurn then
+									minTurn = turn;
+								end
+								if turn > maxTurn then
+									maxTurn = turn;
+								end
 							end
 						end
 					end
@@ -593,10 +595,10 @@ Panels = {
 			if minTurn > maxTurn then
 				minTurn = initialTurn;
 				maxTurn = finalTurn;
-				print("min and max turn set to default values")
 			end
 
-			minTurn = 0;
+			minTurn = math.max(minTurn, initialTurn);
+			maxTurn = math.min(maxTurn, finalTurn);
 
 			panel.XRangeBoundsMin = minTurn;
 			panel.XRangeBoundsMax = maxTurn;
@@ -1396,6 +1398,7 @@ end);
 function GenerateReplayInfoFromCurrentGame()
 	
 	local mapWidth, mapHeight = Map.GetGridSize();
+	local initialTurn = Game.GetStartTurn();
 	local finalTurn = Game.GetGameTurn();
 	g_ReplayInfo = {
 		--Populate Generic Info
@@ -1446,12 +1449,14 @@ function GenerateReplayInfoFromCurrentGame()
 			local playerScores = player:GetReplayData();	
 			for ds,v in pairs(playerScores) do
 				for turn, value in pairs(v) do
-					if(scores[turn] == nil) then
-						scores[turn] = {};
+					if(turn >= initialTurn and turn <= finalTurn) then
+						if(scores[turn] == nil) then
+							scores[turn] = {};
+						end
+						
+						local turnData = scores[turn];
+						turnData[ds] = value;
 					end
-					
-					local turnData = scores[turn];
-					turnData[ds] = value;
 				end
 			end
 			

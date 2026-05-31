@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -122962,7 +122962,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS"> 
 			<Text>
-				Stoneworks, Workshops, Windmills, Factories, and Forges may be constructed in any city regardless of that building's requirements. These buildings grant a burst of[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] when completed equal to a fourth of their [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] cost.
+				Stoneworks, Workshops, Windmills, Factories, and Forges may be constructed in any city regardless of that building's requirements. These buildings grant a burst of[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] when completed equal to a eighth of their [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] cost.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT"> 
@@ -132117,7 +132117,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Westernization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_WESTERNIZATION">
-			<Text>Amphitheaters and Opera Houses built 50% faster. These buildings provide +1 [ICON_RESEARCH] Science and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. [ICON_GREAT_WORK] Great Works provide +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_RESEARCH] Science.</Text>
+			<Text>Amphitheaters and Opera Houses built 50% faster. These buildings provide +1 [ICON_RESEARCH] Science and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. [ICON_GREAT_WORK] Great Works provide +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_RESEARCH] Science.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_UC_ATATURK_DESC">
 			<Text>Ataturk</Text>
@@ -133792,7 +133792,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Graveyard of Empires</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_AFGHANISTAN_DURRANI">
-			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Luxury Resources.</Text>
+			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Luxury Resources in cities which are at least 5 [ICON_CITIZEN] Population.</Text>
 		</Row>
 		<!--HAWAII-->
 		<Row Tag="TXT_KEY_CIV_JFD_HAWAII_ADJECTIVE">
@@ -133832,7 +133832,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>American Cession</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_JFD_HAWAII_TEXT_5">
-			<Text>As the House of Kamehameha ended its rule over Hawai’i in 1872, the House of Kalakaua seated the throne. Initially Lunalilo won the election to rule, but his death after thirteen months placed the only remaining male relative of Kamehameha, Kalakaua as king. By this time American influence was well established; at the start of the 19th century American Protestant missions settled in Hawai’i and gained wealth and influence rapidly. They prohibited traditions they disliked, Reverend Amos Starr Cooke established a school to educate the royal family and its future monarchs. His relations with the king earned him an unofficial position as advisor to King Kamehameha III in 1843 where devised a land reform granting foreigners the ability to buy land from locals so as to plant sugarcane. Cooke and other missionaries became big landholders in Hawai’i, and from sugar production took hold of the economy.[NEWLINE][NEWLINE]A free trade agreement between the United States and the Kingdom of Hawai’i was drafted in 1875, the Reciprocity Treaty. It granted duty-free importation of Hawaiian sugar into the States, further promoting plantation growth, held largely by the foreigners. Later that year the US demanded the cession of what is now Pearl Harbour, Hawaiians protested on the streets until the revolt was choked by US marines. The treaty also allowed similar transactions with rice as rice was also a major crop. This attracted Chinese and Japanese immigration into Hawai’i to support the sugar industry and expand the cultivation of the rice.[NEWLINE][NEWLINE]Over the course of eleven years, starting in 1887, revolts sprung up from the white minorities; beginning with the formation of the Reform Party and their armed militia, the Honolulu Rifles. The militia and members of the cabinet seized the palace and forced King David Kalakaua into proclaiming their bill. Forcing the Bayonet Constitution, the militia striped the authority of the monarchy bare and set about disenfranchising the Asian population, giving three-quarters of the vote to white Europeans and Americans. The following year a plot to overthrow the king was exposed. By 1889 a rebellion of natives led by Colonel Robert Wilcox attempted to depose the unpopular constitution and storm the palace. The Wilcox Rebellions were crushed by the Honolulu Rifles. When the king died in 1891 Lili’uokalani ascended and immediately altered the constitution to restore the monarch’s authority. Unsettled by the turn of events a group of white men formed the Committee of Safety in January 14 1983, the primary goal of the party was the unseat the queen and annex Hawai’i to the United States. In just three days the States Government summoned a company of Marines and sailors to land and assume positions in US Legation and Consulate, establishing the Provisional Government of Hawaii. By January 17 Lili’uokalani abdicated under this pressure, yielding authority and pleading for justice.[NEWLINE][NEWLINE]Fear grew for the Hawaiian whites of a US intervention to restore the monarchy, thus prompting the Republic of Hawaii on July 4, the American Independance Day, 1894 under the presidency of Sanford Dole. The 1895 Counter-Revolution led by Colonels Robert Nowlein and Wilcox attempted to remove the republic and restore the queen to the throne, both colonels and Lili’uokalani were captured and imprisoned. Seeking to annex Hawaii as an American territory President William McKinley signed the Newlands Resolution on July 7 1889, ending Hawaiian independence.</Text>
+			<Text>As the House of Kamehameha ended its rule over Hawai’i in 1872, the House of Kalakaua seated the throne. Initially Lunalilo won the election to rule, but his death after thirteen months placed the only remaining male relative of Kamehameha, Kalakaua as king. By this time American influence was well established; at the start of the 19th century American Protestant missions settled in Hawai’i and gained wealth and influence rapidly. They prohibited traditions they disliked, Reverend Amos Starr Cooke established a school to educate the royal family and its future monarchs. His relations with the king earned him an unofficial position as advisor to King Kamehameha III in 1843 where devised a land reform granting foreigners the ability to buy land from locals so as to plant sugarcane. Cooke and other missionaries became big landholders in Hawai’i, and from sugar production took hold of the economy.[NEWLINE][NEWLINE]A free trade agreement between the United States and the Kingdom of Hawai’i was drafted in 1875, the Reciprocity Treaty. It granted duty-free importation of Hawaiian sugar into the States, further promoting plantation growth, held largely by the foreigners. Later that year the US demanded the cession of what is now Pearl Harbour, Hawaiians protested on the streets until the revolt was choked by US marines. The treaty also allowed similar transactions with rice as rice was also a major crop. This attracted Chinese and Japanese immigration into Hawai’i to support the sugar industry and expand the cultivation of the rice.[NEWLINE][NEWLINE]Over the course of eleven years, starting in 1887, revolts sprung up from the white minorities; beginning with the formation of the Reform Party and their armed militia, the Honolulu Rifles. The militia and members of the cabinet seized the palace and forced King David Kalakaua into proclaiming their bill. Forcing the Bayonet Constitution, the militia striped the authority of the monarchy bare and set about disenfranchising the Asian population, giving three-quarters of the vote to white Europeans and Americans. The following year a plot to overthrow the king was exposed. By 1889 a rebellion of natives led by Colonel Robert Wilcox attempted to depose the unpopular constitution and storm the palace. The Wilcox Rebellions were crushed by the Honolulu Rifles. When the king died in 1891 Lili’uokalani ascended and immediately altered the constitution to restore the monarch’s authority. Unsettled by the turn of events a group of white men formed the Committee of Safety in January 14 1983, the primary goal of the party was the unseat the queen and annex Hawai’i to the United States. In just three days the States Government summoned a company of Marines and sailors to land and assume positions in US Legation and Consulate, establishing the Provisional Government of Hawaii. By January 17 Lili’uokalani abdicated under this pressure, yielding authority and pleading for justice.[NEWLINE][NEWLINE]Fear grew for the Hawaiian whites of a US intervention to restore the monarchy, thus prompting the Republic of Hawaii on July 4, the American Independence Day, 1894 under the presidency of Sanford Dole. The 1895 Counter-Revolution led by Colonels Robert Nowlein and Wilcox attempted to remove the republic and restore the queen to the throne, both colonels and Lili’uokalani were captured and imprisoned. Seeking to annex Hawaii as an American territory President William McKinley signed the Newlands Resolution on July 7 1889, ending Hawaiian independence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_JFD_HAWAII_HEADING_6">
 			<Text>20th Century Hawaii</Text>
@@ -134539,7 +134539,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>An Estate is a type of rural residence, often big, expensive and lavishly decorated. As a seat of the local noble, an estate was a measure of his, or hers, personal wealth and social standing. In Poland-Lithuania, estates followed Western architectural trends, and were often small masterpieces of Renaissance, Mannerist and Baroque art. The further east - where lands were more sparsely populated - the bigger the estates were, and rivalled royal palaces in size and wealth. An estate would often also encompass large swathes of arable land, meadows and pastures. Produce and livestock from those lands was the primary source of income for the estate. The richest magnates often employed private armies to secure their possessions against Cossack and Tartar raids - or even against royal forces, if a noble was at odds with the king. [NEWLINE][NEWLINE]After World War I, noble titles in the Republic of Poland were abolished and by the end of World War II a large portion of the old nobility fled the country. A new communist government redistributed the remaining estates, but many of them fell into disrepair. In recent years, numerous old residences across the country were renovated and turned into museums, open to general public.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_JFD_ESTATE_HELP">
-			<Text>Each source of [ICON_RES_HORSE] Horses [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produce +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. +1 [ICON_HAPPINESS_1] Local Happiness for each different type of these resources improved and worked by the city.[NEWLINE][NEWLINE]City must have a Market.</Text>
+			<Text>Each source of [ICON_RES_HORSE] Horses [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produce +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. +1 [ICON_HAPPINESS_1] Local Happiness for each different type of these resources improved and worked by the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_JFD_ESTATE_STRATEGY">
 			<Text>The Estate is the unique Market for Poland-Lithuania. Like a Market, the Estate increases the city's [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] output. In addition, however, it increases the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] output on sources of [ICON_RES_HORSE] Horses [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle, and provides +1 [ICON_HAPPINESS_1] Local Happiness for the city for every different type of Pasture-based resource improved and worked. Ensure there is plenty of pastured land for your Estates to work to reap the benefits of a content nobility.</Text>
@@ -135861,7 +135861,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Eureka</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_GOLD">
-			<Text>Expand to Mining resources within 2 tiles when a city is founded. Constructing a Mine on a resource tile yields 5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].</Text>
+			<Text>Expand to Mining resources within 2 tiles when a city is founded.</Text>
 		</Row>
 		<!-- City Names-->
 		<Row Tag="TXT_KEY_CITY_NAME_CALIFORNIA_0">
@@ -136212,7 +136212,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>49er</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_CALI_WORKER">
-			<Text>Constructs Mines twice as fast</Text>
+			<Text>Constructs Mines twice as fast. Constructing a Mine on a resource tile yields 5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GUNNAR">
 			<Text>Gunnar</Text>
@@ -136233,13 +136233,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Field Hospital</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_FIELD_HOSPITAL_HELP">
-			<Text>Provides all units trained in this city the Medic 1 promotion. Constructed 50% faster if the [ICON_CAPITAL] Capital is undergoing a WLTKD.</Text>
+			<Text>Provides all units trained in this city the Medic 1 promotion. Constructed 50% faster if the the city constructing it is undergoing a WLTKD.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ROYAL_MARINE">
 			<Text>Royal Marine</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_ROYAL_MARINE">
-			<Text>Receive Blitz and 1 extra [ICON_STRENGTH] Combat Strength if trained during a WLTKD.</Text>
+			<Text>Receive [COLOR_POSITIVE_TEXT]Blitz[ENDCOLOR] if trained during a WLTKD.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_SKALD_STRATEGY">
 			<Text>May be expended to hurry production. Stationing the Skald in a city provides the city with +20% Military unit [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].</Text>
@@ -138333,7 +138333,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Guerrilla war in Cuba was very different to that conducted elsewhere in the world for one primary reason: the concept of “foquismo”. Codified into a proper political theory by Régis Debray after the Cuban Revolution, it centred on the idea that a small paramilitary force could provide a focal point for a popular uprising, which ran counter to the accepted doctrine among revolutionaries that one had to wait for the popular struggle before one could begin the armed struggle. This was inspired by the Maoist idea of “people’s war”, but was unique to Cuba’s revolutionaries - and its use elsewhere to aid the struggles of Marxist rebellions led directly to the death of Che Guevara in Bolivia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
+			<Text>For every other Civilization you have met, receive +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] for every 5[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] their [ICON_CAPITAL] Capital generates each turn. 
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL">
@@ -139654,12 +139654,6 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Text>+15% [ICON_STRENGTH] Strength and +1 [ICON_MOVES] Movement near mountains.</Text>
 	</Row>
 	
-	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE">			
-		<Text>Mountaineer</Text>
-	</Row>
-	<Row Tag="TXT_KEY_PROMOTION_SWISS_MOUNTAINEER_ACTIVE_HELP">			
-		<Text>Currently near a mountain.</Text>
-	</Row>
 
 	<Row Tag="TXT_KEY_CITY_NAME_SWISS_0">			
 		<Text>Bern</Text>
@@ -142842,7 +142836,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 
 		<Row Tag="TXT_KEY_POLICY_ROUND_TABLE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR][NEWLINE][ICON_MINUS] All Mounted units gain +1 [ICON_MOVES] Movement.[NEWLINE][ICON_MINUS] 6 Knights of the Round Table appear in the [ICON_CAPITAL] Capital.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR][NEWLINE][ICON_MINUS] All Mounted and Armored units gain +1 [ICON_MOVES] Movement.[NEWLINE][ICON_MINUS] 6 Knights of the Round Table appear in the [ICON_CAPITAL] Capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_ROUND_TABLE">
 			<Text>Knights of the Round Table</Text>
@@ -142863,14 +142857,14 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_AFFINITY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Affinity[ENDCOLOR][NEWLINE][ICON_MINUS]Provides +10% [ICON_STRENGTH] Combat Strength to all Mounted Units.[NEWLINE][ICON_MINUS] Mounted Units earn experience 50% faster.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Affinity[ENDCOLOR][NEWLINE][ICON_MINUS]Provides +10% [ICON_STRENGTH] Combat Strength to all Mounted and Armored Units.[NEWLINE][ICON_MINUS] Mounted and Armored Units earn experience 50% faster.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_AFFINITY">
 			<Text>Affinity</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_LANDED_KNIGHTS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Landed Knights[ENDCOLOR][NEWLINE][ICON_MINUS]Mounted units gain +10hp when healing.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from Stables.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Landed Knights[ENDCOLOR][NEWLINE][ICON_MINUS]Mounted and Armored units gain +10hp when healing.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from Stables.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LANDED_KNIGHTS">
 			<Text>Landed Knights</Text>
@@ -143548,7 +143542,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Text>Good Evening, Mr. Siegel, cunning and notorious kingpin of Las Vegas. Although your rise to power was cut short, your brash and defiant nature solidified your place as the face of a generation in America's city of lights. After taking part in the assassination of Salvatore Maranzano, the Boss of all Bosses in the American Mafia, you quickly established yourself as a ruthless and cutthroat capo in your own right. Your role as a Mafia power on the West Coast solidified organized crime presences not only in Las Vegas, but throughout California as well.[NEWLINE][NEWLINE]Bugsy, Las Vegas once again requires the service of a ruthless strongman, one who can return the family to its rightful reputation. Can you grease the palms of the powers-that-be, or will you work to conquer your enemies through illicit trade? Can you build a civilization that will stand the test of time?</Text>
 	</Row>
     <Row Tag="TXT_KEY_CITY_NAME_VEGAS_0">
-      <Text>Las Vegas</Text>
+      <Text>The Strip</Text>
     </Row>
 	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_1">
       <Text>MGM Grand</Text>
@@ -143646,7 +143640,33 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
     <Row Tag="TXT_KEY_TRAIT_VEGAS_SHORT">
       <Text>Beating the Odds</Text>
     </Row>
-
+	<Row Tag="TXT_KEY_PROMOTION_COLORADO">
+      <Text>Presidential Escorts</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_COLORADO_HELP">
+      <Text>+2 [ICON_STRENGTH] Combat Strength per 5 [ICON_HAPPINESS_1] Happiness.</Text>
+    </Row>
+	<Replace Tag="TXT_KEY_YIELD_FROM_TRAITS">
+      <Text>{1_Num} {2_IconString} from Traits</Text>
+    </Replace>
+	<Row Tag="TXT_KEY_PRODMOD_MILITARY_WITH_GREAT_WORK">
+       <Text>+{1_Num}% [ICON_PRODUCTION] from filled Great Work buildings</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PRODMOD_WLTKD_TRAIT">
+  <Text>We Love the King Day (+{1_Num}%)[NEWLINE]</Text>
+</Row>
+    <Row Tag="TXT_KEY_PROMOTION_SPARTA">
+      <Text>THIS... IS... SPARTA!!</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_SPARTA_HELP">
+      <Text>+2 [ICON_STRENGTH] Combat Strength when adjacent to 3 enemy military units, +5 [ICON_STRENGTH] Combat Strength when adjacent to 4 or more.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PRODMOD_UNIT_PER_5_FAITH">
+    <Text>Faith: +{1_Num}%[NEWLINE]</Text>
+    </Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_POLICIES">
+  <Text>{1_Num} {2_IconString} from Policies</Text>
+</Row>
 
 
 	</Language_en_US>
