@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.3.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.3.4[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -79052,7 +79052,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADER_ROBF"> 
 			<Text>
-				John A. Macdonald
+				Rob Ford
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_LEADER_SEJONG"> 
@@ -102579,7 +102579,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Armories and Military Academies
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+20% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Armories and Military Academies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -123887,7 +123887,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR"> 
 			<Text>
-				Non-Melee units receive +10% [ICON_STRENGTH] Combat Strength while fighting outside of friendly territory. All cities have +5 [ICON_STRENGTH] Strength.
+				+10% [ICON_STRENGTH] Combat Strength while fighting outside of friendly territory. All cities have +5 [ICON_STRENGTH] Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_WIRR_SHORT"> 
@@ -140592,7 +140592,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>An Improvement Unique to Aksum. It is available at Mining and yields +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [ICON_PEACE] Faith. It can only be built on Quarry Resources ( [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian, [ICON_RES_STONE] Stone). +1 [ICON_PEACE] Faith at the Theology technology.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_CALIFORNIA_STRATEGY">
-			<Text>Provides 1 California 100 unit, which may only be built once. The California 100 is similar to the Cavalry but does NOT replace it. The California has very high [ICON_STRENGTH] Combat Strength (45 vs. 34), 5 [ICON_MOVES] Movement. Provides a non-stacking General buff to units around it. Gains experience 100% faster, but does not start with any experience.</Text>
+			<Text>Unique to California. May only be built once. The California 100 is similar to the Cavalry but does NOT replace it. The California has very high [ICON_STRENGTH] Combat Strength (45 vs. 34), 5 [ICON_MOVES] Movement.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ENGLAND">
 			<Text>England UA</Text>
@@ -143049,7 +143049,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Gaining Prod from Connection</Text>
 		</Row>
 		<Row Tag="TXT_KEY_FOODMOD_MILITARY_PRODUCTION_POLICY">
-			<Text>Gaining Food from Something...</Text>
+			<Text>[NEWLINE][ICON_BULLET]Producing Military Unit: {1_Num}% [ICON_FOOD] Growth</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRADE_ROUTE_AUTO_RESEND">
 			<Text>Auto-resend</Text>
@@ -143666,6 +143666,235 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
     </Row>
 	<Row Tag="TXT_KEY_YIELD_FROM_POLICIES">
   <Text>{1_Num} {2_IconString} from Policies</Text>
+</Row>
+<Replace Tag="TXT_KEY_CHOOSE_INTERNATIONAL_TRADE_ROUTE_ITEM_LOCAL_HAPPINESS">
+  <Text>+{1_Num} [ICON_HAPPINESS_1] Local Happiness</Text>
+</Replace>
+<Replace Tag="TXT_KEY_NO_ACTION_BUILDING_GLOBAL_MUTUALLY_EXCLUSIVE">
+    <Text>
+        [NEWLINE]Only one building from this group may exist in your empire. Already have or building: {1_BuildingName:textkey}
+    </Text>
+</Replace>
+<Row Tag="TXT_KEY_NO_ACTION_UNIT_TRAIN_ONCE_PER_CIV">
+  <Text>Only one of this unit may be trained per civilization per game.</Text>
+</Row>
+
+
+<Row Tag="TXT_KEY_CITY_NAME_BENGAL_0">
+			<Text>Murshidabad</Text>
+		</Row>
+<Row Tag="TXT_KEY_CITY_NAME_BENGAL_1">
+			<Text>Hooghly</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_2">
+			<Text>Dhaka</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_3">
+			<Text>Kolkata</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_4">
+			<Text>Chittagong</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_5">
+			<Text>Patna</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_6">
+			<Text>Darbhanga</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_7">
+			<Text>Midnapore</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_8">
+			<Text>Goraghat</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_9">
+			<Text>Sylhet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_10">
+			<Text>Rangupur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_11">
+			<Text>Sonargaon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_12">
+			<Text>Nasirabad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_13">
+			<Text>Plassey</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_14">
+			<Text>Hajipur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_15">
+			<Text>Fathabad</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_16">
+			<Text>Jessore</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_17">
+			<Text>Durgapur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_18">
+			<Text>Khulna</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_19">
+			<Text>Motijheel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_20">
+			<Text>Kishenagur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_21">
+			<Text>Serampore</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_22">
+			<Text>Mahmudpur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_BENGAL_23">
+			<Text>Rajshahi</Text>
+		</Row>
+
+
+		<!-- Leader -->
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL">
+			<Text>The All Seeing Elephant</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_HEADING_1">
+			<Text>Early Years</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_TEXT_1">
+			<Text>The All Seeing Elephant was, in his early years, a governor of the province of ELEPHANT LAND. Known for inclusive policies, The All Seeing Elephant made a quick enemy in Bill Dover- a local Trebuchet craftsman. The All Seeing Elephant wasn't pleased with the idea that he would soon serve under Bill's descendant, and was later convinced that he would be the better ruler. Preparing to take over Bengal, he received support from the Mughal Emperor to take power. Taking the capital of Bengal, Murshidabad, The All Seeing Elephant quickly assumed the title of Nawab and sent a gracious donation to the Mughal Emperor to thank him for the support. For this, The All Seeing Elephant received numerous titles.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_HEADING_2">
+			<Text>Rule and Policies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_TEXT_2">
+			<Text>Known to be as brave as he was generous, SThe All Seeing Elephant was a ruler of considerable skill. The All Seeing Elephant's policies were inclusive, including towards the Hindu Zamindars who were previously kept in confinement under Bill Dover. He was an excellent economic administrator, and liberally spent treasury funds on public welfare. Surrounded by powerful advisors, The All Seeing Elephant's reign showcased prosperity in the Bengal region. There were no leaders of Bengal who exemlified the splendor of the Region as much as The All Seeing Elephant.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_HEADING_3">
+			<Text>Death and Legacy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_TEXT_3">
+			<Text>Shuja-ud-Din, while known as a fierce warrior, preferred not to engage in conflict. When Nader Shah of Iran started his conflicts with the Mughal Empire, The All Seeing Elephant fell ill shortly after and did not provide any military assistance, preferring to secure the safety for those close to him, including his son and successor, Sarfaraz Khan. At the time of The All Seeing Elephant's death, Nader Shah invaded Delhi. No successor of The All Seeing Elephant ever grew as much influence or skill as he himself. After his death, he remained a notable figure even in the mind of foreign personalities- with many noting his benevolence and faithfulness.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_NAME">
+			<Text>The All Seeing Elephant</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_SUBTITLE">
+			<Text>Leader of Bengal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_TITLES_1">
+			<Text>Nawab Nazim of Bengal, Bihar and Orissa</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA_LIVED">
+			<Text>1670 - August 1739</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_DAWN_ERJAR_BENGAL_TEXT">
+			<Text>May God smile upon you, Shuja-ud-Din Muhammad Khan! The state you inherited was not an open one. Your predecessor was cold and unfriendly, and his policies even moreso. However, when you took over with the support of the Mughals, you were determined to create a benevolent nation. Your kindness was well-known, as was your ferocity in war. Your kindness was well-known, as was your ferocity in war. No man in Bengal was a just as you were, nor as inspiring. Truly you were deserving of the titles Guardian of the Country, Hero of the State, and Lion in War. [NEWLINE][NEWLINE]Alas, the prosperity of Bengal drew unparalleled envy and greedy forces. Your successors, not a fraction of the leader you were, could not halt them. Can you rebuild the legacy of the Bengali people? Can you establish an unwavering legacy that shines in the light of God? Can you build a Civilization that can stand the test of time?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_BENGAL_SHORT">
+			<Text>Paradise of Nations</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_BENGAL">
+			<Text>Cities send [ICON_FOOD] Food and [ICON_PRODUCTION] Production to other cities on the same river based on the number of specialists. Manufactories increase the yields of trade routes in the nearest city by 3% (max 15%).</Text>
+		</Row>
+			<Row Tag="TXT_KEY_CIV_ERJAR_BENGAL_ADJECTIVE">
+			<Text>Bengali</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_ERJAR_BENGAL_DESC">
+			<Text>Bengal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_ERJAR_BENGAL_SHORT_DESC">
+			<Text>Bengal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_1">
+			<Text>Geographic Importance</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_1">
+			<Text>Bengal, situated on the apex of the Bay of Bengal and on the banks of the fertile Ganges delta is uniquely situation to be the centre of the world's population. Situated at the perfect latitude at the crossroads of the most populous yields of the world, Bengal is the world's city.[NEWLINE][NEWLINE] It is no surprise that civilisation dates back four millennia recorded as far away as the Greeks as the Gangaridai region. Ancient Bengal was home to several kingdoms that stretched their influence out into ancient colonies and traded as far away as Arabia. Thalassocracies reigned at the entrepot of the maritime silk road and was a prized possession of several pan-Indian empires, the Gauda Kingdom and Pala Empire.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_2">
+			<Text>Islamic Conquests and the Sultanate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_2">
+			<Text>The Muslim conquest of the Indian subcontinent brought Bengal into the Islamic world. In the 13th century, Bengal was a province of the Delhi Sultanate. In 1352, Ilyas Shah created an independent Bengal Sultanate that would rule for two centuries where Bengal because a mighty trade kingdom and Sufism delved further into Bengal. Bengali literature became to replace the strong hold of Sanskrit and the region slowly Islamised. [NEWLINE][NEWLINE]The Sultanate began to decline in the late 16th and early 17th century. The region came under the suzerainty of the Mughal Empire and was the wealthiest province of the Empire.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_3">
+			<Text>The Nawabate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_3">
+			<Text>The Nawab of Bengal was the hereditary rule of the Bengal Subah, or autonomous province. The title of Nawab was comparable to Grand Dukes in Europe. By the early 18th century, the Nawab of Bengal was a de facto independent ruler who oversaw the provinces of Bengal, Bihar, and Orissa. The Nawabs were the backbone of the Mughal court and became one of the wealthiest rulers of the world able to assert their independence to the Mughals given the declining power of Mughal dynasties.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_4">
+			<Text>Proto Industrialization</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_4">
+			<Text>The period of Nawab rule was also a period of proto industrialization. The Bengal Sultanate before them had established Bengal as a major trading power with the ability to trade the resources of South Asia to the rest of the world. The textiles industry was particularly important and lucrative, and Bengal-Bihar-Orissa became a major production centre for cotton muslin cloth and silk cloth. Aurangs, or workshops, were created to make the textile production more efficient and the massive amount of people added to the factories set up in the cities of Bengal. Beyond textiles, factories to make ships, gunpowder and metal were also set up in the region. All the extra production further accelerated Bengal's lucrativeness to traders, particularly the British.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_5">
+			<Text>British East India Company</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_5">
+			<Text>Through some rights given by Nawabs, the British East India Company set up a base around Calcutta alongside other European companies looking to produce and trade the massively lucrative products of Bengal. Eventually with Industrialised British production lines, the British East India Company eventually managed to rival the authorities of the Nawabs after Maratha invasions of the region. The British refused to pay taxes and incited anger.[NEWLINE][NEWLINE]The Nawab Siraj-ud-Daulah took drastic action by sieging Calcutta which prompted a British counter-defence that defeated Siraj in 1757. Mir Jafar was installed as a puppet and his successor tried to stop the British but was unable to. The Nawab of Bengal continued to reign under the British and an attempt by the Mughal Emperor Shah Alam to stop it only paved the road for Britain to move into India. It took until 1858 for the British to abolish the symbolic authority of the Mughals and create new titles for the Nawabs. Calcutta would become the de facto capital of British India as Bengal became Britain's strongest hold on the subcontinent.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_6">
+			<Text>India, Pakistan, and Bangladesh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_6">
+			<Text>At the turn of the 20th century, the Indian Independence movement was fuelled by growing frustration of Indian intellectuals who were barred from participating in their own government. The British constructed institutions of higher learning in India, giving the Indians the general understanding that they could take over control of the instruments of government once they had received the proper education and served the necessary apprenticeships. It soon became apparent that these were hollow promises, as the British kept the higher offices for themselves and froze out the most promising native candidates, no matter how brilliantly they did in university. This was a disastrous policy for the British, for it created a class of highly-educated, highly-dissatisfied Indians.[NEWLINE][NEWLINE]In the meantime, Muslim Indians feared that their interests would not be served by the majority Hindu Indian National Congress, and they created a parallel organization, the Muslim League, to fight for Muslim independence. In 1947 the British Parliament passed the Indian Independence Act. The Act recognized two countries: Hindu India and Muslim Pakistan. Pakistan was divided into two sections, one on the east and the other on the west. Nearly 15 million people were displaced during the disintegration of India: Hindus fled from the newly created Pakistan into Hindu India, and Muslims fled India into Muslim Pakistan. Perhaps one million people died during the upheaval.[NEWLINE][NEWLINE]The new nations were openly hostile to each other, and over the years have fought several wars. Much of the tension has been related to border disputes. In 1971 India intervened in a civil war in East Pakistan, which gained its independence from West Pakistan and became the nation of Bangladesh.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_HEADING_7">
+			<Text>West Bengal and Bangladesh</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_7">
+			<Text>Bangladesh today is a parliamentary democracy with a very dense population facing severe issues with climate change and natural disasters. Bengal is split along the border with the Indian state of West Bengal. West Bengal is home to Kolkata (Calcutta) and is 70.54% Hindu. Not all West Bengal is Bengali, but much of the lands were part of the historical region of Bengal and contains both Murshidabad and Kolkata. West Bengal is also the fourth most populous state in India and the sixth largest state economy.[NEWLINE][NEWLINE] The People's Republic of Bangladesh forms the eastern part of Bengal alongside a few territories like Sylhet and the Chittagong hills. Bangladesh is the eighth most populous county and the most densely populated country on earth with more than 500 square miles. It is the only country today created based on language and ethnicity explicitly with 98% of the region being Bengali. Islam remains a state religion in this secular state. It stands today as the world's city the size of a country.</Text>
+		</Row>
+		<!--UA Paradise of Nations-->
+		<Row Tag="TXT_KEY_TRAIT_ERJAR_BENGAL_SHORT">
+			<Text>Paradise of Nations</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_ERJAR_BENGAL">
+			<Text>All newly founded cities spawn a [ICON_RES_IVORY] Ivory tile on the city plot. Has vision of all enemy Trebuchets.</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_BIG_ELEPHANT_XBOW">
+			<Text>BIG ELEPHANT XBOW</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_BIG_ELEPHANT_XBOW">
+			<Text>Crossbowman replacement available to Bengal. Costs more [ICON_PRODUCTION] Production to train. Performs a preliminary ranged attack when attacking a unit. +100% [ICON_STRENGTH] Combat Strength when attacking Trebuchets</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_BIGGER_ELEPHANT">
+			<Text>BIGGER ELEPHANT</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_BIGGER_ELEPHANT">
+			<Text>Knight replacement available to Bengal. 20% cheaper to build. +100% [ICON_STRENGTH] Combat Strength when attacking Trebuchets</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_OMEGA_ELEPHANT">
+			<Text>OMEGA ELEPHANT</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_OMEGA_ELEPHANT">
+			<Text>Cavalry replacement available to Bengal. Has 1 less [ICON_MOVES] Movement, but +2 [ICON_STRENGTH] Combat Strength. +100% [ICON_STRENGTH] Combat Strength when attacking Trebuchets</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_BIG_ELEPHANT">
+			<Text>Elephant Spit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_BIG_ELEPHANT_HELP">
+			<Text>Performs a preliminary Ranged attack when initiating an attack</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_ELEPHANT">
+			<Text>If They Know, They May Destroy.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_ELEPHANT_HELP">
+			<Text>+100% [ICON_STRENGTH] Combat Strength when attacking Trebuchets</Text>
+		</Row>
+<Row Tag="TXT_KEY_PRODMOD_SKIRM_EXCESS_FOOD_CONVERSION">
+    <Text>[NEWLINE][ICON_BULLET]From excess [COLOR_GREEN][ICON_FOOD] Food[ENDCOLOR] ({2_Num}%): +{1_Num} [ICON_PRODUCTION]</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_EUPANEL_COMBAT_BONUS_PER_LEVEL">
+    <Text>Promotion Level Combat Bonus</Text>
 </Row>
 
 

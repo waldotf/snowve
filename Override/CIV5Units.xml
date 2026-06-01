@@ -12215,6 +12215,21 @@
 			<Asset>SV_SiameseWarElephant.dds</Asset> 
 		</Row>
 		<Row> 
+			<StrategicViewType>ART_DEF_UNIT_BIG_ELEPHANT</StrategicViewType> 
+			<TileType>Unit</TileType> 
+			<Asset>SV_SiameseWarElephant.dds</Asset> 
+		</Row>
+		<Row> 
+			<StrategicViewType>ART_DEF_UNIT_BIGGER_ELEPHANT</StrategicViewType> 
+			<TileType>Unit</TileType> 
+			<Asset>SV_SiameseWarElephant.dds</Asset> 
+		</Row>
+		<Row> 
+			<StrategicViewType>ART_DEF_UNIT_OMEGA_ELEPHANT</StrategicViewType> 
+			<TileType>Unit</TileType> 
+			<Asset>SV_SiameseWarElephant.dds</Asset> 
+		</Row>
+		<Row> 
 			<StrategicViewType>ART_DEF_UNIT_U_SONGHAI_MUSLIMCAVALRY</StrategicViewType> 
 			<TileType>Unit</TileType> 
 			<Asset>SV_MuslimCavalry.dds</Asset> 
@@ -13488,6 +13503,21 @@
 			<UnitInfoType>ART_DEF_UNIT_U_SIAMESE_WARELEPHANT</UnitInfoType> 
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_U_SIAMESE_WARELEPHANT</UnitMemberInfoType> 
 			<NumMembers>2</NumMembers> 
+		</Row>
+		<Row> 
+			<UnitInfoType>ART_DEF_UNIT_BIG_ELEPHANT</UnitInfoType> 
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_BIG_ELEPHANT</UnitMemberInfoType> 
+			<NumMembers>1</NumMembers> 
+		</Row>
+		<Row> 
+			<UnitInfoType>ART_DEF_UNIT_BIGGER_ELEPHANT</UnitInfoType> 
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_BIGGER_ELEPHANT</UnitMemberInfoType> 
+			<NumMembers>1</NumMembers> 
+		</Row>
+		<Row> 
+			<UnitInfoType>ART_DEF_UNIT_OMEGA_ELEPHANT</UnitInfoType> 
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OMEGA_ELEPHANT</UnitMemberInfoType> 
+			<NumMembers>1</NumMembers> 
 		</Row>
 		<Row> 
 			<UnitInfoType>ART_DEF_UNIT_U_SONGHAI_MUSLIMCAVALRY</UnitInfoType> 
@@ -15027,6 +15057,21 @@
 		</Row>
 		<Row> 
 			<Type>ART_DEF_UNIT_U_SIAMESE_WARELEPHANT</Type> 
+			<DamageStates>1</DamageStates> 
+			<Formation>ChariotElephant</Formation> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_BIG_ELEPHANT</Type> 
+			<DamageStates>1</DamageStates> 
+			<Formation>ChariotElephant</Formation> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_BIGGER_ELEPHANT</Type> 
+			<DamageStates>1</DamageStates> 
+			<Formation>ChariotElephant</Formation> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_OMEGA_ELEPHANT</Type> 
 			<DamageStates>1</DamageStates> 
 			<Formation>ChariotElephant</Formation> 
 		</Row>
@@ -16831,6 +16876,61 @@
 		</Row>
 		<Row> 
 			<UnitMemberType>ART_DEF_UNIT_MEMBER_U_SIAMESE_WARELEPHANT</UnitMemberType> 
+			<Index>1</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>20</VisKillStrengthMin> 
+			<VisKillStrengthMax>30</VisKillStrengthMax> 
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag> 
+			<MissTargetSlopRadius>10</MissTargetSlopRadius> 
+		</Row>
+
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_BIG_ELEPHANT</UnitMemberType> 
+			<Index>0</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>10</VisKillStrengthMin> 
+			<VisKillStrengthMax>25</VisKillStrengthMax> 
+			<WeaponTypeTag>METAL</WeaponTypeTag> 
+			<WeaponTypeSoundOverrideTag>SPEAR</WeaponTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_BIG_ELEPHANT</UnitMemberType> 
+			<Index>1</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>20</VisKillStrengthMin> 
+			<VisKillStrengthMax>30</VisKillStrengthMax> 
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag> 
+			<MissTargetSlopRadius>10</MissTargetSlopRadius> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_BIGGER_ELEPHANT</UnitMemberType> 
+			<Index>0</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>10</VisKillStrengthMin> 
+			<VisKillStrengthMax>25</VisKillStrengthMax> 
+			<WeaponTypeTag>METAL</WeaponTypeTag> 
+			<WeaponTypeSoundOverrideTag>SPEAR</WeaponTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_BIGGER_ELEPHANT</UnitMemberType> 
+			<Index>1</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>20</VisKillStrengthMin> 
+			<VisKillStrengthMax>30</VisKillStrengthMax> 
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag> 
+			<MissTargetSlopRadius>10</MissTargetSlopRadius> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OMEGA_ELEPHANT</UnitMemberType> 
+			<Index>0</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>10</VisKillStrengthMin> 
+			<VisKillStrengthMax>25</VisKillStrengthMax> 
+			<WeaponTypeTag>METAL</WeaponTypeTag> 
+			<WeaponTypeSoundOverrideTag>SPEAR</WeaponTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OMEGA_ELEPHANT</UnitMemberType> 
 			<Index>1</Index> 
 			<SubIndex>0</SubIndex> 
 			<VisKillStrengthMin>20</VisKillStrengthMin> 
@@ -19211,6 +19311,57 @@
 		</Row>
 		<Row> 
 			<UnitMemberType>ART_DEF_UNIT_MEMBER_U_SIAMESE_WARELEPHANT</UnitMemberType> 
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions> 
+			<MoveRadius>7</MoveRadius> 
+			<ShortMoveRadius>24</ShortMoveRadius> 
+			<ShortMoveRate>0.34999999403954</ShortMoveRate> 
+			<TurnRateMin>0.5</TurnRateMin> 
+			<TurnRateMax>0.75</TurnRateMax> 
+			<TurnFacingRateMin>15</TurnFacingRateMin> 
+			<TurnFacingRateMax>20</TurnFacingRateMax> 
+			<TargetHeight>12</TargetHeight> 
+			<HasStationaryMelee>1</HasStationaryMelee> 
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
+			<ReformBeforeCombat>2</ReformBeforeCombat> 
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions> 
+			<RushAttackFormation>ChariotElephant</RushAttackFormation> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_BIG_ELEPHANT</UnitMemberType> 
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions> 
+			<MoveRadius>7</MoveRadius> 
+			<ShortMoveRadius>24</ShortMoveRadius> 
+			<ShortMoveRate>0.34999999403954</ShortMoveRate> 
+			<TurnRateMin>0.5</TurnRateMin> 
+			<TurnRateMax>0.75</TurnRateMax> 
+			<TurnFacingRateMin>15</TurnFacingRateMin> 
+			<TurnFacingRateMax>20</TurnFacingRateMax> 
+			<TargetHeight>12</TargetHeight> 
+			<HasStationaryMelee>1</HasStationaryMelee> 
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
+			<ReformBeforeCombat>2</ReformBeforeCombat> 
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions> 
+			<RushAttackFormation>ChariotElephant</RushAttackFormation> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_BIGGER_ELEPHANT</UnitMemberType> 
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions> 
+			<MoveRadius>7</MoveRadius> 
+			<ShortMoveRadius>24</ShortMoveRadius> 
+			<ShortMoveRate>0.34999999403954</ShortMoveRate> 
+			<TurnRateMin>0.5</TurnRateMin> 
+			<TurnRateMax>0.75</TurnRateMax> 
+			<TurnFacingRateMin>15</TurnFacingRateMin> 
+			<TurnFacingRateMax>20</TurnFacingRateMax> 
+			<TargetHeight>12</TargetHeight> 
+			<HasStationaryMelee>1</HasStationaryMelee> 
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
+			<ReformBeforeCombat>2</ReformBeforeCombat> 
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions> 
+			<RushAttackFormation>ChariotElephant</RushAttackFormation> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OMEGA_RULE</UnitMemberType> 
 			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions> 
 			<MoveRadius>7</MoveRadius> 
 			<ShortMoveRadius>24</ShortMoveRadius> 
@@ -21611,6 +21762,27 @@
 		<Row> 
 			<Type>ART_DEF_UNIT_MEMBER_U_SIAMESE_WARELEPHANT</Type> 
 			<Scale>0.11999999731779</Scale> 
+			<Model>Assets/Units/U_Siamese_WarElephant/U_Siamese_WarElephant.fxsxml</Model> 
+			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_MEMBER_BIG_ELEPHANT</Type> 
+			<Scale>0.2</Scale> 
+			<Model>Assets/Units/U_Siamese_WarElephant/U_Siamese_WarElephant.fxsxml</Model> 
+			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_MEMBER_BIGGER_ELEPHANT</Type> 
+			<Scale>0.35</Scale> 
+			<Model>Assets/Units/U_Siamese_WarElephant/U_Siamese_WarElephant.fxsxml</Model> 
+			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_MEMBER_OMEGA_ELEPHANT</Type> 
+			<Scale>0.5</Scale> 
 			<Model>Assets/Units/U_Siamese_WarElephant/U_Siamese_WarElephant.fxsxml</Model> 
 			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
@@ -33094,18 +33266,6 @@
 			<Monument>false</Monument> 
 		</Row>
 		<Row> 
-			<ID>155</ID> 
-			<Type>BUILDINGCLASS_GRAND_MONUMENT</Type> 
-			<Description>TXT_KEY_BUILDING_GRAND_MONUMENT_DESC</Description> 
-			<DefaultBuilding>BUILDING_GRAND_MONUMENT</DefaultBuilding> 
-			<MaxGlobalInstances>-1</MaxGlobalInstances> 
-			<MaxTeamInstances>-1</MaxTeamInstances> 
-			<MaxPlayerInstances>1</MaxPlayerInstances> 
-			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
-			<NoLimit>false</NoLimit> 
-			<Monument>false</Monument> 
-		</Row>
-		<Row> 
 			<ID>156</ID> 
 			<Type>BUILDINGCLASS_SCRIPTORIUM</Type> 
 			<Description>TXT_KEY_BUILDING_SCRIPTORIUM_DESC</Description> 
@@ -36879,11 +37039,6 @@
 			<NumUnits>1</NumUnits> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_CALIFORNIA</BuildingType> 
-			<UnitType>UNIT_CALIFORNIA</UnitType> 
-			<NumUnits>1</NumUnits> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_HAWAII</BuildingType> 
 			<UnitType>UNIT_SETTLER</UnitType> 
 			<NumUnits>1</NumUnits> 
@@ -37512,41 +37667,6 @@
 
 		<Row> 
 			<BuildingType>BUILDING_HAWAII</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_STARLA</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_SAMMY</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CUBS</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TICKLES</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_POUNCER</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MAGPIE</BuildingType> 
-			<ResourceType>RESOURCE_SLAVES</ResourceType> 
-			<Cost>1</Cost> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_LUNA</BuildingType> 
 			<ResourceType>RESOURCE_SLAVES</ResourceType> 
 			<Cost>1</Cost> 
 		</Row>
@@ -43293,7 +43413,6 @@
 		<Column name="ResourceSpawn" type="text" default="NO_RESOURCE" />
 		<Column name="FaithBuilding" type="boolean" default="false" />
 		<Column name="BeliefType" type="text"  default="NULL"/>
-		<Column name="Civilization" type="text"  default="NULL"/>
 		<Column name="EraSkip" type="boolean" default="false" />
 		<Column name="TeamFaithCost" type="integer" default="0" />
 		<Column name="Lake" type="boolean" default="false" />
@@ -43306,6 +43425,8 @@
 		<Column name="WLTKDProductionModifier" type="integer" default="0" />
 		<Column name="UnitProductionModifierPer5Faith" type="integer" default="0" />
 		<Column name="TraitType" type="text" default="NULL" />
+		<Column name="NationalWonder" type="boolean" default="false" />
+		<Column name="GlobalMutuallyExclusiveGroup" type="integer" default="-1"/>
 	</Table> 
 	<Buildings>
 		<Delete />
@@ -44415,6 +44536,7 @@
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>31</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>56</ID> 
@@ -44434,6 +44556,7 @@
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech> 
 			<PortraitIndex>46</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>57</ID> 
@@ -44456,6 +44579,7 @@
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>32</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>58</ID> 
@@ -44500,6 +44624,7 @@
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>60</ID> 
@@ -44520,6 +44645,7 @@
 			<PrereqTech>TECH_MACHINERY</PrereqTech> 
 			<PortraitIndex>47</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>61</ID> 
@@ -44529,7 +44655,6 @@
 			<Strategy>TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY</Help> 
 			<ThemingBonusHelp>TXT_KEY_OXFORD_UNIVERSITY_THEMING_BONUS_HELP</ThemingBonusHelp> 
-			 
 			<NeverCapture>true</NeverCapture> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>100</Cost> 
@@ -44543,6 +44668,7 @@
 			<GreatWorkCount>2</GreatWorkCount> 
 			<PortraitIndex>44</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>62</ID> 
@@ -44567,6 +44693,7 @@
 			<GreatWorkCount>3</GreatWorkCount> 
 			<PortraitIndex>52</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>63</ID> 
@@ -45928,6 +46055,7 @@
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>143</ID> 
@@ -46671,6 +46799,7 @@
 			<PrereqTech>TECH_MACHINERY</PrereqTech> 
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>180</ID> 
@@ -46728,26 +46857,6 @@
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech> 
 			<PortraitIndex>5</PortraitIndex> 
 			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas> 
-		</Row>
-		<Row> 
-			<ID>191</ID> 
-			<Type>BUILDING_GRAND_MONUMENT</Type> 
-			<Description>TXT_KEY_BUILDING_GRAND_MONUMENT_DESC</Description> 
-			<Civilopedia>TXT_KEY_BUILDING_GRAND_MONUMENT_PEDIA</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_GRAND_MONUMENT_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_GRAND_MONUMENT_STRATEGY</Help> 
-			 
-			<NeverCapture>true</NeverCapture> 
-			<NukeImmune>true</NukeImmune> 
-			<Cost>-1</Cost> 
-			<HurryCostModifier>-1</HurryCostModifier> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<FreePolicies>1</FreePolicies> 
-			<BuildingClass>BUILDINGCLASS_GRAND_MONUMENT</BuildingClass> 
-			<ArtDefineTag>MONUMENT</ArtDefineTag> 
-			<GreatWorkCount>-1</GreatWorkCount> 
-			<PortraitIndex>43</PortraitIndex> 
-			<IconAtlas>BW_ATLAS_2</IconAtlas> 
 		</Row>
 		<Row> 
 			<ID>192</ID> 
@@ -46850,6 +46959,7 @@
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech> 
 			<PortraitIndex>24</PortraitIndex> 
 			<IconAtlas>LEKMOD_BUILDING_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<Type>BUILDING_BARAY</Type> 
@@ -46891,6 +47001,7 @@
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<Type>BUILDING_BRUNE</Type> 
@@ -47046,6 +47157,7 @@
 			<PrereqTech>TECH_GUILDS</PrereqTech> 
 			<PortraitIndex>20</PortraitIndex> 
 			<IconAtlas>LEKMOD_BUILDING_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<Type>BUILDING_TRADINGPOST</Type> 
@@ -47298,6 +47410,7 @@
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech> 
 			<PortraitIndex>6</PortraitIndex> 
 			<IconAtlas>EXPANSION_SCEN_WONDER_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN</Type> 
@@ -48332,19 +48445,7 @@
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>32</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
-		</Row>
-		<Row> 
-			<ID>537</ID> 
-			<Type>BUILDING_CALIFORNIA</Type> 
-			<Description>TXT_KEY_UNIT_CALIFORNIA</Description> 
-			<Strategy>TXT_KEY_UNIT_CALIFORNIA_STRATEGY</Strategy> 
-			<NeverCapture>true</NeverCapture> 
-			<Cost>270</Cost> 
-			<BuildingClass>BUILDINGCLASS_POLICE_STATION</BuildingClass> 
-			<ArtDefineTag>MONUMENT</ArtDefineTag> 
-			<PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech> 
-			<PortraitIndex>2</PortraitIndex> 
-			<IconAtlas>CIV_COLOR_ATLAS_CALIFORNIA</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>539</ID> 
@@ -48401,7 +48502,6 @@
 			<Strategy>TXT_KEY_BUILDING_MYSORE_HELP</Strategy> 
 			<Help>TXT_KEY_BUILDING_MYSORE_HELP</Help> 
 			<ThemingBonusHelp>TXT_KEY_HERMITAGE_THEMING_BONUS_HELP</ThemingBonusHelp> 
-			 
 			<GoldenAge>true</GoldenAge> 
 			<NeverCapture>true</NeverCapture> 
 			<NukeImmune>true</NukeImmune> 
@@ -48417,6 +48517,7 @@
 			<GreatWorkCount>3</GreatWorkCount> 
 			<PortraitIndex>26</PortraitIndex> 
 			<IconAtlas>LEKMOD_BUILDING_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>543</ID> 
@@ -48473,6 +48574,7 @@
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>LEKMOD_ISRAEL_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 	
 		<Row> 
@@ -48529,6 +48631,7 @@
 			<PrereqTech>TECH_DRAMA</PrereqTech> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>LEKMOD_AKSUM_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row> 
 			<ID>551</ID> 
@@ -48792,6 +48895,7 @@
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>LEKMOD_NONCIV_ATLAS</IconAtlas>
 			<NumTradeRouteBonus>1</NumTradeRouteBonus>
+			<NationalWonder>true</NationalWonder>
 		</Row>
 		<Row>
 			<ID>584</ID>
@@ -49010,8 +49114,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_CUBS_HELP</Help> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>150</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_CUBS</BuildingClass> 
@@ -49021,6 +49124,7 @@
 			<SpecialistCount>1</SpecialistCount>
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_STARLA</Type> 
@@ -49028,14 +49132,14 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_STARLA_HELP</Help> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>117</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_STARLA</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_SAMMY</Type> 
@@ -49046,14 +49150,14 @@
 			<AllowsFoodTradeRoutes>true</AllowsFoodTradeRoutes> 
 			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes> 
 			<NumTradeRouteBonus>2</NumTradeRouteBonus> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>150</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_SAMMY</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_TICKLES</Type> 
@@ -49061,8 +49165,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_TICKLES_HELP</Help> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>150</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_TICKLES</BuildingClass> 
@@ -49070,6 +49173,7 @@
 			<PortraitIndex>4</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
 			<EraSkip>true</EraSkip>
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_LUNA</Type> 
@@ -49077,8 +49181,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_LUNA_HELP</Help> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>150</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<FreeTechs>1</FreeTechs>
@@ -49086,6 +49189,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PortraitIndex>5</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_POUNCER</Type> 
@@ -49093,8 +49197,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_POUNCER_HELP</Help> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>150</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_POUNCER</BuildingClass> 
@@ -49102,6 +49205,7 @@
 			<TrainedFreePromotion>PROMOTION_POUNCER</TrainedFreePromotion>
 			<PortraitIndex>6</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_MAGPIE</Type> 
@@ -49109,8 +49213,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_MAGPIE_HELP</Help> 
-			<Civilization>CIVILIZATION_FELINE</Civilization>
-			<MutuallyExclusiveGroup>4</MutuallyExclusiveGroup> 
+			<TraitType>TRAIT_FELINE</TraitType>
 			<Cost>150</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_MAGPIE</BuildingClass> 
@@ -49118,6 +49221,7 @@
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
 			<TeamFaithCost>-50</TeamFaithCost>
+			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
 			<Type>BUILDING_LAKE_WONDER</Type> 
@@ -52227,12 +52331,6 @@
 			<CivilizationType>CIVILIZATION_SAS_BLACKFOOT</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 			<BuildingType>BUILDING_TRIBAL_COUNCIL</BuildingType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_CALIFORNIA</CivilizationType>
-			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType>
-			<BuildingType>BUILDING_CALIFORNIA</BuildingType>
-			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JFD_GE_UNITED_KINGDOM</CivilizationType>
@@ -68600,6 +68698,105 @@
       <CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
       <CityName>TXT_KEY_CITY_NAME_VEGAS_23</CityName>
     </Row>
+
+
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_BENGAL_23</CityName>
+    </Row>
 	
 	</Civilization_CityNames> 
 
@@ -68945,6 +69142,10 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
 		</Row>
 		<Row> 
@@ -69471,6 +69672,10 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
 			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
 		<Row> 
@@ -70153,6 +70358,12 @@
 			<Count>1</Count> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_JWW_TEXAS</CivilizationType> 
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
@@ -70743,6 +70954,10 @@
 			<LeaderheadType>LEADER_VEGAS</LeaderheadType> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
+			<LeaderheadType>LEADER_BENGAL</LeaderheadType> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_JWW_TEXAS</CivilizationType> 
 			<LeaderheadType>LEADER_JWW_MIRABEAU_LAMAR</LeaderheadType> 
 		</Row>
@@ -71225,6 +71440,10 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
 		</Row>
 		<Row> 
@@ -75825,6 +76044,47 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
 		</Row>
+
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_AKSUM</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_ETHIOPIA_0</SpyName>
@@ -77229,6 +77489,26 @@
 			<CivilizationType>CIVILIZATION_SOVIET</CivilizationType> 
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType> 
 			<UnitType>UNIT_NARO</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_CALIFORNIA</CivilizationType> 
+			<UnitClassType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassType> 
+			<UnitType>UNIT_CALIFORNIA</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
+			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType> 
+			<UnitType>UNIT_BIG_ELEPHANT</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
+			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -80059,6 +80339,28 @@
 			<AlphaIconAtlas>VEGAS_ALPHA_ATLAS</AlphaIconAtlas> 
 			<MapImage>generic_map.dds</MapImage> 
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_BENGAL</Type>
+			<Description>TXT_KEY_CIV_ERJAR_BENGAL_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_ERJAR_BENGAL</CivilopediaTag>
+			<Civilopedia>TXT_KEY_CIV5_ERJAR_BENGAL_TEXT_1</Civilopedia>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_ERJAR_BENGAL_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_ERJAR_BENGAL_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_BENGAL</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>ERJAR_BENGAL_ICON_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>ERJAR_BENGAL_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ERJAR_BENGAL_TEXT</DawnOfManQuote> 
 			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
@@ -83303,6 +83605,21 @@
 			<Red>1</Red>
 			<Green>0.73</Green>
 			<Blue>0.73</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_BENGAL_ICON</Type>
+			<Red>0.12</Red>
+			<Green>0.29</Green>
+			<Blue>0.13</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_BENGAL_BACKGROUND</Type>
+			<Red>0.95</Red>
+			<Green>0.79</Green>
+			<Blue>0.57</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 
@@ -128648,6 +128965,106 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>BengalIconAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>BengalIconAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>BengalIconAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>BengalIconAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>BengalIconAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>BengalIconAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>BengalIconAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>ERJAR_BENGAL_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>BengalIconAtlas256.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>BengalIconAtlas128.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>BengalIconAtlas80.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>BengalIconAtlas64.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>BengalIconAtlas45.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ERJAR_BENGAL_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>BengalIconAtlas32.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ELEPHANT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>Big_Elephant_Flag.dds</Filename>
+			<IconsPerRow>3</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -161326,6 +161743,10 @@
 			<LeaderType>LEADER_VEGAS</LeaderType>
 			<TraitType>TRAIT_VEGAS</TraitType>
 		</Row>
+		<Row>
+			<LeaderType>LEADER_BENGAL</LeaderType>
+			<TraitType>TRAIT_BENGAL</TraitType>
+		</Row>
 	</Leader_Traits> 
 
 	<Table name="Leaders">
@@ -164402,6 +164823,28 @@
 			<Meanness>6</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>VEGAS_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_BENGAL</Type> 
+			<Description>TXT_KEY_LEADER_ERJAR_BENGAL</Description> 
+			<Civilopedia>TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_LEADER_ERJAR_BENGAL_PEDIA</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ERJAR_BENGAL_ICON_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -176495,6 +176938,12 @@
 			<SecondaryColor>COLOR_PLAYER_VEGAS_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_BENGAL</Type>
+			<PrimaryColor>COLOR_PLAYER_BENGAL_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_BENGAL_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
 	</PlayerColors> 
 
 	<Table name="PlayerOptions">
@@ -176760,7 +177209,6 @@
 		<Column name="InternalTradeRouteGoldChange" type="INTEGER" default="0" />
 		<Column name="ExtraTerritoryClaim" type="INTEGER" default="0" />
 		<Column name="IdeologyPressureUnhappinessModifier" type="INTEGER" default="0" />
-		<Column name="ProductionAnySpecialist" type="INTEGER" default="0" />
 		<!--New v8-->
 		<Column name="FreeBuildingAfterFirstNationalWonder" type="text"  default="NULL"/>
 		<Column name="FirstTwoExpandCitiesCapitalPopDivisor" type="INTEGER" default="0" />
@@ -211330,6 +211778,11 @@
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_WIRR</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_NORM</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_WIRR</TraitType> 
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
 			<PromotionType>PROMOTION_NORM</PromotionType> 
 		</Row>
@@ -211638,6 +212091,12 @@
 		<Row> 
 			<TraitType>TRAIT_JFD_POLAND_LITHUANIA</TraitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<ResourceQuantity>1</ResourceQuantity> 
+			<NumCities>99</NumCities> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_BENGAL</TraitType> 
+			<ResourceType>RESOURCE_IVORY</ResourceType> 
 			<ResourceQuantity>1</ResourceQuantity> 
 			<NumCities>99</NumCities> 
 		</Row>
@@ -212753,6 +213212,7 @@
 		<Column name="DoubleSpecialistUnhappiness" type="boolean" default="false"/>
 		<Column name="FreeBuildingCapital" type="text" default="NULL" />
 		<Column name="LuxuryPlotProductionPopulation" type="integer" default="0"/>
+		<Column name="RevealNonTeamTrebuchets" type="boolean" default="false"/>
 	</Table> 
 	<Traits>
 		<Delete />
@@ -220595,7 +221055,6 @@
 			<Type>TRAIT_FELINE</Type>
 			<Description>TXT_KEY_TRAIT_FELINE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_FELINE_SHORT</ShortDescription>
-			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>125</ID>
@@ -220667,6 +221126,12 @@
 			<Description>TXT_KEY_TRAIT_VEGAS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
 			<RandomUA>true</RandomUA>
+		</Row>
+		<Row>
+			<Type>TRAIT_BENGAL</Type>
+			<Description>TXT_KEY_TRAIT_ERJAR_BENGAL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ERJAR_BENGAL_SHORT</ShortDescription>
+			<RevealNonTeamTrebuchets>true</RevealNonTeamTrebuchets>
 		</Row>
 	</Traits> 
 
@@ -246985,131 +247450,9 @@
 			<Help>TXT_KEY_PROMOTION_ANTI_GUNPOWDER_HELP</Help> 
 			<PortraitIndex>9</PortraitIndex> 
 			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>true</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>true</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
+			<RangedSupportFire>true</RangedSupportFire>
 		</Row>
 		<Row> 
 			<ID>203</ID> 
@@ -256616,6 +256959,25 @@
 			<CannotBeChosen>true</CannotBeChosen> 
 			<Sparta>true</Sparta>
 		</Row>
+		<Row> 
+			<Type>PROMOTION_BIG_ELEPHANT</Type> 
+			<Description>TXT_KEY_PROMOTION_BIG_ELEPHANT</Description> 
+			<Help>TXT_KEY_PROMOTION_BIG_ELEPHANT_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<RangedSupportFire>true</RangedSupportFire>
+		</Row>
+		<Row> 
+			<Type>PROMOTION_ELEPHANT</Type> 
+			<Description>TXT_KEY_PROMOTION_ELEPHANT</Description> 
+			<Help>TXT_KEY_PROMOTION_ELEPHANT_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -256960,6 +257322,11 @@
 			<PromotionType>PROMOTION_ANTI_SUBMARINE_I</PromotionType> 
 			<UnitClassType>UNITCLASS_SUBMARINE</UnitClassType> 
 			<Attack>33</Attack> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_ELEPHANT</PromotionType> 
+			<UnitClassType>UNITCLASS_TREBUCHET</UnitClassType> 
+			<Attack>100</Attack> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_ANTI_SUBMARINE_I</PromotionType> 
@@ -261940,6 +262307,10 @@
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_SENSHI_BLANDENGUE</UnitType> 
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
 		</Row>
@@ -261985,6 +262356,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CROSSBOWMAN</UnitType> 
+			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BIG_ELEPHANT</UnitType> 
 			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType> 
 		</Row>
 		<Row> 
@@ -264573,6 +264948,18 @@
 			<UnitType>UNIT_KNIGHT</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
 		</Row>
+		<Row> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
+		</Row>
 
 		<Row> 
 			<UnitType>UNIT_GAWAIN</UnitType> 
@@ -264777,6 +265164,26 @@
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_BIG_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BIG_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_ELEPHANT</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BIG_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_BIG_ELEPHANT</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_ELEPHANT</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_ELEPHANT</PromotionType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_CHINESE_CHUKONU</UnitType> 
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
@@ -264964,6 +265371,19 @@
 			<UnitType>UNIT_CAVALRY</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
 		</Row>
+
+		<Row> 
+			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_TEXAS_RANGER</UnitType> 
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
@@ -265002,19 +265422,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CALIFORNIA</UnitType> 
-			<PromotionType>PROMOTION_GAIN_EXPERIENCE</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_CALIFORNIA</UnitType> 
 			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CALIFORNIA</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_CALIFORNIA</UnitType> 
-			<PromotionType>PROMOTION_HEROISM</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_RUSSIAN_COSSACK</UnitType> 
@@ -266492,6 +266904,11 @@
 			<Cost>1</Cost> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_SENSHI_BLANDENGUE</UnitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<Cost>1</Cost> 
@@ -266548,6 +266965,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CAVALRY</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<Cost>1</Cost> 
 		</Row>
@@ -269658,6 +270080,7 @@
 		<Column name="SpawnCultureTurnsToCount" type="integer" default="0"/>
 		<Column name="GarrisonFoodKept" type="integer" default="0"/>
 		<Column name="WLTKDTrainedPromotion" type="text" default="NULL"/>
+		<Column name="TrainOncePerCivilization" type="boolean"  default="false"/>
 	</Table> 
 	<Units>
 		<Delete />
@@ -275367,6 +275790,7 @@
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>CIV_COLOR_ATLAS_CALIFORNIA</IconAtlas> 
 			<UnitFlagAtlas>CALIFORNIA_UNIT_FLAG_ATLAS</UnitFlagAtlas> 
+			<TrainOncePerCivilization>true</TrainOncePerCivilization>
 		</Row>
 		<Row> 
 			<ID>231</ID> 
@@ -276695,6 +277119,102 @@
 			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>AGLA_SOVIET_UNION_GORBY_ICON_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_BIG_ELEPHANT</Type> 
+			<Description>TXT_KEY_UNIT_BIG_ELEPHANT_XBOW</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_CROSSBOWMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_CROSSBOWMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_BIG_ELEPHANT_XBOW</Help> 
+			<Combat>13</Combat> 
+			<RangedCombat>18</RangedCombat> 
+			<Cost>150</Cost> 
+			<FaithCost>363</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>2</Moves> 
+			<Range>2</Range> 
+			<Class>UNITCLASS_CROSSBOWMAN</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED_RANGED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_MACHINERY</PrereqTech> 
+			<ObsoleteTech>TECH_INDUSTRIALIZATION</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_GATLINGGUN</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_BIG_ELEPHANT</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagAtlas>ELEPHANT_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<PortraitIndex>29</PortraitIndex> 
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_BIGGER_ELEPHANT</Type> 
+			<Description>TXT_KEY_UNIT_BIGGER_ELEPHANT</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_KNIGHT_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_KNIGHT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_BIGGER_ELEPHANT</Help> 
+			<Combat>20</Combat> 
+			<Cost>120</Cost> 
+			<FaithCost>363</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_KNIGHT</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
+			<ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>25</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_BIGGER_ELEPHANT</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagAtlas>ELEPHANT_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_OMEGA_ELEPHANT</Type> 
+			<Description>TXT_KEY_UNIT_OMEGA_ELEPHANT</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_CAVALRY_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_CAVALRY_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_OMEGA_ELEPHANT</Help> 
+			<Combat>36</Combat> 
+			<Cost>275</Cost> 
+			<FaithCost>675</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>3</Moves> 
+			<Class>UNITCLASS_CAVALRY</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense> 
+			<PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech> 
+			<ObsoleteTech>TECH_COMBUSTION</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_WWI_TANK</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>30</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_OMEGA_ELEPHANT</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagAtlas>ELEPHANT_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
+			<PortraitIndex>19</PortraitIndex> 
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
 		</Row>
 	</Units> 
 

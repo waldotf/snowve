@@ -102,6 +102,24 @@ Controls.CloseButton:RegisterCallback( Mouse.eLClick, OnClose );
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
+function GetDestinationLocalHappinessPerCaravanSent(pPlayer, eDomain, tradeSpot)
+	if (eDomain ~= DomainTypes.DOMAIN_LAND) then
+		return 0;
+	end
+
+	if (tradeSpot ~= nil and tradeSpot.DestinationLocalHappiness ~= nil) then
+		return tradeSpot.DestinationLocalHappiness;
+	end
+
+	if (pPlayer.GetLocalHappinessPerIncomingCaravanSent ~= nil) then
+		return pPlayer:GetLocalHappinessPerIncomingCaravanSent();
+	end
+
+	return 0;
+end
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
 function RefreshData()
 	
 	local iActivePlayer = Game.GetActivePlayer();
@@ -196,6 +214,12 @@ function RefreshData()
 			local religion = GameInfo.Religions[v.ToReligion];
 			local strIcon = religion.IconString;
 			table.insert(theirBonuses, "[ICON_ARROW_RIGHT] " .. Locale.Lookup("TXT_KEY_CHOOSE_INTERNATIONAL_TRADE_ROUTE_ITEM_RELIGIOUS_PRESSURE", strIcon, v.ToPressureAmount));
+		end
+
+		local iDestinationLocalHappiness = GetDestinationLocalHappinessPerCaravanSent(pPlayer, eDomain, v);
+		if (iDestinationLocalHappiness >= 1) then
+			local strHappinessBonus = Locale.Lookup("TXT_KEY_CHOOSE_INTERNATIONAL_TRADE_ROUTE_ITEM_LOCAL_HAPPINESS", iDestinationLocalHappiness);
+			table.insert(theirBonuses, "[ICON_ARROW_RIGHT] " .. strHappinessBonus);
 		end
 		
 		local strOutput;

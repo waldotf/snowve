@@ -40,7 +40,7 @@ local ContextPtr = ContextPtr
 local Controls = Controls
 local Events = Events
 local Game = Game
-local GameInfo = (EUI and EUI.GameInfoCache) or GameInfo -- warning! use iterator ONLY with table field conditions, NOT string SQL query
+local GameInfo = EUI.GameInfoCache or GameInfo -- warning! use iterator ONLY with table field conditions, NOT string SQL query
 local GameInfoTypes = GameInfoTypes
 local KeyEvents_KeyDown = KeyEvents.KeyDown
 local Keys = Keys
@@ -542,7 +542,7 @@ local function InitActivePlayerData()
 	g_activeTeam = Teams[g_activeTeamID]
 	g_activeTeamTechs = g_activeTeam:GetTeamTechs()
 
-	-- gather info about this active player's unique units and buldings
+	-- gather info about this active player's unique units and buildings (includes Random UA)
 	GatherInfoAboutUniqueStuff( g_activeCivType )
 
 	g_NeedsFullRefresh = true

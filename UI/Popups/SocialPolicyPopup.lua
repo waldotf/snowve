@@ -219,7 +219,7 @@ Events.SerialEventGameMessagePopup.Add( OnPopupMessage );
 -------------------------------------------------
 -------------------------------------------------
 
---[[local function RefreshGoldScienceButton()
+local function RefreshGoldScienceButton()
     local iPlayer = Game.GetActivePlayer()
     if iPlayer < 0 then
         Controls.GoldScienceConvertButton:SetHide(true)
@@ -228,7 +228,7 @@ Events.SerialEventGameMessagePopup.Add( OnPopupMessage );
     local pPlayer = Players[iPlayer]
     local bShow = (pPlayer and pPlayer.IsGoldScienceConversionUnlocked and pPlayer:IsGoldScienceConversionUnlocked()) or false
     Controls.GoldScienceConvertButton:SetHide(not bShow)
-end--]]
+end
 
 -------------------------------------------------
 -------------------------------------------------
@@ -242,7 +242,7 @@ function UpdateDisplay()
 
     local pTeam = Teams[player:GetTeam()];
 	
-	--RefreshGoldScienceButton()
+	RefreshGoldScienceButton()
     
     if player == nil then
 		return;
