@@ -312,8 +312,16 @@
 
     </Grid>
 
-    <!-- CURSORSTART: tier draft panel (position synced in ApplyTierDraftPanelLayout) -->
-    <Box ID="TierDraftPanel" Anchor="L,T" Size="300,360" Offset="-288,185" Color="0,0,0,0" ConsumeMouse="0">
+    <!-- CURSORSTART: lobby tier + tier draft panels (position synced in ApplyTierDraftPanelLayout) -->
+    <Box ID="LobbyTierPanel" Anchor="L,T" Size="300,124" Offset="-288,55" Color="255.0.0.0" ConsumeMouse="0">
+      <Grid ID="LobbyTierGrid" Style="Grid9DetailFive140" Size="300,124" Anchor="C,C" ConsumeMouse="0">
+        <PullDown ID="LobbyTierPulldown" Anchor="C,T" Offset="0,52" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="220" Size="276,27" AutoSizePopUp="1" SpaceForScroll="0" Hidden="1" />
+        <Label ID="LobbyTierDisplay" Anchor="C,T" Offset="0,54" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" Hidden="1" />
+      </Grid>
+      <Label ID="LobbyTierTitle" Anchor="C,T" Offset="0,16" String="Lobby Tier" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+    </Box>
+
+    <Box ID="TierDraftPanel" Anchor="L,T" Size="300,360" Offset="-288,185" Color="255.0.0.0" ConsumeMouse="0">
       <Grid ID="TierDraftGrid" Style="Grid9DetailFive140" Size="300,360" Anchor="C,C" ConsumeMouse="0">
         <Label ID="TierDraftTitle" Anchor="C,T" Offset="0,16" String="Drafter" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
         <Label ID="TierDraftStatus" Anchor="C,T" Offset="0,30" String="Waiting for pairs..." Font="TwCenMT16" ColorSet="Beige_Black_Alpha" WrapWidth="280" />

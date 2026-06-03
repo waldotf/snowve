@@ -23978,7 +23978,7 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DOOMSDAY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
@@ -24032,7 +24032,7 @@
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
@@ -24290,7 +24290,7 @@
 			<BeliefType>BELIEF_XIAN</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_XIAN</BeliefType>
@@ -43594,7 +43594,7 @@
 			<Strategy>TXT_KEY_BUILDING_WAT_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_WAT_HELP</Help> 
 			<GoldMaintenance>3</GoldMaintenance> 
-			<Cost>175</Cost> 
+			<Cost>190</Cost> 
 			<FaithCost>290</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<HurryCostModifier>15</HurryCostModifier> 
@@ -44433,7 +44433,7 @@
 			<Help>TXT_KEY_BUILDING_UNIVERSITY_HELP</Help> 
 			<GoldMaintenance>3</GoldMaintenance> 
 			 
-			<Cost>175</Cost> 
+			<Cost>190</Cost> 
 			<FaithCost>290</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<HurryCostModifier>15</HurryCostModifier> 
@@ -44946,7 +44946,7 @@
 			<ArtDefineTag>ANGKOR WAT</ArtDefineTag> 
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra> 
 			<FreeBuildingThisCity>BUILDINGCLASS_UNIVERSITY</FreeBuildingThisCity> 
-			<PrereqTech>TECH_EDUCATION</PrereqTech> 
+			<PrereqTech>TECH_CHEMISTRY</PrereqTech> 
 			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType> 
 			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
 			<DisplayPosition>2</DisplayPosition> 
@@ -46514,7 +46514,7 @@
 			<Help>TXT_KEY_BUILDING_MADRASAH_HELP</Help> 
 			<GoldMaintenance>3</GoldMaintenance> 
 			 
-			<Cost>145</Cost> 
+			<Cost>160</Cost> 
 			<FaithCost>290</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<HurryCostModifier>15</HurryCostModifier> 
@@ -109334,7 +109334,7 @@
 			<Type>GAMEOPTION_NO_BARBARIANS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_NO_BARBARIANS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_NO_BARBARIANS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109354,7 +109354,7 @@
 			<Type>GAMEOPTION_ALWAYS_WAR</Type> 
 			<Description>TXT_KEY_GAME_OPTION_ALWAYS_WAR</Description> 
 			<Help>TXT_KEY_GAME_OPTION_ALWAYS_WAR_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>false</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109424,7 +109424,7 @@
 			<Type>GAMEOPTION_NO_GOODY_HUTS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_NO_GOODY_HUTS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109494,7 +109494,7 @@
 			<Type>GAMEOPTION_PITBOSS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_PITBOSS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_PITBOSS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109504,7 +109504,7 @@
 			<Type>GAMEOPTION_QUICK_COMBAT</Type> 
 			<Description>TXT_KEY_GAME_OPTION_QUICK_COMBAT</Description> 
 			<Help>TXT_KEY_GAME_OPTION_QUICK_COMBAT_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109564,7 +109564,7 @@
 			<Type>GAMEOPTION_QUICK_MOVEMENT</Type> 
 			<Description>TXT_KEY_GAME_OPTION_QUICK_MOVEMENT</Description> 
 			<Help>TXT_KEY_GAME_OPTION_QUICK_MOVEMENT_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109584,7 +109584,7 @@
 			<Type>GAMEOPTION_NO_ESPIONAGE</Type> 
 			<Description>TXT_KEY_GAME_OPTION_NO_ESPIONAGE</Description> 
 			<Help>TXT_KEY_GAME_OPTION_NO_ESPIONAGE_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109664,7 +109664,7 @@
 			<Type>GAMEOPTION_RELATIVE_TURN_TIMER</Type> 
 			<Description>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_RELATIVE_TURN_TIMERS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>false</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109684,7 +109684,7 @@
 			<Type>GAMEOPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</Type> 
 			<Description>TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</Description> 
 			<Help>TXT_KEY_GAME_OPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109694,7 +109694,7 @@
 			<Type>GAMEOPTION_ALLOW_EXTRA_RELIGIONS</Type> 
 			<Description>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS</Description> 
 			<Help>TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS_HELP</Help> 
-			<Default>false</Default> 
+			<Default>true</Default> 
 			<Visible>true</Visible> 
 			<SupportsSinglePlayer>true</SupportsSinglePlayer> 
 			<SupportsMultiplayer>true</SupportsMultiplayer> 
@@ -109714,7 +109714,7 @@
 			<Type>GAMEOPTION_REVEAL_WONDERS</Type>
 			<Description>TXT_KEY_GAME_OPTION_REVEAL_WONDERS</Description>
 			<Help>TXT_KEY_GAME_OPTION_REVEAL_WONDERS_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -109744,7 +109744,7 @@
 			<Type>GAMEOPTION_LEFT_RIGHT</Type>
 			<Description>TXT_KEY_GAME_OPTION_LEFT_RIGHT</Description>
 			<Help>TXT_KEY_GAME_OPTION_LEFT_RIGHT_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
@@ -172398,7 +172398,6 @@
 			<Type>MPOPTION_TURN_TIMER</Type> 
 			<Description>TXT_KEY_MP_OPTION_TURN_TIMER</Description> 
 			<Help>TXT_KEY_MP_OPTION_TURN_TIMER_HELP</Help> 
-			<Default>false</Default> 
 		</Row>
 	</MultiplayerOptions> 
 
@@ -277128,8 +277127,8 @@
 			<Help>TXT_KEY_UNIT_HELP_BIG_ELEPHANT_XBOW</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>18</RangedCombat> 
-			<Cost>150</Cost> 
-			<FaithCost>363</FaithCost> 
+			<Cost>240</Cost> 
+			<FaithCost>550</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<Moves>2</Moves> 
 			<Range>2</Range> 

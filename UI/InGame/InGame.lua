@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.3.4[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.3.5[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -1277,7 +1277,6 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
-ContextPtr:LoadNewContext("skirmutilities")
 ContextPtr:LoadNewContext("GoldScienceConvertPopup")
 ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
 ContextPtr:LoadNewContext("SkirmMpDiagnostics")

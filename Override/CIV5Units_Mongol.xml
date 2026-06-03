@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod <v8 class="3 5"></v8>[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -131461,7 +131461,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS">
 			<Text>
-				+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Wonders.
+				+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards Wonders up to the Renaissance era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONUMENT_GODS_SHORT">
@@ -131751,7 +131751,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, and +1 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture from Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. 
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, and +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture from Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN_SHORT">
@@ -135163,10 +135163,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Council of Shepherds</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DOOMSDAY_SHORT">
-			<Text>Doomsday Preperation</Text>
+			<Text>Doomsday Preparation</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DOOMSDAY">
-			<Text>+2 [ICON_PEACE] Faith, +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Barracks. +1 [ICON_HAPPINESS_1] Happiness and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Armories</Text>
+			<Text>+2 [ICON_PEACE] Faith, +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Barracks. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Armories</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_CHURCH_SHORT">
 			<Text>Churches</Text>
@@ -135190,7 +135190,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Creative Disciples</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Stables. +1 [ICON_HAPPINESS_1] Happiness and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Forges</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production from Stables. +1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Forges</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SCHOLARS_SHORT">
 			<Text>Scholars in Residence</Text>
@@ -143895,6 +143895,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 </Row>
 <Row Tag="TXT_KEY_SKIRM_EUPANEL_COMBAT_BONUS_PER_LEVEL">
     <Text>Promotion Level Combat Bonus</Text>
+</Row>
+<Row Tag="TXT_KEY_OPEN_VICTORY_SCREEN">
+    <Text>Open Victory Screen</Text>
 </Row>
 
 

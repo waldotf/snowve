@@ -2,7 +2,7 @@
 -- Include file that has handy stuff for the tech tree and other screens that need to show a tech button
 -------------------------------------------------
 include( "FLuaVector" ) --compatibility with Firaxis scripts
-include( "EUI_utilities" )
+include( "EUI2_utilities" )
 IconLookup = EUI.IconLookup
 IconHookup = EUI.IconHookup
 CivIconHookup = EUI.CivIconHookup
@@ -12,7 +12,7 @@ local table = EUI.table
 local YieldIcons = EUI.YieldIcons
 local GameInfo = EUI.GameInfoCache -- warning! use iterator ONLY with table field conditions, NOT string SQL query
 
-include( "EUI_tooltips" )
+include( "EUI2_tooltips" )
 local GetHelpTextForUnit = EUI.GetHelpTextForUnit
 local GetHelpTextForBuilding = EUI.GetHelpTextForBuilding
 local GetHelpTextForImprovement = EUI.GetHelpTextForImprovement

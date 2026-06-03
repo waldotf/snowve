@@ -56,6 +56,9 @@ local MALROS_TIER_DISTANCE_LIMIT = 1;
 local g_LastDisplayedTierDraftKey = nil;
 local g_TierDraftPairIM = nil;
 local g_HostLobbyDraftInitialized = false;
+local g_LobbyTierPulldownInitialized = false;
+local g_LobbyTierPulldownSyncing = false;
+local MALROS_GAME_RANK_RANDOM_VALUE = 0;
 local g_TierDraftTierOrder = { "S", "A", "B", "C", "D", "F" };
 local g_GameRankTierOrder = { "S", "A", "B", "C", "D", "F" };
 local g_TierDraftTierIndex = {};
@@ -184,7 +187,9 @@ local LISTING_PANEL_OFFSET_Y_WITH_HOST = 185;
 local LISTING_PANEL_OFFSET_Y_NO_HOST = 76;
 local LISTING_PANEL_ABOVE_CHAT_GAP = 20;
 local TIER_DRAFT_PANEL_WIDTH = 300;
-local TIER_DRAFT_PANEL_GAP = 26;
+local TIER_DRAFT_PANEL_GAP = 52;
+local LOBBY_TIER_PANEL_HEIGHT = 124;
+local LOBBY_TIER_PANEL_GAP = -52;
 local CHAT_BOX_BOTTOM_OFFSET = 110;
 local CHAT_BOX_HEIGHT = 164;
 
@@ -2824,6 +2829,129 @@ local function ResetTierDraftRerolls()
 	end
 end
 
+local function GetSyncedLobbyTierRankValue()
+	local rankValue = NormalizeGameOptionInt( PreGame.GetGameOption( MALROS_GAME_RANK_OPTION ) );
+	if( rankValue == nil or rankValue < 0 ) then
+		return MALROS_GAME_RANK_RANDOM_VALUE;
+	end
+
+	return rankValue;
+end
+
+local function GetLobbyTierPulldownDisplayText( rankValue )
+	rankValue = rankValue or GetSyncedLobbyTierRankValue();
+	if( rankValue == MALROS_GAME_RANK_RANDOM_VALUE ) then
+		return "Random";
+	end
+
+	local rankKey = GameRankTierKeyFromValue( rankValue );
+	if( rankKey ~= nil ) then
+		return rankKey .. " Rank";
+	end
+
+	return "Random";
+end
+
+local function PopulateLobbyTierPulldown()
+	if( Controls.LobbyTierPulldown == nil ) then
+		return;
+	end
+
+	local pullDown = Controls.LobbyTierPulldown;
+	pullDown:ClearEntries();
+
+	local function AddLobbyTierEntry( rankValue, labelText )
+		local controlTable = {};
+		pullDown:BuildEntry( "InstanceOne", controlTable );
+		controlTable.Button:SetText( labelText );
+		controlTable.Button:SetVoids( rankValue, 0 );
+	end
+
+	AddLobbyTierEntry( MALROS_GAME_RANK_RANDOM_VALUE, "Random" );
+	for _, rankKey in ipairs( g_GameRankTierOrder ) do
+		local rankValue = GameRankValueFromTierKey( rankKey );
+		if( rankValue ~= nil ) then
+			AddLobbyTierEntry( rankValue, rankKey .. " Rank" );
+		end
+	end
+
+	pullDown:CalculateInternals();
+
+	if( not g_LobbyTierPulldownInitialized ) then
+		pullDown:RegisterSelectionCallback( OnLobbyTierSelected );
+		g_LobbyTierPulldownInitialized = true;
+	end
+end
+
+local function UpdateLobbyTierPulldownDisplay()
+	if( Controls.LobbyTierPulldown == nil and Controls.LobbyTierDisplay == nil ) then
+		return;
+	end
+
+	local rankValue = GetSyncedLobbyTierRankValue();
+	local displayText = GetLobbyTierPulldownDisplayText( rankValue );
+	local bHostControls = Matchmaking.IsHost() and not PreGame.GameStarted();
+
+	if( Controls.LobbyTierPulldown ~= nil ) then
+		Controls.LobbyTierPulldown:SetHide( not bHostControls );
+		if( bHostControls ) then
+			if( not g_LobbyTierPulldownInitialized ) then
+				PopulateLobbyTierPulldown();
+			end
+
+			g_LobbyTierPulldownSyncing = true;
+			local button = Controls.LobbyTierPulldown:GetButton();
+			if( button ~= nil ) then
+				button:SetText( displayText );
+			end
+			g_LobbyTierPulldownSyncing = false;
+		end
+	end
+
+	if( Controls.LobbyTierDisplay ~= nil ) then
+		Controls.LobbyTierDisplay:SetHide( bHostControls );
+		Controls.LobbyTierDisplay:SetText( displayText );
+	end
+end
+
+local function ApplyHostLobbyTierSelection( rankValue )
+	if( not Matchmaking.IsHost() or PreGame.GameStarted() ) then
+		return false;
+	end
+
+	rankValue = NormalizeGameOptionInt( rankValue );
+	if( rankValue == nil or rankValue < 0 ) then
+		rankValue = MALROS_GAME_RANK_RANDOM_VALUE;
+	end
+
+	if( rankValue > #g_GameRankTierOrder ) then
+		return false;
+	end
+
+	if( GetSyncedLobbyTierRankValue() == rankValue ) then
+		return false;
+	end
+
+	local newSeed = math.random( 1, 2147483646 );
+	PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, newSeed );
+	PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, rankValue );
+	ResetTierDraftRerolls();
+	SendGameOptionChanged();
+	g_LastDisplayedTierDraftKey = nil;
+	return true;
+end
+
+function OnLobbyTierSelected( rankValue )
+	if( g_LobbyTierPulldownSyncing ) then
+		return;
+	end
+
+	if( ApplyHostLobbyTierSelection( rankValue ) ) then
+		UpdateLobbyTierPulldownDisplay();
+		SafeTryAutoUpdateTierDraftDisplay();
+	end
+end
+
 function ClearLobbyTierDraft()
 	PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, 0 );
 	PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, 0 );
@@ -2852,6 +2980,19 @@ local function FilterUsedCivs( list, usedCivs )
 		end
 	end
 	return filtered;
+end
+
+local function CopyUsedCivSet( usedCivs )
+	if( usedCivs == nil ) then
+		return nil;
+	end
+
+	local copy = {};
+	for civ, _ in pairs( usedCivs ) do
+		copy[ civ ] = true;
+	end
+
+	return copy;
 end
 
 local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey, usedCivs )
@@ -2915,7 +3056,9 @@ local function BuildTierDraftResults( seed, gameRankKey )
 		return results;
 	end
 
-	local usedCivs = {};
+	-- Cross-pair civ exclusion uses the reroll-0 baseline chain so rerolling one
+	-- pair does not reshuffle pairs below it via a mutated shared usedCivs table.
+	local baselineUsedCivs = {};
 
 	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		local draft = GeneratePairTierDraft(
@@ -2923,11 +3066,13 @@ local function BuildTierDraftResults( seed, gameRankKey )
 			seed,
 			GetSyncedTierDraftPairReroll( pairIndex ),
 			gameRankKey,
-			usedCivs
+			CopyUsedCivSet( baselineUsedCivs )
 		);
 		if( draft ~= nil ) then
 			table.insert( results, draft );
 		end
+
+		GeneratePairTierDraft( pairIndex, seed, 0, gameRankKey, baselineUsedCivs );
 	end
 
 	return results;
@@ -2942,7 +3087,13 @@ function InitializeTierDraftPanel()
 		g_TierDraftPairIM = InstanceManager:new( "TierDraftPair", "Root", Controls.TierDraftStack );
 	end
 
+	if( Controls.LobbyTierPanel ~= nil ) then
+		Controls.LobbyTierPanel:SetHide( false );
+	end
+
 	Controls.TierDraftPanel:SetHide( false );
+	PopulateLobbyTierPulldown();
+	UpdateLobbyTierPulldownDisplay();
 end
 
 function ApplyTierDraftPanelLayout()
@@ -2975,8 +3126,22 @@ function ApplyTierDraftPanelLayout()
 	local tierDraftX = LISTING_PANEL_OFFSET_X - TIER_DRAFT_PANEL_WIDTH - TIER_DRAFT_PANEL_GAP;
 
 	Controls.TierDraftPanel:SetOffsetVal( tierDraftX, listTop );
-	Controls.TierDraftPanel:SetSizeY( panelHeight );
-	Controls.TierDraftGrid:SetSizeY( panelHeight );
+	Controls.TierDraftPanel:SetSizeVal( TIER_DRAFT_PANEL_WIDTH, panelHeight );
+	Controls.TierDraftGrid:SetSizeVal( TIER_DRAFT_PANEL_WIDTH, panelHeight );
+
+	if( Controls.LobbyTierPanel ~= nil ) then
+		local lobbyTierY = listTop - LOBBY_TIER_PANEL_HEIGHT - LOBBY_TIER_PANEL_GAP;
+		if( lobbyTierY < 0 ) then
+			lobbyTierY = 0;
+		end
+
+		Controls.LobbyTierPanel:SetOffsetVal( tierDraftX, lobbyTierY );
+		Controls.LobbyTierPanel:SetSizeVal( TIER_DRAFT_PANEL_WIDTH, LOBBY_TIER_PANEL_HEIGHT );
+
+		if( Controls.LobbyTierGrid ~= nil ) then
+			Controls.LobbyTierGrid:SetSizeVal( TIER_DRAFT_PANEL_WIDTH, LOBBY_TIER_PANEL_HEIGHT );
+		end
+	end
 
 	if( Controls.TierDraftScroll ~= nil ) then
 		Controls.TierDraftScroll:SetSizeY( panelHeight - 62 );
@@ -3032,7 +3197,7 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 		local tierLabel = string.upper( draft.tierKey ) .. " Tier";
 
 		instance.Header:SetText( string.format(
-			"Pair %d (%d & %d): %s",
+			"Pair %d: %s",
 			draft.pairIndex + 1,
 			player1 + 1,
 			player2 + 1,
@@ -3108,16 +3273,17 @@ function TryAutoUpdateTierDraftDisplay()
 		if( GetSyncedTierDraftSeed() == nil ) then
 			hostSeed = math.random( 1, 2147483646 );
 			hostGameRankKey = RollGameRankTierKeyFromSeed( hostSeed );
-			local gameRankValue = GameRankValueFromTierKey( hostGameRankKey ) or 0;
 
 			PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, hostSeed );
-			PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, gameRankValue );
+			PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, MALROS_GAME_RANK_RANDOM_VALUE );
 			ResetTierDraftRerolls();
 			SendGameOptionChanged();
 		end
 	else
 		g_HostLobbyDraftInitialized = false;
 	end
+
+	UpdateLobbyTierPulldownDisplay();
 
 	local seed = hostSeed or GetSyncedTierDraftSeed();
 	local gameRankKey = hostGameRankKey or GetSyncedGameRankTierKey( seed );

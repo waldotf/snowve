@@ -8,10 +8,10 @@ EUI = EUI or (MapModData and MapModData.UI_bc1)
 if not EUI then
 	local c= ContextPtr:LookUpControl("..")
 	if c:GetID() == "InGame" then
-		c:LoadNewContext( "EUI_context" )
+		c:LoadNewContext( "EUI2_context" )
 		EUI = MapModData.UI_bc1
 	else
-		include( "EUI_core_library" )
+		include( "EUI2_core_library" )
 	end
 end
 
