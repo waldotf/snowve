@@ -462,16 +462,6 @@ end
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-local function SetDemographicsEndTurnUnendBlock( bBlock )
-    local iPlayer = Game.GetActivePlayer();
-    if iPlayer ~= nil and iPlayer >= 0 then
-        local pPlayer = Players[iPlayer];
-        if pPlayer ~= nil and pPlayer.SetBlockEndTurnUnend ~= nil then
-            pPlayer:SetBlockEndTurnUnend( bBlock );
-        end
-    end
-end
-
 function ShowHideHandler( bIsHide, bIsInit )
 
     if( not bIsInit ) then
@@ -480,7 +470,6 @@ function ShowHideHandler( bIsHide, bIsInit )
             BuildList( Game.GetActivePlayer() );
             
             if( not m_bIsEndGame ) then
-                SetDemographicsEndTurnUnendBlock( true );
 	            UI.incTurnTimerSemaphore();
 	            Events.SerialEventGameMessagePopupShown(m_PopupInfo);
             end
@@ -488,7 +477,6 @@ function ShowHideHandler( bIsHide, bIsInit )
 			Events.SerialEventGameMessagePopupProcessed.CallImmediate(ButtonPopupTypes.BUTTONPOPUP_DEMOGRAPHICS, 0);
             if( not m_bIsEndGame ) then
 	            UI.decTurnTimerSemaphore();
-                SetDemographicsEndTurnUnendBlock( false );
             end
         end
     end

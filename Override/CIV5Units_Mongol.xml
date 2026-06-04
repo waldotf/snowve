@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod <v8 class="3 5"></v8>[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -101874,7 +101874,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_RESEARCH] Science from Temples.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Towards the Grand Temple and it provides +2 [ICON_PEACE] Faith, +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, and +2 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][ICON_MINUS] +25 [ICON_PEACE] Faith whenever a city completes a Settler.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -102114,7 +102114,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Temples.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food when constructing Shrines and Temples.[NEWLINE][ICON_MINUS] Constructing a Shrine provides extra [ICON_PRODUCITON] Production towards a [ICON_WORKER] Worker.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -102204,7 +102204,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] income from [ICON_CONNECTED] City Connections.
+				[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from [ICON_CONNECTED] City Connections.[NEWLINE][ICON_MINUS] +1 [ICON_GOLD] Gold from Monuments.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARISM"> 
@@ -102239,7 +102239,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_MINUS] Garrisoned units provide +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][ICON_MINUS] A [ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_MINUS] Garrisoned units provide +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][ICON_MINUS] A [ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Barracks.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102664,7 +102664,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.
+				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 
@@ -102679,7 +102679,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE][ICON_MINUS] Each city you found will increase the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 25% less than normal.[NEWLINE][ICON_MINUS] Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age.
+				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE][ICON_MINUS] Each city you found will increase the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 33% less than normal.[NEWLINE][ICON_MINUS] Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC"> 
@@ -102894,7 +102894,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_GOLD] Gold from Temples.[NEWLINE][ICON_MINUS] 10% discount on [ICON_PEACE] Faith purchases. 
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_MINUS] Your next [ICON_PROPHET] Great Prophet costs 50% less [ICON_PEACE] Faith to spawn.[NEWLINE][ICON_MINUS] +2 [ICON_FOOD] Food and [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 
@@ -131296,7 +131296,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, [ICON_GOLD] Gold, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
@@ -131479,24 +131479,9 @@ The ship has weather'd every rack; the prize we sought is won."
 				Mosques
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE">
-			<Text>
-				+4 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Natural Wonders
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE_NWS">
-			<Text>
-				+8 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Natural Wonders
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE_SHORT">
-			<Text>
-				One with Nature
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWAMP">
 			<Text>
-				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Marshes, Oases and Floodplains. +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Marshes
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Marshes, Oases and Floodplains. +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Marshes. +1 [ICON_CULTURE] Culture from Lakes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWAMP_SHORT">
@@ -131741,7 +131726,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] per city, as well as +25% excess [ICON_FOOD] growth.
+				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] per city, as well as +25% excess [ICON_FOOD] growth.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SWORD_PLOWSHARES_SHORT">
@@ -131791,7 +131776,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE">
 			<Text>
-				+40 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] when each city first converts to this religion.
+				+10 [ICON_GOLD] Gold per [ICON_CITIZEN] Population when a city first converts to this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE_SHORT">
@@ -135115,7 +135100,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
 		</Row>
 	    <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with at least 2 buildings which are enabled by Follower religious beliefs.</Text>
+			<Text>+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities with at least 1 religious bulding, +3 [ICON_PRODUCTION] Production and [ICON_FOOD] Food in cities with at least 2.</Text>
 		</Row>
 		 <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
 			<Text>Sacred Sites</Text>
@@ -140878,7 +140863,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<Text>Cat City</Text>
 </Row>
 <Row Tag="TXT_KEY_CITY_NAME_FELINE3">
-	<Text>MEOWMEOWMEOWMOEWMEOWMEOWMEOWOWEMEOWMOEWWMEOWWMEOWMOEWMEOWMOOOOOOOOOOOOOOOOOOOOOOOOOO</Text>
+	<Text>AUTO CATS ROLL OUT</Text>
 </Row>
 <Row Tag="TXT_KEY_CITY_NAME_FELINE4">
 	<Text>Catopia</Text>
@@ -140926,7 +140911,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<Text>Fuckwit Cat Way</Text>
 </Row>
 <Row Tag="TXT_KEY_CITY_NAME_FELINE19">
-	<Text>The Brood</Text>
+	<Text>The Cat Burglar Den</Text>
 </Row>
 <Row Tag="TXT_KEY_CITY_NAME_FELINE20">
 	<Text>The Inevitable</Text>
@@ -140947,10 +140932,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 	<Text>The Never Ending</Text>
 </Row>
 <Row Tag="TXT_KEY_CITY_NAME_FELINE26">
-	<Text>The Cat Burglar Den</Text>
+	<Text>Meowggas, amirite?</Text>
 </Row>
 <Row Tag="TXT_KEY_CITY_NAME_FELINE27">
-	<Text>AUTOCATS ROLL OUT</Text>
+	<Text>MEOWMEOWMEOWMOEWMEOWMEOWMEOWOWEMEOWMOEWWMEOWWMEOWMOEWMEOWMOOOOOOOOOOOOOOOOOOOOOOOOOO</Text>
 </Row>
 
 
@@ -143899,6 +143884,21 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 <Row Tag="TXT_KEY_OPEN_VICTORY_SCREEN">
     <Text>Open Victory Screen</Text>
 </Row>
+<Row Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE2">
+    <Text>+4 [ICON_PEACE] Faith from Natural Wonders. Purchasing Natural Wonders requires 50% less [ICON_GOLD] Gold.</Text>
+</Row>
+<Row Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE2_SHORT">
+    <Text>One With Nature</Text>
+</Row>
+<Row Tag="TXT_KEY_BELIEF_DOOR_TO_DOOR_PREACHERS">
+    <Text>+1 [ICON_INTERNATIONAL_TRADE] Trade Route slot. +2 [ICON_PEACE] Faith from Trade Routes.</Text>
+</Row>
+<Row Tag="TXT_KEY_BELIEF_DOOR_TO_DOOR_PREACHERS_SHORT">
+    <Text>Door to Door Preachers</Text>
+</Row>
+<Replace Tag="TXT_KEY_PRODMOD_WORKER_AFTER_SHRINE_POLICY">
+  <Text>[NEWLINE][ICON_BULLET]From Policies: +{1_Num}[ICON_PRODUCTION] toward [ICON_WORKER] Workers (city has a Shrine)</Text>
+</Replace>
 
 
 	</Language_en_US>

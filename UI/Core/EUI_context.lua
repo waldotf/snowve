@@ -3,8 +3,8 @@ local print = print
 print("==================================================================================================")
 print("EUI CONTEXT",ContextPtr)
 print("==================================================================================================")
-include( "EUI2_core_library" )
-include( "EUI2_tooltip_library" )
+include( "EUI_core_library" )
+include( "EUI_tooltip_library" )
 local EUI = EUI
 
 for _, v in pairs( ContentManager.GetAllPackageIDs() ) do

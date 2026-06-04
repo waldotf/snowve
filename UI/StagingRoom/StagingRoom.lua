@@ -3197,7 +3197,7 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 		local tierLabel = string.upper( draft.tierKey ) .. " Tier";
 
 		instance.Header:SetText( string.format(
-			"Pair %d: %s",
+			"Pair %d (%d & %d): %s",
 			draft.pairIndex + 1,
 			player1 + 1,
 			player2 + 1,
@@ -3223,6 +3223,7 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 			instance.RerollButton:SetVoid1( draft.pairIndex + 1 );
 		end
 	end
+
 
 	Controls.TierDraftStack:CalculateSize();
 	if( Controls.TierDraftScroll ~= nil ) then
