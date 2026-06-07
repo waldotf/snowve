@@ -167,7 +167,24 @@ g_GraphHorizontalMarkers = {
 
 g_ReplayMessageInstanceManager = InstanceManager:new("ReplayMessageInstance", "Base", Controls.ReplayMessageStack);
 g_GraphLegendInstanceManager = InstanceManager:new("GraphLegendInstance", "GraphLegend", Controls.GraphLegendStack);
+g_GraphHoverInstanceManager = InstanceManager:new("GraphHoverEntryInstance", "GraphHoverEntry", Controls.GraphHoverStack);
 g_LineSegmentInstanceManager = InstanceManager:new("GraphLineInstance","LineSegment", Controls.GraphCanvas);
+
+local function GraphUsesZeroReferenceLine(scoreType)
+	return scoreType == "REPLAYDATASET_EXCESSHAPINESS" or scoreType == "REPLAYDATASET_FIGHTINGABILITY";
+end
+
+local function RefreshZeroReferenceLine(scoreType, minScore, yScale, graphWidth, graphHeight)
+	if(not GraphUsesZeroReferenceLine(scoreType)) then
+		Controls.GraphZeroLine:SetHide(true);
+		return;
+	end
+
+	local zeroY = graphHeight - math.floor((0 - minScore) * yScale);
+	Controls.GraphZeroLine:SetStartVal(0, zeroY);
+	Controls.GraphZeroLine:SetEndVal(graphWidth, zeroY);
+	Controls.GraphZeroLine:SetHide(false);
+end
 
 g_ReplayInfo = {};
 
@@ -308,6 +325,8 @@ Panels = {
 		XRangeBoundsMax = nil,
 		XRangeMinTurn = nil,
 		XRangeMaxTurn = nil,
+		GraphMinScore = nil,
+		GraphMaxScore = nil,
 		SuppressRangeSliderCallbacks = false,
 
 		UpdateRangeControls = function(panel)
@@ -371,8 +390,102 @@ Panels = {
 			
 			local verticalMouseGuide = Controls.VerticalMouseGuide;
 			local horizontalMouseGuide = Controls.HorizontalMouseGuide;
+			local graphHoverPopup = Controls.GraphHoverPopup;
+			local graphHoverTurnLabel = Controls.GraphHoverTurnLabel;
+			local graphHoverStack = Controls.GraphHoverStack;
 			
 			local uiManager = UIManager;
+			
+			local function GetScoreAtTurn(playerInfo, scoreType, turn)
+				local scores = playerInfo.Scores;
+				local beforeTurn = math.floor(turn);
+				local afterTurn = math.ceil(turn);
+				local beforeScore = scores[beforeTurn];
+				local afterScore = scores[afterTurn];
+				local beforeValue = beforeScore and beforeScore[scoreType];
+				local afterValue = afterScore and afterScore[scoreType];
+				
+				if(beforeValue ~= nil and afterValue ~= nil) then
+					if(beforeTurn == afterTurn) then
+						return beforeValue;
+					end
+					return beforeValue + (afterValue - beforeValue) * (turn - beforeTurn);
+				elseif(beforeValue ~= nil) then
+					return beforeValue;
+				elseif(afterValue ~= nil) then
+					return afterValue;
+				end
+				
+				return nil;
+			end
+			
+			local function UpdateHoverPopup(xRelative, yRelative)
+				local graphMinTurn = panel.XRangeMinTurn;
+				local graphMaxTurn = panel.XRangeMaxTurn;
+				local scoreType = panel.CurrentGraphDataSetIndex;
+				
+				if(graphMinTurn == nil or graphMaxTurn == nil or scoreType == nil) then
+					graphHoverPopup:SetHide(true);
+					return;
+				end
+				
+				local turnRange = graphMaxTurn - graphMinTurn;
+				local turn = graphMinTurn;
+				if(turnRange > 0) then
+					turn = graphMinTurn + (xRelative / graphDisplayWidth) * turnRange;
+				end
+				
+				local turnDisplay = math.floor(turn + 0.5);
+				graphHoverTurnLabel:SetText(Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", turnDisplay));
+				
+				g_GraphHoverInstanceManager:ResetInstances();
+				for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+					local civ = GameInfo.Civilizations[playerInfo.Civilization];
+					if(civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR") then
+						local graphLegend = panel.GraphLegendsByPlayer[i];
+						if(graphLegend == nil or graphLegend.ShowHide:IsChecked()) then
+							local hoverEntry = g_GraphHoverInstanceManager:GetInstance();
+							IconHookup(civ.PortraitIndex, 32, civ.IconAtlas, hoverEntry.HoverIcon);
+							
+							local civName;
+							if(playerInfo.CivShortDescription ~= nil) then
+								civName = Locale.Lookup(playerInfo.CivShortDescription);
+							else
+								civName = Locale.Lookup(civ.ShortDescription);
+							end
+							
+							local value = GetScoreAtTurn(playerInfo, scoreType, turn);
+							if(value ~= nil) then
+								hoverEntry.HoverText:SetText(civName .. ": " .. math.floor(value + 0.5));
+							else
+								hoverEntry.HoverText:SetText(civName .. ": -");
+							end
+						end
+					end
+				end
+				
+				graphHoverStack:CalculateSize();
+				graphHoverStack:ReprocessAnchoring();
+				
+				local _, stackHeight = graphHoverStack:GetSizeVal();
+				local popupHeight = stackHeight + 36;
+				graphHoverPopup:SetSizeVal(240, popupHeight);
+				
+				local popupWidth = 240;
+				local popupX = xRelative + 12;
+				local popupY = yRelative - 10;
+				
+				if(popupX + popupWidth > graphDisplayWidth) then
+					popupX = xRelative - popupWidth - 12;
+				end
+				
+				if(popupY < 0) then
+					popupY = 0;
+				end
+				
+				graphHoverPopup:SetOffsetVal(popupX, popupY);
+				graphHoverPopup:SetHide(false);
+			end
 			
 			local GetMousePos = function()
 				return uiManager:GetMousePos();
@@ -410,12 +523,15 @@ Panels = {
 					if(xRelative > 0 and xRelative < graphDisplayWidth and
 					   yRelative > 0 and yRelative < graphDisplayHeight) then
 						DrawCursor(xRelative, yRelative);
+						UpdateHoverPopup(xRelative, yRelative);
 						ToggleHideLines(false);
 					else
 						ToggleHideLines(true);
+						graphHoverPopup:SetHide(true);
 					end
 				else
 					ToggleHideLines(true);
+					graphHoverPopup:SetHide(true);
 				end
 			end
 		end,
@@ -431,6 +547,7 @@ Panels = {
 			
 			g_LineSegmentInstanceManager:ResetInstances();
 			panel.SegmentsByPlayer = {};
+			Controls.GraphZeroLine:SetHide(true);
 		
 			local function RefreshVerticalScales(minValue, maxValue)
 				
@@ -552,26 +669,6 @@ Panels = {
 				return lineSegments;
 			end	
 			
-			-- Determine the maximum score for all players
-			local maxScore = 0;
-			local minScore = nil;
-			for i,v in ipairs(playerInfos) do
-				for turn, score in pairs(v.Scores) do
-					if(turn >= initialTurn and turn <= finalTurn) then
-						local s = score[indexName];
-						if(s) then
-							if(s > maxScore) then
-								maxScore = s;
-							end
-						
-							if(minScore == nil or s < minScore) then
-								minScore = s;
-							end
-						end
-					end
-				end
-			end
-
 			local minTurn = finalTurn
 			local maxTurn = initialTurn
 			for i,v in ipairs(playerInfos) do
@@ -631,28 +728,21 @@ Panels = {
 			RefreshHorizontalScales(graphMinTurn, graphMaxTurn)
 			panel:UpdateRangeControls();
 
-			-- Recalculate min/max score for only the visible turn range
-			if(graphMinTurn ~= minTurn or graphMaxTurn ~= maxTurn) then
-				local rangeMaxScore = 0;
-				local rangeMinScore = nil;
-				for i,v in ipairs(playerInfos) do
-					for turn, score in pairs(v.Scores) do
-						if(turn >= graphMinTurn and turn <= graphMaxTurn) then
-							local s = score[indexName];
-							if(s) then
-								if(s > rangeMaxScore) then
-									rangeMaxScore = s;
-								end
-								if(rangeMinScore == nil or s < rangeMinScore) then
-									rangeMinScore = s;
-								end
+			local maxScore = 0;
+			local minScore = nil;
+			for i,v in ipairs(playerInfos) do
+				for turn, score in pairs(v.Scores) do
+					if(turn >= graphMinTurn and turn <= graphMaxTurn) then
+						local s = score[indexName];
+						if(s) then
+							if(s > maxScore) then
+								maxScore = s;
+							end
+							if(minScore == nil or s < minScore) then
+								minScore = s;
 							end
 						end
 					end
-				end
-				if(rangeMinScore ~= nil) then
-					minScore = rangeMinScore;
-					maxScore = rangeMaxScore;
 				end
 			end
 
@@ -660,19 +750,28 @@ Panels = {
 				
 				Controls.NoGraphData:SetHide(true);
 				
-				-- Add 5% buffer above the peak and below the minimum
+				panel.GraphMinScore = minScore;
+				panel.GraphMaxScore = maxScore;
+
+				if(GraphUsesZeroReferenceLine(indexName)) then
+					if(minScore > 0) then
+						minScore = 0;
+					end
+					if(maxScore < 0) then
+						maxScore = 0;
+					end
+				end
+				
 				local buffer = (maxScore - minScore) * 0.05;
 				maxScore = math.ceil(maxScore + buffer);
-				-- minScore = math.floor(minScore - buffer);
 				
-				--We want a value that is nicely divisible by the number of vertical markers
-				local numSegments = #g_GraphVerticalMarkers - 1;
-				local range = maxScore - minScore;
-				local newRange = range + numSegments - range % numSegments;		
-								
-				maxScore = newRange + minScore;
+				local yRange = maxScore - minScore;
+				if(yRange == 0) then
+					minScore = maxScore - 1;
+					yRange = 1;
+				end
 				
-				local YScale = graphHeight / (maxScore - minScore);
+				local YScale = graphHeight / yRange;
 				
 				RefreshVerticalScales(minScore, maxScore);
 				
@@ -690,9 +789,13 @@ Panels = {
 						end
 					end
 				end
-				
+
+				RefreshZeroReferenceLine(indexName, minScore, YScale, graphWidth, graphHeight);
 				
 			else
+				panel.GraphMinScore = nil;
+				panel.GraphMaxScore = nil;
+				Controls.GraphZeroLine:SetHide(true);
 				for i,v in ipairs(g_GraphVerticalMarkers) do
 					Controls.NoGraphData:SetHide(false);
 					v:SetText("");
@@ -1194,6 +1297,8 @@ function Refresh()
 	graphPanel.XRangeBoundsMax = nil;
 	graphPanel.XRangeMinTurn = nil;
 	graphPanel.XRangeMaxTurn = nil;
+	graphPanel.GraphMinScore = nil;
+	graphPanel.GraphMaxScore = nil;
 	
 	for i,v in ipairs(Panels) do
 		v:Refresh();
@@ -1201,14 +1306,19 @@ function Refresh()
 	
 	SetCurrentPanel(1);
 
-	-- Get First Dataset Type
+	-- Get First Dataset Type (lowest ID, ID 0 first)
 	local firstDataSet;
+	local lowestID = nil;
 	for row in GameInfo.ReplayDataSets() do
-		firstDataSet = row.Type;
-		break;
+		if(lowestID == nil or row.ID < lowestID) then
+			lowestID = row.ID;
+			firstDataSet = row.Type;
+		end
 	end
 	
-	SetCurrentGraphDataSet(firstDataSet);
+	if(firstDataSet ~= nil) then
+		SetCurrentGraphDataSet(firstDataSet);
+	end
 end
 
 function OnUpdate(dTime)
@@ -1233,6 +1343,7 @@ function ShowHideHandler( bIsHide )
 		-- Free Instances
 		g_ReplayMessageInstanceManager:ResetInstances();
 		g_GraphLegendInstanceManager:ResetInstances();
+		g_GraphHoverInstanceManager:ResetInstances();
 		g_LineSegmentInstanceManager:ResetInstances();
 		
 		-- Graph Panel
@@ -1245,6 +1356,8 @@ function ShowHideHandler( bIsHide )
 		graphPanel.XRangeBoundsMax = nil;
 		graphPanel.XRangeMinTurn = nil;
 		graphPanel.XRangeMaxTurn = nil;
+		graphPanel.GraphMinScore = nil;
+		graphPanel.GraphMaxScore = nil;
 		graphPanel.SuppressRangeSliderCallbacks = false;
 		graphPanel.OnUpdate = nil;
 		
@@ -1368,10 +1481,10 @@ function RefreshGraphDataSets()
 	
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
-		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type, row.ID});
 	end	
 	
-	table.sort(graphEntries, function(a,b) return Locale.Compare(a[1], b[1]) == -1; end);
+	table.sort(graphEntries, function(a,b) return a[3] < b[3]; end);
 	
 	for i,v in ipairs(graphEntries) do
 		local controlTable = {};

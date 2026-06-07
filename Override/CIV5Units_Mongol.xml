@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.3[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -101214,7 +101214,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101259,7 +101259,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and[COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and[COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101274,7 +101274,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Shrines and Temples.[NEWLINE][ICON_MINUS] Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [ICON_PROPHET] [COLOR_POSITIVE_TEXT]Great Prophet[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Receive a free Garden in all cities.[NEWLINE][ICON_MINUS] Holy Sites provide +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PRODUCTION] Production, and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Shrines and Temples.[NEWLINE][ICON_MINUS] Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [ICON_PROPHET] [COLOR_POSITIVE_TEXT]Great Prophet[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Receive a free Garden in all cities.[NEWLINE][ICON_MINUS] Holy Sites provide +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -102239,7 +102239,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_MINUS] Garrisoned units provide +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][ICON_MINUS] A [ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Barracks.
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_MINUS] Garrisoned units provide +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, and +1 [ICON_HAPPINESS_1] Happiness. They also cost no maintenance.[NEWLINE][ICON_MINUS] A [ICON_TEAM_1] [COLOR_POSITIVE_TEXT]Settler[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -102679,7 +102679,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE][ICON_MINUS] Each city you found will increase the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 33% less than normal.[NEWLINE][ICON_MINUS] Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age.
+				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE][ICON_MINUS] Each city you found will increase the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 33% less than normal.[NEWLINE][ICON_MINUS] Starts an 8 turn [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC"> 
@@ -108520,11 +108520,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				It will restore functionality to the pillaged improvement on this tile.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_BUILDINGMAINTENANCE"> 
-			<Text>
-				Building Maintenance
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CITYCOUNT"> 
 			<Text>
 				Number of Cities
@@ -108555,31 +108550,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Gold [ICON_GOLD] Per Turn
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS"> 
-			<Text>
-				[ICON_GOLD]GPT - City Connections
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTDEALS"> 
-			<Text>
-				[ICON_GOLD]GPT - Deals
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESS"> 
-			<Text>
-				Happiness [ICON_HAPPINESS_1]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_IMPROVEDTILES"> 
-			<Text>
-				Improved Tiles
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_IMPROVEMENTMAINTENANCE"> 
-			<Text>
-				Improvement Maintenance
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_MILITARYMIGHT"> 
 			<Text>
 				Military Might
@@ -108605,44 +108575,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				Science [ICON_RESEARCH] Per Turn
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
-			<Text>
-				Number of known Techs
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCULTURE"> 
 			<Text>
-				Total Culture [ICON_CULTURE]
+				Total Culture [ICON_CULTURE] Generated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLD"> 
 			<Text>
-				Total Gold [ICON_GOLD]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALLAND"> 
-			<Text>
-				Total Land
+				Total Gold [ICON_GOLD] Generated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALPOPULATION"> 
 			<Text>
 				Population [ICON_CITIZEN]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_UNHAPPINESS"> 
-			<Text>
-				Unhappiness [ICON_HAPPINESS_3]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITMAINTENANCE"> 
-			<Text>
-				Unit Maintenance
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_WORKEDTILES"> 
-			<Text>
-				Worked Tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
@@ -108652,137 +108597,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
 			<Text>
-				Total Faith [ICON_PEACE]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
-			<Text>
-				Number of Born Scientists [ICON_GREAT_SCIENTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
-			<Text>
-				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
-			<Text>
-				Total Number of Scientists [ICON_GREAT_SCIENTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
-			<Text>
-				Number of Born Engineers [ICON_GREAT_ENGINEER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
-			<Text>
-				Number of Bought Engineers [ICON_GREAT_ENGINEER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
-			<Text>
-				Total Number of Engineers [ICON_GREAT_ENGINEER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
-			<Text>
-				Number of Born Merchants [ICON_GREAT_MERCHANT]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
-			<Text>
-				Number of Bought Merchants [ICON_GREAT_MERCHANT]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
-			<Text>
-				Total Number of Merchants [ICON_GREAT_MERCHANT]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
-			<Text>
-				Number of Born Writers [ICON_GREAT_WRITER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
-			<Text>
-				Number of Bought Writers [ICON_GREAT_WRITER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
-			<Text>
-				Total Number of Writers [ICON_GREAT_WRITER]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
-			<Text>
-				Number of Born Artists [ICON_GREAT_ARTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
-			<Text>
-				Number of Bought Artists [ICON_GREAT_ARTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
-			<Text>
-				Total Number of Artists [ICON_GREAT_ARTIST]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
-			<Text>
-				Number of Born Musicians [ICON_GREAT_MUSICIAN]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
-			<Text>
-				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
-			<Text>
-				Total Number of Musicians [ICON_GREAT_MUSICIAN]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
-			<Text>
-				Number of Born Generals [ICON_GREAT_GENERAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
-			<Text>
-				Number of Bought Generals [ICON_GREAT_GENERAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
-			<Text>
-				Total Number of Generals [ICON_GREAT_GENERAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
-			<Text>
-				Number of Born Admirals [ICON_GREAT_ADMIRAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
-			<Text>
-				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
-			<Text>
-				Total Number of Admirals [ICON_GREAT_ADMIRAL]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
-			<Text>
-				Number of Bought Prophets
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
-			<Text>
-				Total Number of Prophets
+				Total Faith [ICON_PEACE] Generated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
@@ -108802,47 +108617,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE"> 
 			<Text>
-				Total [ICON_RESEARCH] Science
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_KINGSDAYCOUNT"> 
-			<Text>
-				King's Day Count
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES"> 
-			<Text>
-				Number of Turn Pauses
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNRESETS"> 
-			<Text>
-				Number of Turn Resets
+				Total [ICON_RESEARCH] Science Generated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
 			<Text>
 				Number of Built Wonders
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
-			<Text>
-				Damage Dealt to Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES"> 
-			<Text>
-				Damage Dealt to Cities
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
-			<Text>
-				Damage Taken By Units
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
-			<Text>
-				Damage Taken By Cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
@@ -108863,12 +108643,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
 			<Text>
 				Number of Revealed Tiles
-			</Text>
-		</Replace>
-		
-		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
-			<Text>
-				Turns of Cities Stagnated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
@@ -108899,11 +108673,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_TITLE"> 
 			<Text>
 				REPLAY
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_REPLAY_VIEWER_GRAPHBY_SCORE"> 
-			<Text>
-				Score
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_VIEWER_GRAPHS_TITLE"> 
@@ -143898,6 +143667,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 </Row>
 <Replace Tag="TXT_KEY_PRODMOD_WORKER_AFTER_SHRINE_POLICY">
   <Text>[NEWLINE][ICON_BULLET]From Policies: +{1_Num}[ICON_PRODUCTION] toward [ICON_WORKER] Workers (city has a Shrine)</Text>
+</Replace>
+<Replace Tag="TXT_KEY_REPLAY_DATA_FIGHTINGABILITY">
+    <Text>Fighting Ability</Text>
 </Replace>
 
 

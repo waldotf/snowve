@@ -49473,7 +49473,7 @@
 			<Help>TXT_KEY_WONDER_APPIAN_HELP</Help> 
 			<Quote>TXT_KEY_WONDER_PORCELAINTOWER_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
-			<Cost>260</Cost> 
+			<Cost>195</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -96184,7 +96184,7 @@
 		</Row>
 		<Row> 
 			<Name>UNIT_UPGRADE_COST_PER_PRODUCTION</Name> 
-			<Value>3.2</Value> 
+			<Value>3.28</Value> 
 		</Row>
 		<Row> 
 			<Name>UNIT_UPGRADE_COST_MULTIPLIER_PER_ERA</Name> 
@@ -178025,7 +178025,7 @@
 			<GoldFromKills>0</GoldFromKills> 
 			<EmbarkedExtraMoves>0</EmbarkedExtraMoves> 
 			<AttackBonusTurns>0</AttackBonusTurns> 
-			<GoldenAgeTurns>12</GoldenAgeTurns> 
+			<GoldenAgeTurns>11</GoldenAgeTurns> 
 			<GoldenAgeMeterMod>0</GoldenAgeMeterMod> 
 			<GoldenAgeDurationMod>0</GoldenAgeDurationMod> 
 			<NumFreeTechs>0</NumFreeTechs> 
@@ -196099,12 +196099,6 @@
 		<Row> 
 			<PolicyType>POLICY_HONOR</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<YieldChange>1</YieldChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_MILITARY_CASTE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>1</YieldChange> 
 		</Row>
@@ -196266,6 +196260,11 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_PATRONAGE</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_LEGALISM</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>3</Yield> 
@@ -196283,6 +196282,11 @@
 		<Row> 
 			<PolicyType>POLICY_PIETY</PolicyType> 
 			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PIETY</PolicyType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -199071,185 +199075,109 @@
 		<Delete />
 
 		<Row> 
-			<ID>1</ID> 
-			<Type>REPLAYDATASET_SCORE</Type> 
-			<Description>TXT_KEY_REPLAY_VIEWER_GRAPHBY_SCORE</Description> 
-		</Row>
-		<Row> 
-			<ID>2</ID> 
-			<Type>REPLAYDATASET_PRODUCTIONPERTURN</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN</Description> 
-		</Row>
-		<Row> 
-			<ID>3</ID> 
-			<Type>REPLAYDATASET_TOTALGOLD</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALGOLD</Description> 
-		</Row>
-		<Row> 
-			<ID>4</ID> 
-			<Type>REPLAYDATASET_GOLDPERTURN</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_GOLDPERTURN</Description> 
-		</Row>
-		<Row> 
-			<ID>5</ID> 
 			<Type>REPLAYDATASET_CITYCOUNT</Type> 
 			<Description>TXT_KEY_REPLAY_DATA_CITYCOUNT</Description> 
 		</Row>
 		<Row> 
-			<ID>6</ID> 
-			<Type>REPLAYDATASET_TECHSKNOWN</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TECHSKNOWN</Description> 
-		</Row>
-		<Row> 
-			<ID>7</ID> 
-			<Type>REPLAYDATASET_SCIENCEPERTURN</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_SCIENCEPERTURN</Description> 
-		</Row>
-		<Row> 
-			<ID>8</ID> 
-			<Type>REPLAYDATASET_TOTALCULTURE</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALCULTURE</Description> 
-		</Row>
-		<Row> 
-			<ID>9</ID> 
-			<Type>REPLAYDATASET_CULTUREPERTURN</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_CULTUREPERTURN</Description> 
-		</Row>
-		<Row> 
-			<ID>10</ID> 
 			<Type>REPLAYDATASET_EXCESSHAPINESS</Type> 
 			<Description>TXT_KEY_REPLAY_DATA_EXCESSHAPPINESS</Description> 
 		</Row>
 		<Row> 
-			<ID>11</ID> 
-			<Type>REPLAYDATASET_HAPPINESS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_HAPPINESS</Description> 
-		</Row>
-		<Row> 
-			<ID>12</ID> 
-			<Type>REPLAYDATASET_UNHAPPINESS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_UNHAPPINESS</Description> 
-		</Row>
-		<Row> 
-			<ID>13</ID> 
-			<Type>REPLAYDATASET_GOLDENAGETURNS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_GOLDAGETURNS</Description> 
-		</Row>
-		<Row> 
-			<ID>14</ID> 
-			<Type>REPLAYDATASET_POPULATION</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALPOPULATION</Description> 
-		</Row>
-		<Row> 
-			<ID>15</ID> 
 			<Type>REPLAYDATASET_FOODPERTURN</Type> 
 			<Description>TXT_KEY_REPLAY_DATA_FOODPERTURN</Description> 
 		</Row>
 		<Row> 
-			<ID>16</ID> 
-			<Type>REPLAYDATASET_TOTALLAND</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_TOTALLAND</Description> 
+			<Type>REPLAYDATASET_CULTUREPERTURN</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_CULTUREPERTURN</Description> 
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_FAITHPERTURN</Type>
+			<Description>TXT_KEY_REPLAY_DATA_FAITHPERTURN</Description>
+		</Row>	
+		<Row> 
+			<Type>REPLAYDATASET_GOLDPERTURN</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_GOLDPERTURN</Description> 
 		</Row>
 		<Row> 
-			<ID>17</ID> 
-			<Type>REPLAYDATASET_GPTCITYCONNECTIONS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS</Description> 
+			<Type>REPLAYDATASET_PRODUCTIONPERTURN</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN</Description> 
 		</Row>
 		<Row> 
-			<ID>18</ID> 
-			<Type>REPLAYDATASET_GPTDEALS</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_GPTDEALS</Description> 
+			<Type>REPLAYDATASET_SCIENCEPERTURN</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_SCIENCEPERTURN</Description> 
+		</Row>
+		<Row>  
+			<Type>REPLAYDATASET_GOLDENAGETURNS</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_GOLDAGETURNS</Description> 
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMBUILTWONDERS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS</Description>
 		</Row>
 		<Row> 
-			<ID>19</ID> 
-			<Type>REPLAYDATASET_UNITMAINTENANCE</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_UNITMAINTENANCE</Description> 
-		</Row>
-		<Row> 
-			<ID>20</ID> 
-			<Type>REPLAYDATASET_BUILDINGMAINTENANCE</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_BUILDINGMAINTENANCE</Description> 
-		</Row>
-		<Row> 
-			<ID>21</ID> 
-			<Type>REPLAYDATASET_IMPROVEMENTMAINTENANCE</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_IMPROVEMENTMAINTENANCE</Description> 
-		</Row>
-		<Row> 
-			<ID>22</ID> 
 			<Type>REPLAYDATASET_NUMBEROFPOLICIES</Type> 
 			<Description>TXT_KEY_REPLAY_DATA_NUMBEROFPOLICIES</Description> 
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description>
+		</Row>
 		<Row> 
-			<ID>23</ID> 
 			<Type>REPLAYDATASET_NUMBEROFWORKERS</Type> 
 			<Description>TXT_KEY_REPLAY_DATA_NUMBEROFWORKERS</Description> 
 		</Row>
 		<Row> 
-			<ID>24</ID> 
-			<Type>REPLAYDATASET_IMPROVEDTILES</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_IMPROVEDTILES</Description> 
+			<Type>REPLAYDATASET_POPULATION</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_TOTALPOPULATION</Description> 
 		</Row>
 		<Row> 
-			<ID>25</ID> 
-			<Type>REPLAYDATASET_WORKEDTILES</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_WORKEDTILES</Description> 
-		</Row>
-		<Row> 
-			<ID>26</ID> 
-			<Type>REPLAYDATASET_MILITARYMIGHT</Type> 
-			<Description>TXT_KEY_REPLAY_DATA_MILITARYMIGHT</Description> 
+			<Type>REPLAYDATASET_TOTALCULTURE</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_TOTALCULTURE</Description> 
 		</Row>
 		<Row>
-			<ID>27</ID>
-			<Type>REPLAYDATASET_FAITHPERTURN</Type>
-			<Description>TXT_KEY_REPLAY_DATA_FAITHPERTURN</Description>
-		</Row>	
-		<Row>
-			<ID>28</ID>
 			<Type>REPLAYDATASET_TOTALFAITH</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALFAITH</Description>
 		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFSCIENTISTS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS</Description>
+		<Row> 
+			<Type>REPLAYDATASET_TOTALGOLD</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_TOTALGOLD</Description> 
 		</Row>
 		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFENGINEERS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS</Description>
+			<Type>REPLAYDATASET_TOTALSCIENCE</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
 		</Row>
 		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFMERCHANTS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS</Description>
+			<Type>REPLAYDATASET_TOTALCHOPS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALCHOPS</Description>
 		</Row>
 		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFWRITERS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS</Description>
+			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
+</Row>
+<Row>
+<Type>REPLAYDATASET_FIGHTINGABILITY</Type>
+<Description>TXT_KEY_REPLAY_DATA_FIGHTINGABILITY</Description>
+</Row>
+<Row>
+			<Type>REPLAYDATASET_GOLDSPENTBUYS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS</Description>
+</Row>
+<Row>
+			<Type>REPLAYDATASET_GOLDSPENTUPGRADES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
+</Row>
+<Row> 
+			<Type>REPLAYDATASET_MILITARYMIGHT</Type> 
+			<Description>TXT_KEY_REPLAY_DATA_MILITARYMIGHT</Description> 
 		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFARTISTS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFMUSICIANS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFGENERALS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFADMIRALS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALNUMOFPROPHETS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS</Description>
-		</Row>
-		<Row>
+<Row>
 			<Type>REPLAYDATASET_NUMTRAINEDUNITS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS</Description>
-		</Row>
+</Row>
 		<Row>
 			<Type>REPLAYDATASET_NUMLOSTUNITS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMLOSTUNITS</Description>
@@ -199257,70 +199185,6 @@
 		<Row>
 			<Type>REPLAYDATASET_NUMKILLEDUNITS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALSCIENCE</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_KINGSDAYCOUNT</Type>
-			<Description>TXT_KEY_REPLAY_DATA_KINGSDAYCOUNT</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TURNPAUSES</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TURNPAUSES</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TURNRESETS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_NUMBUILTWONDERS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_DAMAGEDEALTTOUNITS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_DAMAGEDEALTTOCITIES</Type>
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOCITIES</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_DAMAGETAKENBYUNITS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_DAMAGETAKENBYCITIES</Type>
-			<Description>TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TOTALCHOPS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TOTALCHOPS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_UNITSDAMAGEHEALED</Type>
-			<Description>TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_TURNSSTAGNATED</Type>
-			<Description>TXT_KEY_REPLAY_DATA_TURNSSTAGNATED</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_GOLDSPENTBUYS</Type>
-			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS</Description>
-		</Row>
-		<Row>
-			<Type>REPLAYDATASET_GOLDSPENTUPGRADES</Type>
-			<Description>TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES</Description>
 		</Row>
 	</ReplayDataSets> 
 
@@ -212171,7 +212035,7 @@
 	</Table> 
 	<Trait_FreePromotions>
 		<Delete />
-		
+
 		
 	</Trait_FreePromotions> 
 
