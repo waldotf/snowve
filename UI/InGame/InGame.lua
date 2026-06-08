@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.4.3[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.4.4[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -449,6 +449,37 @@ function OnGameplayAlertMessage( data )
 	mustRefreshAlerts = true;
 end
 Events.GameplayAlertMessage.Add( OnGameplayAlertMessage );
+
+function SkirmOnSetPopulation( x, y, oldPop, newPop )
+	if newPop <= oldPop then
+		return;
+	end
+
+	local plot = Map.GetPlot( x, y );
+	if plot == nil then
+		return;
+	end
+
+	local city = plot:GetPlotCity();
+	if city == nil then
+		return;
+	end
+
+	if city:GetOwner() ~= Game.GetActivePlayer() then
+		return;
+	end
+
+	local player = Players[ city:GetOwner() ];
+	if player == nil then
+		return;
+	end
+
+	local alertText = player:TakeSkirmPendingGameplayAlert();
+	if alertText ~= nil and alertText ~= "" then
+		OnGameplayAlertMessage( alertText );
+	end
+end
+GameEvents.SetPopulation.Add( SkirmOnSetPopulation );
 
 ----------------------------------------------------------------        
 -- Allow Lua to do any post and pre-processing of the InterfaceMode change

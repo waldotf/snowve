@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.3[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.4[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -143671,6 +143671,288 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 <Replace Tag="TXT_KEY_REPLAY_DATA_FIGHTINGABILITY">
     <Text>Fighting Ability</Text>
 </Replace>
+
+<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_0">
+			<Text>Konigsberg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_1">
+			<Text>Danzig</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_2">
+			<Text>Memel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_3">
+			<Text>Marienburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_4">
+			<Text>Heilsberg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_5">
+			<Text>Kulm</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_6">
+			<Text>Tuchel</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_7">
+			<Text>Soldin</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_8">
+			<Text>Ortelsburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_9">
+			<Text>Osterode</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_10">
+			<Text>Allenstein</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_11">
+			<Text>Angerburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_12">
+			<Text>Neidenburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_13">
+			<Text>Rosenberck</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_14">
+			<Text>Thorn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_15">
+			<Text>Kruschwitz</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_16">
+			<Text>Johannisburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_17">
+			<Text>Hasenpoth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_18">
+			<Text>Schwanenburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_19">
+			<Text>Dondangen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_20">
+			<Text>Ass</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_21">
+			<Text>Borkholm</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_22">
+			<Text>Taplaken</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_TEUTONIC_23">
+			<Text>Wolmar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_UC_TEUTONS_DESC">
+			<Text>Monastic State of the Teutonic Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_UC_TEUTONS_SHORT_DESC">
+			<Text>Teutonic Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_UC_TEUTONS_ADJECTIVE">
+			<Text>Teuton</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_UC_TEUTON">
+			<Text>Teutonic Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_UC_TEUTON_SHORT">
+			<Text>Holy Castles</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_UC_TEUTON">
+			<Text>Gain a free Ordensburg in the [ICON_CAPITAL] Capital after researching Engineering. May [ICON_PEACE] Faith purchase walls and castles.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_UC_HERMANN_DESC">
+			<Text>Konrad von Jungingen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN_LIVED">
+			<Text>1165 - 1239</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_UC_HERMANN">
+			<Text>Konrad von Jungingen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN_SUBTITLE">
+			<Text>Leader of the Teutonic Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN_TITLES_1">
+			<Text>Grand Master of the Teutonic Order (1210 - 1239)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DAWN_OF_MAN_UC_TEUTONS">
+			<Text>May God protect both you and your crusaders, o great Hochmeister Von Salza. You lead the Monastic State of the Teutonic Order, a crusading force dedicated to purging paganism from eastern Europe and spreading the word of Christ. As Grand Master of the Order, you oversaw their transformation into an elite religious military organization. As a staunch ally and personal friend of Holy Roman Emperor Frederick II, you were able to obtain a promotion, equating the Teutons with established crusading orders such as the Knights of St. John, and also launched the Prussian Crusade. With your success in that campaign, you were able to set the Teutonic Order onto a path of progress and ambition, ultimately becoming one of the greatest military orders ever seen.[NEWLINE][NEWLINE]O great devout warrior, the heathens of the world have once again risen up and must be quelled and converted. Can you illuminate the dark, pagan lands with the light of God? Can you and your knights bring glory and conquest to the Christian world? Can you build a civilization that will stand the test of time?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_ORDENSBURG_HELP">
+			<Text>Unique Castle available to The Teutonic Order. Unlocks at Engineering instead of Chivalry, is 50% cheaper to produce, and provides a base of +2 [ICON_PRODUCTION] Production and +6 [ICON_PEACE] Faith.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_ORDENSBURG">
+			<Text>Ordensburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_KOMTUR_STRATEGY">
+			<Text>Unique Great General available to The Teutonic Order. In addition to the normal effects of a Great General, the Komtur may spread its civilization's founded religion 2 times and not be expended.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_KOMTUR">
+			<Text>Komtur</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_RITTER">
+			<Text>Unique Knight available to the Livonian Order. Costs slightly more [ICON_PRODUCTION] Production, but starts with the Cover I promotion and gives the same combat bonus aura as a Great General.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_RITTER">
+			<Text>Ritterbrüder</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_GRAU">
+			<Text>Unique Pikeman available to the Livonian Order. Costs slightly less [ICON_PRODUCTION] Production and this unit's flanking bonus is increased by 50%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_GRAU">
+			<Text>Graumäntler</Text>
+		</Row>
+
+
+
+
+
+
+
+
+
+
+
+<Row Tag="TXT_KEY_SKIRM_CITY_FOUND_BUILDING_PRODUCTION_BURST">
+  <Text>{1_Num} [ICON_PRODUCTION] Production toward [LINK={2_Building}]{2_Building}[ENDLINK] in {3_City}.</Text>
+</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_0">
+			<Text>Wenden</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_1">
+			<Text>Riga</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_2">
+			<Text>Dorpat</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_3">
+			<Text>Fellin</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_4">
+			<Text>Reval</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_5">
+			<Text>Narva</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_6">
+			<Text>Goldingen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_7">
+			<Text>Mitau</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_8">
+			<Text>Marienburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_9">
+			<Text>Wolmar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_10">
+			<Text>Windau</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_11">
+			<Text>Kokenhusen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_12">
+			<Text>Lemsal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_13">
+			<Text>Roop</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_14">
+			<Text>Rositten</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_15">
+			<Text>Dunaburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_16">
+			<Text>Bauske</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_17">
+			<Text>Ascheraden</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_18">
+			<Text>Hasenpoth</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_19">
+			<Text>Selburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_20">
+			<Text>Pernau</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_21">
+			<Text>Wesenberg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_22">
+			<Text>Weissenstein</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_NAME_LIVONIAN_23">
+			<Text>Arensburg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_LIVONIAN_DESC">
+			<Text>Monastic State of the Livonian Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_LIVONIAN_SHORT_DESC">
+			<Text>Livonian Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_LIVONIAN_ADJECTIVE">
+			<Text>Livonian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV_LIVONIAN">
+			<Text>The Livonian Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_LIVONIAN_SHORT">
+			<Text>Divided Administration</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TRAIT_LIVONIAN">
+			<Text>Whenever a city grows, gain +15 [ICON_PRODUCTION] Production towards a random available building.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_LIVONIAN">
+			<Text>Wolter von Plettenberg</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN_NAME">
+			<Text>Konrad von Jungingen</Text>
+		</Row>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 	</Language_en_US>

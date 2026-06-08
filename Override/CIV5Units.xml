@@ -34380,6 +34380,10 @@
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_ORDENSBURG</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_CASTEL</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType> 
 		</Row>
@@ -41855,6 +41859,16 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_ORDENSBURG</BuildingType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_ORDENSBURG</BuildingType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>6</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_WORKSHOP</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>2</Yield> 
@@ -43546,6 +43560,7 @@
 		<Column name="TraitType" type="text" default="NULL" />
 		<Column name="NationalWonder" type="boolean" default="false" />
 		<Column name="GlobalMutuallyExclusiveGroup" type="integer" default="-1"/>
+		<Column name="TraitFaithCost" type="integer" default="0" />
 	</Table> 
 	<Buildings>
 		<Delete />
@@ -43591,6 +43606,7 @@
 			<Strategy>TXT_KEY_BUILDING_MUGHAL_FORT_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_MUGHAL_FORT_HELP</Help> 
 			<Cost>175</Cost> 
+			<TraitFaithCost>300</TraitFaithCost>
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<Happiness>2</Happiness> 
@@ -44264,6 +44280,7 @@
 			<Strategy>TXT_KEY_BUILDING_WALLS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_WALLS_STRATEGY</Help> 
 			<Cost>75</Cost> 
+			<TraitFaithCost>150</TraitFaithCost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<Defense>500</Defense> 
 			<ExtraCityHitPoints>50</ExtraCityHitPoints> 
@@ -44281,7 +44298,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_CASTLE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_CASTLE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_CASTLE_HELP</Help> 
-			 
+			 <TraitFaithCost>300</TraitFaithCost>
 			<NeverCapture>true</NeverCapture> 
 			<Cost>175</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -45655,7 +45672,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BABYLON_WALLS_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_CIV5_BABYLON_WALLS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_CIV5_BABYLON_WALLS_INFO</Help> 
-			 
+			 <TraitFaithCost>150</TraitFaithCost> 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>65</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -46887,6 +46904,7 @@
 			<Help>TXT_KEY_BUILDING_WALLS_STRATEGY</Help> 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>75</Cost> 
+			<TraitFaithCost>150</TraitFaithCost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<Defense>500</Defense> 
@@ -47374,6 +47392,7 @@
 			<Help>TXT_KEY_BUILDING_WALLS_STRATEGY</Help> 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>75</Cost> 
+			<TraitFaithCost>150</TraitFaithCost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<Happiness>1</Happiness> 
@@ -48818,7 +48837,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ALCAZABA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ALCAZABA_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_ALCAZABA_HELP</Help> 
-			 
+			 <TraitFaithCost>300</TraitFaithCost>
 			<NeverCapture>true</NeverCapture> 
 			<Cost>175</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -48952,7 +48971,7 @@
 			<Description>TXT_KEY_BUILDING_MURUS_GALLICUS</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MURUS_GALLICUS_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MURUS_GALLICUS_STRATEGY</Strategy>
-			
+			<TraitFaithCost>150</TraitFaithCost> 
 			<NeverCapture>true</NeverCapture>
 			<Cost>66</Cost>
 			<HurryCostModifier>25</HurryCostModifier>
@@ -49076,7 +49095,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GEORGIA_TSIKHE_PEDIA</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_GEORGIA_TSIKHE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_GEORGIA_TSIKHE_HELP</Help> 
-			 
+			 <TraitFaithCost>150</TraitFaithCost> 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>75</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -49200,6 +49219,7 @@
 			<Strategy>TXT_KEY_BUILDING_WALLS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_IZAWA_HELP</Help> 
 			<Cost>75</Cost> 
+			<TraitFaithCost>150</TraitFaithCost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<Defense>500</Defense> 
 			<Happiness>-1</Happiness>
@@ -49385,6 +49405,7 @@
 			<Help>TXT_KEY_BUILDING_CASTEL_HELP</Help> 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>105</Cost> 
+			<TraitFaithCost>210</TraitFaithCost>
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<Defense>700</Defense> 
@@ -49488,6 +49509,27 @@
 			<WonderSplashImage>WonderConceptPorcelainTower.dds</WonderSplashImage> 
 			<WonderSplashAudio>AS2D_WONDER_SPEECH_THE_PORCELAIN_TOWER</WonderSplashAudio> 
 			<IconAtlas>SKIRM_BUILDING_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_ORDENSBURG</Type> 
+			<Description>TXT_KEY_BUILDING_ORDENSBURG</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_CASTLE_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_CASTLE_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_ORDENSBURG_HELP</Help> 
+			<NeverCapture>true</NeverCapture> 
+			<Cost>87</Cost>
+			<TraitFaithCost>175</TraitFaithCost>  
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<Defense>700</Defense> 
+			<ExtraCityHitPoints>25</ExtraCityHitPoints> 
+			<BuildingClass>BUILDINGCLASS_CASTLE</BuildingClass> 
+			<ArtDefineTag>CASTLE</ArtDefineTag> 
+			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
+			<DisplayPosition>1</DisplayPosition> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>TEUTON_ATLAS</IconAtlas> 
+			<ArtInfoCulturalVariation>true</ArtInfoCulturalVariation> 
 		</Row>
 	</Buildings> 
 	<Table name="Builds">
@@ -52609,6 +52651,11 @@
 			<BuildingClassType>BUILDINGCLASS_SPACESHIP_FACTORY</BuildingClassType> 
 			<BuildingType>BUILDING_RECYCLING_CENTER</BuildingType> 
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType> 
+			<BuildingType>BUILDING_ORDENSBURG</BuildingType> 
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -68819,6 +68866,202 @@
     </Row>
 
 
+	<Row>
+	 <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_TEUTONIC_23</CityName>
+    </Row>
+
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LIVONIAN_23</CityName>
+    </Row>
+
+
 
 	<Row>
 	 <CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
@@ -69261,6 +69504,14 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
 		</Row>
 		<Row> 
@@ -69791,6 +70042,14 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
 			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
 		<Row> 
@@ -70477,6 +70736,18 @@
 			<Count>1</Count> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
@@ -71073,6 +71344,14 @@
 			<LeaderheadType>LEADER_VEGAS</LeaderheadType> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<LeaderheadType>LEADER_TEUTONIC</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
+			<LeaderheadType>LEADER_LIVONIAN</LeaderheadType> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
 			<LeaderheadType>LEADER_BENGAL</LeaderheadType> 
 		</Row>
@@ -71559,6 +71838,14 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
 		</Row>
 		<Row> 
@@ -76165,6 +76452,90 @@
 		</Row>
 
 		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+
+
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+
+
+		<Row>
 			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
 		</Row>
@@ -77628,6 +77999,21 @@
 			<CivilizationType>CIVILIZATION_BENGAL</CivilizationType> 
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
 			<UnitType>UNIT_OMEGA_ELEPHANT</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType> 
+			<UnitType>UNIT_KOMTUR</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
+			<UnitType>UNIT_RITTER</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
+			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType> 
+			<UnitType>UNIT_GRAU</UnitType> 
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -80458,6 +80844,48 @@
 			<AlphaIconAtlas>VEGAS_ALPHA_ATLAS</AlphaIconAtlas> 
 			<MapImage>generic_map.dds</MapImage> 
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_TEUTONIC</Type>
+			<Description>TXT_KEY_CIV_UC_TEUTONS_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_UC_TEUTONS</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_UC_TEUTONS_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_UC_TEUTONS_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_TEUTONIC</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>TEUTON_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>TEUTON_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_UC_TEUTONS</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_LIVONIAN</Type>
+			<Description>TXT_KEY_CIV_LIVONIAN_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_UC_TEUTONS</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_LIVONIAN_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_LIVONIAN_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_LIVONIAN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>LIVONIAN_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>LIVONIAN_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_UC_TEUTONS</DawnOfManQuote> 
 			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
@@ -83740,6 +84168,34 @@
 			<Green>0.79</Green>
 			<Blue>0.57</Blue>
 			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_UC_TEUTONS_ICON</Type>
+			<Red>.60</Red>
+			<Green>.56</Green>
+			<Blue>.45</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_UC_TEUTONS_BACKGROUND</Type>
+			<Red>.14</Red>
+			<Green>.18</Green>
+			<Blue>.21</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_LIVONIAN_ICON</Type>
+			<Red>.71</Red>
+			<Green>.58</Green>
+			<Blue>.07</Blue>
+			<Alpha>1.0</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_LIVONIAN_BACKGROUND</Type>
+			<Red>.42</Red>
+			<Green>0</Green>
+			<Blue>0</Blue>
+			<Alpha>1.0</Alpha>
 		</Row>
 
 		
@@ -129174,6 +129630,219 @@
 			<IconsPerRow>3</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+
+		<Row>
+			<Atlas>TEUTON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TeutonicAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TeutonicAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TeutonicAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TeutonicAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TeutonicAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TeutonicAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TeutonicAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TeutonicAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TeutonicAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TeutonicAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TeutonicAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TeutonicAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TeutonicAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TeutonicAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+
+		<Row>
+			<Atlas>LIVONIAN_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>LivonianAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>LivonianAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>LivonianAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>LivonianAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>LivonianAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LivonianAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>LivonianAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>LivonianAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>LivonianAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>LivonianAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>LivonianAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LivonianAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>LivonianAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>LivonianAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TEUTON_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TeutonicUnit.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LIVONIAN_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LivonianUnit.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -161853,6 +162522,14 @@
 			<TraitType>TRAIT_VEGAS</TraitType>
 		</Row>
 		<Row>
+			<LeaderType>LEADER_TEUTONIC</LeaderType>
+			<TraitType>TRAIT_TEUTONIC</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LIVONIAN</LeaderType>
+			<TraitType>TRAIT_LIVONIAN</TraitType>
+		</Row>
+		<Row>
 			<LeaderType>LEADER_BENGAL</LeaderType>
 			<TraitType>TRAIT_BENGAL</TraitType>
 		</Row>
@@ -164932,6 +165609,50 @@
 			<Meanness>6</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>VEGAS_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_TEUTONIC</Type> 
+			<Description>TXT_KEY_LEADER_UC_HERMANN_DESC</Description> 
+			<Civilopedia>TXT_KEY_LEADER_UC_HERMANN_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>TEUTON_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_LIVONIAN</Type> 
+			<Description>TXT_KEY_LEADER_LIVONIAN</Description> 
+			<Civilopedia>TXT_KEY_LEADER_UC_HERMANN_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>LIVONIAN_ATLAS</IconAtlas>
 		</Row>
 		<Row>  
 			<Type>LEADER_BENGAL</Type> 
@@ -177045,6 +177766,18 @@
 			<Type>PLAYERCOLOR_VEGAS</Type>
 			<PrimaryColor>COLOR_PLAYER_VEGAS_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_VEGAS_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_TEUTONIC</Type>
+			<PrimaryColor>COLOR_PLAYER_UC_TEUTONS_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_UC_TEUTONS_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_LIVONIAN</Type>
+			<PrimaryColor>COLOR_PLAYER_LIVONIAN_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_LIVONIAN_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 		<Row>
@@ -213036,6 +213769,22 @@
         </Row>
 	</Trait_BuildingCostOverride>
 
+<Table name="Trait_BuildingClassFaithPurchase">
+    <Column name="TraitType" type="text" />
+    <Column name="BuildingClassType" type="text" />
+</Table>
+<Trait_BuildingClassFaithPurchase>
+    <Delete />
+    <Row>
+        <TraitType>TRAIT_TEUTONIC</TraitType>
+        <BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+    </Row>
+	<Row>
+        <TraitType>TRAIT_TEUTONIC</TraitType>
+        <BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+    </Row>
+</Trait_BuildingClassFaithPurchase>
+
 	<Table name="Traits">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text"  unique="true" notnull="true" />
@@ -213173,6 +213922,7 @@
 		<Column name="FreeBuildingCapital" type="text" default="NULL" />
 		<Column name="LuxuryPlotProductionPopulation" type="integer" default="0"/>
 		<Column name="RevealNonTeamTrebuchets" type="boolean" default="false"/>
+		<Column name="CityFoundBuildingProductionBurst" type="int" default="0"/>
 	</Table> 
 	<Traits>
 		<Delete />
@@ -221086,6 +221836,19 @@
 			<Description>TXT_KEY_TRAIT_VEGAS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
 			<RandomUA>true</RandomUA>
+		</Row>
+		<Row>
+			<Type>TRAIT_TEUTONIC</Type>
+			<Description>TXT_KEY_TRAIT_UC_TEUTON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_UC_TEUTON_SHORT</ShortDescription>
+			<FreeBuildingPrereqTech>TECH_ENGINEERING</FreeBuildingPrereqTech>
+			<FreeBuildingCapital>BUILDING_ORDENSBURG</FreeBuildingCapital>
+		</Row>
+		<Row>
+			<Type>TRAIT_LIVONIAN</Type>
+			<Description>TXT_KEY_TRAIT_LIVONIAN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LIVONIAN_SHORT</ShortDescription>
+			<CityFoundBuildingProductionBurst>15</CityFoundBuildingProductionBurst>
 		</Row>
 		<Row>
 			<Type>TRAIT_BENGAL</Type>
@@ -256952,6 +257715,10 @@
 			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
 		</Row>
 		<Row> 
+			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType> 
+			<UnitType>UNIT_KOMTUR</UnitType> 
+		</Row>
+		<Row> 
 			<PromotionType>PROMOTION_FAST_ADMIRAL</PromotionType> 
 			<UnitType>UNIT_GREAT_ADMIRAL</UnitType> 
 		</Row>
@@ -261537,6 +262304,10 @@
 			<BuildType>BUILD_CITADEL</BuildType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_KOMTUR</UnitType> 
+			<BuildType>BUILD_CITADEL</BuildType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_JFD_VOIVODE</UnitType> 
 			<BuildType>BUILD_CITADEL</BuildType> 
 		</Row>
@@ -262267,6 +263038,10 @@
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_RITTER</UnitType> 
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
 		</Row>
@@ -262332,6 +263107,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_PIKEMAN</UnitType> 
+			<UnitClassType>UNITCLASS_LANCER</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_GRAU</UnitType> 
 			<UnitClassType>UNITCLASS_LANCER</UnitClassType> 
 		</Row>
 		<Row> 
@@ -264908,6 +265687,28 @@
 			<UnitType>UNIT_KNIGHT</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
 		</Row>
+
+		<Row> 
+			<UnitType>UNIT_RITTER</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_RITTER</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_RITTER</UnitType> 
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_RITTER</UnitType> 
+			<PromotionType>PROMOTION_HEROISM</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_RITTER</UnitType> 
+			<PromotionType>PROMOTION_COVER_1</PromotionType> 
+		</Row>
+
 		<Row> 
 			<UnitType>UNIT_BIGGER_ELEPHANT</UnitType> 
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
@@ -265174,6 +265975,14 @@
 		<Row> 
 			<UnitType>UNIT_PIKEMAN</UnitType> 
 			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_GRAU</UnitType> 
+			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_GRAU</UnitType> 
+			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_MISSOURI_NAVIGATOR</UnitType> 
@@ -265738,6 +266547,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
+			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_KOMTUR</UnitType> 
 			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType> 
 		</Row>
 		<Row> 
@@ -270041,6 +270854,7 @@
 		<Column name="GarrisonFoodKept" type="integer" default="0"/>
 		<Column name="WLTKDTrainedPromotion" type="text" default="NULL"/>
 		<Column name="TrainOncePerCivilization" type="boolean"  default="false"/>
+		<Column name="SpreadsFounderReligion" type="boolean" default="false"/>
 	</Table> 
 	<Units>
 		<Delete />
@@ -277175,6 +277989,96 @@
 			<UnitFlagIconOffset>2</UnitFlagIconOffset> 
 			<PortraitIndex>19</PortraitIndex> 
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_KOMTUR</Type> 
+			<Description>TXT_KEY_UNIT_KOMTUR</Description> 
+			<Civilopedia>TXT_KEY_CIV5_GREATGENERALS_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_KOMTUR_STRATEGY</Strategy> 
+			<Cost>-1</Cost> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_GREAT_GENERAL</Class> 
+			<Special>SPECIALUNIT_PEOPLE</Special> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority> 
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI> 
+			<AdvancedStartCost>-1</AdvancedStartCost> 
+			<SpreadsFounderReligion>true</SpreadsFounderReligion>
+			<SpreadReligion>true</SpreadReligion> 
+			<ReligionSpreads>2</ReligionSpreads> 
+			<ReligiousStrength>1000</ReligiousStrength> 
+			<WorkRate>1</WorkRate> 
+			<CombatLimit>0</CombatLimit> 
+			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo> 
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
+			<DontShowYields>true</DontShowYields> 
+			<MoveRate>GREAT_PERSON</MoveRate> 
+			<UnitFlagAtlas>TEUTON_UNIT_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>TEUTON_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_RITTER</Type> 
+			<Description>TXT_KEY_UNIT_RITTER</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_KNIGHT_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_KNIGHT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_RITTER</Help> 
+			<Combat>20</Combat> 
+			<Cost>165</Cost> 
+			<FaithCost>363</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_KNIGHT</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
+			<ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>25</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_KNIGHT</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagAtlas>LIVONIAN_UNIT_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>LIVONIAN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_GRAU</Type> 
+			<Description>TXT_KEY_UNIT_GRAU</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_PIKEMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_GRAU</Help> 
+			<Combat>16</Combat> 
+			<Cost>100</Cost> 
+			<FaithCost>275</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>2</Moves> 
+			<Class>UNITCLASS_PIKEMAN</Class> 
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
+			<ObsoleteTech>TECH_METALLURGY</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<Conscription>3</Conscription> 
+			<UnitArtInfo>ART_DEF_UNIT_PIKEMAN</UnitArtInfo> 
+			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
+			<UnitFlagAtlas>LIVONIAN_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>LIVONIAN_ATLAS</IconAtlas> 
 		</Row>
 	</Units> 
 
