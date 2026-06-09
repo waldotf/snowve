@@ -73,7 +73,7 @@ function OnResetTurnTimer()
 			Game.DoControl(GameInfoTypes.CONTROL_UNIT_ICONS);
 	end		
 end
-Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnResetTurnTimer );
+Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eRClick, OnResetTurnTimer );
 
 function OnPauseTurnTimer()
 	local bIsObserver = PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER;
@@ -81,7 +81,7 @@ function OnPauseTurnTimer()
 			Game.DoControl(GameInfoTypes.CONTROL_SCORES);
 	end		
 end
-Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eRClick, OnPauseTurnTimer );
+Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnPauseTurnTimer );
 
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);
@@ -117,6 +117,206 @@ else
 	Controls.VictoryScreenButton:SetHide(false);
 end
 Events.EndGameShow.Add( function() Controls.VictoryScreenButton:SetHide(false) end);
+
+----------------------------------------------------------------
+-- Concede button (requires SKIRM_CONCEDE DLL)
+----------------------------------------------------------------
+
+local function IsConcedeFeatureAvailable()
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	return pActivePlayer ~= nil and pActivePlayer.RequestSkirmConcede ~= nil;
+end
+
+local function GetConcedeVotesRequired( iAliveHumanCount )
+	if iAliveHumanCount <= 0 then
+		return 0;
+	end
+	return math.floor( (iAliveHumanCount + 1) / 2 );
+end
+
+local function ForEachAliveHumanTeammate( fnCallback )
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	if pActivePlayer == nil then
+		return;
+	end
+
+	local iTeam = pActivePlayer:GetTeam();
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local pPlayer = Players[ iPlayer ];
+		if pPlayer ~= nil and pPlayer:IsEverAlive() and pPlayer:GetTeam() == iTeam and pPlayer:IsHuman() and pPlayer:IsAlive() then
+			fnCallback( iPlayer, pPlayer );
+		end
+	end
+end
+
+local function CanShowConcedeButton()
+	if not IsConcedeFeatureAvailable() then
+		return false;
+	end
+
+	if PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER then
+		return false;
+	end
+
+	if Game.GetGameState() ~= GameplayGameStateTypes.GAMESTATE_ON then
+		return false;
+	end
+
+	if Game.CountCivTeamsAlive() ~= 2 then
+		return false;
+	end
+
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	if pActivePlayer == nil or not pActivePlayer:IsAlive() or not pActivePlayer:IsHuman() then
+		return false;
+	end
+
+	return true;
+end
+
+local function HasTeammateReadyToConcede()
+	local iActivePlayer = Game.GetActivePlayer();
+	local bFound = false;
+
+	ForEachAliveHumanTeammate( function( iPlayer, pPlayer )
+		if iPlayer ~= iActivePlayer and pPlayer:IsReadyToConcede() then
+			bFound = true;
+		end
+	end );
+
+	return bFound;
+end
+
+local function GetTeammateConcedeStatusText()
+	local strLines = "";
+
+	ForEachAliveHumanTeammate( function( iPlayer, pPlayer )
+		local strName = pPlayer:GetName();
+		if pPlayer:IsReadyToConcede() then
+			strLines = strLines .. "[COLOR_GREEN]" .. strName .. " - " .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_CONCEDE_READY" ) .. "[ENDCOLOR][NEWLINE]";
+		else
+			strLines = strLines .. "[COLOR_GREY]" .. strName .. " - " .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_CONCEDE_NOT_READY" ) .. "[ENDCOLOR][NEWLINE]";
+		end
+	end );
+
+	return strLines;
+end
+
+function UpdateConcedeButton()
+	if Controls.ConcedeButton == nil then
+		return;
+	end
+
+	local bShow = CanShowConcedeButton();
+	Controls.ConcedeButton:SetHide( not bShow );
+	if not bShow then
+		return;
+	end
+
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	local bSelfReady = pActivePlayer ~= nil and pActivePlayer:IsReadyToConcede();
+	if Controls.ConcedeReadyCheck ~= nil then
+		Controls.ConcedeReadyCheck:SetHide( not bSelfReady );
+	end
+
+	if Controls.ConcedeGlow ~= nil then
+		Controls.ConcedeGlow:SetHide( not HasTeammateReadyToConcede() );
+	end
+
+	local strTooltip = Locale.ConvertTextKey( "TXT_KEY_SKIRM_CONCEDE_TT" );
+	local iAliveHumans = 0;
+	local iReady = 0;
+
+	ForEachAliveHumanTeammate( function( iPlayer, pPlayer )
+		iAliveHumans = iAliveHumans + 1;
+		if pPlayer:IsReadyToConcede() then
+			iReady = iReady + 1;
+		end
+	end );
+
+	if iAliveHumans > 1 then
+		local iRequired = GetConcedeVotesRequired( iAliveHumans );
+		strTooltip = strTooltip .. "[NEWLINE][NEWLINE]" .. Locale.Lookup( "TXT_KEY_SKIRM_CONCEDE_TEAM_STATUS", iReady, iRequired );
+		strTooltip = strTooltip .. "[NEWLINE]" .. GetTeammateConcedeStatusText();
+	end
+
+	Controls.ConcedeButton:SetToolTipString( strTooltip );
+end
+
+local function ShowConcedeConfirm()
+	if Controls.ConcedeConfirmRoot ~= nil then
+		Controls.ConcedeConfirmRoot:SetHide( false );
+		return;
+	end
+	if LuaEvents.SKIRM_OpenConcedeConfirmPopup ~= nil then
+		pcall(function() LuaEvents.SKIRM_OpenConcedeConfirmPopup(); end);
+	end
+end
+
+local function HideConcedeConfirm()
+	if Controls.ConcedeConfirmRoot ~= nil then
+		Controls.ConcedeConfirmRoot:SetHide( true );
+	end
+end
+
+local function OnConcedeConfirmYes()
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	if pActivePlayer ~= nil and pActivePlayer.RequestSkirmConcede ~= nil then
+		pActivePlayer:RequestSkirmConcede();
+	end
+	HideConcedeConfirm();
+end
+
+local function OnConcedeConfirmForce()
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	if pActivePlayer ~= nil and pActivePlayer.RequestForceSkirmConcede ~= nil then
+		pActivePlayer:RequestForceSkirmConcede();
+	end
+	HideConcedeConfirm();
+end
+
+function OnConcedeButton()
+	if not CanShowConcedeButton() then
+		return;
+	end
+
+	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	if pActivePlayer ~= nil and pActivePlayer:IsReadyToConcede() then
+		return;
+	end
+
+	ShowConcedeConfirm();
+end
+
+function SkirmConcedeStateChanged()
+	UpdateConcedeButton();
+end
+
+if Controls.ConcedeButton ~= nil then
+	if IsConcedeFeatureAvailable() then
+		Controls.ConcedeButton:RegisterCallback( Mouse.eLClick, OnConcedeButton );
+		if Controls.ConcedeConfirmYes ~= nil then
+			Controls.ConcedeConfirmYes:RegisterCallback( Mouse.eLClick, OnConcedeConfirmYes );
+		end
+		if Controls.ConcedeConfirmNo ~= nil then
+			Controls.ConcedeConfirmNo:RegisterCallback( Mouse.eLClick, HideConcedeConfirm );
+		end
+		if Controls.ConcedeConfirmForce ~= nil then
+			Controls.ConcedeConfirmForce:RegisterCallback( Mouse.eLClick, OnConcedeConfirmForce );
+		end
+		UpdateConcedeButton();
+		Events.SequenceGameInitComplete.Add( UpdateConcedeButton );
+		Events.EndGameShow.Add( UpdateConcedeButton );
+		Events.GameplaySetActivePlayer.Add( UpdateConcedeButton );
+		Events.SerialEventGameDataDirty.Add( function( iDirtyBit )
+			if iDirtyBit == GameDataTypes.GAME_DATA_PLAYER or iDirtyBit == GameDataTypes.GAME_DATA_TEAM then
+				UpdateConcedeButton();
+			end
+		end );
+	else
+		Controls.ConcedeButton:SetHide( true );
+	end
+end
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        

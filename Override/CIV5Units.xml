@@ -24314,7 +24314,7 @@
 			<BeliefType>BELIEF_PROTECC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
@@ -37122,6 +37122,7 @@
 		<Column name="BuildingType" type="text"  />
 		<Column name="UnitType" type="text"  />
 		<Column name="NumUnits" type="integer"  />
+		<Column name="PromotionType" type="text" default="NULL" reference="UnitPromotions(Type)" />
 	</Table> 
 	<Building_FreeUnits>
 		<Delete />
@@ -37140,6 +37141,7 @@
 			<BuildingType>BUILDING_PYRAMID</BuildingType> 
 			<UnitType>UNIT_WORKER</UnitType> 
 			<NumUnits>2</NumUnits> 
+			<PromotionType>PROMOTION_FAST_WORKER</PromotionType>
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STARLA</BuildingType> 
@@ -129843,6 +129845,13 @@
 			<IconsPerRow>2</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>PYRAMID_WORKER_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>PyramidWorker.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -178088,6 +178097,7 @@
 		<Column name="ProductionTowardWorkerAfterShrine" type="INTEGER" default="0" />
 		<Column name="FoodWhileConstructingShrineOrTemple" type="INTEGER" default="0" />
 		<Column name="FaithOnSettlerTrained" type="INTEGER" default="0" />
+		<Column name="AllowsCapitalProductionTradeRoutes" type="boolean" default="false" />
 	</Table>
 	<Policies>
 		<Delete />
@@ -182300,6 +182310,7 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
+			<AllowsCapitalProductionTradeRoutes>true</AllowsCapitalProductionTradeRoutes>
 			<AllowsCultureInternalTradeRoutes>true</AllowsCultureInternalTradeRoutes>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
@@ -221848,7 +221859,7 @@
 			<Type>TRAIT_LIVONIAN</Type>
 			<Description>TXT_KEY_TRAIT_LIVONIAN</Description>
 			<ShortDescription>TXT_KEY_TRAIT_LIVONIAN_SHORT</ShortDescription>
-			<CityFoundBuildingProductionBurst>15</CityFoundBuildingProductionBurst>
+			<CityFoundBuildingProductionBurst>8</CityFoundBuildingProductionBurst>
 		</Row>
 		<Row>
 			<Type>TRAIT_BENGAL</Type>
@@ -224060,6 +224071,7 @@
 		<Column name="Sparta" type="boolean" default="false" />
 		<Column name="AdjacentMountainCombatModifier" type="integer" default="0" />
         <Column name="AdjacentMountainMovesChange" type="integer" default="0" />
+		<Column name="WorkerSpeedModifier" type="integer" default="0" />
 
 
 	</Table> 
@@ -257700,6 +257712,16 @@
 			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+		</Row>
+		<Row> 
+			<Type>PROMOTION_FAST_WORKER</Type> 
+			<Description>TXT_KEY_PROMOTION_FAST_WORKER</Description> 
+			<Help>TXT_KEY_PROMOTION_FAST_WORKER_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<WorkerSpeedModifier>25</WorkerSpeedModifier>
 		</Row>
 	</UnitPromotions> 
 

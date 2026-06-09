@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.5[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -101474,7 +101474,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.[NEWLINE][ICON_MINUS] May send out [ICON_CULTURE] Culture Caravans.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.[NEWLINE][ICON_MINUS] May send out [ICON_CULTURE] Culture Caravans from all cities and [ICON_PRODUCTION] Production Caravans from the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -128551,7 +128551,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP"> 
 			<Text>
-				Requires Liberty. Provides 3 [ICON_HAPPINESS_1] Happiness and 2 [ICON_WORKER] Workers appear near the City.
+				Requires Liberty. Provides 3 [ICON_HAPPINESS_1] Happiness and 2 [ICON_WORKER] Workers appear near the City. The Workers granted by Pyramids construct tile improvements 25% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CN_TOWER_DESC"> 
@@ -131335,7 +131335,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Walls. +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Walls. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
@@ -143909,13 +143909,49 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Divided Administration</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_LIVONIAN">
-			<Text>Whenever a city grows, gain +15 [ICON_PRODUCTION] Production towards a random available building.</Text>
+			<Text>Whenever a city grows, gain +8 [ICON_PRODUCTION] Production towards a random available building.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_LIVONIAN">
 			<Text>Wolter von Plettenberg</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_UC_HERMANN_NAME">
 			<Text>Konrad von Jungingen</Text>
+		</Row>
+<Row Tag="TXT_KEY_SHARE_GAME_SNAPSHOT">
+  <Text>Share Game Snapshot</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE">
+			<Text>Concede</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_TT">
+			<Text>Concede the game. Your team must have at least half of its players ready to concede before the opponent wins by domination.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_CONFIRM_TITLE">
+			<Text>Concede Game?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_CONFIRM_BODY">
+			<Text>Are you sure you want to concede? If enough teammates also concede, the other team will win a domination victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_READY">
+			<Text>Ready to concede</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_NOT_READY">
+			<Text>Not ready</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_FORCE">
+			<Text>Force Concession</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_FORCE_TT">
+			<Text>For when your stupid teammates didn't press the button!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_CONCEDE_TEAM_STATUS">
+			<Text>Team concede votes: {1_Num}/{2_Num}</Text>
+</Row>
+        <Row Tag="TXT_KEY_PROMOTION_FAST_WORKER">
+			<Text>Fast Worker</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_FAST_WORKER_HELP">
+			<Text>+25% Tile Improvement Speed</Text>
 		</Row>
 
 
