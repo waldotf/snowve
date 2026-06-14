@@ -246600,6 +246600,14 @@ Fruitstrike
 			<Description>TXT_KEY_REPLAY_DATA_TOTALSCIENCE</Description>
 		</Row>
 		<Row>
+			<Type>REPLAYDATASET_BUILDINGHAMMERSSPENT</Type>
+			<Description>TXT_KEY_REPLAY_DATA_BUILDINGHAMMERSSPENT</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_UNITHAMMERSSPENT</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT</Description>
+		</Row>
+		<Row>
 			<Type>REPLAYDATASET_TURNPAUSES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNPAUSES</Description>
 		</Row>

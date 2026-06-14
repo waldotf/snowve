@@ -345,6 +345,10 @@ public:
 	void ChangeGoldSpentBuys(int iChange);
 	int GetGoldSpentUpgrades() const;
 	void ChangeGoldSpentUpgrades(int iChange);
+	int GetBuildingHammersSpent() const;
+	void ChangeBuildingHammersSpent(int iChange);
+	int GetUnitHammersSpent() const;
+	void ChangeUnitHammersSpent(int iChange);
 	int GetKingsdayCount() const;
 	void ChangeKingsdayCount(int iChange);
 	int GetTotalScience() const;
@@ -1946,6 +1950,8 @@ protected:
 	int m_iTurnsStagnated;
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;
+	int m_iBuildingHammersSpent;
+	int m_iUnitHammersSpent;
 	int m_iKingsdayCount;
 	int m_iTotalScience;
 	int m_bMayaBoostScientist;

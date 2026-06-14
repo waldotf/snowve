@@ -120362,6 +120362,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Total [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_BUILDINGHAMMERSSPENT">
+			<Text>
+				Building [ICON_PRODUCTION] Hammers Spent
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT">
+			<Text>
+				Unit [ICON_PRODUCTION] Hammers Spent
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
 			<Text>
 				Turn Pauses
