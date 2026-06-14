@@ -10370,8 +10370,36 @@ int CvPlayer::calculateUnitSupply() const
 //	--------------------------------------------------------------------------------
 int CvPlayer::calculateResearchModifier(TechTypes eTech)
 {
+	const bool bDisruptiveTechnology = GC.getGame().isOption("GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY");
+	const bool bBrainDrain = GC.getGame().isOption("GAMEOPTION_VARIANT_BRAIN_DRAIN");
+	const bool bCollectiveResearch = GC.getGame().isOption("GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH") && !bBrainDrain;
+
 #ifdef AUI_TECH_FIX_TEAMER_RESEARCH_COSTS
-	return GET_TEAM(getTeam()).calculateResearchModifier(eTech);
+	int iModifier = GET_TEAM(getTeam()).calculateResearchModifier(eTech);
+	if (NO_TECH == eTech)
+	{
+		return iModifier;
+	}
+
+	if (bBrainDrain || bCollectiveResearch)
+	{
+		const int iCityDelta = std::max(0, getNumCities() - 1);
+		if (bBrainDrain)
+		{
+			iModifier += (iCityDelta * 2);
+		}
+		else if (bCollectiveResearch)
+		{
+			iModifier -= (iCityDelta * 2);
+		}
+	}
+
+	if (bDisruptiveTechnology)
+	{
+		iModifier += 10;
+	}
+
+	return std::max(1, iModifier);
 #else
 	int iModifier = 100;
 
@@ -10406,10 +10434,22 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech)
 	{
 		if (iLeaguesMod == 1)
 		{	
-			iModifier += ((GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount) * 2 ) / iPossibleKnownCount;
+			int iKnownTeamsModifier = (GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount);
+			if (bDisruptiveTechnology)
+			{
+				iKnownTeamsModifier = (iKnownTeamsModifier * 3) / 2;
+			}
+			iModifier += (iKnownTeamsModifier * 2) / iPossibleKnownCount;
 		}
 		else
-			iModifier += (GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount) / iPossibleKnownCount;
+		{
+			int iKnownTeamsModifier = (GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount);
+			if (bDisruptiveTechnology)
+			{
+				iKnownTeamsModifier = (iKnownTeamsModifier * 3) / 2;
+			}
+			iModifier += iKnownTeamsModifier / iPossibleKnownCount;
+		}
 	}	
 #ifdef AUI_TECH_TOGGLEABLE_ALREADY_KNOWN_TECH_COST_DISCOUNT
 	}
@@ -10431,6 +10471,19 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech)
 	}
 	CvAssertMsg(iPossiblePaths >= iUnknownPaths, "The number of possible paths is expected to match or exceed the number of unknown ones");
 	iModifier += (iPossiblePaths - iUnknownPaths) * GC.getTECH_COST_KNOWN_PREREQ_MODIFIER();
+
+	if (bBrainDrain || bCollectiveResearch)
+	{
+		const int iCityDelta = std::max(0, getNumCities() - 1);
+		if (bBrainDrain)
+		{
+			iModifier += (iCityDelta * 2);
+		}
+		else if (bCollectiveResearch)
+		{
+			iModifier -= (iCityDelta * 2);
+		}
+	}
 
 	// Leagues mod
 	int iLeaguesMod = GC.getGame().GetGameLeagues()->GetResearchMod(GetID(), eTech);

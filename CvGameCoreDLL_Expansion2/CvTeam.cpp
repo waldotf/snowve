@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -7317,6 +7317,7 @@ int CvTeam::GetIgnoreWarningCount (TeamTypes eTeam)
 int CvTeam::calculateResearchModifier(TechTypes eTech) const
 {
 	int iModifier = 100;
+	const bool bDisruptiveTechnology = GC.getGame().isOption("GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY");
 
 	if (NO_TECH == eTech)
 	{
@@ -7348,7 +7349,12 @@ int CvTeam::calculateResearchModifier(TechTypes eTech) const
 	}
 	if (iPossibleKnownCount > 0) 
 	{
-		iModifier += ((GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount) / iPossibleKnownCount);
+		int iKnownTeamsModifier = (GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount);
+		if (bDisruptiveTechnology)
+		{
+			iKnownTeamsModifier = (iKnownTeamsModifier * 3) / 2;
+		}
+		iModifier += (iKnownTeamsModifier / iPossibleKnownCount);
 	}
 #ifdef AUI_TECH_TOGGLEABLE_ALREADY_KNOWN_TECH_COST_DISCOUNT
 	}

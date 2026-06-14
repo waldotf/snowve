@@ -33,6 +33,79 @@ g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 
+local g_iVariantCount = 2;
+local VARIANT_OPTION_TYPES = {
+	"GAMEOPTION_VARIANT_BRAIN_DRAIN",
+	"GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH",
+	"GAMEOPTION_VARIANT_INDUSTRIALIZATION",
+	"GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY",
+	"GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL",
+};
+
+local function IsVariantSubOption(optionType)
+	return string.find(optionType or "", "GAMEOPTION_VARIANT_", 1, true) == 1
+end
+
+local function DisableAllVariantSubOptions()
+	for _, optionType in ipairs(VARIANT_OPTION_TYPES) do
+		PreGame.SetGameOption(optionType, false)
+	end
+end
+
+local function ClampVariantCount(iCount)
+	local iMax = #VARIANT_OPTION_TYPES
+	return math.max(0, math.min(iMax, iCount or 0))
+end
+
+local function SyncVariantCountFromGameOptions()
+	local iEnabled = 0
+	for _, optionType in ipairs(VARIANT_OPTION_TYPES) do
+		if PreGame.GetGameOption(optionType) == 1 then
+			iEnabled = iEnabled + 1
+		end
+	end
+	g_iVariantCount = ClampVariantCount(iEnabled)
+end
+
+local function ApplyVariantCountSelection(iRequestedCount)
+	local iCount = ClampVariantCount(iRequestedCount)
+	DisableAllVariantSubOptions()
+
+	local tPool = {
+		"GAMEOPTION_VARIANT_BRAIN_DRAIN",
+		"GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH",
+		"GAMEOPTION_VARIANT_INDUSTRIALIZATION",
+		"GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY",
+		"GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL",
+	}
+
+	local iEnabled = 0
+	while iEnabled < iCount and #tPool > 0 do
+		local iPick = math.random(#tPool)
+		local sPicked = tPool[iPick]
+		table.remove(tPool, iPick)
+
+		PreGame.SetGameOption(sPicked, true)
+		iEnabled = iEnabled + 1
+
+		if sPicked == "GAMEOPTION_VARIANT_BRAIN_DRAIN" then
+			for i = #tPool, 1, -1 do
+				if tPool[i] == "GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH" then
+					table.remove(tPool, i)
+					break
+				end
+			end
+		elseif sPicked == "GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH" then
+			for i = #tPool, 1, -1 do
+				if tPool[i] == "GAMEOPTION_VARIANT_BRAIN_DRAIN" then
+					table.remove(tPool, i)
+					break
+				end
+			end
+		end
+	end
+end
+
 ------------------------------------------------------------------------------------------------------
 -- Complex Methods
 -- Pulled out from Screen Options since they were so long
@@ -40,6 +113,7 @@ g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptio
 -- Refreshes all dynamic drop down game options
 function RefreshDropDownGameOptions()
 	g_DropDownOptionsManager:ResetInstances();
+	SyncVariantCountFromGameOptions()
 
 	local currentMapScript = PreGame.GetMapScript();
 	if(PreGame.IsRandomMapScript())then
@@ -73,6 +147,27 @@ function RefreshDropDownGameOptions()
 	for k,v in pairs(options) do
 		table.insert(sortedOptions, v);
 	end
+
+	local variantCountOption = {
+		ID = -10001,
+		Name = "Variant Count",
+		ToolTip = "How many variants to enable. Set 0 to disable all variants. Brain Drain and Collective Research are mutually exclusive.",
+		Disabled = false,
+		DefaultValue = 2,
+		SortPriority = 999,
+		Values = {},
+		IsVariantCount = true,
+	};
+
+	for i = 0, #VARIANT_OPTION_TYPES do
+		table.insert(variantCountOption.Values, {
+			Name	= tostring(i),
+			ToolTip = nil,
+			Value	= i,
+		});
+	end
+
+	table.insert(sortedOptions, variantCountOption)
 	 
 	-- Sort the options
 	table.sort(sortedOptions, function(a, b) 
@@ -119,17 +214,26 @@ function RefreshDropDownGameOptions()
 				else
 					dropDownButton:SetToolTipString();
 				end
-				PreGame.SetMapOption(option.ID, possibleValue.Value);
+				if option.IsVariantCount then
+					g_iVariantCount = ClampVariantCount(possibleValue.Value)
+					ApplyVariantCountSelection(g_iVariantCount)
+				else
+					PreGame.SetMapOption(option.ID, possibleValue.Value);
+				end
 			end);
 		end
 		
 		--Assign the currently selected value.
-		local savedValue = PreGame.GetMapOption(option.ID);
 		local defaultValue;
-		if(savedValue ~= -1) then
-			defaultValue = option.Values[savedValue];
+		if option.IsVariantCount then
+			defaultValue = option.Values[(ClampVariantCount(g_iVariantCount) or 0) + 1]
 		else
-			defaultValue = option.Values[option.DefaultValue];
+			local savedValue = PreGame.GetMapOption(option.ID);
+			if(savedValue ~= -1) then
+				defaultValue = option.Values[savedValue];
+			else
+				defaultValue = option.Values[option.DefaultValue];
+			end
 		end
 		
 		if(defaultValue ~= nil) then
@@ -181,7 +285,7 @@ function RefreshCheckBoxGameOptions()
 		end
 		
 		-- Only display options that support singleplayer.
-		if( option.SupportsSinglePlayer ) then
+		if( option.SupportsSinglePlayer and option.Type ~= "GAMEOPTION_GAME_VARIANTS" and not IsVariantSubOption(option.Type) ) then
 			table.insert(options, option);
 		end
 	end

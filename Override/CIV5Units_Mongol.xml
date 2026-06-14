@@ -4445,6 +4445,43 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
 			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_GAME_VARIANTS">
+			<Text>Game Variants</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_GAME_VARIANTS_HELP">
+			<Text>Enable the Game Variants ruleset for this match.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN">
+			<Text>Variant: Brain Drain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN_HELP">
+			<Text>Increases science burden for wider empires. Exclusive with Collective Research.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH">
+			<Text>Variant: Collective Research</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH_HELP">
+			<Text>Research burden is eased by cooperative structures. Exclusive with Brain Drain.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION">
+			<Text>Variant: Industrialization</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP">
+			<Text>Ideology timing is tied to industrial development while Game Variants is enabled.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY">
+			<Text>Variant: Disruptive Technology</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY_HELP">
+			<Text>Increases known-team technology pressure while Game Variants is enabled.</Text>
+		</Row>
+	
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
@@ -5234,7 +5271,14 @@
 		<Row Tag="TXT_KEY_BUILDING_SILVERSMITH">
 			<Text>Silversmith</Text>
 		</Row>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Row Tag="TXT_KEY_BUILDING_HAMAM">
 			<Text>Hamam</Text>
 		</Row>
@@ -8629,14 +8673,28 @@
 		<Replace Tag="TXT_KEY_UNIT_LITE_AKKAD_LAPUTTU_HELP">
 			<Text>Battle-hardened Ancient Era Unit that specializes in defeating Mounted Units. Only Akkad may build it. Greatly increases improvement speed in tiles it is stationed on.</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE_SHORT">
 			<Text>The Great Unification</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EPIC_OF_THE_BATTLE">
 			<Text>Chops yield both [ICON_PRODUCTION] Production and [ICON_FOOD] Food.</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_LITE_AKKAD_DESC">
 			<Text>Akkadian Empire</Text>
 		</Replace>
@@ -8649,7 +8707,14 @@
 		<Replace Tag="TXT_KEY_LITE_AKKAD">
 			<Text>Akkad</Text>
 		</Replace>	
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_LEADER_SARGON_DESC">
 			<Text>Sargon</Text>
 		</Replace>
@@ -8701,11 +8766,25 @@
 		<Replace Tag="TXT_KEY_LEADER_SARGON_TEXT_6">
 			<Text>One of the greatest ever kings of the Fertile Crescent, Sargon is constantly hailed as a genius of battle strategy, seemingly undefeatable. As with so many other events in Sargon’s life, how he won the battles is only a matter of speculation, but he passed into legend almost immediately after he died, with all manner of kings aiming to emulate his conquests. Assyrian and Babylonian kings based themselves off Sargon’s Akkad - despite it being long gone by this point. Sargon’s reign was not only a golden age for Akkad, but truly a golden age for Mesopotamia - one of the few times that one king has been able to bring the people of this land under the one banner. Whether it was beneficial for the people of Mesopotamia is a totally different matter, but Sargon’s reign was clearly a triumph for empire-building, providing a model for all later kings.</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_DAWN_OF_MAN_LITE_AKKAD_TEXT">
 			<Text>Behold, as the whole world watches you in awe, great conqueror of Akkad, King Sargon! The heavens have shone upon you, showering blessings upon you, empowering you to go forth and carve out your kingdom. Truly you were one of the greatest leaders the world ever saw, leading an army which was able to turn your state into the first empire, making you the first emperor to set foot on Earth. First usurping control of Kish in a time of tumult, you managed to carve the largest state Mesopotamia had ever seen. Further and further more your army marched, subduing foreign foes and conquering land on a scale unseen, taking control of your rightful lands around the Tigris and the Euphrates. Ranging from the Taurus Mountains to the Persian Gulf, the mighty Akkadian empire was a force to be reckoned with. However, you were not a mere warmonger. Your rule oversaw the flourishing of trade across all of the Middle East, extending all the way to the cities of Greece. Mesopotamia was once again transformed into a land of culture and colour as the ever-growing wealth of Akkad heralded a time of peace in the forever restless realm.[NEWLINE][NEWLINE]Oh great emperor, as the world once again is in turmoil, people are losing hope. Can you hear them? They are calling your name, the name of a leader who will bring them prosperity with his rule. Sargon of Akkad, can you once again create an empire that will look down on all others. Can you create a civilization that can stand the test of time?</Text>
 		</Replace>		
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_LEADER_SARGON_FIRST_GREETING_1">
 			<Text>If you keep away from lands that are mine, we can have peaceful diplomatic exchanges. Challenge this warning, and I shall show you no mercy. Now what will you ask of me?</Text>
 		</Replace>
@@ -8718,11 +8797,25 @@
 		<Replace Tag="TXT_KEY_LEADER_SARGON_DEFEATED_2">
 			<Text>This land that you conquered was mine! Oh a thousand curses on you!</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_CIVLOPEDIA_LITE_AKKAD_STATBOX">
 			<Text>[NEWLINE]        Leader: Sargon[NEWLINE]        Unique Unit: Onager Wagon[NEWLINE]        Unique Unit: Lapattu[NEWLINE][NEWLINE]</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_CIVLOPEDIA_LITE_AKKAD_TITLE">
 			<Text>Akkad</Text>
 		</Replace>		
@@ -8744,7 +8837,14 @@
 		<Replace Tag="TXT_KEY_CIVLOPEDIA_LITE_AKKAD_TEXT_3">
 			<Text>Sargon of Akkad defeated and captured Lugal-Zage-Si in the Battle of Uruk and conquered his empire. The earliest records in the Akkadian language date to the time of Sargon. Sargon was claimed to be the son of La'ibum or Itti-Bel, a humble gardener, and possibly a hierodule, or priestess to Ishtar or Inanna. One legend related of Sargon in Assyrian times says that:[NEWLINE]"My mother was a changeling, my father I knew not. The brothers of my father loved the hills. My city is Azurpiranu (the wilderness herb fields), which is situated on the banks of the Euphrates. My changeling mother conceived me, in secret she bore me. She set me in a basket of rushes, with bitumen she sealed my lid. She cast me into the river which rose not over me. The river bore me up and carried me to Akki, the drawer of water. Akki, the drawer of water, took me as his son and reared me. Akki the drawer of water, appointed me as his gardener. While I was gardener Ishtar granted me her love, and for four and fifty years I exercised kingship."[NEWLINE]Originally a cupbearer (Rabshaqe) to a king of Kish with a Semitic name, Ur-Zababa, Sargon thus became a gardener, responsible for the task of clearing out irrigation canals. This gave him access to a disciplined corps of workers, who also may have served as his first soldiers. Displacing Ur-Zababa, Sargon was crowned king, and he entered upon a career of foreign conquest. Four times he invaded Syria and Canaan, and he spent three years thoroughly subduing the countries of "the west" to unite them with Mesopotamia "into a single empire."[NEWLINE]However, Sargon took this process further, conquering many of the surrounding regions to create an empire that reached westward as far as the Mediterranean Sea and perhaps Cyprus (Kaptara); northward as far as the mountains (a later Hittite text asserts he fought the Hattite king Nurdaggal of Burushanda, well into Anatolia); eastward over Elam; and as far south as Magan (Oman) — a region over which he reigned for purportedly 56 years, though only four "year-names" survive.[NEWLINE]Trade extended from the silver mines of Anatolia to the lapis lazuli mines in Afghanistan, the cedars of Lebanon and the copper of Magan. This consolidation of the city-states of Sumer and Akkad reflected the growing economic and political power of Mesopotamia. The empire's breadbasket was the rain-fed agricultural system of northern Mesopotamia (Assyria) and a chain of fortresses was built to control the imperial wheat production.[NEWLINE]Images of Sargon were erected on the shores of the Mediterranean, in token of his victories, and cities and palaces were built at home with the spoils of the conquered lands. Elam and the northern part of Mesopotamia (Subartu) were also subjugated, and rebellions in Sumer were put down. Contract tablets have been found dated in the years of the campaigns against Canaan and against Sarlak, king of Gutium. He also boasted of having subjugated the "four quarters" — the lands surrounding Akkad to the north (Assyria), the south (Sumer), the east (Elam) and the west (Martu). Some of the earliest historiographic texts (ABC 19, 20) suggest he rebuilt the city of Babylon (Bab-ilu) in its new location near Akkad.[NEWLINE]Sargon, throughout his long life, showed special deference to the Sumerian deities, particularly Inanna, his patroness, and Zababa, the warrior god of Kish. He called himself "The anointed priest of Anu" and "the great ensi of Enlil" and his daughter, Enheduanna, was installed as priestess to Nanna at the temple in Ur.[NEWLINE]Troubles multiplied toward the end of his reign. A later Babylonian text states:[NEWLINE]"In his old age, all the lands revolted against him, and they besieged him in Akkad (the city)" but "he went forth to battle and defeated them, he knocked them over and destroyed their vast army".[NEWLINE]Also shortly after:[NEWLINE]"the Subartu (mountainous tribes of Assyria) the upper country—in their turn attacked, but they submitted to his arms, and Sargon settled their habitations, and he smote them grievously".[NEWLINE]These difficulties broke out again in the reign of his sons. Revolts broke out during the 9-year reign of his son, Rimush (2278–2270 BC), who fought hard to retain the empire—and in the fifteen year reign of Rimush's elder brother, Manishtushu (2269–2255 BC). The latter king seems to have fought a sea battle against 32 kings who had gathered against him. Both appear to have been assassinated.</Text>
 		</Replace>	
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_SPY_NAME_LITE_AKKAD_0">
 			<Text>Naram-Sin</Text>
 		</Replace>
@@ -8780,7 +8880,14 @@
 			<Text>Nin-Marki</Text>
 			<Gender>feminine</Gender>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_CITY_NAME_LITE_AKKAD_AKKAD">
 			<Text>Akkad</Text>
 		</Replace>
@@ -8896,11 +9003,25 @@
 		<Replace Tag="TXT_KEY_PROMOTION_LITE_AKKAD_CITY_BONUS_HELP">
 			<Text>Increases combat strength against Cities from Great Generals by 15%</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_GENERIC_LITE_AKKAD_INFLUENTIAL_ON_AI_1">
 			<Text>People have begun to ride asses instead of horses... I worry the rest of the world will also succumb to the influence of your culture.</Text>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_PMMM_LEADER_MG_NAME_LEADER_SARGON">
 			<Text>Enheduanna</Text>
 			<Gender>feminine</Gender>
@@ -9439,7 +9560,14 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			<Text>Kristiina</Text>
 			<Gender>feminine</Gender>
 		</Replace>
-		<!-- -->
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL">
+			<Text>Variant: Anti-Mounted Drill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP">
+			<Text>Archers and siege units gain +33% attack strength vs mounted and armored units.</Text>
+		</Row>
+	<!-- -->
 		<Replace Tag="TXT_KEY_0E3751A1F8404E1B9706519BF484E59D_DESCRIPTION"> 
 			<Text>
 				Gods and Kings Expansion Pack
@@ -66787,6 +66915,67 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		<Replace Tag="TXT_KEY_GAME_OPTION_TWEAKED_SCORING_HELP"> 
 			<Text>
 				Alters the parameters used to calculate score to hide information based on city count, population and religion.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_GAME_VARIANTS"> 
+			<Text>
+				Game Variants
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_GAME_VARIANTS_HELP"> 
+			<Text>
+				Enable the Game Variants ruleset for this match.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN"> 
+			<Text>
+				Variant: Brain Drain
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN_HELP"> 
+			<Text>
+				Increases science burden for wider empires. Exclusive with Collective Research.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH"> 
+			<Text>
+				Variant: Collective Research
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH_HELP"> 
+			<Text>
+				Research burden is eased by cooperative structures. Exclusive with Brain Drain.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION"> 
+			<Text>
+				Variant: Industrialization
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP"> 
+			<Text>
+				Ideology timing is tied to industrial development while Game Variants is enabled.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY"> 
+			<Text>
+				Variant: Disruptive Technology
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY_HELP"> 
+			<Text>
+				Increases known-team technology pressure while Game Variants is enabled.
+			</Text>
+		</Replace>
+		
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL"> 
+			<Text>
+				Variant: Anti-Mounted Drill
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP"> 
+			<Text>
+				Archers and siege units gain +33% attack strength vs mounted and armored units.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
