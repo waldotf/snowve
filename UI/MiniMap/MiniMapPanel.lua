@@ -244,35 +244,9 @@ function UpdateConcedeButton()
 end
 
 local function ShowConcedeConfirm()
-	if Controls.ConcedeConfirmRoot ~= nil then
-		Controls.ConcedeConfirmRoot:SetHide( false );
-		return;
-	end
 	if LuaEvents.SKIRM_OpenConcedeConfirmPopup ~= nil then
 		pcall(function() LuaEvents.SKIRM_OpenConcedeConfirmPopup(); end);
 	end
-end
-
-local function HideConcedeConfirm()
-	if Controls.ConcedeConfirmRoot ~= nil then
-		Controls.ConcedeConfirmRoot:SetHide( true );
-	end
-end
-
-local function OnConcedeConfirmYes()
-	local pActivePlayer = Players[ Game.GetActivePlayer() ];
-	if pActivePlayer ~= nil and pActivePlayer.RequestSkirmConcede ~= nil then
-		pActivePlayer:RequestSkirmConcede();
-	end
-	HideConcedeConfirm();
-end
-
-local function OnConcedeConfirmForce()
-	local pActivePlayer = Players[ Game.GetActivePlayer() ];
-	if pActivePlayer ~= nil and pActivePlayer.RequestForceSkirmConcede ~= nil then
-		pActivePlayer:RequestForceSkirmConcede();
-	end
-	HideConcedeConfirm();
 end
 
 function OnConcedeButton()
@@ -295,24 +269,12 @@ end
 if Controls.ConcedeButton ~= nil then
 	if IsConcedeFeatureAvailable() then
 		Controls.ConcedeButton:RegisterCallback( Mouse.eLClick, OnConcedeButton );
-		if Controls.ConcedeConfirmYes ~= nil then
-			Controls.ConcedeConfirmYes:RegisterCallback( Mouse.eLClick, OnConcedeConfirmYes );
-		end
-		if Controls.ConcedeConfirmNo ~= nil then
-			Controls.ConcedeConfirmNo:RegisterCallback( Mouse.eLClick, HideConcedeConfirm );
-		end
-		if Controls.ConcedeConfirmForce ~= nil then
-			Controls.ConcedeConfirmForce:RegisterCallback( Mouse.eLClick, OnConcedeConfirmForce );
-		end
+		Controls.ConcedeButton:RegisterCallback( Mouse.eMouseEnter, UpdateConcedeButton );
 		UpdateConcedeButton();
 		Events.SequenceGameInitComplete.Add( UpdateConcedeButton );
 		Events.EndGameShow.Add( UpdateConcedeButton );
 		Events.GameplaySetActivePlayer.Add( UpdateConcedeButton );
-		Events.SerialEventGameDataDirty.Add( function( iDirtyBit )
-			if iDirtyBit == GameDataTypes.GAME_DATA_PLAYER or iDirtyBit == GameDataTypes.GAME_DATA_TEAM then
-				UpdateConcedeButton();
-			end
-		end );
+		Events.SerialEventGameDataDirty.Add( UpdateConcedeButton );
 	else
 		Controls.ConcedeButton:SetHide( true );
 	end

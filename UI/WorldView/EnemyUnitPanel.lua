@@ -291,6 +291,21 @@ end
 
 
 --------------------------------------------------------------------------------
+-- Skirm: CombatModifierPerAdjacentDifferentType (trait combat strength %)
+--------------------------------------------------------------------------------
+function SkirmAddTraitCombatModifierAdjacentDifferentTypesRow(pUnit, combatDataIM, strText, bForMe)
+	if (pUnit ~= nil and pUnit.GetCombatModifierFromAdjacentDifferentTypes ~= nil) then
+		local iModifier = pUnit:GetCombatModifierFromAdjacentDifferentTypes();
+		if (iModifier ~= 0) then
+			local controlTable = combatDataIM:GetInstance();
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_SKIRM_EUPANEL_TRAIT_COMBAT_MODIFIER_ADJACENT_DIFFERENT_TYPE");
+			controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+		end
+	end
+end
+
+
+--------------------------------------------------------------------------------
 -- Refresh Combat Odds
 --------------------------------------------------------------------------------
 function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
@@ -600,6 +615,7 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 			end
 			
 			SkirmAddCombatBonusPerLevelRow(pMyUnit, g_MyCombatDataIM, strText, true);
+			SkirmAddTraitCombatModifierAdjacentDifferentTypesRow(pMyUnit, g_MyCombatDataIM, strText, true);
 			
 			-- Adjacent Modifier
 			iModifier = pMyUnit:GetAdjacentModifier();
@@ -953,6 +969,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 			end
 
 			SkirmAddCombatBonusPerLevelRow(pMyUnit, g_MyCombatDataIM, strText, true);
+			SkirmAddTraitCombatModifierAdjacentDifferentTypesRow(pMyUnit, g_MyCombatDataIM, strText, true);
 
 			-- Bonus for fighting in one's lands
 			if (pToPlot:IsFriendlyTerritory(c)) then
@@ -1413,6 +1430,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				end
 
 				SkirmAddCombatBonusPerLevelRow(pTheirUnit, g_TheirCombatDataIM, strText, false);
+				SkirmAddTraitCombatModifierAdjacentDifferentTypesRow(pTheirUnit, g_TheirCombatDataIM, strText, false);
 
 				-- Bonus for fighting in one's lands
 				if (pToPlot:IsFriendlyTerritory(iTheirPlayer)) then
@@ -1853,6 +1871,7 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 		end
 
 		SkirmAddCombatBonusPerLevelRow(theirUnit, g_TheirCombatDataIM, strText, false);
+		SkirmAddTraitCombatModifierAdjacentDifferentTypesRow(theirUnit, g_TheirCombatDataIM, strText, false);
 
 		-- Bonus for fighting in one's lands
 		if (theirPlot:IsFriendlyTerritory(iTheirPlayer)) then

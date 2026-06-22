@@ -1,4 +1,4 @@
--- Skirm MP diagnostics overlay (requires SKIRM_MP_DIAGNOSTICS in shipped DLL)
+-- Skirm MP diagnostics overlay (requires SKIRM_MP_DIAGNOSTICS in shipped DLL; turn-loading hardening is SKIRM_OPTIMIZATIONS_9)
 include("FLuaVector");
 
 local function ShowDiagnosticsOverlay()

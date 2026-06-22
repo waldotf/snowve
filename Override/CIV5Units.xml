@@ -142,6 +142,24 @@
 		<YieldType>YIELD_FOOD</YieldType>
 		<Yield>1</Yield>
 	</Row>
+	<Row>
+		<BuildingType>BUILDING_CABANE</BuildingType>
+		<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+		<YieldType>YIELD_FOOD</YieldType>
+		<Yield>1</Yield>
+	</Row>
+	<Row>
+		<BuildingType>BUILDING_CABANE</BuildingType>
+		<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+		<YieldType>YIELD_GOLD</YieldType>
+		<Yield>1</Yield>
+	</Row>
+	<Row>
+		<BuildingType>BUILDING_CABANE</BuildingType>
+		<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+		<YieldType>YIELD_CULTURE</YieldType>
+		<Yield>1</Yield>
+	</Row>
 	
 	
 	</Building_ImprovementYieldChanges>
@@ -5218,6 +5236,11 @@
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Pa</FriendlyName>
 		</Row>
+		<Row>
+		<Type>ART_DEF_IMPROVEMENT_BEACH_SAND</Type>
+     <LandmarkType>Improvement</LandmarkType>
+     <FriendlyName>Beach Sand</FriendlyName>
+	</Row>
 	</ArtDefine_LandmarkTypes> 
 
 	<ArtDefine_Landmarks>
@@ -11409,6 +11432,37 @@
 			<Model>champawell_pl.fxsxml</Model>
 			<TerrainContour>1</TerrainContour> 
 		</Row>
+
+		<Row> 
+			<Era>Any</Era> 
+			<State>UnderConstruction</State> 
+			<Scale>0.22</Scale> 
+			<ImprovementType>ART_DEF_IMPROVEMENT_BEACH_SAND</ImprovementType> 
+			<LayoutHandler>SNAPSHOT</LayoutHandler> 
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>beach_sand.fxsxml</Model>
+			<TerrainContour>1</TerrainContour> 
+		</Row>
+		<Row> 
+			<Era>Any</Era> 
+			<State>Constructed</State> 
+			<Scale>0.22</Scale> 
+			<ImprovementType>ART_DEF_IMPROVEMENT_BEACH_SAND</ImprovementType> 
+			<LayoutHandler>SNAPSHOT</LayoutHandler> 
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>beach_sand.fxsxml</Model>
+			<TerrainContour>1</TerrainContour> 
+		</Row>
+		<Row> 
+			<Era>Any</Era> 
+			<State>Pillaged</State> 
+			<Scale>0.22</Scale> 
+			<ImprovementType>ART_DEF_IMPROVEMENT_BEACH_SAND</ImprovementType> 
+			<LayoutHandler>SNAPSHOT</LayoutHandler> 
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>beach_sand.fxsxml</Model>
+			<TerrainContour>1</TerrainContour> 
+		</Row>
 	</ArtDefine_Landmarks> 
 
 	<ArtDefine_StrategicView>
@@ -12998,6 +13052,11 @@
 			<StrategicViewType>ART_DEF_UNIT_LION</StrategicViewType>
 			<TileType>Unit</TileType>
 			<Asset>SV_Longswordsman.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_BEACH_SAND</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>sv_beach_sand.dds</Asset>
 		</Row>
 	</ArtDefine_StrategicView> 
 
@@ -26692,7 +26751,7 @@
 
 		<Row>
 			<BeliefType>BELIEF_MESSENGER</BeliefType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>3</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
@@ -28786,7 +28845,7 @@
 			<SpyPressure>0</SpyPressure>
 			<InquisitorPressureRetention>0</InquisitorPressureRetention>
 			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<GoldenAgeTurns>12</GoldenAgeTurns>
+			<GoldenAgeTurns>9</GoldenAgeTurns>
 		</Row>
 		<Row>
 			<ID>86</ID>
@@ -30180,7 +30239,7 @@
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>7</MinPopulation>
+			<MinPopulation>8</MinPopulation>
 			<MinFollowers>0</MinFollowers>
 			<MaxDistance>0</MaxDistance>
 			<CityGrowthModifier>0</CityGrowthModifier>
@@ -34484,6 +34543,10 @@
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_BEARSLAYER</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_IRONWORKS</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
 		</Row>
@@ -34657,6 +34720,21 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_BARRACKS</BuildingType> 
+			<DomainType>DOMAIN_AIR</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
+			<Row> 
+			<BuildingType>BUILDING_WARCAMP</BuildingType> 
+			<DomainType>DOMAIN_LAND</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_WARCAMP</BuildingType> 
+			<DomainType>DOMAIN_SEA</DomainType> 
+			<Experience>15</Experience> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_WARCAMP</BuildingType> 
 			<DomainType>DOMAIN_AIR</DomainType> 
 			<Experience>15</Experience> 
 		</Row>
@@ -37357,6 +37435,19 @@
 			<BuildingType>BUILDING_STABLE</BuildingType> 
 			<ResourceType>RESOURCE_COW</ResourceType> 
 		</Row>
+		
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_SHEEP</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+		</Row>
 		<Row> 
 			<BuildingType>BUILDING_QARA</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
@@ -37525,6 +37616,23 @@
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
 		</Row>
+
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_WINE</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_SALT</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_COFFEE</ResourceType> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_TEA</ResourceType> 
+		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GROCER</BuildingType> 
 			<ResourceType>RESOURCE_COCOA</ResourceType> 
@@ -37570,6 +37678,10 @@
 			<ResourceType>RESOURCE_MAIZE</ResourceType>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BUTTER</BuildingType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_DUCAL_STABLE</BuildingType>
 			<ResourceType>RESOURCE_MAIZE</ResourceType>
 		</Row>
@@ -37603,6 +37715,12 @@
 
 		<Row> 
 			<BuildingType>BUILDING_HEROIC_EPIC</BuildingType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<NumBuildingNeeded>-1</NumBuildingNeeded> 
+			<GrantNationalWonderPrereqOnTech>true</GrantNationalWonderPrereqOnTech>
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BEARSLAYER</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<NumBuildingNeeded>-1</NumBuildingNeeded> 
 			<GrantNationalWonderPrereqOnTech>true</GrantNationalWonderPrereqOnTech>
@@ -37940,6 +38058,12 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_SHEEP</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_GRANARY</BuildingType> 
 			<ResourceType>RESOURCE_BANANA</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
@@ -37953,6 +38077,12 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STABLE</BuildingType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
@@ -37974,6 +38104,24 @@
 			<ResourceType>RESOURCE_COW</ResourceType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<ResourceType>RESOURCE_COW</ResourceType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_LIGHTHOUSE</BuildingType> 
@@ -38499,6 +38647,12 @@
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STABLE</BuildingType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BUTTER</BuildingType>
 			<ResourceType>RESOURCE_MAIZE</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -39046,6 +39200,31 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
+			<ResourceType>RESOURCE_TEA</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_WINE</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_SALT</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_COFFEE</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
@@ -41245,6 +41424,11 @@
 			<Modifier>15</Modifier> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<Modifier>15</Modifier> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_ARGENTINA_STABLE</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
 			<Modifier>15</Modifier> 
@@ -41271,6 +41455,11 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STABLE</BuildingType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<Modifier>15</Modifier> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
 			<Modifier>15</Modifier> 
 		</Row>
@@ -41806,6 +41995,11 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_BAGDIRS</BuildingType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_COSTCO</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
@@ -41873,6 +42067,21 @@
 		<Row> 
 			<BuildingType>BUILDING_WORKSHOP</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_MAKTABA</BuildingType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_MAKTABA</BuildingType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_WARCAMP</BuildingType> 
+			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
@@ -42007,6 +42216,11 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
@@ -42199,6 +42413,11 @@
 			<BuildingType>BUILDING_HEROIC_EPIC</BuildingType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BEARSLAYER</BuildingType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_NATIONAL_COLLEGE</BuildingType> 
@@ -43107,6 +43326,11 @@
 			<Yield>50</Yield> 
 		</Row>
 		<Row> 
+			<BuildingType>BUILDING_MAKTABA</BuildingType> 
+			<YieldType>YIELD_SCIENCE</YieldType> 
+			<Yield>50</Yield> 
+		</Row>
+		<Row> 
 			<BuildingType>BUILDING_AKKAD_LIBRARY</BuildingType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
 			<Yield>50</Yield> 
@@ -43223,6 +43447,11 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MARKET</BuildingType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>25</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_BAGDIRS</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>25</Yield> 
 		</Row>
@@ -43388,6 +43617,16 @@
 		</Row>
 	</Building_YieldModifiers> 
 
+<Table name="Building_LocalSpecialistExtraYield">
+  <Column name="BuildingType" type="text" />
+  <Column name="YieldType" type="text" />
+  <Column name="Yield" type="integer" />
+</Table>
+
+<Building_LocalSpecialistExtraYield> 
+</Building_LocalSpecialistExtraYield> 
+
+
 	<Table name="Buildings">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text"  unique="true" notnull="true" />
@@ -43548,8 +43787,8 @@
 		<Column name="ResourceSpawn" type="text" default="NO_RESOURCE" />
 		<Column name="FaithBuilding" type="boolean" default="false" />
 		<Column name="BeliefType" type="text"  default="NULL"/>
-		<Column name="EraSkip" type="boolean" default="false" />
-		<Column name="TeamFaithCost" type="integer" default="0" />
+		<!--<Column name="EraSkip" type="boolean" default="false" />
+		<Column name="TeamFaithCost" type="integer" default="0" />-->
 		<Column name="Lake" type="boolean" default="false" />
 		<Column name="CivWideExtraCityHitPoints" type="integer" default="0" />
 		<Column name="ProvidesExcalibur" type="boolean" default="false" />
@@ -43563,6 +43802,14 @@
 		<Column name="NationalWonder" type="boolean" default="false" />
 		<Column name="GlobalMutuallyExclusiveGroup" type="integer" default="-1"/>
 		<Column name="TraitFaithCost" type="integer" default="0" />
+		<Column name="GoldenAgeTrainedUnitXP" type="integer" default="0" />
+		<Column name="PopScaledResourceSpawn" type="text" default="NO_RESOURCE" />
+		<Column name="GoldPurchasedUnitXP" type="integer" default="0" />
+
+		<!--blehclean-->
+<Column name="GrantsFreeCulturalGreatPersonWithTrait" type="boolean" default="0" />
+<Column name="DefensePerCitizen" type="integer" default="0" />
+
 	</Table> 
 	<Buildings>
 		<Delete />
@@ -43808,7 +44055,6 @@
 			<Strategy>TXT_KEY_BUILDING_STABLE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_STABLE_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
-			 
 			<Cost>100</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
@@ -44199,14 +44445,12 @@
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>33</ID> 
 			<Type>BUILDING_BARRACKS</Type> 
 			<Description>TXT_KEY_BUILDING_BARRACKS</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_BARRACKS_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
-			 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>75</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -44476,7 +44720,6 @@
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>47</ID> 
 			<Type>BUILDING_MARKET</Type> 
 			<Description>TXT_KEY_BUILDING_MARKET</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MARKET_TEXT</Civilopedia> 
@@ -44541,14 +44784,12 @@
 			<IconAtlas>BW_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>50</ID> 
 			<Type>BUILDING_LIBRARY</Type> 
 			<Description>TXT_KEY_BUILDING_LIBRARY</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_LIBRARY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_LIBRARY_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_LIBRARY_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
-			 
 			<Cost>75</Cost> 
 			<FaithCost>105</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
@@ -44654,7 +44895,6 @@
 			<ArtInfoCulturalVariation>true</ArtInfoCulturalVariation> 
 		</Row>
 		<Row> 
-			<ID>55</ID> 
 			<Type>BUILDING_HEROIC_EPIC</Type> 
 			<Description>TXT_KEY_BUILDING_HEROIC_EPIC</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_HEROIC_EPIC_PEDIA</Civilopedia> 
@@ -49313,7 +49553,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PortraitIndex>4</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
-			<EraSkip>true</EraSkip>
+			<!--<EraSkip>true</EraSkip>-->
 			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
@@ -49361,7 +49601,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
-			<TeamFaithCost>-50</TeamFaithCost>
+			<!--<TeamFaithCost>-50</TeamFaithCost>-->
 			<GlobalMutuallyExclusiveGroup>1</GlobalMutuallyExclusiveGroup>
 		</Row>
 		<Row> 
@@ -49532,6 +49772,124 @@
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>TEUTON_ATLAS</IconAtlas> 
 			<ArtInfoCulturalVariation>true</ArtInfoCulturalVariation> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_BEARSLAYER</Type> 
+			<Description>TXT_KEY_BUILDING_BEARSLAYER</Description> 
+			<Civilopedia>TXT_KEY_BUILDING_HEROIC_EPIC_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_HEROIC_EPIC_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_BEARSLAYER_HELP</Help> 
+			<NeverCapture>true</NeverCapture> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>125</Cost> 
+			<NumCityCostMod>40</NumCityCostMod> 
+			<HurryCostModifier>-1</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<BuildingClass>BUILDINGCLASS_HEROIC_EPIC</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_HEROIC_EPIC</ArtDefineTag> 
+			<TrainedFreePromotion>PROMOTION_BEARSLAYER</TrainedFreePromotion> 
+			<PrereqTech>TECH_IRON_WORKING</PrereqTech> 
+			<GreatWorkSlotType>GREAT_WORK_SLOT_LITERATURE</GreatWorkSlotType> 
+			<GreatWorkCount>1</GreatWorkCount> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>LATVIA_ATLAS</IconAtlas> 
+			<NationalWonder>true</NationalWonder>
+		</Row>
+		<Row> 
+			<Type>BUILDING_BUTTER</Type> 
+			<Description>TXT_KEY_BUILDING_BUTTER</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STABLE_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_STABLE_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_BUTTER_HELP</Help> 
+			<GoldMaintenance>1</GoldMaintenance> 
+			<Cost>100</Cost> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag> 
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>LATVIA_ATLAS</IconAtlas> 
+			<PopScaledResourceSpawn>RESOURCE_COW</PopScaledResourceSpawn>
+		</Row>
+		<Row> 
+			<Type>BUILDING_WARCAMP</Type> 
+			<Description>TXT_KEY_BUILDING_WARCAMP</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_WARCAMP_HELP</Help> 
+			<GoldMaintenance>1</GoldMaintenance> 
+			<NeverCapture>true</NeverCapture> 
+			<Cost>75</Cost> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<BuildingClass>BUILDINGCLASS_BARRACKS</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag> 
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>VANDALS_ATLAS</IconAtlas> 
+			<GoldenAgeTrainedUnitXP>15</GoldenAgeTrainedUnitXP>
+		</Row>
+		<Row> 
+			<Type>BUILDING_CABANE</Type> 
+			<Description>TXT_KEY_BUILDING_CABANE</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_CABANE_HELP</Help> 
+			<Cost>100</Cost> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>66</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_BREWERY</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag> 
+			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
+			<Happiness>1</Happiness>
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>CIV_COLOR_ATLAS_ROC_QUEBEC</IconAtlas> 
+			<BeliefType>BELIEF_ZODIAC</BeliefType>
+		</Row>
+		<Row> 
+			<Type>BUILDING_BAGDIRS</Type> 
+			<Description>TXT_KEY_BUILDING_BAGDIRS</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MARKET_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_MARKET_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_BAGDIRS_HELP</Help> 
+			<Cost>100</Cost> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>66</ConquestProb> 
+			<TradeRouteRecipientBonus>1</TradeRouteRecipientBonus> 
+			<TradeRouteTargetBonus>1</TradeRouteTargetBonus> 
+			<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag> 
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>  
+			<PrereqTech>TECH_CURRENCY</PrereqTech> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<SpecialistCount>1</SpecialistCount> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>HORMUZ_ATLAS</IconAtlas> 
+			<GoldPurchasedUnitXP>15</GoldPurchasedUnitXP>
+		</Row>
+		<Row> 
+			<Type>BUILDING_MAKTABA</Type> 
+			<Description>TXT_KEY_BUILDING_MAKTABA</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_LIBRARY_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_LIBRARY_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_MAKTABA_HELP</Help> 
+			<GoldMaintenance>1</GoldMaintenance> 
+			<Cost>75</Cost> 
+			<FaithCost>105</FaithCost> 
+			<UnlockedByBelief>true</UnlockedByBelief> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>66</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_LIBRARY</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag> 
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
+			<PrereqTech>TECH_WRITING</PrereqTech> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
 		</Row>
 	</Buildings> 
 	<Table name="Builds">
@@ -51234,6 +51592,49 @@
 			<ShowInPedia>true</ShowInPedia> 
 			<ShowInTechTree>true</ShowInTechTree> 
 		</Row>
+		<Row> 
+			<Type>BUILD_BEACH</Type> 
+			<Description>TXT_KEY_BUILD_BEACH</Description> 
+			<Recommendation>TXT_KEY_BUILD_FOOD_REC</Recommendation> 
+			<HotKey>KB_E</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>97</OrderPriority> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Time>700</Time> 
+			<Cost>0</Cost> 
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
+			<Kill>false</Kill> 
+			<Repair>false</Repair> 
+			<RemoveRoute>false</RemoveRoute> 
+			<Water>false</Water> 
+			<CanBeEmbarked>false</CanBeEmbarked> 
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent> 
+			<IconIndex>4</IconIndex> 
+			<IconAtlas>BRUNE_ATLAS</IconAtlas> 
+			<ShowInPedia>true</ShowInPedia> 
+			<ShowInTechTree>true</ShowInTechTree> 
+		</Row>
+		<Row>
+			<Type>BUILD_KIBBUTZ</Type>
+			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
+			<Time>700</Time>
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType>
+			<Description>TXT_KEY_BUILD_KIBBUTZ</Description>
+			<Help>TXT_KEY_BUILD_KIBBUTZ_HELP</Help>
+			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
+			<HotKey>KB_I</HotKey>
+			<OrderPriority>98</OrderPriority>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas>
+		</Row>
 	</Builds> 
 
 	<Table name="Calendars">
@@ -52658,6 +53059,48 @@
 			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType> 
 			<BuildingType>BUILDING_ORDENSBURG</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
+			<BuildingType>BUILDING_BEARSLAYER</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType> 
+			<BuildingType>BUILDING_BUTTER</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<BuildingType>BUILDING_BAGDIRS</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<BuildingType>BUILDING_MAKTABA</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<BuildingType>BUILDING_WARCAMP</BuildingType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_BOMB_SHELTER</BuildingClassType> 
+			<BuildingType>BUILDING_STADIUM</BuildingType> 
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_SPACESHIP_FACTORY</BuildingClassType> 
+			<BuildingType>BUILDING_RECYCLING_CENTER</BuildingType> 
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -68869,6 +69312,880 @@
 
 
 	<Row>
+	 <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_STATEISRAEL_22</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LATVIA_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_LOSANGELES_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_HORMUZ_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_RASHIDUN_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_UMAYYADS_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VANDALS_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_VEGAS_23</CityName>
+    </Row>
+
+	<Row>
+	 <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_0</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_1</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_2</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_3</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_4</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_5</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_6</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_7</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_8</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_9</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_10</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_11</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_12</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_13</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_14</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_15</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_16</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_17</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_18</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_19</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_20</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_21</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_22</CityName>
+    </Row>
+    <Row>
+      <CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+      <CityName>TXT_KEY_CITY_NAME_NIGERIA_23</CityName>
+    </Row>
+
+
+	<Row>
 	 <CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
       <CityName>TXT_KEY_CITY_NAME_TEUTONIC_0</CityName>
     </Row>
@@ -69508,6 +70825,43 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
 		</Row>
+
+		<Row> 
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
+		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType> 
@@ -70044,6 +71398,42 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<TechType>TECH_AGRICULTURE</TechType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
 			<TechType>TECH_AGRICULTURE</TechType> 
 		</Row>
 		<Row> 
@@ -70737,6 +72127,61 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
 			<Count>1</Count> 
 		</Row>
+
+		<Row> 
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
+			<Count>1</Count> 
+		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
@@ -71346,6 +72791,42 @@
 			<LeaderheadType>LEADER_VEGAS</LeaderheadType> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType> 
+			<LeaderheadType>LEADER_STATEISRAEL</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<LeaderheadType>LEADER_LATVIA</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<LeaderheadType>LEADER_LOSANGELES</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<LeaderheadType>LEADER_HORMUZ</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<LeaderheadType>LEADER_VANDALS</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<LeaderheadType>LEADER_RASHIDUN</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<LeaderheadType>LEADER_UMAYYADS</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<LeaderheadType>LEADER_GALAX</LeaderheadType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
+			<LeaderheadType>LEADER_NIGERIA</LeaderheadType> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType> 
 			<LeaderheadType>LEADER_TEUTONIC</LeaderheadType> 
 		</Row>
@@ -71840,6 +73321,42 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType> 
+			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType> 
 		</Row>
 		<Row> 
@@ -76454,6 +77971,367 @@
 		</Row>
 
 		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LATVIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_GALAX</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_9</SpyName>
+		</Row>
+
+		<Row>
 			<CivilizationType>CIVILIZATION_TEUTONIC</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_AGLA_SOVIET_UNION_GORBY_0</SpyName>
 		</Row>
@@ -77694,13 +79572,8 @@
 		
 		<Row> 
 			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType> 
-			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
-			<UnitType>UNIT_QIANLONG</UnitType> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType> 
-			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType> 
-			<UnitType>UNIT_MPIAMBINA</UnitType> 
+			<UnitClassType>UNITCLASS_SCOUT</UnitClassType> 
+			<UnitType>UNIT_CHAMPLAIN</UnitType> 
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_JURCHEN</CivilizationType> 
@@ -78016,6 +79889,51 @@
 			<CivilizationType>CIVILIZATION_LIVONIAN</CivilizationType> 
 			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType> 
 			<UnitType>UNIT_GRAU</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_VANDALS</CivilizationType> 
+			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType> 
+			<UnitType>UNIT_ALANI</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType> 
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitType>UNIT_CHALUTZ</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType> 
+			<UnitType>UNIT_LIFEGUARD</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_HORMUZ</CivilizationType> 
+			<UnitClassType>UNITCLASS_LANDSKNECHT</UnitClassType> 
+			<UnitType>UNIT_JASHU</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
+			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType> 
+			<UnitType>UNIT_OLOJA</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_NIGERIA</CivilizationType> 
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_RASHIDUN</CivilizationType> 
+			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType> 
+			<UnitType>UNIT_MUBARIZUN</UnitType> 
+		</Row>
+		<Row> 
+			<CivilizationType>CIVILIZATION_UMAYYADS</CivilizationType> 
+			<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType> 
+			<UnitType>UNIT_BERBER</UnitType> 
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -80844,6 +82762,196 @@
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>VEGAS_ATLAS</IconAtlas> 
 			<AlphaIconAtlas>VEGAS_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+
+		<Row>
+			<Type>CIVILIZATION_STATEISRAEL</Type>
+			<Description>TXT_KEY_CIV_STATEISRAEL_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_VEGAS</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_STATEISRAEL_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_STATEISRAEL_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_STATEISRAEL</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>STATEISRAEL_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>STATEISRAEL_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_LATVIA</Type>
+			<Description>TXT_KEY_CIV_LATVIA_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_LATVIA</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_LATVIA_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_LATVIA_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_LATVIA</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>LATVIA_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>LATVIA_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_LOSANGELES</Type>
+			<Description>TXT_KEY_CIV_LOSANGELES_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_LOSANGELES</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_LOSANGELES_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_LOSANGELES_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_LOSANGELES</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>LOSANGELES_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>LOSANGELES_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_HORMUZ</Type>
+			<Description>TXT_KEY_CIV_HORMUZ_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_HORMUZ</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_HORMUZ_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_HORMUZ_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_HORMUZ</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>HORMUZ_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>HORMUZ_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_RASHIDUN</Type>
+			<Description>TXT_KEY_CIV_RASHIDUN_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_RASHIDUN</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_RASHIDUN_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_RASHIDUN_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_RASHIDUN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>RASHIDUN_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>RASHIDUN_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_UMAYYADS</Type>
+			<Description>TXT_KEY_CIV_UMAYYADS_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_UMAYYADS</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_UMAYYADS_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_UMAYYADS_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_UMAYYADS</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>UMAYYADS_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_VANDALS</Type>
+			<Description>TXT_KEY_CIV_VANDALS_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_VANDALS</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_VANDALS_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_VANDALS_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_VANDALS</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>VANDALS_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>VANDALS_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_GALAX</Type>
+			<Description>TXT_KEY_CIV_VEGAS_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_VEGAS</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>zzGalax</ShortDescription>
+			<Adjective>TXT_KEY_CIV_VEGAS_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_VEGAS</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>VEGAS_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>VEGAS_ALPHA_ATLAS</AlphaIconAtlas> 
+			<MapImage>generic_map.dds</MapImage> 
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<Type>CIVILIZATION_NIGERIA</Type>
+			<Description>TXT_KEY_CIV_NIGERIA_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_NIGERIA</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_NIGERIA_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_NIGERIA_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_NIGERIA</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag> 
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType> 
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix> 
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix> 
+			<PortraitIndex>0</PortraitIndex> 
+			<IconAtlas>NIGERIA_ATLAS</IconAtlas> 
+			<AlphaIconAtlas>NIGERIA_ALPHA_ATLAS</AlphaIconAtlas> 
 			<MapImage>generic_map.dds</MapImage> 
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote> 
 			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
@@ -83991,17 +86099,17 @@
 			<Row>
 		    <ID>572</ID>
 			<Type>COLOR_PLAYER_ROC_QUEBEC_ICON</Type>
-			<Red>0.6235294117647059</Red>
-			<Green>0.5490196078431373</Green>
-			<Blue>0.9411764705882353</Blue>
+			<Red>1</Red>
+			<Green>1</Green>
+			<Blue>1</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 		    <ID>573</ID>
 			<Type>COLOR_PLAYER_ROC_QUEBEC_BACKGROUND</Type>
-			<Red>0.0745098039215686</Red>
-			<Green>0.1137254901960784</Green>
-			<Blue>0.5098039215686275</Blue>
+			<Red>0</Red>
+			<Green>0.24</Green>
+			<Blue>0.65</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		
@@ -84158,6 +86266,21 @@
 		</Row>
 
 		<Row>
+			<Type>COLOR_PLAYER_LOSANGELES_ICON</Type>
+			<Red>0</Red>
+			<Green>0.35</Green>
+			<Blue>0.2</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_LOSANGELES_BACKGROUND</Type>
+			<Red>0.66</Red>
+			<Green>0.62</Green>
+			<Blue>0.32</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
 			<Type>COLOR_PLAYER_BENGAL_ICON</Type>
 			<Red>0.12</Red>
 			<Green>0.29</Green>
@@ -84199,6 +86322,112 @@
 			<Blue>0</Blue>
 			<Alpha>1.0</Alpha>
 		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_STATEISRAEL_ICON</Type>
+			<Red>0.03</Red>
+			<Green>0.03</Green>
+			<Blue>0.65</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_STATEISRAEL_BACKGROUND</Type>
+			<Red>1</Red>
+			<Green>1</Green>
+			<Blue>1</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_LATVIA_ICON</Type>
+			<Red>0.78</Red>
+			<Green>0.78</Green>
+			<Blue>0.82</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_LATVIA_BACKGROUND</Type>
+			<Red>0.5</Red>
+			<Green>0.21</Green>
+			<Blue>0.24</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_HORMUZ_ICON</Type>
+			<Red>0.79</Red>
+			<Green>0.67</Green>
+			<Blue>0.47</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_HORMUZ_BACKGROUND</Type>
+			<Red>0.01</Red>
+			<Green>0.2</Green>
+			<Blue>0.15</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_RASHIDUN_ICON</Type>
+			<Red>0.78</Red>
+			<Green>0.82</Green>
+			<Blue>0.2</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_RASHIDUN_BACKGROUND</Type>
+			<Red>0.2</Red>
+			<Green>0.36</Green>
+			<Blue>0.21</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_UMAYYADS_ICON</Type>
+			<Red>0.46</Red>
+			<Green>0.41</Green>
+			<Blue>0.07</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_UMAYYADS_BACKGROUND</Type>
+			<Red>0.83</Red>
+			<Green>0.79</Green>
+			<Blue>0.69</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_VANDALS_ICON</Type>
+			<Red>0.34</Red>
+			<Green>0.07</Green>
+			<Blue>0</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_VANDALS_BACKGROUND</Type>
+			<Red>0.77</Red>
+			<Green>0.53</Green>
+			<Blue>0.34</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
+		<Row>
+			<Type>COLOR_PLAYER_NIGERIA_ICON</Type>
+			<Red>0</Red>
+			<Green>0.14</Green>
+			<Blue>0.28</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_NIGERIA_BACKGROUND</Type>
+			<Red>0.4</Red>
+			<Green>0.58</Green>
+			<Blue>0.16</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+
 
 		
 	</Colors> 
@@ -128167,43 +130396,43 @@
 			<Atlas>CIV_COLOR_ATLAS_ROC_QUEBEC</Atlas>
 			<IconSize>256</IconSize>
 			<Filename>QuebecAtlas256.dds</Filename>
-			<IconsPerRow>5</IconsPerRow>
-			<IconsPerColumn>1</IconsPerColumn>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>CIV_COLOR_ATLAS_ROC_QUEBEC</Atlas>
 			<IconSize>128</IconSize>
 			<Filename>QuebecAtlas128.dds</Filename>
-			<IconsPerRow>5</IconsPerRow>
-			<IconsPerColumn>1</IconsPerColumn>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>CIV_COLOR_ATLAS_ROC_QUEBEC</Atlas>
 			<IconSize>80</IconSize>
 			<Filename>QuebecAtlas80.dds</Filename>
-			<IconsPerRow>5</IconsPerRow>
-			<IconsPerColumn>1</IconsPerColumn>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>CIV_COLOR_ATLAS_ROC_QUEBEC</Atlas>
 			<IconSize>64</IconSize>
 			<Filename>QuebecAtlas64.dds</Filename>
-			<IconsPerRow>5</IconsPerRow>
-			<IconsPerColumn>1</IconsPerColumn>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>CIV_COLOR_ATLAS_ROC_QUEBEC</Atlas>
 			<IconSize>45</IconSize>
 			<Filename>QuebecAtlas45.dds</Filename>
-			<IconsPerRow>5</IconsPerRow>
-			<IconsPerColumn>1</IconsPerColumn>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>CIV_COLOR_ATLAS_ROC_QUEBEC</Atlas>
 			<IconSize>32</IconSize>
 			<Filename>QuebecAtlas32.dds</Filename>
-			<IconsPerRow>5</IconsPerRow>
-			<IconsPerColumn>1</IconsPerColumn>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
 		</Row>
 
 
@@ -129852,6 +132081,847 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+
+		<Row>
+			<Atlas>HORMUZ_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>HormuzAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>HormuzAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>HormuzAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>HormuzAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>HormuzAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>HormuzAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>HormuzAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>HormuzAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>HormuzAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>HormuzAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>HormuzAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>HormuzAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>HormuzAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>HormuzAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HORMUZ_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>HormuzUnit.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>RASHIDUN_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>RashidunAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>RashidunAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>RashidunAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>RashidunAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>RashidunAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>RashidunAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>RashidunAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>RashidunAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>RashidunAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>RashidunAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>RashidunAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>RashidunAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>RashidunAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>RashidunAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RASHIDUN_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>RashidunUnit.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>UMAYYADS_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>UmayyadsAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>UmayyadsAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>UmayyadsAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>UmayyadsAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>UmayyadsAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>UmayyadsAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>UmayyadsAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>UmayyadsAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>UmayyadsAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>UmayyadsAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>UmayyadsAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>UmayyadsAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>UmayyadsAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>UmayyadsAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UMAYYADS_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>UmayyadsUnit.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>LATVIA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>LatviaAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>LatviaAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>LatviaAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>LatviaAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>LatviaAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LatviaAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>LatviaAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>LatviaAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>LatviaAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>LatviaAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>LatviaAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LatviaAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>LatviaAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LATVIA_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>LatviaAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>LOSANGELES_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>LAAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>LAAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>LAAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>LAAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>LAAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LAAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>LAAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>LAAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>LAAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>LAAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>LAAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LAAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>LAAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>LAAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LOSANGELES_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>LAUnit.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>VANDALS_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>VandalsAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>VandalsAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>VandalsAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>VandalsAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>VandalsAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>VandalsAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>VandalsAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>VandalsAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>VandalsAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>VandalsAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>VandalsAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>VandalsAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>VandalsAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>VandalsAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VANDALS_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>VandalsUnit.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>NIGERIA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>NigeriaAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>NigeriaAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>NigeriaAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>NigeriaAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>NigeriaAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>NigeriaAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>NigeriaAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>NigeriaAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>NigeriaAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>NigeriaAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>NigeriaAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>NigeriaAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>NigeriaAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>NigeriaAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NIGERIA_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>NigeriaUnit.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>STATEISRAEL_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>StateIsraelAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>StateIsraelAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>StateIsraelAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>StateIsraelAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>StateIsraelAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>StateIsraelAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>StateIsraelAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>StateIsraelAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>StateIsraelAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>StateIsraelAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>StateIsraelAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>StateIsraelAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>StateIsraelAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>StateIsraelAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>STATEISRAEL_UNIT_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>StateIsraelUnit.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -130925,6 +133995,22 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_HOMESTEAD</ImprovementType> 
+			<ResourceType>RESOURCE_MAIZE</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<ResourceType>RESOURCE_WHEAT</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
 			<ResourceType>RESOURCE_MAIZE</ResourceType> 
 			<ResourceMakesValid>true</ResourceMakesValid> 
 			<ResourceTrade>true</ResourceTrade> 
@@ -132563,14 +135649,14 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
-			<TechType>TECH_ENGINEERING</TechType> 
+			<TechType>TECH_CIVIL_SERVICE</TechType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
-			<TechType>TECH_GUILDS</TechType> 
-			<YieldType>YIELD_GOLD</YieldType> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<TechType>TECH_FLIGHT</TechType> 
+			<YieldType>YIELD_TOURISM</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -133086,6 +136172,22 @@
 			<TerrainType>TERRAIN_DESERT</TerrainType> 
 		</Row>
 		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<TerrainType>TERRAIN_DESERT</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+		</Row>
+		<Row> 
 			<ImprovementType>IMPROVEMENT_POLAR_BEAR</ImprovementType> 
 			<TerrainType>TERRAIN_GRASS</TerrainType> 
 		</Row>
@@ -133413,6 +136515,27 @@
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType> 
 			<TerrainType>TERRAIN_SNOW</TerrainType> 
 		</Row>
+
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<TerrainType>TERRAIN_DESERT</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<TerrainType>TERRAIN_SNOW</TerrainType> 
+		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType> 
 			<TerrainType>TERRAIN_HILL</TerrainType> 
@@ -133458,6 +136581,16 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_HOMESTEAD</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_KIBBUTZ</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -133633,7 +136766,17 @@
 		<Row> 
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_GOTH</ImprovementType> 
@@ -135749,7 +138892,6 @@
 			<IconAtlas>TERRAIN_IMPROVEMENT_ICON_ATLAS_EXP2</IconAtlas> 
 		</Row>
 		<Row>
-			<ID>38</ID> 
 			<Type>IMPROVEMENT_HOMESTEAD</Type>
 			<Description>TXT_KEY_IMPROVEMENT_HOMESTEAD</Description>
 			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_HOMESTEAD_TEXT</Civilopedia>
@@ -136006,6 +139148,34 @@
 			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
 			<PortraitIndex>38</PortraitIndex> 
 			<IconAtlas>TERRAIN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>IMPROVEMENT_BEACH</Type> 
+			<Description>TXT_KEY_IMPROVEMENT_BEACH</Description> 
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_BEACH_HELP</Civilopedia> 
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_BEACH_HELP</Help> 
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_BEACH_SAND</ArtDefineTag> 
+			<SpecificCivRequired>true</SpecificCivRequired> 
+			<CivilizationType>CIVILIZATION_LOSANGELES</CivilizationType> 
+			<PillageGold>20</PillageGold> 
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>BRUNE_ATLAS</IconAtlas> 
+			<WaterAdjacencyMakesValid>true</WaterAdjacencyMakesValid> 
+			<BuildableOnResources>true</BuildableOnResources> 
+		</Row>
+		<Row>
+			<Type>IMPROVEMENT_KIBBUTZ</Type>
+			<Description>TXT_KEY_IMPROVEMENT_KIBBUTZ</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_KIBBUTZ_TEXT</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
+			<RequiresFlatlands>true</RequiresFlatlands>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_STATEISRAEL</CivilizationType>
+			<PillageGold>18</PillageGold>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas>
+			<NoTwoAdjacent>true</NoTwoAdjacent>
 		</Row>
 	</Improvements> 
 
@@ -162530,6 +165700,43 @@
 			<LeaderType>LEADER_VEGAS</LeaderType>
 			<TraitType>TRAIT_VEGAS</TraitType>
 		</Row>
+
+		<Row>
+			<LeaderType>LEADER_STATEISRAEL</LeaderType>
+			<TraitType>TRAIT_STATEISRAEL</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LATVIA</LeaderType>
+			<TraitType>TRAIT_LATVIA</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LOSANGELES</LeaderType>
+			<TraitType>TRAIT_LOSANGELES</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_HORMUZ</LeaderType>
+			<TraitType>TRAIT_HORMUZ</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_RASHIDUN</LeaderType>
+			<TraitType>TRAIT_RASHIDUN</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_UMAYYADS</LeaderType>
+			<TraitType>TRAIT_UMAYYADS</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_VANDALS</LeaderType>
+			<TraitType>TRAIT_VANDALS</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_GALAX</LeaderType>
+			<TraitType>TRAIT_GALAX</TraitType>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_NIGERIA</LeaderType>
+			<TraitType>TRAIT_NIGERIA</TraitType>
+		</Row>
 		<Row>
 			<LeaderType>LEADER_TEUTONIC</LeaderType>
 			<TraitType>TRAIT_TEUTONIC</TraitType>
@@ -165415,7 +168622,7 @@
 			<Forgiveness>5</Forgiveness> 
 			<Chattiness>7</Chattiness> 
 			<Meanness>7</Meanness> 
-			<PortraitIndex>1</PortraitIndex> 
+			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>CIV_COLOR_ATLAS_ROC_QUEBEC</IconAtlas> 
 		</Row>
 		<Row> 
@@ -165618,6 +168825,204 @@
 			<Meanness>6</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>VEGAS_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_STATEISRAEL</Type> 
+			<Description>TXT_KEY_LEADER_STATEISRAEL</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>STATEISRAEL_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_LATVIA</Type> 
+			<Description>TXT_KEY_LEADER_LATVIA</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>LATVIA_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_LOSANGELES</Type> 
+			<Description>TXT_KEY_LEADER_LOSANGELES</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>LOSANGELES_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_HORMUZ</Type> 
+			<Description>TXT_KEY_LEADER_HORMUZ</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>HORMUZ_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_RASHIDUN</Type> 
+			<Description>TXT_KEY_LEADER_RASHIDUN</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>RASHIDUN_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_UMAYYADS</Type> 
+			<Description>TXT_KEY_LEADER_UMAYYADS</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>UMAYYADS_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_VANDALS</Type> 
+			<Description>TXT_KEY_LEADER_VANDALS</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>VANDALS_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_GALAX</Type> 
+			<Description>TXT_KEY_LEADER_BUGSY_SIEGEL</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>VEGAS_ATLAS</IconAtlas>
+		</Row>
+		<Row>  
+			<Type>LEADER_NIGERIA</Type> 
+			<Description>TXT_KEY_LEADER_NIGERIA</Description> 
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>NIGERIA_ATLAS</IconAtlas>
 		</Row>
 		<Row>  
 			<Type>LEADER_TEUTONIC</Type> 
@@ -177778,6 +181183,54 @@
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 		<Row>
+			<Type>PLAYERCOLOR_LOSANGELES</Type>
+			<PrimaryColor>COLOR_PLAYER_LOSANGELES_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_LOSANGELES_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_STATEISRAEL</Type>
+			<PrimaryColor>COLOR_PLAYER_STATEISRAEL_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_STATEISRAEL_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_LATVIA</Type>
+			<PrimaryColor>COLOR_PLAYER_LATVIA_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_LATVIA_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_HORMUZ</Type>
+			<PrimaryColor>COLOR_PLAYER_HORMUZ_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_HORMUZ_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_RASHIDUN</Type>
+			<PrimaryColor>COLOR_PLAYER_RASHIDUN_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_RASHIDUN_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_UMAYYADS</Type>
+			<PrimaryColor>COLOR_PLAYER_UMAYYADS_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_UMAYYADS_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_VANDALS</Type>
+			<PrimaryColor>COLOR_PLAYER_VANDALS_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_VANDALS_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<Type>PLAYERCOLOR_NIGERIA</Type>
+			<PrimaryColor>COLOR_PLAYER_NIGERIA_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_NIGERIA_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
 			<Type>PLAYERCOLOR_TEUTONIC</Type>
 			<PrimaryColor>COLOR_PLAYER_UC_TEUTONS_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_UC_TEUTONS_BACKGROUND</SecondaryColor>
@@ -182310,7 +185763,6 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<AllowsCapitalProductionTradeRoutes>true</AllowsCapitalProductionTradeRoutes>
 			<AllowsCultureInternalTradeRoutes>true</AllowsCultureInternalTradeRoutes>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
@@ -184409,10 +187861,9 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<FarmFoodWhileProducingMounted>1</FarmFoodWhileProducingMounted>
-			<LuxuryCultureWhileProducingMounted>1</LuxuryCultureWhileProducingMounted>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
+			<CulturePerCityGrowth>10</CulturePerCityGrowth>
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
 			<CultureImprovementChange>0</CultureImprovementChange> 
@@ -196843,7 +200294,7 @@
 		<Row> 
 			<PolicyType>POLICY_HONOR</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row>
@@ -198263,6 +201714,12 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
+			<ImprovementType>IMPROVEMENT_BEACH</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_PROTECTIONISM</PolicyType> 
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
@@ -198385,6 +201842,12 @@
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType> 
 			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_THREE_FIELD</PolicyType> 
+			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 	</Policy_ImprovementYieldChanges> 
@@ -212360,6 +215823,58 @@
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 			<PromotionType>PROMOTION_DRILL_1</PromotionType> 
 		</Row>
+
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VANDALS</TraitType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
+		</Row>
+
 		<Row> 
 			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType> 
 			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
@@ -212509,41 +216024,6 @@
 			<TraitType>TRAIT_WIRR</TraitType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 			<PromotionType>PROMOTION_NORM</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_PRAIRIE</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
 		</Row>
 		<Row> 
 			<TraitType>TRAIT_RIVER_EXPANSION</TraitType> 
@@ -213778,7 +217258,26 @@
             <YieldType>YIELD_FAITH</YieldType>
             <Cost>-1</Cost>
         </Row>
+
+		<Row>
+            <TraitType>TRAIT_RASHIDUN</TraitType>
+            <BuildingType>BUILDING_MOSQUE</BuildingType>
+            <YieldType>YIELD_PRODUCTION</YieldType>
+            <Cost>75</Cost> <!-- Half the Faith cost -->
+        </Row>
 	</Trait_BuildingCostOverride>
+
+	<Table name="Trait_BuildingConstructionAllowed">
+    <Column name="TraitType" type="text" reference="Traits(Type)" />
+    <Column name="BuildingType" type="text" reference="Buildings(Type)" />
+</Table>
+<Trait_BuildingConstructionAllowed>
+    <Delete />
+    <Row>
+        <TraitType>TRAIT_RASHIDUN</TraitType>
+        <BuildingType>BUILDING_MOSQUE</BuildingType>
+    </Row>
+</Trait_BuildingConstructionAllowed>
 
 <Table name="Trait_BuildingClassFaithPurchase">
     <Column name="TraitType" type="text" />
@@ -213795,6 +217294,68 @@
         <BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
     </Row>
 </Trait_BuildingClassFaithPurchase>
+
+<Table name="Trait_GoldSpentYieldChanges">
+    <Column name="TraitType" type="text" reference="Traits(Type)"/>
+    <Column name="YieldType" type="text" reference="Yields(Type)"/>
+    <Column name="Yield" type="integer"/>
+</Table>
+
+<Trait_GoldSpentYieldChanges>
+    <Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_PRODUCTION</YieldType>
+        <Yield>1</Yield>  <!-- +1 science per 100 gold spent -->
+    </Row>
+	<Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_CULTURE</YieldType>
+        <Yield>1</Yield>  <!-- +1 science per 100 gold spent -->
+    </Row>
+</Trait_GoldSpentYieldChanges>
+
+<Table name="Trait_BorderCivCityYieldChanges">
+    <Column name="TraitType" type="text"  />
+    <Column name="YieldType" type="text"  />
+    <Column name="Yield" type="integer"  />
+</Table>
+<Trait_BorderCivCityYieldChanges>
+    <Delete />
+    <!-- Example: +2 culture per bordering civ -->
+    <Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_PRODUCTION</YieldType>
+        <Yield>-1</Yield>
+    </Row>
+	<Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_CULTURE</YieldType>
+        <Yield>-1</Yield>
+    </Row>
+	<Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_SCIENCE</YieldType>
+        <Yield>25</Yield>
+    </Row>
+</Trait_BorderCivCityYieldChanges>
+
+<Table name="Trait_YieldChangesPerImportedLuxury">
+  <Column name="TraitType" type="text" />
+  <Column name="YieldType" type="text" />
+  <Column name="Yield" type="integer" />
+</Table>
+
+<Trait_YieldChangesPerImportedLuxury>
+</Trait_YieldChangesPerImportedLuxury>
+
+<Table name="Trait_YieldChangesPerExportedLuxury">
+  <Column name="TraitType" type="text" />
+  <Column name="YieldType" type="text" />
+  <Column name="Yield" type="integer" />
+</Table>
+
+<Trait_YieldChangesPerImportedLuxury>
+</Trait_YieldChangesPerImportedLuxury>
 
 	<Table name="Traits">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -213904,6 +217465,7 @@
 		<Column name="GrowthExpansion" type="BOOLEAN"  default="false"/>  
 		<Column name="NoFoodLoss" type="BOOLEAN"  default="false"/>  
 		<Column name="FortificationModifier" type="int" default="0"/>
+		<!--Start of new Skirm thingies-->
 		<Column name="InternalTradeGoldYieldChange" type="int" default="0"/>
 		<Column name="InternalTradeCultureYieldChange" type="int" default="0"/>
 		<Column name="ExpandMining" type="BOOLEAN"  default="false"/> 
@@ -213934,6 +217496,21 @@
 		<Column name="LuxuryPlotProductionPopulation" type="integer" default="0"/>
 		<Column name="RevealNonTeamTrebuchets" type="boolean" default="false"/>
 		<Column name="CityFoundBuildingProductionBurst" type="int" default="0"/>
+		<Column name="ForeignConversionHolyCityPopulation" type="INTEGER" default="0"/>
+		<Column name="FirstCaptureGoldenAge" type="boolean" default="false"/>
+		<Column name="FriendlyForestDoubleMove" type="boolean" default="false"/>
+        <Column name="EnemyForestAttrition" type="int" default="0"/>
+		<Column name="AdjacentFriendlyFormationBonus" type="boolean" default="false"/>
+		<Column name="CivilianOwnBorderExtraMoves" type="int" default="0"/>
+		<Column name="FirstTwoExpandCitiesPopulation" type="INTEGER" default="0"/>
+		<Column name="GoldPerCapitalPassingTradeRoute" type="int" default="0"/>
+		<Column name="GoldPerNonCapitalPassingTradeRoute" type="int" default="0"/>
+		<Column name="CombatModifierPerAdjacentDifferentType" type="int" default="0"/>
+
+		<!--blehclean-->
+		<Column name="YieldSettleUnit" type="text" default="NULL" />
+<Column name="EarnsGreatPersonOnSlotOrGuild" type="boolean" default="0" />
+		
 	</Table> 
 	<Traits>
 		<Delete />
@@ -221859,13 +225436,70 @@
 			<Type>TRAIT_LIVONIAN</Type>
 			<Description>TXT_KEY_TRAIT_LIVONIAN</Description>
 			<ShortDescription>TXT_KEY_TRAIT_LIVONIAN_SHORT</ShortDescription>
-			<CityFoundBuildingProductionBurst>8</CityFoundBuildingProductionBurst>
+			<CityFoundBuildingProductionBurst>10</CityFoundBuildingProductionBurst>
 		</Row>
 		<Row>
 			<Type>TRAIT_BENGAL</Type>
 			<Description>TXT_KEY_TRAIT_ERJAR_BENGAL</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ERJAR_BENGAL_SHORT</ShortDescription>
 			<RevealNonTeamTrebuchets>true</RevealNonTeamTrebuchets>
+		</Row>
+
+		<Row>
+			<Type>TRAIT_STATEISRAEL</Type>
+			<Description>TXT_KEY_TRAIT_STATEISRAEL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_STATEISRAEL_SHORT</ShortDescription>
+			<ForeignConversionHolyCityPopulation>1</ForeignConversionHolyCityPopulation>
+		</Row>
+		<Row>
+			<Type>TRAIT_LATVIA</Type>
+			<Description>TXT_KEY_TRAIT_LATVIA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LATVIA_SHORT</ShortDescription>
+			<FriendlyForestDoubleMove>true</FriendlyForestDoubleMove>
+			<EnemyForestAttrition>15</EnemyForestAttrition>
+		</Row>
+		<Row>
+			<Type>TRAIT_LOSANGELES</Type>
+			<Description>TXT_KEY_TRAIT_LOSANGELES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LOSANGELES_SHORT</ShortDescription>
+			<AdjacentFriendlyFormationBonus>true</AdjacentFriendlyFormationBonus>
+		</Row>
+		<Row>
+			<Type>TRAIT_HORMUZ</Type>
+			<Description>TXT_KEY_TRAIT_HORMUZ</Description>
+			<ShortDescription>TXT_KEY_TRAIT_HORMUZ_SHORT</ShortDescription>
+			<GoldPerCapitalPassingTradeRoute>3</GoldPerCapitalPassingTradeRoute>
+			<GoldPerNonCapitalPassingTradeRoute>1</GoldPerNonCapitalPassingTradeRoute>
+		</Row>
+		<Row>
+			<Type>TRAIT_RASHIDUN</Type>
+			<Description>TXT_KEY_TRAIT_RASHIDUN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_RASHIDUN_SHORT</ShortDescription>
+		</Row>
+		<Row>
+			<Type>TRAIT_UMAYYADS</Type>
+			<Description>TXT_KEY_TRAIT_UMAYYADS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_UMAYYADS_SHORT</ShortDescription>
+			<CombatModifierPerAdjacentDifferentType>4</CombatModifierPerAdjacentDifferentType>
+		</Row>
+		<Row>
+			<Type>TRAIT_VANDALS</Type>
+			<Description>TXT_KEY_TRAIT_VANDALS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_VANDALS_SHORT</ShortDescription>
+			<FirstCaptureGoldenAge>true</FirstCaptureGoldenAge>
+		</Row>
+		<Row>
+			<Type>TRAIT_GALAX</Type>
+			<Description>TXT_KEY_TRAIT_VEGAS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<Type>TRAIT_NIGERIA</Type>
+			<Description>TXT_KEY_TRAIT_NIGERIA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_NIGERIA_SHORT</ShortDescription>
+			<CivilianOwnBorderExtraMoves>2</CivilianOwnBorderExtraMoves>
+			<FirstTwoExpandCitiesPopulation>1</FirstTwoExpandCitiesPopulation>
 		</Row>
 	</Traits> 
 
@@ -224072,7 +227706,14 @@
 		<Column name="AdjacentMountainCombatModifier" type="integer" default="0" />
         <Column name="AdjacentMountainMovesChange" type="integer" default="0" />
 		<Column name="WorkerSpeedModifier" type="integer" default="0" />
+		<Column name="StandingPlotBuyCostDiscount" type="integer" default="0" />
+		<Column name="EnemyGreatGeneralAttackModifier" type="integer" default="0" />
+		<Column name="PillageCulture" type="boolean" default="false" />
+		<Column name="DoublePillageHeal" type="boolean" default="false" />
 
+		<!--blehclean-->
+<Column name="ConvertDomain" type="text" default="NULL" reference="Domains(Type)" />
+<Column name="ConvertDomainUnit" type="text" default="NULL" reference="Units(Type)" />
 
 	</Table> 
 	<UnitPromotions>
@@ -232125,7 +235766,7 @@
 			<NumInterceptionChange>0</NumInterceptionChange> 
 			<EvasionChange>0</EvasionChange> 
 			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>5</EnemyHealChange> 
+			<EnemyHealChange>15</EnemyHealChange> 
 			<NeutralHealChange>5</NeutralHealChange> 
 			<FriendlyHealChange>0</FriendlyHealChange> 
 			<SameTileHealChange>0</SameTileHealChange> 
@@ -232155,7 +235796,7 @@
 			<ExperiencePercent>0</ExperiencePercent> 
 			<AdjacentMod>0</AdjacentMod> 
 			<AttackMod>0</AttackMod> 
-			<DefenseMod>25</DefenseMod> 
+			<DefenseMod>0</DefenseMod> 
 			<DropRange>0</DropRange> 
 			<GreatGeneral>false</GreatGeneral> 
 			<GreatAdmiral>false</GreatAdmiral> 
@@ -232258,7 +235899,7 @@
 			<NumInterceptionChange>0</NumInterceptionChange> 
 			<EvasionChange>0</EvasionChange> 
 			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>5</EnemyHealChange> 
+			<EnemyHealChange>15</EnemyHealChange> 
 			<NeutralHealChange>5</NeutralHealChange> 
 			<FriendlyHealChange>0</FriendlyHealChange> 
 			<SameTileHealChange>0</SameTileHealChange> 
@@ -232288,7 +235929,7 @@
 			<ExperiencePercent>0</ExperiencePercent> 
 			<AdjacentMod>0</AdjacentMod> 
 			<AttackMod>0</AttackMod> 
-			<DefenseMod>25</DefenseMod> 
+			<DefenseMod>0</DefenseMod> 
 			<DropRange>0</DropRange> 
 			<GreatGeneral>false</GreatGeneral> 
 			<GreatAdmiral>false</GreatAdmiral> 
@@ -246314,7 +249955,6 @@
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
 		</Row>
 		<Row> 
-			<ID>187</ID> 
 			<Type>PROMOTION_FEARED_ELEPHANT</Type> 
 			<Description>TXT_KEY_PROMOTION_FEARED_ELEPHANT</Description> 
 			<Help>TXT_KEY_PROMOTION_FEARED_ELEPHANT_HELP</Help> 
@@ -250933,7 +254573,7 @@
 			<EnemyDamage>0</EnemyDamage> 
 			<NeutralDamage>0</NeutralDamage> 
 			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
+			<CityAttack>25</CityAttack> 
 			<CityDefense>0</CityDefense> 
 			<RangedDefenseMod>0</RangedDefenseMod> 
 			<HillsAttack>0</HillsAttack> 
@@ -251509,139 +255149,6 @@
 			<HeavyCharge>false</HeavyCharge> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_NORM</PediaEntry> 
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
-			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
-		</Row>
-		<Row> 
-			<ID>231</ID> 
-			<Type>PROMOTION_PRAIRIE</Type> 
-			<Description>TXT_KEY_PROMOTION_PRAIRIE</Description> 
-			<Help>TXT_KEY_PROMOTION_PRAIRIE_HELP</Help> 
-			<PortraitIndex>3</PortraitIndex> 
-			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
-			<HotKeyPriority>0</HotKeyPriority> 
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
-			<OrderPriority>0</OrderPriority> 
-			<AltDown>false</AltDown> 
-			<AltDownAlt>false</AltDownAlt> 
-			<ShiftDown>false</ShiftDown> 
-			<ShiftDownAlt>false</ShiftDownAlt> 
-			<CtrlDown>false</CtrlDown> 
-			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<CannotBeChosen>true</CannotBeChosen> 
-			<LostWithUpgrade>false</LostWithUpgrade> 
-			<NotWithUpgrade>false</NotWithUpgrade> 
-			<InstaHeal>false</InstaHeal> 
-			<Leader>false</Leader> 
-			<Blitz>false</Blitz> 
-			<Amphib>false</Amphib> 
-			<River>false</River> 
-			<EnemyRoute>false</EnemyRoute> 
-			<RivalTerritory>false</RivalTerritory> 
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack> 
-			<RangedSupportFire>false</RangedSupportFire> 
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking> 
-			<AlwaysHeal>false</AlwaysHeal> 
-			<HealOutsideFriendly>false</HealOutsideFriendly> 
-			<HillsDoubleMove>false</HillsDoubleMove> 
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn> 
-			<IgnoreTerrainCost>false</IgnoreTerrainCost> 
-			<HoveringUnit>false</HoveringUnit> 
-			<FlatMovementCost>false</FlatMovementCost> 
-			<CanMoveImpassable>false</CanMoveImpassable> 
-			<NoCapture>false</NoCapture> 
-			<OnlyDefensive>false</OnlyDefensive> 
-			<NoDefensiveBonus>false</NoDefensiveBonus> 
-			<NukeImmune>false</NukeImmune> 
-			<HiddenNationality>false</HiddenNationality> 
-			<AlwaysHostile>false</AlwaysHostile> 
-			<NoRevealMap>false</NoRevealMap> 
-			<Recon>false</Recon> 
-			<CanMoveAllTerrain>false</CanMoveAllTerrain> 
-			<FreePillageMoves>false</FreePillageMoves> 
-			<AirSweepCapable>false</AirSweepCapable> 
-			<AllowsEmbarkation>false</AllowsEmbarkation> 
-			<EmbarkedAllWater>false</EmbarkedAllWater> 
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians> 
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS> 
-			<CityAttackOnly>false</CityAttackOnly> 
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy> 
-			<HealOnPillage>false</HealOnPillage> 
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit> 
-			<IgnoreZOC>false</IgnoreZOC> 
-			<HasPostCombatPromotions>false</HasPostCombatPromotions> 
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive> 
-			<RangedAttackModifier>0</RangedAttackModifier> 
-			<InterceptionCombatModifier>0</InterceptionCombatModifier> 
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier> 
-			<AirSweepCombatModifier>0</AirSweepCombatModifier> 
-			<ExtraAttacks>0</ExtraAttacks> 
-			<ExtraNavalMovement>0</ExtraNavalMovement> 
-			<VisibilityChange>0</VisibilityChange> 
-			<MovesChange>0</MovesChange> 
-			<MoveDiscountChange>0</MoveDiscountChange> 
-			<RangeChange>0</RangeChange> 
-			<InterceptChanceChange>0</InterceptChanceChange> 
-			<NumInterceptionChange>0</NumInterceptionChange> 
-			<EvasionChange>0</EvasionChange> 
-			<CargoChange>0</CargoChange> 
-			<EnemyHealChange>0</EnemyHealChange> 
-			<NeutralHealChange>0</NeutralHealChange> 
-			<FriendlyHealChange>0</FriendlyHealChange> 
-			<SameTileHealChange>0</SameTileHealChange> 
-			<AdjacentTileHealChange>0</AdjacentTileHealChange> 
-			<EnemyDamageChance>0</EnemyDamageChance> 
-			<NeutralDamageChance>0</NeutralDamageChance> 
-			<EnemyDamage>0</EnemyDamage> 
-			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>0</CombatPercent> 
-			<CityAttack>0</CityAttack> 
-			<CityDefense>0</CityDefense> 
-			<RangedDefenseMod>0</RangedDefenseMod> 
-			<HillsAttack>0</HillsAttack> 
-			<HillsDefense>0</HillsDefense> 
-			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
-			<OpenDefense>0</OpenDefense> 
-			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
-			<RoughDefense>0</RoughDefense> 
-			<AttackFortifiedMod>0</AttackFortifiedMod> 
-			<AttackWoundedMod>0</AttackWoundedMod> 
-			<FlankAttackModifier>0</FlankAttackModifier> 
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod> 
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange> 
-			<UpgradeDiscount>0</UpgradeDiscount> 
-			<ExperiencePercent>0</ExperiencePercent> 
-			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
-			<DefenseMod>0</DefenseMod> 
-			<DropRange>0</DropRange> 
-			<GreatGeneral>false</GreatGeneral> 
-			<GreatAdmiral>false</GreatAdmiral> 
-			<GreatGeneralModifier>0</GreatGeneralModifier> 
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement> 
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier> 
-			<FriendlyLandsModifier>0</FriendlyLandsModifier> 
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier> 
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier> 
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy> 
-			<ExtraWithdrawal>0</ExtraWithdrawal> 
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility> 
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier> 
-			<CapitalDefenseModifier>0</CapitalDefenseModifier> 
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff> 
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier> 
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory> 
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier> 
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills> 
-			<Sapper>false</Sapper> 
-			<HeavyCharge>false</HeavyCharge> 
-			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
-			<PediaEntry>TXT_KEY_PROMOTION_GOODY_HUT_PICKER</PediaEntry> 
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement> 
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement> 
 			<HeavyChargeDownhill>0</HeavyChargeDownhill> 
@@ -257723,6 +261230,95 @@
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<WorkerSpeedModifier>25</WorkerSpeedModifier>
 		</Row>
+		<Row> 
+			<Type>PROMOTION_CHAMPLAIN</Type> 
+			<Description>TXT_KEY_PROMOTION_CHAMPLAIN</Description> 
+			<Help>TXT_KEY_PROMOTION_CHAMPLAIN_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<StandingPlotBuyCostDiscount>50</StandingPlotBuyCostDiscount>
+		</Row>
+		<Row> 
+			<Type>PROMOTION_BEARSLAYER</Type> 
+			<Description>TXT_KEY_PROMOTION_BEARSLAYER</Description> 
+			<Help>TXT_KEY_PROMOTION_BEARSLAYER_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod> 
+			<NearbyEnemyCombatRange>1</NearbyEnemyCombatRange> 
+			<GiveDomain>DOMAIN_LAND</GiveDomain>
+			<CombatPercent>10</CombatPercent> 
+		</Row>
+		<Row> 
+			<Type>PROMOTION_JASHU</Type> 
+			<Description>TXT_KEY_PROMOTION_JASHU</Description> 
+			<Help>TXT_KEY_PROMOTION_JASHU_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<DropRange>5</DropRange> 
+		</Row>
+		<Row> 
+			<Type>PROMOTION_MUBARIZUN</Type> 
+			<Description>TXT_KEY_PROMOTION_MUBARIZUN</Description> 
+			<Help>TXT_KEY_PROMOTION_MUBARIZUN_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<EnemyGreatGeneralAttackModifier>100</EnemyGreatGeneralAttackModifier>
+		</Row>
+		<Row> 
+			<Type>PROMOTION_GERMANY</Type> 
+			<Description>TXT_KEY_PROMOTION_GERMANY</Description> 
+			<Help>TXT_KEY_PROMOTION_GERMANY_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<DefenseMod>20</DefenseMod>
+		</Row>
+		<Row> 
+			<Type>PROMOTION_KONNITSA</Type> 
+			<Description>TXT_KEY_PROMOTION_KONNITSA</Description> 
+			<Help>TXT_KEY_PROMOTION_KONNITSA_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<EnemyHealChange>-5</EnemyHealChange> 
+			<NeutralHealChange>-5</NeutralHealChange> 
+			<FriendlyHealChange>-5</FriendlyHealChange> 
+		</Row>
+		<Row> 
+			<Type>PROMOTION_NIGERIA</Type> 
+			<Description>TXT_KEY_PROMOTION_NIGERIA</Description> 
+			<Help>TXT_KEY_PROMOTION_NIGERIA_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<DoublePillageHeal>true</DoublePillageHeal>
+			<FreePillageMoves>true</FreePillageMoves> 
+			<PillageCulture>true</PillageCulture>
+		</Row>
+		<Row> 
+			<Type>PROMOTION_BERBER</Type> 
+			<Description>TXT_KEY_PROMOTION_BERBER</Description> 
+			<Help>TXT_KEY_PROMOTION_BERBER_HELP</Help> 
+			<PortraitIndex>9</PortraitIndex> 
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
+			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<CityAttack>50</CityAttack> 
+			<CityDefense>50</CityDefense> 
+		</Row>
+		
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -258035,14 +261631,6 @@
 			<TerrainType>TERRAIN_HILL</TerrainType> 
 			<Attack>5</Attack> 
 			<Defense>5</Defense> 
-			<DoubleMove>false</DoubleMove> 
-			<Impassable>false</Impassable> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_PRAIRIE</PromotionType> 
-			<TerrainType>TERRAIN_PLAINS</TerrainType> 
-			<Attack>15</Attack> 
-			<Defense>0</Defense>
 			<DoubleMove>false</DoubleMove> 
 			<Impassable>false</Impassable> 
 		</Row>
@@ -262040,6 +265628,14 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WORKER</UnitType> 
+			<BuildType>BUILD_KIBBUTZ</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_WORKER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_WORKER</UnitType> 
 			<BuildType>BUILD_MINE</BuildType> 
 		</Row>
 		<Row> 
@@ -262112,6 +265708,14 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_FAST_WORKER</UnitType> 
+			<BuildType>BUILD_KIBBUTZ</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_FAST_WORKER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_FAST_WORKER</UnitType> 
 			<BuildType>BUILD_MINE</BuildType> 
 		</Row>
 		<Row> 
@@ -262185,6 +265789,14 @@
 		<Row> 
 			<UnitType>UNIT_CALI_WORKER</UnitType> 
 			<BuildType>BUILD_FARM</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_CALI_WORKER</UnitType> 
+			<BuildType>BUILD_KIBBUTZ</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_CALI_WORKER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CALI_WORKER</UnitType> 
@@ -262315,6 +265927,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_MERCHANT</UnitType> 
+			<BuildType>BUILD_CUSTOMS_HOUSE</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_OLOJA</UnitType> 
 			<BuildType>BUILD_CUSTOMS_HOUSE</BuildType> 
 		</Row>
 		<Row> 
@@ -262542,6 +266158,10 @@
 			<BuildType>BUILD_AYER</BuildType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_NELAYAN</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_NGANGKARI</UnitType> 
 			<BuildType>BUILD_ROAD</BuildType> 
 		</Row>
@@ -262552,6 +266172,14 @@
 		<Row> 
 			<UnitType>UNIT_NGANGKARI</UnitType> 
 			<BuildType>BUILD_FARM</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NGANGKARI</UnitType> 
+			<BuildType>BUILD_KIBBUTZ</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NGANGKARI</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_NGANGKARI</UnitType> 
@@ -262677,7 +266305,10 @@
 			<UnitType>UNIT_NGANGKARI</UnitType> 
 			<BuildType>BUILD_AYER</BuildType> 
 		</Row>
-		
+		<Row> 
+			<UnitType>UNIT_NGANGKARI</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_TREE_HUGGER</UnitType> 
 			<BuildType>BUILD_ROAD</BuildType> 
@@ -262689,6 +266320,14 @@
 		<Row> 
 			<UnitType>UNIT_TREE_HUGGER</UnitType> 
 			<BuildType>BUILD_FARM</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TREE_HUGGER</UnitType> 
+			<BuildType>BUILD_KIBBUTZ</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TREE_HUGGER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_TREE_HUGGER</UnitType> 
@@ -262808,6 +266447,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_TREE_HUGGER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TREE_HUGGER</UnitType> 
 			<BuildType>BUILD_FOREST</BuildType> 
 		</Row>
 		<Row> 
@@ -262823,6 +266466,10 @@
 			<BuildType>BUILD_AYER</BuildType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_WORKER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_FAST_WORKER</UnitType> 
 			<BuildType>BUILD_GOTH</BuildType> 
 		</Row>
@@ -262835,6 +266482,10 @@
 			<BuildType>BUILD_AYER</BuildType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_FAST_WORKER</UnitType> 
+			<BuildType>BUILD_BEACH</BuildType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_CALI_WORKER</UnitType> 
 			<BuildType>BUILD_TIBET</BuildType> 
 		</Row>
@@ -262844,11 +266495,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CALI_WORKER</UnitType> 
-			<BuildType>BUILD_GOTH</BuildType> 
+			<BuildType>BUILD_BEACH</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_CALI_WORKER</UnitType> 
-			<BuildType>BUILD_FOREST</BuildType> 
+			<BuildType>BUILD_GOTH</BuildType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_DALAILAMA</UnitType> 
@@ -263016,6 +266667,14 @@
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_MUBARIZUN</UnitType> 
+			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_LIFEGUARD</UnitType> 
+			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_GEORGIA_KHEVSUR</UnitType> 
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType> 
 		</Row>
@@ -263033,6 +266692,18 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_HORSEMAN</UnitType> 
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BERBER</UnitType> 
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ALANI</UnitType> 
 			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType> 
 		</Row>
 		<Row> 
@@ -263057,6 +266728,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_KNIGHT</UnitType> 
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType> 
 		</Row>
 		<Row> 
@@ -263141,6 +266816,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_GERMAN_LANDSKNECHT</UnitType> 
+			<UnitClassType>UNITCLASS_LANCER</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_JASHU</UnitType> 
 			<UnitClassType>UNITCLASS_LANCER</UnitClassType> 
 		</Row>
 		<Row> 
@@ -263521,6 +267200,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_SCOUT</UnitType> 
+			<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_CHAMPLAIN</UnitType> 
 			<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType> 
 		</Row>
 		<Row> 
@@ -265494,6 +269177,14 @@
 			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_CHAMPLAIN</UnitType> 
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_CHAMPLAIN</UnitType> 
+			<PromotionType>PROMOTION_CHAMPLAIN</PromotionType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_ARCHER</UnitType> 
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
@@ -265600,6 +269291,55 @@
 		<Row> 
 			<UnitType>UNIT_HORSEMAN</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_MUBARIZUN</UnitType> 
+			<PromotionType>PROMOTION_MUBARIZUN</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BERBER</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BERBER</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BERBER</UnitType> 
+			<PromotionType>PROMOTION_BERBER</PromotionType> 
+		</Row>
+
+		<Row> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+			<PromotionType>PROMOTION_CHARGE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ALANI</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ALANI</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ALANI</UnitType> 
+			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_LIFEGUARD</UnitType> 
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WALRUS_RIDER</UnitType> 
@@ -265709,7 +269449,22 @@
 			<UnitType>UNIT_KNIGHT</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
 		</Row>
-
+		<Row> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
+			<PromotionType>PROMOTION_NIGERIA</PromotionType> 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_RITTER</UnitType> 
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType> 
@@ -266034,6 +269789,19 @@
 			<UnitType>UNIT_GERMAN_LANDSKNECHT</UnitType> 
 			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
 		</Row>
+
+		<Row> 
+			<UnitType>UNIT_JASHU</UnitType> 
+			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_JASHU</UnitType> 
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_JASHU</UnitType> 
+			<PromotionType>PROMOTION_DOUBLE_PLUNDER</PromotionType> 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_HARTSCHIER</UnitType> 
 			<PromotionType>PROMOTION_SHOCK_1</PromotionType> 
@@ -266314,6 +270082,10 @@
 		<Row> 
 			<UnitType>UNIT_PARATROOPER</UnitType> 
 			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_JASHU</UnitType> 
+			<PromotionType>PROMOTION_JASHU</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_FIGHTER</UnitType> 
@@ -267659,6 +271431,16 @@
 			<Cost>1</Cost> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_MUBARIZUN</UnitType> 
+			<ResourceType>RESOURCE_IRON</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_LIFEGUARD</UnitType> 
+			<ResourceType>RESOURCE_IRON</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_GADRAUGHT</UnitType> 
 			<ResourceType>RESOURCE_IRON</ResourceType> 
 			<Cost>1</Cost> 
@@ -267679,6 +271461,21 @@
 			<Cost>1</Cost> 
 		</Row>
 		<Row> 
+			<UnitType>UNIT_BERBER</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ZHABAN</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_ALANI</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_PALMYRA_CLIBANARIUS</UnitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<Cost>1</Cost> 
@@ -267695,6 +271492,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_KNIGHT</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_NIGERIA</UnitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<Cost>1</Cost> 
 		</Row>
@@ -270860,9 +274662,8 @@
 		<Column name="PortraitIndex" type="integer"  default="-1"/>
 		<Column name="IconAtlas" type="text"  default="NULL"/>
 		<Column name="UnitFlagAtlas" type="text"  default="UNIT_FLAG_ATLAS"/>
-		<Column name="RuinUpgrade" type="boolean"  default="0"/>
-		<Column name="Capital" type="boolean"  default="0"/>
-		<Column name="NoUpgrade" type="boolean"  default="0"/>
+		<!--<Column name="Capital" type="boolean"  default="0"/>
+		<Column name="NoUpgrade" type="boolean"  default="0"/>-->
 		<!--New v8-->
 		<Column name="CombatMedieval" type="integer"  default="0"/>
 		<Column name="CombatRenaissance" type="integer"  default="0"/>
@@ -270877,6 +274678,10 @@
 		<Column name="WLTKDTrainedPromotion" type="text" default="NULL"/>
 		<Column name="TrainOncePerCivilization" type="boolean"  default="false"/>
 		<Column name="SpreadsFounderReligion" type="boolean" default="false"/>
+		<Column name="FoundStealsAdjacentTiles" type="boolean" default="false"/>
+		<Column name="RuinUpgrade" type="boolean" default="false"/>
+		<Column name="GoldUpgrade" type="boolean" default="false"/>
+		
 	</Table> 
 	<Units>
 		<Delete />
@@ -270977,7 +274782,6 @@
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>5</ID> 
 			<Type>UNIT_MERCHANT</Type> 
 			<Description>TXT_KEY_UNIT_GREAT_MERCHANT</Description> 
 			<Civilopedia>TXT_KEY_CIV5_GREATMERCHANTS_TEXT</Civilopedia> 
@@ -271000,7 +274804,7 @@
 			<UnitFlagIconOffset>92</UnitFlagIconOffset> 
 			<PortraitIndex>46</PortraitIndex> 
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas> 
-			<RuinUpgrade>true</RuinUpgrade> 
+			<RuinUpgrade>true</RuinUpgrade>
 		</Row>
 		<Row> 
 			<ID>6</ID> 
@@ -272480,7 +276284,6 @@
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>59</ID> 
 			<Type>UNIT_KNIGHT</Type> 
 			<Description>TXT_KEY_UNIT_KNIGHT</Description> 
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_KNIGHT_TEXT</Civilopedia> 
@@ -272803,7 +276606,6 @@
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>70</ID> 
 			<Type>UNIT_HORSEMAN</Type> 
 			<Description>TXT_KEY_UNIT_HORSEMAN</Description> 
 			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_HORSEMAN_TEXT</Civilopedia> 
@@ -272867,7 +276669,6 @@
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>72</ID> 
 			<Type>UNIT_SWORDSMAN</Type> 
 			<Description>TXT_KEY_UNIT_SWORDSMAN</Description> 
 			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SWORDSMAN_TEXT</Civilopedia> 
@@ -273190,14 +276991,13 @@
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas> 
 		</Row>
 		<Row> 
-			<ID>82</ID> 
 			<Type>UNIT_SCOUT</Type> 
 			<Description>TXT_KEY_UNIT_SCOUT</Description> 
 			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SCOUT_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_SCOUT_STRATEGY</Strategy> 
 			<Help>TXT_KEY_UNIT_HELP_SCOUT</Help> 
 			<Combat>5</Combat> 
-			<Cost>25</Cost> 
+			<Cost>26</Cost> 
 			<FaithCost>80</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<Moves>2</Moves> 
@@ -276453,7 +280253,7 @@
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<Moves>2</Moves> 
 			<Class>UNITCLASS_MUSKETMAN</Class> 
-			<CombatClass>UNITCOMBAT_RECON</CombatClass> 
+			<CombatClass>UNITCOMBAT_GUN</CombatClass> 
 			<Domain>DOMAIN_LAND</Domain> 
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI> 
 			<MilitarySupport>true</MilitarySupport> 
@@ -277374,7 +281174,6 @@
 			<UnitFlagAtlas>SLINGER_UNIT_FLAG</UnitFlagAtlas> 
 		</Row>
 		<Row> 
-			<ID>268</ID> 
 			<Type>UNIT_GERMAN_LANDSKNECHT</Type> 
 			<Description>TXT_KEY_UNIT_GERMAN_LANDSKNECHT</Description> 
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_LANDSKNECHT_TEXT</Civilopedia> 
@@ -277657,8 +281456,8 @@
 			<PortraitIndex>9</PortraitIndex> 
 			<IconAtlas>CAT_ATLAS</IconAtlas> 
 			<UnitFlagAtlas>CAT_FLAG</UnitFlagAtlas> 
-			<Capital>true</Capital>
-			<NoUpgrade>true</NoUpgrade>
+			<!--<Capital>true</Capital>
+			<NoUpgrade>true</NoUpgrade>-->
 		</Row>
 		<Row> 
 			<Type>UNIT_ARTHUR</Type> 
@@ -277924,7 +281723,7 @@
 			<Help>TXT_KEY_UNIT_HELP_BIG_ELEPHANT_XBOW</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>18</RangedCombat> 
-			<Cost>240</Cost> 
+			<Cost>220</Cost> 
 			<FaithCost>550</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<Moves>2</Moves> 
@@ -278101,6 +281900,311 @@
 			<UnitFlagAtlas>LIVONIAN_UNIT_ATLAS</UnitFlagAtlas>
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>LIVONIAN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_ALANI</Type> 
+			<Description>TXT_KEY_UNIT_ALANI</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_HORSEMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_HORSEMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_ALANI</Help> 
+			<Combat>12</Combat> 
+			<Cost>85</Cost> 
+			<FaithCost>225</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_HORSEMAN</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech> 
+			<ObsoleteTech>TECH_CHIVALRY</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_KNIGHT</GoodyHutUpgradeUnitClass> 
+			<HurryCostModifier>20</HurryCostModifier> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_HORSEMAN</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>VANDALS_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>VANDALS_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_CHAMPLAIN</Type> 
+			<Description>TXT_KEY_UNIT_CHAMPLAIN</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SCOUT_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_SCOUT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_CHAMPLAIN</Help> 
+			<Combat>5</Combat> 
+			<Cost>26</Cost> 
+			<FaithCost>80</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>2</Moves> 
+			<Class>UNITCLASS_SCOUT</Class> 
+			<CombatClass>UNITCOMBAT_RECON</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI> 
+			<NoBadGoodies>true</NoBadGoodies> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<ObsoleteTech>TECH_SCIENTIFIC_THEORY</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_ARCHER</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>10</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_SCOUT</UnitArtInfo> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>QUEBEC_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>CIV_COLOR_ATLAS_ROC_QUEBEC</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_CHALUTZ</Type> 
+			<Description>TXT_KEY_UNIT_CHALUTZ</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SETTLER_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_SETTLER_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_CHALUTZ</Help> 
+			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements> 
+			<Cost>119</Cost> 
+			<Moves>2</Moves> 
+			<Class>UNITCLASS_SETTLER</Class> 
+			<Capture>UNITCLASS_WORKER</Capture> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH_EARLY_GAME_ONLY</CivilianAttackPriority> 
+			<DefaultUnitAI>UNITAI_SETTLE</DefaultUnitAI> 
+			<Food>true</Food> 
+			<Found>true</Found> 
+			<HurryCostModifier>20</HurryCostModifier> 
+			<CombatLimit>0</CombatLimit> 
+			<UnitArtInfo>ART_DEF_UNIT__SETTLER</UnitArtInfo> 
+			<UnitArtInfoCulturalVariation>true</UnitArtInfoCulturalVariation> 
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>STATEISRAEL_ATLAS</IconAtlas> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>STATEISRAEL_UNIT_ATLAS</UnitFlagAtlas>
+			<FoundStealsAdjacentTiles>true</FoundStealsAdjacentTiles>
+		</Row>
+		<Row> 
+			<Type>UNIT_LIFEGUARD</Type> 
+			<Description>TXT_KEY_UNIT_LIFEGUARD</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SWORDSMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_SWORDSMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_LIFEGUARD</Help> 
+			<Combat>14</Combat> 
+			<Cost>80</Cost> 
+			<FaithCost>213</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>3</Moves> 
+			<Class>UNITCLASS_SWORDSMAN</Class> 
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_IRON_WORKING</PrereqTech> 
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass> 
+			<HurryCostModifier>20</HurryCostModifier> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<Conscription>1</Conscription> 
+			<UnitArtInfo>ART_DEF_UNIT_SWORDSMAN</UnitArtInfo> 
+			<MoveRate>HEAVY_BIPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>LOSANGELES_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>LOSANGELES_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_JASHU</Type> 
+			<Description>TXT_KEY_UNIT_JASHU</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_LANDSKNECHT_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_GERMAN_LANDSKNECHT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_JASHU</Help> 
+			<Combat>16</Combat> 
+			<Cost>84</Cost> 
+			<PurchaseOnly>true</PurchaseOnly> 
+			<Moves>2</Moves> 
+			<Class>UNITCLASS_LANDSKNECHT</Class> 
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<Conscription>3</Conscription> 
+			<UnitArtInfo>ART_DEF_UNIT_U_GERMAN_LANDSKNECHT</UnitArtInfo> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>HORMUZ_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>HORMUZ_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_ZHABAN</Type> 
+			<Description>TXT_KEY_UNIT_ZHABAN</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_HORSEMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_HORSEMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_ZHABAN</Help> 
+			<Combat>11</Combat> 
+			<Cost>85</Cost> 
+			<FaithCost>225</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>5</Moves> 
+			<Class>UNITCLASS_HORSEMAN</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech> 
+			<ObsoleteTech>TECH_CHIVALRY</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_KNIGHT</GoodyHutUpgradeUnitClass> 
+			<HurryCostModifier>20</HurryCostModifier> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_HORSEMAN</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
+			<UnitFlagAtlas>RASHIDUN_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>RASHIDUN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_BERBER</Type> 
+			<Description>TXT_KEY_UNIT_BERBER</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_HORSEMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_HORSEMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_BERBER</Help> 
+			<Combat>12</Combat> 
+			<Cost>85</Cost> 
+			<FaithCost>225</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_HORSEMAN</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech> 
+			<ObsoleteTech>TECH_CHIVALRY</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_KNIGHT</GoodyHutUpgradeUnitClass> 
+			<HurryCostModifier>20</HurryCostModifier> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_HORSEMAN</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>UMAYYADS_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_MUBARIZUN</Type> 
+			<Description>TXT_KEY_UNIT_MUBARIZUN</Description> 
+			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SWORDSMAN_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_SWORDSMAN_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_MUBARIZUN</Help> 
+			<Combat>14</Combat> 
+			<Cost>80</Cost> 
+			<FaithCost>213</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>3</Moves> 
+			<Class>UNITCLASS_SWORDSMAN</Class> 
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_IRON_WORKING</PrereqTech> 
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass> 
+			<HurryCostModifier>20</HurryCostModifier> 
+			<AdvancedStartCost>20</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<Conscription>1</Conscription> 
+			<UnitArtInfo>ART_DEF_UNIT_SWORDSMAN</UnitArtInfo> 
+			<MoveRate>HEAVY_BIPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>RASHIDUN_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>RASHIDUN_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_NIGERIA</Type> 
+			<Description>TXT_KEY_UNIT_NIGERIA</Description> 
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_KNIGHT_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_KNIGHT_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_NIGERIA</Help> 
+			<Combat>20</Combat> 
+			<Cost>150</Cost> 
+			<FaithCost>363</FaithCost> 
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_KNIGHT</Class> 
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI> 
+			<MilitarySupport>true</MilitarySupport> 
+			<MilitaryProduction>true</MilitaryProduction> 
+			<Pillage>true</Pillage> 
+			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
+			<ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech> 
+			<GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass> 
+			<AdvancedStartCost>25</AdvancedStartCost> 
+			<XPValueAttack>3</XPValueAttack> 
+			<XPValueDefense>3</XPValueDefense> 
+			<UnitArtInfo>ART_DEF_UNIT_KNIGHT</UnitArtInfo> 
+			<MoveRate>QUADRUPED</MoveRate> 
+			<UnitFlagIconOffset>0</UnitFlagIconOffset> 
+			<UnitFlagAtlas>NIGERIA_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>NIGERIA_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>UNIT_OLOJA</Type> 
+			<Description>TXT_KEY_UNIT_OLOJA</Description> 
+			<Civilopedia>TXT_KEY_CIV5_GREATMERCHANTS_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_UNIT_OLOJA_STRATEGY</Strategy> 
+			<Cost>-1</Cost> 
+			<Moves>4</Moves> 
+			<Class>UNITCLASS_MERCHANT</Class> 
+			<Special>SPECIALUNIT_PEOPLE</Special> 
+			<Domain>DOMAIN_LAND</Domain> 
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority> 
+			<DefaultUnitAI>UNITAI_MERCHANT</DefaultUnitAI> 
+			<AdvancedStartCost>-1</AdvancedStartCost> 
+			<WorkRate>1</WorkRate> 
+			<BaseGold>300</BaseGold> 
+			<NumGoldPerEra>100</NumGoldPerEra> 
+			<CombatLimit>0</CombatLimit> 
+			<UnitArtInfo>ART_DEF_UNIT_MERCHANT</UnitArtInfo> 
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation> 
+			<MoveRate>GREAT_PERSON</MoveRate> 
+			<UnitFlagIconOffset>1</UnitFlagIconOffset> 
+			<UnitFlagAtlas>NIGERIA_UNIT_ATLAS</UnitFlagAtlas>
+			<PortraitIndex>2</PortraitIndex> 
+			<IconAtlas>NIGERIA_ATLAS</IconAtlas> 
+			<GoldUpgrade>true</GoldUpgrade>
+			<RuinUpgrade>true</RuinUpgrade>
 		</Row>
 	</Units> 
 
@@ -278404,7 +282508,7 @@
 			<ResearchPercent>110</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
-			<NumCitiesTechCostMod>2</NumCitiesTechCostMod> 
+			<NumCitiesTechCostMod>3</NumCitiesTechCostMod> 
 			<AdvancedStartPointsMod>80</AdvancedStartPointsMod> 
 			<EstimatedNumCities>13</EstimatedNumCities> 
 			<PortraitIndex>0</PortraitIndex> 
@@ -278432,7 +282536,7 @@
 			<ResearchPercent>110</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
-			<NumCitiesTechCostMod>2</NumCitiesTechCostMod> 
+			<NumCitiesTechCostMod>3</NumCitiesTechCostMod> 
 			<AdvancedStartPointsMod>85</AdvancedStartPointsMod> 
 			<EstimatedNumCities>26</EstimatedNumCities> 
 			<PortraitIndex>1</PortraitIndex> 
@@ -278460,7 +282564,7 @@
 			<ResearchPercent>110</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
-			<NumCitiesTechCostMod>2</NumCitiesTechCostMod> 
+			<NumCitiesTechCostMod>3</NumCitiesTechCostMod> 
 			<AdvancedStartPointsMod>90</AdvancedStartPointsMod> 
 			<EstimatedNumCities>39</EstimatedNumCities> 
 			<PortraitIndex>2</PortraitIndex> 
@@ -278488,7 +282592,7 @@
 			<ResearchPercent>110</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>100</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>10</NumCitiesPolicyCostMod> 
-			<NumCitiesTechCostMod>2</NumCitiesTechCostMod> 
+			<NumCitiesTechCostMod>3</NumCitiesTechCostMod> 
 			<AdvancedStartPointsMod>100</AdvancedStartPointsMod> 
 			<EstimatedNumCities>52</EstimatedNumCities> 
 			<PortraitIndex>3</PortraitIndex> 
@@ -278516,7 +282620,7 @@
 			<ResearchPercent>110</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>80</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>7.5</NumCitiesPolicyCostMod> 
-			<NumCitiesTechCostMod>2</NumCitiesTechCostMod> 
+			<NumCitiesTechCostMod>3</NumCitiesTechCostMod> 
 			<AdvancedStartPointsMod>110</AdvancedStartPointsMod> 
 			<EstimatedNumCities>80</EstimatedNumCities> 
 			<PortraitIndex>4</PortraitIndex> 
@@ -278544,7 +282648,7 @@
 			<ResearchPercent>110</ResearchPercent> 
 			<NumCitiesUnhappinessPercent>60</NumCitiesUnhappinessPercent> 
 			<NumCitiesPolicyCostMod>5</NumCitiesPolicyCostMod> 
-			<NumCitiesTechCostMod>2</NumCitiesTechCostMod> 
+			<NumCitiesTechCostMod>3</NumCitiesTechCostMod> 
 			<AdvancedStartPointsMod>120</AdvancedStartPointsMod> 
 			<EstimatedNumCities>132</EstimatedNumCities> 
 			<PortraitIndex>5</PortraitIndex> 

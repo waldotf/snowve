@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.4.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.5.1[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -8216,7 +8216,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_HELP"> 
 			<Text>
-				Adds a Moai (+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]) to the tile. May only be built along rivers. May be built on all resources but does NOT connect them. +1 [ICON_CULTURE] Culture per adjacent Moai. +1 [ICON_FOOD] Food at Engineering and +1 [ICON_GOLD] Gold at Guilds.
+				Adds a Moai (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]) to the tile. May only be built along rivers. May be built on all resources but does NOT connect them. +1 [ICON_CULTURE] Culture per adjacent Moai. +1 [ICON_FOOD] Food at Civil Service.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_REC"> 
@@ -30702,12 +30702,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP"> 
 			<Text>
-				Adds a Moai (+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]) to the tile. May only be built along rivers. May be built on all resources but does NOT connect them. +1 [ICON_CULTURE] Culture per adjacent Moai. +1 [ICON_FOOD] Food at Engineering and +1 [ICON_GOLD] Gold at Guilds.
+				Adds a Moai (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]) to the tile. May only be built along rivers. May be built on all resources but does NOT connect them. +1 [ICON_CULTURE] Culture per adjacent Moai. +1 [ICON_FOOD] Food at Civil Service.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT"> 
 			<Text>
-			    May only be built along rivers. May be built on all resources but does NOT connect them. +1 [ICON_CULTURE] Culture per adjacent Moai. +1 [ICON_FOOD] Food at Engineering and +1 [ICON_GOLD] Gold at Guilds.
+			    May only be built along rivers. May be built on all resources but does NOT connect them. +1 [ICON_CULTURE] Culture per adjacent Moai. +1 [ICON_FOOD] Food at Civil Service.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP"> 
@@ -101214,7 +101214,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Barracks and they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Gain [ICON_RESEARCH] Science from kills.[NEWLINE][ICON_MINUS] Great Generals can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
@@ -101474,7 +101474,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.[NEWLINE][ICON_MINUS] May send out [ICON_CULTURE] Culture Caravans from all cities and [ICON_PRODUCTION] Production Caravans from the [ICON_CAPITAL] Capital.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -106452,7 +106452,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_DOUBLE_PLUNDER_HELP"> 
 			<Text>
-				Steals [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] equal to 100% of the damage inflicted on a city.
+				Steals [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] equal to 100% of the damage inflicted on a city and gain +25% [ICON_STRENGTH] Combat Strength when attacking a city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_DRILL_1"> 
@@ -107797,7 +107797,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SURVIVALISM_1_HELP"> 
 			<Text>
-				+5 HP healed per turn outside of friendly territory and +25% Defense.
+				+15 HP healed per turn outside of friendly territory
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SURVIVALISM_2"> 
@@ -107807,7 +107807,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SURVIVALISM_2_HELP"> 
 			<Text>
-				+5 HP healed per turn outside of friendly territory and +25% Defense.
+				+15 HP healed per turn outside of friendly territory
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_SURVIVALISM_3"> 
@@ -123316,7 +123316,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PRAIRIE"> 
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Wheat. +15% [ICON_STRENGTH] Combat Strength when attacking in plains.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Wheat. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PRAIRIE_SHORT"> 
@@ -130577,7 +130577,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED">
 			<Text>
-				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 7 [ICON_CITIZEN] Population.
+				+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_CULTURE] Culture, and +1 [ICON_HAPPINESS_3] Unhappiness in cities following this religion with at least 8 [ICON_CITIZEN] Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DEVOTED_SHORT">
@@ -130644,7 +130644,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER">
 			<Text>
-				+3 [ICON_PEACE] Faith from [ICON_CONNECTED] City Connections
+				+3 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER_SHORT">
@@ -130744,7 +130744,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA">
 			<Text>
-				Starts a 9 turn [ICON_GOLDEN_AGE] Golden Age
+				Starts a 6 turn [ICON_GOLDEN_AGE] Golden Age
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DALAI_LAMA_SHORT">
@@ -133042,11 +133042,30 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_HOMESTEAD_TEXT">
 			<Text>The Homstead may only be built on flatland. In addition to its base [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], freshwater Homesteads gain +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] at Civil Service. All Homesteads gain +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] at Chivalry. Non-freshwater Homesteads gain +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] at Chemistry. Homesteads do NOT receive yields from the policies Free Thought and Cultural Exchange.</Text>
 		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_KIBBUTZ">
+			<Text>Kibbutz</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_KIBBUTZ_TEXT">
+			<Text>The Kibbutz may only be built on flatland and may not be built adjacent to another Kibbutz. </Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_BUILD_HOMESTEAD">
 			<Text>Construct a [LINK=IMPROVEMENT_HOMESTEAD]Homestead[\LINK]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_HOMESTEAD_HELP">
 			<Text>The Homstead may only be built on flatland. In addition to its base [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], freshwater Homesteads gain +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] at Civil Service. All Homesteads gain +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] at Chivalry. Non-freshwater Homesteads gain +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] at Chemistry.</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_KIBBUTZ">
+			<Text>Construct a [LINK=IMPROVEMENT_HOMESTEAD]Kibbutz[\LINK]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_KIBBUTZ_HELP">
+			<Text>The Homstead may only be built on flatland. May not be constructed adjacent to another Kibbutz</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_BEACH">
+			<Text>Construct a [LINK=IMPROVEMENT_HOMESTEAD]Beach[\LINK]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_NEB_FIRSTGREETING_1">
@@ -134962,13 +134981,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Jaeger</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_JAEGER">
-			<Text>Begins with Scouting 1 and Survivalism 1. Is counted as a Recon unit and may only take Recon upgrades.</Text>
+			<Text>Begins with Scouting 1, Survivalism 1, and +20% [ICON_STRENGTH] Combat Strength when defending</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_GERMANY">
+			<Text>Ambush!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_GERMANY_HELP">
+			<Text>++20% [ICON_STRENGTH] Combat Strength when defending</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS">
 			<Text>+7 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food from Aqueducts</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SHORT">
 			<Text>Hawk's Spirit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_KONNITSA">
+			<Text>Logisitical Constraints</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_KONNITSA_HELP">
+			<Text>-5hp when healing</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_AURORA">
 			<Text>+1 [ICON_PEACE] Faith from Tundra tiles.</Text>
@@ -140709,7 +140740,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 
 
 <Row Tag="TXT_KEY_CIV_FELINE_SHORT_DESC">
-	<Text>Feline Empire</Text>
+	<Text>zzFeline Empire</Text>
 </Row>
 <Row Tag="TXT_KEY_CIV_FELINE_DESC">
 	<Text>Feline</Text>
@@ -141010,7 +141041,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>Quebec</Text>
     </Row>
     <Row Tag="TXT_KEY_CIV_ROC_QUEBEC_SHORT_DESC">
-      <Text>zzQuebec</Text>
+      <Text>Quebec</Text>
     </Row>
     <Row Tag="TXT_KEY_CIV_ROC_QUEBEC_ADJECTIVE">
       <Text>Québécois</Text>
@@ -141136,7 +141167,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>Armamd</Text>
     </Row>
 	 <Row Tag="TXT_KEY_LEADER_CHAMPLAIN">
-      <Text>Samuel de Champlain</Text>
+      <Text>Rene Levesque</Text>
     </Row>
     <Row Tag="TXT_KEY_LEADER_CHAMPLAIN_PEDIA">
       <Text><!-- Add Civilopedia text here --></Text>
@@ -141163,12 +141194,34 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>Father of New France</Text>
     </Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
-      <Text>Luxury resources provide +1 [ICON_FOOD] Food. [ICON_CULTURE] Culture cost for claiming new tiles decreased by 25%.</Text>
+      <Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture in all cities whenever you spend 100 [ICON_GOLD] Gold. -1 [ICON_PRODUCTION] Production and -1 [ICON_CULTURE] Culture in cities touching borders with another player.</Text>
     </Row>
     <Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
       <Text>Company of One Hundred Associates</Text>
     </Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE">
+      <Text>Cabane a Sucre</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
+      <Text>Unique Brewery available to Quebec. Available at Engineering. +1 [ICON_HAPPINESS_1]. +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture from Lumbermills.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
+      <Text>Champlain</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_CHAMPLAIN">
+      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN">
+      <Text>Champlain</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN_HELP">
+      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+    </Row>
 		
+
+
+
+
 	<Row Tag="TXT_KEY_PROMOTION_GEORGIA_GOLDEN_HELP"> 
 			<Text>
 				When killing [COLOR_CYAN]Pre-Industrial[ENDCOLOR] units, earn 100% of their Strength as [ICON_GOLDEN_AGE] Golden Age Points.
@@ -142604,7 +142657,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +1 [ICON_CULTURE] Culture from [ICON_RES_WINE] Luxuries when a city is producing a Mounted unit.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +10 [ICON_CULTURE] Culture whenever a city gains a [ICON_CITIZEN] Population.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD">
 			<Text>Three-Field System</Text>
@@ -143909,7 +143962,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Divided Administration</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_LIVONIAN">
-			<Text>Whenever a city grows, gain +8 [ICON_PRODUCTION] Production towards a random available building.</Text>
+			<Text>Whenever a city grows, gain +10 [ICON_PRODUCTION] Production towards a random available building.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEADER_LIVONIAN">
 			<Text>Wolter von Plettenberg</Text>
@@ -143953,6 +144006,30 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		<Row Tag="TXT_KEY_PROMOTION_FAST_WORKER_HELP">
 			<Text>+25% Tile Improvement Speed</Text>
 		</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_FORCE_WIN">
+  <Text>Choose Game Result</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_FORCE_WIN_TT">
+  <Text>Manually choose the game result when the other team didn't for some reason</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_FORCE_SCRAP">
+  <Text>Scrapped</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_FORCE_SCRAP_TT">
+  <Text>Record the match on the website with no winner.</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_CHOOSE_WINNER_BODY">
+  <Text>Select the winning team. A snapshot will be uploaded.</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_TEAM_WINS">
+  <Text>{1_TeamName} Wins</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_CHOOSE_WINNER_TITLE">
+  <Text>Choose Game Result</Text>
+</Row>
+<Row Tag="TXT_KEY_SKIRM_CONCEDE_CHOOSE_WINNER_TITLE_TT">
+  <Text>Manually choose the game result when the other team didn't for some reason</Text>
+</Row>
 
 
 
@@ -143962,33 +144039,902 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 
 
 
+	 <Row Tag="TXT_KEY_CIV_STATEISRAEL_DESC">
+      <Text>State Of Israel</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_STATEISRAEL_TITLE">
+      <Text>State Of Israel</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_STATEISRAEL_SHORT_DESC">
+      <Text>State Of Israel</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_STATEISRAEL_ADJECTIVE">
+      <Text>Israeli</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_0">
+      <Text>Jerusalem</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_1">
+      <Text>Tel Aviv</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_2">
+      <Text>Haifa</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_3">
+      <Text>Rishon Lezion</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_4">
+      <Text>Ashdod</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_5">
+      <Text>Petah Tikva</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_6">
+      <Text>Beersheba</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_7">
+      <Text>Holon</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_8">
+      <Text>Netanya</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_9">
+      <Text>Bnei Brak</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_10">
+      <Text>Eilat</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_11">
+      <Text>Beit Shemesh</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_12">
+      <Text>Sderot</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_13">
+      <Text>Ramat Gan</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_14">
+      <Text>Beersheba</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_15">
+      <Text>Ashkelon</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_16">
+      <Text>Rehevot</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_17">
+      <Text>Bat Yam</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_18">
+      <Text>Herzliya</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_19">
+      <Text>Hadera</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_20">
+      <Text>Lod</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_21">
+      <Text>Ramla</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_22">
+      <Text>Rahat</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_STATEISRAEL_23">
+      <Text>Nazareth</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_STATEISRAEL">
+      <Text>David Ben-Gurion</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_STATEISRAEL">
+      <Text>Gain one [ICON_CITIZEN] Population in the Holy City when a foreign city converts to your religion for the first time.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_STATEISRAEL_SHORT">
+      <Text>Aliyah</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_CHALUTZ">
+      <Text>Chalutz</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_CHALUTZ">
+      <Text>Unique Settler available to the State of Israel. When the Chalutz founds a city, it will claim all first ring territory, even if another civilization owns it.</Text>
+    </Row>
+
+
+
+
+	<Row Tag="TXT_KEY_CIV_LATVIA_DESC">
+      <Text>Latvia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_LATVIA_TITLE">
+      <Text>Latvia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_LATVIA_SHORT_DESC">
+      <Text>Latvia</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_LATVIA_ADJECTIVE">
+      <Text>Latvian</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_LATVIA_0">
+      <Text>Riga</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_1">
+      <Text>Liepaja</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_2">
+      <Text>Daugavpils</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_3">
+      <Text>Jelgava</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_4">
+      <Text>Rezekne</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_5">
+      <Text>Valmiera</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_6">
+      <Text>Jurmala</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_7">
+      <Text>Jekabpils</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_8">
+      <Text>Ventspils</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_9">
+      <Text>Tukums</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_10">
+      <Text>Krustpils</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_11">
+      <Text>Salaspils</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_12">
+      <Text>Ogre</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_13">
+      <Text>Kuldiga</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_14">
+      <Text>Cesis</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_15">
+      <Text>Talsi</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_16">
+      <Text>Bauska</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_17">
+      <Text>Saldus</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_18">
+      <Text>Dobele</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_19">
+      <Text>Kraslava</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_20">
+      <Text>Sigulda</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_21">
+      <Text>Aluksne</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_22">
+      <Text>Ludza</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LATVIA_23">
+      <Text>Limbazi</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_LATVIA">
+      <Text>Karlis Ulmanis</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_LATVIA">
+      <Text>Units receive double movement when starting their turn on a forest. Enemy units standing on a Forest tile within Latvian territory take 15 attrition damage.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_LATVIA_SHORT">
+      <Text>The Forest Brothers</Text>
+    </Row>
+
+	<Row Tag="TXT_KEY_BUILDING_BEARSLAYER">
+      <Text>The Epic of Bearslayer</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_BEARSLAYER_HELP">
+      <Text>Unique Heroic Epic available to Latvia. Provides extra [ICON_CULTURE] Culture. Also, in addition to the Morale promotion, units trained within this city receive the [COLOR_POSITIVE_TEXT]The Spirit of Bearslayer[ENDCOLOR] Promotion, which provides a (non stacking) -10% [ICON_STRENGTH] Combat Strength to adjacent enemy units.</Text>
+    </Row>
+
+	<Row Tag="TXT_KEY_BUILDING_BUTTER">
+      <Text>Butter Plant</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_BUTTER_HELP">
+      <Text>Unique Stable available to Latvia. In addition to the normal effects of a Stable, spawns a [ICON_RES_COW] Cattle on a random tile near the city, increased to two Cattle tiles if the city has at least 5 [ICON_CITIZEN] Population, maxxing out at 3 if the city has at least 10 [ICON_CITIZEN] Population.[NEWLINE][NEWLINE][ICON_RES_CATTLE] Cattle provide an additional +2 [ICON_GOLD] Gold and [ICON_CULTURE] Culture.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_BEARSLAYER">
+      <Text>The Epic of Bearslayer</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_BEARSLAYER_HELP">
+      <Text>+10% [ICON_STRENGTH] Combat Strength and Nearby enemy unit suffer a (nonstacking) -10% [ICON_STRENGTH] Combat Strength penalty</Text>
+    </Row>
+
+
+
+	<Row Tag="TXT_KEY_CIV_LOSANGELES_DESC">
+      <Text>Los Angeles</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_LOSANGELES_TITLE">
+      <Text>Los Angeles</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_LOSANGELES_SHORT_DESC">
+      <Text>Los Angeles</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_LOSANGELES_ADJECTIVE">
+      <Text>Angelo... Angelesian? Ango... eh fuck it MEXICAN</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_0">
+      <Text>East Los Angeles</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_1">
+      <Text>Hollywood</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_2">
+      <Text>Koreatown</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_3">
+      <Text>Westlake</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_4">
+      <Text>Van Nuys</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_5">
+      <Text>Boyle Heights</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_6">
+      <Text>Sun Valley</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_7">
+      <Text>Sylmar</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_8">
+      <Text>Woodland Hills</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_9">
+      <Text>Reseda</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_10">
+      <Text>Northridge</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_11">
+      <Text>North Hollywood</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_12">
+      <Text>Canoga Park</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_13">
+      <Text>Sunland-Tujunga</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_14">
+      <Text>North Hills</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_15">
+      <Text>Highland Park</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_16">
+      <Text>Granada Hills</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_17">
+      <Text>Tehrangeles</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_18">
+      <Text>Encino</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_19">
+      <Text>El Sereno</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_20">
+      <Text>West Hills</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_21">
+      <Text>Sawtelle</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_22">
+      <Text>Watts</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_LOSANGELES_23">
+      <Text>Eagle Rock</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_LOSANGELES">
+      <Text>Tom Bradley</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_LOSANGELES">
+      <Text>Units that start the turn touching 3 or more other friendly units gain 2 [ICON_MOVES] Movement and 1 [ICON_STRENGTH] Combat Strength that turn.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_LOSANGELES_SHORT">
+      <Text>Traffic</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_LIFEGUARD">
+      <Text>Lifeguard</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_LIFEGUARD">
+      <Text>Unique Swordsman available to Los Angeles. Receives the [COLOR_POSITIVE_TEXT]Amphibious[ENDCOLOR] promotion and +1 [ICON_MOVES] Movement.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_BEACH">
+      <Text>Beach</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_BEACH_HELP">
+      <Text>The Beach is a unique Improvement for the Los Angelo Civilization. It may be constructed on any tile touching a River, Lake, or Coast. Receives +3 [ICON_TOURISM] Tourism after researching Flight. Also receives +1 [ICON_FOOD] Food from the Stock Speculation policy.</Text>
+    </Row>
 
 
 
 
 
+	<Row Tag="TXT_KEY_CIV_HORMUZ_DESC">
+      <Text>Hormuz</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_HORMUZ_TITLE">
+      <Text>Hormuz</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_HORMUZ_SHORT_DESC">
+      <Text>Hormuz</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_HORMUZ_ADJECTIVE">
+      <Text>Hormuzian</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_HORMUZ_0">
+      <Text>Hormuz</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_1">
+      <Text>Qalhat</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_2">
+      <Text>Naband</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_3">
+      <Text>Qeshm</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_4">
+      <Text>Bandar Lengeh</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_5">
+      <Text>Kish</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_6">
+      <Text>Larak</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_7">
+      <Text>Tarout</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_8">
+      <Text>Henjam</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_9">
+      <Text>Minab</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_10">
+      <Text>Bahrain</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_11">
+      <Text>Manujan</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_12">
+      <Text>Jask</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_13">
+      <Text>Tis</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_14">
+      <Text>Gamru</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_15">
+      <Text>Kong</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_16">
+      <Text>Qalhat</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_17">
+      <Text>Masqat</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_18">
+      <Text>Julfar</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_19">
+      <Text>Sohar</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_20">
+      <Text>Quriyat</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_21">
+      <Text>Diba</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_22">
+      <Text>Tiwi</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HORMUZ_23">
+      <Text>Khor Fakkan</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_HORMUZ">
+      <Text>Turan Shah V</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_HORMUZ">
+      <Text>+3 [ICON_GOLD] Gold in the Capital and +1 [ICON_GOLD] Gold in other cities for each trade route passing through them.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_HORMUZ_SHORT">
+      <Text>Strait Toll</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BAGDIRS">
+      <Text>Bagdirs</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_BAGDIRS_HELP">
+      <Text>Unique Market available to Hormuz. Units purchased with [ICON_GOLD] Gold in a city with a Bagdirs receive +15XP.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_JASHU">
+      <Text>Jashu</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_JASHU">
+      <Text>Unique Landsknecht available to Hormuz. This unit does not require the Mercenary army policy and may paradrop up to 5 tiles when in friendly territory.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_JASHU">
+      <Text>Jashu</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_JASHU_HELP">
+      <Text>May paradrop up to 5 tiles.</Text>
+    </Row>
+
+	<Row Tag="TXT_KEY_PROMOTION_BERBER">
+      <Text>The Promise of Plunder</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_BERBER_HELP">
+      <Text>+50% [ICON_STRENGTH] Combat Bonus vs. Cities</Text>
+    </Row>
 
 
 
+	<Row Tag="TXT_KEY_CIV_RASHIDUN_DESC">
+      <Text>Rashidun</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_RASHIDUN_TITLE">
+      <Text>Rashidun</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_RASHIDUN_SHORT_DESC">
+      <Text>Rashidun</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_RASHIDUN_ADJECTIVE">
+      <Text>Rashidunite</Text>
+    </Row>
+   <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_0">
+      <Text>Medina</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_1">
+      <Text>Mecca</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_2">
+      <Text>Ta'if</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_3">
+      <Text>Ha'il</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_4">
+      <Text>Sana'a</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_5">
+      <Text>Muscat</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_6">
+      <Text>Badr</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_7">
+      <Text>Kufa</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_8">
+      <Text>Basra</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_9">
+      <Text>Al-Yamama</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_10">
+      <Text>Hofuf</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_11">
+      <Text>Buraidah</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_12">
+      <Text>Shibam</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_13">
+      <Text>Zabid</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_14">
+      <Text>Suhar</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_15">
+      <Text>Jabiyah</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_16">
+      <Text>Jedda</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_17">
+      <Text>Tabuk</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_18">
+      <Text>Al-Hirah</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_19">
+      <Text>Hajr</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_20">
+      <Text>Sakakah</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_21">
+      <Text>Al-Ula</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_22">
+      <Text>Rabigh</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_RASHIDUN_23">
+      <Text>Jubail</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_RASHIDUN">
+      <Text>Umar</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_RASHIDUN">
+      <Text>May build Mosques with production, without any religious beliefs.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_RASHIDUN_SHORT">
+      <Text>Founders of Islam</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_ZHABAN">
+      <Text>Zhaban</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_ZHABAN">
+      <Text>Unique Horseman available to Rashidun. Gains the [COLOR_POSITIVE_TEXT]Charge[ENDCOLOR] promotion and +1 [ICON_MOVES] Movement.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_MUBARIZUN">
+      <Text>Mubarizun</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_MUBARIZUN">
+      <Text>Unique Swordsman available to Rashidun. +1 [ICON_MOVES] Movement and +100% [ICON_STRENGTH] Combat Strength when attacking into a tile with a [ICON_GREAT_GENERAL] Great General.</Text>
+    </Row>
+
+	<Row Tag="TXT_KEY_PROMOTION_MUBARIZUN">
+      <Text>Beheading the Beast</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_MUBARIZUN_HELP">
+      <Text>+100% [ICON_STRENGTH] Combat Strength when attacking into a tile with a [ICON_GREAT_GENERAL] Great General on it.</Text>
+    </Row>
 
 
 
+	<Row Tag="TXT_KEY_CIV_UMAYYADS_DESC">
+      <Text>Umayyads</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_UMAYYADS_TITLE">
+      <Text>Umayyads</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_UMAYYADS_SHORT_DESC">
+      <Text>Umayyads</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_UMAYYADS_ADJECTIVE">
+      <Text>Umayyad</Text>
+    </Row>
+   <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_0">
+      <Text>Damascus</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_1">
+      <Text>Harran</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_2">
+      <Text>Al-Quds</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_3">
+      <Text>Fustat</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_4">
+      <Text>Kairouan</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_5">
+      <Text>Walili</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_6">
+      <Text>Qurtubah</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_7">
+      <Text>Arbuna</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_8">
+      <Text>Wasit</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_9">
+      <Text>Aleppo</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_10">
+      <Text>Homs</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_11">
+      <Text>Isfahan</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_12">
+      <Text>Resafa</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_13">
+      <Text>Mosul</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_14">
+      <Text>Ghazna</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_15">
+      <Text>Hama</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_16">
+      <Text>Azraq</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_17">
+      <Text>Qasr Al-Hallabat</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_18">
+      <Text>Marw</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_19">
+      <Text>Tunis</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_20">
+      <Text>Al Qastal</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_21">
+      <Text>Ariha</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_22">
+      <Text>Sinnabra</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_UMAYYADS_23">
+      <Text>Balkh</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_UMAYYADS">
+      <Text>Abd al-Malik</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_UMAYYADS">
+      <Text>+4% [ICON_STRENGTH] Combat Strength for each adjacent unit of a different type.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_UMAYYADS_SHORT">
+      <Text>Diversified Armies</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_MAKTABA">
+      <Text>Maktaba</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_MAKTABA_HELP">
+      <Text>Unique Library available to Umayyads. Receives +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_BERBER">
+      <Text>Berber Horseman</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_BERBER">
+      <Text>Unique Horseman available to Umayyads. Receives +50% [ICON_STRENGTH] Combat Strength vs. Cities.</Text>
+    </Row>
 
 
 
+	<Row Tag="TXT_KEY_CIV_VANDALS_DESC">
+      <Text>Vandals</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_VANDALS_TITLE">
+      <Text>Vandals</Text>
+	</Row>
+    <Row Tag="TXT_KEY_CIV_VANDALS_SHORT_DESC">
+      <Text>Vandals</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_VANDALS_ADJECTIVE">
+      <Text>Vandal</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_VANDALS_0">
+      <Text>Hippo Regius</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_1">
+      <Text>Leptus Magna</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_2">
+      <Text>Cartenna</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_3">
+      <Text>Bulla Regia</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_4">
+      <Text>Lilybaeum</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_5">
+      <Text>Catane</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_6">
+      <Text>Cirta</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_7">
+      <Text>Caralis</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_8">
+      <Text>Aleria</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_9">
+      <Text>Nantes</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_10">
+      <Text>Strasbourg</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_11">
+      <Text>Panormus</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_12">
+      <Text>Tacape</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_13">
+      <Text>Salade</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_14">
+      <Text>Caput Vada</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_15">
+      <Text>Tricameron</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_16">
+      <Text>Hadrumetum</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_17">
+      <Text>Tripolis</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_18">
+      <Text>Thagaste</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_19">
+      <Text>Zama Regia</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_20">
+      <Text>Caesarea</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_21">
+      <Text>Thapsus</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_22">
+      <Text>Thenae</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VANDALS_23">
+      <Text>Sieca</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_VANDALS">
+      <Text>Genseric</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_VANDALS">
+      <Text>After capturing a city for the first time, enter a 6 turn [ICON_GOLDEN_AGE] Golden Age. All units receive the [COLOR_POSITIVE_TEXT]Amphibious[ENDCOLOR] promotion.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_VANDALS_SHORT">
+      <Text>North African Riches</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_WARCAMP">
+      <Text>Vandal Warcamp</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_WARCAMP_HELP">
+      <Text>Unique Barracks available to the Vandals. Gains a base +2 [ICON_PEACE] Faith and units trained during a [ICON_GOLDEN_AGE] Golden Age gain an additional +15XP.</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_UNIT_ALANI">
+      <Text>Alani Horseman</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_ALANI">
+      <Text>Unique Horseman available to the Vandals. Receives no combat penalty and steals enemy [ICON_GOLD] Gold when attacking cities.</Text>
+    </Row>
 
 
+	<Row Tag="TXT_KEY_CIV_NIGERIA_DESC">
+      <Text>Nigeria</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV5_NIGERIA_TITLE">
+      <Text>Nigeria</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_NIGERIA_SHORT_DESC">
+      <Text>Nigeria</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CIV_NIGERIA_ADJECTIVE">
+      <Text>Nigerian</Text>
+    </Row>
+    <Row Tag="TXT_KEY_CITY_NAME_NIGERIA_0">
+      <Text>Lagos</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_1">
+      <Text>Ibadan</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_2">
+      <Text>Abuja</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_3">
+      <Text>Kano</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_4">
+      <Text>Kaduna</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_5">
+      <Text>Zaria</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_6">
+      <Text>Aba</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_7">
+      <Text>Warri</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_8">
+      <Text>Jos</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_9">
+      <Text>Port Harcourt</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_10">
+      <Text>Benin City</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_11">
+      <Text>Ife</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_12">
+      <Text>Sokoto</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_13">
+      <Text>Umuahia</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_14">
+      <Text>Ogbomosho</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_15">
+      <Text>Calabar</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_16">
+      <Text>Uyo</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_17">
+      <Text>Bauchi</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_18">
+      <Text>Oyo</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_19">
+      <Text>Enungu</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_20">
+      <Text>Katsina</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_21">
+      <Text>Minna</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_22">
+      <Text>Abeokuta</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_NIGERIA_23">
+      <Text>Onitsha</Text>
+    </Row>
+	 <Row Tag="TXT_KEY_LEADER_NIGERIA">
+      <Text>Awolowo</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_NIGERIA">
+      <Text>Civilian units receive +2 [ICON_MOVES] Movement when starting their turn in friendly territory. Your first 2 expands receive +1 [ICON_CITIZEN] Population.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_TRAIT_NIGERIA_SHORT">
+      <Text>National Youth Service Corps</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_OLOJA">
+      <Text>Oloja</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_OLOJA_STRATEGY">
+      <Text>Unique Great Merchant available to Nigeria. Receive a burst of [ICON_GOLD] Gold when upgrading a friendly unit based on the [ICON_PRODUCTION] Production difference, does not die when all charges are used, and may always construct a Customs House.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_NIGERIA">
+      <Text>Yan Lifida</Text>
+    </Row>
+    <Row Tag="TXT_KEY_UNIT_HELP_NIGERIA">
+      <Text>Unique Knight available to Nigeria. Is slightly weaker than the Knight. Pays no movement to pillage tiles, heals twice the amount HP from pillaging than normal, and receives [ICON_CULTURE] Culture equal to the [ICON_GOLD] Gold gained from pillaging tiles.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_PROMOTION_NIGERIA">
+      <Text>Raiders of the Niger</Text>
+    </Row>
+    <Row Tag="TXT_KEY_PROMOTION_NIGERIA_HELP">
+      <Text>Pay no movement to pillage tiles, heal twice the amount HP from pillaging than normal, and receives [ICON_CULTURE] Culture equal to the [ICON_GOLD] Gold gained from pillaging tiles.</Text>
+    </Row>
 
 
-
-
-
-
-
-
-
-
-
+<Row Tag="TXT_KEY_SKIRM_EUPANEL_TRAIT_COMBAT_MODIFIER_ADJACENT_DIFFERENT_TYPE">
+    <Text>Adjacent Different Unit Type Bonus</Text>
+</Row>
 
 
 	</Language_en_US>

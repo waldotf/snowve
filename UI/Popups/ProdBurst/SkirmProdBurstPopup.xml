@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow">
+  <Container ID="OverlayRoot" Size="Full,Full" Hidden="1" ConsumeMouseOver="0">
+    <Grid ID="ProdBurstPanel" Anchor="R,B" Offset="14,118" Size="272,120" Style="GridBlack8" Hidden="1">
+      <Label ID="ProdBurstHeader" Anchor="C,T" Offset="0,8" String="Growth Bursts" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <ScrollPanel ID="ProdBurstScroll" Anchor="L,T" Offset="8,28" Size="256,84" Vertical="1" AutoScrollBar="1">
+        <Stack ID="ProdBurstStack" Anchor="L,T" Size="0,0" StackGrowth="Bottom" Padding="2"/>
+        <ScrollBar Style="VertSlider" Length="56" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
+        <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
+        <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+      </ScrollPanel>
+    </Grid>
+  </Container>
+  <Instance Name="ProdBurstRowInstance">
+    <Label ID="ProdBurstRowLabel" Anchor="L,C" Offset="8,0" WrapWidth="236" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+  </Instance>
+</Context>

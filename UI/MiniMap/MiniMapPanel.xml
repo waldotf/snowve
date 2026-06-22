@@ -125,17 +125,6 @@
 
 	</Grid>
 	
-
-	<Box ID="ConcedeConfirmRoot" Size="Full.Full" Hidden="1" Color="Black.200" ConsumeMouseButton="1" ConsumeMouseOver="1" NoClip="1">
-		<Grid Anchor="C,C" Size="560,290" Padding="0,20" Style="Grid9DetailFive140">
-			<Label Anchor="C,T" Offset="0,55" Font="TwCenMT24" String="TXT_KEY_SKIRM_CONCEDE_CONFIRM_TITLE"/>
-			<Label Anchor="C,T" Offset="0,110" WrapWidth="500" LeadingOffset="-4" Font="TwCenMT18" String="TXT_KEY_SKIRM_CONCEDE_CONFIRM_BODY"/>
-			<GridButton Anchor="L,B" Style="SmallButton" Size="220,40" Offset="40,58" StateOffsetIncrement="0,0" ID="ConcedeConfirmYes" String="TXT_KEY_POPUP_YES"/>
-			<GridButton Anchor="R,B" Style="SmallButton" Size="220,40" Offset="40,58" StateOffsetIncrement="0,0" ID="ConcedeConfirmNo" String="TXT_KEY_POPUP_NO"/>
-			<GridButton Anchor="C,B" Style="SmallButton" Size="200,26" Offset="0,18" StateOffsetIncrement="0,0" ID="ConcedeConfirmForce" String="TXT_KEY_SKIRM_CONCEDE_FORCE" ToolTip="TXT_KEY_SKIRM_CONCEDE_FORCE_TT"/>
-		</Grid>
-	</Box>
-
 	<Grid Anchor="C,B" Size="540,78" Padding="0,8" Offset="0,-6" Style="GridBlack8"  ID="StreamerPanel" ConsumeMouse="1" Hidden="true" NoClip="1" >
 		<Label ID="StreamerRandomUAText" Anchor="C,T" Offset="0, 8" NoClip="1" Hidden="true" />
 		<Label ID="StreamerPoliciesText" Anchor="C,T" Offset="0, 8" TruncateWidth="538" />

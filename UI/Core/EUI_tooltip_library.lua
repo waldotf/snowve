@@ -1608,6 +1608,24 @@ local function GetYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_POLICIES", city:GetBaseYieldRateFromPolicies( yieldID ), yieldIconString )
 	end
 
+	local traitYield = 0
+	if city.GetBaseYieldRateFromTraits then
+		traitYield = traitYield + city:GetBaseYieldRateFromTraits( yieldID )
+	end
+	if city.GetTraitYieldChangeFromGoldSpent then
+		traitYield = traitYield + city:GetTraitYieldChangeFromGoldSpent( yieldID )
+	end
+	if city.GetTraitYieldChangeFromBorderingCivs then
+		traitYield = traitYield + city:GetTraitYieldChangeFromBorderingCivs( yieldID )
+	end
+	if city.GetTraitYieldChangeFromCapitalPassingTradeRoutes then
+		traitYield = traitYield + city:GetTraitYieldChangeFromCapitalPassingTradeRoutes( yieldID )
+	end
+	if city.GetTraitYieldChangeFromNonCapitalPassingTradeRoutes then
+		traitYield = traitYield + city:GetTraitYieldChangeFromNonCapitalPassingTradeRoutes( yieldID )
+	end
+	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_TRAITS", traitYield, yieldIconString )
+
 	if civBE_mode then
 		-- Yield from Production Processes
 		local yieldFromProcesses = city:GetYieldRateFromProductionProcesses( yieldID )
