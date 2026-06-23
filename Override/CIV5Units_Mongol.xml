@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.5.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.5.2[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -4288,7 +4288,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AQUEDUCT_HELP"> 
 			<Text>
-				35% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
+				40% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_AQUEDUCT_STRATEGY"> 
@@ -101019,7 +101019,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +20% [ICON_RESEARCH] Science in the city which completes your Next National Wonder.[NEWLINE][ICON_MINUS] +25% [ICON_PRODUCTION] Production towards National Wonders.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production in your first 3 cities for each owned National Wonder.
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +25% [ICON_RESEARCH] Science in the city which completes your Next National Wonder.[NEWLINE][ICON_MINUS] +25% [ICON_PRODUCTION] Production towards National Wonders.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production in your first 3 cities for each owned National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -101104,7 +101104,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a free Social Policy.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a free Social Policy.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -101259,7 +101259,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and[COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia, as well as [COLOR_POSITIVE_TEXT]Waystations[ENDCOLOR] at Guilds.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +50% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and[COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101304,7 +101304,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 3 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Expanding to a plot requires 25% less [ICON_CULTURE] Culture. [NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] in your first 3 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] enhances your [ICON_CAPITAL] Capital as well as your first 3 cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] Expanding to a plot requires 25% less [ICON_CULTURE] Culture & Purchasing a plot requires 25% less [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a further +20% [ICON_FOOD] Growth in every city.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Aqueduct[ENDCOLOR] in your first 3 cities.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_ENGINEER] [COLOR_POSITIVE_TEXT]Great Engineers[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -101474,7 +101474,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.
+				[COLOR_POSITIVE_TEXT]Better Storage[ENDCOLOR][NEWLINE][ICON_MINUS] Caravans provide +100% [ICON_PRODUCTION] Production towards Granaries in receiving cities.[NEWLINE][ICON_MINUS] Allows for any city to send a [ICON_CULTURE] Culture Trade Route.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BETTER_STORAGE_TEXT"> 
@@ -101629,7 +101629,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE][ICON_MINUS] Trained units gain +10% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] All military units gain 50% more Experience from combat.[NEWLINE][ICON_MINUS] +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +100% [ICON_PRODUCTION] Production towards Courthouses.[NEWLINE][ICON_MINUS] Conquered Cities generate no unrest.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE][ICON_MINUS] Trained units gain +10% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] All military units gain 50% more Experience from combat.[NEWLINE][ICON_MINUS] +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +100% [ICON_PRODUCTION] Production towards Courthouses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -101719,7 +101719,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE][ICON_MINUS] Maintenance paid on Roads and Railroads reduced by 50%.[NEWLINE][ICON_MINUS] +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] Earn [ICON_GREAT_MERCHANT] Great Merchants 50% faster.
+				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE][ICON_MINUS] Maintenance paid on Roads and Railroads reduced by 50%.[NEWLINE][ICON_MINUS] +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Merchant [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] Earn [ICON_GREAT_MERCHANT] Great Merchants 50% faster.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_NWS_HELP"> 
@@ -101874,7 +101874,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][ICON_MINUS] +25 [ICON_PEACE] Faith whenever a city completes a Settler.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines.[NEWLINE][ICON_MINUS] +2 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][ICON_MINUS] +25 [ICON_PEACE] Faith whenever a city completes a Settler.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 
@@ -102249,7 +102249,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] Constructing a unit in the [ICON_CAPITAL] Capital adds +7 [ICON_PRODUCTION] Production to Settler production in that city.
+				[COLOR_POSITIVE_TEXT]Military Tradition[ENDCOLOR][NEWLINE][ICON_MINUS]+100% [ICON_PRODUCTION] Production towards the Heroic Epic and it provides +5 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +5 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +5 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][ICON_MINUS] Constructing a unit in the [ICON_CAPITAL] Capital adds +7 [ICON_PRODUCTION] Production to Settler production in that city.[NEWLINE][ICON_MINUS] Allows for the Construction of the [COLOR_POSITIVE_TEXT]Heroic Epic[ENDCOLOR] without Iron Working.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION"> 
@@ -102579,7 +102579,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+20% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.[NEWLINE][ICON_MINUS] +50% [ICON_PRODUCTION] Production towards Armories and Military Academies
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -144230,7 +144230,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
       <Text>Karlis Ulmanis</Text>
     </Row>
 	<Row Tag="TXT_KEY_TRAIT_LATVIA">
-      <Text>Units receive double movement when starting their turn on a forest. Enemy units standing on a Forest tile within Latvian territory take 15 attrition damage.</Text>
+      <Text>Units receive double movement when starting their turn on a forest in their own territory. Enemy units standing on a Forest tile within Latvian territory take 15 attrition damage.</Text>
     </Row>
     <Row Tag="TXT_KEY_TRAIT_LATVIA_SHORT">
       <Text>The Forest Brothers</Text>
@@ -144929,6 +144929,12 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
     </Row>
     <Row Tag="TXT_KEY_PROMOTION_NIGERIA_HELP">
       <Text>Pay no movement to pillage tiles, heal twice the amount HP from pillaging than normal, and receives [ICON_CULTURE] Culture equal to the [ICON_GOLD] Gold gained from pillaging tiles.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_EXCHANGE">
+      <Text>Waystation</Text>
+    </Row>
+    <Row Tag="TXT_KEY_BUILDING_EXCHANGE_HELP">
+      <Text>Allows for this city to send [ICON_PRODUCTION] Production Trade Routes.</Text>
     </Row>
 
 

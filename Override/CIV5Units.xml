@@ -34209,6 +34209,17 @@
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
+		<Row> 
+			<Type>BUILDINGCLASS_EXCHANGE</Type> 
+			<DefaultBuilding>BUILDING_EXCHANGE</DefaultBuilding> 
+			<Description>TXT_KEY_BUILDING_STUPA</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
 	</BuildingClasses> 
 
 	<Table name="Building_AreaYieldModifiers">
@@ -43408,7 +43419,7 @@
 		<Row> 
 			<BuildingType>BUILDING_SCIENCE</BuildingType> 
 			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>20</Yield> 
+			<Yield>25</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_ALCAZABA</BuildingType> 
@@ -43894,7 +43905,7 @@
 			<Strategy>TXT_KEY_BUILDING_LONGHOUSE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_LONGHOUSE_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
-			<Cost>85</Cost> 
+			<Cost>82</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -44106,7 +44117,7 @@
 			<Strategy>TXT_KEY_BUILDING_FORGE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_FORGE_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
-			<Cost>125</Cost> 
+			<Cost>122</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -44647,7 +44658,7 @@
 			<Strategy>TXT_KEY_BUILDING_WORKSHOP_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_WORKSHOP_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
-			<Cost>125</Cost> 
+			<Cost>122</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -44915,6 +44926,7 @@
 			<PortraitIndex>31</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
 			<NationalWonder>true</NationalWonder>
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
 		</Row>
 		<Row> 
 			<ID>56</ID> 
@@ -45805,7 +45817,7 @@
 			<Cost>100</Cost> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
-			<FoodKept>35</FoodKept> 
+			<FoodKept>40</FoodKept> 
 			<BuildingClass>BUILDINGCLASS_AQUEDUCT</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_HOSPITAL</ArtDefineTag> 
 			<PrereqTech>TECH_ENGINEERING</PrereqTech> 
@@ -48014,7 +48026,7 @@
 			<Strategy>TXT_KEY_BUILDING_BLAST_FURNACE_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_BLAST_FURNACE_STRATEGY</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
-			<Cost>110</Cost> 
+			<Cost>107</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -48595,7 +48607,7 @@
 			<Strategy>TXT_KEY_BUILDING_WORKSHOP_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_GLASS_WORKSHOP_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
-			<Cost>125</Cost> 
+			<Cost>122</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -48775,7 +48787,7 @@
 			<Help>TXT_KEY_BUILDING_FORGE_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			 
-			<Cost>125</Cost> 
+			<Cost>122</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -48859,7 +48871,7 @@
 			<Help>TXT_KEY_BUILDING_FIELD_HOSPITAL_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			<WLTKDProductionModifier>50</WLTKDProductionModifier>
-			<Cost>125</Cost> 
+			<Cost>122</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -49668,7 +49680,7 @@
 			<Strategy>TXT_KEY_BUILDING_WORKSHOP_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_STATE_WORKSHOP_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
-			<Cost>88</Cost> 
+			<Cost>85</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>66</ConquestProb> 
@@ -49794,6 +49806,7 @@
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>LATVIA_ATLAS</IconAtlas> 
 			<NationalWonder>true</NationalWonder>
+			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType>
 		</Row>
 		<Row> 
 			<Type>BUILDING_BUTTER</Type> 
@@ -49890,6 +49903,25 @@
 			<PrereqTech>TECH_WRITING</PrereqTech> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
+		</Row>
+		<Row> 
+			<Type>BUILDING_EXCHANGE</Type> 
+			<Description>TXT_KEY_BUILDING_EXCHANGE</Description> 
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_LIBRARY_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_LIBRARY_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_EXCHANGE_HELP</Help> 
+			<Cost>90</Cost> 
+			<HurryCostModifier>25</HurryCostModifier> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<ConquestProb>66</ConquestProb> 
+			<BuildingClass>BUILDINGCLASS_EXCHANGE</BuildingClass> 
+			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag> 
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra> 
+			<PrereqTech>TECH_GUILDS</PrereqTech> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
+			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes>
+			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
 		</Row>
 	</Buildings> 
 	<Table name="Builds">
@@ -135565,7 +135597,7 @@
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType> 
-			<TechType>TECH_FERTILIZER</TechType> 
+			<TechType>TECH_PRINTING_PRESS</TechType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
@@ -182586,7 +182618,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
-			<PlotGoldCostMod>0</PlotGoldCostMod>
+			<PlotGoldCostMod>-25</PlotGoldCostMod>
 			<PlotCultureCostModifier>-25</PlotCultureCostModifier>
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier>
 			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount>
@@ -183822,7 +183854,6 @@
 			<GridX>3</GridX> 
 			<GridY>2</GridY> 
 			<Level>0</Level> 
-			<NoResistanceOnConquest>true</NoResistanceOnConquest>
 			<TrainedUnitPromotionType>PROMOTION_ADJACENT_BONUS</TrainedUnitPromotionType>
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
@@ -184309,7 +184340,7 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<MilitaryProductionCityGrowthMod>20</MilitaryProductionCityGrowthMod>
+			<MilitaryProductionCityGrowthMod>15</MilitaryProductionCityGrowthMod>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -189927,7 +189958,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>8</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>10</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -199743,7 +199774,7 @@
 		<Row> 
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
-			<Happiness>1</Happiness> 
+			<Happiness>2</Happiness> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_CAPITALISM</PolicyType> 
@@ -200146,21 +200177,6 @@
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 			<ProductionModifier>100</ProductionModifier>
 		</Row>
-		<Row>
-			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_PROFESSIONAL_ARMY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_HONOR</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
 		<Row> 
 			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType> 
@@ -200410,6 +200426,30 @@
 			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARTISTS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AESTHETICS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		
 	</Policy_BuildingClassYieldChanges> 
@@ -202007,11 +202047,6 @@
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
@@ -202265,6 +202300,12 @@
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ENTREPRENEURSHIP</PolicyType> 
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
 		</Row>
 		
 	</Policy_SpecialistYieldChanges>
@@ -217264,6 +217305,12 @@
             <BuildingType>BUILDING_MOSQUE</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
             <Cost>75</Cost> <!-- Half the Faith cost -->
+        </Row>
+		<Row>
+            <TraitType>TRAIT_RASHIDUN</TraitType>
+            <BuildingType>BUILDING_MOSQUE</BuildingType>
+            <YieldType>YIELD_FAITH</YieldType>
+            <Cost>-1</Cost> <!-- Half the Faith cost -->
         </Row>
 	</Trait_BuildingCostOverride>
 
@@ -262692,6 +262739,51 @@
 		</Row>
 		
 		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_BEARSLAYER</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
+		</Row>
+		
+		<Row> 
 			<PromotionType>PROMOTION_POUNCER</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
 		</Row>
@@ -266127,14 +266219,6 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_PEDITE</UnitType> 
-			<BuildType>BUILD_REPAIR</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_BUFFALO_HUNTER</UnitType> 
-			<BuildType>BUILD_TEPE</BuildType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_BUFFALO_HUNTER</UnitType> 
 			<BuildType>BUILD_REPAIR</BuildType> 
 		</Row>
 		<Row> 
@@ -270573,6 +270657,10 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_COMPOSITE_BOWMAN</UnitType> 
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_BUFFALO_HUNTER</UnitType> 
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType> 
 		</Row>
 		<Row> 
