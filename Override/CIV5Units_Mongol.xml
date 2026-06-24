@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod v8.5.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod v8.5.3[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -102664,7 +102664,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards as well as +2 of all yields from the Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 

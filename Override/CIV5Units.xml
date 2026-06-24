@@ -82591,7 +82591,7 @@
 			<AIPlayable>true</AIPlayable> 
 			<ShortDescription>TXT_KEY_CIV_ROC_QUEBEC_SHORT_DESC</ShortDescription> 
 			<Adjective>TXT_KEY_CIV_ROC_QUEBEC_ADJECTIVE</Adjective> 
-			<DefaultPlayerColor>PLAYERCOLOR_MACEDON</DefaultPlayerColor> 
+			<DefaultPlayerColor>PLAYERCOLOR_ROC_QUEBEC</DefaultPlayerColor> 
 			<ArtDefineTag>ART_DEF_CIVILIZATION_GREECE</ArtDefineTag> 
 			<ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType> 
 			<ArtStyleSuffix>_MED</ArtStyleSuffix> 
@@ -199760,6 +199760,11 @@
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType> 
 			<CultureChange>5</CultureChange> 
 		</Row>
+		<Row> 
+			<PolicyType>POLICY_REFORMATION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
+			<CultureChange>2</CultureChange> 
+		</Row>
 	</Policy_BuildingClassCultureChanges> 
 
 	<Table name="Policy_BuildingClassHappiness">
@@ -200227,6 +200232,11 @@
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType> 
 			<ProductionModifier>25</ProductionModifier> 
 		</Row>
+		<Row> 
+			<PolicyType>POLICY_HONOR</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>100</ProductionModifier> 
+		</Row>
 	</Policy_BuildingClassProductionModifiers> 
 
 	<Table name="Policy_BuildingClassTourismModifiers">
@@ -200449,6 +200459,43 @@
 			<PolicyType>POLICY_AESTHETICS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_REFORMATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		
@@ -261266,6 +261313,7 @@
 			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas> 
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_FAST_WORKER</Type> 
@@ -261276,6 +261324,7 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<WorkerSpeedModifier>25</WorkerSpeedModifier>
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_CHAMPLAIN</Type> 
@@ -261286,6 +261335,7 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<StandingPlotBuyCostDiscount>50</StandingPlotBuyCostDiscount>
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_BEARSLAYER</Type> 
@@ -261299,6 +261349,7 @@
 			<NearbyEnemyCombatRange>1</NearbyEnemyCombatRange> 
 			<GiveDomain>DOMAIN_LAND</GiveDomain>
 			<CombatPercent>10</CombatPercent> 
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_JASHU</Type> 
@@ -261309,6 +261360,7 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<DropRange>5</DropRange> 
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_MUBARIZUN</Type> 
@@ -261319,6 +261371,7 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<EnemyGreatGeneralAttackModifier>100</EnemyGreatGeneralAttackModifier>
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_GERMANY</Type> 
@@ -261329,6 +261382,7 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<DefenseMod>20</DefenseMod>
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_KONNITSA</Type> 
@@ -261341,6 +261395,7 @@
 			<EnemyHealChange>-5</EnemyHealChange> 
 			<NeutralHealChange>-5</NeutralHealChange> 
 			<FriendlyHealChange>-5</FriendlyHealChange> 
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_NIGERIA</Type> 
@@ -261353,6 +261408,7 @@
 			<DoublePillageHeal>true</DoublePillageHeal>
 			<FreePillageMoves>true</FreePillageMoves> 
 			<PillageCulture>true</PillageCulture>
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		<Row> 
 			<Type>PROMOTION_BERBER</Type> 
@@ -261364,6 +261420,7 @@
 			<PediaEntry>TXT_KEY_PROMOTION_ANTI_GUNPOWDER</PediaEntry> 
 			<CityAttack>50</CityAttack> 
 			<CityDefense>50</CityDefense> 
+			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
 		
 	</UnitPromotions> 
