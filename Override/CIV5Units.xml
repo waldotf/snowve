@@ -63336,7 +63336,7 @@ Fruitstrike
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
-			<UnitUpgradeCostMod>-33</UnitUpgradeCostMod>
+			<UnitUpgradeCostMod>-25</UnitUpgradeCostMod>
 			<Experience>0</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>
