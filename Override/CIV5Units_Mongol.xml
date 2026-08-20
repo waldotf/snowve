@@ -143829,7 +143829,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
+				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
