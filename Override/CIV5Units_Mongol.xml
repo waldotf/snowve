@@ -13565,7 +13565,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC"> 
 			<Text>
-				Temples provide +2 [ICON_CULTURE] Culture in cities with 5 followers
+				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT"> 
@@ -13575,7 +13575,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ"> 
 			<Text>
-				+3 [ICON_CULTURE] Culture and -1 [ICON_GOLD] Gold from Temples
+				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT"> 
