@@ -1644,6 +1644,7 @@ Controls.PinchSpeedValue:SetText( Locale.ConvertTextKey( "TXT_KEY_PINCH_SPEED", 
 local HOTKEY_STORE_VERSION = 3;
 local HOTKEY_LEGACY_VERSION = 1;
 local HOTKEY_MIGRATE_FLAG = "bTypeStoreMigrated";
+local HOTKEY_MIGRATE_TARGET = 2; -- remigrate after Builds ID revert
 
 HotkeyManagerData = Modding.OpenUserData( "IngameHotkeyManager", HOTKEY_STORE_VERSION );
 local HotkeyManagerDataLegacy = Modding.OpenUserData( "IngameHotkeyManager", HOTKEY_LEGACY_VERSION );
@@ -1660,6 +1661,64 @@ if g_bShowInvalidActions == nil then
 end
 
 local Categories = {[0] = 'InterfaceModes', 'Commands', 'Builds', 'UnitPromotions', 'Specialists', 'Controls', 'Automates', 'Missions', };
+
+-- Build IDs used while v35 shipped the reordered Builds table (before the revert).
+-- Fallback for untyped Builds rows when that ID meant a different Type than today.
+local V35_REORDERED_BUILDS_BY_ID = {
+	[0] = "BUILD_REMOVE_FOREST",
+	[1] = "BUILD_REMOVE_JUNGLE",
+	[2] = "BUILD_REMOVE_MARSH",
+	[3] = "BUILD_REMOVE_ROUTE",
+	[4] = "BUILD_REPAIR",
+	[5] = "BUILD_ACADEMY",
+	[6] = "BUILD_ARCHAEOLOGY_DIG",
+	[7] = "BUILD_AYER",
+	[8] = "BUILD_BRAZILWOOD_CAMP",
+	[9] = "BUILD_CAMP",
+	[10] = "BUILD_CANAL",
+	[11] = "BUILD_CHATEAU",
+	[12] = "BUILD_CITADEL",
+	[13] = "BUILD_CONCERT",
+	[14] = "BUILD_CUSTOMS_HOUSE",
+	[15] = "BUILD_DOCK",
+	[16] = "BUILD_FARM",
+	[17] = "BUILD_FEITORIA",
+	[18] = "BUILD_FISHING_BOATS",
+	[19] = "BUILD_FISHING_BOATS_WORKER",
+	[20] = "BUILD_FORT",
+	[21] = "BUILD_GOTH",
+	[22] = "BUILD_HOLY_SITE",
+	[23] = "BUILD_KASBAH",
+	[24] = "BUILD_LANDMARK",
+	[25] = "BUILD_LUMBERMILL",
+	[26] = "BUILD_MANUFACTORY",
+	[27] = "BUILD_MC_MAORI_PA",
+	[28] = "BUILD_MC_SCOTTISH_CLAN_CASTLE",
+	[29] = "BUILD_MINE",
+	[30] = "BUILD_MOAI",
+	[31] = "BUILD_MOTTE",
+	[32] = "BUILD_OFFSHORE_PLATFORM",
+	[33] = "BUILD_OFFSHORE_PLATFORM_WORKER",
+	[34] = "BUILD_PASTURE",
+	[35] = "BUILD_PLANTATION",
+	[36] = "BUILD_POLDER",
+	[37] = "BUILD_PONTOON_BRIDGE",
+	[38] = "BUILD_QUARRY",
+	[39] = "BUILD_RAILROAD",
+	[40] = "BUILD_ROAD",
+	[41] = "BUILD_ROCK_HEWN",
+	[42] = "BUILD_RUBBER_PLANTATION",
+	[43] = "BUILD_SACRED_GROVE",
+	[44] = "BUILD_SCRUB_FALLOUT",
+	[45] = "BUILD_TEPE",
+	[46] = "BUILD_TERRACE_FARM",
+	[47] = "BUILD_TIBET",
+	[48] = "BUILD_TRADING_POST",
+	[49] = "BUILD_WATER_POLDER",
+	[50] = "BUILD_WELL",
+	[51] = "BUILD_BUGANDA_LAKE",
+};
+
 
 -- Universal map from legacy KB to VK keycodes
 g_KeyMap = {
@@ -2005,13 +2064,27 @@ end
 
 -- One-time copy from legacy ID-keyed DB into Type-keyed v3. Legacy file is never written.
 function MigrateLegacyHotkeysOnce()
-    if HotkeyManagerData.GetValue(HOTKEY_MIGRATE_FLAG) == 1 then
+    -- 2 = remigrate after Builds table was reverted to pre-v35 IDs.
+    if tonumber(HotkeyManagerData.GetValue(HOTKEY_MIGRATE_FLAG)) == HOTKEY_MIGRATE_TARGET then
         return;
     end
 
     local migrated = 0;
 
-    local function ingestRow(row, getValueFn)
+    local function rowHasExplicitType(row, name, parsed)
+        if row.ActionType ~= nil and row.ActionType ~= '' then
+            return true;
+        end
+        if parsed ~= nil and parsed.ActionType ~= nil and parsed.ActionType ~= '' then
+            return true;
+        end
+        if name ~= nil and string.sub(name, 1, 5) == 'type_' then
+            return true;
+        end
+        return false;
+    end
+
+    local function ingestRow(row, getValueFn, allowUntyped, preferV35BuildIds)
         local name = row.Name;
         if name == nil or name == HOTKEY_MIGRATE_FLAG or name == 'bShowInvalidActions' then
             return;
@@ -2049,8 +2122,18 @@ function MigrateLegacyHotkeysOnce()
             id = nameId;
         end
 
+        local explicit = rowHasExplicitType(row, name, parsed);
+        if not explicit and not allowUntyped then
+            return;
+        end
+
+        -- Untyped Builds: default to current/pre-v35 IDs. Optional v35-reorder map for mid-v35 saves.
         if (actionType == nil or actionType == '') and cat ~= nil and id ~= nil then
-            actionType = GetActionType(cat, id);
+            if preferV35BuildIds and cat == 2 and V35_REORDERED_BUILDS_BY_ID[id] ~= nil then
+                actionType = V35_REORDERED_BUILDS_BY_ID[id];
+            else
+                actionType = GetActionType(cat, id);
+            end
         end
 
         if cat ~= nil and actionType ~= nil and actionType ~= '' and hotKey ~= nil and hotKey ~= '' then
@@ -2063,9 +2146,38 @@ function MigrateLegacyHotkeysOnce()
         end
     end
 
+    -- Snapshot typed rows from current v3 before wipe (mid-v35 rebinds stored by Type).
+    local typedSnapshots = {};
+    for row in HotkeyManagerData.Query("SELECT * FROM SimpleValues WHERE Name != 'bShowInvalidActions' AND Name != '" .. HOTKEY_MIGRATE_FLAG .. "'") do
+        local parsed = ParseHotkeyValue(row.Value) or ParseHotkeyValue(HotkeyManagerData.GetValue(row.Name));
+        if rowHasExplicitType(row, row.Name, parsed) then
+            table.insert(typedSnapshots, {
+                Name = row.Name,
+                ActionSubType = row.ActionSubType,
+                ActionIndex = row.ActionIndex,
+                HotKey = row.HotKey,
+                CtrlDown = row.CtrlDown,
+                AltDown = row.AltDown,
+                ShiftDown = row.ShiftDown,
+                HotKeyPriority = row.HotKeyPriority,
+                ActionType = row.ActionType,
+                Value = (parsed ~= nil and EncodeHotkeyValue(parsed.ActionSubType, parsed.ActionIndex, parsed.HotKey, parsed.CtrlDown, parsed.AltDown, parsed.ShiftDown, parsed.HotKeyPriority, parsed.ActionType)) or row.Value,
+            });
+        end
+    end
+
+    -- Rebuild type-store: legacy v1 first (pre-v35 ID bindings), then typed overlays.
+    local stale = {};
+    for row in HotkeyManagerData.Query("SELECT Name FROM SimpleValues WHERE Name LIKE 'type_%' OR Name LIKE 'action_%'") do
+        table.insert(stale, row.Name);
+    end
+    for _, name in ipairs(stale) do
+        DeleteHotkeyRow(name);
+    end
+
     -- Prefer legacy v1 (left untouched so downgrades still see old ID-keyed data).
     for row in HotkeyManagerDataLegacy.Query("SELECT * FROM SimpleValues WHERE Name != 'bShowInvalidActions'") do
-        ingestRow(row, function(n) return HotkeyManagerDataLegacy.GetValue(n); end);
+        ingestRow(row, function(n) return HotkeyManagerDataLegacy.GetValue(n); end, true, false);
     end
 
     -- Optional intermediate v2 store from earlier experiments.
@@ -2074,18 +2186,14 @@ function MigrateLegacyHotkeysOnce()
     end);
     if okV2 and HotkeyManagerDataV2 ~= nil then
         for row in HotkeyManagerDataV2.Query("SELECT * FROM SimpleValues WHERE Name != 'bShowInvalidActions'") do
-            ingestRow(row, function(n) return HotkeyManagerDataV2.GetValue(n); end);
+            -- Typed rows from v2 overwrite; untyped v2 may be mid-experiment - only take explicit Types.
+            ingestRow(row, function(n) return HotkeyManagerDataV2.GetValue(n); end, false, false);
         end
     end
 
-    -- Convert any leftover action_* rows already inside v3, then remove them.
-    local legacyStyle = {};
-    for row in HotkeyManagerData.Query("SELECT * FROM SimpleValues WHERE Name LIKE 'action_%'") do
-        table.insert(legacyStyle, row);
-    end
-    for _, row in ipairs(legacyStyle) do
-        ingestRow(row, function(n) return HotkeyManagerData.GetValue(n); end);
-        DeleteHotkeyRow(row.Name);
+    -- Typed mid-v35 / prior v3 bindings overwrite ID-inferred ones (ActionType is authoritative).
+    for _, row in ipairs(typedSnapshots) do
+        ingestRow(row, nil, false, false);
     end
 
     local showInvalid = HotkeyManagerData.GetValue('bShowInvalidActions');
@@ -2095,7 +2203,7 @@ function MigrateLegacyHotkeysOnce()
         g_bShowInvalidActions = showInvalid;
     end
 
-    HotkeyManagerData.SetValue(HOTKEY_MIGRATE_FLAG, 1);
+    HotkeyManagerData.SetValue(HOTKEY_MIGRATE_FLAG, HOTKEY_MIGRATE_TARGET);
     print(string.format("HotkeyManager: Type-store migration complete (%d binding writes)", migrated));
 end
 

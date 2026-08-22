@@ -5,7 +5,7 @@
 LekmodVersion = LekmodVersion or {}
 
 -- Technical version for MP lobby name / update checks (display titles live in TXT_KEY_LEKMOD_*).
-LekmodVersion.LOCAL_VERSION = "v35.1001"
+LekmodVersion.LOCAL_VERSION = "v35.2003"
 
 -- Plain lobby chat posted by clients that skipped ui_check.bat (Steam invite bypasses the legal screen).
 LekmodVersion.UI_CHECK_CHAT = "UI_CHECK NOT LAUNCHED"
@@ -45,13 +45,16 @@ function LekmodVersion.GetLocal()
 	return LekmodVersion.Normalize(raw) or raw
 end
 
--- Stamp file written by ui_check.bat / the installer into Lua/UI/LekmodUiConfigured.lua.
+-- Stamp file written by ui_check.bat / the installer (Lua/Utilities, not Lua/UI).
 function LekmodVersion.IsUiCheckConfigured()
+	local previous = LekmodUiConfigured
 	LekmodUiConfigured = nil
 	pcall(function()
 		include("LekmodUiConfigured")
 	end)
-	return LekmodUiConfigured == true
+	local ok = LekmodUiConfigured == true
+	LekmodUiConfigured = previous
+	return ok
 end
 
 -- Visible as this player's own chat so vanilla hosts still see it.

@@ -54,8 +54,10 @@ IF NOT EXIST "%euifolder%\CityView\ProductionPopup.lua" (
   copy /y "%patchfolder%\Lua\tmp\ui\CityView\ProductionPopup.xml.ignore" "%patchfolder%\Lua\UI\ProductionPopup.xml" > nul
 )
 REM --------------------------------------------------------------------------------------------------
-IF NOT EXIST "%euifolder%\Core\CityStateStatusHelper.lua" (
-  copy /y "%patchfolder%\Lua\tmp\ui\Core\CityStateStatusHelper.lua.ignore" "%patchfolder%\Lua\UI\CityStateStatusHelper.lua" > nul
+IF EXIST "%euifolder%\Core\CityStateStatusHelper.lua" (
+  copy /y "%patchfolder%\Lua\tmp\eui\Core\CityStateStatusHelper.lua.ignore" "%patchfolder%\Lua\UI\CityStateStatusHelper.lua" > nul
+) ELSE (
+copy /y "%patchfolder%\Lua\tmp\ui\Core\CityStateStatusHelper.lua.ignore" "%patchfolder%\Lua\UI\CityStateStatusHelper.lua" > nul
 )
 IF EXIST "%euifolder%\Core\EUI_tooltip_library.lua" (
   copy /y "%patchfolder%\Lua\tmp\eui\Core\EUI_tooltip_library.lua.ignore" "%patchfolder%\Lua\UI\EUI_tooltip_library.lua" > nul
@@ -245,6 +247,9 @@ IF EXIST "%patchfolder%\LegalScreen.xml.bak" (
   del "%patchfolder%\LegalScreen.xml.bak"
 )
 echo LekmodUiConfigured = true> "%patchfolder%\Lua\UI\LekmodUiConfigured.lua"
+echo LekmodUiConfigured = true> "%patchfolder%\Lua\Utilities\LekmodUiConfigured.lua"
+set "LEKMOD_FRONTEND=%patchfolder%\Lua\UI\FrontEnd.lua"
+powershell -NoProfile -Command "$p=$env:LEKMOD_FRONTEND; if([IO.File]::Exists($p)){ $c=[IO.File]::ReadAllText($p); $n=$c.Replace('local LEKMOD_UI_CHECK_DONE = false','local LEKMOD_UI_CHECK_DONE = true'); if($n -ne $c){ [IO.File]::WriteAllText($p,$n) } }"
 REM --------------------------------------------------------------------------------------------------
 IF NOT EXIST "%euifolder%\Improvements\SocialPolicyPopup.lua" (
   copy /y "%patchfolder%\Lua\tmp\ui\Popups\SocialPolicyPopup.lua.ignore" "%patchfolder%\Lua\UI\SocialPolicyPopup.lua" > nul
