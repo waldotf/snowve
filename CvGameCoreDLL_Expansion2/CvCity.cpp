@@ -13852,6 +13852,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
 				}
+#ifdef ENHANCED_GRAPHS
+				kOwner.ChangeUnitHammersSpent(iProductionNeeded / 100);
+#endif
 			}
 			else
 			{
@@ -13922,6 +13925,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
 				}
+#ifdef ENHANCED_GRAPHS
+				kOwner.ChangeBuildingHammersSpent(iProductionNeeded / 100);
+#endif
 
 				if(GC.getLogging() && GC.getAILogging())
 				{

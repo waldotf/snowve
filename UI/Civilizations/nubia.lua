@@ -19,6 +19,8 @@ local function SetNubiaCityIron(pCity)
 end
 
 if bIsActive then
+
+-- Apply iron bonus when mining is researched
 GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 	if not Teams[iTeam]:IsHasTech(iMiningTech) then
 		return
