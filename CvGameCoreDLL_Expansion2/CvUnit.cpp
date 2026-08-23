@@ -12490,22 +12490,6 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 		// Bonus VS wounded
 		if(pDefender->getDamage() > 0)
 			iModifier += attackWoundedModifier();
-
-		if (GC.getGame().isOption("GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL"))
-		{
-			const UnitCombatTypes eAttackerCombat = getUnitCombatType();
-			const UnitCombatTypes eDefenderCombat = pDefender->getUnitCombatType();
-			const bool bQualifiedAttacker = (eAttackerCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_ARCHER"))
-				|| (eAttackerCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_SIEGE"));
-			const bool bQualifiedDefender = (eDefenderCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED"))
-				|| (eDefenderCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED_RANGED"))
-				|| (eDefenderCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_ARMOR"));
-
-			if (bQualifiedAttacker && bQualifiedDefender)
-			{
-				iModifier += 33;
-			}
-		}
 	}
 
 	// Unit can't drop below 10% strength
@@ -12849,22 +12833,6 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		// ATTACKING
 		if(bForRangedAttack)
 		{
-			if (GC.getGame().isOption("GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL"))
-			{
-				const UnitCombatTypes eAttackerCombat = getUnitCombatType();
-				const UnitCombatTypes eDefenderCombat = pOtherUnit->getUnitCombatType();
-				const bool bQualifiedAttacker = (eAttackerCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_ARCHER"))
-					|| (eAttackerCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_SIEGE"));
-				const bool bQualifiedDefender = (eDefenderCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED"))
-					|| (eDefenderCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED_RANGED"))
-					|| (eDefenderCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_ARMOR"));
-
-				if (bQualifiedAttacker && bQualifiedDefender)
-				{
-					iModifier += 33;
-				}
-			}
-
 			// Unit Class Attack Mod
 			iModifier += unitClassAttackModifier(pOtherUnit->getUnitClassType());
 

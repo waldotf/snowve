@@ -3,18 +3,12 @@
 -- Date: 11/15/24
 
 include("snowveutilities.lua")
-include("GameVariants.lua")
 
 local bRevealWonders = Game.IsOption("GAMEOPTION_REVEAL_WONDERS")
 local bRevealSides = Game.IsOption("GAMEOPTION_REVEAL_SIDES")
 local bLuxuryCount = Game.IsOption("GAMEOPTION_LUXURY_COUNT")
 local bPantheonCount = Game.IsOption("GAMEOPTION_PANTHEON_COUNT")
 local bStratCount = Game.IsOption("GAMEOPTION_STRAT_COUNT")
-local bGameVariants = Game.IsOption("GAMEOPTION_VARIANT_BRAIN_DRAIN")
-	or Game.IsOption("GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH")
-	or Game.IsOption("GAMEOPTION_VARIANT_INDUSTRIALIZATION")
-	or Game.IsOption("GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY")
-	or Game.IsOption("GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL")
 worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 luxIDs = {13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 53, 56, 57,}
 luxCount = {}
@@ -169,41 +163,6 @@ function strategicsNotification()
 	end
 end
 
-function gameVariantsNotification()
-	local title = "Game Variants Enabled"
-	local body = "Active variants:[NEWLINE]"
-		.. "- Cultivation[NEWLINE]"
-		.. "- Industrial Fatigue[NEWLINE]"
-		.. "- Industrialization[NEWLINE]"
-		.. "- Expansionism[NEWLINE]"
-		.. "- Religious Fervor[NEWLINE]"
-		.. "- Military Reform[NEWLINE]"
-		.. "- The Second Awakening[NEWLINE]"
-		.. "- Brain Drain[NEWLINE]"
-		.. "- Collective research[NEWLINE]"
-		.. "- Disruptive technology[NEWLINE]"
-		.. "- Anti-mounted drill[NEWLINE]"
-		.. "- Friendly Neighbours[NEWLINE]"
-		.. "- Connectivity[NEWLINE]"
-		.. "- Oil shortage[NEWLINE]"
-		.. "- Cultural Center[NEWLINE]"
-		.. "- Maritime traffic[NEWLINE]"
-		.. "- Caravan Kingdom[NEWLINE]"
-		.. "- Defective design[NEWLINE]"
-		.. "- Industrial focus[NEWLINE]"
-		.. "- Garrisoned Gates"
-
-	for playerID, player in pairs(Players) do
-		if player ~= nil and player:IsAlive() and not player:IsMinorCiv() and not player:IsBarbarian() then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, body, title, -1, -1, -1)
-		end
-	end
-end
-
 if (bRevealWonders or bRevealSides or bLuxuryCount or bPantheonCount or bStratCount) then 
 	Events.SequenceGameInitComplete.Add(MapReveals)
-end
-
-if bGameVariants then
-	Events.SequenceGameInitComplete.Add(gameVariantsNotification)
 end

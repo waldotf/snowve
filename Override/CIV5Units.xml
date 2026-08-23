@@ -32853,16 +32853,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
 			<Type>BELIEF_WORLD_CHURCH</Type>
 			<Description>TXT_KEY_BELIEF_WORLD_CHURCH</Description>
 			<ShortDescription>TXT_KEY_BELIEF_WORLD_CHURCH_SHORT</ShortDescription>
@@ -38197,16 +38187,6 @@ Fruitstrike
 			<ExtraPlayerInstances>0</ExtraPlayerInstances>
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -45559,16 +45539,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_SPACESHIP_FACTORY</BuildingType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Cost>1</Cost>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FACTORY</BuildingType>
-			<ResourceType>RESOURCE_COAL</ResourceType>
-			<Cost>1</Cost>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PRUSSIAN_FACTORY</BuildingType>
-			<ResourceType>RESOURCE_COAL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
 		<Row>
@@ -58833,16 +58803,6 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -123432,16 +123392,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
 			<Type>CIVILIZATION_VIET</Type>
 			<Description>TXT_KEY_CIV_VIET_DESC</Description>
 			<CivilopediaTag>TXT_KEY_CIV5_CHINA</CivilopediaTag>
@@ -125212,16 +125162,6 @@ Fruitstrike
 			<Green>0.808</Green>
 			<Blue>0.851</Blue>
 			<Alpha>1</Alpha>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -128235,16 +128175,6 @@ Fruitstrike
 			<CivilopediaPage>4</CivilopediaPage>
 			<CivilopediaPageText>TXT_KEY_CIVILOPEDIA_SHORTCUT_UNITS_LIST</CivilopediaPageText>
 			<CivilopediaHeaderType>HEADER_COMBAT</CivilopediaHeaderType>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -153427,66 +153357,6 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
-		<Row>
-			<ID>50</ID>
-			<Type>GAMEOPTION_GAME_VARIANTS</Type>
-			<Description>TXT_KEY_GAME_OPTION_GAME_VARIANTS</Description>
-			<Help>TXT_KEY_GAME_OPTION_GAME_VARIANTS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>51</ID>
-			<Type>GAMEOPTION_VARIANT_BRAIN_DRAIN</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>52</ID>
-			<Type>GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>53</ID>
-			<Type>GAMEOPTION_VARIANT_INDUSTRIALIZATION</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>54</ID>
-			<Type>GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">
@@ -155145,16 +155015,6 @@ Fruitstrike
 			<Audio>AS2D_GREAT_WRITER_ELINGENIOSO</Audio>
 			<Quote>TXT_KEY_GREAT_WORK_QUOTE_EL_INGENIOSO</Quote>
 			<ArchaeologyOnly>false</ArchaeologyOnly>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -207750,16 +207610,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
 			<Type>LEADER_MUWATALLIS</Type>
 			<Description>TXT_KEY_WONDER_SCENARIO_LEADER_SULEIMAN</Description>
 			<Civilopedia>TXT_KEY_WONDER_SCENARIO_LEADER_MUWATALLIS_PEDIA</Civilopedia>
@@ -211883,16 +211733,6 @@ Fruitstrike
 			<ArtStyleSuffix>_ASIA</ArtStyleSuffix>
 			<ArtStylePrefix>ASIAN </ArtStylePrefix>
 			<MinorCivTrait>MINOR_TRAIT_MARITIME</MinorCivTrait>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -217835,16 +217675,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
 			<NotificationType>NOTIFICATION_FREE_GREAT_PERSON</NotificationType>
 			<Welcomeness>2</Welcomeness>
 			<Urgent>false</Urgent>
@@ -218785,16 +218615,6 @@ Fruitstrike
 			<PrimaryColor>COLOR_PLAYER_MINOR_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_LIGHT_BLUE</SecondaryColor>
 			<TextColor>COLOR_PLAYER_PEACH_TEXT</TextColor>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -228711,16 +228531,6 @@ Fruitstrike
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -251586,16 +251396,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
 			<Type>RESOURCE_MAIZE</Type>
 			<Description>TXT_KEY_RESOURCE_MAIZE</Description>
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_MAIZE_TEXT</Civilopedia>
@@ -255661,16 +255461,6 @@ Fruitstrike
 			<AudioIntro>AS2D_TECH_FLIGHT</AudioIntro>
 			<AudioIntroHeader>AS2D_HEADING_TECH_FLIGHT</AudioIntroHeader>
 			<PolicyDiscountPercent>10</PolicyDiscountPercent>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -265766,16 +265556,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
 			<Type>TRAIT_WIRR</Type>
 			<Description>TXT_KEY_TRAIT_WIRR</Description>
 			<ShortDescription>TXT_KEY_TRAIT_WIRR_SHORT</ShortDescription>
@@ -271880,16 +271660,6 @@ Fruitstrike
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_ENGINEER</DefaultUnit>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>
@@ -293122,16 +292892,6 @@ Fruitstrike
 			<PortraitIndex>40</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_ANTI_MOUNTED_DRILL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_ANTI_MOUNTED_DRILL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<Row>
 			<ID>55</ID>

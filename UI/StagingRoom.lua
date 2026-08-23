@@ -1537,8 +1537,7 @@ function UpdateOptions()
     for option in GameInfo.GameOptions{Visible = 1} do	
 			if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
 					and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"
-					and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS"
-					and string.find(option.Type or "", "GAMEOPTION_VARIANT_", 1, true) ~= 1) then 
+					and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS") then 
 				local savedValue = PreGame.GetGameOption(option.Type);
 				if(savedValue ~= nil and savedValue == 1) then
 					local controlTable = g_AdvancedOptionIM:GetInstance();
@@ -1548,7 +1547,7 @@ function UpdateOptions()
 				end
 			end
 		end
-
+		
 		-- Update scrollable panel
 		Controls.AdvancedOptions:CalculateSize();
 		Controls.GameOptionsSummary:CalculateInternalSize();
