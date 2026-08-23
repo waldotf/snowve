@@ -18450,12 +18450,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_HELP"> 
 			<Text>
-				Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food from Fish and Crab, +1 [ICON_GOLD] Gold from Pearls and Whales, and +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Coral. City must be coastal.
+				Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Fish, Crab, Pearls, Whales and Coral. City must be coastal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_STRAT"> 
 			<Text>
-				Build Nan Madol in a coastal city to turn marine resources into reliable yields. It provides a Great Engineer point and boosts Fish, Crab, Pearls, Whales, and Coral.
+				Build Nan Madol in a coastal city ringed by sea resources. Every Fish, Crab, Pearl, Whale and Coral the city works yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture, and the wonder provides a [ICON_GREAT_ENGINEER] Great Engineer point.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_DESC"> 
@@ -18466,16 +18466,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_QUOTE"> 
 			<Text>
 				"The stone city of Nan Madol rises from the sea, a kingdom of canals, labor, and memory."
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_NAN_MADOL_DUMMY"> 
-			<Text>
-				Nan Madol Yield
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_NAN_MADOL_DUMMY_HELP"> 
-			<Text>
-				+1 [ICON_FOOD] Food from Fish and Crab, +1 [ICON_GOLD] Gold from Pearls and Whales, and +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Coral.
 			</Text>
 		</Replace>
 
