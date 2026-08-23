@@ -98090,7 +98090,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>500</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -98198,7 +98198,7 @@ Fruitstrike
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
-			<FreeBuilding>BUILDINGCLASS_OBSERVATORY</FreeBuilding>
+			<FreeBuildingThisCity>BUILDINGCLASS_OBSERVATORY</FreeBuildingThisCity>
 		</Row>
 		<Row> 
 			<Type>BUILDING_GOLEM_SACRIFICE_DECLINE</Type> 

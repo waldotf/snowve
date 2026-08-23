@@ -11922,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.19.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.19.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13467,7 +13467,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD"> 
 			<Text>
-				Holy Sites provide +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold
+				Holy Sites provide +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT"> 
@@ -18348,12 +18348,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_HELP"> 
 			<Text>
-				Provides a free Observatory in this city and +1 [ICON_RESEARCH] Scientist point. Mountains (including mountain natural wonders) worked by this city provide +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture. Must be built near a Mountain.
+				Provides a free Observatory in this city and +1 [ICON_GREAT_SCIENTIST] Scientist point. Mountains (including mountain natural wonders) worked by this city provide +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture. Must be built near a Mountain.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_STRAT"> 
 			<Text>
-				Build Maragheh Observatory in a city that works Mountains (including mountain natural wonders) for a free Observatory, a boost to Food, Production and Culture from every such tile, and a [ICON_RESEARCH] Scientist point to help push forward your empire's research.
+				Build Maragheh Observatory in a city that works Mountains (including mountain natural wonders) for a free Observatory, a boost to Food, Production and Culture from every such tile, and a [ICON_GREAT_SCIENTIST] Scientist point to help push forward your empire's research.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_DESC"> 
@@ -66843,7 +66843,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.19.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.19.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101523,7 +101523,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.19.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.19.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -143464,7 +143464,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
-			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold.</Text>
+			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
