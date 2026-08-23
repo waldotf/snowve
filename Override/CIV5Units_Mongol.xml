@@ -8595,7 +8595,7 @@
 			<Text>Synagogues</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness).</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings).</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_BELIEF_HOLY_TEMPLE_SHORT">
@@ -14517,7 +14517,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES"> 
 			<Text>
-				Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production, +15% [ICON_PRODUCTION] Production when constructing Buildings)
+				Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT"> 
@@ -142772,7 +142772,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">

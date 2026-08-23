@@ -50530,7 +50530,7 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_SYNAGOGUE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_VIHARA</BuildingType>
@@ -94268,6 +94268,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<FaithCost>225</FaithCost>
 			<Happiness>1</Happiness>
+			<BuildingProductionModifier>10</BuildingProductionModifier>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
