@@ -18341,6 +18341,33 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 
+		<Replace Tag="TXT_KEY_BUILDING_MARAGHEH"> 
+			<Text>
+				Maragheh Observatory
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_HELP"> 
+			<Text>
+				Provides a free Observatory in this city and +1 [ICON_RESEARCH] Scientist point. Mountains (including mountain natural wonders) worked by this city provide +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture. Must be built near a Mountain.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_STRAT"> 
+			<Text>
+				Build Maragheh Observatory in a city that works Mountains (including mountain natural wonders) for a free Observatory, a boost to Food, Production and Culture from every such tile, and a [ICON_RESEARCH] Scientist point to help push forward your empire's research.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_DESC"> 
+			<Text>
+				The Maragheh Observatory was a major astronomical center built in 13th-century Persia, gathering scholars from across the Islamic world to chart the heavens and refine the calendar. Its domed towers and instruments made it one of the most advanced scientific institutions of its age.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_QUOTE"> 
+			<Text>
+				"Look at the sky above us, so vast and endless. Are we not, each of us, a child of that immensity?"
+			</Text>
+		</Replace>
+
+
 		<Replace Tag="TXT_KEY_BUILDING_ULUG_DESC"> 
 			<Text>
 				Ulugh Beg's Observatory
