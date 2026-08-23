@@ -28947,7 +28947,7 @@ Fruitstrike
 			<BeliefType>BELIEF_JESUIT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JESUIT</BeliefType>
@@ -50846,6 +50846,11 @@ Fruitstrike
 			<BuildingType>BUILDING_SWISS_SKI_RESORT_MOUNTAIN</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_YieldChanges>
 
@@ -97691,11 +97696,11 @@ Fruitstrike
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
 			<CityWall>false</CityWall> 
 			<DisplayPosition>2</DisplayPosition> 
-			<PortraitIndex>7</PortraitIndex> 
-			<WonderSplashImage>TEMPLO_splash.dds</WonderSplashImage> 
+			<PortraitIndex>0</PortraitIndex> 
+			<WonderSplashImage>golem_splash.dds</WonderSplashImage> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
 			<WonderSplashAudio>AS2D_WONDER_SPEECH_TERRACOTTA_ARMY</WonderSplashAudio> 
-			<IconAtlas>EXPANSION_TECH_ATLAS_1</IconAtlas>
+			<IconAtlas>GOLEM_WONDER</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation> 
 			<ArtInfoEraVariation>false</ArtInfoEraVariation> 
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation> 

@@ -13642,7 +13642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD"> 
 			<Text>
-				+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT"> 
@@ -142958,7 +142958,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +2 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +2 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -142995,12 +142995,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Shrines, +3 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+4 [ICON_CULTURE] Culture +4 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
