@@ -330,6 +330,28 @@ function Piety_AddHolyCityFoodOnFound(playerID, holyCityID, belief1, belief2, be
 end
 GameEvents.ReligionFounded.Add(Piety_AddHolyCityFoodOnFound)
 
+-- City of God: free Great Prophet when this Reformation belief is picked
+-- author: snowve
+function CityOfGod_FreeProphetOnReformation(playerID, religionID, beliefID)
+	local player = Players[playerID]
+	if (player:IsEverAlive() and beliefID == GameInfoTypes["BELIEF_CITY_OF_GOD"]) then
+		local pCity = nil
+		for city in player:Cities() do
+			if city:IsHolyCityAnyReligion() then
+				pCity = city
+				break
+			end
+		end
+		if pCity == nil then
+			pCity = player:GetCapitalCity()
+		end
+		if pCity ~= nil then
+			player:InitUnit(GameInfoTypes["UNIT_PROPHET"], pCity:GetX(), pCity:GetY())
+		end
+	end
+end
+GameEvents.ReformationAdded.Add(CityOfGod_FreeProphetOnReformation)
+
 
 function Patronage_MC_OnPolicyAdopted(playerID, policyID)
 	
@@ -496,7 +518,7 @@ GameEvents.CityConstructed.Add(GolemSacrificeNotification)
 
 -- Fertility Rites Pantheon City Growth Reward
 local fertilityRitesBeliefID = GameInfoTypes["BELIEF_FERTILITY_RITES"]
-local fertilityRitesFaithReward = 10
+local fertilityRitesFaithReward = 15
 local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
 local function ReligionHasFertilityRites(religionID)
 	if not religionID or religionID == -1 or religionID == pantheonReligionID then

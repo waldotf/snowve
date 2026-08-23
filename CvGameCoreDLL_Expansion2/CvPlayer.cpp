@@ -62,7 +62,7 @@
 // Version 1 
 //	 * CvPlayer save version reset for expansion pack 2.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 16;
+const int g_CurrentCvPlayerVersion = 17;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -193,6 +193,8 @@ CvPlayer::CvPlayer() :
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
+	, m_iBuildingHammersSpent(0)
+	, m_iUnitHammersSpent(0)
 	, m_iKingsdayCount(0)
 	, m_iTotalScience(0)
 	, m_bMayaBoostScientist(false)
@@ -925,6 +927,8 @@ void CvPlayer::uninit()
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
+	m_iBuildingHammersSpent = 0;
+	m_iUnitHammersSpent = 0;
 	m_iKingsdayCount = 0;
 	m_iTotalScience = 0;
 	m_bMayaBoostScientist = 0;
@@ -10196,6 +10200,26 @@ int CvPlayer::GetGoldSpentUpgrades() const
 void CvPlayer::ChangeGoldSpentUpgrades(int iChange)
 {
 	m_iGoldSpentUpgrades += iChange;
+}
+
+int CvPlayer::GetBuildingHammersSpent() const
+{
+	return m_iBuildingHammersSpent;
+}
+
+void CvPlayer::ChangeBuildingHammersSpent(int iChange)
+{
+	m_iBuildingHammersSpent += iChange;
+}
+
+int CvPlayer::GetUnitHammersSpent() const
+{
+	return m_iUnitHammersSpent;
+}
+
+void CvPlayer::ChangeUnitHammersSpent(int iChange)
+{
+	m_iUnitHammersSpent += iChange;
 }
 
 int CvPlayer::GetKingsdayCount() const
@@ -25369,6 +25393,16 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iTurnsStagnated;
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
+		if(nVersion >= 17)
+		{
+			kStream >> m_iBuildingHammersSpent;
+			kStream >> m_iUnitHammersSpent;
+		}
+		else
+		{
+			m_iBuildingHammersSpent = 0;
+			m_iUnitHammersSpent = 0;
+		}
 		kStream >> m_iKingsdayCount;
 		kStream >> m_iTotalScience;
 		kStream >> m_bMayaBoostScientist;
@@ -26029,6 +26063,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iTurnsStagnated;
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
+	kStream << m_iBuildingHammersSpent;
+	kStream << m_iUnitHammersSpent;
 	kStream << m_iKingsdayCount;
 	kStream << m_iTotalScience;
 	kStream << m_bMayaBoostScientist;
@@ -28742,6 +28778,10 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTBUYS"), iGameTurn, GetGoldSpentBuys());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTUPGRADES"), iGameTurn, GetGoldSpentUpgrades());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_BUILDINGHAMMERSSPENT"), iGameTurn, GetBuildingHammersSpent());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITHAMMERSSPENT"), iGameTurn, GetUnitHammersSpent());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
 

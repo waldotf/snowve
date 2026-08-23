@@ -8595,7 +8595,7 @@
 			<Text>Synagogues</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +3 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness).</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings).</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_BELIEF_HOLY_TEMPLE_SHORT">
@@ -11922,7 +11922,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.18.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.19.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13437,7 +13437,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC"> 
 			<Text>
-				Temples provide +2 [ICON_CULTURE] Culture in cities with 5 followers
+				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT"> 
@@ -13447,7 +13447,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ"> 
 			<Text>
-				+3 [ICON_CULTURE] Culture and -1 [ICON_GOLD] Gold from Temples
+				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT"> 
@@ -13642,7 +13642,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD"> 
 			<Text>
-				+1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT"> 
@@ -13652,7 +13652,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				5% faster [ICON_FOOD] Growth Rate. +10 [ICON_PEACE] Faith whenever a city grows.
+				5% faster [ICON_FOOD] Growth Rate. +15 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
@@ -14517,7 +14517,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES"> 
 			<Text>
-				Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_PRODUCTION] Production, +15% [ICON_PRODUCTION] Production when constructing Buildings)
+				Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT"> 
@@ -18312,6 +18312,58 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_GOLEM_SACRIFICE_DECLINE_HELP"> 
 			<Text>
 				Cherishing your Golem grants +5 [ICON_HAPPINESS_1] Happiness and +5 [ICON_CULTURE] Culture.
+			</Text>
+		</Replace>
+
+		<Replace Tag="TXT_KEY_BUILDING_NAN_MADOL"> 
+			<Text>
+				Nan Madol
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_HELP"> 
+			<Text>
+				Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Fish, Crab, Pearls, Whales and Coral. City must be coastal.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_STRAT"> 
+			<Text>
+				Build Nan Madol in a coastal city ringed by sea resources. Every Fish, Crab, Pearl, Whale and Coral the city works yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture, and the wonder provides a [ICON_GREAT_ENGINEER] Great Engineer point.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_DESC"> 
+			<Text>
+				Nan Madol is a monumental stone city built on a lagoon on Pohnpei, Micronesia. Constructed on a maze of artificial islets connected by canals, it was the ceremonial and political center of the Saudeleur dynasty and one of the most remarkable feats of Pacific engineering.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_QUOTE"> 
+			<Text>
+				"The stone city of Nan Madol rises from the sea, a kingdom of canals, labor, and memory."
+			</Text>
+		</Replace>
+
+		<Replace Tag="TXT_KEY_BUILDING_MARAGHEH"> 
+			<Text>
+				Maragheh Observatory
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_HELP"> 
+			<Text>
+				Provides a free Observatory in this city and +1 [ICON_RESEARCH] Scientist point. Mountains (including mountain natural wonders) worked by this city provide +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture. Must be built near a Mountain.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_STRAT"> 
+			<Text>
+				Build Maragheh Observatory in a city that works Mountains (including mountain natural wonders) for a free Observatory, a boost to Food, Production and Culture from every such tile, and a [ICON_RESEARCH] Scientist point to help push forward your empire's research.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_DESC"> 
+			<Text>
+				The Maragheh Observatory was a major astronomical center built in 13th-century Persia, gathering scholars from across the Islamic world to chart the heavens and refine the calendar. Its domed towers and instruments made it one of the most advanced scientific institutions of its age.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_QUOTE"> 
+			<Text>
+				"Look at the sky above us, so vast and endless. Are we not, each of us, a child of that immensity?"
 			</Text>
 		</Replace>
 
@@ -66791,7 +66843,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.18.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.19.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101471,7 +101523,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 7.18.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 7.19.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -120360,6 +120412,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
 			<Text>
 				Total [ICON_RESEARCH] Science
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_BUILDINGHAMMERSSPENT">
+			<Text>
+				Building [ICON_PRODUCTION] Hammers Spent
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT">
+			<Text>
+				Unit [ICON_PRODUCTION] Hammers Spent
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
@@ -141123,7 +141185,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_HELP"> 
 			<Text>
-				[ICON_GOLD] Gold cost of upgrading military units reduced by 33%.
+				[ICON_GOLD] Gold cost of upgrading military units reduced by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_QUOTE"> 
@@ -142737,7 +142799,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +3 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -142923,7 +142985,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Kabbalah</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT">
-			<Text>+4 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +2 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Libraries and +2 [ICON_PEACE] Faith and +3 [ICON_PRODUCTION] Production from Universities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_JESUIT_SHORT">
 			<Text>Jesuit Education</Text>
@@ -142960,12 +143022,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_BELIEF_FEED_WORLD" />
 		<Row Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from Shrines, +3 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
+				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+4 [ICON_CULTURE] Culture +4 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -143630,7 +143692,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
+				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free [ICON_GREAT_MUSICIAN] Great Musician.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
