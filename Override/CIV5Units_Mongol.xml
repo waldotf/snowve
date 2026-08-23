@@ -4445,6 +4445,60 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
 			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_GAME_VARIANTS">
+			<Text>Game Variants</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_GAME_VARIANTS_HELP">
+			<Text>Enables the Game Variants ruleset for this match. A notification lists the active variants at the start of the game.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MILITARY_REFORM">
+			<Text>Variant: Military Reform</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MILITARY_REFORM_HELP">
+			<Text>Cities gain +2 [ICON_CULTURE] Culture when they produce a unit.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_RELIGIOUS_FERVOR">
+			<Text>Variant: Religious Fervor</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_RELIGIOUS_FERVOR_HELP">
+			<Text>Cities with an established religion gain +1 [ICON_HAPPINESS_1] Happiness.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_FRIENDLY_NEIGHBOURS">
+			<Text>Variant: Friendly Neighbours</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_FRIENDLY_NEIGHBOURS_HELP">
+			<Text>Cities bordering a teammate gain +1 [ICON_CULTURE] Culture.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_OIL_SHORTAGE">
+			<Text>Variant: Oil Shortage</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_OIL_SHORTAGE_HELP">
+			<Text>[ICON_RES_OIL] Oil deposits are capped at 5 instead of 7.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CULTURAL_CENTER">
+			<Text>Variant: Cultural Center</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CULTURAL_CENTER_HELP">
+			<Text>Cities gain +1 [ICON_CULTURE] Culture for every 5 [ICON_CITIZEN] Population.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MARITIME_TRAFFIC">
+			<Text>Variant: Maritime Traffic</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MARITIME_TRAFFIC_HELP">
+			<Text>Coastal cities gain +2 [ICON_CULTURE] Culture.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FOCUS">
+			<Text>Variant: Industrial Focus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FOCUS_HELP">
+			<Text>Workshops provide +3 [ICON_PRODUCTION] Production instead of +2.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES">
+			<Text>Variant: Garrisoned Gates</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES_HELP">
+			<Text>Cities gain +1 [ICON_CULTURE] Culture for every 15 Combat Strength while garrisoned.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">

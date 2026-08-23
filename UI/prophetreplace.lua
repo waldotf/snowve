@@ -640,3 +640,209 @@ function FuturismGoldenAgeOnGreatWorkUnitSpawn(iPlayer, iUnit)
 end
 
 Events.SerialEventUnitCreated.Add(FuturismGoldenAgeOnGreatWorkUnitSpawn)
+
+-- ===========================================================================
+-- Game Variants (docs/variants.md) -- Phase 1: Lua/XML-only variants
+-- GAMEOPTION_GAME_VARIANTS is the master toggle; each sub-option only takes
+-- effect while it is also enabled. DLL-only variants (Brain Drain, Collective
+-- Research, Disruptive Technology, Industrialization, Expansionism, The
+-- Second Awakening, Defective Design) are a later pass.
+-- author: snowve
+-- ===========================================================================
+
+local VARIANT_OPTION_TYPES = {
+	"GAMEOPTION_VARIANT_MILITARY_REFORM",
+	"GAMEOPTION_VARIANT_RELIGIOUS_FERVOR",
+	"GAMEOPTION_VARIANT_FRIENDLY_NEIGHBOURS",
+	"GAMEOPTION_VARIANT_OIL_SHORTAGE",
+	"GAMEOPTION_VARIANT_CULTURAL_CENTER",
+	"GAMEOPTION_VARIANT_MARITIME_TRAFFIC",
+	"GAMEOPTION_VARIANT_INDUSTRIAL_FOCUS",
+	"GAMEOPTION_VARIANT_GARRISONED_GATES",
+}
+
+local VARIANT_OPTION_NAMES = {
+	GAMEOPTION_VARIANT_MILITARY_REFORM = "Military Reform",
+	GAMEOPTION_VARIANT_RELIGIOUS_FERVOR = "Religious Fervor",
+	GAMEOPTION_VARIANT_FRIENDLY_NEIGHBOURS = "Friendly Neighbours",
+	GAMEOPTION_VARIANT_OIL_SHORTAGE = "Oil Shortage",
+	GAMEOPTION_VARIANT_CULTURAL_CENTER = "Cultural Center",
+	GAMEOPTION_VARIANT_MARITIME_TRAFFIC = "Maritime Traffic",
+	GAMEOPTION_VARIANT_INDUSTRIAL_FOCUS = "Industrial Focus",
+	GAMEOPTION_VARIANT_GARRISONED_GATES = "Garrisoned Gates",
+}
+
+local iBuildingReligiousFervor = GameInfoTypes["BUILDING_VARIANT_RELIGIOUS_FERVOR"]
+local iBuildingIndustrialFocus = GameInfoTypes["BUILDING_VARIANT_INDUSTRIAL_FOCUS"]
+local iResourceOil = GameInfoTypes["RESOURCE_OIL"]
+
+local tVariantWorkshopBuildings = {}
+for building in GameInfo.Buildings() do
+	if building.BuildingClass == "BUILDINGCLASS_WORKSHOP" then
+		tVariantWorkshopBuildings[#tVariantWorkshopBuildings + 1] = building.ID
+	end
+end
+
+local function IsGameVariantsEnabled()
+	return Game.IsOption("GAMEOPTION_GAME_VARIANTS")
+end
+
+local function IsVariantOptionEnabled(sOptionType)
+	return IsGameVariantsEnabled() and Game.IsOption(sOptionType)
+end
+
+local function Variant_IsMajorPlayer(player)
+	return player ~= nil and player:IsAlive() and not player:IsMinorCiv() and not player:IsBarbarian()
+end
+
+local function Variant_CityHasAnyBuilding(city, tBuildingIds)
+	for _, buildingID in ipairs(tBuildingIds) do
+		if city:IsHasBuilding(buildingID) then
+			return true
+		end
+	end
+	return false
+end
+
+local function Variant_CityBordersTeammate(city, iPlayer, iTeam)
+	local iNumCityPlots = GameDefines.NUM_CITY_PLOTS or 37
+	for iPlotIndex = 0, iNumCityPlots - 1 do
+		local pCityPlot = city:GetCityIndexPlot(iPlotIndex)
+		if pCityPlot and pCityPlot:GetOwner() == iPlayer then
+			for iDirection = 0, DirectionTypes.NUM_DIRECTION_TYPES - 1 do
+				local pAdjacentPlot = Map.PlotDirection(pCityPlot:GetX(), pCityPlot:GetY(), iDirection)
+				if pAdjacentPlot then
+					local iAdjacentOwner = pAdjacentPlot:GetOwner()
+					if iAdjacentOwner ~= -1 and iAdjacentOwner ~= iPlayer then
+						local pAdjacentPlayer = Players[iAdjacentOwner]
+						if pAdjacentPlayer and pAdjacentPlayer:IsAlive() and pAdjacentPlayer:GetTeam() == iTeam then
+							return true
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- Toggles the hidden Religious Fervor / Industrial Focus buildings on/off
+-- each turn based on whether the city currently qualifies.
+local function Variant_RefreshCityToggles(city)
+	if iBuildingReligiousFervor then
+		local bWant = IsVariantOptionEnabled("GAMEOPTION_VARIANT_RELIGIOUS_FERVOR") and city:IsReligionInCity()
+		local bHave = city:IsHasBuilding(iBuildingReligiousFervor)
+		if bWant and not bHave then
+			city:SetNumRealBuilding(iBuildingReligiousFervor, 1)
+		elseif not bWant and bHave then
+			city:SetNumRealBuilding(iBuildingReligiousFervor, 0)
+		end
+	end
+
+	if iBuildingIndustrialFocus then
+		local bWant = IsVariantOptionEnabled("GAMEOPTION_VARIANT_INDUSTRIAL_FOCUS") and Variant_CityHasAnyBuilding(city, tVariantWorkshopBuildings)
+		local bHave = city:IsHasBuilding(iBuildingIndustrialFocus)
+		if bWant and not bHave then
+			city:SetNumRealBuilding(iBuildingIndustrialFocus, 1)
+		elseif not bWant and bHave then
+			city:SetNumRealBuilding(iBuildingIndustrialFocus, 0)
+		end
+	end
+end
+
+function GameVariants_OnPlayerDoTurn(iPlayer)
+	if not IsGameVariantsEnabled() then
+		return
+	end
+
+	local player = Players[iPlayer]
+	if not Variant_IsMajorPlayer(player) then
+		return
+	end
+
+	local iTeam = player:GetTeam()
+	local iTotalCulture = 0
+
+	local bFriendlyNeighbours = IsVariantOptionEnabled("GAMEOPTION_VARIANT_FRIENDLY_NEIGHBOURS")
+	local bCulturalCenter = IsVariantOptionEnabled("GAMEOPTION_VARIANT_CULTURAL_CENTER")
+	local bMaritimeTraffic = IsVariantOptionEnabled("GAMEOPTION_VARIANT_MARITIME_TRAFFIC")
+	local bGarrisonedGates = IsVariantOptionEnabled("GAMEOPTION_VARIANT_GARRISONED_GATES")
+
+	for city in player:Cities() do
+		Variant_RefreshCityToggles(city)
+
+		if bCulturalCenter then
+			iTotalCulture = iTotalCulture + math.floor(city:GetPopulation() / 5)
+		end
+
+		if bMaritimeTraffic and city:Plot() and city:Plot():IsCoastalLand() then
+			iTotalCulture = iTotalCulture + 2
+		end
+
+		if bGarrisonedGates and city:GetGarrisonedUnit() then
+			iTotalCulture = iTotalCulture + math.floor(city:GetStrengthValue() / 15)
+		end
+
+		if bFriendlyNeighbours and Variant_CityBordersTeammate(city, iPlayer, iTeam) then
+			iTotalCulture = iTotalCulture + 1
+		end
+	end
+
+	if iTotalCulture > 0 then
+		player:ChangeJONSCulture(iTotalCulture)
+	end
+end
+GameEvents.PlayerDoTurn.Add(GameVariants_OnPlayerDoTurn)
+
+-- CityTrained args are (iPlayer, iCityID, iUnitID, bGold, bFaith)
+function GameVariants_OnCityTrained(iPlayer, iCityID, iUnitID)
+	if not IsVariantOptionEnabled("GAMEOPTION_VARIANT_MILITARY_REFORM") then
+		return
+	end
+	local player = Players[iPlayer]
+	if Variant_IsMajorPlayer(player) and iUnitID ~= nil and iUnitID ~= -1 then
+		player:ChangeJONSCulture(2)
+	end
+end
+GameEvents.CityTrained.Add(GameVariants_OnCityTrained)
+
+function GameVariants_CapOilNodes()
+	if not IsVariantOptionEnabled("GAMEOPTION_VARIANT_OIL_SHORTAGE") then
+		return
+	end
+	if not iResourceOil then
+		return
+	end
+	for iPlotIndex = 0, Map.GetNumPlots() - 1 do
+		local pPlot = Map.GetPlotByIndex(iPlotIndex)
+		if pPlot and pPlot:GetResourceType(-1) == iResourceOil and pPlot:GetNumResource() > 5 then
+			pPlot:SetNumResource(iResourceOil, 5)
+		end
+	end
+end
+Events.SequenceGameInitComplete.Add(GameVariants_CapOilNodes)
+
+function GameVariants_AnnounceActiveVariants()
+	if not IsGameVariantsEnabled() then
+		return
+	end
+
+	local tActiveNames = {}
+	for _, sOptionType in ipairs(VARIANT_OPTION_TYPES) do
+		if Game.IsOption(sOptionType) then
+			tActiveNames[#tActiveNames + 1] = VARIANT_OPTION_NAMES[sOptionType]
+		end
+	end
+	if #tActiveNames == 0 then
+		return
+	end
+
+	local sMessage = "Game Variants active: " .. table.concat(tActiveNames, ", ")
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local player = Players[iPlayer]
+		if player and player:IsAlive() and player:IsHuman() then
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, sMessage, "Game Variants", -1, -1)
+		end
+	end
+end
+Events.SequenceGameInitComplete.Add(GameVariants_AnnounceActiveVariants)
