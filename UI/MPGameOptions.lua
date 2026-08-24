@@ -258,6 +258,84 @@ function SendGameOptionChanged()
 end
 
 -------------------------------------------------
+-- snowve Game Variants: "Number of Random Variants" host control.
+-- The pool is read live from GameInfo so it always matches whatever
+-- GAMEOPTION_VARIANT_* rows are registered (see docs/variants.md /
+-- Claude.md); nothing here is hardcoded to a specific variant list.
+-- No new synced storage is needed for the chosen count itself -- only
+-- the resulting GAMEOPTION_VARIANT_* booleans need to sync, and those
+-- already do via the same PreGame.SetGameOption/SendGameOptionChanged
+-- path used for every other checkbox on this screen. The edit box just
+-- displays however many of them currently happen to be true.
+-------------------------------------------------
+function GetVariantOptionTypes()
+	local tTypes = {};
+	for option in GameInfo.GameOptions{Visible = 1} do
+		if(option.Type ~= "GAMEOPTION_GAME_VARIANTS" and string.find(option.Type, "^GAMEOPTION_VARIANT_") ~= nil) then
+			table.insert(tTypes, option.Type);
+		end
+	end
+	return tTypes;
+end
+
+function GetVariantEnabledCount(tTypes)
+	local iCount = 0;
+	for _, sType in ipairs(tTypes) do
+		if(PreGame.GetGameOption(sType) == 1) then
+			iCount = iCount + 1;
+		end
+	end
+	return iCount;
+end
+
+-- Randomly turns exactly iCount of the pool on and the rest off. Always
+-- rerolls (even if iCount matches the current enabled count) so typing
+-- the same number again is a valid way to reroll.
+function RandomizeVariantCount(iCount)
+	local tTypes = GetVariantOptionTypes();
+	if(#tTypes == 0) then
+		return 0;
+	end
+	if(iCount == nil) then
+		iCount = 0;
+	end
+	iCount = math.floor(iCount);
+	if(iCount < 0) then
+		iCount = 0;
+	elseif(iCount > #tTypes) then
+		iCount = #tTypes;
+	end
+
+	-- Fisher-Yates shuffle, then flip the first iCount entries on.
+	for i = #tTypes, 2, -1 do
+		local j = math.random(i);
+		tTypes[i], tTypes[j] = tTypes[j], tTypes[i];
+	end
+	for i, sType in ipairs(tTypes) do
+		PreGame.SetGameOption(sType, i <= iCount);
+	end
+
+	return iCount;
+end
+
+-- Keeps the edit box text and visibility in sync with the current
+-- GAMEOPTION_GAME_VARIANTS state; call after any change that could
+-- affect either. bCanEdit mirrors the same host/permission check used
+-- for every other control on this screen.
+function RefreshVariantCountControl(bCanEdit)
+	if(bCanEdit == nil) then
+		bCanEdit = CanEditGameOptions();
+	end
+	local bVariantsOn = PreGame.GetGameOption("GAMEOPTION_GAME_VARIANTS") == 1;
+	Controls.VariantCountRow:SetHide(not bVariantsOn);
+	if(bVariantsOn) then
+		local tTypes = GetVariantOptionTypes();
+		Controls.VariantCountEdit:SetText(GetVariantEnabledCount(tTypes));
+		Controls.VariantCountEdit:SetDisabled(not bCanEdit);
+	end
+end
+
+-------------------------------------------------
 -- Make sure the civ selections have valid civs at their locations.
 -------------------------------------------------
 function ValidateCivSelections()
@@ -889,6 +967,22 @@ function OnMaxTurnsEditBoxChange()
 end
 Controls.MaxTurnsEdit:RegisterCallback( OnMaxTurnsEditBoxChange )
 
+----------------------------------------------------------------        
+----------------------------------------------------------------
+-- snowve Game Variants: host types a count, we immediately reroll that
+-- many variants on (see RandomizeVariantCount above) and broadcast the
+-- result the same way every other option on this screen syncs.
+function OnVariantCountEditBoxChange()
+	if(not CanEditGameOptions()) then
+		return;
+	end
+	local iRequested = tonumber(Controls.VariantCountEdit:GetText());
+	local iActual = RandomizeVariantCount(iRequested);
+	Controls.VariantCountEdit:SetText(iActual);
+	SendGameOptionChanged();
+end
+Controls.VariantCountEdit:RegisterCallback( OnVariantCountEditBoxChange )
+
 -------------------------------------------------
 -------------------------------------------------
 function OnMaxTurnsChecked()
@@ -1162,6 +1256,8 @@ function RefreshGameOptions()
 				SendGameOptionChanged();
 				if(option.Type == "GAMEOPTION_PITBOSS") then
 					RefreshTurnTimerUnits();
+				elseif(option.Type == "GAMEOPTION_GAME_VARIANTS") then
+					RefreshVariantCountControl(bCanEdit);
 				end
 			end);
 		else
@@ -1190,6 +1286,9 @@ function RefreshGameOptions()
 
 	-- Set turn timer units label.
 	RefreshTurnTimerUnits();
+
+	-- snowve Game Variants: sync the random-count edit box.
+	RefreshVariantCountControl(bCanEdit);
 
 	local bCanEditDLC = CanEditDLCGameOptions();
 	---------------------------------

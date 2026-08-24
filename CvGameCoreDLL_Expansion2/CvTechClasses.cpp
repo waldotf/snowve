@@ -2206,6 +2206,15 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 	iCost *= std::max(0, ((GC.getTECH_COST_EXTRA_TEAM_MEMBER_MODIFIER() * (m_pTeam->getNumMembers() - 1)) + 100));
 	iCost /= 100;
 
+	// snowve Game Variants: Disruptive Technology -- an additional 5% tech
+	// cost per teammate on top of the base team-member modifier above.
+	// See docs/variants.md.
+	if (GC.getGame().isOption("GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY"))
+	{
+		iCost *= std::max(0, (5 * (m_pTeam->getNumMembers() - 1)) + 100);
+		iCost /= 100;
+	}
+
 #ifdef AUI_TECH_FIX_TEAMER_RESEARCH_COSTS
 	// Adjust to the players' research modifier
 	int iResearchMod = MAX(1, m_pTeam->calculateResearchModifier(eTech));
@@ -2213,6 +2222,19 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 
 	// Mod for City Count
 	int iCityCountMod = GC.getMap().getWorldInfo().GetNumCitiesTechCostMod();	// Default is 40, gets smaller on larger maps
+
+	// snowve Game Variants: Brain Drain doubles the per-city research cost
+	// penalty; Collective Research removes it entirely. Mutually exclusive --
+	// if both are somehow enabled, Brain Drain wins. See docs/variants.md.
+	if (GC.getGame().isOption("GAMEOPTION_VARIANT_BRAIN_DRAIN"))
+	{
+		iCityCountMod *= 2;
+	}
+	else if (GC.getGame().isOption("GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH"))
+	{
+		iCityCountMod = 0;
+	}
+
 
 	// NQMP GJS - new Dictatorship of the Proletariat i.e. Communism BEGIN
 	int iWeightedResearchModDiscount = 0;

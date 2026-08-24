@@ -122,6 +122,20 @@
               </Stack>
             </Box>
 
+            <!-- Game Variants: Random Count (snowve) -->
+            <Box Anchor="L,T" Size="480,24" Offset="20,0" Color="255,255,255,0" ID="VariantCountRow" >
+              <Stack ID="VariantCountStack" Anchor="L,T" Size="463,32" Offset="10,0" StackGrowth="Right">
+                <Box Anchor="L,C"  Size="330,32" Color="255,255,200,0" >
+                  <Label Anchor="L,C" TextAnchorSide="Right" Offset="40,0" String="TXT_KEY_GAME_OPTION_VARIANT_RANDOM_COUNT" ToolTip="TXT_KEY_GAME_OPTION_VARIANT_RANDOM_COUNT_HELP" Font="TwCenMT20" />
+                </Box>
+                <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="VariantCountEditbox">
+                  <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                    <EditBox Size="30,18" Anchor="L,C" ID="VariantCountEdit" Font="TwCenMT14" NumberInput="1" MaxLength="2" CallOnChar="1" />
+                  </Box>
+                </Box>
+              </Stack>
+            </Box>
+
             <!-- List of Check Boxes -->
             <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 

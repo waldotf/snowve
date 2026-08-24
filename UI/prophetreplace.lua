@@ -642,11 +642,14 @@ end
 Events.SerialEventUnitCreated.Add(FuturismGoldenAgeOnGreatWorkUnitSpawn)
 
 -- ===========================================================================
--- Game Variants (docs/variants.md) -- Phase 1: Lua/XML-only variants
+-- Game Variants (docs/variants.md) -- Phase 1 + Phase 2
 -- GAMEOPTION_GAME_VARIANTS is the master toggle; each sub-option only takes
--- effect while it is also enabled. DLL-only variants (Brain Drain, Collective
--- Research, Disruptive Technology, Industrialization, Expansionism, The
--- Second Awakening, Defective Design) are a later pass.
+-- effect while it is also enabled. Brain Drain, Collective Research,
+-- Disruptive Technology, Industrialization's ideology gate, Expansionism,
+-- The Second Awakening are DLL-side (see CvCity.cpp / CvTechClasses.cpp /
+-- CvPolicyClasses.cpp) and only take effect once the DLL is rebuilt; their
+-- GAMEOPTION rows and notification text are wired up here regardless.
+-- Defective Design and Cultivation are not implemented yet (see Claude.md).
 -- author: snowve
 -- ===========================================================================
 
@@ -659,6 +662,15 @@ local VARIANT_OPTION_TYPES = {
 	"GAMEOPTION_VARIANT_MARITIME_TRAFFIC",
 	"GAMEOPTION_VARIANT_INDUSTRIAL_FOCUS",
 	"GAMEOPTION_VARIANT_GARRISONED_GATES",
+	"GAMEOPTION_VARIANT_EXPANSIONISM",
+	"GAMEOPTION_VARIANT_BRAIN_DRAIN",
+	"GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH",
+	"GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY",
+	"GAMEOPTION_VARIANT_INDUSTRIALIZATION",
+	"GAMEOPTION_VARIANT_SECOND_AWAKENING",
+	"GAMEOPTION_VARIANT_CONNECTIVITY",
+	"GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE",
+	"GAMEOPTION_VARIANT_CARAVAN_KINGDOM",
 }
 
 local VARIANT_OPTION_NAMES = {
@@ -670,11 +682,22 @@ local VARIANT_OPTION_NAMES = {
 	GAMEOPTION_VARIANT_MARITIME_TRAFFIC = "Maritime Traffic",
 	GAMEOPTION_VARIANT_INDUSTRIAL_FOCUS = "Industrial Focus",
 	GAMEOPTION_VARIANT_GARRISONED_GATES = "Garrisoned Gates",
+	GAMEOPTION_VARIANT_EXPANSIONISM = "Expansionism",
+	GAMEOPTION_VARIANT_BRAIN_DRAIN = "Brain Drain",
+	GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH = "Collective Research",
+	GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY = "Disruptive Technology",
+	GAMEOPTION_VARIANT_INDUSTRIALIZATION = "Industrialization",
+	GAMEOPTION_VARIANT_SECOND_AWAKENING = "The Second Awakening",
+	GAMEOPTION_VARIANT_CONNECTIVITY = "Connectivity",
+	GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE = "Industrial Fatigue",
+	GAMEOPTION_VARIANT_CARAVAN_KINGDOM = "Caravan Kingdom",
 }
 
 local iBuildingReligiousFervor = GameInfoTypes["BUILDING_VARIANT_RELIGIOUS_FERVOR"]
 local iBuildingIndustrialFocus = GameInfoTypes["BUILDING_VARIANT_INDUSTRIAL_FOCUS"]
 local iResourceOil = GameInfoTypes["RESOURCE_OIL"]
+local iResourceCoal = GameInfoTypes["RESOURCE_COAL"]
+local iBuildingFactory = GameInfoTypes["BUILDING_FACTORY"]
 
 local tVariantWorkshopBuildings = {}
 for building in GameInfo.Buildings() do
@@ -762,11 +785,14 @@ function GameVariants_OnPlayerDoTurn(iPlayer)
 
 	local iTeam = player:GetTeam()
 	local iTotalCulture = 0
+	local iTotalGold = 0
 
 	local bFriendlyNeighbours = IsVariantOptionEnabled("GAMEOPTION_VARIANT_FRIENDLY_NEIGHBOURS")
 	local bCulturalCenter = IsVariantOptionEnabled("GAMEOPTION_VARIANT_CULTURAL_CENTER")
 	local bMaritimeTraffic = IsVariantOptionEnabled("GAMEOPTION_VARIANT_MARITIME_TRAFFIC")
 	local bGarrisonedGates = IsVariantOptionEnabled("GAMEOPTION_VARIANT_GARRISONED_GATES")
+	local bConnectivity = IsVariantOptionEnabled("GAMEOPTION_VARIANT_CONNECTIVITY")
+	local bCaravanKingdom = IsVariantOptionEnabled("GAMEOPTION_VARIANT_CARAVAN_KINGDOM")
 
 	for city in player:Cities() do
 		Variant_RefreshCityToggles(city)
@@ -788,8 +814,29 @@ function GameVariants_OnPlayerDoTurn(iPlayer)
 		end
 	end
 
+	-- Connectivity / Caravan Kingdom both key off this player's outgoing Land
+	-- (Caravan) trade routes -- GetTradeRoutes() only returns routes this
+	-- player originates, so no ownership check is needed on FromCity.
+	if bConnectivity or bCaravanKingdom then
+		for _, tRoute in ipairs(player:GetTradeRoutes()) do
+			if tRoute.Domain == DomainTypes.DOMAIN_LAND then
+				if bConnectivity then
+					iTotalCulture = iTotalCulture + 1
+					iTotalGold = iTotalGold + 1
+				end
+				if bCaravanKingdom then
+					iTotalCulture = iTotalCulture + 1
+					iTotalGold = iTotalGold + 2
+				end
+			end
+		end
+	end
+
 	if iTotalCulture > 0 then
 		player:ChangeJONSCulture(iTotalCulture)
+	end
+	if iTotalGold > 0 then
+		player:ChangeGold(iTotalGold)
 	end
 end
 GameEvents.PlayerDoTurn.Add(GameVariants_OnPlayerDoTurn)
@@ -821,6 +868,28 @@ function GameVariants_CapOilNodes()
 	end
 end
 Events.SequenceGameInitComplete.Add(GameVariants_CapOilNodes)
+
+-- Industrialization and Industrial Fatigue both require Coal to build a
+-- Factory. GameEvents.CityCanConstruct fires for every building eligibility
+-- check; returning false here blocks construction (any listener returning
+-- false blocks it, so this only ever adds a restriction, never removes one).
+function GameVariants_OnCityCanConstruct(iPlayer, iCityID, iBuildingType)
+	if iBuildingType ~= iBuildingFactory or not iResourceCoal then
+		return true
+	end
+	if not (IsVariantOptionEnabled("GAMEOPTION_VARIANT_INDUSTRIALIZATION") or IsVariantOptionEnabled("GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE")) then
+		return true
+	end
+	local player = Players[iPlayer]
+	if not player then
+		return true
+	end
+	if player:GetNumResourceAvailable(iResourceCoal, true) <= 0 then
+		return false
+	end
+	return true
+end
+GameEvents.CityCanConstruct.Add(GameVariants_OnCityCanConstruct)
 
 function GameVariants_AnnounceActiveVariants()
 	if not IsGameVariantsEnabled() then

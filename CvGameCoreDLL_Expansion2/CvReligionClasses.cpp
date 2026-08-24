@@ -2273,6 +2273,18 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 					}
 				}
 			}
+
+			// snowve Game Variants: Caravan Kingdom -- trade-route-driven
+			// religious pressure is boosted 50%. This applies to any trade
+			// connection reaching this point (both Caravan and Cargo Ship
+			// routes go through IsCityConnectedFromCityToCity, which does not
+			// expose the route's Domain here) -- see docs/variants.md for the
+			// caveat that this is not narrowed to land Caravans specifically.
+			if (GC.getGame().isOption("GAMEOPTION_VARIANT_CARAVAN_KINGDOM"))
+			{
+				iPressure *= 150;
+				iPressure /= 100;
+			}
 		}
 
 		// If we are spreading to a friendly city state, increase the effectiveness if we have the right belief

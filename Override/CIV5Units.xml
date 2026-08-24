@@ -57644,7 +57644,7 @@ Fruitstrike
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<XBuiltTriggersIdeologyChoice>3</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
 			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
@@ -153862,6 +153862,96 @@ Fruitstrike
 			<Type>GAMEOPTION_VARIANT_GARRISONED_GATES</Type>
 			<Description>TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES</Description>
 			<Help>TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>59</ID>
+			<Type>GAMEOPTION_VARIANT_EXPANSIONISM</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>60</ID>
+			<Type>GAMEOPTION_VARIANT_BRAIN_DRAIN</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>61</ID>
+			<Type>GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>62</ID>
+			<Type>GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>63</ID>
+			<Type>GAMEOPTION_VARIANT_INDUSTRIALIZATION</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>64</ID>
+			<Type>GAMEOPTION_VARIANT_SECOND_AWAKENING</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>65</ID>
+			<Type>GAMEOPTION_VARIANT_CONNECTIVITY</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>66</ID>
+			<Type>GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FATIGUE</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FATIGUE_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>67</ID>
+			<Type>GAMEOPTION_VARIANT_CARAVAN_KINGDOM</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM_HELP</Help>
 			<Default>false</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>

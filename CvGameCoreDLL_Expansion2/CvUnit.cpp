@@ -11572,7 +11572,7 @@ BuildTypes CvUnit::getBuildType() const
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
+int CvUnit::workRate(bool bMax, BuildTypes eBuild) const
 {
 	VALIDATE_OBJECT
 	int iRate;
@@ -11596,6 +11596,31 @@ int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
 	{
 		iRate *= std::max(0, (GC.getGame().getHandicapInfo().getAIWorkRateModifier() + 100));
 		iRate /= 100;
+	}
+
+	// snowve Game Variants: Connectivity doubles Road build speed; Industrial
+	// Fatigue doubles the speed of improving a Coal resource. Both read the
+	// unit's current plot, which is valid here since workRate() is only ever
+	// evaluated for the plot a Worker is actively building on. See
+	// docs/variants.md.
+	if(eBuild != NO_BUILD)
+	{
+		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
+		if(pkBuildInfo)
+		{
+			if(GC.getGame().isOption("GAMEOPTION_VARIANT_CONNECTIVITY") && pkBuildInfo->getRoute() == ROUTE_ROAD)
+			{
+				iRate *= 2;
+			}
+			else if(GC.getGame().isOption("GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE") && pkBuildInfo->getImprovement() != NO_IMPROVEMENT && plot() != NULL)
+			{
+				ResourceTypes eCoal = (ResourceTypes) GC.getInfoTypeForString("RESOURCE_COAL", true);
+				if(eCoal != NO_RESOURCE && plot()->getResourceType() == eCoal)
+				{
+					iRate *= 2;
+				}
+			}
+		}
 	}
 
 	return iRate;

@@ -4689,7 +4689,11 @@ bool CvPlayerPolicies::IsTimeToChooseIdeology() const
 	}
 
 	// Check for the right number of buildings of a certain type (3 factories)
-	else
+	// snowve Game Variants: Industrialization -- only take this early-out
+	// path (ideology available once N factories are built, rather than
+	// waiting to fully leave the Industrial Era) when the variant is on.
+	// See docs/variants.md.
+	else if (GC.getGame().isOption("GAMEOPTION_VARIANT_INDUSTRIALIZATION"))
 	{
 		CvBuildingXMLEntries* pkGameBuildings = GC.GetGameBuildings();
 		CvCivilizationInfo* pkInfo = GC.getCivilizationInfo(m_pPlayer->getCivilizationType());

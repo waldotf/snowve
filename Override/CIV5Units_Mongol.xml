@@ -4499,6 +4499,66 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES_HELP">
 			<Text>Cities gain +1 [ICON_CULTURE] Culture for every 15 Combat Strength while garrisoned.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM">
+			<Text>Variant: Expansionism</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM_HELP">
+			<Text>Settlers cost 25% less [ICON_PRODUCTION] Production. Workers cost 20% more [ICON_PRODUCTION] Production.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN">
+			<Text>Variant: Brain Drain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN_HELP">
+			<Text>The [ICON_RESEARCH] Science cost penalty per city is doubled, from 1% to 2%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH">
+			<Text>Variant: Collective Research</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH_HELP">
+			<Text>The [ICON_RESEARCH] Science cost penalty for number of cities is removed.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY">
+			<Text>Variant: Disruptive Technology</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY_HELP">
+			<Text>Technologies cost 5% more [ICON_RESEARCH] Science per teammate also researching them.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION">
+			<Text>Variant: Industrialization</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP">
+			<Text>Ideologies may be adopted once 3 Factories have been built, instead of waiting for the Modern Era. Factories require [ICON_RES_COAL] Coal.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING">
+			<Text>Variant: The Second Awakening</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING_HELP">
+			<Text>Prophets and Missionaries cost 25% less [ICON_PRODUCTION] Production.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY">
+			<Text>Variant: Connectivity</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY_HELP">
+			<Text>Roads are built in 3 turns. Cities gain +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold when connected to another city by trade route.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FATIGUE">
+			<Text>Variant: Industrial Fatigue</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FATIGUE_HELP">
+			<Text>Factories require [ICON_RES_COAL] Coal. Coal is improved at double Worker speed.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM">
+			<Text>Variant: Caravan Kingdom</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM_HELP">
+			<Text>Cities gain +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from an outgoing Caravan trade route. Caravan trade routes generate 50% more religious pressure.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_RANDOM_COUNT">
+			<Text>Number of Random Variants</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_RANDOM_COUNT_HELP">
+			<Text>When Game Variants is enabled, sets how many of the variants below get randomly turned on. Change this value to reroll the selection; the individual checkboxes above always show the current picks and can still be adjusted by hand afterward.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">

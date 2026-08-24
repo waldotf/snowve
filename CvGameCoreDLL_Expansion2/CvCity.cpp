@@ -5876,6 +5876,29 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 	}
 
 	// Domain bonus
+
+	// snowve Game Variants: Expansionism (Settlers 25% cheaper, Workers 20%
+	// more expensive) and The Second Awakening (Prophets/Missionaries 25%
+	// cheaper). See docs/variants.md.
+	if(GC.getGame().isOption("GAMEOPTION_VARIANT_EXPANSIONISM"))
+	{
+		if(pkUnitInfo->IsFound())
+		{
+			iMultiplier -= 25;
+		}
+		else if(pkUnitInfo->GetWorkRate() > 0 && pkUnitInfo->GetDomainType() == DOMAIN_LAND)
+		{
+			iMultiplier += 20;
+		}
+	}
+
+	if(GC.getGame().isOption("GAMEOPTION_VARIANT_SECOND_AWAKENING"))
+	{
+		if(pkUnitInfo->IsFoundReligion() || pkUnitInfo->IsSpreadReligion())
+		{
+			iMultiplier -= 25;
+		}
+	}
 	iTempMod = getDomainProductionModifier((DomainTypes)(pkUnitInfo->GetDomainType()));
 	iMultiplier += iTempMod;
 	if(toolTipSink && iTempMod)
