@@ -4,9 +4,12 @@
   <Image Anchor="C,C" Offset="0,0"  Size="1920,1200" ID="AtlasLogo" Texture="CivilzationVAtlas.dds" Hidden="1"/>
 
   <!-- mp buttons -->
-<Button ID="CivilopediaButton" Anchor="T,C" Size="200,30" Offset="0,10">
-  <Label Anchor="C,C" String="Civilopedia" Font="TwCenMT24" />
-</Button>
+  <!-- CivilopediaButton used to live here as a free-floating Button with
+       Anchor="T,C" (not a valid horizontal,vertical pair), which is why it
+       rendered adrift over the background at mid-left. It is now a normal
+       GridButton in the bottom button Stack, immediately right of Save Game.
+       The control ID is unchanged, so StagingRoom.lua's existing
+       RegisterCallback still binds to it. -->
 
 <Button ID="kRandomizerButton" Anchor="C,T" Size="500,20" Offset="0,25">
   <Label Anchor="C,T" String="Random Civ List" Font="TwCenMT24" />
@@ -144,6 +147,19 @@
       <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" ID="OptionName"/>
       <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="OptionDropDown"/>
     </Container>
+  </Instance>
+
+  <!-- snowve Game Variants: bottom-left enabled-variants panel entry.
+       Two stacked Labels rather than one combined string: Civ5 text markup has
+       no bold tag and this mod ships no bold font asset, so the header is made
+       prominent with a larger face plus FontStyle="Shadow" (which thickens the
+       glyph edge) against plain smaller body text. Both wrap; the inner Stack is
+       CalculateSize()d per entry so the outer Stack can size itself off it. -->
+  <Instance Name="VariantEnabledEntry">
+    <Stack ID="Root" Anchor="L,T" Offset="0,0" StackGrowth="Bottom" Padding="1">
+      <Label ID="Header" Anchor="L,T" Offset="0,0" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="346" />
+      <Label ID="Body" Anchor="L,T" Offset="0,0" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" WrapWidth="346" />
+    </Stack>
   </Instance>
 
   <Grid Size="960,Full" Anchor="C,B" Offset="0,-39" Style="Grid9DetailFive140" ID="MainGrid" >
@@ -379,6 +395,18 @@
           </Stack>
         </Box>
 
+        <!-- Game Variants Check & Random Count Dropdown (snowve) -->
+        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+          <Stack ID="VariantCountStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+            <Box Anchor="L,C"  Size="200,32" Color="255,255,200,0" >
+              <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_GAME_VARIANTS" ToolTip="TXT_KEY_GAME_OPTION_GAME_VARIANTS_HELP" IsChecked="0" ID="GameVariantsCheck" ConsumeMouse="1" />
+            </Box>
+            <Box Hidden="1" Anchor="L,C"  Size="90,27" Color="255,255,200,0" ID="VariantCountRow">
+              <PullDown Style="GenericPullDown" ScrollThreshold="400" Size="80,27" AutoSizePopUp="1" SpaceForScroll="0" ID="VariantCountPullDown" Offset="0,0" />
+            </Box>
+          </Stack>
+        </Box>
+
         <!-- List of Check Boxes -->
         <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 
@@ -436,6 +464,11 @@
         <!-- Save Button  -->
         <GridButton Anchor="R,B"  Style="SmallButton" Size="150,32"  Offset="0,0" StateOffsetIncrement="0,0" ID="SaveButton" Hidden="0" >
           <Label Anchor="C,C"  Offset="0,0"  String="TXT_KEY_ACTION_SAVE_NORMAL" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
+        </GridButton>
+
+        <!-- Civilopedia Button  -->
+        <GridButton Anchor="R,B"  Style="SmallButton" Size="150,32"  Offset="0,0" StateOffsetIncrement="0,0" ID="CivilopediaButton" Hidden="0" >
+          <Label Anchor="C,C"  Offset="0,0"  String="TXT_KEY_CIVILOPEDIA" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
         </GridButton>
 
         <!-- Strategic View Button  -->
@@ -547,6 +580,25 @@
     <Image Anchor="C,B" Offset="0,110" Texture="HorizontalTrim.dds" Size="924.5" />
 
   </Grid>
+
+  <!-- snowve Game Variants: bottom-left "enabled variants" status/reroll panel.
+       Anchored to the Context (screen), not to MainGrid, so it sits in the
+       literal bottom-left corner regardless of the options-list scroll state.
+       Hidden by default; RefreshVariantEnabledPanel (MPGameOptions.lua) shows
+       it whenever GAMEOPTION_GAME_VARIANTS is on and at least one variant is
+       enabled, for every player in the lobby (not just the host). -->
+  <Box ID="VariantEnabledPanel" Anchor="L,B" Offset="30,30" Size="400,430" Color="255,0,0,0" Hidden="1" ConsumeMouse="0">
+    <Grid ID="VariantEnabledGrid" Style="Grid9DetailFive140" Size="400,430" Anchor="C,C" ConsumeMouse="0">
+      <Label ID="VariantEnabledTitle" Anchor="C,T" Offset="0,16" String="TXT_KEY_GAME_OPTION_VARIANT_PANEL_TITLE" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+      <ScrollPanel ID="VariantEnabledScroll" Anchor="C,T" Offset="0,62" Size="370,318" Vertical="1" AutoScrollBar="1">
+        <Stack ID="VariantEnabledStack" Anchor="L,T" Offset="4,0" StackGrowth="Bottom" Padding="14" />
+        <ScrollBar Style="VertSlider" Anchor="R,C" Length="318" ID="VariantEnabledScrollBar" />
+      </ScrollPanel>
+      <Button ID="VariantRerollButton" Anchor="C,B" Offset="0,14" Size="150,28">
+        <Label Anchor="C,C" String="TXT_KEY_GAME_OPTION_VARIANT_REROLL" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+      </Button>
+    </Grid>
+  </Box>
 
   <Grid Size="400,210" ID="HotJoinPopup" Anchor="C,C" Offset="0,0" Padding="0,20" Style="Grid9DetailFive140" Hidden="1">
     <!-- Side treatments -->

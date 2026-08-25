@@ -57644,7 +57644,7 @@ Fruitstrike
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>3</XBuiltTriggersIdeologyChoice>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
 			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
@@ -153952,6 +153952,106 @@ Fruitstrike
 			<Type>GAMEOPTION_VARIANT_CARAVAN_KINGDOM</Type>
 			<Description>TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM</Description>
 			<Help>TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>68</ID>
+			<Type>GAMEOPTION_VARIANT_DUCKS_UNLIMITED</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_DUCKS_UNLIMITED</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_DUCKS_UNLIMITED_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>69</ID>
+			<Type>GAMEOPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>70</ID>
+			<Type>GAMEOPTION_VARIANT_SPRAWL</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_SPRAWL</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_SPRAWL_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>71</ID>
+			<Type>GAMEOPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>72</ID>
+			<Type>GAMEOPTION_VARIANT_IDEALISM</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_IDEALISM</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_IDEALISM_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>73</ID>
+			<Type>GAMEOPTION_VARIANT_DEFECTIVE_DESIGN</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_DEFECTIVE_DESIGN</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_DEFECTIVE_DESIGN_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>74</ID>
+			<Type>GAMEOPTION_VARIANT_AIR_SUPERIORITY</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_AIR_SUPERIORITY</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_AIR_SUPERIORITY_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>75</ID>
+			<Type>GAMEOPTION_VARIANT_SECRET_SOCIETIES</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_SECRET_SOCIETIES</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_SECRET_SOCIETIES_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>76</ID>
+			<Type>GAMEOPTION_VARIANT_CULTIVATION</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_CULTIVATION</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_CULTIVATION_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>77</ID>
+			<Type>GAMEOPTION_VARIANT_CONFORMITY</Type>
+			<Description>TXT_KEY_GAME_OPTION_VARIANT_CONFORMITY</Description>
+			<Help>TXT_KEY_GAME_OPTION_VARIANT_CONFORMITY_HELP</Help>
 			<Default>false</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>

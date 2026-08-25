@@ -414,6 +414,11 @@ public:
 
 	bool isOption(GameOptionTypes eIndex) const;
 	bool isOption(const char* pszOption) const;
+	// snowve Game Variants: a variant sub-option only counts as on when the
+	// master GAMEOPTION_GAME_VARIANTS toggle is also on. Use this at every
+	// GAMEOPTION_VARIANT_* site instead of a bare isOption(), so turning the
+	// master toggle off really does disable every variant. See docs/variants.md.
+	bool isVariantOption(const char* pszVariantOption) const;
 	void setOption(GameOptionTypes eIndex, bool bEnabled);
 	void setOption(const char* pszOption, bool bEnabled);
 

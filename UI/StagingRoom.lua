@@ -1535,9 +1535,14 @@ function UpdateOptions()
     end
     
     for option in GameInfo.GameOptions{Visible = 1} do	
+			-- snowve Game Variants: the individual GAMEOPTION_VARIANT_* rows are
+			-- kept out of this summary too -- with up to 17 of them they swamped
+			-- the list, and the bottom-left VariantEnabledPanel already shows the
+			-- enabled ones with their descriptions. See docs/variants.md.
 			if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
 					and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"
-					and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS") then 
+					and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS"
+					and string.find(option.Type, "^GAMEOPTION_VARIANT_") == nil) then 
 				local savedValue = PreGame.GetGameOption(option.Type);
 				if(savedValue ~= nil and savedValue == 1) then
 					local controlTable = g_AdvancedOptionIM:GetInstance();

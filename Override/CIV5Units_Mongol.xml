@@ -4473,7 +4473,7 @@
 			<Text>Variant: Oil Shortage</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_OIL_SHORTAGE_HELP">
-			<Text>[ICON_RES_OIL] Oil deposits are capped at 5 instead of 7.</Text>
+			<Text>[ICON_RES_OIL] Oil deposits yield 5 instead of 7.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CULTURAL_CENTER">
 			<Text>Variant: Cultural Center</Text>
@@ -4497,7 +4497,7 @@
 			<Text>Variant: Garrisoned Gates</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES_HELP">
-			<Text>Cities gain +1 [ICON_CULTURE] Culture for every 15 Combat Strength while garrisoned.</Text>
+			<Text>Cities gain +1 [ICON_CULTURE] Culture for every 15 [ICON_STRENGTH] Combat Strength while garrisoned.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM">
 			<Text>Variant: Expansionism</Text>
@@ -4527,13 +4527,13 @@
 			<Text>Variant: Industrialization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP">
-			<Text>Ideologies may be adopted once 3 Factories have been built, instead of waiting for the Modern Era. Factories require [ICON_RES_COAL] Coal.</Text>
+			<Text>Ideologies may be adopted once 3 Factories have been built, instead of waiting to leave the Industrial Era. Factories require [ICON_RES_COAL] Coal.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING">
 			<Text>Variant: The Second Awakening</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING_HELP">
-			<Text>Prophets and Missionaries cost 25% less [ICON_PRODUCTION] Production.</Text>
+			<Text>Prophets and Missionaries cost 25% less [ICON_PEACE] Faith.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY">
 			<Text>Variant: Connectivity</Text>
@@ -4551,13 +4551,79 @@
 			<Text>Variant: Caravan Kingdom</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM_HELP">
-			<Text>Cities gain +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from an outgoing Caravan trade route. Caravan trade routes generate 50% more religious pressure.</Text>
+			<Text>Cities gain +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from an outgoing Caravan trade route. Caravans generate 50% more religious pressure.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_RANDOM_COUNT">
-			<Text>Number of Random Variants</Text>
+			<Text>Number of Variants</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_RANDOM_COUNT_HELP">
-			<Text>When Game Variants is enabled, sets how many of the variants below get randomly turned on. Change this value to reroll the selection; the individual checkboxes above always show the current picks and can still be adjusted by hand afterward.</Text>
+			<Text>How many variants to enable. Picking a number randomly selects that many; picking it again rerolls. Enabled variants are listed in the panel at the bottom-left of this screen.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_PANEL_TITLE">
+			<Text>Enabled Variants</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_REROLL">
+			<Text>Reroll</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CONFORMITY">
+			<Text>Variant: Conformity</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CONFORMITY_HELP">
+			<Text>Religious beliefs may be chosen even if they have already been picked by another religion.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CULTIVATION">
+			<Text>Variant: Cultivation</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_CULTIVATION_HELP">
+			<Text>Spawn 5 extra Cows on non-resource tiles, in mirrored locations on both sides of the map. Pastures give +1 [ICON_CULTURE] Culture for all players.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_AIR_SUPERIORITY">
+			<Text>Variant: Air Superiority</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_AIR_SUPERIORITY_HELP">
+			<Text>All planes gain +10% [ICON_STRENGTH] Combat Strength.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SECRET_SOCIETIES">
+			<Text>Variant: Secret Societies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SECRET_SOCIETIES_HELP">
+			<Text>Demographics and scores for the other team are hidden until turn 50</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DEFECTIVE_DESIGN">
+			<Text>Variant: Defective Design</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DEFECTIVE_DESIGN_HELP">
+			<Text>Armoured units lose their +50% bonus against land units, and gain +15% [ICON_STRENGTH] Combat Strength instead.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DUCKS_UNLIMITED">
+			<Text>Variant: Ducks Unlimited</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_DUCKS_UNLIMITED_HELP">
+			<Text>Aqueducts carry over 50% [ICON_FOOD] Food on growth instead of 40%, but cost as much [ICON_PRODUCTION] Production as a Workshop.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA">
+			<Text>Variant: Magistry Religiovedeniya</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA_HELP">
+			<Text>No restrictions on piety.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SPRAWL">
+			<Text>Variant: Sprawl</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_SPRAWL_HELP">
+			<Text>Cities may be founded two tiles apart instead of three.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS">
+			<Text>Variant: Mountains over Mountains</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS_HELP">
+			<Text>Civilian units may cross mountains at normal [ICON_MOVES] Movement cost. Any unit ending its turn on a mountain takes 50 damage.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_IDEALISM">
+			<Text>Variant: Idealism</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_VARIANT_IDEALISM_HELP">
+			<Text>Each cultural specialist worked in a city gives +10% [ICON_GREAT_PEOPLE] Great Person generation to its own type, and -5% to Scientists, Merchants and Engineers.</Text>
 		</Row>
 	<!-- --> 
 

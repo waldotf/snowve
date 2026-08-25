@@ -7,6 +7,26 @@ include( "InstanceManager" );
 
 local g_pLocalTeam = Teams[ Players[ Game.GetActivePlayer() ]:GetTeam() ];
 local g_bRebuildMPList = false;
+-- snowve Game Variants: Secret Societies. Normally every player's score is
+-- shown as 0 until turn 10. With the variant on, your OWN team's score stays
+-- visible throughout and every other team's is hidden until turn 50 instead.
+function Variant_ShouldHideScore( pPlayer, iTurn )
+	if pPlayer == nil then
+		return true;
+	end
+
+	if not (Game.IsOption("GAMEOPTION_GAME_VARIANTS") and Game.IsOption("GAMEOPTION_VARIANT_SECRET_SOCIETIES")) then
+		return iTurn <= 10;     -- unchanged default behaviour
+	end
+
+	local pActive = Players[Game.GetActivePlayer()];
+	if pActive ~= nil and pPlayer:GetTeam() == pActive:GetTeam() then
+		return false;           -- your own team is always visible
+	end
+
+	return iTurn < 50;
+end
+
 local g_SortTable = {};
 local g_PlayerEntries = {};
 local g_TeamEntries = {};
@@ -221,13 +241,18 @@ function UpdatePlayerData( pPlayer, controlTable )
     
     -- score
 	local iTurn = Game.GetGameTurn();
-	if iTurn <= 10 then
+	local bHideScore = Variant_ShouldHideScore( pPlayer, iTurn );
+	if bHideScore then
 	controlTable.Score:SetText( "0" );
 	else
     controlTable.Score:SetText( pPlayer:GetScore() );
 	end
 	if(sortByPlayerID(pPlayer)) then
 		g_SortTable[ tostring( controlTable.Root ) ] = GameDefines.MAX_PLAYERS - pPlayer:GetID();
+	elseif(bHideScore) then
+		-- Sorting by the real score would leak the ranking the score itself is
+		-- being hidden to conceal, so hidden players sort as 0 too.
+		g_SortTable[ tostring( controlTable.Root ) ] = 0;
 	else
     	g_SortTable[ tostring( controlTable.Root ) ] = pPlayer:GetScore();
 	end

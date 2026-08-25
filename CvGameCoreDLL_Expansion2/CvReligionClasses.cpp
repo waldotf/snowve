@@ -1526,6 +1526,26 @@ const CvReligion* CvGameReligions::GetReligion(ReligionTypes eReligion, PlayerTy
 /// Has some religion already claimed this belief?
 bool CvGameReligions::IsInSomeReligion(BeliefTypes eBelief) const
 {
+	// snowve Game Variants: Conformity -- beliefs may be taken even if another
+	// religion already holds them, so nothing is ever "already claimed".
+	//
+	// This one predicate is the whole of belief uniqueness: every availability
+	// list (GetAvailablePantheonBeliefs / Founder / Follower / Enhancer) and
+	// every validity check in this file funnels through it, so gating here
+	// covers them all consistently. The pre-existing ALLOW_SAMETURN_BELIEFS
+	// handling below relaxes the same predicate the same blanket way, without
+	// religion context, so this follows established practice in this function.
+	//
+	// It cannot distinguish "another religion has it" from "my own religion has
+	// it", because no religion or player is passed in. That is safe in practice:
+	// the belief slots draw from disjoint categories (pantheon / founder /
+	// follower / enhancer), so a single religion is never offered the same
+	// belief for two of its own slots. See docs/variants.md.
+	if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_CONFORMITY"))
+	{
+		return false;
+	}
+
 #ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
 	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
 #else
@@ -2280,7 +2300,7 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 			// routes go through IsCityConnectedFromCityToCity, which does not
 			// expose the route's Domain here) -- see docs/variants.md for the
 			// caveat that this is not narrowed to land Caravans specifically.
-			if (GC.getGame().isOption("GAMEOPTION_VARIANT_CARAVAN_KINGDOM"))
+			if (GC.getGame().isVariantOption("GAMEOPTION_VARIANT_CARAVAN_KINGDOM"))
 			{
 				iPressure *= 150;
 				iPressure /= 100;

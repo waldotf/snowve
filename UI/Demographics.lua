@@ -18,6 +18,28 @@ local m_bIsEndGame = (ContextPtr:GetID() == "EndGameDemographics");
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------
+-- snowve Game Variants: Secret Societies. Normally every player's demographics
+-- are hidden until turn 10. With the variant on, your OWN team stays visible
+-- throughout and every other team is hidden until turn 50 instead.
+-- Returns true if player iPlayer's numbers may be shown to the local player.
+function Variant_CanSeeDemographics(iPlayer, iTurn)
+    local pPlayer = Players[iPlayer];
+    if pPlayer == nil then
+        return false;
+    end
+
+    if not (Game.IsOption("GAMEOPTION_GAME_VARIANTS") and Game.IsOption("GAMEOPTION_VARIANT_SECRET_SOCIETIES")) then
+        return iTurn >= 10;     -- unchanged default behaviour
+    end
+
+    local pActive = Players[Game.GetActivePlayer()];
+    if pActive ~= nil and pPlayer:GetTeam() == pActive:GetTeam() then
+        return true;            -- your own team is always visible
+    end
+
+    return iTurn >= 50;
+end
+
 function BuildTables()
     local iTurn = Game.GetGameTurn();
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
@@ -30,7 +52,7 @@ function BuildTables()
         m_ApprovalTable[ i ] = 0;
         m_LiteracyTable[ i ] = 0;
         
-        if iTurn >= 10 then
+        if Variant_CanSeeDemographics( i, iTurn ) then
             m_PopulationTable[ i ] = GetPopulationValue( i );
             m_FoodTable[ i ] = GetFoodValue( i );
             m_ProductionTable[ i ] = GetProductionValue( i );

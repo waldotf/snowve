@@ -5521,6 +5521,19 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 		}
 	}
 
+	// snowve Game Variants: The Second Awakening -- Prophets and Missionaries
+	// are 25% cheaper. Applied here (before the rounding below) because faith
+	// purchase, not hammer production, is how these units are actually bought.
+	// See docs/variants.md.
+	if(iCost > 0 && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_SECOND_AWAKENING"))
+	{
+		if(pkUnitInfo->IsFoundReligion() || pkUnitInfo->IsSpreadReligion())
+		{
+			iCost *= 75;
+			iCost /= 100;
+		}
+	}
+
 	// Make the number not be funky
 #ifdef NQ_FAITH_COST_ROUNDS_TO_NEAREST_5
 	iCost /= 5; // TODO: This should be put into XML as FAITH_PURCHASE_VISIBLE_DIVISOR();
@@ -5880,23 +5893,32 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 	// snowve Game Variants: Expansionism (Settlers 25% cheaper, Workers 20%
 	// more expensive) and The Second Awakening (Prophets/Missionaries 25%
 	// cheaper). See docs/variants.md.
-	if(GC.getGame().isOption("GAMEOPTION_VARIANT_EXPANSIONISM"))
+	// NOTE ON SIGN: this value feeds getBaseYieldRateModifier(), which returns
+	// (iModifier + 100) and MULTIPLIES production per turn by it. So a POSITIVE
+	// number here means more hammers per turn, i.e. the unit finishes sooner =
+	// "cheaper". An earlier pass had these inverted (Settlers were 25% more
+	// expensive and Workers 20% cheaper -- the exact opposite of the spec).
+	if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_EXPANSIONISM"))
 	{
 		if(pkUnitInfo->IsFound())
 		{
-			iMultiplier -= 25;
+			iMultiplier += 25;		// Settlers 25% cheaper
 		}
 		else if(pkUnitInfo->GetWorkRate() > 0 && pkUnitInfo->GetDomainType() == DOMAIN_LAND)
 		{
-			iMultiplier += 20;
+			iMultiplier -= 20;		// Workers 20% more expensive
 		}
 	}
 
-	if(GC.getGame().isOption("GAMEOPTION_VARIANT_SECOND_AWAKENING"))
+	// The Second Awakening's real effect is on the FAITH purchase cost -- see
+	// CvCity::GetFaithPurchaseCost below, which is where Prophets and
+	// Missionaries are actually bought. This production hook only matters for
+	// a civ that can hammer-build a religious unit; harmless either way.
+	if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_SECOND_AWAKENING"))
 	{
 		if(pkUnitInfo->IsFoundReligion() || pkUnitInfo->IsSpreadReligion())
 		{
-			iMultiplier -= 25;
+			iMultiplier += 25;		// 25% cheaper
 		}
 	}
 	iTempMod = getDomainProductionModifier((DomainTypes)(pkUnitInfo->GetDomainType()));
@@ -7303,7 +7325,22 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			}
 		}
 
-		changeMaxFoodKeptPercent(pBuildingInfo->GetFoodKept() * iChange);
+		// snowve Game Variants: Ducks Unlimited -- Aqueducts keep 50% of the
+		// city's food on growth instead of 40%. m_iMaxFoodKeptPercent is a
+		// running accumulator (iChange is +1 on gain, -1 on loss) rather than
+		// something recomputed from scratch, so this is only safe because game
+		// options cannot change during a game -- add and remove stay symmetric.
+		// See docs/variants.md.
+		int iVariantFoodKept = pBuildingInfo->GetFoodKept();
+		if(iVariantFoodKept > 0 && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_DUCKS_UNLIMITED"))
+		{
+			const BuildingClassTypes eAqueductClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_AQUEDUCT", true /*bHideAssert*/);
+			if(eAqueductClass != NO_BUILDINGCLASS && (BuildingClassTypes)pBuildingInfo->GetBuildingClassType() == eAqueductClass)
+			{
+				iVariantFoodKept = 50;
+			}
+		}
+		changeMaxFoodKeptPercent(iVariantFoodKept * iChange);
 		changeMilitaryProductionModifier(pBuildingInfo->GetMilitaryProductionModifier() * iChange);
 		changeSpaceProductionModifier(pBuildingInfo->GetSpaceProductionModifier() * iChange);
 		m_pCityBuildings->ChangeBuildingProductionModifier(pBuildingInfo->GetBuildingProductionModifier() * iChange);

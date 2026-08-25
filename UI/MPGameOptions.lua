@@ -7,6 +7,7 @@ g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.DLCAllowedStack);
+g_VariantEnabledManager = InstanceManager:new("VariantEnabledEntry", "Root", Controls.VariantEnabledStack);
 
 
 -- Global Variables
@@ -77,6 +78,18 @@ end
 -------------------------------------------------
 function CanEditGameOptions()
 	return (Matchmaking.IsHost() and PreGame.GetLoadFileName() == "") or PreGame.IsHotSeatGame() or Matchmaking.GetLocalID() == -1;
+end
+
+-------------------------------------------------
+-- snowve Game Variants: true whenever this pregame session is loading a
+-- save (host picked "Load Game" and chose a file, or a hotseat/singleplayer
+-- continue) rather than starting a brand new game. GAMEOPTION_VARIANT_*
+-- state is part of the save itself, so nothing here should re-randomize it
+-- when this is true -- see "DO NOT allow variants to be rolled if loading
+-- from a save" in Claude.md.
+-------------------------------------------------
+function IsLoadingSaveGame()
+	return PreGame.GetLoadFileName() ~= "";
 end
 
 -------------------------------------------------
@@ -268,6 +281,12 @@ end
 -- path used for every other checkbox on this screen. The edit box just
 -- displays however many of them currently happen to be true.
 -------------------------------------------------
+-- snowve Game Variants: the lobby dropdown only ever offers 0..3, but this
+-- is also enforced here so any other caller of RandomizeVariantCount (e.g.
+-- the reroll button, which reuses the currently-enabled count) can't push
+-- past the agreed-on cap without the dropdown being widened first.
+VARIANT_COUNT_MAX = 3;
+
 function GetVariantOptionTypes()
 	local tTypes = {};
 	for option in GameInfo.GameOptions{Visible = 1} do
@@ -305,6 +324,9 @@ function RandomizeVariantCount(iCount)
 	elseif(iCount > #tTypes) then
 		iCount = #tTypes;
 	end
+	if(iCount > VARIANT_COUNT_MAX) then
+		iCount = VARIANT_COUNT_MAX;
+	end
 
 	-- Fisher-Yates shuffle, then flip the first iCount entries on.
 	for i = #tTypes, 2, -1 do
@@ -318,21 +340,164 @@ function RandomizeVariantCount(iCount)
 	return iCount;
 end
 
--- Keeps the edit box text and visibility in sync with the current
--- GAMEOPTION_GAME_VARIANTS state; call after any change that could
--- affect either. bCanEdit mirrors the same host/permission check used
--- for every other control on this screen.
+-- Drives the GAMEOPTION_GAME_VARIANTS checkbox + count dropdown as one
+-- unit (mirrors SetTurnTimerOption()'s checkbox+editbox pairing) and keeps
+-- the bottom-left panel in sync; call after any change that could affect
+-- any of the three. bCanEdit mirrors the same host/permission check used
+-- for every other control on this screen. Rerolling (via the dropdown or
+-- the panel's Reroll button) is additionally blocked while loading a save,
+-- since the enabled variants are already part of that save. Every control
+-- access here is nil-guarded because this same file is shared by two
+-- different XML contexts (UI/MPGameSetupScreen.xml and UI/StagingRoom.xml)
+-- and must not hard-error in either if one of them is ever missing a
+-- control the other has.
 function RefreshVariantCountControl(bCanEdit)
 	if(bCanEdit == nil) then
 		bCanEdit = CanEditGameOptions();
 	end
 	local bVariantsOn = PreGame.GetGameOption("GAMEOPTION_GAME_VARIANTS") == 1;
-	Controls.VariantCountRow:SetHide(not bVariantsOn);
-	if(bVariantsOn) then
-		local tTypes = GetVariantOptionTypes();
-		Controls.VariantCountEdit:SetText(GetVariantEnabledCount(tTypes));
-		Controls.VariantCountEdit:SetDisabled(not bCanEdit);
+
+	if(Controls.GameVariantsCheck ~= nil) then
+		Controls.GameVariantsCheck:SetCheck(bVariantsOn);
+		Controls.GameVariantsCheck:SetDisabled(not bCanEdit);
 	end
+
+	if(Controls.VariantCountRow ~= nil) then
+		Controls.VariantCountRow:SetHide(not bVariantsOn);
+	end
+	if(bVariantsOn and Controls.VariantCountPullDown ~= nil) then
+		local tTypes = GetVariantOptionTypes();
+		local iCount = GetVariantEnabledCount(tTypes);
+		if(iCount > VARIANT_COUNT_MAX) then
+			iCount = VARIANT_COUNT_MAX;
+		end
+		Controls.VariantCountPullDown:GetButton():SetText(tostring(iCount));
+		Controls.VariantCountPullDown:SetDisabled(not bCanEdit or IsLoadingSaveGame());
+	end
+
+	RefreshVariantEnabledPanel(bCanEdit);
+end
+
+-- Host-only: mirrors OnTurnTimerChecked()/SetTurnTimerOption(). Unchecking
+-- the master toggle also clears every GAMEOPTION_VARIANT_* flag, so "Game
+-- Variants off" really means no variants rather than leaving the last roll
+-- set behind for the DLL to read. (The DLL also guards this independently --
+-- see CvGame::isVariantOption -- but the two should not disagree.)
+function OnGameVariantsChecked()
+	if(Controls.GameVariantsCheck == nil) then
+		return;
+	end
+	local bChecked = Controls.GameVariantsCheck:IsChecked();
+	PreGame.SetGameOption("GAMEOPTION_GAME_VARIANTS", bChecked);
+	if(not bChecked) then
+		for _, sType in ipairs(GetVariantOptionTypes()) do
+			PreGame.SetGameOption(sType, false);
+		end
+	end
+	SendGameOptionChanged();
+	RefreshVariantCountControl();
+end
+if(Controls.GameVariantsCheck ~= nil) then
+	Controls.GameVariantsCheck:RegisterCallback( Mouse.eLClick, OnGameVariantsChecked );
+end
+
+-- snowve Game Variants: the header and body strings for one panel entry --
+-- the variant's name, and its Help text (the same sentence the old checkbox
+-- tooltip showed) so players can see what each enabled variant actually does
+-- without hunting for a tooltip. Returned separately because the two are
+-- rendered as separate Labels at different sizes (see the VariantEnabledEntry
+-- instance): Civ5's text markup has no bold tag, so weight has to come from
+-- the font, which one combined string cannot express. Falls back to the raw
+-- option Type if the DB row or its localization is missing, so a
+-- half-registered variant shows as something recognizable instead of blank.
+function GetVariantEntryStrings(option, sType)
+	if(option == nil) then
+		return tostring(sType), "";
+	end
+
+	local sName = Locale.ConvertTextKey(option.Description);
+	if(sName == nil or sName == "" or sName == option.Description) then
+		sName = tostring(sType);
+	end
+
+	local sHelp = "";
+	if(option.Help ~= nil) then
+		local sConverted = Locale.ConvertTextKey(option.Help);
+		if(sConverted ~= nil and sConverted ~= "" and sConverted ~= option.Help) then
+			sHelp = sConverted;
+		end
+	end
+
+	return "[COLOR_POSITIVE_TEXT]" .. sName .. "[ENDCOLOR]", sHelp;
+end
+
+-- snowve Game Variants: bottom-left "enabled variants" status panel. Shown
+-- to every player (not just the host) whenever variants are on and at
+-- least one is currently enabled; the Reroll button inside it is host-only
+-- and hidden entirely while loading a save.
+function RefreshVariantEnabledPanel(bCanEdit)
+	if(Controls.VariantEnabledPanel == nil) then
+		return;
+	end
+	if(bCanEdit == nil) then
+		bCanEdit = CanEditGameOptions();
+	end
+
+	local bVariantsOn = PreGame.GetGameOption("GAMEOPTION_GAME_VARIANTS") == 1;
+	local tEnabled = {};
+	if(bVariantsOn) then
+		for _, sType in ipairs(GetVariantOptionTypes()) do
+			if(PreGame.GetGameOption(sType) == 1) then
+				table.insert(tEnabled, sType);
+			end
+		end
+	end
+
+	local bShow = #tEnabled > 0;
+	Controls.VariantEnabledPanel:SetHide(not bShow);
+	if(not bShow) then
+		return;
+	end
+
+	g_VariantEnabledManager:ResetInstances();
+	for _, sType in ipairs(tEnabled) do
+		local option = GameInfo.GameOptions[sType];
+		local instance = g_VariantEnabledManager:GetInstance();
+		local sHeader, sBody = GetVariantEntryStrings(option, sType);
+		instance.Header:SetText(sHeader);
+		instance.Body:SetText(sBody);
+		instance.Body:SetHide(sBody == "");
+		-- The entry root is a Stack, so it must measure itself before the
+		-- outer VariantEnabledStack can lay it out at the right height.
+		instance.Root:CalculateSize();
+	end
+	Controls.VariantEnabledStack:CalculateSize();
+	if(Controls.VariantEnabledScroll ~= nil) then
+		Controls.VariantEnabledScroll:CalculateInternalSize();
+	end
+
+	if(Controls.VariantRerollButton ~= nil) then
+		Controls.VariantRerollButton:SetHide(not bCanEdit or IsLoadingSaveGame());
+	end
+end
+
+-- Host-only: re-rolls the same number of variants currently enabled
+-- (does not change the count). Blocked while loading a save.
+function OnVariantRerollClicked()
+	if(not CanEditGameOptions() or IsLoadingSaveGame()) then
+		return;
+	end
+	local tTypes = GetVariantOptionTypes();
+	local iCurrent = GetVariantEnabledCount(tTypes);
+	if(iCurrent <= 0) then
+		return;
+	end
+	RandomizeVariantCount(iCurrent);
+	SendGameOptionChanged();
+	RefreshVariantEnabledPanel(true);
+end
+if(Controls.VariantRerollButton ~= nil) then
+	Controls.VariantRerollButton:RegisterCallback( Mouse.eLClick, OnVariantRerollClicked );
 end
 
 -------------------------------------------------
@@ -969,19 +1134,34 @@ Controls.MaxTurnsEdit:RegisterCallback( OnMaxTurnsEditBoxChange )
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------
--- snowve Game Variants: host types a count, we immediately reroll that
--- many variants on (see RandomizeVariantCount above) and broadcast the
--- result the same way every other option on this screen syncs.
-function OnVariantCountEditBoxChange()
-	if(not CanEditGameOptions()) then
+-- snowve Game Variants: host picks a count 0..VARIANT_COUNT_MAX from the
+-- dropdown; we immediately reroll that many variants on (see
+-- RandomizeVariantCount above) and broadcast the result the same way every
+-- other option on this screen syncs. Entries are plain numbers, so no new
+-- localization keys are needed for them. Guarded because not every XML
+-- context sharing this file necessarily defines VariantCountPullDown.
+function OnVariantCountSelected( iRequested )
+	if(Controls.VariantCountPullDown == nil) then
 		return;
 	end
-	local iRequested = tonumber(Controls.VariantCountEdit:GetText());
+	if(not CanEditGameOptions() or IsLoadingSaveGame()) then
+		return;
+	end
 	local iActual = RandomizeVariantCount(iRequested);
-	Controls.VariantCountEdit:SetText(iActual);
+	Controls.VariantCountPullDown:GetButton():SetText( tostring(iActual) );
 	SendGameOptionChanged();
+	RefreshVariantEnabledPanel(true);
 end
-Controls.VariantCountEdit:RegisterCallback( OnVariantCountEditBoxChange )
+if(Controls.VariantCountPullDown ~= nil) then
+	for i = 0, VARIANT_COUNT_MAX do
+		local controlTable = {};
+		Controls.VariantCountPullDown:BuildEntry( "InstanceOne", controlTable );
+		controlTable.Button:SetText( tostring(i) );
+		controlTable.Button:SetVoid1( i );
+	end
+	Controls.VariantCountPullDown:CalculateInternals();
+	Controls.VariantCountPullDown:RegisterSelectionCallback( OnVariantCountSelected );
+end
 
 -------------------------------------------------
 -------------------------------------------------
@@ -1186,9 +1366,20 @@ function RefreshGameOptions()
 		};
 		
 		-- Don't show several of the game options because they are handled elsewhere.
-		if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
+		-- GAMEOPTION_GAME_VARIANTS is handled by its own dedicated
+		-- checkbox+dropdown row (GameVariantsCheck/VariantCountPullDown,
+		-- see RefreshVariantCountControl), matching the Turn Timer pattern,
+		-- instead of sitting in this generic alphabetically-sorted list.
+		-- The individual GAMEOPTION_VARIANT_* sub-options are hidden entirely:
+		-- there are ~17 of them and they swamped this list. They are not
+		-- hand-toggleable at all any more -- the only way to set them is the
+		-- count dropdown / Reroll button, and the bottom-left panel is where
+		-- you read back which ones are on. See docs/variants.md.
+		if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED"
 				and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"
-				and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS") then 
+				and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS"
+				and option.Type ~= "GAMEOPTION_GAME_VARIANTS"
+				and string.find(option.Type, "^GAMEOPTION_VARIANT_") == nil) then
 			local savedValue = PreGame.GetGameOption(option.Type);
 			if(savedValue ~= nil) then
 				option.Checked = savedValue == 1;
@@ -1256,8 +1447,6 @@ function RefreshGameOptions()
 				SendGameOptionChanged();
 				if(option.Type == "GAMEOPTION_PITBOSS") then
 					RefreshTurnTimerUnits();
-				elseif(option.Type == "GAMEOPTION_GAME_VARIANTS") then
-					RefreshVariantCountControl(bCanEdit);
 				end
 			end);
 		else

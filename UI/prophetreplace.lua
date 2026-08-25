@@ -459,14 +459,42 @@ GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed)
 
 
 local sciencePenaltyBuildingId = GameInfoTypes["BUILDING_CITY_SCIENCE_PENALTY"]
-function OnCitySettledSciencePenalty(playerID, plotX, plotY)
-    local player = Players[playerID]
-    if player:IsAlive() then
-        local numCities = player:GetNumCities()
-        for city in player:Cities() do
-            city:SetNumRealBuilding(sciencePenaltyBuildingId, numCities - 1)
-        end
+
+-- Game Variants: how many copies of BUILDING_CITY_SCIENCE_PENALTY (each -1%
+-- science) each city gets per *extra* city. Default 1 = the base mod's "1%
+-- per city". Brain Drain doubles it, Collective Research removes it.
+-- Deliberately written with raw Game.IsOption rather than the
+-- IsVariantOptionEnabled helper: that helper is a `local function` declared
+-- much further down this file and so is not in lexical scope up here.
+-- Brain Drain takes precedence if both are somehow enabled at once.
+function Variant_GetSciencePenaltyPerCity()
+    if not Game.IsOption("GAMEOPTION_GAME_VARIANTS") then
+        return 1
     end
+    if Game.IsOption("GAMEOPTION_VARIANT_BRAIN_DRAIN") then
+        return 2
+    end
+    if Game.IsOption("GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH") then
+        return 0
+    end
+    return 1
+end
+
+function Variant_ApplySciencePenalty(player)
+    if player == nil or not player:IsAlive() then
+        return
+    end
+    local iPenalty = (player:GetNumCities() - 1) * Variant_GetSciencePenaltyPerCity()
+    if iPenalty < 0 then
+        iPenalty = 0
+    end
+    for city in player:Cities() do
+        city:SetNumRealBuilding(sciencePenaltyBuildingId, iPenalty)
+    end
+end
+
+function OnCitySettledSciencePenalty(playerID, plotX, plotY)
+    Variant_ApplySciencePenalty(Players[playerID])
 end
 
 GameEvents.PlayerCityFounded.Add(OnCitySettledSciencePenalty)
@@ -671,6 +699,16 @@ local VARIANT_OPTION_TYPES = {
 	"GAMEOPTION_VARIANT_CONNECTIVITY",
 	"GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE",
 	"GAMEOPTION_VARIANT_CARAVAN_KINGDOM",
+	"GAMEOPTION_VARIANT_DUCKS_UNLIMITED",
+	"GAMEOPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA",
+	"GAMEOPTION_VARIANT_SPRAWL",
+	"GAMEOPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS",
+	"GAMEOPTION_VARIANT_IDEALISM",
+	"GAMEOPTION_VARIANT_DEFECTIVE_DESIGN",
+	"GAMEOPTION_VARIANT_AIR_SUPERIORITY",
+	"GAMEOPTION_VARIANT_SECRET_SOCIETIES",
+	"GAMEOPTION_VARIANT_CULTIVATION",
+	"GAMEOPTION_VARIANT_CONFORMITY",
 }
 
 local VARIANT_OPTION_NAMES = {
@@ -691,13 +729,32 @@ local VARIANT_OPTION_NAMES = {
 	GAMEOPTION_VARIANT_CONNECTIVITY = "Connectivity",
 	GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE = "Industrial Fatigue",
 	GAMEOPTION_VARIANT_CARAVAN_KINGDOM = "Caravan Kingdom",
+	GAMEOPTION_VARIANT_DUCKS_UNLIMITED = "Ducks Unlimited",
+	GAMEOPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA = "Magistry Religiovedeniya",
+	GAMEOPTION_VARIANT_SPRAWL = "Sprawl",
+	GAMEOPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS = "Mountains over Mountains",
+	GAMEOPTION_VARIANT_IDEALISM = "Idealism",
+	GAMEOPTION_VARIANT_DEFECTIVE_DESIGN = "Defective Design",
+	GAMEOPTION_VARIANT_AIR_SUPERIORITY = "Air Superiority",
+	GAMEOPTION_VARIANT_SECRET_SOCIETIES = "Secret Societies",
+	GAMEOPTION_VARIANT_CULTIVATION = "Cultivation",
+	GAMEOPTION_VARIANT_CONFORMITY = "Conformity",
 }
 
 local iBuildingReligiousFervor = GameInfoTypes["BUILDING_VARIANT_RELIGIOUS_FERVOR"]
 local iBuildingIndustrialFocus = GameInfoTypes["BUILDING_VARIANT_INDUSTRIAL_FOCUS"]
 local iResourceOil = GameInfoTypes["RESOURCE_OIL"]
 local iResourceCoal = GameInfoTypes["RESOURCE_COAL"]
-local iBuildingFactory = GameInfoTypes["BUILDING_FACTORY"]
+local iResourceCow = GameInfoTypes["RESOURCE_COW"]
+-- Every building in BUILDINGCLASS_FACTORY, not just BUILDING_FACTORY: the
+-- unique replacements (Prussian Factory, Steam, Zavod, Cooperative, Trade
+-- Harbour) share the class and would otherwise dodge the coal requirement.
+local tVariantFactoryBuildings = {}
+for building in GameInfo.Buildings() do
+	if building.BuildingClass == "BUILDINGCLASS_FACTORY" then
+		tVariantFactoryBuildings[building.ID] = true
+	end
+end
 
 local tVariantWorkshopBuildings = {}
 for building in GameInfo.Buildings() do
@@ -794,6 +851,13 @@ function GameVariants_OnPlayerDoTurn(iPlayer)
 	local bConnectivity = IsVariantOptionEnabled("GAMEOPTION_VARIANT_CONNECTIVITY")
 	local bCaravanKingdom = IsVariantOptionEnabled("GAMEOPTION_VARIANT_CARAVAN_KINGDOM")
 
+	-- Brain Drain / Collective Research change the *rate* of the stacked
+	-- science-penalty building, so re-apply it each turn while either is on
+	-- (PlayerCityFounded alone would miss turn 1 and captured cities).
+	if IsVariantOptionEnabled("GAMEOPTION_VARIANT_BRAIN_DRAIN") or IsVariantOptionEnabled("GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH") then
+		Variant_ApplySciencePenalty(player)
+	end
+
 	for city in player:Cities() do
 		Variant_RefreshCityToggles(city)
 
@@ -806,7 +870,9 @@ function GameVariants_OnPlayerDoTurn(iPlayer)
 		end
 
 		if bGarrisonedGates and city:GetGarrisonedUnit() then
-			iTotalCulture = iTotalCulture + math.floor(city:GetStrengthValue() / 15)
+			-- GetStrengthValue() is in hundredths (see CvCity::GetPower, which
+			-- divides it by 100), so "per 15 combat strength" is /1500 here.
+			iTotalCulture = iTotalCulture + math.floor(city:GetStrengthValue() / 1500)
 		end
 
 		if bFriendlyNeighbours and Variant_CityBordersTeammate(city, iPlayer, iTeam) then
@@ -842,8 +908,13 @@ end
 GameEvents.PlayerDoTurn.Add(GameVariants_OnPlayerDoTurn)
 
 -- CityTrained args are (iPlayer, iCityID, iUnitID, bGold, bFaith)
-function GameVariants_OnCityTrained(iPlayer, iCityID, iUnitID)
+function GameVariants_OnCityTrained(iPlayer, iCityID, iUnitID, bGold, bFaith)
 	if not IsVariantOptionEnabled("GAMEOPTION_VARIANT_MILITARY_REFORM") then
+		return
+	end
+	-- "a city producing a unit" means hammers: CityTrained also fires for
+	-- gold purchases (CvCity.cpp bGold) and faith/culture purchases (bFaith).
+	if bGold or bFaith then
 		return
 	end
 	local player = Players[iPlayer]
@@ -863,18 +934,112 @@ function GameVariants_CapOilNodes()
 	for iPlotIndex = 0, Map.GetNumPlots() - 1 do
 		local pPlot = Map.GetPlotByIndex(iPlotIndex)
 		if pPlot and pPlot:GetResourceType(-1) == iResourceOil and pPlot:GetNumResource() > 5 then
-			pPlot:SetNumResource(iResourceOil, 5)
+			-- setNumResource takes the count only (CvPlot.h: void setNumResource(int)).
+			pPlot:SetNumResource(5)
 		end
 	end
 end
 Events.SequenceGameInitComplete.Add(GameVariants_CapOilNodes)
+
+-- Cultivation: place 5 extra Cows per side, at 180-degree rotationally
+-- mirrored locations, so both teams get an identical set. The mirror axis was
+-- confirmed with the team; see docs/variants.md.
+--
+-- DETERMINISM MATTERS HERE. This runs independently on every client, so the
+-- chosen plots must come out identical everywhere or the clients disagree about
+-- the map. That rules out math.random (Lua's RNG is not synchronised across
+-- clients), so selection is a fixed-order scan instead -- same map, same result,
+-- every machine. Same reason GameVariants_CapOilNodes above is a plain sweep.
+local VARIANT_CULTIVATION_PAIRS = 5
+local VARIANT_CULTIVATION_MIN_SPACING = 4
+
+local function Variant_CowPlotIsEligible(pPlot)
+	if pPlot == nil then
+		return false
+	end
+	if pPlot:IsWater() or pPlot:IsMountain() or pPlot:IsCity() then
+		return false
+	end
+	-- "on non resource tiles" -- never overwrite an existing resource.
+	if pPlot:GetResourceType(-1) ~= -1 then
+		return false
+	end
+	-- Terrain must actually accept Cows (grass/plains etc).
+	return pPlot:CanHaveResource(iResourceCow, true)
+end
+
+function GameVariants_PlaceCultivationCows()
+	if not IsVariantOptionEnabled("GAMEOPTION_VARIANT_CULTIVATION") then
+		return
+	end
+	if not iResourceCow then
+		return
+	end
+
+	local iW, iH = Map.GetGridSize()
+	local tChosen = {}
+
+	for iX = 0, iW - 1 do
+		for iY = 0, iH - 1 do
+			if #tChosen >= VARIANT_CULTIVATION_PAIRS then
+				break
+			end
+
+			local iMirrorX = iW - 1 - iX
+			local iMirrorY = iH - 1 - iY
+
+			-- Skip a plot that is its own mirror (exact centre on odd grids).
+			if not (iMirrorX == iX and iMirrorY == iY) then
+				local pPlot = Map.GetPlot(iX, iY)
+				local pMirror = Map.GetPlot(iMirrorX, iMirrorY)
+
+				if Variant_CowPlotIsEligible(pPlot) and Variant_CowPlotIsEligible(pMirror) then
+					-- Keep the herd spread out, and make sure a plot is never chosen
+					-- that is too close to an earlier pick OR to an earlier pick's
+					-- mirror, so the two sides stay symmetric.
+					local bTooClose = false
+					for _, tPick in ipairs(tChosen) do
+						for _, tPt in ipairs({ tPick, { x = iW - 1 - tPick.x, y = iH - 1 - tPick.y } }) do
+							if Map.PlotDistance(iX, iY, tPt.x, tPt.y) < VARIANT_CULTIVATION_MIN_SPACING then
+								bTooClose = true
+								break
+							end
+						end
+						if bTooClose then
+							break
+						end
+					end
+
+					if not bTooClose then
+						tChosen[#tChosen + 1] = { x = iX, y = iY }
+					end
+				end
+			end
+		end
+		if #tChosen >= VARIANT_CULTIVATION_PAIRS then
+			break
+		end
+	end
+
+	for _, tPick in ipairs(tChosen) do
+		local pPlot = Map.GetPlot(tPick.x, tPick.y)
+		local pMirror = Map.GetPlot(iW - 1 - tPick.x, iH - 1 - tPick.y)
+		if pPlot then
+			pPlot:SetResourceType(iResourceCow, 1)
+		end
+		if pMirror then
+			pMirror:SetResourceType(iResourceCow, 1)
+		end
+	end
+end
+Events.SequenceGameInitComplete.Add(GameVariants_PlaceCultivationCows)
 
 -- Industrialization and Industrial Fatigue both require Coal to build a
 -- Factory. GameEvents.CityCanConstruct fires for every building eligibility
 -- check; returning false here blocks construction (any listener returning
 -- false blocks it, so this only ever adds a restriction, never removes one).
 function GameVariants_OnCityCanConstruct(iPlayer, iCityID, iBuildingType)
-	if iBuildingType ~= iBuildingFactory or not iResourceCoal then
+	if not tVariantFactoryBuildings[iBuildingType] or not iResourceCoal then
 		return true
 	end
 	if not (IsVariantOptionEnabled("GAMEOPTION_VARIANT_INDUSTRIALIZATION") or IsVariantOptionEnabled("GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE")) then

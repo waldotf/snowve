@@ -2209,7 +2209,7 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 	// snowve Game Variants: Disruptive Technology -- an additional 5% tech
 	// cost per teammate on top of the base team-member modifier above.
 	// See docs/variants.md.
-	if (GC.getGame().isOption("GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY"))
+	if (GC.getGame().isVariantOption("GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY"))
 	{
 		iCost *= std::max(0, (5 * (m_pTeam->getNumMembers() - 1)) + 100);
 		iCost /= 100;
@@ -2223,17 +2223,16 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 	// Mod for City Count
 	int iCityCountMod = GC.getMap().getWorldInfo().GetNumCitiesTechCostMod();	// Default is 40, gets smaller on larger maps
 
-	// snowve Game Variants: Brain Drain doubles the per-city research cost
-	// penalty; Collective Research removes it entirely. Mutually exclusive --
-	// if both are somehow enabled, Brain Drain wins. See docs/variants.md.
-	if (GC.getGame().isOption("GAMEOPTION_VARIANT_BRAIN_DRAIN"))
-	{
-		iCityCountMod *= 2;
-	}
-	else if (GC.getGame().isOption("GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH"))
-	{
-		iCityCountMod = 0;
-	}
+	// snowve Game Variants: Brain Drain / Collective Research used to be
+	// patched in right here, and were dead on arrival for two independent
+	// reasons: this whole block is inside #ifdef
+	// AUI_TECH_FIX_TEAMER_RESEARCH_COSTS, which is commented out in
+	// _Defines.h, and GetNumCitiesTechCostMod() is 0 on every world size in
+	// this mod's Worlds table, so scaling it changes nothing. Both variants
+	// now live in UI/prophetreplace.lua, where they scale the stacked
+	// BUILDING_CITY_SCIENCE_PENALTY dummy that this mod actually uses to
+	// implement "science penalty per city". Do not reinstate them here
+	// without first re-checking both of those facts. See docs/variants.md.
 
 
 	// NQMP GJS - new Dictatorship of the Proletariat i.e. Communism BEGIN

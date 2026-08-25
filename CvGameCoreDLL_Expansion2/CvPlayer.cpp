@@ -8885,6 +8885,21 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 
 	iProductionNeeded = pkBuildingInfo->GetProductionCost();
 
+	// snowve Game Variants: Ducks Unlimited -- Aqueducts cost the same as a
+	// Workshop. This is the raw XML <Cost> value, applied before every
+	// game-speed/handicap percentage below, so 100 -> 120 reads as "67 -> 80
+	// hammers" on Quick (ConstructPercent 67), which is how the spec phrases
+	// it. Hooking here also covers gold purchase and the building refund,
+	// which both route through getProductionNeeded(). See docs/variants.md.
+	if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_DUCKS_UNLIMITED"))
+	{
+		const BuildingClassTypes eAqueductClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_AQUEDUCT", true /*bHideAssert*/);
+		if(eAqueductClass != NO_BUILDINGCLASS && (BuildingClassTypes)pkBuildingInfo->GetBuildingClassType() == eAqueductClass)
+		{
+			iProductionNeeded = 120;
+		}
+	}
+
 	if(pkBuildingInfo->GetNumCityCostMod() > 0 && getNumCities() > 0)
 	{
 		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * getNumCities());
