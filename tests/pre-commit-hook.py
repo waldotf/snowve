@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""
+Logic for the git pre-commit hook that verifies staged XML files.
+
+This file is the tracked source of truth for the hook's behavior. It is
+invoked by the installed hook at .git/hooks/pre-commit (see
+tests/pre-commit-hook.sh and tests/install-hooks.sh). .git/hooks/pre-commit
+itself is NOT tracked by git (hooks live outside the repo's tracked tree,
+and we deliberately never touch git config -- e.g. core.hooksPath -- to
+wire this up instead; see Claude.md).
+
+Finds every staged XML file (added/copied/modified/renamed) and runs
+tests/verify_xml.py against exactly that set, so a commit is blocked only
+by problems in the XML it's about to record -- not by unrelated dirty
+files elsewhere in the working tree.
+
+To skip this check for one commit: git commit --no-verify
+"""
+import os
+import subprocess
+import sys
+
+
+def main():
+    repo_root = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+
+    diff = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
+        cwd=repo_root, capture_output=True, text=True, check=True,
+    ).stdout
+    staged = [p for p in diff.split("\0") if p]
+
+    xml_files = [
+        os.path.join(repo_root, p) for p in staged
+        if p.lower().endswith(".xml")
+    ]
+    xml_files = [p for p in xml_files if os.path.isfile(p)]
+
+    if not xml_files:
+        return 0
+
+    print("pre-commit: checking %d staged XML file(s) with verify_xml.py..." % len(xml_files))
+    script = os.path.join(repo_root, "tests", "verify_xml.py")
+    result = subprocess.run([sys.executable, script] + xml_files, cwd=repo_root)
+
+    if result.returncode != 0:
+        print()
+        print("verify_xml.py found issues in the XML files staged for this commit.")
+        print("Fix the issues above, re-stage, and commit again.")
+        print("(To bypass this check for one commit: git commit --no-verify)")
+
+    return result.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,5 +1,7 @@
 We want to have a game option added to the staging room that would enable "Game Variants". Game Variants will changes various aspects of the game, either positively or negatively. If enabled, the game variants are enabled, we should show a notification of the game variants that are being used.
 
+The lobby also has a "Number of Random Variants" input (host-only, hidden unless Game Variants is enabled). The host enters a count and that many of the variants below get randomly turned on; retyping the same number rerolls. Individual variant checkboxes stay manually adjustable afterward, independent of that count.
+
 
 ## Variants
 
