@@ -298,3 +298,43 @@ Aside discovered on the way, worth knowing and NOT acted on: the lobby option la
 **Conformity** (ID 77). One hook: `CvGameReligions::IsInSomeReligion()` returns false when the variant is on. That single predicate *is* belief uniqueness -- every availability list (Pantheon/Founder/Follower/Enhancer) and every validity check in CvReligionClasses.cpp funnels through it -- so one gate covers them all. It takes no religion or player argument, so it cannot distinguish "another religion has it" from "mine does"; that is safe because the belief slots draw from disjoint categories, so one religion is never offered the same belief twice. The pre-existing `ALLOW_SAMETURN_BELIEFS` handling in the same function relaxes the same predicate the same blanket way, so this follows local precedent.
 
 **Spec/DB parity is now 27/27 with zero unregistered variants.** A YAML repair was needed first: Conformity had been added using the `- name:` / `- description:` dash-per-key form, which YAML reads as two separate list entries (one with no `name`), so it silently parsed as a 28th malformed variant and broke the sync script. Keys after the first take no dash. Worth remembering when hand-editing docs/variants.md -- the sync script now fails loudly on it rather than skipping.
+
+### tests/lint_cpp.py -- static checks for the DLL (run after every C++ edit)
+
+The DLL is an MSVC project for a Windows game and cannot be compiled in the environment these edits are made in, so ordinary compile errors survive to whoever next opens Visual Studio, and serialization mistakes survive even that. This script is the substitute. **Run it on the files you touched after any CvGameCoreDLL_Expansion2 change**, alongside tests/verify_xml.py and tests/luacheck_blocks.py:
+
+    python3 tests/lint_cpp.py CvGameCoreDLL_Expansion2/CvUnit.cpp ...   # the normal case
+    python3 tests/lint_cpp.py                                           # whole DLL, ~35s
+    python3 tests/lint_cpp.py --self-test                               # prove every check still fires
+
+Checks: undeclared identifiers; Read/Write serialization symmetry; `GAMEOPTION_VARIANT_*` gated with bare `isOption()` instead of `isVariantOption()`; `GAMEOPTION_VARIANT_*` referenced in C++ with no XML row; brace/paren balance vs HEAD; mixed line endings.
+
+**It is preprocessor-aware, and that distinction is the point.** This tree switches large blocks on and off with AUI_*/NQM_* flags, most commented out in `_Defines.h`. An undeclared identifier in live code is FAIL (the DLL will not build); the same thing inside a disabled `#ifdef` is WARN (latent, breaks only if that flag is enabled). Without that split the output is unusable: `pAtPlot` in CvUnit.cpp is undeclared but sits under the disabled `AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS`, so it is correctly a WARN, while `bSpawnWithNoExpendedTrigger` sits under a flag that IS defined and is correctly a FAIL.
+
+Notes for whoever extends it:
+- **Every check has a known-bad fixture in `self_test()` and must fire on it.** A check that never fires is worse than no check -- it reads as coverage. Add a fixture with the check.
+- Serialization findings are WARN, not FAIL, deliberately. `#ifdef` branches and helper-based streaming make exact Read/Write symmetry undecidable by regex, and roughly 20 of the current 29 WARNs are false positives of that kind. A lint whose FAILs cannot be trusted gets ignored wholesale, so only the high-confidence checks fail the build.
+- Two performance traps, both already hit: an optional template-args group in the declaration regex backtracks catastrophically (26s vs 0.4s over 13MB), and computing per-file preprocessor maps eagerly costs more than the whole scan -- it is lazy now, built only for files that produce a candidate finding.
+- Declaration detection excludes only CONTROL-FLOW keywords. Type qualifiers (`const`, `static`, `inline`) must not be excluded: they sit directly before a declarator in `static const char* const szNames[] = {...}`, and excluding them made the linter flag its own valid code.
+- **`--changed` does not work on the Cowork Linux mount.** `git diff` reports all ~346 DLL files as modified because the working tree is CRLF and the blobs are LF (see the git-diff note earlier in this file); `--ignore-cr-at-eol` does not help. Pass explicit file paths instead.
+
+### Second real compile error found by the linter -- NOT fixed, needs a decision
+
+`CvCityCitizens.cpp:3714` uses `bSpawnWithNoExpendedTrigger`, which appears exactly once in the whole source tree and is declared nowhere:
+
+    #ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
+        if (bSpawnWithNoExpendedTrigger)
+            newUnit->SetIgnoreExpended(true);
+    #endif
+
+That flag **is** defined (`_Defines.h:338`), so this is live code and a hard compile error, exactly like `nVersion`. But unlike `nVersion` there is no obvious referent: `CvCityCitizens::DoSpawnGreatPerson` takes `(UnitTypes, bool bIncrementCount, bool bCountAsProphet)` and neither header overload declares such a parameter. The AUI patch that added this block expected a signature that was never merged. Fixing it means adding a parameter and touching every caller, or dropping the block -- an API decision for the team, not something to guess at.
+
+#### cpplint (optional, `--cpplint`)
+
+`tests/lint_cpp.py --cpplint` shells out to cpplint if it can find one, mapping its findings to WARNs. It looks on PATH, then `python3 -m cpplint`, then `$CPPLINT_CMD` (set that for a uvx/venv/WSL install). When it finds nothing it says so and carries on rather than failing.
+
+It is **opt-in and additive, not a replacement.** cpplint enforces the Google C++ Style Guide with line-by-line regexes and has no symbol table, so it cannot see any of the four things this script exists for: an undeclared identifier (`nVersion`, `bSpawnWithNoExpendedTrigger`), a Read/Write asymmetry, the `isVariantOption()` convention, or a `GAMEOPTION_VARIANT_*` with no XML row. It also has nothing to say about correctness. A default filter strips whitespace/legal/include-order/header-guard categories, because this tree is tab-indented legacy Firaxis/LEKMOD code that was never written to Google style and an unfiltered run buries real findings.
+
+Note it is NOT installed in the Cowork Linux VM that device_bash reaches, and PyPI is blocked from there, so the cpplint path cannot be exercised from a Cowork session. The output-parsing and missing-binary paths are covered in `--self-test` via a stub instead, so that code is verified even where cpplint is absent.
+
+**The real gate is a compiler.** This whole script is a stand-in for not having one. `cl /Zs` (syntax-only) or just building the project on Windows is authoritative and would have caught both undeclared-identifier bugs immediately; clang-tidy would too if the include tree can be resolved. Run one of those before trusting a rebuild.
