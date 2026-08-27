@@ -76,265 +76,69 @@ This file uses CRLF line endings like the XML files - edit it the same byte-exac
 
 These are NOT interchangeable, despite both looking like a simple free-building grant. FreeBuilding is EMPIRE-WIDE: per the DLL (CvPlayer::changeFreeBuildingCount), constructing a building with FreeBuilding set grants the free building in EVERY city the player owns, not just the city the wonder was built in - it loops over all of firstCity()/nextCity(). FreeBuildingThisCity is the correct field for "this wonder grants a free X in the city it is built in" (applied directly to that city's own CvCityBuildings when the building finishes construction, see CvCity.cpp around GetFreeBuildingThisCity). Leaning Tower of Pisa uses FreeBuilding (BUILDINGCLASS_GARDEN) - that is actually an empire-wide grant in this ruleset, not a city-scoped one, so do not use it as a city-scoped example. For a single-city free building grant (the far more common wonder pattern), use FreeBuildingThisCity instead - confirmed precedents already in this file: Great Lighthouse (BUILDINGCLASS_LIGHTHOUSE), Hanging Gardens (BUILDINGCLASS_GARDEN), Great Library (BUILDINGCLASS_LIBRARY), Angkor Wat (BUILDINGCLASS_UNIVERSITY), Hagia Sophia (BUILDINGCLASS_TEMPLE). Note Neuschwanstein does NOT grant any free building (no FreeBuilding/FreeBuildingThisCity field at all) - it is only a NearbyMountainRequired precedent, not a free-building one.
 
-## Game Variants system (docs/variants.md)
 
-docs/variants.md lists 19 named "Game Variants" (custom optional ruleset toggles, similar in spirit to vanilla GameOptions like Quick Combat). A first attempt at this lived in commit 9c1c3f88 ("Variants"), which was reverted (e1b85316) because its XML edits corrupted the Civilopedia. The corruption was the same anchor-based bug class as the Nan Madol/Row-nesting incident, but worse: the script anchored insertions on generic, non-unique strings (the literal `<ID>55</ID>`, and a generic `<!-- -->` comment placeholder used throughout the Mongol language file), so the same row/text block got inserted into 18-20 unrelated tables scattered across the file instead of just the one GameOptions/Language row it meant to touch. Lesson (reinforcing the existing Row-insertion rule below): never anchor on a small/generic literal that recurs elsewhere in the file (a field value, an ID number, a comment placeholder) - anchor on a table's own unique closing tag (e.g. `</GameOptions>`, `</Buildings>`) instead, and verify `data.count(anchor) == 1` before writing.
-
-Of the 19 variants, about 12 need no DLL change at all (pure Lua GameEvents + a couple of XML rows); the rest (Brain Drain, Collective Research, Disruptive Technology, Industrialization's ideology gate, Expansionism, The Second Awakening, Defective Design, plus the build-speed halves of Industrial Fatigue/Connectivity) need real DLL hooks the way 9c1c3f88 did it (`GC.getGame().isOption("GAMEOPTION_VARIANT_X")` checks in CvPlayer/CvPolicyClasses/CvTeam/CvUnit) - this environment cannot compile the Windows DLL, so those are written but inert until built locally.
-
-**Phase 1 (done):** GAMEOPTION_GAME_VARIANTS (master toggle, ID 50) plus 8 Lua/XML-only sub-options (IDs 51-58) in the GameOptions table in CIV5Units.xml, matching localized text in CIV5Units_Mongol.xml (inserted once, anchored on the unique `TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP` row, not on the generic `<!-- -->` markers), and the runtime logic appended to UI/prophetreplace.lua: Military Reform, Religious Fervor, Friendly Neighbours, Oil Shortage, Cultural Center, Maritime Traffic, Industrial Focus, Garrisoned Gates. `GameVariants_OnPlayerDoTurn` recomputes per-turn culture from the doc-described conditions and applies it via `player:ChangeJONSCulture`; `GameVariants_CapOilNodes` and `GameVariants_AnnounceActiveVariants` run once on `Events.SequenceGameInitComplete`.
-
-For the two variants that are simple per-city booleans (has-a-religion for Religious Fervor, has-a-Workshop for Industrial Focus), rather than re-applying a Lua yield each turn, we defined a hidden dummy Building (Cost=-1, NeverCapture=true, own BuildingClass with MaxGlobalInstances=-1) carrying the actual flat `<Happiness>`/Building_YieldChanges row, and toggle it on/off per city with `city:SetNumRealBuilding(id, 1 or 0)` in `Variant_RefreshCityToggles`. This is the same idiom the mod already uses for BUILDING_CITY_SCIENCE_PENALTY (a per-city counter building read elsewhere) and the coal-gated-Factory removal logic in the original draft - prefer it over a repeated per-turn `Change*` call whenever the bonus is a flat, boolean-conditional city yield, since it shows up properly in the city yield UI and cannot double-apply.
-
-**Deferred to a later pass:** Cultivation (needs mirrored resource placement on the map - higher risk/complexity) and Defective Design (see Phase 2 note below - the "50% bonus vs land units" this variant is supposed to remove does not appear to exist anywhere in the current DLL or XML, so implementing it as a removal would mean inventing the base mechanic first; needs a decision from the team before writing it).
-
-**Phase 2 (done):** the remaining 9 of the original 19 variants that were still outstanding after Phase 1. GAMEOPTION rows 59-67 added to the GameOptions table in CIV5Units.xml (matching localized text in CIV5Units_Mongol.xml, inserted once, anchored on the now-unique `TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES_HELP` row rather than a generic marker). VARIANT_OPTION_TYPES/VARIANT_OPTION_NAMES in prophetreplace.lua extended so all 9 show up in the existing `GameVariants_AnnounceActiveVariants` notification.
-
-Lua/XML-only, live immediately: Connectivity and Caravan Kingdom's culture/gold halves are both implemented as a single loop over `player:GetTradeRoutes()` in `GameVariants_OnPlayerDoTurn`, filtered to `Domain == DomainTypes.DOMAIN_LAND` (a Land trade route is a Caravan, as opposed to a Cargo Ship) -- this is also the mechanism used for "connected cities" since this DLL has no exposed `IsConnectedToCapital()`-style API, only trade routes. Industrialization's and Industrial Fatigue's "Factories require Coal" is a new `GameVariants_OnCityCanConstruct` listener on `GameEvents.CityCanConstruct` (an existing DLL hook that was already there, just unused by this file previously) that blocks constructing `BUILDING_FACTORY` when neither variant is on, or when the player has no Coal.
-
-DLL-side, written but inert until the DLL is rebuilt locally (this environment cannot compile the Windows DLL -- see below):
-- Expansionism and The Second Awakening: both patched into `CvCity::getProductionModifier(UnitTypes, ...)` in CvCity.cpp, right after the existing "Capital Settler bonus" block. Expansionism checks `pkUnitInfo->IsFound()` (Settler) for -25% and `GetWorkRate() > 0 && GetDomainType() == DOMAIN_LAND` (Worker) for +20%; Second Awakening checks `IsFoundReligion() || IsSpreadReligion()` (Prophet/Missionary) for -25%. The modifier is a percent added to 100 (confirmed against the `iCost * iMultiplier / 100`-style call sites elsewhere in CvCity.cpp), so negative values are correct for "cheaper."
-- Brain Drain, Collective Research and Disruptive Technology: all three patched into `CvTeamTechs::GetResearchCost` in CvTechClasses.cpp -- the one live tech-cost path (`CvPlayerTechs::GetResearchCost` just delegates to it under `AUI_TECH_FIX_TEAMER_RESEARCH_COSTS`, and a third near-duplicate calculation in `GetOverflowFromTech` is dead code under the same ifdef, so neither needed patching). Brain Drain doubles `iCityCountMod` (the per-city research cost penalty) right after it's fetched from `GetNumCitiesTechCostMod()`; Collective Research zeroes it; they're if/else-if so Brain Drain wins if both are somehow enabled. Disruptive Technology adds its own independent 5%-per-teammate multiplier immediately after the existing `TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER` block.
-- Industrialization's ideology gate: `CvPlayerPolicies::IsTimeToChooseIdeology()` in CvPolicyClasses.cpp already has an unconditional "N buildings built triggers ideology" path driven by a building's `XBuiltTriggersIdeologyChoice` XML field (this is a real, pre-existing DLL mechanism, not something added for this variant) -- it was gated behind the variant option (changed `else` to `else if (GC.getGame().isOption("GAMEOPTION_VARIANT_INDUSTRIALIZATION"))`) so it doesn't change default behavior, and BUILDING_FACTORY's `XBuiltTriggersIdeologyChoice` was set from 0 to 3 in CIV5Units.xml (inert when the variant is off, since the DLL path that reads it is now gated).
-- Connectivity and Industrial Fatigue's build-speed halves: both patched into `CvUnit::workRate(bool bMax, BuildTypes eBuild)` in CvUnit.cpp, which already took an `eBuild` parameter that was unused (`/*eBuild*/`) -- it's now used. Connectivity doubles the rate when `GC.getBuildInfo(eBuild)->getRoute() == ROUTE_ROAD`; Industrial Fatigue doubles it when the build is an improvement (`getImprovement() != NO_IMPROVEMENT`) and `plot()->getResourceType() == RESOURCE_COAL` -- `plot()` is safe to read here since workRate() is only ever evaluated for the plot a Worker is actively building on.
-- Caravan Kingdom's +50% religious pressure: patched into `CvGameReligions::GetAdjacentCityReligiousPressure` in CvReligionClasses.cpp, next to the existing trait-based `iTradeReligionModifer` boost inside the `IsCityConnectedFromCityToCity` block. Caveat carried over from the original doc note ("needs investigation"): this DLL call site does not expose the connecting route's Domain, so the +50% currently applies to religious pressure from any trade connection reaching this point, not narrowed to Land/Caravan routes specifically as the doc describes. Flagged in a code comment; revisit if a Domain check turns out to be plumbable here.
-
-**Not implemented (needs a decision before writing code):**
-- Defective Design ("Tank class units do not receive the 50% bonus against land units"): grepped the whole DLL for `UNITCOMBAT_ARMOR` outside the type registry (CvInfos) and found nothing, and the Tank unit's own XML row has no embedded FreePromotion or combat-vs-domain field either. As far as this pass could determine, Tanks do **not** currently get a 50% bonus vs land units anywhere in this codebase, XML or DLL. Writing this variant as "remove the bonus" would mean first inventing a mechanic that doesn't exist, which risks guessing wrong on combat math with no compiler to check it against. Needs the team to confirm either (a) where this bonus is actually supposed to come from, or (b) that the doc line is describing a mechanic to add net-new (in which case "Defective Design" would need to just skip granting it, and a base bonus would need to land somewhere else first).
-- Cultivation: still deferred from Phase 1, unchanged -- needs mirrored resource placement on the map, out of scope for a Lua/XML/DLL variants pass.
-
-## Host-defined "Number of Random Variants" (lobby control)
-
-Added a number input to the lobby (Advanced Setup / MP Game Options screen -- `UI/MPGameSetupScreen.xml` + `UI/MPGameOptions.lua`) so the host can type a count and that many of the registered `GAMEOPTION_VARIANT_*` sub-options get randomly turned on, instead of the host clicking each variant checkbox by hand. Only visible/enabled while the master `GAMEOPTION_GAME_VARIANTS` checkbox is on.
-
-Important constraint that shaped the design: `PreGame` (the object that stores lobby/game-setup state -- `GetGameOption`/`SetGameOption`, `GetMaxTurns`/`SetMaxTurns`, etc.) is a base-engine Lua singleton, not something exposed by this repo's DLL project (grepped `CvGameCoreDLL_Expansion2/` for a `CvLuaPreGame`-style binding file and found none). That means a brand new native field like a hypothetical `PreGame.SetNumRandomVariants()` genuinely cannot be added from this codebase -- there's no DLL source for `PreGame` to extend. So the random-count control does **not** try to persist "the chosen count" anywhere as its own synced value. Instead:
-
-- `GetVariantOptionTypes()` in MPGameOptions.lua reads the pool live from `GameInfo.GameOptions{Visible = 1}` (any `GAMEOPTION_VARIANT_*` row except the master toggle), so it never needs updating when variants are added or removed.
-- `RandomizeVariantCount(iCount)` Fisher-Yates shuffles that pool and calls the ordinary `PreGame.SetGameOption(type, bool)` on each entry -- exactly the same call every individual variant checkbox already used, so it rides the same already-working `Network.BroadcastGameSettings()` sync path (`SendGameOptionChanged()`) with no new plumbing.
-- The edit box itself is stateless: it always displays `GetVariantEnabledCount()`, i.e. however many `GAMEOPTION_VARIANT_*` flags currently happen to be true. Typing a number and confirming (`OnVariantCountEditBoxChange`, mirroring the existing `OnMaxTurnsEditBoxChange` pattern in the same file) always rerolls, even to the same number, so re-entering a value is a valid way to reroll.
-- Host-only editing is enforced with the same `CanEditGameOptions()` check every other control on this screen already uses; the master-toggle checkbox's existing check-handler loop got one more `elseif(option.Type == "GAMEOPTION_GAME_VARIANTS")` branch (next to the pre-existing `GAMEOPTION_PITBOSS` special case) so the row shows/hides live when Game Variants is toggled, not just on next screen refresh.
-- Individual variant checkboxes are left fully manually adjustable after a reroll -- there is no locking/consistency enforcement between "the last count typed" and "the current number of checked boxes." This is intentional (matches how Max Turns/Turn Timer behave: the edit box reflects state, not the other way around).
-
-This same screen (`MPGameOptions.lua`/`MPGameSetupScreen.xml`) is shared between the single-player Advanced Setup screen and the real multiplayer lobby (confirmed via the existing `PreGame.IsHotSeatGame()` branching already present in `RefreshGameOptions()`), so this one implementation covers both without a separate SP-only path.
-
-## Variant count dropdown + bottom-left status panel + reroll (v2, supersedes the edit box above)
-
-Follow-up request: replace the free-text count edit box with a dropdown capped at 3, add a bottom-left "enabled variants" panel visible whenever count > 0, give the host a Reroll button on that panel, and block rerolling entirely while loading a save. `VariantCountEdit`/`VariantCountEditbox` (the old EditBox control) is gone from `UI/MPGameSetupScreen.xml`; everything below reads `VariantCountPullDown` instead.
-
-Before building this, checked the `skirm` branch's `UI/StagingRoom/StagingRoom.lua`/`StagingRoom.xml` per the team's pointer to commit `87e64402` ("fixed lobby screen") as prior art. That specific commit turned out to just be a file move (`FrontEnd/Multiplayer/StagingRoom.xml` -> `UI/StagingRoom.xml`, `.lua` renamed alongside it) with no panel code in the diff -- the actual "draft panel" referenced is skirm's tiered-civ-drafter feature (`TierDraftPanel`/`TierDraftPair`/reroll), which lives at `UI/StagingRoom/StagingRoom.lua` on that branch's current HEAD, not in that one commit. Borrowed two patterns from it:
-
-- **Host-only reroll gate**: skirm computes `bCanReroll = Matchmaking.IsHost() and not PreGame.GameStarted()` per reroll button. We reuse the existing `CanEditGameOptions()` helper for the same purpose (it already folds in the hotseat/not-yet-in-lobby cases this screen needs) and additionally gate on the new `IsLoadingSaveGame()` helper (see below) -- skirm's drafter doesn't have a save-load guard at all, since it unconditionally regenerates its seed on every fresh lobby entry (`ClearLobbyTierDraft()` inside `TryAutoUpdateTierDraftDisplay`), which is exactly the behavior our own "DO NOT reroll on save load" requirement rules out for us.
-- **Status panel = InstanceManager over a Stack inside a Grid9-styled Box, hidden when empty**: mirrors `TierDraftPanel`/`TierDraftStack`/`g_TierDraftPairIM`. Our version (`VariantEnabledPanel`/`VariantEnabledStack`/`g_VariantEnabledManager`) is placed as a direct sibling of `MainGrid` in `UI/MPGameSetupScreen.xml` (not nested inside it, and with no computed layout function like skirm's `ApplyTierDraftPanelLayout`) so `Anchor="L,B"` puts it at the literal bottom-left corner of the screen per the request, independent of the options-list scroll panel's own bounds.
-
-Where this design intentionally diverges from skirm's drafter: skirm derives its pairings from a synced RNG seed + per-pair reroll counters (`PreGame.SetGameOption(MALROS_TIER_DRAFT_SEED_OPTION, ...)` etc.) so every client can deterministically recompute the same result from a few small synced integers. We don't need that -- our "result" already **is** a set of synced booleans (`GAMEOPTION_VARIANT_*`, one `PreGame.SetGameOption` per variant), so `RandomizeVariantCount()` just flips those directly on the host and they sync the ordinary way. No seed/reroll-counter options were added.
-
-Implementation, all in `UI/MPGameOptions.lua` / `UI/MPGameSetupScreen.xml`:
-
-- `IsLoadingSaveGame()` -- new helper, `PreGame.GetLoadFileName() ~= ""`. This is the exact signal `skirm`'s `StagingRoom.lua` already uses throughout (`bCantChangeCiv`, `bHideCivPulldown`, etc.) to detect "this pregame session is loading a save," and it is **not** already covered by `CanEditGameOptions()` -- that check's hotseat/`GetLocalID()==-1` branches return true regardless of load state, so a hotseat or not-yet-networked save load would otherwise still look editable. Every reroll path (dropdown selection, panel Reroll button) now checks this in addition to `CanEditGameOptions()`.
-- `VARIANT_COUNT_MAX = 3` -- new top-level constant. The dropdown (`Controls.VariantCountPullDown`, `Style="GenericPullDown"`) is populated once at load with plain-integer entries `0..VARIANT_COUNT_MAX` (`SetText(tostring(i))`, `SetVoid1(i)`) -- no new localization keys needed since these are bare numbers, not `TXT_KEY_*` strings. `RandomizeVariantCount()` also clamps to this constant directly (belt-and-suspenders past whatever the dropdown offers).
-- `OnVariantCountSelected(iCount)` (replaces `OnVariantCountEditBoxChange`) -- registered via `RegisterSelectionCallback` instead of `RegisterCallback`; gated on `CanEditGameOptions() and not IsLoadingSaveGame()`; rerolls (same "always rerolls, even re-picking the same number" behavior as before) and calls `SendGameOptionChanged()` + `RefreshVariantEnabledPanel(true)`.
-- `RefreshVariantEnabledPanel(bCanEdit)` -- new. Builds the enabled-variant list (`GameInfo.GameOptions[type].Description`, localized) into `VariantEnabledStack` via `g_VariantEnabledManager`, shows/hides `VariantEnabledPanel` based on whether the enabled count is > 0 (independent of who's viewing -- every player in the lobby sees this, not just the host, per "show a notification of the game variants that are being used" in docs/variants.md), and shows/hides `VariantRerollButton` based on `bCanEdit and not IsLoadingSaveGame()`. Called from `RefreshVariantCountControl()` (so it stays in sync with every existing refresh path that already called that function) and directly from the two action handlers below.
-- `OnVariantRerollClicked()` -- new, wired to `VariantRerollButton`. Re-rolls the *same* count currently enabled (reads it via `GetVariantEnabledCount()`, does not change how many are on) after re-checking `CanEditGameOptions()`/`IsLoadingSaveGame()` itself (defense in depth past the button's own SetHide gating).
-- `RefreshVariantCountControl(bCanEdit)` -- updated to drive the dropdown's button text/disabled state instead of an edit box's text/disabled state, and now ends by calling `RefreshVariantEnabledPanel(bCanEdit)`. Callers (the `GAMEOPTION_GAME_VARIANTS` check-handler branch, and the end of `RefreshGameOptions()`) are unchanged.
-
-Still true from the v1 note above and unaffected by this pass: the `PreGame`-has-no-DLL-source constraint, the live `GameInfo.GameOptions{Visible=1}` pool discovery, and this screen being shared between single-player Advanced Setup and the real MP lobby.
-
-
-### Bugfix: crashed the real lobby (StagingRoom), and layout was disconnected from the Game Variants checkbox
-
-First pass above shipped broken. Two separate problems, both found from user-reported screenshots after actually hosting a game:
-
-1. **Crash in the real post-host lobby.** This repo's UI has *two* independent XML files that both embed a near-identical "Advanced Options" panel and are both driven by the same `UI/MPGameOptions.lua` via `include("MPGameOptions")`: `UI/MPGameSetupScreen.xml` (the pre-host "Setup Multiplayer Game" screen) and `UI/StagingRoom.xml` (the real lobby you land in after hosting/joining -- confirmed by grepping for `GameOptionsStack`, which only those two files define). The first pass only added `VariantCountPullDown`/`VariantEnabledPanel`/etc. to `MPGameSetupScreen.xml`. Since `MPGameOptions.lua` is the *same script* included by both, `RefreshVariantCountControl()`/the top-level dropdown-population block ran unconditionally against `Controls.VariantCountPullDown` etc. even inside `StagingRoom.xml`'s context, where those controls don't exist -- a nil-index Lua error partway through `RefreshGameOptions()`/`ShowHideHandler` that aborted the rest of that handler, which is why the reported screenshot showed the whole lobby (player slots, chat, game options list) rendering blank, not just the variants row. Fixed two ways: (a) added matching `GameVariantsCheck`/`VariantCountPullDown`/`VariantEnabledPanel`/`VariantEnabledStack`/`VariantRerollButton` controls to `UI/StagingRoom.xml` too, so the feature actually works in the real lobby; (b) wrapped every `Controls.Variant*`/`Controls.GameVariantsCheck` access in `MPGameOptions.lua` in a nil-guard regardless, so a future third context sharing this file (or either of these two dropping a control) degrades to "the feature quietly doesn't render" instead of crashing the whole screen again. Also added the two localization rows (`TXT_KEY_GAME_OPTION_VARIANT_PANEL_TITLE` = "Enabled Variants", `TXT_KEY_GAME_OPTION_VARIANT_REROLL` = "Reroll") that the panel XML referenced but the first pass never actually added to `Override/CIV5Units_Mongol.xml`.
-2. **Layout was disconnected from the checkbox.** User feedback: "The game variants and where the number of variants are configured are not near each other" -- the dropdown sat in a fixed row up near Max Turns/Turn Timer, while the actual `GAMEOPTION_GAME_VARIANTS` checkbox rendered separately, wherever it happened to alphabetically sort inside the generic `GameOptionsStack` checkbox list. Fixed by following the user's own suggested reference: the Turn Timer control (`TurnTimerCheck` + `TurnTimerEditbox`, a dedicated static XML row excluded from the generic loop). `GAMEOPTION_GAME_VARIANTS` is now excluded from `RefreshGameOptions()`'s generic per-option loop the same way `GAMEOPTION_END_TURN_TIMER_ENABLED` already was, and got its own static row (`GameVariantsCheck` + `VariantCountRow`/`VariantCountPullDown`, one `Stack`, checkbox and dropdown side by side) positioned right after the Turn Timer row in both XML files. `RefreshVariantCountControl()` now owns the checkbox's checked/disabled state directly (mirroring `SetTurnTimerOption()`), and a new `OnGameVariantsChecked()` handler (mirroring `OnTurnTimerChecked()`) replaces the check-handler branch that used to live inside the generic loop's closure.
-
-Net effect: `RefreshVariantCountControl(bCanEdit)` is now the single entry point that keeps the checkbox, the dropdown, and the bottom-left panel all in sync in one call, in both lobby contexts, and calling it (or loading either XML file) is safe even if a future context is missing some of these controls.
-
-Also discovered while re-syncing with the live repo for this pass (unrelated to this feature, noted here so it isn't lost): `docs/variants.md` now lists four more variants not yet implemented in code -- Ducks Unlimited, Magistry Religiovedeniya, Sprawl, and Mountains over Mountains. None have `GAMEOPTION_VARIANT_*` rows yet, so they're simply absent from the random-count pool for now (harmless, not a bug) but are open work for a future pass. A `tests/verify_xml.py` + git pre-commit hook were also added to the repo since the last session -- see its own module docstring for usage; it was run against the changed files in this pass (0 FAIL).
-
-## Verify XML after every change (standing instruction)
-
-Whenever any game XML file in this repo is added or edited, run tests/verify_xml.py against it before considering the change done:
-
-    python3 tests/verify_xml.py <changed-file(s)>
-    python3 tests/verify_xml.py --changed   # everything git reports as changed
-    python3 tests/verify_xml.py             # the whole repo
-
-It checks well-formedness (and treats genuinely 0-byte files as the mod's intentional DLC-suppression convention, not an error); catches a `<Row>` nested inside another `<Row>` (syntactically legal XML that still breaks the Civilopedia -- the Nan Madol/Maragheh incident above); catches a row whose Type prefix does not match its own table's dominant naming convention (the exact shape the Game Variants anchor-spray bug produced -- a row for one table ending up inserted into a different one); checks that notnull/primarykey (non-autoincrement) fields are actually present on every `<Row>`; checks that `<Row Tag="...">`/`<Replace Tag="...">` localization rows have a non-empty Tag and a `<Text>`; and WARNs (never fails) when a `reference="Table(Col)"` value is not defined anywhere in this repo, since that may legitimately be base-game content this repo never redefines. Treat any FAIL as blocking; a WARN is just worth a glance before moving on.
-
-As you discover a new way the XML can silently break the game that this script would not have caught, add a new `check_*` function to tests/verify_xml.py (its own docstring explains the pattern) instead of only fixing the one instance by hand -- the script should keep getting more thorough, not stay frozen at what it caught the day it was written. The synthetic-fixture approach used to build it (a tiny nested-Row file, a tiny misplaced-row file, etc., checked individually) is a fast way to confirm a new check actually fires before trusting it on the real 12MB files.
-
-Correction: the first full-repo run flagged Override/CIV5Units.xml's Colors table rows `PLAYERCOLOR_MACEDON_BACKGROUND`/`PLAYERCOLOR_MACEDON_ICON` as not matching the `COLOR_PLAYER_*` convention every other civ's Colors rows use. This is NOT a bug: the PlayerColors row for `PLAYERCOLOR_MACEDON` points its `PrimaryColor`/`SecondaryColor` at exactly these two Type values, so Macedon's player color resolves fine in-game -- it's just named differently from the rest, not broken. No XML was changed for this. tests/verify_xml.py's check_misplaced_rows was updated instead to cross-reference every row's fields (ctx.referenced / ctx.referenced_any in build_context), so a naming outlier that's genuinely pointed at by another table's row (declared `reference=` or not) is no longer flagged. A full-repo run is now clean (0 FAIL, 0 WARN).
-
-## Git pre-commit hook (XML verification)
-
-tests/verify_xml.py also runs automatically before every commit that touches XML, via a pre-commit hook. The hook is NOT wired up through git config (core.hooksPath is never touched) -- instead tests/pre-commit-hook.sh is copied straight into `.git/hooks/pre-commit` by tests/install-hooks.sh, since .git/hooks/ is not itself tracked by git. Re-run `sh tests/install-hooks.sh` any time tests/pre-commit-hook.sh or tests/pre-commit-hook.py change, or after a fresh checkout, to (re)install it.
-
-The installed hook (tests/pre-commit-hook.sh) picks a python3/python interpreter off PATH and delegates to tests/pre-commit-hook.py, which lists exactly the staged XML files (`git diff --cached --name-only --diff-filter=ACMR -z`, NUL-delimited so paths with spaces -- e.g. under `Mods/No Quitters Mod (v 11)/` -- are handled correctly) and runs tests/verify_xml.py against exactly that set. Any FAIL blocks the commit; the hook still builds cross-file references from the whole repo so those checks stay accurate even when only one file is staged. If Python isn't found on PATH the hook prints a warning and lets the commit through rather than blocking on an environment problem unrelated to XML correctness. To skip the check for one commit (e.g. a WIP commit), use `git commit --no-verify`.
-
-## Variant audit + reroll-only lobby (round 3)
-
-Two asks: (1) show each variant's description in the bottom-left panel, hide the individual variant checkboxes from the game-options list, and make variants reroll-only; (2) review every variant's implementation and implement the newly-spec'd ones.
-
-### Lobby / UI
-
-- Panel entries are now one wrapped Label per variant carrying `"[COLOR_POSITIVE_TEXT]Name[ENDCOLOR][NEWLINE]Help"`, built by the new `BuildVariantEntryText()` in `UI/MPGameOptions.lua` (falls back to the raw option Type if the DB row or its localization is missing). Panel grew 300x230 -> 340x300. `VariantEnabledEntry` uses `WrapWidth`, so the Label auto-grows vertically and the Stack sizes itself.
-- Every `GAMEOPTION_VARIANT_*` is now filtered out of `RefreshGameOptions()`'s checkbox loop AND out of `StagingRoom.lua`'s right-hand "Game Options" summary. They are not hand-toggleable at all any more -- dropdown + Reroll is the only path in, the panel is the only readout.
-- Unticking the master "Game Variants" checkbox now also clears every `GAMEOPTION_VARIANT_*` flag (`OnGameVariantsChecked`), so the option state can't disagree with the UI.
-- New `CvGame::isVariantOption(const char*)` (CvGame.h/.cpp) = `isOption("GAMEOPTION_GAME_VARIANTS") && isOption(sub)`. **Every** DLL variant site now uses it. Previously the DLL checked only the sub-option, so a variant left set while the master toggle was off still applied in-game -- the Lua side had always gated on the master, so the two layers disagreed.
-
-### Audit findings -- what was actually broken
-
-Genuine defects found by reviewing all 17 implemented variants against docs/variants.md. Several were shipped-and-inert, which is exactly the risk of writing DLL code we cannot compile here, so treat this list as the cautionary precedent:
-
-- **Oil Shortage did nothing.** `pPlot:SetNumResource(iResourceOil, 5)` -- `CvPlot::setNumResource(int)` takes ONE argument (verified in CvPlot.h and the Lua binding at CvLuaPlot.cpp:1277). The extra arg was ignored, so every oil node was set to the *resource id*, not to 5. Now `SetNumResource(5)`.
-- **Garrisoned Gates paid ~100x.** `GetStrengthValue()` is in hundredths -- `CvCity::GetPower()` divides it by 100. `/15` was reading a 1000-strength city as 66 culture/turn. Now `/1500`.
-- **Expansionism was backwards.** The production hook feeds `getBaseYieldRateModifier()`, which returns `iModifier + 100` and multiplies production by it, so positive = faster = cheaper. The code had Settlers `-= 25` and Workers `+= 20`, i.e. Settlers 25% *more* expensive and Workers 20% *cheaper* -- the exact inverse of the spec. Signs flipped, with the convention written into a comment at the site.
-- **The Second Awakening was on the wrong cost entirely.** Prophets are never hammer-built and Missionaries are faith-purchased, so a production modifier was inert. Reimplemented on `CvCity::GetFaithPurchaseCost(UnitTypes...)`, applied just before the round-to-divisor step so the displayed cost stays clean. The (now sign-corrected) production hook is left in place for any civ that can hammer-build a religious unit.
-- **Brain Drain and Collective Research were doubly dead.** The code sat inside `#ifdef AUI_TECH_FIX_TEAMER_RESEARCH_COSTS`, which is commented out in `_Defines.h:257`, *and* scaled `GetNumCitiesTechCostMod()`, which is 0 on every world size in this mod's Worlds table. This mod's real per-city science penalty is the stacked `BUILDING_CITY_SCIENCE_PENALTY` dummy (-1% science per copy, applied in `prophetreplace.lua` on `PlayerCityFounded`). Both variants now scale *that* instead, via `Variant_GetSciencePenaltyPerCity()` (1 normally, 2 for Brain Drain, 0 for Collective Research; Brain Drain wins if both are somehow on) and `Variant_ApplySciencePenalty()`. Also re-applied per turn while either variant is on, because `PlayerCityFounded` alone misses turn 1 and captured cities. The dead DLL block was deleted and replaced with a comment explaining both reasons, so nobody reinstates it.
-- **Industrialization silently broke base content.** Turning the `else` in `CvPlayerPolicies::IsTimeToChooseIdeology()` into `else if(variant)` meant that with the variant OFF the whole building-trigger branch was skipped -- so Prussian Factory and Steam (which legitimately ship `XBuiltTriggersIdeologyChoice = 3`) lost their base-game ability to unlock an ideology, and the two Centers of Progress lost theirs too. Restored the unconditional `else`; the variant now contributes *inside* the loop by treating `BUILDINGCLASS_FACTORY` as trigger-count 3, and only where the building doesn't already declare its own count. The `BUILDING_FACTORY` XML edit from the previous pass was reverted to 0 accordingly -- that value is now supplied by the DLL only while the variant is on.
-- **The Factory coal requirement missed five buildings.** `GameVariants_OnCityCanConstruct` compared against `BUILDING_FACTORY` only, so every unique Factory replacement bypassed it. Now scans `BUILDINGCLASS_FACTORY`, mirroring the existing `tVariantWorkshopBuildings` pattern.
-- **Military Reform paid out on purchases.** `GameEvents.CityTrained` also fires for gold- and faith-bought units; the handler ignored the `bGold`/`bFaith` args. "A city producing a unit" means hammers, so those are now skipped.
-
-### Newly implemented variants (IDs 68-72)
-
-`Override/CIV5Units.xml` GameOptions rows 68-72 + localization pairs in `CIV5Units_Mongol.xml`, all five added to `VARIANT_OPTION_TYPES`/`VARIANT_OPTION_NAMES` in `prophetreplace.lua`.
-
-- **Ducks Unlimited** (DLL, two hooks). Neither `<Cost>` nor `<FoodKept>` can be toggled at runtime -- both are baked into `CvBuildingEntry` at DB load -- so this needed C++. Cost: `CvPlayer::getProductionNeeded(BuildingTypes)`, forcing raw cost 120 (Workshop parity). That is the pre-scaling XML value, so it reads as "80 hammers instead of 67" on Quick (ConstructPercent 67), which is how the spec phrases it; hooking there also covers gold purchase and refunds. Food: `CvCity::processBuilding`, substituting 50 for the Aqueduct's 40. Note `m_iMaxFoodKeptPercent` is a serialized running accumulator, so that hook is only safe because game options cannot change mid-game (add/remove stay symmetric).
-- **Sprawl** (DLL, one hook). `CvCitySiteEvaluator::CanFound` is the single chokepoint -- human founding, AI founding, AI plot scoring and the Found City button all route through it, and neither subclass overrides it. Clamps `iRange` to 2. Guarded on `isFinalInitialized()` so it does not also pack civs together during map-generation start placement (`CvSiteEvaluatorForStart` shares this function), i.e. starting positions stay normal.
-
-  **This is a high-impact variant -- do not file it next to the +1-culture ones.** An earlier draft of this note called it minor on the grounds that the Eras table already uses MinimumCityRange 2 from Industrial onward, so Sprawl "only" changes the first four eras. That reasoning was wrong and is corrected here so nobody repeats it: Ancient..Renaissance *is* the window in which essentially all city founding happens. By the Industrial era the map is already settled, so "no additional effect after Renaissance" is not a limitation on Sprawl's reach -- it means Sprawl governs effectively every city placement decision in the game, and with it early expansion pace, the land grab, and final city counts.
-
-  On the 3 -> 2 reading: the "3" in the spec's "two tiles apart instead of 3" is the literal `MinimumCityRange` value those four eras carry in the Eras table, which is what makes 3 -> 2 the right interpretation rather than a centre-to-centre reading (which would be `iRange` 2 -> 1).
-- **Mountains over Mountains** (DLL, two hooks). Turned out to need far less than expected: `TERRAIN_MOUNTAIN` and `FEATURE_ARARAT_MOUNTAIN` are both `Impassable=false, Movement=1` in this mod, and `UI/mountain.lua` stamps that feature onto every bare mountain, so movement cost and pathfinding already work -- the only thing stopping units is the explicit `isMountain()` gate in `CvUnit::canEnterTerrain`. Added a `!IsCombatUnit()` disjunct there (mirroring the existing Carthage clause) plus a `changeDamage(50, NO_PLAYER)` in `CvUnit::doTurn`, next to the existing feature TurnDamage block. MAX_HIT_POINTS is 100, so 50 is half health per turn, unavoidable and un-healable while parked.
-- **Idealism** (DLL, one hook). Per-GP-type modifiers are *not* separable in stored state -- `CvCity::m_iGreatPeopleRateModifier` is one aggregate scalar with no type dimension. They are only expressible inside `CvCityCitizens::DoSpecialists()`, where `iMod` is already recomputed per specialist type each turn. Patched the live `#else` branch (`AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE` is commented out, so the `cacheGPChangesT100ForThisTurn` path is dead code -- do not patch that one). Added a `-99` floor because `ChangeSpecialistGreatPersonProgressTimes100` is a bare `+=` with no clamp and a big cultural city could otherwise run GP progress backwards. **Known gap:** the city-screen GPP tooltip is base-game `CityView.lua`, not in this repo, and the Lua surface only exposes the aggregate modifier -- expect the mechanic to work but the tooltip to under-report.
-- **Magistry Religiovedeniya** -- no code, and that is now **confirmed by the team**, not an assumption. It is a genuine table rule: a major change to how the game is played, but one the players enforce between themselves. Registered as an option purely so it appears in the enabled-variants panel.
-
-  Decision recorded so it is not revisited: the belief-gated Piety restriction that *does* exist in this codebase (`CvCity::IsCanPurchase` gates `IsUnlockedByBelief` buildings on the city's religious majority, plus `MaxPlayerInstances=1` and a capital-only `ClassesNeededInCity` on the `BUILDINGCLASS_PIETY_*` dummies) is deliberately **left alone**. Do not "fix" this variant by disabling those gates.
-
-### Verification tooling added
-
-`tests/luacheck_blocks.py` -- a Lua block-structure checker. There is no Lua interpreter available in this environment (no package, and lua.org is outside the egress allowlist), and naive "count `end` vs count `if`" heuristics produce false alarms on this codebase (table constructors closing with `end)`, `elseif`, `for ... do`). It strips comments and all string forms including `[==[long]==]` brackets, then walks the keyword stream against a real block stack. Self-tested against both valid tricky input and a deliberately-broken file before use; all 20+ Lua files under `UI/` currently pass. Run it alongside `tests/verify_xml.py` after touching Lua.
-
-For the DLL, since it cannot be compiled here, every C++ edit was verified by computing brace/paren balance for each file before (`git show HEAD:file`) and after, and confirming the delta is exactly zero. Raw balance is *not* zero in these files -- they contain `#ifdef`/`#else` blocks with intentionally unbalanced braces -- so absolute counts are meaningless and only the delta is informative.
-
-### Resolved by the team this pass
-
-- **Sprawl is high-impact, not minor** -- see the corrected note above.
-- **Magistry Religiovedeniya stays code-free** -- it is a table rule; the Piety belief gates stay as they are.
-
-Both are major gameplay changes and are currently in the ordinary random pool alongside small culture tweaks, with nothing marking them as heavier. If that pool ever wants an impact tier (weighting, exclusion, or just a warning in the panel), these two are the first candidates.
-
-### Still open
-
-- Defective Design and Cultivation: unchanged, still need a decision (see above).
-- All DLL-side work in this pass is inert until the DLL is rebuilt locally. That now includes the Expansionism sign fix, the Second Awakening faith cost, the Industrialization regression fix, and all four new DLL variants -- so the pre-rebuild in-game behaviour of those is "as before / absent", not "fixed".
-
-### Don't panic at `git diff` through the Cowork Linux mount
-
-Running `git diff` on this repo from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml | 632040 ++---`, ~316k insertions and ~316k deletions for what is really a 50-line addition). This is NOT corruption and NOT something an edit did.
-
-Cause: the working tree was checked out by the user's Windows git, which has `core.autocrlf=true` and converts LF -> CRLF on checkout. The committed blobs are LF; the files on disk are CRLF. The Linux-side git in the Cowork VM has `core.autocrlf` unset and no `.gitattributes` overrides it, so it sees every single line as changed.
-
-Proof it is pre-existing and repo-wide, not edit-induced: `UI/nukes.lua` and `UI/RevealOptions.lua` -- never touched by any of this work -- show exactly the same LF-in-HEAD / CRLF-on-disk split. The user's own Windows git shows a normal small diff. Judge a change by `git diff --stat`'s *net* line count (insertions minus deletions), not the raw churn, or diff the specific hunks.
-
-### Enabled-variants panel: typography and sizing (round 4)
-
-- **Headers are two Labels, not one string.** Civ5's text markup has no bold tag and this mod ships no bold font asset (every `Font=` in `UI/*.xml` is a plain `TwCenMT{14,16,18,20,22,24}`), so a single Label can't carry mixed weight. The `VariantEnabledEntry` instance is now a Stack of `Header` (TwCenMT18 + `FontStyle="Shadow"`, which thickens the glyph edge) over `Body` (TwCenMT14, no shadow). `GetVariantEntryStrings()` replaces `BuildVariantEntryText()` and returns the two strings separately. The instance root changed from the Label to the Stack, so `InstanceManager:new(..., "Root", ...)` and a per-entry `instance.Root:CalculateSize()` are both required -- a Stack root does not report its height to the outer Stack otherwise.
-- **Panel 340x300 -> 400x430**, scroll 310x190 -> 370x318, WrapWidth 286 -> 346, entry spacing 14, and 22px of headroom under the title. Long variant descriptions (Idealism, Mountains over Mountains, Magistry) no longer crowd. Verified against the bottom button bar: the panel spans x 30..430 and that bar starts at x 519, so they cannot collide.
-- **CivilopediaButton moved into the bottom button Stack**, immediately right of Save Game, as a normal `GridButton Style="SmallButton" Size="150,32"` using `TXT_KEY_CIVILOPEDIA`. It previously sat as a free-floating `<Button Anchor="T,C">` near the top of the file -- `T,C` is not a valid horizontal,vertical pair, which is why it rendered adrift over the background at mid-left. The control ID is unchanged so `StagingRoom.lua:2014`'s existing `RegisterCallback` still binds. The stack now measures 624px inside a 910px box, so it still fits with Exit shown.
-
-**Gotcha worth remembering:** an XML comment may not contain `--`. A comment written as `Anchor="T,C" -- not a valid pair` made `StagingRoom.xml` fail to parse. `tests/verify_xml.py` catches this (it is a well-formedness error), which is exactly why that script should be run after every XML edit rather than trusting a visual read.
-
-### docs/variants.md is now the source of truth for player-facing text
-
-`docs/variants.md` is a YAML block of `name` / `description` / optional `notes`. The contract:
-
-- **`description` is copied verbatim into `TXT_KEY_GAME_OPTION_VARIANT_<KEY>_HELP`.** It is what the lobby panel shows players, so it stays player-phrased and keeps its `[ICON_*]` tags.
-- **`name` becomes `TXT_KEY_GAME_OPTION_VARIANT_<KEY>` as `"Variant: <name>"`.**
-- **`notes` is never shown in game.** Implementation caveats, gameplay commentary and "why this matters" belong here, not in the description.
-
-The key is derived from the name: strip a leading "The ", uppercase, non-alphanumerics to `_` ("The Second Awakening" -> `SECOND_AWAKENING`). Regenerate after editing the doc; the sync is mechanical and the round-4 script in this session's history does it, asserting every `<Row Tag>` is unique before touching it.
-
-This replaced hand-written help strings that had drifted from the spec in two ways: several carried commentary I had added ("A major change: ... reshapes early expansion, the land grab and ..."), which is context for us and noise for a player reading a lobby panel; and `SECOND_AWAKENING_HELP` still said Prophets/Missionaries cost less **Production** after the spec had been changed to **Faith** (the DLL had already been moved to the faith path, so the text was the only thing left wrong). A verification pass now checks all 22 registered variants' name and help text against the YAML and reports mismatches -- run it after editing either file.
-
-Icons were filled in across every description using tags confirmed present in this mod's localization: `ICON_CULTURE`, `ICON_GOLD`, `ICON_PRODUCTION`, `ICON_RESEARCH`, `ICON_FOOD`, `ICON_PEACE` (Faith), `ICON_STRENGTH`, `ICON_MOVES`, `ICON_CITIZEN`, `ICON_HAPPINESS_1`, `ICON_GREAT_PEOPLE`, `ICON_RES_OIL`, `ICON_RES_COAL`.
-
-**Three variants in the doc have no `GAMEOPTION_VARIANT_*` row and so cannot be rolled yet:** Cultivation (unchanged), Defective Design, and Air Superiority (new in the doc). Defective Design is no longer blocked -- the spec now names `PROMOTION_ARMOR_VS_LAND` as the bonus to remove and specifies +15% Combat Strength in its place, which is exactly the missing piece called out earlier in this file.
-
-### Defective Design (implemented)
-
-Was blocked only on "where does the 50% bonus come from"; the spec update naming `PROMOTION_ARMOR_VS_LAND` answered that. Mechanism: a `UnitPromotions_Domains` row (`PROMOTION_ARMOR_VS_LAND` + `DOMAIN_LAND` + `Modifier 50`) accumulated onto the unit at promotion-grant time via `changeExtraDomainModifier`, read back through the single accessor `CvUnit::getExtraDomainModifier()`, whose only gameplay consumer is `CvUnit::domainModifier()` (two combat call sites). So one gate covers attack, defence and the Lua/UI readout.
-
-Two hooks, both in CvUnit.cpp:
-- `getExtraDomainModifier()` subtracts the promotion's **own declared** `GetDomainModifierPercent(DOMAIN_LAND)` rather than a hardcoded 50, so it stays correct if that XML row is ever retuned.
-- `getExtraCombatPercent()` adds the +15%. Hooked on the getter, not at the two combat call sites, so Lua bindings and UI tooltips report the same number the combat maths uses. Known side effect, deliberately accepted: the AI's `getExtraCombatPercent() == 0` heuristics in CvHomelandAI/CvTacticalAI now see these units as modified, which is truthful.
-
-**Scoped by unit CLASS, not by the promotion.** Ten units carry `PROMOTION_ARMOR_VS_LAND`, and one of them -- `UNIT_CARTHAGINIAN_FOREST_ELEPHANT` -- is an Ancient-era `UNITCLASS_HORSEMAN` unique whose identity is that bonus. Keying the variant off the promotion (the obvious implementation) would have quietly gutted Carthage in a variant that reads as being about tanks: the same shape of accident as the Industrialization regression earlier in this file. The file-local helper `IsDefectiveDesignArmorClass()` therefore whitelists `UNITCLASS_TANK`, `UNITCLASS_WWI_TANK`, `UNITCLASS_MODERN_ARMOR`, `UNITCLASS_MECH` (9 units), and the elephant keeps its bonus. Confirmed with the team before implementing.
-
-Registered as GameOption ID 73. **Remaining unregistered variants: Cultivation and Air Superiority** -- both are in docs/variants.md with no `GAMEOPTION_VARIANT_*` row, so they cannot be rolled. Air Superiority ("all planes +10% Combat Strength") looks like a small `getExtraCombatPercent()`-style change scoped to `DOMAIN_AIR`; Cultivation still needs mirrored map-generation resource placement.
-
-### Air Superiority + Secret Societies (implemented); Cultivation still blocked
-
-**Air Superiority** (ID 74, DLL). One line in `CvUnit::getExtraCombatPercent()`, which was restructured from early-returns to an accumulator so Defective Design and Air Superiority can both contribute. Scoped by `getDomainType() == DOMAIN_AIR` rather than by unit class, so it picks up every current and future air unit including uniques. That getter feeds both `GetGenericMaxStrengthModifier()` and `GetMaxRangedCombatStrength()`, so a plane gets the +10% on air-to-air combat and on bombing alike.
-
-**Secret Societies** (ID 75, pure Lua -- no DLL, so this one works without a rebuild). The mod already blacked out everyone's numbers until turn 10 in two independent places, and the variant makes both team-aware:
-- `UI/Demographics.lua` -- `BuildTables()` gated on `iTurn >= 10`; now calls the new `Variant_CanSeeDemographics(iPlayer, iTurn)`.
-- `UI/UI/MPList.lua` -- score shown as "0" while `iTurn <= 10`; now calls the new `Variant_ShouldHideScore(pPlayer, iTurn)`.
-With the variant on: your own team is visible from turn 1, every other team is hidden until turn 50. With it off, both files keep the exact turn-10 behaviour they had. Also fixed an information leak while in there: `MPList.lua` sorted the player list by real score even when the score was displayed as 0, which leaked the ranking the blackout exists to conceal. Hidden players now sort as 0 too.
-
-Aside discovered on the way, worth knowing and NOT acted on: the lobby option labelled **"(Experimental) Hide Score Information" hides nothing.** It is `GAMEOPTION_TWEAKED_SCORING`, whose only effect in the DLL (`CvPlayer::GetScoreFrom*`, `CvTeam.cpp:5422`, all under `#ifdef NQM_OPTIONAL_SCORING_TWEAKS`) is to swap the score *multipliers* for the `NEW_SCORE_*` ones. The mod relabels its display text in `CIV5Units_Mongol.xml` via a `<Replace Tag="TXT_KEY_GAME_OPTION_TWEAKED_SCORING">`. So the label is simply wrong about what the option does -- either the text or the option needs fixing, but that is a pre-existing issue unrelated to the variants work.
-
-**Cultivation was the last blocked variant; the team supplied the missing axis (180-degree rotational) and it is now implemented.** The blocker was real rather than caution: The "+1 Culture from Pastures" half is straightforward. The blocker is "5 extra Cows ... in the same locations on both sides of the map": nothing in this repo defines what "both sides" means. There are no map scripts here (`find -iname '*.Civ5Map'` outside `Mods/` returns nothing, there is no `Maps/` directory), and the only occurrence of "mirror" in any `.lua` is a comment I wrote myself. The symmetry therefore comes from an external map script the team uses, and the mirror axis cannot be inferred from this codebase. Guessing it would place the cows asymmetrically, which defeats the entire point of the variant -- it exists to keep the two sides even. Needs the team to state the axis (or supply the map script). Do not implement this on a guess.
-
-
-### Cultivation + Conformity (implemented) -- every spec'd variant is now playable
-
-**Cultivation** (ID 76). Two halves:
-- *Pastures +1 Culture* -- DLL, `CvPlot::calculateYield`, inside the existing "improvement present and not pillaged" guard so a pillaged Pasture correctly yields nothing. Not an `Improvement_Yields` XML row, because that would be unconditional and this must follow the game option.
-- *5 mirrored Cows* -- Lua, `Events.SequenceGameInitComplete` alongside the oil cap. Axis is 180-degree rotational (`x,y -> W-1-x, H-1-y`), **confirmed by the team** -- it could not be derived from this repo (no map scripts, no `Maps/`, no mirroring logic anywhere). 5 pairs, so each side gets 5; skips water/mountain/city/existing-resource plots, requires `CanHaveResource(Cow)`, and enforces 4-tile spacing against both prior picks and their mirrors so the two halves stay symmetric.
-
-  **The selection is a fixed-order scan, deliberately not random.** This runs independently on every client and Lua's RNG is not synchronised across clients, so `math.random` here would put different cows on different machines and desync the map. Same reasoning as `GameVariants_CapOilNodes`. If this ever needs to look random, it must derive from a synced seed (see how skirm's tier drafter does it), never from `math.random`.
-
-**Conformity** (ID 77). One hook: `CvGameReligions::IsInSomeReligion()` returns false when the variant is on. That single predicate *is* belief uniqueness -- every availability list (Pantheon/Founder/Follower/Enhancer) and every validity check in CvReligionClasses.cpp funnels through it -- so one gate covers them all. It takes no religion or player argument, so it cannot distinguish "another religion has it" from "mine does"; that is safe because the belief slots draw from disjoint categories, so one religion is never offered the same belief twice. The pre-existing `ALLOW_SAMETURN_BELIEFS` handling in the same function relaxes the same predicate the same blanket way, so this follows local precedent.
-
-**Spec/DB parity is now 27/27 with zero unregistered variants.** A YAML repair was needed first: Conformity had been added using the `- name:` / `- description:` dash-per-key form, which YAML reads as two separate list entries (one with no `name`), so it silently parsed as a 28th malformed variant and broke the sync script. Keys after the first take no dash. Worth remembering when hand-editing docs/variants.md -- the sync script now fails loudly on it rather than skipping.
-
-### tests/lint_cpp.py -- static checks for the DLL (run after every C++ edit)
-
-The DLL is an MSVC project for a Windows game and cannot be compiled in the environment these edits are made in, so ordinary compile errors survive to whoever next opens Visual Studio, and serialization mistakes survive even that. This script is the substitute. **Run it on the files you touched after any CvGameCoreDLL_Expansion2 change**, alongside tests/verify_xml.py and tests/luacheck_blocks.py:
-
-    python3 tests/lint_cpp.py CvGameCoreDLL_Expansion2/CvUnit.cpp ...   # the normal case
-    python3 tests/lint_cpp.py                                           # whole DLL, ~35s
-    python3 tests/lint_cpp.py --self-test                               # prove every check still fires
-
-Checks: undeclared identifiers; Read/Write serialization symmetry; `GAMEOPTION_VARIANT_*` gated with bare `isOption()` instead of `isVariantOption()`; `GAMEOPTION_VARIANT_*` referenced in C++ with no XML row; brace/paren balance vs HEAD; mixed line endings.
-
-**It is preprocessor-aware, and that distinction is the point.** This tree switches large blocks on and off with AUI_*/NQM_* flags, most commented out in `_Defines.h`. An undeclared identifier in live code is FAIL (the DLL will not build); the same thing inside a disabled `#ifdef` is WARN (latent, breaks only if that flag is enabled). Without that split the output is unusable: `pAtPlot` in CvUnit.cpp is undeclared but sits under the disabled `AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS`, so it is correctly a WARN, while `bSpawnWithNoExpendedTrigger` sits under a flag that IS defined and is correctly a FAIL.
-
-Notes for whoever extends it:
-- **Every check has a known-bad fixture in `self_test()` and must fire on it.** A check that never fires is worse than no check -- it reads as coverage. Add a fixture with the check.
-- Serialization findings are WARN, not FAIL, deliberately. `#ifdef` branches and helper-based streaming make exact Read/Write symmetry undecidable by regex, and roughly 20 of the current 29 WARNs are false positives of that kind. A lint whose FAILs cannot be trusted gets ignored wholesale, so only the high-confidence checks fail the build.
-- Two performance traps, both already hit: an optional template-args group in the declaration regex backtracks catastrophically (26s vs 0.4s over 13MB), and computing per-file preprocessor maps eagerly costs more than the whole scan -- it is lazy now, built only for files that produce a candidate finding.
-- Declaration detection excludes only CONTROL-FLOW keywords. Type qualifiers (`const`, `static`, `inline`) must not be excluded: they sit directly before a declarator in `static const char* const szNames[] = {...}`, and excluding them made the linter flag its own valid code.
-- **`--changed` does not work on the Cowork Linux mount.** `git diff` reports all ~346 DLL files as modified because the working tree is CRLF and the blobs are LF (see the git-diff note earlier in this file); `--ignore-cr-at-eol` does not help. Pass explicit file paths instead.
-
-### Second real compile error found by the linter -- NOT fixed, needs a decision
-
-`CvCityCitizens.cpp:3714` uses `bSpawnWithNoExpendedTrigger`, which appears exactly once in the whole source tree and is declared nowhere:
-
-    #ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-        if (bSpawnWithNoExpendedTrigger)
-            newUnit->SetIgnoreExpended(true);
-    #endif
-
-That flag **is** defined (`_Defines.h:338`), so this is live code and a hard compile error, exactly like `nVersion`. But unlike `nVersion` there is no obvious referent: `CvCityCitizens::DoSpawnGreatPerson` takes `(UnitTypes, bool bIncrementCount, bool bCountAsProphet)` and neither header overload declares such a parameter. The AUI patch that added this block expected a signature that was never merged. Fixing it means adding a parameter and touching every caller, or dropping the block -- an API decision for the team, not something to guess at.
-
-#### cpplint (optional, `--cpplint`)
-
-`tests/lint_cpp.py --cpplint` shells out to cpplint if it can find one, mapping its findings to WARNs. It looks on PATH, then `python3 -m cpplint`, then `$CPPLINT_CMD` (set that for a uvx/venv/WSL install). When it finds nothing it says so and carries on rather than failing.
-
-It is **opt-in and additive, not a replacement.** cpplint enforces the Google C++ Style Guide with line-by-line regexes and has no symbol table, so it cannot see any of the four things this script exists for: an undeclared identifier (`nVersion`, `bSpawnWithNoExpendedTrigger`), a Read/Write asymmetry, the `isVariantOption()` convention, or a `GAMEOPTION_VARIANT_*` with no XML row. It also has nothing to say about correctness. A default filter strips whitespace/legal/include-order/header-guard categories, because this tree is tab-indented legacy Firaxis/LEKMOD code that was never written to Google style and an unfiltered run buries real findings.
-
-Note it is NOT installed in the Cowork Linux VM that device_bash reaches, and PyPI is blocked from there, so the cpplint path cannot be exercised from a Cowork session. The output-parsing and missing-binary paths are covered in `--self-test` via a stub instead, so that code is verified even where cpplint is absent.
-
-**The real gate is a compiler.** This whole script is a stand-in for not having one. `cl /Zs` (syntax-only) or just building the project on Windows is authoritative and would have caught both undeclared-identifier bugs immediately; clang-tidy would too if the include tree can be resolved. Run one of those before trusting a rebuild.
+## Verification scripts (tests/)
+
+Three checkers live in `tests/`. Run the relevant one after editing; they exist because
+this repo is edited from environments that cannot run the game or a C++ compiler.
+
+    python3 tests/verify_xml.py <files>          # or --changed, or bare for the whole repo
+    python3 tests/luacheck_blocks.py <files>
+    python3 tests/lint_cpp.py <files>            # add --cpplint to also run cpplint if installed
+
+- **verify_xml.py** -- structural/load-safety checks for the game XML: well-formedness, a
+  `<Row>` nested inside another `<Row>` (legal XML, broken Civilopedia), a row whose Type
+  prefix does not match its table's convention, missing notnull fields, and localization
+  rows with no Tag or Text. Also wired in as a git pre-commit hook; run
+  `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
+  Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
+  `--no-verify`.
+- **luacheck_blocks.py** -- Lua block-structure checker. There is no Lua interpreter in the
+  usual editing environment, and naive "count `end` vs count `if`" heuristics produce false
+  alarms on this codebase (table constructors closing with `end)`, `elseif`, `for ... do`).
+  It strips comments and all string forms including `[==[long]==]` brackets, then walks the
+  keyword stream against a real block stack.
+- **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
+  serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
+  an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
+
+Each has a `--self-test` fixture per check. **A check that never fires is worse than no
+check** -- it reads as coverage. Add a fixture whenever you add a check.
+
+## DLL compile errors found by lint_cpp.py
+
+- `CvPlayer::Read` used `nVersion`, declared nowhere in the source tree; the function
+  declares `uiVersion` and uses `uiVersion >= N` in ten other guards. **Fixed.**
+- `CvCityCitizens.cpp:3714` uses `bSpawnWithNoExpendedTrigger`, which appears exactly once
+  in the whole tree and is declared nowhere. Its `#ifdef` flag
+  (`AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION`) **is** defined
+  in `_Defines.h`, so this is live code and a hard compile error. **Still open** --
+  `DoSpawnGreatPerson` takes no such parameter in either header overload, so fixing it means
+  adding a parameter and touching every caller, or dropping the block. That is an API
+  decision, not a guess. See `docs/building-the-dll.md`.
+
+## Don't panic at `git diff` through the Cowork Linux mount
+
+`git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml`
+showing ~316k insertions and ~316k deletions for a 50-line change). This is NOT corruption.
+The working tree was checked out by Windows git with `core.autocrlf=true`, so the files on
+disk are CRLF while the committed blobs are LF; the Linux-side git has `core.autocrlf` unset
+and sees every line as changed.
+
+Two consequences:
+- Judge a change by `git diff --stat`'s *net* line count, not the raw churn.
+- **Any git operation run from the Linux mount must pass `-c core.autocrlf=true`**, or it
+  will commit CRLF blobs and rewrite line endings across every file it touches. Verified:
+  with the flag, an untouched file diffs clean; without it, `UI/nukes.lua` shows 50/50.
+- `git commit` there can also exceed the tool timeout while refreshing 900+ files. Committing
+  an already-staged index via plumbing (`write-tree` / `commit-tree` / `update-ref`) avoids
+  the working-tree refresh entirely.
+
+## Game Variants
+
+The Game Variants feature (lobby dropdown, enabled-variants panel, and all
+`GAMEOPTION_VARIANT_*` implementations across XML, Lua and the DLL) lives on the
+**`wve-variants`** branch, not here. It was developed on `snowve-dev` and then moved off;
+the revert commit on this branch removes the code but the history is intact, so
+`git log` still shows the original commits. See `docs/variants.md` on `wve-variants`
+for the spec and `Claude.md` there for the implementation notes.

@@ -4689,12 +4689,6 @@ bool CvPlayerPolicies::IsTimeToChooseIdeology() const
 	}
 
 	// Check for the right number of buildings of a certain type (3 factories)
-	// NOTE: this must stay an unconditional `else`. It is base behaviour for
-	// any building that ships with XBuiltTriggersIdeologyChoice > 0 (e.g. the
-	// Prussian Factory and Steam uniques). An earlier pass gated the whole
-	// branch on the Industrialization variant, which silently removed that
-	// base ability whenever the variant was off. The variant now contributes
-	// inside the loop instead. See docs/variants.md.
 	else
 	{
 		CvBuildingXMLEntries* pkGameBuildings = GC.GetGameBuildings();
@@ -4717,21 +4711,6 @@ bool CvPlayerPolicies::IsTimeToChooseIdeology() const
 					if (pkBuildingInfo)
 					{
 						int iIdeologyTriggerCount = pkBuildingInfo->GetXBuiltTriggersIdeologyChoice();
-
-						// snowve Game Variants: Industrialization -- "Ideology can be
-						// selected after three factories are produced." Applies to the
-						// whole Factory building class (so the uniques count too), and
-						// only where the building does not already declare its own
-						// trigger count, so base behaviour is never overridden.
-						if (iIdeologyTriggerCount <= 0 && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_INDUSTRIALIZATION"))
-						{
-							const BuildingClassTypes eFactoryClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_FACTORY", true /*bHideAssert*/);
-							if (eFactoryClass != NO_BUILDINGCLASS && (BuildingClassTypes)iI == eFactoryClass)
-							{
-								iIdeologyTriggerCount = 3;
-							}
-						}
-
 						if (iIdeologyTriggerCount > 0)
 						{
 							if (m_pPlayer->getBuildingClassCount((BuildingClassTypes)iI) >= iIdeologyTriggerCount)

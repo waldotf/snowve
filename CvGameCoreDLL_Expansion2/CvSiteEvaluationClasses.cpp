@@ -161,36 +161,6 @@ bool CvCitySiteEvaluator::CanFound(CvPlot* pPlot, const CvPlayer* pPlayer, bool 
 			}
 		}
 
-		// snowve Game Variants: Sprawl -- cities may be founded two tiles apart
-		// instead of three. iRange is an absolute hex radius and the loop below
-		// rejects a site with a same-landmass city at hexDistance <= iRange, so
-		// this is exactly "2 tiles of gap".
-		//
-		// THIS IS A HIGH-IMPACT VARIANT. It applies in Ancient..Renaissance --
-		// which is precisely the window in which essentially all city founding
-		// happens -- so it reshapes early-game expansion, land grab pace and
-		// city count for the whole game. (The Eras table already uses 2 from
-		// Industrial onward, so there is no *additional* change that late, but
-		// that is not a limitation: by then the map is settled.) Do not treat
-		// this as a minor tweak.
-		//
-		// The "3" it replaces is the literal MinimumCityRange value in the Eras
-		// table for those four eras, which is why 3 -> 2 is the right reading of
-		// the spec's "two tiles apart instead of 3".
-		//
-		// isFinalInitialized() keeps this out of map-generation start-plot
-		// placement (CvSiteEvaluatorForStart also routes through here), matching
-		// the guard the One-City-Challenge check above already uses -- start
-		// positions stay spread out as normal.
-		// See docs/variants.md.
-		if(GC.getGame().isFinalInitialized() && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_SPRAWL"))
-		{
-			if(iRange > 2)
-			{
-				iRange = 2;
-			}
-		}
-
 #ifdef AUI_HEXSPACE_DX_LOOPS
 		int iMaxDX;
 		for (iDY = -iRange; iDY <= iRange; iDY++)

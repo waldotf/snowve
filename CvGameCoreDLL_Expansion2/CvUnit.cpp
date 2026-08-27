@@ -1993,29 +1993,6 @@ void CvUnit::doTurn()
 		}
 	}
 
-	// snowve Game Variants: Mountains over Mountains -- ending a turn on a
-	// mountain costs 50 HP. MAX_HIT_POINTS is 100 in this mod, so this is half
-	// a unit's health per turn.
-	//
-	// Hovering units are exempt: they fly over the peak rather than stand on
-	// it. IsHoveringUnit() is deliberately the same predicate canEnterTerrain()
-	// above uses to let them onto a mountain in the first place, so the two
-	// stay consistent. It is promotion-driven (PROMOTION_HOVERING_UNIT), and in
-	// this mod that promotion is carried by exactly the two
-	// UNITCLASS_HELICOPTER_GUNSHIP units, UNIT_HELICOPTER_GUNSHIP and
-	// UNIT_CARDOEN -- i.e. the helicopter class and nothing else.
-	//
-	// Everything else still takes the damage, including units that can already
-	// cross mountains by trait or PROMOTION_MOVE_ALL_TERRAIN -- notably
-	// UNIT_CARTHAGINIAN_FOREST_ELEPHANT, which is DOMAIN_LAND and not hovering.
-	// UNIT_AIRSHIP is DOMAIN_HOVER but has no hovering promotion, so it is NOT
-	// exempt; revisit here if that should change.
-	// See docs/variants.md.
-	if(plot()->isMountain() && !IsHoveringUnit() && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS"))
-	{
-		changeDamage(50, NO_PLAYER);
-	}
-
 #ifndef NQM_UNIT_FIX_FORTIFY_BONUS_RECEIVED_END_OF_TURN_NOT_INSTANTLY // Moved to CvPlayer::setTurnActive()'s "false" section so that it happens when the player ends their turn
 	// Only increase our Fortification level if we've actually been told to Fortify
 	if(IsFortifiedThisTurn())
@@ -2520,14 +2497,7 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 	if(enterPlot.isMountain())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-		// snowve Game Variants: Mountains over Mountains -- civilians may cross
-		// mountains. Movement cost needs no code: TERRAIN_MOUNTAIN and
-		// FEATURE_ARARAT_MOUNTAIN are both Impassable=false with Movement=1 in
-		// this mod, and UI/mountain.lua stamps that feature onto every bare
-		// mountain, so a mountain already costs exactly one move point once the
-		// unit is allowed in. See docs/variants.md.
-		const bool bVariantCivilianCrossing = !IsCombatUnit() && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS");
-		if(!bVariantCivilianCrossing && !(kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsCombatUnit()) && !IsAbleToCrossMountains() && !IsHoveringUnit() && !canMoveAllTerrain())
+		if(!(kPlayer.GetPlayerTraits()->IsAbleToCrossMountains() && !IsCombatUnit()) && !IsAbleToCrossMountains() && !IsHoveringUnit() && !canMoveAllTerrain())
 		{
 			return false;
 		}
@@ -11602,7 +11572,7 @@ BuildTypes CvUnit::getBuildType() const
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::workRate(bool bMax, BuildTypes eBuild) const
+int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
 {
 	VALIDATE_OBJECT
 	int iRate;
@@ -11626,31 +11596,6 @@ int CvUnit::workRate(bool bMax, BuildTypes eBuild) const
 	{
 		iRate *= std::max(0, (GC.getGame().getHandicapInfo().getAIWorkRateModifier() + 100));
 		iRate /= 100;
-	}
-
-	// snowve Game Variants: Connectivity doubles Road build speed; Industrial
-	// Fatigue doubles the speed of improving a Coal resource. Both read the
-	// unit's current plot, which is valid here since workRate() is only ever
-	// evaluated for the plot a Worker is actively building on. See
-	// docs/variants.md.
-	if(eBuild != NO_BUILD)
-	{
-		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
-		if(pkBuildInfo)
-		{
-			if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_CONNECTIVITY") && pkBuildInfo->getRoute() == ROUTE_ROAD)
-			{
-				iRate *= 2;
-			}
-			else if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE") && pkBuildInfo->getImprovement() != NO_IMPROVEMENT && plot() != NULL)
-			{
-				ResourceTypes eCoal = (ResourceTypes) GC.getInfoTypeForString("RESOURCE_COAL", true);
-				if(eCoal != NO_RESOURCE && plot()->getResourceType() == eCoal)
-				{
-					iRate *= 2;
-				}
-			}
-		}
 	}
 
 	return iRate;
@@ -17615,73 +17560,10 @@ void CvUnit::changeNearbyEnemyCombatRange(int iChange)
 
 
 //	--------------------------------------------------------------------------------
-// snowve Game Variants: Defective Design -- the armour classes that swap their
-// +50% vs land units for a flat +15% Combat Strength.
-//
-// Deliberately keyed off unit CLASS, not off PROMOTION_ARMOR_VS_LAND alone:
-// UNIT_CARTHAGINIAN_FOREST_ELEPHANT carries that same promotion but is an
-// Ancient-era UNITCLASS_HORSEMAN unique, not a tank, and stripping its bonus
-// would be a large nerf unrelated to what this variant describes.
-// See docs/variants.md.
-static bool IsDefectiveDesignArmorClass(UnitClassTypes eUnitClass)
-{
-	if(eUnitClass == NO_UNITCLASS)
-	{
-		return false;
-	}
-
-	static const char* const szDefectiveDesignClasses[] =
-	{
-		"UNITCLASS_TANK",
-		"UNITCLASS_WWI_TANK",
-		"UNITCLASS_MODERN_ARMOR",
-		"UNITCLASS_MECH",
-	};
-	const int iNumClasses = (int)(sizeof(szDefectiveDesignClasses) / sizeof(szDefectiveDesignClasses[0]));
-
-	for(int iI = 0; iI < iNumClasses; iI++)
-	{
-		const UnitClassTypes eClass = (UnitClassTypes)GC.getInfoTypeForString(szDefectiveDesignClasses[iI], true /*bHideAssert*/);
-		if(eClass != NO_UNITCLASS && eClass == eUnitClass)
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
-//	--------------------------------------------------------------------------------
 int CvUnit::getExtraCombatPercent() const
 {
 	VALIDATE_OBJECT
-
-	int iExtra = m_iExtraCombatPercent;
-
-	// snowve Game Variants. Both hooks below sit on the getter rather than at
-	// the combat call sites so the Lua bindings and UI tooltips report the same
-	// number the combat maths uses. This getter feeds both
-	// GetGenericMaxStrengthModifier() and GetMaxRangedCombatStrength(), so it
-	// covers melee and ranged alike. Side effect worth knowing: the AI's
-	// "getExtraCombatPercent() == 0" checks in CvHomelandAI/CvTacticalAI will
-	// treat affected units as modified, which is accurate -- they really do
-	// carry a combat bonus -- so it is left alone. See docs/variants.md.
-
-	// Defective Design -- armour trades its +50% vs land units (removed in
-	// getExtraDomainModifier below) for a flat +15% Combat Strength.
-	if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_DEFECTIVE_DESIGN") && IsDefectiveDesignArmorClass(getUnitClassType()))
-	{
-		iExtra += 15;
-	}
-
-	// Air Superiority -- all planes +10% Combat Strength. Domain rather than
-	// class, so it picks up every current and future air unit including uniques.
-	if(getDomainType() == DOMAIN_AIR && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_AIR_SUPERIORITY"))
-	{
-		iExtra += 10;
-	}
-
-	return iExtra;
+	return m_iExtraCombatPercent;
 }
 
 
@@ -19470,26 +19352,6 @@ int CvUnit::getExtraDomainModifier(DomainTypes eIndex) const
 	VALIDATE_OBJECT
 	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eIndex < NUM_DOMAIN_TYPES, "eIndex is expected to be within maximum bounds (invalid Index)");
-
-	// snowve Game Variants: Defective Design -- armour loses its bonus against
-	// land units. Subtracts the promotion's OWN declared modifier rather than a
-	// hardcoded 50, so this stays correct if UnitPromotions_Domains is retuned.
-	// This accessor is the single thing behind CvUnit::domainModifier(), which is
-	// all that combat reads, so one gate covers attack, defence and the Lua/UI
-	// readout together. See docs/variants.md.
-	if(eIndex == DOMAIN_LAND && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_DEFECTIVE_DESIGN") && IsDefectiveDesignArmorClass(getUnitClassType()))
-	{
-		const PromotionTypes eArmorVsLand = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_ARMOR_VS_LAND", true /*bHideAssert*/);
-		if(eArmorVsLand != NO_PROMOTION && isHasPromotion(eArmorVsLand))
-		{
-			CvPromotionEntry* pkArmorVsLand = GC.getPromotionInfo(eArmorVsLand);
-			if(pkArmorVsLand != NULL)
-			{
-				return m_extraDomainModifiers[eIndex] - pkArmorVsLand->GetDomainModifierPercent((int)DOMAIN_LAND);
-			}
-		}
-	}
-
 	return m_extraDomainModifiers[eIndex];
 }
 
