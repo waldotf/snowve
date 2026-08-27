@@ -140679,9 +140679,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
-			<Text>
-				+1 [ICON_FOOD] from Specalists. Recieve 3 free Missionaries. The city gets a free garden.
-			</Text>
+			<Text>+20% [ICON_GREAT_PEOPLE] Great Person generation in this city. +1 [ICON_FOOD] Food from Specialists. Receive 3 free Missionaries. Requires Piety.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
 			<Text>
@@ -141109,9 +141107,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_HELP"> 
-			<Text>
-				All Missionaries born in this city can spread religion three times. Requires Piety.
-			</Text>
+			<Text>+3 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith and +3 [ICON_HAPPINESS_1] Happiness. The city gets a free Garden. Requires Piety.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_QUOTE"> 
 			<Text>
