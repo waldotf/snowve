@@ -18321,14 +18321,10 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_HELP"> 
-			<Text>
-				Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Fish, Crab, Pearls, Whales and Coral. City must be coastal.
-			</Text>
+			<Text>Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Fish, Crab, Pearls, Whales and Coral. City must be coastal.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_STRAT"> 
-			<Text>
-				Build Nan Madol in a coastal city ringed by sea resources. Every Fish, Crab, Pearl, Whale and Coral the city works yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture, and the wonder provides a [ICON_GREAT_ENGINEER] Great Engineer point.
-			</Text>
+			<Text>Build Nan Madol in a coastal city ringed by sea resources. Every Fish, Crab, Pearl, Whale and Coral the city works yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold, and the wonder provides a [ICON_GREAT_ENGINEER] Great Engineer point.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_DESC"> 
 			<Text>
