@@ -25393,7 +25393,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iTurnsStagnated;
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
-		if(nVersion >= 17)
+		if(uiVersion >= 17)
 		{
 			kStream >> m_iBuildingHammersSpent;
 			kStream >> m_iUnitHammersSpent;

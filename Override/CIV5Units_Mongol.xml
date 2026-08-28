@@ -13652,7 +13652,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				5% faster [ICON_FOOD] Growth Rate. +15 [ICON_PEACE] Faith whenever a city grows.
+				5% faster [ICON_FOOD] Growth Rate. +12 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
@@ -18321,14 +18321,10 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_HELP"> 
-			<Text>
-				Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture from Fish, Crab, Pearls, Whales and Coral. City must be coastal.
-			</Text>
+			<Text>Provides +1 [ICON_GREAT_ENGINEER] Great Engineer point. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Fish, Crab, Pearls, Whales and Coral. City must be coastal.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_STRAT"> 
-			<Text>
-				Build Nan Madol in a coastal city ringed by sea resources. Every Fish, Crab, Pearl, Whale and Coral the city works yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture, and the wonder provides a [ICON_GREAT_ENGINEER] Great Engineer point.
-			</Text>
+			<Text>Build Nan Madol in a coastal city ringed by sea resources. Every Fish, Crab, Pearl, Whale and Coral the city works yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold, and the wonder provides a [ICON_GREAT_ENGINEER] Great Engineer point.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_NAN_MADOL_DESC"> 
 			<Text>
@@ -140679,9 +140675,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
-			<Text>
-				+1 [ICON_FOOD] from Specalists. Recieve 3 free Missionaries. The city gets a free garden.
-			</Text>
+			<Text>+20% [ICON_GREAT_PEOPLE] Great Person generation in this city. +1 [ICON_FOOD] Food from Specialists. Receive 3 free Missionaries. Requires Piety.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
 			<Text>
@@ -141109,9 +141103,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_HELP"> 
-			<Text>
-				All Missionaries born in this city can spread religion three times. Requires Piety.
-			</Text>
+			<Text>+4 [ICON_CULTURE] Culture, +8 [ICON_PEACE] Faith and +4 [ICON_HAPPINESS_1] Happiness. The city gets a free Garden.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_QUOTE"> 
 			<Text>
