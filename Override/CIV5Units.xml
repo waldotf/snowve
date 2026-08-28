@@ -50029,12 +50029,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MOSQUE_OF_DJENNE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
+			<Yield>4</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MOSQUE_OF_DJENNE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>8</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
@@ -66712,7 +66712,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>3</Happiness>
+			<Happiness>4</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -66774,7 +66774,6 @@ Fruitstrike
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<FreeBuildingThisCity>BUILDINGCLASS_GARDEN</FreeBuildingThisCity>
 			<PrereqTech>TECH_THEOLOGY</PrereqTech>
-			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>

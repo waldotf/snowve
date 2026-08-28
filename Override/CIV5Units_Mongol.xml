@@ -141107,7 +141107,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_HELP"> 
-			<Text>+3 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith and +3 [ICON_HAPPINESS_1] Happiness. The city gets a free Garden. Requires Piety.</Text>
+			<Text>+4 [ICON_CULTURE] Culture, +8 [ICON_PEACE] Faith and +4 [ICON_HAPPINESS_1] Happiness. The city gets a free Garden.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_QUOTE"> 
 			<Text>
