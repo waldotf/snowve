@@ -518,7 +518,7 @@ GameEvents.CityConstructed.Add(GolemSacrificeNotification)
 
 -- Fertility Rites Pantheon City Growth Reward
 local fertilityRitesBeliefID = GameInfoTypes["BELIEF_FERTILITY_RITES"]
-local fertilityRitesFaithReward = 15
+local fertilityRitesFaithReward = 12
 local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
 local function ReligionHasFertilityRites(religionID)
 	if not religionID or religionID == -1 or religionID == pantheonReligionID then

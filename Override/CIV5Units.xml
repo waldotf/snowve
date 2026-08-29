@@ -45822,12 +45822,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_FISH</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -45842,12 +45836,6 @@ Fruitstrike
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_CRAB</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -45870,12 +45858,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_PEARLS</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_WHALE</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -45894,12 +45876,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_WHALE</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -45914,12 +45890,6 @@ Fruitstrike
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_CORAL</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<!-- Denmark changes -->
@@ -66689,7 +66659,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>250</Cost>
+			<Cost>300</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -66753,7 +66723,7 @@ Fruitstrike
 			<GlobalDefenseMod>0</GlobalDefenseMod>
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
-			<ExtraMissionarySpreads>1</ExtraMissionarySpreads>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
 			<ReligiousPressureModifier>0</ReligiousPressureModifier>
 			<EspionageModifier>0</EspionageModifier>
 			<GlobalEspionageModifier>0</GlobalEspionageModifier>
@@ -66777,13 +66747,12 @@ Fruitstrike
 			<ArtDefineTag>GREAT MOSQUE DEJENNE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
-			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<PrereqTech>TECH_THEOLOGY</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
 			<CityWall>false</CityWall>
 			<DisplayPosition>2</DisplayPosition>
@@ -70417,12 +70386,12 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>250</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>true</HolyCity>
+			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
@@ -70505,8 +70474,8 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_BUILDING_BOROBUDUR</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<FreeBuildingThisCity>BUILDINGCLASS_GARDEN</FreeBuildingThisCity>
-			<PrereqTech>TECH_THEOLOGY</PrereqTech>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>

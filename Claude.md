@@ -75,3 +75,70 @@ This file uses CRLF line endings like the XML files - edit it the same byte-exac
 ## FreeBuilding vs FreeBuildingThisCity (Buildings table)
 
 These are NOT interchangeable, despite both looking like a simple free-building grant. FreeBuilding is EMPIRE-WIDE: per the DLL (CvPlayer::changeFreeBuildingCount), constructing a building with FreeBuilding set grants the free building in EVERY city the player owns, not just the city the wonder was built in - it loops over all of firstCity()/nextCity(). FreeBuildingThisCity is the correct field for "this wonder grants a free X in the city it is built in" (applied directly to that city's own CvCityBuildings when the building finishes construction, see CvCity.cpp around GetFreeBuildingThisCity). Leaning Tower of Pisa uses FreeBuilding (BUILDINGCLASS_GARDEN) - that is actually an empire-wide grant in this ruleset, not a city-scoped one, so do not use it as a city-scoped example. For a single-city free building grant (the far more common wonder pattern), use FreeBuildingThisCity instead - confirmed precedents already in this file: Great Lighthouse (BUILDINGCLASS_LIGHTHOUSE), Hanging Gardens (BUILDINGCLASS_GARDEN), Great Library (BUILDINGCLASS_LIBRARY), Angkor Wat (BUILDINGCLASS_UNIVERSITY), Hagia Sophia (BUILDINGCLASS_TEMPLE). Note Neuschwanstein does NOT grant any free building (no FreeBuilding/FreeBuildingThisCity field at all) - it is only a NearbyMountainRequired precedent, not a free-building one.
+
+
+## Verification scripts (tests/)
+
+Three checkers live in `tests/`. Run the relevant one after editing; they exist because
+this repo is edited from environments that cannot run the game or a C++ compiler.
+
+    python3 tests/verify_xml.py <files>          # or --changed, or bare for the whole repo
+    python3 tests/luacheck_blocks.py <files>
+    python3 tests/lint_cpp.py <files>            # add --cpplint to also run cpplint if installed
+
+- **verify_xml.py** -- structural/load-safety checks for the game XML: well-formedness, a
+  `<Row>` nested inside another `<Row>` (legal XML, broken Civilopedia), a row whose Type
+  prefix does not match its table's convention, missing notnull fields, and localization
+  rows with no Tag or Text. Also wired in as a git pre-commit hook; run
+  `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
+  Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
+  `--no-verify`.
+- **luacheck_blocks.py** -- Lua block-structure checker. There is no Lua interpreter in the
+  usual editing environment, and naive "count `end` vs count `if`" heuristics produce false
+  alarms on this codebase (table constructors closing with `end)`, `elseif`, `for ... do`).
+  It strips comments and all string forms including `[==[long]==]` brackets, then walks the
+  keyword stream against a real block stack.
+- **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
+  serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
+  an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
+
+Each has a `--self-test` fixture per check. **A check that never fires is worse than no
+check** -- it reads as coverage. Add a fixture whenever you add a check.
+
+## DLL compile errors found by lint_cpp.py
+
+- `CvPlayer::Read` used `nVersion`, declared nowhere in the source tree; the function
+  declares `uiVersion` and uses `uiVersion >= N` in ten other guards. **Fixed.**
+- `CvCityCitizens.cpp:3714` uses `bSpawnWithNoExpendedTrigger`, which appears exactly once
+  in the whole tree and is declared nowhere. Its `#ifdef` flag
+  (`AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION`) **is** defined
+  in `_Defines.h`, so this is live code and a hard compile error. **Still open** --
+  `DoSpawnGreatPerson` takes no such parameter in either header overload, so fixing it means
+  adding a parameter and touching every caller, or dropping the block. That is an API
+  decision, not a guess. See `docs/building-the-dll.md`.
+
+## Don't panic at `git diff` through the Cowork Linux mount
+
+`git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml`
+showing ~316k insertions and ~316k deletions for a 50-line change). This is NOT corruption.
+The working tree was checked out by Windows git with `core.autocrlf=true`, so the files on
+disk are CRLF while the committed blobs are LF; the Linux-side git has `core.autocrlf` unset
+and sees every line as changed.
+
+Two consequences:
+- Judge a change by `git diff --stat`'s *net* line count, not the raw churn.
+- **Any git operation run from the Linux mount must pass `-c core.autocrlf=true`**, or it
+  will commit CRLF blobs and rewrite line endings across every file it touches. Verified:
+  with the flag, an untouched file diffs clean; without it, `UI/nukes.lua` shows 50/50.
+- `git commit` there can also exceed the tool timeout while refreshing 900+ files. Committing
+  an already-staged index via plumbing (`write-tree` / `commit-tree` / `update-ref`) avoids
+  the working-tree refresh entirely.
+
+## Game Variants
+
+The Game Variants feature (lobby dropdown, enabled-variants panel, and all
+`GAMEOPTION_VARIANT_*` implementations across XML, Lua and the DLL) lives on the
+**`wve-variants`** branch, not here. It was developed on `snowve-dev` and then moved off;
+the revert commit on this branch removes the code but the history is intact, so
+`git log` still shows the original commits. See `docs/variants.md` on `wve-variants`
+for the spec and `Claude.md` there for the implementation notes.
