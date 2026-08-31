@@ -44,7 +44,11 @@ GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
 	if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(iMiningTech) then
 		local pPlot = Map.GetPlot(iX, iY)
 		if pPlot then
-			SetNubiaCityIron(pPlot:GetPlotCity())
+			local pCity = pPlot:GetPlotCity()
+			-- only the capital gets the iron bonus, not every founded city
+			if pCity and pCity:IsCapital() then
+				SetNubiaCityIron(pCity)
+			end
 		end
 	end
 end)

@@ -7916,21 +7916,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 
 	if(eImprovement != NO_IMPROVEMENT && !IsImprovementPillaged())
 	{
-		// snowve Game Variants: Cultivation -- Pastures give +1 Culture, for all
-		// players. Applied here rather than as an XML Improvement_Yields row
-		// because that would be unconditional; this has to follow the game
-		// option. Sits inside the existing "improvement present and not
-		// pillaged" guard so a pillaged Pasture correctly gives nothing.
-		// See docs/variants.md.
-		if(eYield == YIELD_CULTURE && GC.getGame().isVariantOption("GAMEOPTION_VARIANT_CULTIVATION"))
-		{
-			const ImprovementTypes ePasture = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_PASTURE", true /*bHideAssert*/);
-			if(ePasture != NO_IMPROVEMENT && eImprovement == ePasture)
-			{
-				iYield += 1;
-			}
-		}
-
 		int iCultureBoost = calculateImprovementYieldChange(eImprovement, eYield, ePlayer);
 		iYield += iCultureBoost;
 		if(eYield == YIELD_CULTURE)

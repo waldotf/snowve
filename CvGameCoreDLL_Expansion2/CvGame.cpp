@@ -7896,14 +7896,6 @@ bool CvGame::isOption(const char* pszOption) const
 }
 
 //	--------------------------------------------------------------------------------
-// snowve Game Variants: see the declaration in CvGame.h. Mirrors the Lua-side
-// IsVariantOptionEnabled() helper in UI/prophetreplace.lua exactly.
-bool CvGame::isVariantOption(const char* pszVariantOption) const
-{
-	return isOption("GAMEOPTION_GAME_VARIANTS") && isOption(pszVariantOption);
-}
-
-//	--------------------------------------------------------------------------------
 void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);

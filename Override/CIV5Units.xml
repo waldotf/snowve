@@ -40558,26 +40558,6 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_VARIANT_RELIGIOUS_FERVOR</Type>
-			<DefaultBuilding>BUILDING_VARIANT_RELIGIOUS_FERVOR</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_VARIANT_INDUSTRIAL_FOCUS</Type>
-			<DefaultBuilding>BUILDING_VARIANT_INDUSTRIAL_FOCUS</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -45147,7 +45127,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<UnitType>UNIT_MISSIONARY</UnitType>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
 			<NumUnits>3</NumUnits>
 		</Row> 
 		<Row>
@@ -45842,12 +45822,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_FISH</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -45862,12 +45836,6 @@ Fruitstrike
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_CRAB</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -45890,12 +45858,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_PEARLS</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_WHALE</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -45914,12 +45876,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_WHALE</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -45934,12 +45890,6 @@ Fruitstrike
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
-			<ResourceType>RESOURCE_CORAL</ResourceType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<!-- Denmark changes -->
@@ -50049,12 +49999,12 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_MOSQUE_OF_DJENNE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
+			<Yield>4</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MOSQUE_OF_DJENNE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>6</Yield>
+			<Yield>8</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
@@ -50105,11 +50055,6 @@ Fruitstrike
 			<BuildingType>BUILDING_BROADWAY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PARTHENON</BuildingType>
@@ -51079,11 +51024,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_NAN_MADOL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_VARIANT_INDUSTRIAL_FOCUS</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Building_YieldChanges>
@@ -66714,7 +66654,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>250</Cost>
+			<Cost>300</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -66742,7 +66682,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>3</Happiness>
+			<Happiness>4</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -66778,7 +66718,7 @@ Fruitstrike
 			<GlobalDefenseMod>0</GlobalDefenseMod>
 			<MinorFriendshipChange>0</MinorFriendshipChange>
 			<VictoryPoints>0</VictoryPoints>
-			<ExtraMissionarySpreads>1</ExtraMissionarySpreads>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
 			<ReligiousPressureModifier>0</ReligiousPressureModifier>
 			<EspionageModifier>0</EspionageModifier>
 			<GlobalEspionageModifier>0</GlobalEspionageModifier>
@@ -66802,13 +66742,13 @@ Fruitstrike
 			<ArtDefineTag>GREAT MOSQUE DEJENNE</ArtDefineTag>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
-			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<FreeBuildingThisCity>BUILDINGCLASS_GARDEN</FreeBuildingThisCity>
+			<PrereqTech>TECH_THEOLOGY</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
 			<CityWall>false</CityWall>
 			<DisplayPosition>2</DisplayPosition>
@@ -70442,12 +70382,12 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>300</Cost>
+			<Cost>250</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>true</HolyCity>
+			<HolyCity>false</HolyCity>
 			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
@@ -70531,7 +70471,8 @@ Fruitstrike
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<FreeBuildingThisCity>BUILDINGCLASS_GARDEN</FreeBuildingThisCity>
-			<PrereqTech>TECH_THEOLOGY</PrereqTech>
+			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -98270,45 +98211,6 @@ Fruitstrike
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-		</Row>
-		<Row>
-			<Type>BUILDING_VARIANT_RELIGIOUS_FERVOR</Type>
-			<Description>Variant: Religious Fervor</Description>
-			<Civilopedia>Trait</Civilopedia>
-			<Strategy>Trait</Strategy>
-			<Help>Trait</Help>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>true</NukeImmune>
-			<Cost>-1</Cost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
-			<BuildingClass>BUILDINGCLASS_VARIANT_RELIGIOUS_FERVOR</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<GreatWorkCount>-1</GreatWorkCount>
-			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>2</PortraitIndex>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<Type>BUILDING_VARIANT_INDUSTRIAL_FOCUS</Type>
-			<Description>Variant: Industrial Focus</Description>
-			<Civilopedia>Trait</Civilopedia>
-			<Strategy>Trait</Strategy>
-			<Help>Trait</Help>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>true</NukeImmune>
-			<Cost>-1</Cost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
-			<BuildingClass>BUILDINGCLASS_VARIANT_INDUSTRIAL_FOCUS</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<GreatWorkCount>-1</GreatWorkCount>
-			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>2</PortraitIndex>
 		</Row>
 	</Buildings>
 
@@ -153772,286 +153674,6 @@ Fruitstrike
 			<Type>GAMEOPTION_STRAT_COUNT</Type>
 			<Description>TXT_KEY_GAME_OPTION_STRAT_COUNT</Description>
 			<Help>TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>50</ID>
-			<Type>GAMEOPTION_GAME_VARIANTS</Type>
-			<Description>TXT_KEY_GAME_OPTION_GAME_VARIANTS</Description>
-			<Help>TXT_KEY_GAME_OPTION_GAME_VARIANTS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>51</ID>
-			<Type>GAMEOPTION_VARIANT_MILITARY_REFORM</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_MILITARY_REFORM</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_MILITARY_REFORM_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>52</ID>
-			<Type>GAMEOPTION_VARIANT_RELIGIOUS_FERVOR</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_RELIGIOUS_FERVOR</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_RELIGIOUS_FERVOR_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>53</ID>
-			<Type>GAMEOPTION_VARIANT_FRIENDLY_NEIGHBOURS</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_FRIENDLY_NEIGHBOURS</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_FRIENDLY_NEIGHBOURS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>54</ID>
-			<Type>GAMEOPTION_VARIANT_OIL_SHORTAGE</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_OIL_SHORTAGE</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_OIL_SHORTAGE_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>55</ID>
-			<Type>GAMEOPTION_VARIANT_CULTURAL_CENTER</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_CULTURAL_CENTER</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_CULTURAL_CENTER_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>56</ID>
-			<Type>GAMEOPTION_VARIANT_MARITIME_TRAFFIC</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_MARITIME_TRAFFIC</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_MARITIME_TRAFFIC_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>57</ID>
-			<Type>GAMEOPTION_VARIANT_INDUSTRIAL_FOCUS</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FOCUS</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FOCUS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>58</ID>
-			<Type>GAMEOPTION_VARIANT_GARRISONED_GATES</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_GARRISONED_GATES_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>59</ID>
-			<Type>GAMEOPTION_VARIANT_EXPANSIONISM</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_EXPANSIONISM_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>60</ID>
-			<Type>GAMEOPTION_VARIANT_BRAIN_DRAIN</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_BRAIN_DRAIN_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>61</ID>
-			<Type>GAMEOPTION_VARIANT_COLLECTIVE_RESEARCH</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_COLLECTIVE_RESEARCH_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>62</ID>
-			<Type>GAMEOPTION_VARIANT_DISRUPTIVE_TECHNOLOGY</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_DISRUPTIVE_TECHNOLOGY_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>63</ID>
-			<Type>GAMEOPTION_VARIANT_INDUSTRIALIZATION</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIALIZATION_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>64</ID>
-			<Type>GAMEOPTION_VARIANT_SECOND_AWAKENING</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_SECOND_AWAKENING_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>65</ID>
-			<Type>GAMEOPTION_VARIANT_CONNECTIVITY</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_CONNECTIVITY_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>66</ID>
-			<Type>GAMEOPTION_VARIANT_INDUSTRIAL_FATIGUE</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FATIGUE</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_INDUSTRIAL_FATIGUE_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>67</ID>
-			<Type>GAMEOPTION_VARIANT_CARAVAN_KINGDOM</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_CARAVAN_KINGDOM_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>68</ID>
-			<Type>GAMEOPTION_VARIANT_DUCKS_UNLIMITED</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_DUCKS_UNLIMITED</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_DUCKS_UNLIMITED_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>69</ID>
-			<Type>GAMEOPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_MAGISTRY_RELIGIOVEDENIYA_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>70</ID>
-			<Type>GAMEOPTION_VARIANT_SPRAWL</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_SPRAWL</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_SPRAWL_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>71</ID>
-			<Type>GAMEOPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_MOUNTAINS_OVER_MOUNTAINS_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>72</ID>
-			<Type>GAMEOPTION_VARIANT_IDEALISM</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_IDEALISM</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_IDEALISM_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>73</ID>
-			<Type>GAMEOPTION_VARIANT_DEFECTIVE_DESIGN</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_DEFECTIVE_DESIGN</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_DEFECTIVE_DESIGN_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>74</ID>
-			<Type>GAMEOPTION_VARIANT_AIR_SUPERIORITY</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_AIR_SUPERIORITY</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_AIR_SUPERIORITY_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>75</ID>
-			<Type>GAMEOPTION_VARIANT_SECRET_SOCIETIES</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_SECRET_SOCIETIES</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_SECRET_SOCIETIES_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>76</ID>
-			<Type>GAMEOPTION_VARIANT_CULTIVATION</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_CULTIVATION</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_CULTIVATION_HELP</Help>
-			<Default>false</Default>
-			<Visible>true</Visible>
-			<SupportsSinglePlayer>true</SupportsSinglePlayer>
-			<SupportsMultiplayer>true</SupportsMultiplayer>
-		</Row>
-		<Row>
-			<ID>77</ID>
-			<Type>GAMEOPTION_VARIANT_CONFORMITY</Type>
-			<Description>TXT_KEY_GAME_OPTION_VARIANT_CONFORMITY</Description>
-			<Help>TXT_KEY_GAME_OPTION_VARIANT_CONFORMITY_HELP</Help>
 			<Default>false</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
@@ -272467,6 +272089,12 @@ Fruitstrike
 			<DefaultUnit>UNIT_MISSIONARY</DefaultUnit>
 		</Row>
 		<Row>
+			<ID>110</ID>
+			<Type>UNITCLASS_BOROBUDUR_MISSIONARY</Type>
+			<Description>TXT_KEY_UNIT_MISSIONARY</Description>
+			<DefaultUnit>UNIT_BOROBUDUR_MISSIONARY</DefaultUnit>
+		</Row>
+		<Row>
 			<ID>76</ID>
 			<Type>UNITCLASS_COMPOSITE_BOWMAN</Type>
 			<Description>TXT_KEY_UNIT_COMPOSITE_BOWMAN</Description>
@@ -273651,6 +273279,11 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MISSIONARY</UnitType>
+			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
 			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
 		</Row>
@@ -278082,6 +277715,10 @@ Fruitstrike
 			<UnitType>UNIT_MISSIONARY</UnitType>
 			<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
 		</Row>
+		<Row>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
+			<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
+		</Row>
 		<!-- <Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
@@ -282507,6 +282144,11 @@ Fruitstrike
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
+		<Row>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
 		<!-- <Row>
 			<UnitType>UNIT_CHEAP_MISSIONARY</UnitType>
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -284023,6 +283665,18 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MISSIONARY</UnitType>
+			<PromotionType>PROMOTION_UNWELCOME_EVANGELIST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
+			<PromotionType>PROMOTION_RIVAL_TERRITORY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
+			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
 			<PromotionType>PROMOTION_UNWELCOME_EVANGELIST</PromotionType>
 		</Row>
 		<!-- <Row>
@@ -298632,6 +298286,32 @@ Fruitstrike
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
 			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>20</UnitFlagIconOffset>
+			<PortraitIndex>20</PortraitIndex>
+			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<ID>252</ID>
+			<Type>UNIT_BOROBUDUR_MISSIONARY</Type>
+			<Description>TXT_KEY_UNIT_MISSIONARY</Description>
+			<Civilopedia>TXT_KEY_CIV5_MISSIONARY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_MISSIONARY_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_MISSIONARY</Help>
+			<Cost>-1</Cost>
+			<Moves>4</Moves>
+			<Class>UNITCLASS_BOROBUDUR_MISSIONARY</Class>
+			<Capture>UNITCLASS_MISSIONARY</Capture>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_MISSIONARY</DefaultUnitAI>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<SpreadReligion>true</SpreadReligion>
+			<ReligionSpreads>1</ReligionSpreads>
+			<ReligiousStrength>1000</ReligiousStrength>
+			<CombatLimit>0</CombatLimit>
+			<UnitArtInfo>ART_DEF_UNIT_MISSIONARY</UnitArtInfo>
+			<ShowInPedia>false</ShowInPedia>
 			<UnitFlagIconOffset>20</UnitFlagIconOffset>
 			<PortraitIndex>20</PortraitIndex>
 			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
@@ -313879,6 +313559,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
 			<UnitType>UNIT_MISSIONARY</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
 		</Row>
 		<!-- <Row>
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>

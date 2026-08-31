@@ -3090,53 +3090,6 @@ void CvCityCitizens::DoSpecialists()
 						iMod += GetPlayer()->getGreatEngineerRateModifier();
 					}
 
-					// snowve Game Variants: Idealism. Each cultural specialist worked
-					// in THIS city gives +10% GP generation to its own type, and -5%
-					// to Scientists/Merchants/Engineers. This is the only layer where
-					// a per-city, per-GP-type modifier is even expressible: the stored
-					// city modifier (m_iGreatPeopleRateModifier) is a single aggregate
-					// scalar with no GP-type dimension, whereas iMod here is already
-					// recomputed per specialist type every turn. See docs/variants.md.
-					if(GC.getGame().isVariantOption("GAMEOPTION_VARIANT_IDEALISM"))
-					{
-						const SpecialistTypes eWriterSpec = (SpecialistTypes)GC.getInfoTypeForString("SPECIALIST_WRITER", true /*bHideAssert*/);
-						const SpecialistTypes eArtistSpec = (SpecialistTypes)GC.getInfoTypeForString("SPECIALIST_ARTIST", true /*bHideAssert*/);
-						const SpecialistTypes eMusicianSpec = (SpecialistTypes)GC.getInfoTypeForString("SPECIALIST_MUSICIAN", true /*bHideAssert*/);
-
-						const int iWriters = (eWriterSpec != NO_SPECIALIST) ? GetSpecialistCount(eWriterSpec) : 0;
-						const int iArtists = (eArtistSpec != NO_SPECIALIST) ? GetSpecialistCount(eArtistSpec) : 0;
-						const int iMusicians = (eMusicianSpec != NO_SPECIALIST) ? GetSpecialistCount(eMusicianSpec) : 0;
-						const int iCulturalSpecialists = iWriters + iArtists + iMusicians;
-
-						const UnitClassTypes eGPClass = (UnitClassTypes)pkSpecialistInfo->getGreatPeopleUnitClass();
-						if(eGPClass == GC.getInfoTypeForString("UNITCLASS_WRITER"))
-						{
-							iMod += 10 * iWriters;
-						}
-						else if(eGPClass == GC.getInfoTypeForString("UNITCLASS_ARTIST"))
-						{
-							iMod += 10 * iArtists;
-						}
-						else if(eGPClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
-						{
-							iMod += 10 * iMusicians;
-						}
-						else if(eGPClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST")
-							|| eGPClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT")
-							|| eGPClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
-						{
-							iMod -= 5 * iCulturalSpecialists;
-						}
-
-						// A big enough cultural city could otherwise drive iMod below
-						// -100 and run GP progress backwards -- ChangeSpecialist...
-						// GreatPersonProgressTimes100 is a bare +=, with no floor.
-						if(iMod < -99)
-						{
-							iMod = -99;
-						}
-					}
-
 					// Apply mod
 					iGPPChange *= (100 + iMod);
 					iGPPChange /= 100;
