@@ -260138,16 +260138,6 @@ Fruitstrike
 		<Row>
 			<TraitType>TRAIT_LELKEK</TraitType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<PromotionType>PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_LELKEK</TraitType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<PromotionType>PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</PromotionType>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_LELKEK</TraitType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<PromotionType>PROMOTION_MOBILITY</PromotionType>
 		</Row>
 		<Row>
