@@ -94443,7 +94443,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<FaithCost>225</FaithCost>
 			<Happiness>1</Happiness>
-			<BuildingProductionModifier>10</BuildingProductionModifier>
+			<BuildingProductionModifier>15</BuildingProductionModifier>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
