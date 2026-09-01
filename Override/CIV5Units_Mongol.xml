@@ -140675,7 +140675,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_BOROBUDUR_HELP"> 
-			<Text>+5 [ICON_PEACE] Faith in this city. +1 [ICON_FOOD] Food from Specialists. Receive 3 free Missionaries. Requires Piety.</Text>
+			<Text>+1 [ICON_FOOD] Food from Specialists. Provides a free Garden in this city. Receive 3 free Missionaries, each with only 1 use. Requires Piety.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LAKE_HELP"> 
 			<Text>
@@ -142791,7 +142791,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
+			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
