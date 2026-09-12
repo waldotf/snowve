@@ -67,10 +67,10 @@ end
 
 function revealPlot(pPlot, iTeam1, iTeam2, iMaxX, iMaxY)
 	-- need a way to account for whether we have a diagonal split. Right now, only the Tongue option gives this diagonal split.
-	if( Map.GetCustomOption(1) == 2 ) then
-		if (pPlot:GetX() + pPlot:GetY() < ( iMaxX + iMaxY ) / 2 - 3) then
+	if( Map.GetCustomOption(1) == 3 ) then
+		if (pPlot:GetX() + math.ceil( pPlot:GetY() / 2 ) < ( iMaxX + math.ceil(iMaxY / 2) ) / 2 - 2) then
 			pPlot:SetRevealed(iTeam1, true)
-		elseif (pPlot:GetX() + pPlot:GetY() > ( iMaxX + iMaxY ) / 2 ) then
+		elseif (pPlot:GetX() + math.ceil( pPlot:GetY() / 2 ) > ( iMaxX + math.ceil(iMaxY / 2 )) / 2 + 1) then
 			pPlot:SetRevealed(iTeam2, true)
 		end
 	else
