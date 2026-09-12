@@ -33,9 +33,9 @@ function MapReveals()
 				pPlot = Map.GetPlot(x, y)
 				if pPlot then
 					if bRevealSides then
-						revealPlot(pPlot, iTeam1, iTeam2, iMaxX)
+						revealPlot(pPlot, iTeam1, iTeam2, iMaxX, iMaxY)
 					elseif bRevealWonders then
-						revealWonder(pPlot, iTeam1, iTeam2, iMaxX)
+						revealWonder(pPlot, iTeam1, iTeam2, iMaxX, iMaxY)
 					end
 					if bLuxuryCount or bPantheonCount or bStratCount then
 						local resourceID = pPlot:GetResourceType(-1)
@@ -65,11 +65,20 @@ function MapReveals()
 	end
 end
 
-function revealPlot(pPlot, iTeam1, iTeam2, iMaxX)
-	if (pPlot:GetX() <= iMaxX /2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
-		pPlot:SetRevealed(iTeam1, true)
-	elseif (pPlot:GetX() >= iMaxX / 2 and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
-		pPlot:SetRevealed(iTeam2, true)
+function revealPlot(pPlot, iTeam1, iTeam2, iMaxX, iMaxY)
+	-- need a way to account for whether we have a diagonal split. Right now, only the Tongue option gives this diagonal split.
+	if( Map.GetCustomOption(1) == 2 ) then
+		if (pPlot:GetX() + pPlot:GetY() < ( iMaxX + iMaxY ) / 2 - 3) then
+			pPlot:SetRevealed(iTeam1, true)
+		elseif (pPlot:GetX() + pPlot:GetY() > ( iMaxX + iMaxY ) / 2 ) then
+			pPlot:SetRevealed(iTeam2, true)
+		end
+	else
+		if (pPlot:GetX() < ( iMaxX / 2 - 2 )) then 
+			pPlot:SetRevealed(iTeam1, true)
+		elseif (pPlot:GetX() > ( iMaxX / 2 + 1 )) then
+			pPlot:SetRevealed(iTeam2, true)
+		end
 	end
 end
 
