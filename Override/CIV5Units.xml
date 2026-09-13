@@ -283098,6 +283098,10 @@ Fruitstrike
 			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_VIETCONG</UnitType>
+			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_GUIDED_MISSILE</UnitType>
 			<PromotionType>PROMOTION_EVASION_II</PromotionType>
 		</Row>
@@ -302061,7 +302065,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_INFANTRY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_VIETCONG_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_VIETCONG_HELP</Help>
-			<Combat>80</Combat>
+			<Combat>85</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>525</Cost>
 			<FaithCost>750</FaithCost>
@@ -302070,7 +302074,7 @@ Fruitstrike
 			<MoveAfterPurchase>false</MoveAfterPurchase>
 			<Moves>2</Moves>
 			<Immobile>false</Immobile>
-			<Range>0</Range>
+			<Range>2</Range>
 			<BaseSightRange>2</BaseSightRange>
 			<Class>UNITCLASS_INFANTRY</Class>
 			<CombatClass>UNITCOMBAT_GUN</CombatClass>
