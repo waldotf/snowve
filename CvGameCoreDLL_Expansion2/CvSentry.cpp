@@ -41,6 +41,18 @@
 #pragma comment(lib, "Winhttp.lib")
 #pragma comment(lib, "Dbghelp.lib")
 
+// The VS2008-era Windows SDK (v6.0A) predates two WinHTTP constants used below. Both are stable,
+// documented values that the *operating system* understands at runtime even when the headers we
+// compile against do not declare them, so define them rather than #ifdef-ing the features out --
+// otherwise a v90 build would silently lose TLS 1.2 and proxy auto-detection that a v120 build of
+// the identical source gets, which is exactly the kind of divergence nobody would think to look for.
+#ifndef WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
+#define WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY	4			// Windows 8.1+; HttpsPost falls back at runtime
+#endif
+#ifndef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2
+#define WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2	0x00000800
+#endif
+
 namespace CvSentry
 {
 
@@ -236,18 +248,26 @@ static std::string SnapshotBreadcrumbsJson(bool bTryOnly)
 static bool HttpsPost(const wchar_t* pszPath, const std::string& contentType, const std::string& body)
 {
 	bool bOk = false;
+	// WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY needs Windows 8.1 or later -- older systems reject it from
+	// WinHttpOpen with ERROR_INVALID_PARAMETER rather than degrading -- so fall back to the machine-wide
+	// WinHTTP proxy configuration, which every version understands.
 	HINTERNET hSession = WinHttpOpen(L"snowve-dll/1.0",
 	                                  WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
 	                                  WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+	if(!hSession)
+		hSession = WinHttpOpen(L"snowve-dll/1.0",
+		                       WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+		                       WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
 	if(!hSession)
 		return false;
 
 	WinHttpSetTimeouts(hSession, 5000, 5000, 5000, 5000);
 
-#ifdef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2
+	// Sentry's ingest requires TLS 1.2. Best-effort: on a system whose schannel predates it this call
+	// fails and we continue with the system default, in which case the POST fails -- which every caller
+	// here already tolerates (a crash report stays on disk and is retried on the next launch).
 	DWORD dwProtocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;
 	WinHttpSetOption(hSession, WINHTTP_OPTION_SECURE_PROTOCOLS, &dwProtocols, sizeof(dwProtocols));
-#endif
 
 	HINTERNET hConnect = WinHttpConnect(hSession, kSentryHost, INTERNET_DEFAULT_HTTPS_PORT, 0);
 	if(hConnect)
