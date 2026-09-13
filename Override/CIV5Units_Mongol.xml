@@ -139290,12 +139290,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_HELP_VIETCONG"> 
 			<Text>
-				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and has a bonus aginst Aircraft.
+				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and functions as an anti-aircraft unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_VIETCONG_STRATEGY"> 
 			<Text>
-				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and has a bonus aginst Aircraft.
+				The Viet Cong is a unique Vietnamese Infantry replacement. It has higher Combat Strength than the Infantry it replaces, and functions as an anti-aircraft unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VOORTREKKER"> 
