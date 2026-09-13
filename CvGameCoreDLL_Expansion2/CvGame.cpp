@@ -33,6 +33,8 @@
 #include "CvAdvisorRecommender.h"
 #include "CvWorldBuilderMapLoader.h"
 #include "CvTypes.h"
+#include "CvSentry.h"
+#include <sstream>
 
 #include "cvStopWatch.h"
 #include "CvUnitMission.h"
@@ -997,6 +999,57 @@ void CvGame::DoGameStarted()
 	}
 
 	GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
+
+#ifdef SNOWVE_SENTRY_MONITORING
+	{
+		// One-time snapshot of who's playing what, on what map, for the game that's about to run.
+		// CvPreGame::mapScriptName() is the same accessor CvReplayInfo::createInfo() uses for its own
+		// "map variant" field, so this matches what the end-of-game replay/graphs screen calls the map.
+		const char* pszMapScript = CvPreGame::mapScriptName();
+
+		std::ostringstream ossMessage;
+		ossMessage << "Game started: map=" << (pszMapScript ? pszMapScript : "?");
+
+		std::vector<std::string> vecTagStorage;
+		vecTagStorage.push_back("map_script");
+		vecTagStorage.push_back(pszMapScript ? pszMapScript : "?");
+
+		int iPlayerCount = 0;
+		for(int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+			if(kLoopPlayer.isEverAlive())
+			{
+				++iPlayerCount;
+				const char* pszCiv = kLoopPlayer.getCivilizationDescription();
+
+				std::ostringstream ossKey;
+				ossKey << "player" << iI;
+
+				std::ostringstream ossValue;
+				ossValue << (pszCiv ? pszCiv : "?") << (kLoopPlayer.isHuman() ? " (human)" : " (AI)");
+
+				ossMessage << " | " << ossKey.str() << "=" << ossValue.str();
+
+				vecTagStorage.push_back(ossKey.str());
+				vecTagStorage.push_back(ossValue.str());
+			}
+		}
+
+		std::ostringstream ossCount;
+		ossCount << iPlayerCount;
+		vecTagStorage.push_back("player_count");
+		vecTagStorage.push_back(ossCount.str());
+
+		std::vector<const char*> vecTags;
+		vecTags.reserve(vecTagStorage.size() + 1);
+		for(size_t uiTag = 0; uiTag < vecTagStorage.size(); ++uiTag)
+			vecTags.push_back(vecTagStorage[uiTag].c_str());
+		vecTags.push_back(NULL);
+
+		CvSentry::CaptureMessage("info", ossMessage.str().c_str(), &vecTags[0]);
+	}
+#endif
 }
 
 
@@ -7672,6 +7725,81 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 			}
 
 			saveReplay();
+
+#ifdef SNOWVE_SENTRY_MONITORING
+			{
+				// "Graphs" == CvReplayInfo -- the same struct UI/ReplayViewer.lua reads from, built the
+				// same way writeReplay() builds it a few lines above via saveReplay(). This fires
+				// whenever the DLL considers the WHOLE game over (this is a process-wide GAMESTATE_OVER,
+				// synced to every client), which is what leads into showEndGameSequence() ->
+				// OpenEndGameMenu() below -- the screen that shows these graphs to the local player. It
+				// will NOT fire for one player surrendering out of an otherwise-still-ongoing game (e.g.
+				// mid-FFA) if that flow exists in this mod; that path, if it's separate from a full
+				// GAMESTATE_OVER, isn't visible from this DLL (base-game UI, not in this repo).
+				CvReplayInfo kReplay;
+				kReplay.createInfo();
+
+				const char* pszMapScript = kReplay.getMapScriptName();
+				const int iNumPlayers = kReplay.getNumPlayers();
+
+				std::ostringstream ossMessage;
+				ossMessage << "Game over: map=" << (pszMapScript ? pszMapScript : "?")
+				           << " turn=" << kReplay.getFinalTurn() << " players=" << iNumPlayers;
+
+				std::ostringstream ossExtra;
+				ossExtra << "{"
+				         << "\"map_script\":\"" << CvSentry::JsonEscape(pszMapScript ? pszMapScript : "") << "\","
+				         << "\"initial_turn\":" << kReplay.getInitialTurn() << ","
+				         << "\"final_turn\":" << kReplay.getFinalTurn() << ","
+				         << "\"victory_type\":" << (int)kReplay.getVictoryType() << ","
+				         << "\"players\":[";
+				for(int iP = 0; iP < iNumPlayers; ++iP)
+				{
+					if(iP != 0)
+						ossExtra << ",";
+					const char* pszCiv = kReplay.getPlayerCivDescription(iP);
+					const char* pszLeader = kReplay.getPlayerLeaderName(iP);
+					ossExtra << "{\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
+					         << "\"leader\":\"" << CvSentry::JsonEscape(pszLeader ? pszLeader : "") << "\"}";
+				}
+				ossExtra << "],\"datasets\":{";
+
+				const unsigned int uiNumDataSets = kReplay.getNumPlayerDataSets();
+				for(unsigned int uiSet = 0; uiSet < uiNumDataSets; ++uiSet)
+				{
+					if(uiSet != 0)
+						ossExtra << ",";
+					const char* pszSetName = kReplay.getPlayerDataSetName(uiSet);
+					ossExtra << "\"" << CvSentry::JsonEscape(pszSetName ? pszSetName : "") << "\":[";
+
+					for(int iP = 0; iP < iNumPlayers; ++iP)
+					{
+						if(iP != 0)
+							ossExtra << ",";
+						ossExtra << "[";
+						bool bFirstPoint = true;
+						for(int iTurn = kReplay.getInitialTurn(); iTurn <= kReplay.getFinalTurn(); ++iTurn)
+						{
+							int iValue = 0;
+							if(kReplay.getPlayerDataSetValue((unsigned int)iP, uiSet, (unsigned int)iTurn, iValue))
+							{
+								if(!bFirstPoint)
+									ossExtra << ",";
+								bFirstPoint = false;
+								ossExtra << "[" << iTurn << "," << iValue << "]";
+							}
+						}
+						ossExtra << "]";
+					}
+					ossExtra << "]";
+				}
+				ossExtra << "}}";
+
+				const char* pTags[] = { "map_script", pszMapScript ? pszMapScript : "?", NULL };
+				CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
+			}
+#endif
+
 			showEndGameSequence();
 		}
 
@@ -10207,6 +10335,14 @@ int CvGame::calculateSyncChecksum()
 		}
 	}
 
+#ifdef SNOWVE_SENTRY_MONITORING
+	if(isGameMultiPlayer())
+	{
+		std::ostringstream oss;
+		oss << "turn=" << getGameTurn() << " turnSlice=" << iTurnSlice << " checksum=" << uiValue;
+		CvSentry::AddBreadcrumb("resync.checksum", oss.str().c_str());
+	}
+#endif
 	return (int)uiValue;
 #else
 	int iMultiplier;
@@ -10304,6 +10440,14 @@ int CvGame::calculateSyncChecksum()
 		}
 	}
 
+#ifdef SNOWVE_SENTRY_MONITORING
+	if(isGameMultiPlayer())
+	{
+		std::ostringstream oss;
+		oss << "turn=" << getGameTurn() << " turnSlice=" << (getTurnSlice() % 4) << " checksum=" << iValue;
+		CvSentry::AddBreadcrumb("resync.checksum", oss.str().c_str());
+	}
+#endif
 	return iValue;
 #endif
 }

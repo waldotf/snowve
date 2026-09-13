@@ -227,6 +227,9 @@
     <ClCompile Include="CvReplayMessage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CvSentry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="CvSiteEvaluationClasses.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -731,6 +734,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CvReplayMessage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CvSentry.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CvSiteEvaluationClasses.h">

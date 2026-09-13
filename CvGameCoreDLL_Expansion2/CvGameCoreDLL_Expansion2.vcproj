@@ -75,7 +75,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="CvWorldBuilderMapWin32.lib CvGameCoreDLLUtilWin32.lib CvLocalizationWin32.lib CvGameDatabaseWin32.lib FireWorksWin32.lib FLuaWin32.lib lua51_Win32.lib winmm.lib"
+				AdditionalDependencies="CvWorldBuilderMapWin32.lib CvGameCoreDLLUtilWin32.lib CvLocalizationWin32.lib CvGameDatabaseWin32.lib FireWorksWin32.lib FLuaWin32.lib lua51_Win32.lib winmm.lib Winhttp.lib Dbghelp.lib"
 				OutputFile="$(OutDir)\CvGameCore_Expansion2.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
@@ -409,6 +409,10 @@
 			</File>
 			<File
 				RelativePath=".\CvReplayMessage.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\CvSentry.cpp"
 				>
 			</File>
 			<File
@@ -827,6 +831,10 @@
 			</File>
 			<File
 				RelativePath=".\CvReplayMessage.h"
+				>
+			</File>
+			<File
+				RelativePath=".\CvSentry.h"
 				>
 			</File>
 			<File
