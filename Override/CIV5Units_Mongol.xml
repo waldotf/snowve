@@ -14152,7 +14152,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Pastures
+				+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from Pastures
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OPEN_SKY_SHORT"> 

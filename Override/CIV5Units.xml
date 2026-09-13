@@ -313002,6 +313002,12 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_OPEN_SKY</BeliefType>
+			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Belief_ImprovementYieldChanges>
 
 	<Belief_ResourceYieldChanges>
