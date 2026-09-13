@@ -1,0 +1,530 @@
+/*	-------------------------------------------------------------------------------------------------------
+	CvSentry.cpp
+
+	See CvSentry.h and docs/sentry-monitoring.md.
+
+	DESIGN NOTES (read this before changing the crash path)
+	---------------------------------------------------------------------------------------------------
+	sentry-native (and its crashpad/breakpad backends) is not used here. The relevant reasons are recorded
+	in docs/sentry-monitoring.md; the short version is that crashpad needs a modern toolchain this project
+	does not have (v90/v120, 32-bit only) and an out-of-process handler process this project has no build
+	step to produce. Instead this file talks to Sentry's plain HTTP ingest API directly, using only
+	WinHTTP and DbgHelp -- both ship with Windows, so there is nothing new to build or vendor.
+
+	The one place this really costs something bought for free by crashpad's design: crashpad's handler
+	runs as a *separate* process, so it can safely network out even while the crashed process's own heap
+	and locks are in an undefined state. A handler living inside the crashed process cannot safely assume
+	that. So the exception filter below does the minimum possible amount of work -- write a minidump and
+	a small JSON sidecar to local disk, nothing else -- and never touches the network. Network upload of a
+	pending crash report happens on the *next* launch, from Init(), which is an ordinary, non-crashing
+	code path where spawning a thread and calling WinHTTP is safe. The trade-off: a crash report reaches
+	Sentry on the player's next session, not the instant it happens. That is the deliberate cost of
+	skipping crashpad; see docs/sentry-monitoring.md if a truer instant-upload guarantee ever matters
+	enough to justify vendoring crashpad and building it out-of-process.
+	------------------------------------------------------------------------------------------------------- */
+#include "CvGameCoreDLLPCH.h"
+#include "CvSentry.h"
+
+#ifdef SNOWVE_SENTRY_MONITORING
+
+#include "CvDllVersion.h"
+
+#include <winhttp.h>
+#include <DbgHelp.h>
+#include <process.h>
+#include <string>
+#include <vector>
+#include <sstream>
+#include <iomanip>
+#include <fstream>
+
+#pragma comment(lib, "Winhttp.lib")
+#pragma comment(lib, "Dbghelp.lib")
+
+namespace CvSentry
+{
+
+// ---------------------------------------------------------------------------------------------------
+// DSN, split into the pieces the ingest API actually wants. Hardcoded rather than parsed at runtime --
+// a DSN is meant to be embedded in client code (it is the same key a browser JS SDK would ship with
+// verbatim), so this is not a secret leak; it only lets someone send Sentry *events*, not read them.
+// If this project's Sentry key is ever rotated, update these three lines (Project Settings > Client
+// Keys (DSN) in Sentry) -- nothing else in this file needs to change.
+// ---------------------------------------------------------------------------------------------------
+static const wchar_t* const kSentryHost      = L"o4512046046511104.ingest.us.sentry.io";
+static const char*    const kSentryProjectId = "4512076943654912";
+static const char*    const kSentryPublicKey = "603167f844f1fd83e86b56756a1c1fc3";
+
+// Bump CIV5_XP2_DLL_VERSION (CvDllVersion.h) on each build you intend to track separately in Sentry,
+// and upload that same build's .pdb to Sentry's debug files under a matching version -- see
+// docs/sentry-monitoring.md. Without that, native crashes arrive as raw addresses Sentry cannot
+// symbolicate.
+static std::string ReleaseString()
+{
+	return std::string("snowve-dll@") + CIV5_XP2_DLL_VERSION;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// small helpers
+// ---------------------------------------------------------------------------------------------------
+
+static std::wstring Utf8ToWide(const std::string& s)
+{
+	if(s.empty())
+		return std::wstring();
+	int iLen = MultiByteToWideChar(CP_UTF8, 0, s.c_str(), (int)s.size(), NULL, 0);
+	std::wstring wide(iLen, L'\0');
+	MultiByteToWideChar(CP_UTF8, 0, s.c_str(), (int)s.size(), &wide[0], iLen);
+	return wide;
+}
+
+std::string JsonEscape(const std::string& s)
+{
+	std::string out;
+	out.reserve(s.size() + 8);
+	for(size_t i = 0; i < s.size(); ++i)
+	{
+		unsigned char c = (unsigned char)s[i];
+		switch(c)
+		{
+		case '"':  out += "\\\""; break;
+		case '\\': out += "\\\\"; break;
+		case '\n': out += "\\n"; break;
+		case '\r': out += "\\r"; break;
+		case '\t': out += "\\t"; break;
+		default:
+			if(c < 0x20)
+			{
+				std::ostringstream oss;
+				oss << "\\u" << std::hex << std::setw(4) << std::setfill('0') << (int)c;
+				out += oss.str();
+			}
+			else
+			{
+				out += (char)c;
+			}
+		}
+	}
+	return out;
+}
+
+// Not a real UUID -- Sentry only requires 32 hex characters that are unlikely to collide within this
+// project's event volume, which this comfortably satisfies without pulling in ole32/rpcrt4.
+static std::string GenerateEventId()
+{
+	static volatile LONG s_counter = 0;
+	LONG iCounter = InterlockedIncrement(&s_counter);
+
+	LARGE_INTEGER perfCounter;
+	QueryPerformanceCounter(&perfCounter);
+
+	std::ostringstream oss;
+	oss << std::hex << std::setfill('0')
+	    << std::setw(8) << GetTickCount()
+	    << std::setw(8) << (unsigned int)perfCounter.LowPart
+	    << std::setw(8) << GetCurrentProcessId()
+	    << std::setw(4) << (GetCurrentThreadId() & 0xFFFF)
+	    << std::setw(4) << (iCounter & 0xFFFF);
+	std::string id = oss.str();
+	if(id.size() < 32)
+		id.append(32 - id.size(), '0');
+	return id.substr(0, 32);
+}
+
+static std::string IsoTimestampNow()
+{
+	SYSTEMTIME st;
+	GetSystemTime(&st);
+	std::ostringstream oss;
+	oss << std::setfill('0')
+	    << std::setw(4) << st.wYear << "-" << std::setw(2) << st.wMonth << "-" << std::setw(2) << st.wDay
+	    << "T" << std::setw(2) << st.wHour << ":" << std::setw(2) << st.wMinute << ":" << std::setw(2) << st.wSecond
+	    << "." << std::setw(3) << st.wMilliseconds << "Z";
+	return oss.str();
+}
+
+static std::wstring GetCrashFolder()
+{
+	wchar_t szLocalAppData[MAX_PATH] = { 0 };
+	DWORD dwLen = GetEnvironmentVariableW(L"LOCALAPPDATA", szLocalAppData, MAX_PATH);
+	std::wstring base = (dwLen > 0 && dwLen < MAX_PATH) ? szLocalAppData : L".";
+	return base + L"\\snowve\\crash-reports\\";
+}
+
+static void EnsureDirectoryExists(const std::wstring& path)
+{
+	size_t pos = 0;
+	// Skip a leading drive letter / UNC prefix so we don't try to "create" e.g. "C:".
+	if(path.size() > 2 && path[1] == L':')
+		pos = 3;
+	while(pos != std::wstring::npos)
+	{
+		pos = path.find(L'\\', pos);
+		std::wstring sub = (pos == std::wstring::npos) ? path : path.substr(0, pos);
+		if(!sub.empty())
+			CreateDirectoryW(sub.c_str(), NULL);	// ignores ERROR_ALREADY_EXISTS by design
+		if(pos != std::wstring::npos)
+			++pos;
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------
+// breadcrumb ring buffer -- local memory only, never touches the network by itself.
+// ---------------------------------------------------------------------------------------------------
+
+static CRITICAL_SECTION g_csBreadcrumbs;
+static bool g_bBreadcrumbsCsReady = false;
+static std::vector<std::string> g_breadcrumbs;	// each entry is a ready-to-embed JSON object
+static const size_t kMaxBreadcrumbs = 40;
+
+void AddBreadcrumb(const char* pszCategory, const char* pszMessage)
+{
+	if(!g_bBreadcrumbsCsReady)
+		return;
+
+	std::ostringstream oss;
+	oss << "{\"timestamp\":\"" << IsoTimestampNow() << "\","
+	    << "\"category\":\"" << JsonEscape(pszCategory ? pszCategory : "") << "\","
+	    << "\"message\":\"" << JsonEscape(pszMessage ? pszMessage : "") << "\","
+	    << "\"level\":\"info\"}";
+
+	EnterCriticalSection(&g_csBreadcrumbs);
+	g_breadcrumbs.push_back(oss.str());
+	if(g_breadcrumbs.size() > kMaxBreadcrumbs)
+		g_breadcrumbs.erase(g_breadcrumbs.begin(), g_breadcrumbs.begin() + (g_breadcrumbs.size() - kMaxBreadcrumbs));
+	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
+// Snapshot the ring buffer as a Sentry "breadcrumbs" object. bTryOnly = true is used from the crash
+// filter, where blocking on this lock could deadlock if the crashing thread died while holding it.
+static std::string SnapshotBreadcrumbsJson(bool bTryOnly)
+{
+	if(!g_bBreadcrumbsCsReady)
+		return "{\"values\":[]}";
+
+	bool bLocked;
+	if(bTryOnly)
+		bLocked = TryEnterCriticalSection(&g_csBreadcrumbs) != 0;
+	else
+	{
+		EnterCriticalSection(&g_csBreadcrumbs);
+		bLocked = true;
+	}
+
+	if(!bLocked)
+		return "{\"values\":[]}";
+
+	std::ostringstream oss;
+	oss << "{\"values\":[";
+	for(size_t i = 0; i < g_breadcrumbs.size(); ++i)
+	{
+		if(i != 0)
+			oss << ",";
+		oss << g_breadcrumbs[i];
+	}
+	oss << "]}";
+	LeaveCriticalSection(&g_csBreadcrumbs);
+	return oss.str();
+}
+
+// ---------------------------------------------------------------------------------------------------
+// WinHTTP transport
+// ---------------------------------------------------------------------------------------------------
+
+// Posts `body` to https://kSentryHost/<pszPath>. Blocking, with short timeouts. Never throws. Meant to
+// be called from a background thread, never from the exception filter.
+static bool HttpsPost(const wchar_t* pszPath, const std::string& contentType, const std::string& body)
+{
+	bool bOk = false;
+	HINTERNET hSession = WinHttpOpen(L"snowve-dll/1.0",
+	                                  WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+	                                  WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+	if(!hSession)
+		return false;
+
+	WinHttpSetTimeouts(hSession, 5000, 5000, 5000, 5000);
+
+#ifdef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2
+	DWORD dwProtocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;
+	WinHttpSetOption(hSession, WINHTTP_OPTION_SECURE_PROTOCOLS, &dwProtocols, sizeof(dwProtocols));
+#endif
+
+	HINTERNET hConnect = WinHttpConnect(hSession, kSentryHost, INTERNET_DEFAULT_HTTPS_PORT, 0);
+	if(hConnect)
+	{
+		HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"POST", pszPath, NULL,
+		                                         WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES,
+		                                         WINHTTP_FLAG_SECURE);
+		if(hRequest)
+		{
+			std::ostringstream authHeader;
+			authHeader << "Sentry sentry_version=7, sentry_client=snowve-dll/1.0, sentry_key=" << kSentryPublicKey;
+
+			std::wstring headers = L"Content-Type: " + Utf8ToWide(contentType) + L"\r\n"
+			                        L"X-Sentry-Auth: " + Utf8ToWide(authHeader.str()) + L"\r\n";
+
+			BOOL bSent = WinHttpSendRequest(hRequest, headers.c_str(), (DWORD)-1,
+			                                 (LPVOID)(body.empty() ? "" : body.data()), (DWORD)body.size(),
+			                                 (DWORD)body.size(), 0);
+			if(bSent && WinHttpReceiveResponse(hRequest, NULL))
+			{
+				DWORD dwStatus = 0, dwStatusSize = sizeof(dwStatus);
+				WinHttpQueryHeaders(hRequest, WINHTTP_QUERY_FLAG_NUMBER | WINHTTP_QUERY_STATUS_CODE,
+				                    WINHTTP_HEADER_NAME_BY_INDEX, &dwStatus, &dwStatusSize, WINHTTP_NO_HEADER_INDEX);
+				bOk = (dwStatus >= 200 && dwStatus < 300);
+			}
+			WinHttpCloseHandle(hRequest);
+		}
+		WinHttpCloseHandle(hConnect);
+	}
+	WinHttpCloseHandle(hSession);
+	return bOk;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// CaptureMessage -- fire-and-forget background send
+// ---------------------------------------------------------------------------------------------------
+
+struct MessagePayload
+{
+	std::string body;
+};
+
+static unsigned __stdcall SendMessageThreadProc(void* pParam)
+{
+	MessagePayload* pPayload = (MessagePayload*)pParam;
+	std::wstring path = L"/api/" + Utf8ToWide(kSentryProjectId) + L"/store/";
+	HttpsPost(path.c_str(), "application/json", pPayload->body);
+	delete pPayload;
+	return 0;
+}
+
+void CaptureMessage(const char* pszLevel, const char* pszMessage, const char* const* pTags, const char* pszExtraJson)
+{
+	std::ostringstream oss;
+	oss << "{"
+	    << "\"event_id\":\"" << GenerateEventId() << "\","
+	    << "\"timestamp\":\"" << IsoTimestampNow() << "\","
+	    << "\"platform\":\"native\","
+	    << "\"level\":\"" << JsonEscape(pszLevel ? pszLevel : "info") << "\","
+	    << "\"release\":\"" << JsonEscape(ReleaseString()) << "\","
+	    << "\"message\":{\"formatted\":\"" << JsonEscape(pszMessage ? pszMessage : "") << "\"},"
+	    << "\"breadcrumbs\":" << SnapshotBreadcrumbsJson(false);
+
+	if(pTags != NULL)
+	{
+		oss << ",\"tags\":{";
+		bool bFirst = true;
+		for(const char* const* p = pTags; p[0] != NULL && p[1] != NULL; p += 2)
+		{
+			if(!bFirst)
+				oss << ",";
+			bFirst = false;
+			oss << "\"" << JsonEscape(p[0]) << "\":\"" << JsonEscape(p[1]) << "\"";
+		}
+		oss << "}";
+	}
+
+	if(pszExtraJson != NULL)
+	{
+		// Caller-built JSON, embedded verbatim -- e.g. a per-turn dataset dump too large/high-cardinality
+		// to sensibly express as tags. Not validated here; an invalid blob breaks only this one event.
+		oss << ",\"extra\":" << pszExtraJson;
+	}
+
+	oss << "}";
+
+	MessagePayload* pPayload = new MessagePayload();
+	pPayload->body = oss.str();
+
+	HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, SendMessageThreadProc, pPayload, 0, NULL);
+	if(hThread)
+		CloseHandle(hThread);	// don't wait for it; let it run detached
+	else
+		delete pPayload;	// couldn't spawn the thread -- drop the event rather than block the caller
+}
+
+// ---------------------------------------------------------------------------------------------------
+// crash capture: exception filter writes to disk only, never touches the network.
+// ---------------------------------------------------------------------------------------------------
+
+static LPTOP_LEVEL_EXCEPTION_FILTER g_pPreviousFilter = NULL;
+
+static std::wstring HexAddress(void* p)
+{
+	std::wostringstream oss;
+	oss << L"0x" << std::hex << (unsigned long)(ULONG_PTR)p;
+	return oss.str();
+}
+
+// Does all the real (C++, destructor-owning) work. Kept separate from SentryExceptionFilter on purpose:
+// mixing __try/__except with local objects that have destructors in the same function is a well-known
+// MSVC foot-gun (warning C4509 -- SEH cannot guarantee those destructors run), so the SEH wrapper below
+// stays free of anything but a function call.
+static void WriteCrashReportToDisk(EXCEPTION_POINTERS* pExceptionInfo)
+{
+	std::wstring folder = GetCrashFolder();
+	EnsureDirectoryExists(folder);
+
+	std::string eventId = GenerateEventId();
+	std::wstring wideEventId = Utf8ToWide(eventId);
+	std::wstring dmpPath = folder + wideEventId + L".dmp";
+	std::wstring jsonPath = folder + wideEventId + L".json";
+
+	HANDLE hFile = CreateFileW(dmpPath.c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+	if(hFile != INVALID_HANDLE_VALUE)
+	{
+		MINIDUMP_EXCEPTION_INFORMATION mdei;
+		mdei.ThreadId = GetCurrentThreadId();
+		mdei.ExceptionPointers = pExceptionInfo;
+		mdei.ClientPointers = FALSE;
+
+		MiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hFile,
+		                   MiniDumpNormal, &mdei, NULL, NULL);
+		CloseHandle(hFile);
+	}
+
+	DWORD dwCode = pExceptionInfo && pExceptionInfo->ExceptionRecord
+	                   ? pExceptionInfo->ExceptionRecord->ExceptionCode : 0;
+	void* pAddress = pExceptionInfo && pExceptionInfo->ExceptionRecord
+	                     ? pExceptionInfo->ExceptionRecord->ExceptionAddress : NULL;
+
+	std::wostringstream jsonOss;
+	jsonOss << L"{"
+	        << L"\"event_id\":\"" << wideEventId << L"\","
+	        << L"\"timestamp\":\"" << Utf8ToWide(IsoTimestampNow()) << L"\","
+	        << L"\"platform\":\"native\","
+	        << L"\"level\":\"fatal\","
+	        << L"\"release\":\"" << Utf8ToWide(ReleaseString()) << L"\","
+	        << L"\"message\":{\"formatted\":\"Native crash 0x" << std::hex << dwCode
+	        << L" at " << HexAddress(pAddress) << L"\"},"
+	        << L"\"tags\":{\"exception_code\":\"0x" << std::hex << dwCode << L"\"},"
+	        << L"\"breadcrumbs\":" << Utf8ToWide(SnapshotBreadcrumbsJson(/*bTryOnly=*/true))
+	        << L"}";
+
+	HANDLE hJson = CreateFileW(jsonPath.c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+	if(hJson != INVALID_HANDLE_VALUE)
+	{
+		std::string utf8;
+		std::wstring wide = jsonOss.str();
+		int iLen = WideCharToMultiByte(CP_UTF8, 0, wide.c_str(), (int)wide.size(), NULL, 0, NULL, NULL);
+		utf8.resize(iLen);
+		WideCharToMultiByte(CP_UTF8, 0, wide.c_str(), (int)wide.size(), &utf8[0], iLen, NULL, NULL);
+
+		DWORD dwWritten = 0;
+		WriteFile(hJson, utf8.data(), (DWORD)utf8.size(), &dwWritten, NULL);
+		CloseHandle(hJson);
+	}
+}
+
+static LONG WINAPI SentryExceptionFilter(EXCEPTION_POINTERS* pExceptionInfo)
+{
+	__try
+	{
+		WriteCrashReportToDisk(pExceptionInfo);
+	}
+	__except(EXCEPTION_EXECUTE_HANDLER)
+	{
+		// Writing the crash report itself must never be what takes the process down.
+	}
+
+	if(g_pPreviousFilter)
+		return g_pPreviousFilter(pExceptionInfo);
+	return EXCEPTION_CONTINUE_SEARCH;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// startup: upload whatever crash reports a previous run left behind
+// ---------------------------------------------------------------------------------------------------
+
+static bool ReadFileBinary(const std::wstring& path, std::string& out)
+{
+	std::ifstream f(path.c_str(), std::ios::binary);
+	if(!f)
+		return false;
+	std::ostringstream oss;
+	oss << f.rdbuf();
+	out = oss.str();
+	return true;
+}
+
+static void UploadPendingCrashReport(const std::wstring& folder, const std::wstring& baseName)
+{
+	std::string dmpBytes, eventJson;
+	if(!ReadFileBinary(folder + baseName + L".dmp", dmpBytes))
+		return;
+	if(!ReadFileBinary(folder + baseName + L".json", eventJson))
+		return;
+
+	std::ostringstream envelope;
+	envelope << "{\"event_id\":\"" << std::string(baseName.begin(), baseName.end()) << "\"}\n";
+	envelope << "{\"type\":\"attachment\",\"length\":" << dmpBytes.size()
+	         << ",\"attachment_type\":\"event.minidump\",\"filename\":\"crash.dmp\"}\n";
+	envelope << dmpBytes << "\n";
+	envelope << "{\"type\":\"event\"}\n";
+	envelope << eventJson << "\n";
+
+	std::wstring path = L"/api/" + Utf8ToWide(kSentryProjectId) + L"/envelope/";
+	if(HttpsPost(path.c_str(), "application/x-sentry-envelope", envelope.str()))
+	{
+		DeleteFileW((folder + baseName + L".dmp").c_str());
+		DeleteFileW((folder + baseName + L".json").c_str());
+	}
+	// On failure, leave both files in place -- the next launch will retry them.
+}
+
+static unsigned __stdcall UploadPendingCrashesThreadProc(void*)
+{
+	std::wstring folder = GetCrashFolder();
+	std::wstring pattern = folder + L"*.dmp";
+
+	WIN32_FIND_DATAW findData;
+	HANDLE hFind = FindFirstFileW(pattern.c_str(), &findData);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return 0;
+
+	// Cap how much work one launch will do; a run of bad luck (offline, or Sentry down) should not turn
+	// into scanning hundreds of stale dumps on every subsequent launch.
+	int iBudget = 5;
+	do
+	{
+		if(iBudget-- <= 0)
+			break;
+		std::wstring fileName(findData.cFileName);
+		std::wstring baseName = fileName.substr(0, fileName.size() - 4);	// strip ".dmp"
+		UploadPendingCrashReport(folder, baseName);
+	}
+	while(FindNextFileW(hFind, &findData));
+
+	FindClose(hFind);
+	return 0;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Init / Shutdown
+// ---------------------------------------------------------------------------------------------------
+
+void Init()
+{
+	if(!g_bBreadcrumbsCsReady)
+	{
+		InitializeCriticalSection(&g_csBreadcrumbs);
+		g_bBreadcrumbsCsReady = true;
+	}
+
+	g_pPreviousFilter = SetUnhandledExceptionFilter(SentryExceptionFilter);
+
+	HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, UploadPendingCrashesThreadProc, NULL, 0, NULL);
+	if(hThread)
+		CloseHandle(hThread);
+}
+
+void Shutdown()
+{
+	SetUnhandledExceptionFilter(g_pPreviousFilter);
+	g_pPreviousFilter = NULL;
+}
+
+}	// namespace CvSentry
+
+#endif	// SNOWVE_SENTRY_MONITORING

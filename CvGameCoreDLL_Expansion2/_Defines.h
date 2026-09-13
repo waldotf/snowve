@@ -25,6 +25,10 @@
 #define NQM_GUID
 /// Enables Minidump Generation (originally for Civ4 by terkhen, ported to Civ5 by ls612)
 #define NQM_MINIDUMPS
+/// Reports native crashes and multiplayer resync events to Sentry over plain HTTPS (CvSentry.cpp).
+/// See docs/sentry-monitoring.md for the DSN, the PDB symbol-upload step, and why this doesn't link
+/// sentry-native.
+#define SNOWVE_SENTRY_MONITORING
 /*
 /// Can cache doubles from XML (Delnar: DatabaseUtility actually supports double-type, don't know why Firaxis didn't bother putting this in for good measure)
 #define NQM_CACHE_DOUBLE
