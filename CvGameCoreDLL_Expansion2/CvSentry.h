@@ -48,12 +48,19 @@ namespace CvSentry
 	// have to reimplement this.
 	std::string JsonEscape(const std::string& s);
 
-	// Same as CaptureMessage, but ships `attachmentBody` alongside the event as a Sentry envelope
-	// attachment. Use this instead of a large pszExtraJson: Sentry trims oversized fields while
-	// normalizing an event, so a big structured blob in "extra" can arrive silently clipped (or push
-	// the event past the ingest size limit and be rejected outright), whereas attachment items are
-	// stored byte-for-byte. Keep a small summary in pszExtraJson so the event still reads at a glance
-	// in the Sentry UI, and put the bulk here.
+	// Local tallies for things too frequent to be worth an event each (Sync* was ~1600/day per source).
+	// Totals ship once, on the game-over event.
+	void IncrementCounter(const char* pszName);
+
+	// Tallies as a JSON object for an event's extra, e.g. {"SyncUnits":412,...}.
+	std::string CountersJson();
+
+	// Call at game start so totals are per-game, not per-process.
+	void ResetCounters();
+
+	// CaptureMessage plus an envelope attachment. Use for anything large: Sentry trims oversized "extra"
+	// during normalization and rejects events past its size limit, while attachments are stored as-is.
+	// Keep a small summary in pszExtraJson so the event still reads in the UI.
 	void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, const char* const* pTags,
 	                                   const char* pszExtraJson, const char* pszAttachmentFilename,
 	                                   const char* pszAttachmentContentType, const std::string& attachmentBody);
@@ -71,6 +78,9 @@ namespace CvSentry
 	inline void CaptureMessageWithAttachment(const char*, const char*, const char* const*, const char*,
 	                                          const char*, const char*, const std::string&) {}
 	inline std::string JsonEscape(const std::string& s) { return s; }
+	inline void IncrementCounter(const char*) {}
+	inline std::string CountersJson() { return "{}"; }
+	inline void ResetCounters() {}
 }
 
 #endif	// SNOWVE_SENTRY_MONITORING

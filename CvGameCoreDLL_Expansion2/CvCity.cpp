@@ -51,18 +51,10 @@
 OBJECT_VALIDATE_DEFINITION(CvCity)
 
 #ifdef SNOWVE_SENTRY_MONITORING
-/// Reports a completed WORLD wonder to Sentry: which wonder, who built it, in which city, on what turn.
-///
-/// Only the builder's own client reports. popOrder runs identically on every machine, so an unguarded
-/// report would send one copy per player -- the same defect the whole-game events hit (see
-/// SentryIsDesignatedReporter in CvGame.cpp).
-///
-/// World wonders only. National wonders complete through this same path, but every player builds their
-/// own set of them, which would roughly triple event volume for something nobody balances against.
-/// Swapping in isNationalWonderClass here is the one-line change if that is ever wanted.
-///
-/// Hooked at the production-completion path rather than CreateBuilding, because CreateBuilding also runs
-/// for free grants (FreeBuildingThisCity and friends) -- those are not "built" and should not report.
+/// Reports a completed WORLD wonder: which wonder, who built it, where, what turn. Builder's client
+/// only -- popOrder runs on every machine. World wonders only; national ones would triple volume (swap
+/// isWorldWonderClass for isNationalWonderClass to include them). Hooked here rather than
+/// CreateBuilding, which also fires for free grants that were never built.
 static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingInfo)
 {
 	if(pkBuildingInfo == NULL)

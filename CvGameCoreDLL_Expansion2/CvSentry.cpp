@@ -207,6 +207,72 @@ void AddBreadcrumb(const char* pszCategory, const char* pszMessage)
 	LeaveCriticalSection(&g_csBreadcrumbs);
 }
 
+// ---------------------------------------------------------------------------------------------------
+// counters -- local tallies for high-frequency events, shipped once rather than one event per tick.
+// Shares the breadcrumb lock; a second one would only add a second way to deadlock.
+// ---------------------------------------------------------------------------------------------------
+
+struct SentryCounter
+{
+	std::string name;
+	unsigned int count;
+};
+static std::vector<SentryCounter> g_counters;	// a handful of entries; linear scan is fine
+
+void IncrementCounter(const char* pszName)
+{
+	if(!g_bBreadcrumbsCsReady || pszName == NULL)
+		return;
+
+	EnterCriticalSection(&g_csBreadcrumbs);
+	bool bFound = false;
+	for(size_t i = 0; i < g_counters.size(); ++i)
+	{
+		if(g_counters[i].name == pszName)
+		{
+			++g_counters[i].count;
+			bFound = true;
+			break;
+		}
+	}
+	if(!bFound)
+	{
+		SentryCounter kNew;
+		kNew.name = pszName;
+		kNew.count = 1;
+		g_counters.push_back(kNew);
+	}
+	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
+std::string CountersJson()
+{
+	if(!g_bBreadcrumbsCsReady)
+		return "{}";
+
+	std::ostringstream oss;
+	oss << "{";
+	EnterCriticalSection(&g_csBreadcrumbs);
+	for(size_t i = 0; i < g_counters.size(); ++i)
+	{
+		if(i != 0)
+			oss << ",";
+		oss << "\"" << JsonEscape(g_counters[i].name) << "\":" << g_counters[i].count;
+	}
+	LeaveCriticalSection(&g_csBreadcrumbs);
+	oss << "}";
+	return oss.str();
+}
+
+void ResetCounters()
+{
+	if(!g_bBreadcrumbsCsReady)
+		return;
+	EnterCriticalSection(&g_csBreadcrumbs);
+	g_counters.clear();
+	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
 // Snapshot the ring buffer as a Sentry "breadcrumbs" object. bTryOnly = true is used from the crash
 // filter, where blocking on this lock could deadlock if the crashing thread died while holding it.
 static std::string SnapshotBreadcrumbsJson(bool bTryOnly)
@@ -318,9 +384,8 @@ static unsigned __stdcall SendMessageThreadProc(void* pParam)
 	MessagePayload* pPayload = (MessagePayload*)pParam;
 	if(!HttpsPost(Utf8ToWide(pPayload->path).c_str(), pPayload->contentType, pPayload->body))
 	{
-		// Rides along on the NEXT event that succeeds. Without this, a refused send left no trace
-		// anywhere -- and HTTP 413 for an oversized payload looks exactly like being offline from
-		// here -- which is how you end up believing a reporting feature works when it never once fired.
+		// Rides along on the next event that succeeds. Without it a refused send left no trace at all --
+		// and a 413 for an oversized payload looks exactly like being offline from here.
 		std::ostringstream oss;
 		oss << pPayload->what << " send failed, " << (unsigned int)pPayload->body.size() << " bytes";
 		AddBreadcrumb("sentry.transport", oss.str().c_str());
@@ -329,9 +394,8 @@ static unsigned __stdcall SendMessageThreadProc(void* pParam)
 	return 0;
 }
 
-// Hands the body to a short-lived detached thread. Takes `body` by non-const reference and swaps it
-// away rather than copying -- an attachment envelope can run to a few hundred KB, and this is a
-// 32-bit process whose heap is well fragmented by the time a game ends.
+// Hands the body to a short-lived detached thread. Swaps `body` away rather than copying: an envelope
+// can run to a few hundred KB in a 32-bit process with a well-fragmented heap.
 static void PostInBackground(const std::string& path, const std::string& contentType,
                              std::string& body, const char* pszWhat)
 {
@@ -402,9 +466,8 @@ void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, 
 	const std::string eventId = GenerateEventId();
 	const std::string eventJson = BuildEventJson(eventId, pszLevel, pszMessage, pTags, pszExtraJson);
 
-	// Envelope layout: a header naming the event, then one item header + payload per item. `length`
-	// is given explicitly on both items rather than relying on newline termination, since an
-	// attachment is arbitrary caller bytes and may well contain newlines of its own.
+	// Header naming the event, then one item header + payload per item. `length` is explicit on both
+	// rather than relying on newline termination -- attachment bytes may contain newlines.
 	std::ostringstream envelope;
 	envelope << "{\"event_id\":\"" << eventId << "\"}\n";
 	envelope << "{\"type\":\"event\",\"length\":" << (unsigned int)eventJson.size() << "}\n";

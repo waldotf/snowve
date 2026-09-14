@@ -26,16 +26,10 @@
 //======================================================================================================
 //					Sentry religion telemetry
 //======================================================================================================
-/// Reports a religion milestone -- founded, enhanced, or a reformation belief taken -- to Sentry with
-/// the religion's COMPLETE belief list as it stands at that moment, not merely the belief(s) that this
-/// particular step added. That is the more useful shape for balance work: an "enhanced" event carries
-/// the pantheon and founder beliefs too, so each event stands alone as a full snapshot rather than a
-/// diff you would have to reassemble by joining events together.
-///
-/// Multiplayer only, matching the other gameplay telemetry in this DLL -- singleplayer test games would
-/// otherwise bury the real ones. Reports belief/religion TYPE strings (BELIEF_*, RELIGION_*) rather than
-/// display names: those are the XML identifiers, so they stay stable across localisations and are what
-/// you would actually group by when reading this back out.
+/// Reports a religion milestone (founded / enhanced / reformation) with the religion's COMPLETE belief
+/// list at that moment, not just what this step added -- each event stands alone for balance work.
+/// Multiplayer only. Uses BELIEF_*/RELIGION_* type strings, not display names, so grouping survives
+/// localisation.
 static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, ReligionTypes eReligion,
                                       const CvReligionBeliefs& kBeliefs)
 {
@@ -43,14 +37,9 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 	if(!kGame.isGameMultiPlayer())
 		return;
 
-	// This runs on EVERY client. The DLL is deterministic, so FoundReligion/EnhanceReligion/
-	// AddReformationBelief execute identically on all six machines in a 3v3 -- reporting unconditionally
-	// sent six copies of every event. Only the founder's own client reports.
-	//
-	// Consequence worth knowing: a religion founded by an AI belongs to no client and so is not reported
-	// at all. That is the intended trade in a six-human game, where AI belief picks would be noise. If AI
-	// religions ever need capturing, nominate a deterministic stand-in (as the whole-game reports in
-	// CvGame.cpp do) rather than dropping this guard and going back to six copies.
+	// Runs on every client, so report only from the founder's own -- otherwise six copies per event.
+	// Trade-off: an AI-founded religion belongs to no client and goes unreported. If that ever matters,
+	// nominate a deterministic stand-in rather than dropping the guard.
 	if(kGame.getActivePlayer() != ePlayer)
 		return;
 
