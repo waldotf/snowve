@@ -48,6 +48,16 @@ namespace CvSentry
 	// have to reimplement this.
 	std::string JsonEscape(const std::string& s);
 
+	// Same as CaptureMessage, but ships `attachmentBody` alongside the event as a Sentry envelope
+	// attachment. Use this instead of a large pszExtraJson: Sentry trims oversized fields while
+	// normalizing an event, so a big structured blob in "extra" can arrive silently clipped (or push
+	// the event past the ingest size limit and be rejected outright), whereas attachment items are
+	// stored byte-for-byte. Keep a small summary in pszExtraJson so the event still reads at a glance
+	// in the Sentry UI, and put the bulk here.
+	void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, const char* const* pTags,
+	                                   const char* pszExtraJson, const char* pszAttachmentFilename,
+	                                   const char* pszAttachmentContentType, const std::string& attachmentBody);
+
 }	// namespace CvSentry
 
 #else	// !SNOWVE_SENTRY_MONITORING
@@ -58,6 +68,8 @@ namespace CvSentry
 	inline void Shutdown() {}
 	inline void AddBreadcrumb(const char*, const char*) {}
 	inline void CaptureMessage(const char*, const char*, const char* const* = NULL, const char* = NULL) {}
+	inline void CaptureMessageWithAttachment(const char*, const char*, const char* const*, const char*,
+	                                          const char*, const char*, const std::string&) {}
 	inline std::string JsonEscape(const std::string& s) { return s; }
 }
 

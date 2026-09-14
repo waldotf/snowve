@@ -73,6 +73,34 @@
 //------------------------------------------------------------------------------
 const int g_CurrentCvGameVersion = 1;
 
+#ifdef SNOWVE_SENTRY_MONITORING
+/// True only on the single client that should send a WHOLE-GAME report (game start, game over).
+///
+/// The DLL is deterministic and runs identically on every machine, so an unguarded report is sent once
+/// per player: six copies of each game-start event in a 3v3, and six copies of the ~450KB game-over
+/// graph attachment. None of that is per-client information, so exactly one machine should send it.
+///
+/// The nominated reporter is the lowest-index living human major civ. Every client computes the same
+/// answer from synced state, so precisely one of them passes this test. Deliberately NOT used by the
+/// crash and resync reports -- those are per-client facts and every affected machine should send its own.
+static bool SentryIsDesignatedReporter()
+{
+	CvGame& kGame = GC.getGame();
+	const PlayerTypes eActive = kGame.getActivePlayer();
+	if(eActive == NO_PLAYER)
+		return false;
+
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(kLoopPlayer.isAlive() && kLoopPlayer.isHuman() && !kLoopPlayer.isMinorCiv())
+			return (eActive == (PlayerTypes)iI);
+	}
+	return false;	// no living human at all -- nobody reports
+}
+#endif	// SNOWVE_SENTRY_MONITORING
+
+
 
 CvGameInitialItemsOverrides::CvGameInitialItemsOverrides()
 {
@@ -1001,6 +1029,7 @@ void CvGame::DoGameStarted()
 	GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
 
 #ifdef SNOWVE_SENTRY_MONITORING
+	if(SentryIsDesignatedReporter())
 	{
 		// One-time snapshot of who's playing what, on what map, for the game that's about to run.
 		// CvPreGame::mapScriptName() is the same accessor CvReplayInfo::createInfo() uses for its own
@@ -1018,16 +1047,28 @@ void CvGame::DoGameStarted()
 		for(int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 		{
 			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-			if(kLoopPlayer.isEverAlive())
+			// City states are excluded deliberately: they pad a 3v3 out to ~40 entries and none of them
+			// are anybody's opponent.
+			if(kLoopPlayer.isEverAlive() && !kLoopPlayer.isMinorCiv())
 			{
 				++iPlayerCount;
 				const char* pszCiv = kLoopPlayer.getCivilizationDescription();
+
+				// Steam persona name, via CvPreGame::nicknameDisplayed. Empty for AI slots and for
+				// single-player, so fall back to the leader rather than reporting a blank. Note this
+				// deliberately does NOT go through CvPlayer::getName(), which suppresses nicknames while
+				// MPOPTION_ANONYMOUS is set -- if you ever run anonymous games and want that honoured in
+				// telemetry too, this is the line to change.
+				const char* pszNick = kLoopPlayer.getNickName();
+				const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 
 				std::ostringstream ossKey;
 				ossKey << "player" << iI;
 
 				std::ostringstream ossValue;
-				ossValue << (pszCiv ? pszCiv : "?") << (kLoopPlayer.isHuman() ? " (human)" : " (AI)");
+				ossValue << (bHaveNick ? pszNick : kLoopPlayer.getLeaderInfo().GetDescription())
+				         << " - " << (pszCiv ? pszCiv : "?")
+				         << (kLoopPlayer.isHuman() ? "" : " (AI)");
 
 				ossMessage << " | " << ossKey.str() << "=" << ossValue.str();
 
@@ -7727,6 +7768,9 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 			saveReplay();
 
 #ifdef SNOWVE_SENTRY_MONITORING
+			// Guarded before createInfo() rather than at the send: without this every client built the
+			// whole ~450KB payload and then threw five of the six away.
+			if(SentryIsDesignatedReporter())
 			{
 				// "Graphs" == CvReplayInfo -- the same struct UI/ReplayViewer.lua reads from, built the
 				// same way writeReplay() builds it a few lines above via saveReplay(). This fires
@@ -7740,63 +7784,202 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 				kReplay.createInfo();
 
 				const char* pszMapScript = kReplay.getMapScriptName();
-				const int iNumPlayers = kReplay.getNumPlayers();
+				const int iNumReplayPlayers = kReplay.getNumPlayers();
+				const int iInitialTurn = kReplay.getInitialTurn();
+				const int iFinalTurn = kReplay.getFinalTurn();
+				const unsigned int uiNumDataSets = kReplay.getNumPlayerDataSets();
 
-				std::ostringstream ossMessage;
-				ossMessage << "Game over: map=" << (pszMapScript ? pszMapScript : "?")
-				           << " turn=" << kReplay.getFinalTurn() << " players=" << iNumPlayers;
+				// CvReplayInfo lists every isEverAlive() player in MAX_CIV_PLAYERS order (see
+				// CvReplayInfo::createInfo) but exposes no human/minor flag of its own, so walk the players
+				// the same way here to recover which CvPlayer each replay index belongs to. That filter is
+				// worth the trouble: CvPlayer::GatherPerTurnReplayStats only records stats for non-minor
+				// players, and in a network game only for humans, so without it a 3v3 ships ~35 empty
+				// city-state rows in every one of the ~80 datasets. If the two walks ever disagree, fall
+				// back to reporting everyone rather than risk attributing one player's graph to another.
+				std::vector<int> vecReplayToPlayer;
+				for(int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+				{
+					if(GET_PLAYER((PlayerTypes)iPlayer).isEverAlive())
+						vecReplayToPlayer.push_back(iPlayer);
+				}
+				const bool bMappingValid = ((int)vecReplayToPlayer.size() == iNumReplayPlayers);
+				const bool bNetworkMP = isNetworkMultiPlayer();
+
+				std::vector<int> vecReported;
+				for(int iP = 0; iP < iNumReplayPlayers; ++iP)
+				{
+					if(!bMappingValid)
+					{
+						vecReported.push_back(iP);
+					}
+					else
+					{
+						// Mirrors the recording condition in GatherPerTurnReplayStats exactly, so this
+						// includes precisely the players that can have data and nobody else.
+						CvPlayer& kReportedPlayer = GET_PLAYER((PlayerTypes)vecReplayToPlayer[iP]);
+						if(!kReportedPlayer.isMinorCiv() && (!bNetworkMP || kReportedPlayer.isHuman()))
+							vecReported.push_back(iP);
+					}
+				}
+
+				// Player identities, shared by the attachment and the inline summary.
+				std::ostringstream ossPlayers;
+				ossPlayers << "[";
+				for(size_t iIdx = 0; iIdx < vecReported.size(); ++iIdx)
+				{
+					if(iIdx != 0)
+						ossPlayers << ",";
+					const int iP = vecReported[iIdx];
+					const char* pszCiv = kReplay.getPlayerCivDescription(iP);
+
+					// Steam persona name (CvPreGame::nicknameDisplayed, reached via CvPlayer) rather than the
+					// in-game leader -- the leader is already implied by the civ, and the persona is what
+					// actually identifies who played. Needs a resolved CvPlayer, so it is only available when
+					// the replay/player walks agreed; see bMappingValid above.
+					const char* pszNick = NULL;
+					if(bMappingValid)
+						pszNick = GET_PLAYER((PlayerTypes)vecReplayToPlayer[iP]).getNickName();
+
+					ossPlayers << "{\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\",";
+					if(pszNick != NULL && pszNick[0] != '\0')
+					{
+						ossPlayers << "\"steam_name\":\"" << CvSentry::JsonEscape(pszNick) << "\"";
+					}
+					else
+					{
+						// An AI slot, a single-player game, or the degraded mapping path -- name the leader
+						// instead of emitting an empty field.
+						const char* pszLeader = kReplay.getPlayerLeaderName(iP);
+						ossPlayers << "\"leader\":\"" << CvSentry::JsonEscape(pszLeader ? pszLeader : "") << "\"";
+					}
+					ossPlayers << "}";
+				}
+				ossPlayers << "]";
+
+				// The full graph -- every dataset x every reported player x every turn -- goes out as an
+				// envelope ATTACHMENT, not in "extra". At ~80 datasets this runs to a few hundred KB for a
+				// normal 6-player game, which an attachment stores byte-for-byte but which "extra" would
+				// either trim during normalization or reject outright at the ingest size limit.
+				std::ostringstream ossGraph;
+				ossGraph << "{"
+				         << "\"map_script\":\"" << CvSentry::JsonEscape(pszMapScript ? pszMapScript : "") << "\","
+				         << "\"initial_turn\":" << iInitialTurn << ","
+				         << "\"final_turn\":" << iFinalTurn << ","
+				         << "\"victory_type\":" << (int)kReplay.getVictoryType() << ","
+				         << "\"players\":" << ossPlayers.str() << ","
+				         << "\"datasets\":{";
+				for(unsigned int uiSet = 0; uiSet < uiNumDataSets; ++uiSet)
+				{
+					if(uiSet != 0)
+						ossGraph << ",";
+					const char* pszSetName = kReplay.getPlayerDataSetName(uiSet);
+					ossGraph << "\"" << CvSentry::JsonEscape(pszSetName ? pszSetName : "") << "\":[";
+
+					for(size_t iIdx = 0; iIdx < vecReported.size(); ++iIdx)
+					{
+						if(iIdx != 0)
+							ossGraph << ",";
+						ossGraph << "[";
+						bool bFirstPoint = true;
+						for(int iTurn = iInitialTurn; iTurn <= iFinalTurn; ++iTurn)
+						{
+							int iValue = 0;
+							if(kReplay.getPlayerDataSetValue((unsigned int)vecReported[iIdx], uiSet, (unsigned int)iTurn, iValue))
+							{
+								if(!bFirstPoint)
+									ossGraph << ",";
+								bFirstPoint = false;
+								ossGraph << "[" << iTurn << "," << iValue << "]";
+							}
+						}
+						ossGraph << "]";
+					}
+					ossGraph << "]";
+				}
+				ossGraph << "}}";
+				const std::string strGraph = ossGraph.str();
+
+				// A small curated summary DOES go in "extra", so the event is readable in the Sentry UI
+				// without downloading the attachment. Looked up by name rather than index -- dataset
+				// indices are assigned in first-seen order by createInfo and are not stable between games.
+				static const char* const szSummarySets[] = {
+					"REPLAYDATASET_TOTALGOLD",
+					"REPLAYDATASET_MILITARYMIGHT",
+					"REPLAYDATASET_POPULATION",
+					"REPLAYDATASET_TECHSKNOWN",
+					"REPLAYDATASET_CITYCOUNT",
+					"REPLAYDATASET_TOTALFAITH",
+					NULL
+				};
 
 				std::ostringstream ossExtra;
 				ossExtra << "{"
 				         << "\"map_script\":\"" << CvSentry::JsonEscape(pszMapScript ? pszMapScript : "") << "\","
-				         << "\"initial_turn\":" << kReplay.getInitialTurn() << ","
-				         << "\"final_turn\":" << kReplay.getFinalTurn() << ","
+				         << "\"initial_turn\":" << iInitialTurn << ","
+				         << "\"final_turn\":" << iFinalTurn << ","
 				         << "\"victory_type\":" << (int)kReplay.getVictoryType() << ","
-				         << "\"players\":[";
-				for(int iP = 0; iP < iNumPlayers; ++iP)
+				         << "\"players\":" << ossPlayers.str() << ","
+				         << "\"graph_attachment_bytes\":" << (unsigned int)strGraph.size() << ","
+				         << "\"player_mapping\":\"" << (bMappingValid ? "exact" : "degraded") << "\","
+				         << "\"final\":{";
+				bool bFirstSummary = true;
+				for(int iS = 0; szSummarySets[iS] != NULL; ++iS)
 				{
-					if(iP != 0)
-						ossExtra << ",";
-					const char* pszCiv = kReplay.getPlayerCivDescription(iP);
-					const char* pszLeader = kReplay.getPlayerLeaderName(iP);
-					ossExtra << "{\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
-					         << "\"leader\":\"" << CvSentry::JsonEscape(pszLeader ? pszLeader : "") << "\"}";
-				}
-				ossExtra << "],\"datasets\":{";
-
-				const unsigned int uiNumDataSets = kReplay.getNumPlayerDataSets();
-				for(unsigned int uiSet = 0; uiSet < uiNumDataSets; ++uiSet)
-				{
-					if(uiSet != 0)
-						ossExtra << ",";
-					const char* pszSetName = kReplay.getPlayerDataSetName(uiSet);
-					ossExtra << "\"" << CvSentry::JsonEscape(pszSetName ? pszSetName : "") << "\":[";
-
-					for(int iP = 0; iP < iNumPlayers; ++iP)
+					unsigned int uiSummarySet = 0;
+					bool bFoundSet = false;
+					for(; uiSummarySet < uiNumDataSets; ++uiSummarySet)
 					{
-						if(iP != 0)
-							ossExtra << ",";
-						ossExtra << "[";
-						bool bFirstPoint = true;
-						for(int iTurn = kReplay.getInitialTurn(); iTurn <= kReplay.getFinalTurn(); ++iTurn)
+						const char* pszName = kReplay.getPlayerDataSetName(uiSummarySet);
+						if(pszName != NULL && std::string(pszName) == szSummarySets[iS])
 						{
-							int iValue = 0;
-							if(kReplay.getPlayerDataSetValue((unsigned int)iP, uiSet, (unsigned int)iTurn, iValue))
-							{
-								if(!bFirstPoint)
-									ossExtra << ",";
-								bFirstPoint = false;
-								ossExtra << "[" << iTurn << "," << iValue << "]";
-							}
+							bFoundSet = true;
+							break;
 						}
-						ossExtra << "]";
+					}
+					if(!bFoundSet)
+						continue;
+
+					if(!bFirstSummary)
+						ossExtra << ",";
+					bFirstSummary = false;
+					ossExtra << "\"" << CvSentry::JsonEscape(szSummarySets[iS]) << "\":[";
+					for(size_t iIdx = 0; iIdx < vecReported.size(); ++iIdx)
+					{
+						if(iIdx != 0)
+							ossExtra << ",";
+						// Last turn that actually recorded a value, scanning back from the end -- a player
+						// knocked out on turn 40 should report turn 40, not a blank.
+						int iValue = 0;
+						bool bAnyValue = false;
+						for(int iTurn = iFinalTurn; iTurn >= iInitialTurn && !bAnyValue; --iTurn)
+						{
+							if(kReplay.getPlayerDataSetValue((unsigned int)vecReported[iIdx], uiSummarySet, (unsigned int)iTurn, iValue))
+								bAnyValue = true;
+						}
+						if(bAnyValue)
+							ossExtra << iValue;
+						else
+							ossExtra << "null";
 					}
 					ossExtra << "]";
 				}
 				ossExtra << "}}";
 
-				const char* pTags[] = { "map_script", pszMapScript ? pszMapScript : "?", NULL };
-				CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
+				std::ostringstream ossMessage;
+				ossMessage << "Game over: map=" << (pszMapScript ? pszMapScript : "?")
+				           << " turn=" << iFinalTurn << " players=" << (int)vecReported.size();
+
+				std::ostringstream ossGraphBytes;
+				ossGraphBytes << (unsigned int)strGraph.size();
+				const std::string strGraphBytes = ossGraphBytes.str();
+
+				const char* pTags[] = {
+					"map_script", pszMapScript ? pszMapScript : "?",
+					"graph_bytes", strGraphBytes.c_str(),
+					NULL };
+				CvSentry::CaptureMessageWithAttachment("info", ossMessage.str().c_str(), pTags,
+				                                        ossExtra.str().c_str(),
+				                                        "game-graphs.json", "application/json", strGraph);
 			}
 #endif
 

@@ -41,11 +41,86 @@
 #include "CvInfosSerializationHelper.h"
 #include "cvStopWatch.h"
 #include "CvCityManager.h"
+#include "CvSentry.h"
+
+#include <sstream>
 
 // include after all other headers
 #include "LintFree.h"
 
 OBJECT_VALIDATE_DEFINITION(CvCity)
+
+#ifdef SNOWVE_SENTRY_MONITORING
+/// Reports a completed WORLD wonder to Sentry: which wonder, who built it, in which city, on what turn.
+///
+/// Only the builder's own client reports. popOrder runs identically on every machine, so an unguarded
+/// report would send one copy per player -- the same defect the whole-game events hit (see
+/// SentryIsDesignatedReporter in CvGame.cpp).
+///
+/// World wonders only. National wonders complete through this same path, but every player builds their
+/// own set of them, which would roughly triple event volume for something nobody balances against.
+/// Swapping in isNationalWonderClass here is the one-line change if that is ever wanted.
+///
+/// Hooked at the production-completion path rather than CreateBuilding, because CreateBuilding also runs
+/// for free grants (FreeBuildingThisCity and friends) -- those are not "built" and should not report.
+static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingInfo)
+{
+	if(pkBuildingInfo == NULL)
+		return;
+	if(!::isWorldWonderClass(pkBuildingInfo->GetBuildingClassInfo()))
+		return;
+
+	CvGame& kGame = GC.getGame();
+	if(!kGame.isGameMultiPlayer())
+		return;
+
+	const PlayerTypes eOwner = kCity.getOwner();
+	if(kGame.getActivePlayer() != eOwner)
+		return;
+
+	CvPlayer& kPlayer = GET_PLAYER(eOwner);
+	const char* pszWonder = pkBuildingInfo->GetType();
+	const char* pszCiv = kPlayer.getCivilizationDescription();
+	const int iTurn = kGame.getGameTurn();
+	const CvString strCityName = kCity.getName();	// returns by value -- keep it alive for c_str()
+
+	// Steam persona where there is one; AI slots and single-player fall back to the leader, matching
+	// the other events.
+	const char* pszNick = kPlayer.getNickName();
+	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
+	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
+	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
+
+	std::ostringstream ossExtra;
+	ossExtra << "{"
+	         << "\"wonder\":\"" << CvSentry::JsonEscape(pszWonder ? pszWonder : "") << "\","
+	         << "\"turn\":" << iTurn << ","
+	         << "\"city\":\"" << CvSentry::JsonEscape(strCityName.c_str()) << "\","
+	         << "\"builder\":{"
+	         << "\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
+	         << "\"is_human\":" << (kPlayer.isHuman() ? "true" : "false") << ",";
+	if(bHaveNick)
+		ossExtra << "\"steam_name\":\"" << CvSentry::JsonEscape(pszNick) << "\"";
+	else
+		ossExtra << "\"leader\":\"" << CvSentry::JsonEscape(pszLeader ? pszLeader : "") << "\"";
+	ossExtra << "}}";
+
+	std::ostringstream ossTurn;
+	ossTurn << iTurn;
+	const std::string strTurn = ossTurn.str();
+
+	std::ostringstream ossMessage;
+	ossMessage << "Wonder built: " << (pszWonder ? pszWonder : "?")
+	           << " by " << pszWho << " (" << (pszCiv ? pszCiv : "?") << ")"
+	           << " in " << strCityName.c_str() << " turn " << iTurn;
+
+	const char* pTags[] = {
+		"wonder", pszWonder ? pszWonder : "?",
+		"turn", strTurn.c_str(),
+		NULL };
+	CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
+}
+#endif	// SNOWVE_SENTRY_MONITORING
 
 namespace
 {
@@ -13907,6 +13982,10 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 					bool bScriptResult;
 					LuaSupport::CallHook(pkScriptSystem, "CityConstructed", args.get(), bScriptResult);
 				}
+
+#ifdef SNOWVE_SENTRY_MONITORING
+				SentryReportWonderBuilt(*this, pkBuildingInfo);
+#endif
 
 				iProductionNeeded = getProductionNeeded(eConstructBuilding) * 100;
 				// max overflow is the value of the item produced (to eliminate prebuild exploits)

@@ -16,9 +16,107 @@
 #include "CvGrandStrategyAI.h"
 #include "CvMilitaryAI.h"
 #include "cvStopWatch.h"
+#include "CvSentry.h"
+
+#include <sstream>
 
 #include "LintFree.h"
  
+#ifdef SNOWVE_SENTRY_MONITORING
+//======================================================================================================
+//					Sentry religion telemetry
+//======================================================================================================
+/// Reports a religion milestone -- founded, enhanced, or a reformation belief taken -- to Sentry with
+/// the religion's COMPLETE belief list as it stands at that moment, not merely the belief(s) that this
+/// particular step added. That is the more useful shape for balance work: an "enhanced" event carries
+/// the pantheon and founder beliefs too, so each event stands alone as a full snapshot rather than a
+/// diff you would have to reassemble by joining events together.
+///
+/// Multiplayer only, matching the other gameplay telemetry in this DLL -- singleplayer test games would
+/// otherwise bury the real ones. Reports belief/religion TYPE strings (BELIEF_*, RELIGION_*) rather than
+/// display names: those are the XML identifiers, so they stay stable across localisations and are what
+/// you would actually group by when reading this back out.
+static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, ReligionTypes eReligion,
+                                      const CvReligionBeliefs& kBeliefs)
+{
+	CvGame& kGame = GC.getGame();
+	if(!kGame.isGameMultiPlayer())
+		return;
+
+	// This runs on EVERY client. The DLL is deterministic, so FoundReligion/EnhanceReligion/
+	// AddReformationBelief execute identically on all six machines in a 3v3 -- reporting unconditionally
+	// sent six copies of every event. Only the founder's own client reports.
+	//
+	// Consequence worth knowing: a religion founded by an AI belongs to no client and so is not reported
+	// at all. That is the intended trade in a six-human game, where AI belief picks would be noise. If AI
+	// religions ever need capturing, nominate a deterministic stand-in (as the whole-game reports in
+	// CvGame.cpp do) rather than dropping this guard and going back to six copies.
+	if(kGame.getActivePlayer() != ePlayer)
+		return;
+
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	CvReligionEntry* pReligionEntry = GC.getReligionInfo(eReligion);
+	const char* pszReligion = pReligionEntry ? pReligionEntry->GetType() : "?";
+	const char* pszCiv = kPlayer.getCivilizationDescription();
+	const int iTurn = kGame.getGameTurn();
+
+	std::ostringstream ossBeliefs;
+	ossBeliefs << "[";
+	bool bFirstBelief = true;
+	const int iNumBeliefs = kBeliefs.GetNumBeliefs();
+	for(int iI = 0; iI < iNumBeliefs; ++iI)
+	{
+		CvBeliefEntry* pBeliefEntry = GC.getBeliefInfo(kBeliefs.GetBelief(iI));
+		if(pBeliefEntry == NULL)
+			continue;	// hence the separate flag: keying the comma off iI would leave a stray one here
+		if(!bFirstBelief)
+			ossBeliefs << ",";
+		bFirstBelief = false;
+		ossBeliefs << "\"" << CvSentry::JsonEscape(pBeliefEntry->GetType()) << "\"";
+	}
+	ossBeliefs << "]";
+
+	// Steam persona where there is one; AI slots and single-player have none, so those report the
+	// leader instead -- same convention as the game start/over events.
+	const char* pszNick = kPlayer.getNickName();
+	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
+	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
+	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
+
+	std::ostringstream ossExtra;
+	ossExtra << "{"
+	         << "\"event\":\"" << CvSentry::JsonEscape(pszWhat) << "\","
+	         << "\"turn\":" << iTurn << ","
+	         << "\"religion\":\"" << CvSentry::JsonEscape(pszReligion) << "\","
+	         << "\"founder\":{"
+	         << "\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
+	         << "\"is_human\":" << (kPlayer.isHuman() ? "true" : "false") << ",";
+	if(bHaveNick)
+		ossExtra << "\"steam_name\":\"" << CvSentry::JsonEscape(pszNick) << "\"";
+	else
+		ossExtra << "\"leader\":\"" << CvSentry::JsonEscape(pszLeader ? pszLeader : "") << "\"";
+	ossExtra << "},"
+	         << "\"beliefs\":" << ossBeliefs.str()
+	         << "}";
+
+	std::ostringstream ossTurn;
+	ossTurn << iTurn;
+	const std::string strTurn = ossTurn.str();
+
+	std::ostringstream ossMessage;
+	ossMessage << "Religion " << pszWhat << ": " << pszReligion
+	           << " by " << pszWho << " (" << (pszCiv ? pszCiv : "?") << ")"
+	           << " turn " << iTurn;
+
+	const char* pTags[] = {
+		"religion_event", pszWhat,
+		"religion", pszReligion,
+		"turn", strTurn.c_str(),
+		NULL };
+	CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
+}
+#endif	// SNOWVE_SENTRY_MONITORING
+
 //======================================================================================================
 //					CvReligionEntry
 //======================================================================================================
@@ -961,6 +1059,13 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 		LuaSupport::CallHook(pkScriptSystem, "ReligionFounded", args.get(), bResult);
 	}
 
+#ifdef SNOWVE_SENTRY_MONITORING
+	// kReligion is the copy already pushed into m_CurrentReligions above, so its beliefs are final
+	// here. Uses kReligion.m_eReligion rather than the eReligion parameter, matching the messaging
+	// code just below.
+	SentryReportReligionEvent("founded", ePlayer, kReligion.m_eReligion, kReligion.m_Beliefs);
+#endif
+
 	// Send out messaging
 	CvReligionEntry* pEntry = GC.getReligionInfo(kReligion.m_eReligion);
 	if(pEntry)
@@ -1187,6 +1292,10 @@ void CvGameReligions::EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligi
 		LuaSupport::CallHook(pkScriptSystem, "ReligionEnhanced", args.get(), bResult);
 	}
 
+#ifdef SNOWVE_SENTRY_MONITORING
+	SentryReportReligionEvent("enhanced", ePlayer, eReligion, it->m_Beliefs);
+#endif
+
 #ifdef NQ_ALLOW_RELIGION_ONE_SHOTS
 	kPlayer.DoReligionOneShots(eReligion);
 #endif
@@ -1345,6 +1454,12 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 		bool bResult;
 		LuaSupport::CallHook(pkScriptSystem, "ReformationAdded", args.get(), bResult);
 	}
+#endif
+
+#ifdef SNOWVE_SENTRY_MONITORING
+	// Deliberately outside the NQ_ADD_REFORMATION_LUA_HOOK block above -- this report should not
+	// depend on whether that Lua hook happens to be compiled in.
+	SentryReportReligionEvent("reformation", ePlayer, eReligion, it->m_Beliefs);
 #endif
 
 	//Notify the masses
