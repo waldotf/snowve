@@ -26,6 +26,10 @@ static const GUID CIV5_XP2_DLL_GUID =
 { 0x83f34ff0, 0x3d60, 0x43e7, { 0xae, 0xdb, 0x82, 0xc7, 0x98, 0x67, 0xee, 0x3f } };
 #endif
 
-static const char* CIV5_XP2_DLL_VERSION = "1.0.0";
+// Sentry reports this as the event "release" (CvSentry.cpp: ReleaseString), so bump it on every
+// DLL rebuild -- left at "1.0.0" forever, every crash from every build looks like the same one.
+// This is for telling builds apart in triage only: Sentry matches PDBs by debug ID, not by this
+// string, so symbolication depends on uploading the PDB, not on what is written here.
+static const char* CIV5_XP2_DLL_VERSION = "7.20.1";
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------

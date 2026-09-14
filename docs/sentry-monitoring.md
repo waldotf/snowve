@@ -19,15 +19,28 @@
 
 1. **DSN** -- hardcoded as 3 constants at the top of `CvSentry.cpp` (host/project id/key). Safe to
    embed (same as a browser JS SDK). Rotate via Sentry -> Project Settings -> Client Keys -> regenerate.
-2. **Upload the PDB after every build** -- `CvSentry.cpp` ships raw minidumps and relies on Sentry's
-   backend to symbolicate them, so it needs the matching PDB:
-   ```
-   sentry-cli debug-files upload --org <org> --project <project> CvGameCore_Expansion2.pdb
-   ```
-   (`sentry-cli`: single binary, no build, from the sentry-cli GitHub releases.) Also bump
-   `CIV5_XP2_DLL_VERSION` in `CvDllVersion.h` each time -- it's the Sentry "release" and is currently
-   stuck at `"1.0.0"`, so every crash today looks like the same build.
+2. **Upload the PDB after every build.** `CvSentry.cpp` ships raw minidumps and relies on Sentry to
+   symbolicate them, so it needs the matching PDB -- without it the crashed thread does not even walk.
+   Command and gotchas live with the build instructions: see **After every build: upload the PDB to
+   Sentry** in `docs/building-the-dll.md`.
 3. Resync/checksum/graphs events are multiplayer-only (`isGameMultiPlayer()`); crash reporting is not.
+4. **These events carry Steam persona names**, so game start/over reports identify real people rather
+   than being anonymous telemetry. That is deliberate (knowing who was in a desynced game is the point),
+   but it means Sentry retention/access is now a privacy question, and it ignores `MPOPTION_ANONYMOUS` --
+   `CvPlayer::getName()` honours that option, `getNickName()` (used here) does not.
+
+## One report, not six
+
+The DLL is deterministic: every client runs the same code, so an unguarded report fires once per
+player -- six copies of every event in a 3v3, including six copies of the ~450KB game-over attachment.
+Whole-game reports (game start, game over) are therefore gated on `SentryIsDesignatedReporter()` in
+`CvGame.cpp`, which is `gDLL->IsHost()` -- the host sends, and in single-player the one machine is the
+host. Religion and wonder events are gated on the acting player's own client
+(`getActivePlayer() == ePlayer`). The game-over guard sits *before* `createInfo()`, so the other five
+clients never build the payload at all.
+
+Crash and resync reports deliberately do NOT use this -- those are per-client facts, and which machines
+resynced is exactly what you want to see.
 
 ## What gets reported
 
@@ -36,20 +49,52 @@
   `FDebugHelper::LoadSymbols(...)` from the external `CvGameCoreDLLUtil` SDK -- unclear if that already
   installs its own handler. This one chains rather than replaces, so it should coexist either way.
   Doesn't fix the audit's null-deref/lock bugs, just makes crashes visible with a symbolicated stack.
-- **Resyncs** -- `CvDllNetworkSyncronization::SyncCities/Players/Plots/Units` (the DLL/EXE full-state
-  handoff, not the per-turn `Clear*Deltas()` calls) fire a Sentry event with ~40 turns of
-  checksum-component breadcrumbs from `CvGame::calculateSyncChecksum()` attached. Inferred from method
-  names/role, not from `ICvNetworkSyncronization1`'s own docs (external SDK) -- watch event volume for
-  false positives.
+- **Resyncs** -- `CvDllNetworkSyncronization::Sync*` raise NO events. They originally sent one each, on
+  the theory that a request for full state implies a resync; the live data killed that outright (~1600
+  events per source per day, all three sources in lockstep, zero signal). They are routine traffic.
+  Each call now leaves a local breadcrumb and bumps a counter, and the per-game totals ride out on the
+  game-over event as `extra.counters`. If a genuine resync signal turns up in the SDK, that is what
+  should raise an event.
 - **Game start** -- `CvGame::DoGameStarted()` (a real EXE->DLL callback, fires once, no guessing).
-  Reports map script (`CvPreGame::mapScriptName()`) and each player's civ + human/AI status.
+  Reports map script (`CvPreGame::mapScriptName()`) and, per major player, Steam name + civ + human/AI.
+  City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows.
+- **Religion** -- `CvGameReligions::FoundReligion` / `EnhanceReligion` / `AddReformationBelief`, each
+  reporting the religion's *complete* belief list (`BELIEF_*` type strings, not display names), the
+  founder (Steam name + civ) and the turn. Deliberately a full snapshot rather than a diff, so an
+  `enhanced` event still carries the pantheon and founder beliefs and each event stands alone. Tagged
+  `religion_event` (founded/enhanced/reformation), `religion`, `turn`. Multiplayer only. Note the
+  reformation hook sits *outside* the `NQ_ADD_REFORMATION_LUA_HOOK` block so it doesn't inherit that
+  flag's gating. Pantheons are NOT reported -- `PantheonFounded` has a hook in the same file if wanted.
+- **Wonders** -- `CvCity::popOrder`'s `ORDER_CONSTRUCT` / `bFinish` branch, right after the
+  `CityConstructed` hook. Reports the wonder (`BUILDING_*` type), builder (Steam name + civ), city and
+  turn; tagged `wonder` and `turn`. Builder's client only. **World** wonders only -- national wonders
+  come through the same path but everyone builds their own set, roughly tripling volume for something
+  nobody balances against (swap `isWorldWonderClass` for `isNationalWonderClass` to change that).
+  Hooked at production completion rather than `CreateBuilding`, which also fires for free grants
+  (`FreeBuildingThisCity` and friends) that were never actually built.
 - **Graphs** -- `CvGame::setGameState()`'s `GAMESTATE_OVER` branch builds a `CvReplayInfo` (same struct
-  `UI/ReplayViewer.lua` reads) and ships map/victory/players plus every dataset's full per-turn values
-  as one event's `extra` payload. Caveat: I found no "surrender"/"concede" anywhere in this repo, so
-  this fires on the whole game ending (process-wide, synced to all clients), not necessarily on one
-  player conceding mid-FFA -- confirm in-game which one you meant. Also uncapped in size; if a long
-  many-player game ever produces too large an event, switch to an envelope attachment (same mechanism
-  the crash-dump upload already uses) instead of inline JSON.
+  `UI/ReplayViewer.lua` reads) and sends the whole thing as a Sentry envelope **attachment**
+  (`game-graphs.json`), with only a small curated summary inline in `extra` (final Gold / Military
+  Might / Population / Techs / Cities / Faith per player, plus `graph_bytes`) so the event still reads
+  at a glance in the UI. It has to be an attachment: there are ~81 `REPLAYDATASET_*` series, so a 6-player
+  100-turn game is ~450KB of points, and Sentry rejects events over 200KB compressed / 1MB decompressed
+  *and* trims oversized `extra` during normalization -- inline, this would have been dropped or silently
+  clipped. Attachment items are stored byte-for-byte.
+  Only players that can actually have data are included: `GatherPerTurnReplayStats` records for non-minor
+  players, and in a network game humans only, so the report mirrors that condition exactly. Without it a
+  3v3 shipped ~35 empty city-state rows in each of the 81 datasets, because `CvReplayInfo::createInfo`
+  lists every `isEverAlive()` player. That mapping (replay index -> `CvPlayer`) is rebuilt by repeating
+  createInfo's own walk, and falls back to reporting everyone if the two walks ever disagree -- `extra`
+  carries `player_mapping: exact|degraded` so that rare path is visible rather than just quietly shaped
+  differently. Players are identified by `steam_name` (Steam persona, via `CvPreGame::nicknameDisplayed`)
+  rather than leader; AI slots and single-player have no persona, so those fall back to `leader`.
+  Caveat: I found no "surrender"/"concede" anywhere in this repo, so this fires on the whole game ending
+  (process-wide, synced to all clients), not necessarily on one player conceding mid-FFA -- confirm
+  in-game which one you meant.
+- **Failed sends** -- a refused POST (413, offline, TLS) leaves a `sentry.transport` breadcrumb naming
+  the payload size, which rides along on the next event that does get through. Previously these were
+  discarded in silence, which is how an oversized graph event could look like a working feature while
+  never once arriving.
 
 ## Files touched
 
