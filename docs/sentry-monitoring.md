@@ -19,14 +19,10 @@
 
 1. **DSN** -- hardcoded as 3 constants at the top of `CvSentry.cpp` (host/project id/key). Safe to
    embed (same as a browser JS SDK). Rotate via Sentry -> Project Settings -> Client Keys -> regenerate.
-2. **Upload the PDB after every build** -- `CvSentry.cpp` ships raw minidumps and relies on Sentry's
-   backend to symbolicate them, so it needs the matching PDB:
-   ```
-   sentry-cli debug-files upload --org <org> --project <project> CvGameCore_Expansion2.pdb
-   ```
-   (`sentry-cli`: single binary, no build, from the sentry-cli GitHub releases.) Also bump
-   `CIV5_XP2_DLL_VERSION` in `CvDllVersion.h` each time -- it's the Sentry "release" and is currently
-   stuck at `"1.0.0"`, so every crash today looks like the same build.
+2. **Upload the PDB after every build.** `CvSentry.cpp` ships raw minidumps and relies on Sentry to
+   symbolicate them, so it needs the matching PDB -- without it the crashed thread does not even walk.
+   Command and gotchas live with the build instructions: see **After every build: upload the PDB to
+   Sentry** in `docs/building-the-dll.md`.
 3. Resync/checksum/graphs events are multiplayer-only (`isGameMultiPlayer()`); crash reporting is not.
 4. **These events carry Steam persona names**, so game start/over reports identify real people rather
    than being anonymous telemetry. That is deliberate (knowing who was in a desynced game is the point),
@@ -38,8 +34,8 @@
 The DLL is deterministic: every client runs the same code, so an unguarded report fires once per
 player -- six copies of every event in a 3v3, including six copies of the ~450KB game-over attachment.
 Whole-game reports (game start, game over) are therefore gated on `SentryIsDesignatedReporter()` in
-`CvGame.cpp`, which nominates the lowest-index living human major; every client computes the same answer
-from synced state, so exactly one sends. Religion events are gated on the founder's own client
+`CvGame.cpp`, which is `gDLL->IsHost()` -- the host sends, and in single-player the one machine is the
+host. Religion and wonder events are gated on the acting player's own client
 (`getActivePlayer() == ePlayer`). The game-over guard sits *before* `createInfo()`, so the other five
 clients never build the payload at all.
 
@@ -53,11 +49,12 @@ resynced is exactly what you want to see.
   `FDebugHelper::LoadSymbols(...)` from the external `CvGameCoreDLLUtil` SDK -- unclear if that already
   installs its own handler. This one chains rather than replaces, so it should coexist either way.
   Doesn't fix the audit's null-deref/lock bugs, just makes crashes visible with a symbolicated stack.
-- **Resyncs** -- `CvDllNetworkSyncronization::SyncCities/Players/Plots/Units` (the DLL/EXE full-state
-  handoff, not the per-turn `Clear*Deltas()` calls) fire a Sentry event with ~40 turns of
-  checksum-component breadcrumbs from `CvGame::calculateSyncChecksum()` attached. Inferred from method
-  names/role, not from `ICvNetworkSyncronization1`'s own docs (external SDK) -- watch event volume for
-  false positives.
+- **Resyncs** -- `CvDllNetworkSyncronization::Sync*` raise NO events. They originally sent one each, on
+  the theory that a request for full state implies a resync; the live data killed that outright (~1600
+  events per source per day, all three sources in lockstep, zero signal). They are routine traffic.
+  Each call now leaves a local breadcrumb and bumps a counter, and the per-game totals ride out on the
+  game-over event as `extra.counters`. If a genuine resync signal turns up in the SDK, that is what
+  should raise an event.
 - **Game start** -- `CvGame::DoGameStarted()` (a real EXE->DLL callback, fires once, no guessing).
   Reports map script (`CvPreGame::mapScriptName()`) and, per major player, Steam name + civ + human/AI.
   City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows.
