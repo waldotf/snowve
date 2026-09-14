@@ -283099,10 +283099,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_VIETCONG</UnitType>
-			<PromotionType>PROMOTION_ANTI_AIR</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_VIETCONG</UnitType>
 			<PromotionType>PROMOTION_INTERCEPTION_IV</PromotionType>
 		</Row>
 		<Row>

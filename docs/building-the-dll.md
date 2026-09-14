@@ -84,6 +84,30 @@ made it work.
    proves nothing here -- use e.g. Expansionism, whose Settler/Worker costs are
    easy to eyeball).
 
+## After every build: upload the PDB to Sentry
+
+Skip this and native crashes are unreadable. Verified on the first three real crashes: Microsoft's
+symbol server resolved the system frames (`CD3DHal::SetViewportI`, `BaseThreadInitThunk`) while every
+frame that might name this DLL came back `<unknown>` -- and with no FPO/unwind data the crashed thread
+walked to *zero* frames, so Sentry displayed an unrelated thread instead. The issue titles were named
+after whatever thread it could walk, not the actual fault.
+
+    sentry-cli debug-files upload --org snowve --project snowve CvGameCore_Expansion2.pdb
+
+- `sentry-cli` is a single binary from its GitHub releases -- no build step. It needs an auth token
+  (`sentry-cli login`, or `SENTRY_AUTH_TOKEN`); that token is a *write* credential, unlike the DSN in
+  `CvSentry.cpp`, so keep it out of the repo.
+- Upload the PDB produced by **that same build**. Sentry matches on debug ID, so a PDB from a different
+  build silently fails to match and you get `<unknown>` again with no error to explain it.
+- The repo-root `CvGameCore_Expansion2.pdb` is the one that pairs with the shipped
+  `CvGameCore_Expansion2.dll`; keep them replaced together (step 5 above).
+- Bump `CIV5_XP2_DLL_VERSION` in `CvDllVersion.h` in the same commit. Not needed for symbolication --
+  it is what separates one build's crashes from another's in the Sentry UI.
+- You cannot symbolicate `CivilizationV.exe` frames: those are Firaxis's and no PDB exists. Expect the
+  stack to run `<unknown>` through EXE frames even once this DLL resolves.
+
+See `docs/sentry-monitoring.md` for what the DLL actually reports and why.
+
 ## Before the first build
 
 Fix `bSpawnWithNoExpendedTrigger` (`CvCityCitizens.cpp:3714`) or the build will

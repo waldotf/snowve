@@ -14,18 +14,14 @@
 #include "CvUnit.h"
 #include "CvSentry.h"
 
-// The EXE compares calculateSyncChecksum() results between clients and decides on its own, outside
-// this DLL, whether a resync is needed -- there is no direct "a resync just happened" callback into
-// CvGameCoreDLL_Expansion2. These Sync*() entry points (as opposed to the Clear*Deltas() ones, which
-// fire routinely every turn) are the closest DLL-side proxy available: they are how the EXE asks this
-// DLL to hand over full object state, which is what a resync needs. Treat SNOWVE_RESYNC_EVENT firing
-// far more than "rare" as a signal this assumption needs rechecking against the SDK's
-// ICvNetworkSyncronization1 documentation, not as ground truth on its own.
+// Sync*() is how the EXE asks this DLL for full object state. These once raised one Sentry event each,
+// on the theory that implies a resync -- wrong: ~1600/day per source, all three in lockstep. It is
+// routine traffic. Now breadcrumb + counter only; the per-game totals ship on the game-over event.
 #ifdef SNOWVE_SENTRY_MONITORING
 #define SNOWVE_RESYNC_EVENT(name) \
 	do { \
-		const char* pTags[] = { "resync.source", name, NULL }; \
-		CvSentry::CaptureMessage("warning", "Multiplayer resync: " name " requested full state", pTags); \
+		CvSentry::AddBreadcrumb("sync", name); \
+		CvSentry::IncrementCounter(name); \
 	} while(0)
 #else
 #define SNOWVE_RESYNC_EVENT(name) ((void)0)

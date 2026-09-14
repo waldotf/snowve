@@ -48,6 +48,23 @@ namespace CvSentry
 	// have to reimplement this.
 	std::string JsonEscape(const std::string& s);
 
+	// Local tallies for things too frequent to be worth an event each (Sync* was ~1600/day per source).
+	// Totals ship once, on the game-over event.
+	void IncrementCounter(const char* pszName);
+
+	// Tallies as a JSON object for an event's extra, e.g. {"SyncUnits":412,...}.
+	std::string CountersJson();
+
+	// Call at game start so totals are per-game, not per-process.
+	void ResetCounters();
+
+	// CaptureMessage plus an envelope attachment. Use for anything large: Sentry trims oversized "extra"
+	// during normalization and rejects events past its size limit, while attachments are stored as-is.
+	// Keep a small summary in pszExtraJson so the event still reads in the UI.
+	void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, const char* const* pTags,
+	                                   const char* pszExtraJson, const char* pszAttachmentFilename,
+	                                   const char* pszAttachmentContentType, const std::string& attachmentBody);
+
 }	// namespace CvSentry
 
 #else	// !SNOWVE_SENTRY_MONITORING
@@ -58,7 +75,12 @@ namespace CvSentry
 	inline void Shutdown() {}
 	inline void AddBreadcrumb(const char*, const char*) {}
 	inline void CaptureMessage(const char*, const char*, const char* const* = NULL, const char* = NULL) {}
+	inline void CaptureMessageWithAttachment(const char*, const char*, const char* const*, const char*,
+	                                          const char*, const char*, const std::string&) {}
 	inline std::string JsonEscape(const std::string& s) { return s; }
+	inline void IncrementCounter(const char*) {}
+	inline std::string CountersJson() { return "{}"; }
+	inline void ResetCounters() {}
 }
 
 #endif	// SNOWVE_SENTRY_MONITORING

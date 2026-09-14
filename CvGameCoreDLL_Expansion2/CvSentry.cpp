@@ -207,6 +207,72 @@ void AddBreadcrumb(const char* pszCategory, const char* pszMessage)
 	LeaveCriticalSection(&g_csBreadcrumbs);
 }
 
+// ---------------------------------------------------------------------------------------------------
+// counters -- local tallies for high-frequency events, shipped once rather than one event per tick.
+// Shares the breadcrumb lock; a second one would only add a second way to deadlock.
+// ---------------------------------------------------------------------------------------------------
+
+struct SentryCounter
+{
+	std::string name;
+	unsigned int count;
+};
+static std::vector<SentryCounter> g_counters;	// a handful of entries; linear scan is fine
+
+void IncrementCounter(const char* pszName)
+{
+	if(!g_bBreadcrumbsCsReady || pszName == NULL)
+		return;
+
+	EnterCriticalSection(&g_csBreadcrumbs);
+	bool bFound = false;
+	for(size_t i = 0; i < g_counters.size(); ++i)
+	{
+		if(g_counters[i].name == pszName)
+		{
+			++g_counters[i].count;
+			bFound = true;
+			break;
+		}
+	}
+	if(!bFound)
+	{
+		SentryCounter kNew;
+		kNew.name = pszName;
+		kNew.count = 1;
+		g_counters.push_back(kNew);
+	}
+	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
+std::string CountersJson()
+{
+	if(!g_bBreadcrumbsCsReady)
+		return "{}";
+
+	std::ostringstream oss;
+	oss << "{";
+	EnterCriticalSection(&g_csBreadcrumbs);
+	for(size_t i = 0; i < g_counters.size(); ++i)
+	{
+		if(i != 0)
+			oss << ",";
+		oss << "\"" << JsonEscape(g_counters[i].name) << "\":" << g_counters[i].count;
+	}
+	LeaveCriticalSection(&g_csBreadcrumbs);
+	oss << "}";
+	return oss.str();
+}
+
+void ResetCounters()
+{
+	if(!g_bBreadcrumbsCsReady)
+		return;
+	EnterCriticalSection(&g_csBreadcrumbs);
+	g_counters.clear();
+	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
 // Snapshot the ring buffer as a Sentry "breadcrumbs" object. bTryOnly = true is used from the crash
 // filter, where blocking on this lock could deadlock if the crashing thread died while holding it.
 static std::string SnapshotBreadcrumbsJson(bool bTryOnly)
@@ -307,23 +373,53 @@ static bool HttpsPost(const wchar_t* pszPath, const std::string& contentType, co
 
 struct MessagePayload
 {
+	std::string path;			// ingest path, e.g. "/api/<project>/store/"
+	std::string contentType;
 	std::string body;
+	std::string what;			// short label, used only in the failure breadcrumb
 };
 
 static unsigned __stdcall SendMessageThreadProc(void* pParam)
 {
 	MessagePayload* pPayload = (MessagePayload*)pParam;
-	std::wstring path = L"/api/" + Utf8ToWide(kSentryProjectId) + L"/store/";
-	HttpsPost(path.c_str(), "application/json", pPayload->body);
+	if(!HttpsPost(Utf8ToWide(pPayload->path).c_str(), pPayload->contentType, pPayload->body))
+	{
+		// Rides along on the next event that succeeds. Without it a refused send left no trace at all --
+		// and a 413 for an oversized payload looks exactly like being offline from here.
+		std::ostringstream oss;
+		oss << pPayload->what << " send failed, " << (unsigned int)pPayload->body.size() << " bytes";
+		AddBreadcrumb("sentry.transport", oss.str().c_str());
+	}
 	delete pPayload;
 	return 0;
 }
 
-void CaptureMessage(const char* pszLevel, const char* pszMessage, const char* const* pTags, const char* pszExtraJson)
+// Hands the body to a short-lived detached thread. Swaps `body` away rather than copying: an envelope
+// can run to a few hundred KB in a 32-bit process with a well-fragmented heap.
+static void PostInBackground(const std::string& path, const std::string& contentType,
+                             std::string& body, const char* pszWhat)
+{
+	MessagePayload* pPayload = new MessagePayload();
+	pPayload->path = path;
+	pPayload->contentType = contentType;
+	pPayload->body.swap(body);
+	pPayload->what = pszWhat ? pszWhat : "event";
+
+	HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, SendMessageThreadProc, pPayload, 0, NULL);
+	if(hThread)
+		CloseHandle(hThread);	// don't wait for it; let it run detached
+	else
+		delete pPayload;	// couldn't spawn the thread -- drop the event rather than block the caller
+}
+
+// The event JSON shared by CaptureMessage and CaptureMessageWithAttachment. The caller supplies the
+// event id so an envelope can repeat it in its header and bind the attachment to this same event.
+static std::string BuildEventJson(const std::string& eventId, const char* pszLevel, const char* pszMessage,
+                                  const char* const* pTags, const char* pszExtraJson)
 {
 	std::ostringstream oss;
 	oss << "{"
-	    << "\"event_id\":\"" << GenerateEventId() << "\","
+	    << "\"event_id\":\"" << eventId << "\","
 	    << "\"timestamp\":\"" << IsoTimestampNow() << "\","
 	    << "\"platform\":\"native\","
 	    << "\"level\":\"" << JsonEscape(pszLevel ? pszLevel : "info") << "\","
@@ -347,21 +443,47 @@ void CaptureMessage(const char* pszLevel, const char* pszMessage, const char* co
 
 	if(pszExtraJson != NULL)
 	{
-		// Caller-built JSON, embedded verbatim -- e.g. a per-turn dataset dump too large/high-cardinality
-		// to sensibly express as tags. Not validated here; an invalid blob breaks only this one event.
+		// Caller-built JSON, embedded verbatim. Not validated here; an invalid blob breaks only this
+		// one event. Keep it small -- Sentry trims "extra" during normalization (see
+		// CaptureMessageWithAttachment for anything that has to arrive whole).
 		oss << ",\"extra\":" << pszExtraJson;
 	}
 
 	oss << "}";
+	return oss.str();
+}
 
-	MessagePayload* pPayload = new MessagePayload();
-	pPayload->body = oss.str();
+void CaptureMessage(const char* pszLevel, const char* pszMessage, const char* const* pTags, const char* pszExtraJson)
+{
+	std::string body = BuildEventJson(GenerateEventId(), pszLevel, pszMessage, pTags, pszExtraJson);
+	PostInBackground("/api/" + std::string(kSentryProjectId) + "/store/", "application/json", body, "event");
+}
 
-	HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, SendMessageThreadProc, pPayload, 0, NULL);
-	if(hThread)
-		CloseHandle(hThread);	// don't wait for it; let it run detached
-	else
-		delete pPayload;	// couldn't spawn the thread -- drop the event rather than block the caller
+void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, const char* const* pTags,
+                                   const char* pszExtraJson, const char* pszAttachmentFilename,
+                                   const char* pszAttachmentContentType, const std::string& attachmentBody)
+{
+	const std::string eventId = GenerateEventId();
+	const std::string eventJson = BuildEventJson(eventId, pszLevel, pszMessage, pTags, pszExtraJson);
+
+	// Header naming the event, then one item header + payload per item. `length` is explicit on both
+	// rather than relying on newline termination -- attachment bytes may contain newlines.
+	std::ostringstream envelope;
+	envelope << "{\"event_id\":\"" << eventId << "\"}\n";
+	envelope << "{\"type\":\"event\",\"length\":" << (unsigned int)eventJson.size() << "}\n";
+	envelope << eventJson << "\n";
+	envelope << "{\"type\":\"attachment\",\"length\":" << (unsigned int)attachmentBody.size()
+	         << ",\"attachment_type\":\"event.attachment\""
+	         << ",\"content_type\":\""
+	         << JsonEscape(pszAttachmentContentType ? pszAttachmentContentType : "application/octet-stream")
+	         << "\",\"filename\":\""
+	         << JsonEscape(pszAttachmentFilename ? pszAttachmentFilename : "attachment.bin")
+	         << "\"}\n";
+	envelope << attachmentBody << "\n";
+
+	std::string body = envelope.str();
+	PostInBackground("/api/" + std::string(kSentryProjectId) + "/envelope/",
+	                 "application/x-sentry-envelope", body, "envelope");
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -490,7 +612,14 @@ static void UploadPendingCrashReport(const std::wstring& folder, const std::wstr
 		DeleteFileW((folder + baseName + L".dmp").c_str());
 		DeleteFileW((folder + baseName + L".json").c_str());
 	}
-	// On failure, leave both files in place -- the next launch will retry them.
+	else
+	{
+		// Both files stay on disk for the next launch to retry. The breadcrumb makes a run of
+		// failures visible on whatever event does get through, instead of showing up only as silence.
+		std::ostringstream oss;
+		oss << "crash report upload failed, " << (unsigned int)(dmpBytes.size() + eventJson.size()) << " bytes";
+		AddBreadcrumb("sentry.transport", oss.str().c_str());
+	}
 }
 
 static unsigned __stdcall UploadPendingCrashesThreadProc(void*)
