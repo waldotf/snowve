@@ -1013,6 +1013,9 @@ void CvGame::DoGameStarted()
 	GET_PLAYER(getActivePlayer()).GetUnitCycler().Rebuild();
 
 #ifdef SNOWVE_SENTRY_MONITORING
+	// Set on every client, not just the reporter: each client tags its own crash/wonder/religion events.
+	CvSentry::SetGameId(CvPreGame::syncRandomSeed());
+
 	if(SentryIsDesignatedReporter())
 	{
 		// One-time snapshot of who's playing what, on what map, for the game that's about to run.
@@ -1057,11 +1060,16 @@ void CvGame::DoGameStarted()
 				// deliberately does NOT go through CvPlayer::getName(), which suppresses nicknames while
 				// MPOPTION_ANONYMOUS is set -- if you ever run anonymous games and want that honoured in
 				// telemetry too, this is the line to change.
-				const char* pszNick = kLoopPlayer.getNickName();
+				// isHuman() gate matters: nicknameDisplayed() returns a stale lobby persona for an
+				// AI-filled slot, so without it AI rows came out carrying a real player's name -- sometimes
+				// another slot's.
+				const char* pszNick = kLoopPlayer.isHuman() ? kLoopPlayer.getNickName() : NULL;
 				const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 
 				const char* pszLeader = kLoopPlayer.getLeaderInfo().GetDescription();
+				// team is 1-based to match the lobby's "Team 1/2/3"; getTeam() itself is 0-based.
 				ossExtra << "{\"slot\":" << iI << ","
+				         << "\"team\":" << ((int)kLoopPlayer.getTeam() + 1) << ","
 				         << "\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
 				         << "\"is_human\":" << (kLoopPlayer.isHuman() ? "true" : "false") << ",";
 				if(bHaveNick)
@@ -7771,6 +7779,7 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 
 #ifdef SNOWVE_SENTRY_MONITORING
 			// Guarded before createInfo(): otherwise every client builds the whole ~450KB payload to discard it.
+			CvSentry::SetGameId(CvPreGame::syncRandomSeed());	// also set for a loaded game, which never ran DoGameStarted
 			if(SentryIsDesignatedReporter())
 			{
 				// "Graphs" == CvReplayInfo, the struct UI/ReplayViewer.lua reads, built as saveReplay() builds
@@ -7828,9 +7837,21 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 					// CvPlayer, so only available when the walks agreed -- see bMappingValid.
 					const char* pszNick = NULL;
 					if(bMappingValid)
-						pszNick = GET_PLAYER((PlayerTypes)vecReplayToPlayer[iP]).getNickName();
+					{
+						CvPlayer& kNamed = GET_PLAYER((PlayerTypes)vecReplayToPlayer[iP]);
+						if(kNamed.isHuman())	// AI slots carry a stale lobby persona; do not report it
+							pszNick = kNamed.getNickName();
+					}
 
-					ossPlayers << "{\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\",";
+					ossPlayers << "{";
+					if(bMappingValid)
+					{
+						// Teammates share a civ here, so civ alone does not say which player this is.
+						CvPlayer& kSlotPlayer = GET_PLAYER((PlayerTypes)vecReplayToPlayer[iP]);
+						ossPlayers << "\"slot\":" << vecReplayToPlayer[iP] << ","
+						           << "\"team\":" << ((int)kSlotPlayer.getTeam() + 1) << ",";
+					}
+					ossPlayers << "\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\",";
 					if(pszNick != NULL && pszNick[0] != '\0')
 					{
 						ossPlayers << "\"steam_name\":\"" << CvSentry::JsonEscape(pszNick) << "\"";
