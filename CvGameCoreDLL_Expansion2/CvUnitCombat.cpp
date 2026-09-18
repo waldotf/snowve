@@ -505,13 +505,17 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 #ifdef ENHANCED_GRAPHS
+			// pkDefender is NULL exactly when bDefenderDead was set three lines up -- a suicide unit (missile) fired at a plot whose defender is already gone reaches here.
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				if (pkDefender->getOwner() != NO_PLAYER)
+				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
 				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				if (pkAttacker->getOwner() != NO_PLAYER)
+				{
+					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				}
 			}
 #endif
 			pkAttacker->kill(true);
@@ -1440,13 +1444,17 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 #ifdef ENHANCED_GRAPHS
+			// pkDefender is the city here, and is NULL exactly when bCityConquered was set above -- a suicide unit that takes the city reaches here with no defender.
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				if (pkDefender->getOwner() != NO_PLAYER)
+				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
 				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				if (pkAttacker->getOwner() != NO_PLAYER)
+				{
+					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				}
 			}
 #endif
 			pkAttacker->kill(true);
@@ -1976,12 +1984,16 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 #ifdef ENHANCED_GRAPHS
-			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
+			// This block sits outside the if(pkTargetPlot) that guards the rest of the function, and
+			// re-fetches the defender without the null check the code above it does, so a missile
+			// whose target plot or defender is already gone dereferences NULL here. getPlotCity()
+			// likewise returns NULL if the city died in this same exchange.
+			if (pkTargetPlot != NULL && pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
 				if (!pkTargetPlot->isCity())
 				{
 					CvUnit* pkDefender = kCombatInfo.getUnit(BATTLE_UNIT_DEFENDER);
-					if (pkDefender->getOwner() != NO_PLAYER)
+					if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
 					}
@@ -1989,12 +2001,15 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 				else
 				{
 					CvCity* pCity = pkTargetPlot->getPlotCity();
-					if (pCity->getOwner() != NO_PLAYER)
+					if (pCity != NULL && pCity->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumKilledUnits(1);
 					}
 				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				if (pkAttacker->getOwner() != NO_PLAYER)
+				{
+					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				}
 			}
 #endif
 			pkAttacker->kill(true);
