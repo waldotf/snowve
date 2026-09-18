@@ -58,6 +58,12 @@ namespace CvSentry
 	// Call at game start so totals are per-game, not per-process.
 	void ResetCounters();
 
+	// Identifies the game an event belongs to. Pass CvPreGame::syncRandomSeed(): it is synced across
+	// clients and survives save/reload, so every client in one game agrees on it. Every event also
+	// carries a `session` tag generated once per DLL load, so "same game_id, different session" reads
+	// as a reload or a player takeover rather than a duplicate report.
+	void SetGameId(unsigned int uiSeed);
+
 	// CaptureMessage plus an envelope attachment. Use for anything large: Sentry trims oversized "extra"
 	// during normalization and rejects events past its size limit, while attachments are stored as-is.
 	// Keep a small summary in pszExtraJson so the event still reads in the UI.
@@ -81,6 +87,7 @@ namespace CvSentry
 	inline void IncrementCounter(const char*) {}
 	inline std::string CountersJson() { return "{}"; }
 	inline void ResetCounters() {}
+	inline void SetGameId(unsigned int) {}
 }
 
 #endif	// SNOWVE_SENTRY_MONITORING

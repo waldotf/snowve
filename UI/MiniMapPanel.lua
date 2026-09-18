@@ -46,31 +46,32 @@ Controls.StrategicViewButton:RegisterCallback( Mouse.eLClick, OnStrategicView );
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
-function OnResetTurnTimer()
-	local bIsObserver = PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER;
-	if (not bIsObserver) then
-		Game.DoControl(GameInfoTypes.CONTROL_SCORES);
-		-- Track turn resets for enhanced graphs
-		local pPlayer = Players[Game.GetActivePlayer()];
-		if pPlayer then
-			pPlayer:SetTurnResetCount(pPlayer:GetTurnResetCount() + 1);
-		end
-	end		
-end
-Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnResetTurnTimer );
-
+-- Left-click pauses, right-click resets. The handler names used to say the opposite, which is what
+-- made this look like a wiring bug; the buttons are long-standing and players have muscle memory for
+-- them, so the names and the tooltip were matched to the buttons rather than the other way round.
+-- CONTROL_SCORES is the pause path in CvGame::doControl (gift unit -7) and CONTROL_UNIT_ICONS is the
+-- reset path (gift unit -1) -- both control names are vanilla and unrelated to what they do here.
+--
+-- Neither handler touches the counters. ResponseGiftUnit already calls ChangeTurnPauseCount /
+-- ChangeTurnResetCount when the message arrives, and that runs on every client. Incrementing here as
+-- well gave the player who pressed the button +2 against everyone else's +1, and since the counters
+-- are written into REPLAYDATASET_TURNPAUSES/TURNRESETS every turn and those datasets are serialized
+-- by CvPlayer::Write, the presser's saved player state drifted from everyone else's with each press.
 function OnPauseTurnTimer()
 	local bIsObserver = PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER;
 	if (not bIsObserver) then
-		Game.DoControl(GameInfoTypes.CONTROL_UNIT_ICONS);
-		-- Track turn pauses for enhanced graphs
-		local pPlayer = Players[Game.GetActivePlayer()];
-		if pPlayer then
-			pPlayer:SetTurnPauseCount(pPlayer:GetTurnPauseCount() + 1);
-		end
+		Game.DoControl(GameInfoTypes.CONTROL_SCORES);
 	end		
 end
-Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eRClick, OnPauseTurnTimer );
+Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnPauseTurnTimer );
+
+function OnResetTurnTimer()
+	local bIsObserver = PreGame.GetSlotStatus( Game.GetActivePlayer() ) == SlotStatus.SS_OBSERVER;
+	if (not bIsObserver) then
+		Game.DoControl(GameInfoTypes.CONTROL_UNIT_ICONS);
+	end		
+end
+Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eRClick, OnResetTurnTimer );
 
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);

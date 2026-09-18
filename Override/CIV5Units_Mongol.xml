@@ -28,7 +28,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
 		<Text>
-			Reset/Pause Turn Timer
+			[COLOR_YIELD_FOOD]Left-click:[ENDCOLOR] Pause/Unpause the Turn Timer[NEWLINE][COLOR_YIELD_FOOD]Right-click:[ENDCOLOR] Reset the Turn Timer
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 

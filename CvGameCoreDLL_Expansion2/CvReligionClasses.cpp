@@ -43,6 +43,8 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 	if(kGame.getActivePlayer() != ePlayer)
 		return;
 
+	CvSentry::SetGameId(CvPreGame::syncRandomSeed());
+
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	CvReligionEntry* pReligionEntry = GC.getReligionInfo(eReligion);
 	const char* pszReligion = pReligionEntry ? pReligionEntry->GetType() : "?";
@@ -67,10 +69,11 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 
 	// Steam persona where there is one; AI slots and single-player have none, so those report the
 	// leader instead -- same convention as the game start/over events.
-	const char* pszNick = kPlayer.getNickName();
+	const char* pszNick = kPlayer.isHuman() ? kPlayer.getNickName() : NULL;	// AI slots carry a stale persona
 	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
 	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
+	const int iTeam = (int)kPlayer.getTeam() + 1;	// 1-based, matching the lobby's "Team 1/2/3"
 
 	std::ostringstream ossExtra;
 	ossExtra << "{"
@@ -78,6 +81,8 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 	         << "\"turn\":" << iTurn << ","
 	         << "\"religion\":\"" << CvSentry::JsonEscape(pszReligion) << "\","
 	         << "\"founder\":{"
+	         << "\"slot\":" << (int)ePlayer << ","
+	         << "\"team\":" << iTeam << ","
 	         << "\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
 	         << "\"is_human\":" << (kPlayer.isHuman() ? "true" : "false") << ",";
 	if(bHaveNick)
@@ -92,15 +97,20 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 	ossTurn << iTurn;
 	const std::string strTurn = ossTurn.str();
 
+	// Message carries only the milestone and religion, so Sentry groups sensibly; founder and turn go
+	// in tags/extra rather than fragmenting the grouping one event per player per turn.
 	std::ostringstream ossMessage;
-	ossMessage << "Religion " << pszWhat << ": " << pszReligion
-	           << " by " << pszWho << " (" << (pszCiv ? pszCiv : "?") << ")"
-	           << " turn " << iTurn;
+	ossMessage << "Religion " << pszWhat << ": " << pszReligion;
+
+	std::ostringstream ossTeam;
+	ossTeam << iTeam;
+	const std::string strTeam = ossTeam.str();
 
 	const char* pTags[] = {
 		"religion_event", pszWhat,
 		"religion", pszReligion,
 		"turn", strTurn.c_str(),
+		"team", strTeam.c_str(),
 		NULL };
 	CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
 }

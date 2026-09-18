@@ -70,6 +70,8 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 	if(kGame.getActivePlayer() != eOwner)
 		return;
 
+	CvSentry::SetGameId(CvPreGame::syncRandomSeed());
+
 	CvPlayer& kPlayer = GET_PLAYER(eOwner);
 	const char* pszWonder = pkBuildingInfo->GetType();
 	const char* pszCiv = kPlayer.getCivilizationDescription();
@@ -78,10 +80,11 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 
 	// Steam persona where there is one; AI slots and single-player fall back to the leader, matching
 	// the other events.
-	const char* pszNick = kPlayer.getNickName();
+	const char* pszNick = kPlayer.isHuman() ? kPlayer.getNickName() : NULL;	// AI slots carry a stale persona
 	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
 	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
+	const int iTeam = (int)kPlayer.getTeam() + 1;	// 1-based, matching the lobby's "Team 1/2/3"
 
 	std::ostringstream ossExtra;
 	ossExtra << "{"
@@ -89,6 +92,8 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 	         << "\"turn\":" << iTurn << ","
 	         << "\"city\":\"" << CvSentry::JsonEscape(strCityName.c_str()) << "\","
 	         << "\"builder\":{"
+	         << "\"slot\":" << (int)eOwner << ","
+	         << "\"team\":" << iTeam << ","
 	         << "\"civ\":\"" << CvSentry::JsonEscape(pszCiv ? pszCiv : "") << "\","
 	         << "\"is_human\":" << (kPlayer.isHuman() ? "true" : "false") << ",";
 	if(bHaveNick)
@@ -101,14 +106,19 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 	ossTurn << iTurn;
 	const std::string strTurn = ossTurn.str();
 
+	// Message carries only the wonder, so Sentry groups one issue per wonder. Player, city and turn
+	// go in tags/extra -- in the message they made every single build its own issue.
 	std::ostringstream ossMessage;
-	ossMessage << "Wonder built: " << (pszWonder ? pszWonder : "?")
-	           << " by " << pszWho << " (" << (pszCiv ? pszCiv : "?") << ")"
-	           << " in " << strCityName.c_str() << " turn " << iTurn;
+	ossMessage << "Wonder built: " << (pszWonder ? pszWonder : "?");
+
+	std::ostringstream ossTeam;
+	ossTeam << iTeam;
+	const std::string strTeam = ossTeam.str();
 
 	const char* pTags[] = {
 		"wonder", pszWonder ? pszWonder : "?",
 		"turn", strTurn.c_str(),
+		"team", strTeam.c_str(),
 		NULL };
 	CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
 }
@@ -126,21 +136,27 @@ namespace FSerialization
 {
 std::set<CvCity*> citiesToCheck;
 #ifdef SKIRM_OPTIMIZATIONS
-    CRITICAL_SECTION g_CitySyncLock; 
-    bool g_bCitySyncLockInit = false; 
-    
-    // Helper to ensure initialization
-    void CheckInitLock() {
-        if (!g_bCitySyncLockInit) {
-            InitializeCriticalSection(&g_CitySyncLock);
-            g_bCitySyncLockInit = true;
-        }
-    }
+    CRITICAL_SECTION g_CitySyncLock;
+
+    // Initialised once at static-init time, before any thread can reach SyncCities/SyncCity.
+    //
+    // This replaces a lazy CheckInitLock() that tested an unguarded bool: two threads could both see
+    // it false and both call InitializeCriticalSection on the same object. Re-initialising a critical
+    // section another thread holds or waits on is undefined behaviour -- corrupted lock state,
+    // deadlock, or an access violation -- and this sits on the city sync path, so it is a candidate
+    // for both the crashes landing in unrelated allocator code and for resyncs.
+    //
+    // No matching DeleteCriticalSection: at process exit another thread may still be inside the lock,
+    // and deleting it under them is the same class of bug. The OS reclaims it.
+    struct CitySyncLockInit
+    {
+        CitySyncLockInit() { InitializeCriticalSection(&g_CitySyncLock); }
+    };
+    static CitySyncLockInit s_kCitySyncLockInit;
 #endif
 void SyncCities()
 {
 #ifdef SKIRM_OPTIMIZATIONS
-	CheckInitLock();
 	EnterCriticalSection(&g_CitySyncLock); // LOCK START
 #endif
 	if(GC.getGame().isNetworkMultiPlayer())
@@ -413,7 +429,6 @@ CvCity::CvCity() :
 	OBJECT_ALLOCATED
 
 #ifdef SKIRM_OPTIMIZATIONS
-	FSerialization::CheckInitLock();
 	EnterCriticalSection(&FSerialization::g_CitySyncLock);
 #endif
 	FSerialization::citiesToCheck.insert(this);
