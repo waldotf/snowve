@@ -505,13 +505,17 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 #ifdef ENHANCED_GRAPHS
+			// pkDefender is NULL exactly when bDefenderDead was set three lines up -- a suicide unit (missile) fired at a plot whose defender is already gone reaches here.
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				if (pkDefender->getOwner() != NO_PLAYER)
+				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
 				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				if (pkAttacker->getOwner() != NO_PLAYER)
+				{
+					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				}
 			}
 #endif
 			pkAttacker->kill(true);
@@ -1440,13 +1444,17 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 #ifdef ENHANCED_GRAPHS
+			// pkDefender is the city here, and is NULL exactly when bCityConquered was set above -- a suicide unit that takes the city reaches here with no defender.
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				if (pkDefender->getOwner() != NO_PLAYER)
+				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
 				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				if (pkAttacker->getOwner() != NO_PLAYER)
+				{
+					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				}
 			}
 #endif
 			pkAttacker->kill(true);
@@ -1976,12 +1984,16 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 #ifdef ENHANCED_GRAPHS
-			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
+			// This block sits outside the if(pkTargetPlot) that guards the rest of the function, and
+			// re-fetches the defender without the null check the code above it does, so a missile
+			// whose target plot or defender is already gone dereferences NULL here. getPlotCity()
+			// likewise returns NULL if the city died in this same exchange.
+			if (pkTargetPlot != NULL && pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
 				if (!pkTargetPlot->isCity())
 				{
 					CvUnit* pkDefender = kCombatInfo.getUnit(BATTLE_UNIT_DEFENDER);
-					if (pkDefender->getOwner() != NO_PLAYER)
+					if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
 					}
@@ -1989,12 +2001,15 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 				else
 				{
 					CvCity* pCity = pkTargetPlot->getPlotCity();
-					if (pCity->getOwner() != NO_PLAYER)
+					if (pCity != NULL && pCity->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumKilledUnits(1);
 					}
 				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				if (pkAttacker->getOwner() != NO_PLAYER)
+				{
+					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				}
 			}
 #endif
 			pkAttacker->kill(true);
@@ -2554,10 +2569,13 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 	}
 
 	// Then the terrain effects
+	// pkAttacker is optional here -- a reactor meltdown calls in through the two-argument overload with
+	// no attacking unit at all -- so every value that comes off the unit's info needs a null check. With
+	// no attacker the radius stays 0 and the fallout below is 0, i.e. a meltdown does no terrain damage.
 	int iBlastRadius = 0;
 	for(int iRadiusCheck = 3; iRadiusCheck >= 0; iRadiusCheck--)
 	{
-		if(pkAttacker->getUnitInfo().GetNukeFallout(iRadiusCheck) > 0)
+		if(pkAttacker != NULL && pkAttacker->getUnitInfo().GetNukeFallout(iRadiusCheck) > 0)
 		{
 			iBlastRadius = iRadiusCheck;
 			break;
@@ -2599,7 +2617,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 							if(pkFeatureInfo && !pkFeatureInfo->isNukeImmune())
 							{
 								int iDistance = plotDistance(pkTargetPlot->getX(), pkTargetPlot->getY(), pLoopPlot->getX(), pLoopPlot->getY());
-								int iFalloutTurns = pkAttacker->getUnitInfo().GetNukeFallout(iDistance);
+								int iFalloutTurns = pkAttacker ? pkAttacker->getUnitInfo().GetNukeFallout(iDistance) : 0;
 								if(iFalloutTurns > 0)
 								{
 									if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
@@ -2614,7 +2632,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 						else
 						{
 							int iDistance = plotDistance(pkTargetPlot->getX(), pkTargetPlot->getY(), pLoopPlot->getX(), pLoopPlot->getY());
-							int iFalloutTurns = pkAttacker->getUnitInfo().GetNukeFallout(iDistance);
+							int iFalloutTurns = pkAttacker ? pkAttacker->getUnitInfo().GetNukeFallout(iDistance) : 0;
 							if(iFalloutTurns > 0)
 							{
 								if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
@@ -2682,7 +2700,10 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 					// Add damage to the city
 #ifdef ENHANCED_GRAPHS
 					GET_PLAYER(pkCity->getOwner()).ChangeCitiesDamageTaken(kEntry.GetFinalDamage() - pkCity->getDamage());
-					GET_PLAYER(pkAttacker->getOwner()).ChangeCitiesDamageDealt(kEntry.GetFinalDamage() - pkCity->getDamage());
+					if(eAttackerOwner != NO_PLAYER)	// no attacker on the meltdown path; nobody to credit
+					{
+						GET_PLAYER(eAttackerOwner).ChangeCitiesDamageDealt(kEntry.GetFinalDamage() - pkCity->getDamage());
+					}
 #endif
 					pkCity->setDamage(kEntry.GetFinalDamage());
 
@@ -2702,10 +2723,14 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 //	The attacker is optional, this is also called for a meltdown
 void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDamageLevel, CvUnit* pkAttacker, CvCombatMemberEntry* pkDamageArray, int* piDamageMembers, int iMaxDamageMembers)
 {
+	// The comment above is not decorative: the meltdown path really does pass NULL, and every read off
+	// pkAttacker's unit info below has to tolerate it. With no attacker the radius stays 0, so only the
+	// centre plot is touched and the units on it take 0 damage; the city damage further down is computed
+	// from the city's own hit points and is unaffected.
 	int iBlastRadius = 0;
 	for(int iRadiusCheck = 3; iRadiusCheck >= 0; iRadiusCheck--)
 	{
-		if(pkAttacker->getUnitInfo().GetNukeDamage(iRadiusCheck) > 0)
+		if(pkAttacker != NULL && pkAttacker->getUnitInfo().GetNukeDamage(iRadiusCheck) > 0)
 		{
 			iBlastRadius = iRadiusCheck;
 			break;
@@ -2760,13 +2785,16 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 							if(!pLoopUnit->isNukeImmune() && !pLoopUnit->isDelayedDeath())
 							{
 								int iNukeDamage = 0;
-								if (pLoopCity == NULL)
+								if (pkAttacker != NULL)
 								{
-									iNukeDamage = pkAttacker->getUnitInfo().GetNukeDamage(iDistance);
-								}
-								else
-								{
-									iNukeDamage = pkAttacker->getUnitInfo().GetNukeCityDamage(iDistance)+pLoopCity->getNukeModifier();
+									if (pLoopCity == NULL)
+									{
+										iNukeDamage = pkAttacker->getUnitInfo().GetNukeDamage(iDistance);
+									}
+									else
+									{
+										iNukeDamage = pkAttacker->getUnitInfo().GetNukeCityDamage(iDistance)+pLoopCity->getNukeModifier();
+									}
 								}
 								CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, piDamageMembers, iMaxDamageMembers, pLoopUnit);
 								if(pkDamageEntry)

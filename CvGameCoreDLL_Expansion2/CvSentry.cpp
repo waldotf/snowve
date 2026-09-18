@@ -264,6 +264,37 @@ std::string CountersJson()
 	return oss.str();
 }
 
+// Identity tags attached to every event. g_sessionId is per DLL load; g_gameId is the synced game
+// seed, so it matches across clients and across a reload of the same game.
+static std::string g_sessionId;
+static std::string g_gameId;
+
+void SetGameId(unsigned int uiSeed)
+{
+	std::ostringstream oss;
+	oss << std::hex << uiSeed;
+	if(!g_bBreadcrumbsCsReady)
+		return;
+	EnterCriticalSection(&g_csBreadcrumbs);
+	g_gameId = oss.str();
+	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
+static std::string IdentityTagsJson()
+{
+	std::ostringstream oss;
+	oss << "\"session\":\"" << JsonEscape(g_sessionId) << "\"";
+	if(g_bBreadcrumbsCsReady)
+	{
+		EnterCriticalSection(&g_csBreadcrumbs);
+		const std::string gameId = g_gameId;
+		LeaveCriticalSection(&g_csBreadcrumbs);
+		if(!gameId.empty())
+			oss << ",\"game_id\":\"" << JsonEscape(gameId) << "\"";
+	}
+	return oss.str();
+}
+
 void ResetCounters()
 {
 	if(!g_bBreadcrumbsCsReady)
@@ -427,19 +458,14 @@ static std::string BuildEventJson(const std::string& eventId, const char* pszLev
 	    << "\"message\":{\"formatted\":\"" << JsonEscape(pszMessage ? pszMessage : "") << "\"},"
 	    << "\"breadcrumbs\":" << SnapshotBreadcrumbsJson(false);
 
+	// Tags are always emitted: session/game_id go on every event, caller tags follow.
+	oss << ",\"tags\":{" << IdentityTagsJson();
 	if(pTags != NULL)
 	{
-		oss << ",\"tags\":{";
-		bool bFirst = true;
 		for(const char* const* p = pTags; p[0] != NULL && p[1] != NULL; p += 2)
-		{
-			if(!bFirst)
-				oss << ",";
-			bFirst = false;
-			oss << "\"" << JsonEscape(p[0]) << "\":\"" << JsonEscape(p[1]) << "\"";
-		}
-		oss << "}";
+			oss << ",\"" << JsonEscape(p[0]) << "\":\"" << JsonEscape(p[1]) << "\"";
 	}
+	oss << "}";
 
 	if(pszExtraJson != NULL)
 	{
@@ -660,6 +686,9 @@ void Init()
 		InitializeCriticalSection(&g_csBreadcrumbs);
 		g_bBreadcrumbsCsReady = true;
 	}
+
+	if(g_sessionId.empty())
+		g_sessionId = GenerateEventId();	// one per DLL load; a reload gets a new one
 
 	g_pPreviousFilter = SetUnhandledExceptionFilter(SentryExceptionFilter);
 

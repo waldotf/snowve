@@ -1324,6 +1324,19 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 		
 				if (pkSwapTarget != NULL)
 				{
+#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
+					// Restored from the pre-SKIRM_OPTIMIZATIONS version of this handler. Until some
+					// net-message response clears this latch, CvGame::selectionListGameNetMessage drops
+					// every further order of the turn before it is sent. The other three handlers still
+					// release it; when the rewrite lost this block, a unit swap as the first action of a
+					// turn left the latch set and the player's units went unresponsive for the rest of it.
+					CvGame& game = GC.getGame();
+					if (game.isGameMultiPlayer() && kPlayer.isHuman() && !game.getHasReceivedFirstMission())
+					{
+						game.setHasReceivedFirstMission(true);
+						game.setMPOrderedMoveOnTurnLoading(false);
+					}
+#endif
 					pkUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), iData1, iData2, MOVE_IGNORE_STACKING, bShift, true);
 
 					pkSwapTarget->PushMission(CvTypes::getMISSION_MOVE_TO(), pkOriginationPlot->getX(), pkOriginationPlot->getY());
