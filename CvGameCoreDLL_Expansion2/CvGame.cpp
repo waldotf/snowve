@@ -10528,8 +10528,13 @@ int CvGame::calculateSyncChecksum()
 	}
 
 #ifdef SNOWVE_SENTRY_MONITORING
-	if(isGameMultiPlayer())
+	// One breadcrumb per turn, not per turn slice. The EXE calls this several times a second, which
+	// refilled the whole 40-entry ring in seconds and left every event carrying the last few moments
+	// before it instead of the last 40 turns of checksum history.
+	static int s_iLastChecksumTurn = -1;
+	if(isGameMultiPlayer() && getGameTurn() != s_iLastChecksumTurn)
 	{
+		s_iLastChecksumTurn = getGameTurn();
 		std::ostringstream oss;
 		oss << "turn=" << getGameTurn() << " turnSlice=" << iTurnSlice << " checksum=" << uiValue;
 		CvSentry::AddBreadcrumb("resync.checksum", oss.str().c_str());
@@ -10633,8 +10638,13 @@ int CvGame::calculateSyncChecksum()
 	}
 
 #ifdef SNOWVE_SENTRY_MONITORING
-	if(isGameMultiPlayer())
+	// One breadcrumb per turn, not per turn slice. The EXE calls this several times a second, which
+	// refilled the whole 40-entry ring in seconds and left every event carrying the last few moments
+	// before it instead of the last 40 turns of checksum history.
+	static int s_iLastChecksumTurn = -1;
+	if(isGameMultiPlayer() && getGameTurn() != s_iLastChecksumTurn)
 	{
+		s_iLastChecksumTurn = getGameTurn();
 		std::ostringstream oss;
 		oss << "turn=" << getGameTurn() << " turnSlice=" << (getTurnSlice() % 4) << " checksum=" << iValue;
 		CvSentry::AddBreadcrumb("resync.checksum", oss.str().c_str());
