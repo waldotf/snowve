@@ -136,21 +136,27 @@ namespace FSerialization
 {
 std::set<CvCity*> citiesToCheck;
 #ifdef SKIRM_OPTIMIZATIONS
-    CRITICAL_SECTION g_CitySyncLock; 
-    bool g_bCitySyncLockInit = false; 
-    
-    // Helper to ensure initialization
-    void CheckInitLock() {
-        if (!g_bCitySyncLockInit) {
-            InitializeCriticalSection(&g_CitySyncLock);
-            g_bCitySyncLockInit = true;
-        }
-    }
+    CRITICAL_SECTION g_CitySyncLock;
+
+    // Initialised once at static-init time, before any thread can reach SyncCities/SyncCity.
+    //
+    // This replaces a lazy CheckInitLock() that tested an unguarded bool: two threads could both see
+    // it false and both call InitializeCriticalSection on the same object. Re-initialising a critical
+    // section another thread holds or waits on is undefined behaviour -- corrupted lock state,
+    // deadlock, or an access violation -- and this sits on the city sync path, so it is a candidate
+    // for both the crashes landing in unrelated allocator code and for resyncs.
+    //
+    // No matching DeleteCriticalSection: at process exit another thread may still be inside the lock,
+    // and deleting it under them is the same class of bug. The OS reclaims it.
+    struct CitySyncLockInit
+    {
+        CitySyncLockInit() { InitializeCriticalSection(&g_CitySyncLock); }
+    };
+    static CitySyncLockInit s_kCitySyncLockInit;
 #endif
 void SyncCities()
 {
 #ifdef SKIRM_OPTIMIZATIONS
-	CheckInitLock();
 	EnterCriticalSection(&g_CitySyncLock); // LOCK START
 #endif
 	if(GC.getGame().isNetworkMultiPlayer())
@@ -423,7 +429,6 @@ CvCity::CvCity() :
 	OBJECT_ALLOCATED
 
 #ifdef SKIRM_OPTIMIZATIONS
-	FSerialization::CheckInitLock();
 	EnterCriticalSection(&FSerialization::g_CitySyncLock);
 #endif
 	FSerialization::citiesToCheck.insert(this);
