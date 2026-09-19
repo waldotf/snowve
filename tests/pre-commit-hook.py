@@ -14,6 +14,9 @@ tests/verify_xml.py against exactly that set, so a commit is blocked only
 by problems in the XML it's about to record -- not by unrelated dirty
 files elsewhere in the working tree.
 
+If any staged file is Lua or DLL source, also runs tests/check_skipped_hooks.py,
+which fails if a script listens to a GameEvent the DLL no longer raises.
+
 To skip this check for one commit: git commit --no-verify
 """
 import os
@@ -39,20 +42,28 @@ def main():
     ]
     xml_files = [p for p in xml_files if os.path.isfile(p)]
 
-    if not xml_files:
-        return 0
+    rc = 0
+    if xml_files:
+        print("pre-commit: checking %d staged XML file(s) with verify_xml.py..." % len(xml_files))
+        script = os.path.join(repo_root, "tests", "verify_xml.py")
+        result = subprocess.run([sys.executable, script] + xml_files, cwd=repo_root)
 
-    print("pre-commit: checking %d staged XML file(s) with verify_xml.py..." % len(xml_files))
-    script = os.path.join(repo_root, "tests", "verify_xml.py")
-    result = subprocess.run([sys.executable, script] + xml_files, cwd=repo_root)
+        if result.returncode != 0:
+            print()
+            print("verify_xml.py found issues in the XML files staged for this commit.")
+            print("Fix the issues above, re-stage, and commit again.")
+            print("(To bypass this check for one commit: git commit --no-verify)")
+            rc = result.returncode
 
-    if result.returncode != 0:
-        print()
-        print("verify_xml.py found issues in the XML files staged for this commit.")
-        print("Fix the issues above, re-stage, and commit again.")
-        print("(To bypass this check for one commit: git commit --no-verify)")
+    if any(p.lower().endswith(".lua") or p.startswith("CvGameCoreDLL_Expansion2/") for p in staged):
+        print("pre-commit: checking Lua GameEvents listeners with check_skipped_hooks.py...")
+        script = os.path.join(repo_root, "tests", "check_skipped_hooks.py")
+        result = subprocess.run([sys.executable, script], cwd=repo_root)
+        if result.returncode != 0:
+            print("(To bypass this check for one commit: git commit --no-verify)")
+            rc = rc or result.returncode
 
-    return result.returncode
+    return rc
 
 
 if __name__ == "__main__":

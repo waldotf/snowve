@@ -29,6 +29,13 @@
 /// See docs/sentry-monitoring.md for the DSN, the PDB symbol-upload step, and why this doesn't link
 /// sentry-native.
 #define SNOWVE_SENTRY_MONITORING
+/// Skips the Lua GameEvents nothing in this mod listens to on hot paths: CanHavePromotion, CanHaveUpgrade,
+/// CanHaveAnyUpgrade, UnitUpgraded and CannotParadropFrom. Every GameEvent call releases the game core
+/// lock, listeners or not, so each one let the UI thread run in the middle of an upgrade -- and the UI
+/// runs the promotion check per promotion, per unit, on every unit list refresh. With no listeners the
+/// call does nothing else, so skipping it changes no behaviour. tests/check_skipped_hooks.py fails if a
+/// script starts listening to one of these; drop that hook's guard before adding the listener.
+#define SNOWVE_SKIP_UNLISTENED_LUA_HOOKS
 /*
 /// Can cache doubles from XML (Delnar: DatabaseUtility actually supports double-type, don't know why Firaxis didn't bother putting this in for good measure)
 #define NQM_CACHE_DOUBLE

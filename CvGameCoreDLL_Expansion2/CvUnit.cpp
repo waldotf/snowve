@@ -6452,6 +6452,7 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 		if(pPlot->IsFriendlyTerritory(getOwner()))
 		{
 			// We're in friendly territory, call the event to see if we CAN'T start from here anyway
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 			if (pkScriptSystem) 
 			{
@@ -6472,6 +6473,7 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 					}
 				}
 			}
+#endif
 		}
 		else
 		{
@@ -10943,6 +10945,7 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 			}
 		}
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		if (pkScriptSystem)
 		{
@@ -10957,6 +10960,7 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 				}
 			}
 		}
+#endif
 	}
 
 	return true;
@@ -10986,6 +10990,7 @@ UnitTypes CvUnit::GetUpgradeUnitType() const
 			{
 				eUpgradeUnitType = (UnitTypes) kCiv.getCivilizationUnits(iI);
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 				if (pkScriptSystem) 
 				{
@@ -11008,6 +11013,7 @@ UnitTypes CvUnit::GetUpgradeUnitType() const
 						}
 					}
 				}
+#endif
 
 				break;
 			}
@@ -11110,6 +11116,7 @@ CvUnit* CvUnit::DoUpgrade()
 			DLLUI->selectUnit(pDllNewUnit.get(), true, false, false);
 		}
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		if (pkScriptSystem) 
 		{
@@ -11122,6 +11129,7 @@ CvUnit* CvUnit::DoUpgrade()
 			bool bResult;
 			LuaSupport::CallHook(pkScriptSystem, "UnitUpgraded", args.get(), bResult);
 		}
+#endif
 
 		pNewUnit->convert(this, true);
 		pNewUnit->setupGraphical();
@@ -19901,6 +19909,7 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 		return false;
 	}
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if (pkScriptSystem) 
 	{
@@ -19918,6 +19927,7 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 			}
 		}
 	}
+#endif
 
 	return true;
 }

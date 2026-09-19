@@ -84,12 +84,13 @@ These are NOT interchangeable, despite both looking like a simple free-building 
 
 ## Verification scripts (tests/)
 
-Three checkers live in `tests/`. Run the relevant one after editing; they exist because
+Four checkers live in `tests/`. Run the relevant one after editing; they exist because
 this repo is edited from environments that cannot run the game or a C++ compiler.
 
     python3 tests/verify_xml.py <files>          # or --changed, or bare for the whole repo
     python3 tests/luacheck_blocks.py <files>
     python3 tests/lint_cpp.py <files>            # add --cpplint to also run cpplint if installed
+    python3 tests/check_skipped_hooks.py
 
 - **verify_xml.py** -- structural/load-safety checks for the game XML: well-formedness, a
   `<Row>` nested inside another `<Row>` (legal XML, broken Civilopedia), a row whose Type
@@ -106,6 +107,11 @@ this repo is edited from environments that cannot run the game or a C++ compiler
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
   serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
+- **check_skipped_hooks.py** -- `SNOWVE_SKIP_UNLISTENED_LUA_HOOKS` compiles out GameEvent calls
+  nothing listens to (each call releases the game core lock mid-function). Fails if any `.lua`
+  file starts listening to one of them, since that listener would silently never run. Reads the
+  skipped names from the guarded blocks in the DLL, so there is no list to keep in sync. Runs
+  from the pre-commit hook whenever Lua or DLL source is staged.
 
 Each has a `--self-test` fixture per check. **A check that never fires is worse than no
 check** -- it reads as coverage. Add a fixture whenever you add a check.
