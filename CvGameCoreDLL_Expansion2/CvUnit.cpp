@@ -349,6 +349,14 @@ CvUnit::CvUnit() :
 
 
 //	--------------------------------------------------------------------------------
+bool CvUnit::IsLiveInstance(const CvUnit* pUnit)
+{
+	// unitsToCheck is filled by the constructor and emptied by the destructor, so it is exactly the set
+	// of live units.
+	return FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+}
+
+//	--------------------------------------------------------------------------------
 CvUnit::~CvUnit()
 {
 	m_thisHandle.ignoreDestruction(true);

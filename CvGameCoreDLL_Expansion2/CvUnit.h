@@ -85,6 +85,10 @@ public:
 	CvUnit();
 	~CvUnit();
 
+	// True while pUnit points at a constructed, not yet destroyed CvUnit. Only compares the pointer
+	// value, so it is safe to ask about a pointer to freed memory; see CvLuaUnit::GetInstance.
+	static bool IsLiveInstance(const CvUnit* pUnit);
+
 	enum
 	{
 	    MOVEFLAG_ATTACK						  = 0x001,
