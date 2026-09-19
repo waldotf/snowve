@@ -53,6 +53,8 @@
 #define WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2	0x00000800
 #endif
 
+extern "C" IMAGE_DOS_HEADER __ImageBase;	// this DLL's own image; see InitDllBuild
+
 namespace CvSentry
 {
 
@@ -67,13 +69,63 @@ static const wchar_t* const kSentryHost      = L"o4512046046511104.ingest.us.sen
 static const char*    const kSentryProjectId = "4512076943654912";
 static const char*    const kSentryPublicKey = "603167f844f1fd83e86b56756a1c1fc3";
 
-// Bump CIV5_XP2_DLL_VERSION (CvDllVersion.h) on each build you intend to track separately in Sentry,
-// and upload that same build's .pdb to Sentry's debug files under a matching version -- see
-// docs/sentry-monitoring.md. Without that, native crashes arrive as raw addresses Sentry cannot
-// symbolicate.
+// Release = the SNOWVE_VERSION XML define, set by SetModVersion once the database loads. Crashes
+// before that (main menu, loading) fall back to CIV5_XP2_DLL_VERSION. Because the release no longer
+// changes with the binary, every event also carries dll_build: this DLL's link time, read from its
+// own PE header, so rebuilds are told apart with no manual step. Symbolication is separate again --
+// Sentry matches PDBs by debug ID -- so upload each build's .pdb regardless (docs/sentry-monitoring.md).
+// Fixed buffers, written once and read lock-free, including by the crash handler.
+static char g_szModVersion[64] = "";
+static char g_szDllBuild[32] = "";
+
+void SetModVersion(const char* pszVersion)
+{
+	char szClean[sizeof(g_szModVersion)];
+	size_t n = 0;
+	if(pszVersion != NULL)
+	{
+		const char* pEnd = pszVersion + strlen(pszVersion);
+		while(pszVersion < pEnd && isspace((unsigned char)*pszVersion))
+			++pszVersion;
+		while(pEnd > pszVersion && isspace((unsigned char)pEnd[-1]))
+			--pEnd;
+		// Sentry rejects some characters in release names; keep a conservative set.
+		for(; pszVersion < pEnd && n < sizeof(szClean) - 1; ++pszVersion)
+		{
+			const char c = *pszVersion;
+			szClean[n++] = (isalnum((unsigned char)c) || c == '.' || c == '-' || c == '_' || c == '+') ? c : '_';
+		}
+	}
+	szClean[n] = '\0';
+	memcpy(g_szModVersion, szClean, sizeof(g_szModVersion));
+}
+
+static const char* VersionSource()
+{
+	return g_szModVersion[0] != '\0' ? "xml" : "dll";
+}
+
 static std::string ReleaseString()
 {
-	return std::string("snowve-dll@") + CIV5_XP2_DLL_VERSION;
+	return std::string("snowve@") + (g_szModVersion[0] != '\0' ? g_szModVersion : CIV5_XP2_DLL_VERSION);
+}
+
+static void InitDllBuild()
+{
+	const IMAGE_NT_HEADERS* pNt = (const IMAGE_NT_HEADERS*)((const BYTE*)&__ImageBase + __ImageBase.e_lfanew);
+	ULARGE_INTEGER uli;	// seconds since 1970 -> FILETIME (100ns ticks since 1601)
+	uli.QuadPart = (ULONGLONG)pNt->FileHeader.TimeDateStamp * 10000000ULL + 116444736000000000ULL;
+	FILETIME ft;
+	ft.dwLowDateTime = uli.LowPart;
+	ft.dwHighDateTime = uli.HighPart;
+	SYSTEMTIME st;
+	if(!FileTimeToSystemTime(&ft, &st))
+		return;
+	std::ostringstream oss;
+	oss << std::setfill('0')
+	    << std::setw(4) << st.wYear << "-" << std::setw(2) << st.wMonth << "-" << std::setw(2) << st.wDay
+	    << "T" << std::setw(2) << st.wHour << ":" << std::setw(2) << st.wMinute << ":" << std::setw(2) << st.wSecond << "Z";
+	strncpy_s(g_szDllBuild, sizeof(g_szDllBuild), oss.str().c_str(), _TRUNCATE);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -284,6 +336,9 @@ static std::string IdentityTagsJson()
 {
 	std::ostringstream oss;
 	oss << "\"session\":\"" << JsonEscape(g_sessionId) << "\"";
+	oss << ",\"version_source\":\"" << VersionSource() << "\"";
+	if(g_szDllBuild[0] != '\0')
+		oss << ",\"dll_build\":\"" << g_szDllBuild << "\"";
 	if(g_bBreadcrumbsCsReady)
 	{
 		EnterCriticalSection(&g_csBreadcrumbs);
@@ -566,7 +621,9 @@ static void WriteCrashReportToDisk(EXCEPTION_POINTERS* pExceptionInfo)
 	        << L"\"release\":\"" << Utf8ToWide(ReleaseString()) << L"\","
 	        << L"\"message\":{\"formatted\":\"Native crash 0x" << std::hex << dwCode
 	        << L" at " << HexAddress(pAddress) << L"\"},"
-	        << L"\"tags\":{\"exception_code\":\"0x" << std::hex << dwCode << L"\"},"
+	        << L"\"tags\":{\"exception_code\":\"0x" << std::hex << dwCode << L"\","
+	        << L"\"version_source\":\"" << Utf8ToWide(VersionSource()) << L"\","
+	        << L"\"dll_build\":\"" << Utf8ToWide(g_szDllBuild) << L"\"},"
 	        << L"\"breadcrumbs\":" << Utf8ToWide(SnapshotBreadcrumbsJson(/*bTryOnly=*/true))
 	        << L"}";
 
@@ -689,6 +746,7 @@ void Init()
 
 	if(g_sessionId.empty())
 		g_sessionId = GenerateEventId();	// one per DLL load; a reload gets a new one
+	InitDllBuild();
 
 	g_pPreviousFilter = SetUnhandledExceptionFilter(SentryExceptionFilter);
 

@@ -138801,6 +138801,12 @@ Fruitstrike
 	<Defines>
 		<Delete />
 
+		<!-- Mod version, reported to Sentry as the release. Bump it with each release; no DLL rebuild needed. -->
+		<Row>
+			<Name>SNOWVE_VERSION</Name>
+			<Value>8.0.1</Value>
+		</Row>
+
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>
 			<Value>1</Value>

@@ -59,6 +59,19 @@ Steam names are only reported for `isHuman()` slots. `CvPreGame::nicknameDisplay
 lobby persona for an AI-filled slot, so AI rows previously came out carrying a real player's name --
 sometimes another slot's.
 
+## Which version and which build
+
+The release is `snowve@<SNOWVE_VERSION>`, read from the `SNOWVE_VERSION` define in
+`Override/CIV5Units.xml` when the game database loads (`CvDllDatabaseUtility::LoadGlobalDefines`), so a
+version bump is an XML edit. Anything sent before that -- a crash on the main menu or loading screen --
+falls back to `CIV5_XP2_DLL_VERSION`, and the `version_source` tag (`xml` / `dll`) says which. Releases
+used to be named `snowve-dll@<CIV5_XP2_DLL_VERSION>`; older events stay under that name.
+
+An XML-only release reuses the same DLL, so the release no longer identifies the binary. Every event
+therefore also carries `dll_build`: the DLL's link time, read from its own PE header at startup, so a
+rebuild changes it with no manual step. Symbolication depends on neither -- Sentry matches the PDB by
+debug ID.
+
 ## What gets reported
 
 - **Crashes** -- any unhandled SEH exception, via a chained `SetUnhandledExceptionFilter`. Worth

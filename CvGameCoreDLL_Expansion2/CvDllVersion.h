@@ -26,10 +26,9 @@ static const GUID CIV5_XP2_DLL_GUID =
 { 0x83f34ff0, 0x3d60, 0x43e7, { 0xae, 0xdb, 0x82, 0xc7, 0x98, 0x67, 0xee, 0x3f } };
 #endif
 
-// Sentry reports this as the event "release" (CvSentry.cpp: ReleaseString), so bump it on every
-// DLL rebuild -- left at "1.0.0" forever, every crash from every build looks like the same one.
-// This is for telling builds apart in triage only: Sentry matches PDBs by debug ID, not by this
-// string, so symbolication depends on uploading the PDB, not on what is written here.
-static const char* CIV5_XP2_DLL_VERSION = "7.20.1";
+// Sentry's release normally comes from the SNOWVE_VERSION define in Override/CIV5Units.xml. This is
+// only the fallback for events sent before the game database loads, and the version the game itself
+// is told. Rebuilds are told apart automatically by the dll_build tag (see CvSentry.cpp).
+static const char* CIV5_XP2_DLL_VERSION = "8.0.1";
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------

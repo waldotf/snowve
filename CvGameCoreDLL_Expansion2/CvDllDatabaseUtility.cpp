@@ -29,6 +29,7 @@
 #include "CvGameCoreUtils.h"
 #include "cvStopWatch.h"
 #include "CvTypes.h"
+#include "CvSentry.h"
 
 #include <CvLocalization.h>
 #include <CvGameDatabase.h>
@@ -684,6 +685,12 @@ bool CvDllDatabaseUtility::ValidatePrefetchProcess()
 bool CvDllDatabaseUtility::LoadGlobalDefines()
 {
 	GC.cacheGlobals();
+
+	// Sentry release comes from the SNOWVE_VERSION define, so a version bump is an XML edit.
+	Database::Results kVersion;
+	if(DB.SelectAt(kVersion, "Defines", "Name", "SNOWVE_VERSION") && kVersion.Step())
+		CvSentry::SetModVersion(kVersion.GetText("Value"));
+
 	return true;
 }
 
