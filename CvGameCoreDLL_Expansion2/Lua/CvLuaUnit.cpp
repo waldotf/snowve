@@ -14,6 +14,7 @@
 #include "CvLuaUnit.h"
 #include "../CvMinorCivAI.h"
 #include "../CvUnitCombat.h"
+#include "../CvSentry.h"
 
 //Utility macro for registering methods
 #define Method(Name)			\
@@ -30,11 +31,35 @@ void CvLuaUnit::HandleMissingInstance(lua_State* L)
 // game core can delete a unit between two calls a UI script makes on it -- UnitList.lua rebuilding its
 // list during a mass upgrade does exactly that, then calls IsGarrisoned() on freed memory. Refuse dead
 // units here instead: the script gets "Instance no longer exists" (or NULL if it asked not to error).
+#ifdef SNOWVE_SENTRY_MONITORING
+// Each hit here is a call that used to run on freed memory. Counts all of them and reports the first per
+// session with the Lua file:line that made it, which says which UI script is holding stale units.
+static void SentryNoteStaleUnit(lua_State* L)
+{
+	CvSentry::IncrementCounter("lua.stale_unit");
+	char szWhere[192] = "?";
+	lua_Debug ar;
+	if(lua_getstack(L, 1, &ar) && lua_getinfo(L, "Sl", &ar))
+		sprintf_s(szWhere, "%s:%d", ar.short_src, ar.currentline);
+	CvSentry::AddBreadcrumb("lua.stale_unit", szWhere);
+
+	static volatile LONG s_lReported = 0;
+	if(InterlockedExchange(&s_lReported, 1) == 0)
+	{
+		const char* pTags[] = { "lua_location", szWhere, NULL };
+		CvSentry::CaptureMessage("warning", "Lua called a method on a deleted unit", pTags);
+	}
+}
+#endif
+
 CvUnit* CvLuaUnit::GetInstance(lua_State* L, int idx, bool bErrorOnFail)
 {
 	CvUnit* pkUnit = CvLuaScopedInstance<CvLuaUnit, CvUnit>::GetInstance(L, idx, bErrorOnFail);
 	if(pkUnit != NULL && !CvUnit::IsLiveInstance(pkUnit))
 	{
+#ifdef SNOWVE_SENTRY_MONITORING
+		SentryNoteStaleUnit(L);
+#endif
 		if(bErrorOnFail)
 			HandleMissingInstance(L);	// raises a Lua error; does not return
 		return NULL;

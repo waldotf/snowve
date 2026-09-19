@@ -18,10 +18,27 @@
 // on the theory that implies a resync -- wrong: ~1600/day per source, all three in lockstep. It is
 // routine traffic. Now breadcrumb + counter only; the per-game totals ship on the game-over event.
 #ifdef SNOWVE_SENTRY_MONITORING
+// The unit/plot/player sync-check sets are unlocked std::sets the game core inserts into and erases from
+// (only cities got a lock). If the EXE ever calls Sync*() while the game core is running on its own
+// thread, those iterations race unit creation and deletion. Report once per session if it happens.
+static void SentryNoteSyncThread(const char* pszName)
+{
+	if(gDLL->IsGameCoreThread() || !gDLL->IsGameCoreExecuting())
+		return;
+	CvSentry::IncrementCounter("sync.concurrent_with_game_core");
+	static volatile LONG s_lReported = 0;
+	if(InterlockedExchange(&s_lReported, 1) == 0)
+	{
+		const char* pTags[] = { "sync_call", pszName, NULL };
+		CvSentry::CaptureMessage("warning", "Sync check ran while the game core was executing", pTags);
+	}
+}
+
 #define SNOWVE_RESYNC_EVENT(name) \
 	do { \
 		CvSentry::AddBreadcrumb("sync", name); \
 		CvSentry::IncrementCounter(name); \
+		SentryNoteSyncThread(name); \
 	} while(0)
 #else
 #define SNOWVE_RESYNC_EVENT(name) ((void)0)

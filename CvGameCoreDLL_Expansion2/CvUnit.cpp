@@ -45,6 +45,7 @@
 
 #if !defined(FINAL_RELEASE)
 #include <sstream>
+#include "CvSentry.h"
 
 // If defined, various operations related to the movement of units will be logged.
 //#define LOG_UNIT_MOVES
@@ -11095,6 +11096,15 @@ CvUnit* CvUnit::DoUpgrade()
 	VALIDATE_OBJECT
 
 	UnitTypes eUnitType = GetUpgradeUnitType();
+
+#ifdef SNOWVE_SENTRY_MONITORING
+	{
+		CvUnitEntry* pkNewInfo = GC.getUnitInfo(eUnitType);
+		std::string strCrumb = std::string(getUnitInfo().GetType()) + " -> " + (pkNewInfo ? pkNewInfo->GetType() : "?");
+		CvSentry::AddBreadcrumb("unit.upgrade", strCrumb.c_str());
+		CvSentry::IncrementCounter("unit.upgrade");
+	}
+#endif
 
 	// Gold Cost
 	int iUpgradeCost = upgradePrice(eUnitType);
