@@ -39,6 +39,9 @@ g_DraftPageMode = g_DraftPageMode or "players";
 g_DraftRules = g_DraftRules or LekmodDrafter.DefaultRules();
 g_DraftBans = g_DraftBans or {};          -- [playerID] = { civID or -1, ... }
 g_DraftBanReady = g_DraftBanReady or {};  -- [playerID] = true/false
+-- True only after we locally check ban-ready, until PreGame confirms our R_* bit.
+-- Must NOT keep ready forever — that blocked host clears on rules change.
+g_DraftBanReadyPendingLocal = g_DraftBanReadyPendingLocal or false;
 g_DraftPools = g_DraftPools or {};        -- [playerID] = { civID, ... }
 g_DraftLocked = g_DraftLocked or false;
 g_DraftSwapDesire = g_DraftSwapDesire or {}; -- [playerID] = otherPlayerID they want to swap drafts with
@@ -56,7 +59,6 @@ g_PendingBan = g_PendingBan or nil;            -- { playerID, slotIndex }
 g_SkipStagingFullRefresh = g_SkipStagingFullRefresh or false; -- set when opening Civilopedia
 -- Once true, Draft_Init must not re-load PreGame over live chat-synced ban-ready.
 g_DraftLiveSession = g_DraftLiveSession or false;
-g_DraftReadySyncClock = g_DraftReadySyncClock or 0;
 
 local function IsHumanSlot(playerID)
 	if playerID == nil or playerID < 0 then
@@ -150,12 +152,18 @@ end
 ----------------------------------------------------------------
 local DRAFT_OPT_VER = "GAMEOPTION_LEKMOD_DRAFT_V";
 local DRAFT_OPT_RULES = "GAMEOPTION_LEKMOD_DRAFT_RULES";
-local DRAFT_OPT_READY = "GAMEOPTION_LEKMOD_DRAFT_READY";
+local DRAFT_OPT_READY = "GAMEOPTION_LEKMOD_DRAFT_READY"; -- host aggregate mask (save / fallback)
 local DRAFT_OPT_HOSTCTRL = "GAMEOPTION_LEKMOD_DRAFT_HOSTCTRL";
 local DRAFT_OPT_LAUNCHED = "GAMEOPTION_LEKMOD_DRAFT_LAUNCHED";
 local DRAFT_SAVE_VERSION = 1;
 local DRAFT_MAX_BANS_STORE = 5;
 local DRAFT_MAX_PICKS_STORE = 10;
+
+-- Per-player ban-ready bit (mirrors PreGame.SetReady / IsReady).
+-- Each client only writes their own slot so they cannot clobber others' ready state.
+local function Draft_ReadyOptName(pid)
+	return string.format("GAMEOPTION_LEKMOD_DRAFT_R_%d", pid);
+end
 
 local function Draft_OptGet(name)
 	local v = PreGame.GetGameOption(name);
@@ -241,6 +249,7 @@ function Draft_ClearPreGamePersist()
 	Draft_OptSet(DRAFT_OPT_LAUNCHED, 0);
 	local maxP = GameDefines.MAX_MAJOR_CIVS;
 	for pid = 0, maxP - 1 do
+		Draft_OptSet(Draft_ReadyOptName(pid), 0);
 		Draft_OptSet(string.format("GAMEOPTION_LEKMOD_DRAFT_PN_%d", pid), 0);
 		for i = 1, DRAFT_MAX_BANS_STORE do
 			Draft_OptSet(string.format("GAMEOPTION_LEKMOD_DRAFT_B_%d_%d", pid, i), 0);
@@ -257,11 +266,20 @@ function Draft_PersistToPreGame()
 		return;
 	end
 	Draft_OptSet(DRAFT_OPT_VER, DRAFT_SAVE_VERSION);
-	Draft_OptSet(DRAFT_OPT_RULES, Draft_PackRules());
+	-- Rules are host-authoritative (same as MPGameOptions). Clients must not
+	-- overwrite GAMEOPTION_LEKMOD_DRAFT_RULES with a stale local pack.
+	if Matchmaking.IsHost() then
+		Draft_OptSet(DRAFT_OPT_RULES, Draft_PackRules());
+	end
 
 	local maxP = GameDefines.MAX_MAJOR_CIVS;
-	-- Only the host writes ready/host-ctrl masks. Client SetGameOption can overwrite
-	-- the lobby with a partial mask and desync green-up / Create Draft on the host.
+	-- Each player writes only their own ban-ready slot (same idea as PreGame.SetReady).
+	-- Never let the host mass-overwrite others' R_* bits here — that caused ready desyncs.
+	local localID = Matchmaking.GetLocalID();
+	if localID ~= nil and localID >= 0 then
+		Draft_OptSet(Draft_ReadyOptName(localID), (g_DraftBanReady[localID] == true) and 1 or 0);
+	end
+	-- Host aggregates the legacy mask + host-ctrl for lobby saves / older clients.
 	if Matchmaking.IsHost() then
 		local readyMask = 0;
 		for pid = 0, maxP - 1 do
@@ -317,6 +335,7 @@ function Draft_RestoreFromPreGame()
 	Draft_UnpackRules(Draft_OptGet(DRAFT_OPT_RULES));
 	g_DraftBans = {};
 	g_DraftBanReady = {};
+	g_DraftBanReadyPendingLocal = false;
 	g_DraftBanHostControl = {};
 	g_DraftPools = {};
 	g_DraftSwapDesire = {};
@@ -326,8 +345,19 @@ function Draft_RestoreFromPreGame()
 	local readyMask = Draft_OptGet(DRAFT_OPT_READY);
 	local hostCtrlMask = Draft_OptGet(DRAFT_OPT_HOSTCTRL);
 	local banSlots = math.max(0, math.min(DRAFT_MAX_BANS_STORE, tonumber(g_DraftRules.bansPerPlayer) or 0));
+	local anyPerPlayerReady = false;
 	for pid = 0, maxP - 1 do
-		if math.floor(readyMask / Draft_Pow2(pid)) % 2 == 1 then
+		if Draft_OptGet(Draft_ReadyOptName(pid)) == 1 then
+			anyPerPlayerReady = true;
+			break;
+		end
+	end
+	for pid = 0, maxP - 1 do
+		if anyPerPlayerReady then
+			if Draft_OptGet(Draft_ReadyOptName(pid)) == 1 then
+				g_DraftBanReady[pid] = true;
+			end
+		elseif math.floor(readyMask / Draft_Pow2(pid)) % 2 == 1 then
 			g_DraftBanReady[pid] = true;
 		end
 		if math.floor(hostCtrlMask / Draft_Pow2(pid)) % 2 == 1 then
@@ -508,10 +538,14 @@ end
 local function Draft_ApplyReadyMask(mask, preserveLocalOptimistic)
 	mask = tonumber(mask) or 0;
 	local localID = Matchmaking.GetLocalID();
+	local localBitSet = localID ~= nil and (math.floor(mask / Draft_Pow2(localID)) % 2 == 1);
+	-- Only keep an unconfirmed local ready click — never ignore a host clear after rules reset.
 	local keepLocal = preserveLocalOptimistic
+		and g_DraftBanReadyPendingLocal
 		and not Matchmaking.IsHost()
 		and localID ~= nil
-		and g_DraftBanReady[localID] == true;
+		and g_DraftBanReady[localID] == true
+		and not localBitSet;
 	g_DraftBanReady = {};
 	local maxP = GameDefines.MAX_MAJOR_CIVS;
 	for pid = 0, maxP - 1 do
@@ -519,13 +553,15 @@ local function Draft_ApplyReadyMask(mask, preserveLocalOptimistic)
 			g_DraftBanReady[pid] = true;
 		end
 	end
-	-- Client may still be ready locally while a lost packet left the host mask stale.
 	if keepLocal then
 		g_DraftBanReady[localID] = true;
+	else
+		g_DraftBanReadyPendingLocal = false;
 	end
 end
 
 -- Host echo so every client converges on the same green-up / Create Draft gate.
+-- Event-driven only (toggle / kick / restore) — do not spam chat on a timer.
 function Draft_BroadcastReadyMask()
 	if not Matchmaking.IsHost() or PreGame.IsHotSeatGame() or Draft_IsHistoryOnly() then
 		return;
@@ -533,33 +569,52 @@ function Draft_BroadcastReadyMask()
 	SendDraftChat("READYMASK|" .. tostring(Draft_PackReadyMask()));
 end
 
-local function Draft_ReannounceLocalBanReady()
-	if PreGame.IsHotSeatGame() or Draft_IsHistoryOnly() or g_DraftLocked then
-		return;
+-- Pull ban-ready like PreGame.IsReady(): each player's own GameOption bit.
+-- Returns true if g_DraftBanReady changed (caller may refresh UI).
+-- Host reads per-player R_* (players own their bits). Clients prefer the host
+-- aggregate DRAFT_OPT_READY mask so a rules-reset (mask 0) is not undone by
+-- stale remote R_* bits the host cannot reliably clear.
+function Draft_PullBanReadyFromPreGame()
+	if PreGame == nil or PreGame.GetGameOption == nil or PreGame.IsHotSeatGame() then
+		return false;
 	end
 	local localID = Matchmaking.GetLocalID();
-	if localID == nil or localID < 0 then
-		return;
+	local changed = false;
+	local maxP = GameDefines.MAX_MAJOR_CIVS;
+	local mask = Draft_OptGet(DRAFT_OPT_READY);
+	local isHost = Matchmaking.IsHost();
+
+	for pid = 0, maxP - 1 do
+		local ready;
+		if isHost then
+			ready = Draft_OptGet(Draft_ReadyOptName(pid)) == 1;
+		else
+			ready = math.floor(mask / Draft_Pow2(pid)) % 2 == 1;
+		end
+		-- Keep only a pending local ready click until host mask / our bit lands.
+		if pid == localID and g_DraftBanReadyPendingLocal and g_DraftBanReady[localID] == true and not ready then
+			ready = true;
+		elseif pid == localID and ready then
+			g_DraftBanReadyPendingLocal = false;
+		end
+		if (g_DraftBanReady[pid] == true) ~= ready then
+			changed = true;
+		end
+		if ready then
+			g_DraftBanReady[pid] = true;
+		else
+			g_DraftBanReady[pid] = nil;
+		end
 	end
-	if g_DraftBanReady[localID] == true then
-		SendDraftChat("BANREADY|" .. tostring(localID) .. "|1");
-	end
+	return changed;
 end
 
--- Periodic recovery for lossy Network.SendChat (host missing green-ups).
-function Draft_OnReadySyncTick()
-	if PreGame.IsHotSeatGame() or Draft_IsHistoryOnly() then
+local function Draft_WriteLocalBanReadyOption(bChecked)
+	local localID = Matchmaking.GetLocalID();
+	if localID == nil or localID < 0 or PreGame == nil or PreGame.SetGameOption == nil then
 		return;
 	end
-	local now = os.clock();
-	if (now - (g_DraftReadySyncClock or 0)) < 2.0 then
-		return;
-	end
-	g_DraftReadySyncClock = now;
-	Draft_ReannounceLocalBanReady();
-	if Matchmaking.IsHost() then
-		Draft_BroadcastReadyMask();
-	end
+	Draft_OptSet(Draft_ReadyOptName(localID), bChecked and 1 or 0);
 end
 
 local function AnnounceGame(msg)
@@ -587,6 +642,7 @@ function Draft_ResetState(clearPersist)
 	g_DraftRules = LekmodDrafter.DefaultRules();
 	g_DraftBans = {};
 	g_DraftBanReady = {};
+	g_DraftBanReadyPendingLocal = false;
 	g_DraftBanHostControl = {};
 	g_DraftPools = {};
 	g_DraftLocked = false;
@@ -598,7 +654,6 @@ function Draft_ResetState(clearPersist)
 	g_PendingBan = nil;
 	g_HScrollOffset = {};
 	g_DraftLiveSession = false;
-	g_DraftReadySyncClock = 0;
 	ResetAllIconInstanceManagers();
 	Draft_HideBanPicker();
 	if clearPersist then
@@ -626,6 +681,7 @@ function Draft_OnPlayerKicked(playerID)
 	if g_DraftSwapFirst == playerID then
 		g_DraftSwapFirst = nil;
 	end
+	Draft_OptSet(Draft_ReadyOptName(playerID), 0);
 	Draft_BroadcastBans(playerID);
 	SendDraftChat("BANREADY|" .. tostring(playerID) .. "|0");
 	SendDraftChat("BANCTRL|" .. tostring(playerID) .. "|0");
@@ -1704,7 +1760,6 @@ function Draft_SyncBanScroll()
 			Controls.BanSlotStack:SetOffsetX(618);
 		end);
 	end
-	Draft_OnReadySyncTick();
 end
 
 function Draft_RefreshDraftIconsAll()
@@ -2064,15 +2119,16 @@ function Draft_OnLocalBanReady(bChecked)
 		return;
 	end
 	g_DraftBanReady[localID] = bChecked and true or false;
+	g_DraftBanReadyPendingLocal = bChecked and true or false;
 	if bChecked then
 		-- Close any open picker so ready state can't be bypassed mid-edit.
 		g_PendingBan = nil;
 		Draft_HideBanPicker();
 	end
-	-- Send twice: lobby chat can drop a single #LDRAFT# packet under load.
-	local readyBody = "BANREADY|" .. tostring(localID) .. "|" .. (bChecked and "1" or "0");
-	SendDraftChat(readyBody);
-	SendDraftChat(readyBody);
+	-- Engine-synced per-player bit (same role as PreGame.SetReady for the player box).
+	Draft_WriteLocalBanReadyOption(bChecked);
+	-- One chat notify for immediate UI; no periodic reannounce (that caused lobby lag).
+	SendDraftChat("BANREADY|" .. tostring(localID) .. "|" .. (bChecked and "1" or "0"));
 	if Matchmaking.IsHost() then
 		Draft_BroadcastReadyMask();
 	end
@@ -2086,9 +2142,18 @@ function Draft_BroadcastBans(playerID)
 	SendDraftChat("BAN|" .. tostring(playerID) .. "|" .. encoded);
 end
 
+-- Same path as MPGameOptions.SendGameOptionChanged: write PreGame then broadcast.
+-- Chat RULES is kept as a thin backup for clients that miss a settings packet.
 function Draft_BroadcastRules()
 	if not Matchmaking.IsHost() then
 		return;
+	end
+	if PreGame ~= nil and PreGame.SetGameOption ~= nil then
+		Draft_OptSet(DRAFT_OPT_VER, DRAFT_SAVE_VERSION);
+		Draft_OptSet(DRAFT_OPT_RULES, Draft_PackRules());
+	end
+	if Network ~= nil and Network.BroadcastGameSettings ~= nil then
+		Network.BroadcastGameSettings();
 	end
 	local r = g_DraftRules;
 	local body = string.format(
@@ -2101,6 +2166,41 @@ function Draft_BroadcastRules()
 		r.seasonalBans and 1 or 0
 	);
 	SendDraftChat(body);
+end
+
+-- Clients apply host draft rules from PreGame (like reading other game options).
+-- Returns true if local rules changed.
+function Draft_PullRulesFromPreGame()
+	if PreGame == nil or PreGame.GetGameOption == nil then
+		return false;
+	end
+	-- Host is the writer; never pull over in-progress local edits.
+	if Matchmaking.IsHost() then
+		return false;
+	end
+	if Draft_OptGet(DRAFT_OPT_VER) < 1 then
+		return false;
+	end
+	local prevPacked = Draft_PackRules();
+	local packed = Draft_OptGet(DRAFT_OPT_RULES);
+	if packed == prevPacked then
+		return false;
+	end
+
+	Draft_UnpackRules(packed);
+	-- Host cleared ban-ready with the rules write; drop local ready UI too.
+	g_DraftBanReady = {};
+	g_DraftBanReadyPendingLocal = false;
+	Draft_WriteLocalBanReadyOption(false);
+	for _, pid in ipairs(GetDraftPlayerOrder()) do
+		EnsureBanArray(pid);
+	end
+	EnsureBanArray(Matchmaking.GetLocalID());
+	Draft_PopulateRulesUI();
+	ResetHorizontalBanScrolls();
+	Draft_RefreshBanUI();
+	Draft_UpdateActionButtons();
+	return true;
 end
 
 function Draft_BroadcastPools()
@@ -2195,6 +2295,7 @@ function Draft_OnRestorePreviousDraft()
 	g_DraftParticipantCount = snapCount;
 	-- Restore ban-ready (green highlight) for slots that still exist in the deal.
 	g_DraftBanReady = {};
+	g_DraftBanReadyPendingLocal = false;
 	local snapReady = snap.banReady or {};
 	for _, pid in ipairs(GetDraftPlayerOrder()) do
 		if snapReady[pid] == true then
@@ -2236,13 +2337,20 @@ function Draft_OnResetDraft()
 	g_DraftLocked = false;
 	g_DraftPools = {};
 	g_DraftBanReady = {};
+	g_DraftBanReadyPendingLocal = false;
 	g_DraftBanHostControl = {};
 	g_DraftSwapFirst = nil;
 	g_DraftSwapDesire = {};
 	g_DraftParticipantKey = nil;
 	g_DraftParticipantCount = nil;
+	-- Clear per-player ready bits so Create Draft doesn't see stale PreGame ready.
+	local maxP = GameDefines.MAX_MAJOR_CIVS;
+	for pid = 0, maxP - 1 do
+		Draft_OptSet(Draft_ReadyOptName(pid), 0);
+	end
 	-- Keep bans + g_PreviousDraftSnapshot so Restore Draft can undo this.
 	SendDraftChat("RESET|1");
+	Draft_BroadcastReadyMask();
 	AnnounceGame("Draft reset. Players may change bans and ready again.");
 	Draft_BroadcastRules();
 	Draft_RefreshBanUI();
@@ -2325,6 +2433,10 @@ function Draft_HandleProtocol(fromPlayer, text)
 			g_DraftRules.guaranteedInlands = tonumber(inland);
 			g_DraftRules.vanillaOnly = tonumber(vanilla) == 1;
 			g_DraftRules.seasonalBans = tonumber(seasonal) == 1;
+			-- Host rules change clears everyone's ban-ready (see OnRulesChanged).
+			g_DraftBanReady = {};
+			g_DraftBanReadyPendingLocal = false;
+			Draft_WriteLocalBanReadyOption(false);
 			-- Resize ban arrays (all draft participants, including AI).
 			for _, pid in ipairs(GetDraftPlayerOrder()) do
 				EnsureBanArray(pid);
@@ -2333,6 +2445,7 @@ function Draft_HandleProtocol(fromPlayer, text)
 			Draft_PopulateRulesUI();
 			Draft_RefreshBanUI();
 			ResetHorizontalBanScrolls();
+			Draft_UpdateActionButtons();
 			Draft_PersistToPreGame();
 		end
 		return true;
@@ -2353,12 +2466,16 @@ function Draft_HandleProtocol(fromPlayer, text)
 			local hostID = Matchmaking.GetHostID();
 			-- Own ready announce, or host correcting (kick / restore / echo).
 			if fromPlayer == pid or fromPlayer == hostID then
-				g_DraftBanReady[pid] = (tonumber(flag) == 1);
-				Draft_RefreshBanUI();
-				Draft_PersistToPreGame();
+				local ready = (tonumber(flag) == 1);
+				g_DraftBanReady[pid] = ready and true or nil;
+				-- Host mirrors into that player's PreGame ready slot so others can
+				-- poll it like PreGame.IsReady (without chat reannounce spam).
 				if Matchmaking.IsHost() then
+					Draft_OptSet(Draft_ReadyOptName(pid), ready and 1 or 0);
 					Draft_BroadcastReadyMask();
 				end
+				Draft_RefreshBanUI();
+				Draft_PersistToPreGame();
 			end
 		end
 		return true;
@@ -2479,11 +2596,13 @@ function Draft_HandleProtocol(fromPlayer, text)
 		g_DraftLocked = false;
 		g_DraftPools = {};
 		g_DraftBanReady = {};
+		g_DraftBanReadyPendingLocal = false;
 		g_DraftBanHostControl = {};
 		g_DraftSwapFirst = nil;
 		g_DraftSwapDesire = {};
 		g_DraftParticipantKey = nil;
 		g_DraftParticipantCount = nil;
+		Draft_WriteLocalBanReadyOption(false);
 		Draft_RefreshBanUI();
 		Draft_RefreshDraftIconsAll();
 		PopulateCivPulldown(Controls.CivPulldown, 0);
@@ -2570,22 +2689,29 @@ local function OnRulesChanged()
 		Draft_PopulateRulesUI();
 		return;
 	end
-	-- Clear ban-ready when rules change
+	-- Clear ban-ready when rules change (host clears PreGame ready bits too).
 	g_DraftBanReady = {};
-	-- Resize ban arrays in place. Do NOT destroy InstanceManagers here � abandoning
+	g_DraftBanReadyPendingLocal = false;
+	local maxP = GameDefines.MAX_MAJOR_CIVS;
+	for pid = 0, maxP - 1 do
+		Draft_OptSet(Draft_ReadyOptName(pid), 0);
+	end
+	-- Resize ban arrays in place. Do NOT destroy InstanceManagers here — abandoning
 	-- them and creating new ones on the same stacks leaves orphan icons / bad widths
 	-- on BanHost horizontal scroll after bans-per-player changes.
 	for _, pid in ipairs(GetDraftPlayerOrder()) do
 		EnsureBanArray(pid);
 	end
 	EnsureBanArray(Matchmaking.GetLocalID());
+	-- Persist full draft state, then broadcast like other lobby game options.
+	Draft_PersistToPreGame();
 	Draft_BroadcastRules();
+	Draft_BroadcastReadyMask();
 	-- May no-op while on Draft Rules tab; Players tab refresh rebuilds icons.
 	Draft_RefreshBanUI();
 	-- After rebuild (or immediately if still on Draft Rules), reset horizontal scroll.
 	ResetHorizontalBanScrolls();
 	Draft_PopulateRulesUI();
-	Draft_PersistToPreGame();
 end
 
 function Draft_OnBansPull(value)
@@ -2987,6 +3113,9 @@ function Draft_OnUpdateDisplay()
 	if g_DraftLocked and not Draft_IsHistoryOnly() then
 		Draft_ValidateAllCivsAgainstPools();
 	end
+	-- Rules first: a host rules reset clears ready before we re-pull bits/mask.
+	Draft_PullRulesFromPreGame();
+	Draft_PullBanReadyFromPreGame();
 	Draft_RefreshBanUI();
 	Draft_RefreshDraftIconsAll();
 	Draft_UpdateActionButtons();
@@ -3113,8 +3242,12 @@ function Draft_Init()
 		end
 		Draft_BroadcastReadyMask();
 	else
-		-- After lobby UI rebuild, remind the host of our ready state.
-		Draft_ReannounceLocalBanReady();
+		-- Publish our ban-ready bit into PreGame (like SetReady) after lobby UI rebuild.
+		local localID = Matchmaking.GetLocalID();
+		if localID ~= nil and g_DraftBanReady[localID] == true then
+			Draft_WriteLocalBanReadyOption(true);
+			SendDraftChat("BANREADY|" .. tostring(localID) .. "|1");
+		end
 	end
 	Draft_PersistToPreGame();
 	Draft_RefreshBanUI();
