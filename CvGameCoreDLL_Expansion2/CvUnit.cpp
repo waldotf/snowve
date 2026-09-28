@@ -45,7 +45,6 @@
 
 #if !defined(FINAL_RELEASE)
 #include <sstream>
-#include "CvSentry.h"
 
 // If defined, various operations related to the movement of units will be logged.
 //#define LOG_UNIT_MOVES
@@ -59,6 +58,8 @@
 #define LOG_UNIT_MOVES_MESSAGE(x)		((void)0)
 #define LOG_UNIT_MOVES_MESSAGE_OSTR(x)	((void)0)
 #endif
+
+#include "CvSentry.h"	// outside the !FINAL_RELEASE block above: the Mod build defines FINAL_RELEASE
 
 // Come back to this
 #include "LintFree.h"
