@@ -13652,7 +13652,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				5% faster [ICON_FOOD] Growth Rate. +12 [ICON_PEACE] Faith whenever a city grows.
+				5% faster [ICON_FOOD] Growth Rate. +10 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
