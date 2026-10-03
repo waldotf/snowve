@@ -4691,7 +4691,7 @@
 			<Text>Replaces the Warrior. This unit is slightly stronger and may build farms and quarries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_GREAT_ZIMBABWE">
-			<Text>+25% [ICON_PRODUCTION] Production towards buildings and military units in the [ICON_CAPITAL] Capital</Text>
+			<Text>+25% [ICON_PRODUCTION] Production towards buildings and military units in the [ICON_CAPITAL] Capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GREAT_ZIMBABWE_SHORT">
 			<Text>Great Zimbabwe</Text>
@@ -113923,7 +113923,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture and recieve a +100% [ICON_PRODUCTION] Production modifier and can be built without the prerequist technologies.
+				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture and recieve a +100% [ICON_PRODUCTION] Production modifier and can be built without the prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_POPULISM"> 
