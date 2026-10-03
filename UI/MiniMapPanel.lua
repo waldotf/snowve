@@ -526,3 +526,47 @@ PopulateOverlayPulldown( Controls.OverlayDropDown );
 PopulateIconPulldown( Controls.IconDropDown );
 UpdateOptionsPanel();
 UpdateStrategicViewToggleTT();
+
+
+----------------------------------------------------------------
+-- Streamer Panel toggle
+--
+-- The panel itself is drawn by MPTurnPanel (it sits where the turn queue used
+-- to be). These two buttons only flip the saved setting and tell that context
+-- about it through LuaEvents.StreamerPanelToggled. The setting is per-machine
+-- user data, read by both contexts, and is on unless it was switched off.
+----------------------------------------------------------------
+local g_StreamerUserData = Modding.OpenUserData( "SnowveData", 1 );
+
+local function IsStreamerPanelEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledStreamerPanel" ) ~= 0;
+end
+
+local function UpdateStreamerButtons( bEnabled )
+	Controls.StreamerViewButtonOpen:SetHide( bEnabled );
+	Controls.StreamerViewButtonClose:SetHide( not bEnabled );
+end
+
+local function SetStreamerPanelEnabled( bEnabled )
+	g_StreamerUserData.SetValue( "bEnabledStreamerPanel", bEnabled and 1 or 0 );
+	UpdateStreamerButtons( bEnabled );
+	LuaEvents.StreamerPanelToggled( bEnabled );
+end
+
+Controls.StreamerViewButtonOpen:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( true ); end );
+Controls.StreamerViewButtonClose:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( false ); end );
+
+-- The toggle sits directly above the buttons beside the minimap. The turn timer
+-- button occupies the slot below it only when the turn timer is on, so drop
+-- down into that slot when it is hidden instead of leaving a gap.
+local STREAMER_BUTTON_OFFSET_X = 346;
+local STREAMER_BUTTON_OFFSET_Y = 136;	-- above the turn timer button
+local STREAMER_BUTTON_OFFSET_Y_NO_TIMER = 91;	-- the turn timer button's own slot
+local iStreamerButtonY = STREAMER_BUTTON_OFFSET_Y;
+if Controls.ResetTurnTimerButton:IsHidden() then
+	iStreamerButtonY = STREAMER_BUTTON_OFFSET_Y_NO_TIMER;
+end
+Controls.StreamerViewButtonOpen:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY );
+Controls.StreamerViewButtonClose:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY );
+
+UpdateStreamerButtons( IsStreamerPanelEnabled() );
