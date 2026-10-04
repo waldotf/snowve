@@ -59,6 +59,8 @@
 #define LOG_UNIT_MOVES_MESSAGE_OSTR(x)	((void)0)
 #endif
 
+#include "CvSentry.h"	// outside the !FINAL_RELEASE block above: the Mod build defines FINAL_RELEASE
+
 // Come back to this
 #include "LintFree.h"
 
@@ -347,6 +349,14 @@ CvUnit::CvUnit() :
 	reset(0, NO_UNIT, NO_PLAYER, true);
 }
 
+
+//	--------------------------------------------------------------------------------
+bool CvUnit::IsLiveInstance(const CvUnit* pUnit)
+{
+	// unitsToCheck is filled by the constructor and emptied by the destructor, so it is exactly the set
+	// of live units.
+	return FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+}
 
 //	--------------------------------------------------------------------------------
 CvUnit::~CvUnit()
@@ -6444,6 +6454,7 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 		if(pPlot->IsFriendlyTerritory(getOwner()))
 		{
 			// We're in friendly territory, call the event to see if we CAN'T start from here anyway
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 			if (pkScriptSystem) 
 			{
@@ -6464,6 +6475,7 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 					}
 				}
 			}
+#endif
 		}
 		else
 		{
@@ -10935,6 +10947,7 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 			}
 		}
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		if (pkScriptSystem)
 		{
@@ -10949,6 +10962,7 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 				}
 			}
 		}
+#endif
 	}
 
 	return true;
@@ -10978,6 +10992,7 @@ UnitTypes CvUnit::GetUpgradeUnitType() const
 			{
 				eUpgradeUnitType = (UnitTypes) kCiv.getCivilizationUnits(iI);
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 				if (pkScriptSystem) 
 				{
@@ -11000,6 +11015,7 @@ UnitTypes CvUnit::GetUpgradeUnitType() const
 						}
 					}
 				}
+#endif
 
 				break;
 			}
@@ -11082,6 +11098,15 @@ CvUnit* CvUnit::DoUpgrade()
 
 	UnitTypes eUnitType = GetUpgradeUnitType();
 
+#ifdef SNOWVE_SENTRY_MONITORING
+	{
+		CvUnitEntry* pkNewInfo = GC.getUnitInfo(eUnitType);
+		std::string strCrumb = std::string(getUnitInfo().GetType()) + " -> " + (pkNewInfo ? pkNewInfo->GetType() : "?");
+		CvSentry::AddBreadcrumb("unit.upgrade", strCrumb.c_str());
+		CvSentry::IncrementCounter("unit.upgrade");
+	}
+#endif
+
 	// Gold Cost
 	int iUpgradeCost = upgradePrice(eUnitType);
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
@@ -11102,6 +11127,7 @@ CvUnit* CvUnit::DoUpgrade()
 			DLLUI->selectUnit(pDllNewUnit.get(), true, false, false);
 		}
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		if (pkScriptSystem) 
 		{
@@ -11114,6 +11140,7 @@ CvUnit* CvUnit::DoUpgrade()
 			bool bResult;
 			LuaSupport::CallHook(pkScriptSystem, "UnitUpgraded", args.get(), bResult);
 		}
+#endif
 
 		pNewUnit->convert(this, true);
 		pNewUnit->setupGraphical();
@@ -19893,6 +19920,7 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 		return false;
 	}
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if (pkScriptSystem) 
 	{
@@ -19910,6 +19938,7 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 			}
 		}
 	}
+#endif
 
 	return true;
 }

@@ -15,9 +15,64 @@
 #ifdef WIN32
 #	include "Win32/FDebugHelper.h"
 #endif//_WINPC
+#include "CvSentry.h"
+#include <sstream>
 
 // include this after all other headers!
 #include "LintFree.h"
+
+#ifdef SNOWVE_SENTRY_MONITORING
+// Call sites already reported this session. Locations are copied, not kept as pointers: the EXE can pass
+// its own, possibly temporary, strings through CvDllGame::GetJonRandNum. File scope so the lock is built
+// during DLL load -- a function-local static would be lazily (and, under VC9, unsafely) initialised.
+struct SeenRandLocations
+{
+	CRITICAL_SECTION cs;
+	char aszSeen[8][64];
+	int iCount;
+	SeenRandLocations() : iCount(0) { InitializeCriticalSection(&cs); }
+};
+static SeenRandLocations s_kSeen;
+
+// Firaxis's own desync check (the CvAssertMsg in get(), compiled out of release builds), made to report:
+// the synchronous RNG may only advance on the game core thread, or this client's seed silently diverges
+// from everyone else's. Counts every hit and reports each call site once per session -- the location
+// string names the culprit. Before the first turn slice, setup and map generation legitimately use it.
+static void SentryNoteOffThreadSyncRand(const char* pszLog)
+{
+	if(gDLL->IsGameCoreThread() || GC.getGame().getTurnSlice() <= 0)
+		return;
+
+	CvSentry::IncrementCounter("rng.off_game_core_thread");
+	const char* pszWhere = (pszLog != NULL) ? pszLog : "?";
+	CvSentry::AddBreadcrumb("rng.off_game_core_thread", pszWhere);
+
+	bool bNew = false;
+	EnterCriticalSection(&s_kSeen.cs);
+	if(s_kSeen.iCount < 8)
+	{
+		bNew = true;
+		for(int i = 0; i < s_kSeen.iCount; ++i)
+			if(strncmp(s_kSeen.aszSeen[i], pszWhere, sizeof(s_kSeen.aszSeen[i]) - 1) == 0)
+				bNew = false;
+		if(bNew)
+			strncpy_s(s_kSeen.aszSeen[s_kSeen.iCount++], sizeof(s_kSeen.aszSeen[0]), pszWhere, _TRUNCATE);
+	}
+	LeaveCriticalSection(&s_kSeen.cs);
+	if(!bNew)
+		return;
+
+	std::ostringstream ossTurn;
+	ossTurn << GC.getGame().getGameTurn();
+	const std::string strTurn = ossTurn.str();
+	const char* pTags[] = {
+		"rng_location", pszWhere,
+		"game_core_executing", gDLL->IsGameCoreExecuting() ? "yes" : "no",
+		"turn", strTurn.c_str(),
+		NULL };
+	CvSentry::CaptureMessage("error", "Synchronous RNG advanced off the game core thread", pTags);
+}
+#endif
 
 #ifndef AUI_USE_SFMT_RNG
 #ifdef AUI_RANDOM_FIX_CONSTANTS_SET_TO_MODULUS_2_POW_32
@@ -161,6 +216,10 @@ unsigned int CvRandom::get(unsigned int uiNum, const char* pszLog)
 unsigned short CvRandom::get(unsigned short usNum, const char* pszLog)
 #endif
 {
+#ifdef SNOWVE_SENTRY_MONITORING
+	if(m_bSynchronous)
+		SentryNoteOffThreadSyncRand(pszLog);
+#endif
 #ifdef AUI_USE_SFMT_RNG
 	unsigned int uiRtnValue = 0;
 	if (uiNum > 1)
@@ -256,6 +315,10 @@ unsigned short CvRandom::get(unsigned short usNum, const char* pszLog)
 #ifdef AUI_BINOM_RNG
 unsigned int CvRandom::getBinom(unsigned int uiNum, const char* pszLog)
 {
+#ifdef SNOWVE_SENTRY_MONITORING
+	if(m_bSynchronous && uiNum > 1)	// uiNum <= 1 does not advance the generator
+		SentryNoteOffThreadSyncRand(pszLog);
+#endif
 #ifdef AUI_USE_SFMT_RNG
 	unsigned int uiRtnValue = 0;
 	if (uiNum > 1)

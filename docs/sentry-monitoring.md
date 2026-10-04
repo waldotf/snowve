@@ -59,6 +59,19 @@ Steam names are only reported for `isHuman()` slots. `CvPreGame::nicknameDisplay
 lobby persona for an AI-filled slot, so AI rows previously came out carrying a real player's name --
 sometimes another slot's.
 
+## Which version and which build
+
+The release is `snowve@<SNOWVE_VERSION>`, read from the `SNOWVE_VERSION` define in
+`Override/CIV5Units.xml` when the game database loads (`CvDllDatabaseUtility::LoadGlobalDefines`), so a
+version bump is an XML edit. Anything sent before that -- a crash on the main menu or loading screen --
+falls back to `CIV5_XP2_DLL_VERSION`, and the `version_source` tag (`xml` / `dll`) says which. Releases
+used to be named `snowve-dll@<CIV5_XP2_DLL_VERSION>`; older events stay under that name.
+
+An XML-only release reuses the same DLL, so the release no longer identifies the binary. Every event
+therefore also carries `dll_build`: the DLL's link time, read from its own PE header at startup, so a
+rebuild changes it with no manual step. Symbolication depends on neither -- Sentry matches the PDB by
+debug ID.
+
 ## What gets reported
 
 - **Crashes** -- any unhandled SEH exception, via a chained `SetUnhandledExceptionFilter`. Worth
@@ -114,6 +127,22 @@ sometimes another slot's.
   the payload size, which rides along on the next event that does get through. Previously these were
   discarded in silence, which is how an oversized graph event could look like a working feature while
   never once arriving.
+- **Threading** -- the game core runs on its own thread and releases its lock around every Lua
+  GameEvent, so the UI thread can run in the middle of game logic. Three checks report when that goes
+  wrong, each once per session per client (these are per-client facts, so no host gating), with a
+  counter for the rest:
+  - `Synchronous RNG advanced off the game core thread` (error, counter `rng.off_game_core_thread`) --
+    Firaxis's own desync check from `CvRandom::get`, which is compiled out of release builds. Any hit is
+    a desync: that client's seed has moved and nobody else's has. Reported once per call site, tagged
+    `rng_location` (the RNG's log string, which names the caller) and `game_core_executing`.
+  - `Lua called a method on a deleted unit` (warning, counter `lua.stale_unit`) -- a UI script used a
+    unit after the game core deleted it. `CvLuaUnit::GetInstance` now refuses these instead of running
+    on freed memory, so each hit is a crash that did not happen; `lua_location` is the script's file:line.
+  - `Sync check ran while the game core was executing` (warning, counter
+    `sync.concurrent_with_game_core`) -- would mean the unlocked unit/plot/player sync sets race unit
+    creation and deletion.
+- **Upgrades** -- every upgrade leaves a `unit.upgrade` breadcrumb (`OLD -> NEW`) and bumps a counter, so
+  a crash or report after a mass-upgrade turn shows the burst.
 
 ## Files touched
 

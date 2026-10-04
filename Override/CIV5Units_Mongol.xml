@@ -31,6 +31,16 @@
 			[COLOR_YIELD_FOOD]Left-click:[ENDCOLOR] Pause/Unpause the Turn Timer[NEWLINE][COLOR_YIELD_FOOD]Right-click:[ENDCOLOR] Reset the Turn Timer
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
+		<Text>
+			Open Streamer Panel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE"> 
+		<Text>
+			Close Streamer Panel
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
 		<Text>
 			Reset Turn Timer
@@ -55,7 +65,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] and +3 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 100 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
@@ -4681,7 +4691,7 @@
 			<Text>Replaces the Warrior. This unit is slightly stronger and may build farms and quarries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_GREAT_ZIMBABWE">
-			<Text>+25% [ICON_PRODUCTION] Production towards buildings and military units in the [ICON_CAPITAL] Capital</Text>
+			<Text>+25% [ICON_PRODUCTION] Production towards buildings and military units in the [ICON_CAPITAL] Capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GREAT_ZIMBABWE_SHORT">
 			<Text>Great Zimbabwe</Text>
@@ -11922,7 +11932,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 8.0.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 8.1.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -13652,7 +13662,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				5% faster [ICON_FOOD] Growth Rate. +12 [ICON_PEACE] Faith whenever a city grows.
+				5% faster [ICON_FOOD] Growth Rate. +10 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
@@ -66839,7 +66849,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 8.0.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 8.1.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -101519,7 +101529,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 8.0.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 8.1.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -112507,7 +112517,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AUTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Autocracy[ENDCOLOR] is for militaristic civilizations, dreaming of world conquest.[NEWLINE][NEWLINE]Adopting Autocracy reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 [ICON_CULTURE] Culture as plunder for each point of [ICON_CULTURE] Culture produced in the captured city.[NEWLINE][NEWLINE]Adopting all Policies in the Autocracy tree will grant a 25% attack bonus to all Military Units for 50 turns.[NEWLINE][NEWLINE]May purchase Great Generals and Great Admirals with [ICON_PEACE] Faith.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]This branch cannot be active at the same time as Freedom or Order.[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Autocracy[ENDCOLOR] is for militaristic civilizations, dreaming of world conquest.[NEWLINE][NEWLINE]Adopting Autocracy reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 [ICON_CULTURE] Culture as plunder for each point of [ICON_CULTURE] Culture produced in the captured city.[NEWLINE][NEWLINE]Adopting all Policies in the Autocracy tree Workers ignore terrain movement costs. will grant a 25% attack bonus to all Military Units for 50 turns.[NEWLINE][NEWLINE]May purchase Great Generals and Great Admirals with [ICON_PEACE] Faith.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]This branch cannot be active at the same time as Freedom or Order.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_BLOCKED"> 
@@ -113913,7 +113923,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture and recieve a +100% [ICON_PRODUCTION] Production modifier and can be built without the prerequist technologies.
+				[COLOR_POSITIVE_TEXT]Military Expansionism[ENDCOLOR][NEWLINE]Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 [ICON_PRODUCTION] Production and +1 [ICON_CULTURE] Culture and recieve a +100% [ICON_PRODUCTION] Production modifier and can be built without the prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_POPULISM"> 
@@ -142944,7 +142954,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, and +3 [ICON_CULTURE] Culture in cities with two or more faith purchased buildings.</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith in cities with two or more faith purchased buildings.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">

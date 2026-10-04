@@ -44894,6 +44894,17 @@
 			<RangeChange>5</RangeChange>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
+		<!-- Granted to UNITCLASS_WORKER units by POLICY_DUMMY_AUTOCRACY (see UI/prophetreplace.lua).
+		     A separate promotion from PROMOTION_IGNORE_TERRAIN_COST so the policy does not also hand it to combat units. -->
+		<Row>
+			<Type>PROMOTION_AUTOCRACY_WORKER</Type>
+			<Description>TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST</Description>
+			<Help>TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<IgnoreTerrainCost>true</IgnoreTerrainCost>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
 	</UnitPromotions>
 	<!-- hotkey changes (Ashwin)
 

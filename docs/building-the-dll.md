@@ -101,8 +101,9 @@ after whatever thread it could walk, not the actual fault.
   build silently fails to match and you get `<unknown>` again with no error to explain it.
 - The repo-root `CvGameCore_Expansion2.pdb` is the one that pairs with the shipped
   `CvGameCore_Expansion2.dll`; keep them replaced together (step 5 above).
-- Bump `CIV5_XP2_DLL_VERSION` in `CvDllVersion.h` in the same commit. Not needed for symbolication --
-  it is what separates one build's crashes from another's in the Sentry UI.
+- The Sentry release is `SNOWVE_VERSION` in `Override/CIV5Units.xml`: bump it per release, no rebuild
+  needed. Rebuilds are told apart with no manual step by the `dll_build` tag (the DLL's link time).
+  `CIV5_XP2_DLL_VERSION` is only the fallback for events sent before the database loads.
 - You cannot symbolicate `CivilizationV.exe` frames: those are Firaxis's and no PDB exists. Expect the
   stack to run `<unknown>` through EXE frames even once this DLL resolves.
 

@@ -64,6 +64,10 @@ namespace CvSentry
 	// as a reload or a player takeover rather than a duplicate report.
 	void SetGameId(unsigned int uiSeed);
 
+	// Sets the Sentry release from the SNOWVE_VERSION XML define. Until this is called, or if the
+	// value is empty, events fall back to CIV5_XP2_DLL_VERSION; the version_source tag says which.
+	void SetModVersion(const char* pszVersion);
+
 	// CaptureMessage plus an envelope attachment. Use for anything large: Sentry trims oversized "extra"
 	// during normalization and rejects events past its size limit, while attachments are stored as-is.
 	// Keep a small summary in pszExtraJson so the event still reads in the UI.
@@ -88,6 +92,7 @@ namespace CvSentry
 	inline std::string CountersJson() { return "{}"; }
 	inline void ResetCounters() {}
 	inline void SetGameId(unsigned int) {}
+	inline void SetModVersion(const char*) {}
 }
 
 #endif	// SNOWVE_SENTRY_MONITORING

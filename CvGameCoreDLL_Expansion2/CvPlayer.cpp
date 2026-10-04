@@ -7235,6 +7235,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 				pNewUnit->convert(pUnit, true);
 				pNewUnit->setupGraphical();
 
+#ifndef SNOWVE_SKIP_UNLISTENED_LUA_HOOKS	// see _Defines.h
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 				if (pkScriptSystem)
 				{
@@ -7247,6 +7248,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 					bool bScriptResult;
 					LuaSupport::CallHook(pkScriptSystem, "UnitUpgraded", args.get(), bScriptResult);
 				}
+#endif
 			}
 			else
 				pUnit->kill(false);
