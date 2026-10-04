@@ -7127,9 +7127,6 @@
 		<Replace Tag="TXT_KEY_TRAIT_US_WALES_SHORT">
 			<Text>Rhyfelgyrch Gwyr Harlech</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_US_WALES">
-			<Text>[ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold.</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN">
 			<Text>Saethwyr</Text>
 		</Replace>
@@ -7314,126 +7311,6 @@
      		<Gender>feminine</Gender>
 		</Replace>
 		<!-- City tags -->
-		<Replace Tag="TXT_GAUL_CITY_BIBRACTE">
-			<Text>Bibracte</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LUTETIA">
-			<Text>Gergovia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AVARICUM">
-			<Text>Tolosa</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ALESIA">
-			<Text>Lugdunum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CENABUM">
-			<Text>Durocortorum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TOULOUSE">
-			<Text>Bagacum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_UXELLODUNUM">
-			<Text>Nemetocenna</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_VESONTIO">
-			<Text>Lutetia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AGENDINCUM">
-			<Text>Samarobriva</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CAVILLONUM">
-			<Text>Entremont</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_DECETIA">
-			<Text>Burdigala</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GORGOBINA">
-			<Text>Nemausus</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LEMONUM">
-			<Text>Vienne</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_METLOSEDUM">
-			<Text>Brixia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NARBO">
-			<Text>Sinigaglia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GENAVA">
-			<Text>Numantia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NEMETOCENNA">
-			<Text>Termantia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_OCTODURUS">
-			<Text>Alesia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_GERGOVIA">
-			<Text>Genevensis</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_SAMAROBRIVA">
-			<Text>Tricassium</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_MATISCO">
-			<Text>Gesoriacum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BURDIGALA">
-			<Text>Namnetum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_REDONES">
-			<Text>Rotomagus</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_SANTONI">
-			<Text>Avennio</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_VELLAUNODUNUM">
-			<Text>Cularo</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_MEDIOMATRICI">
-			<Text>Lemonum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ATUATUCA">
-			<Text>Nanterre</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BRATUSPANTIUM">
-			<Text>Turones</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TROYES">
-			<Text>Cenabum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_TOURS">
-			<Text>Argantorate</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CHARTRES">
-			<Text>Catumagos</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_AVIGNON">
-			<Text>Coriovallon</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_ROUEN">
-			<Text>Uxellodunum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BAYONNE">
-			<Text>Vesontio</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_BREST">
-			<Text>Agendincum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_RENNES">
-			<Text>Cavillonum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_REIMS">
-			<Text>Decetia</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_LIMOGES">
-			<Text>Gorgobina</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_CAEN">
-			<Text>Metlosedum</Text>
-		</Replace>
-		<Replace Tag="TXT_GAUL_CITY_NIMES">
-			<Text>Narbo</Text>
-		</Replace>
 		<!--****************************-->
 		<!-- 		PHOENICIANS			-->
 		<!--*********************** ****-->
@@ -7484,9 +7361,6 @@
 		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM_SHORT">
 			<Text>Skillful Traders</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LEADER_HIRAM">
-			<Text>The number of available [ICON_INTERNATIONAL_TRADE] Trade Routes is increased by 25% and Sea Trade Routes have an 50% Extended Range. Start with a Square Sail Ship</Text>
-		</Replace>
 		<!-- Diplo FirstGreeting tags -->
 		<Replace Tag="TXT_KEY_LEADER_HIRAM_FIRSTGREETING_1">
 			<Text>Welcome. I am Hiram, King of Phoenicia. We do not look for conflict with others, but we will respond forcefully to protect our interests.</Text>
@@ -7500,9 +7374,6 @@
 		<!-- Building tags -->
 		<Replace Tag="TXT_KEY_BUILDING_TRADE_HARBOUR">
 			<Text>Trade Harbour</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_TRADE_HARBOUR_HELP">
-			<Text>Replacement for the Harbor. In Addition to the regular effects of the Harbor, this building gives +15% [ICON_PRODUCTION] Production when building Naval Units and +1 [ICON_PRODUCTION] Production from Sea Resources worked by this City.[NEWLINE][NEWLINE]City must be built on the coast.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TRADE_HARBOUR_STRATEGY">
 			<Text>The Trade Harbour increases the [ICON_PRODUCTION] Production yield of sea resources and allows "water city connections" between cities. It also increases the city's production of naval units.</Text>
@@ -7712,9 +7583,6 @@
 			<Text>Study their maps to discover other ancient civilizations.</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_GOODY_CHOOSE_REVEAL_RESOURCE" />
-		<Replace Tag="TXT_KEY_GOODY_CHOOSE_REVEAL_RESOURCE">
-			<Text>Ask for directions to a nearby resource.</Text>
-		</Replace>
 		<!-- New Res v22 v25 -->
 		<Row Tag="TXT_KEY_CIV5_RESOURCE_COCONUT_TEXT">
 			<Text>Coconuts are known for their versatility of uses, ranging from food to cosmetics. The inner flesh of the mature seed, as well as the coconut milk extracted from it, forms a regular part of the diets of many people in the tropics and subtropics. The hard shells, fibrous husks and long pinnate leaves can be used as material to make a variety of products for furnishing and decorating. The coconut also has cultural and religious significance in certain societies, particularly in India, where it is used in Hindu rituals.</Text>
@@ -8341,9 +8209,6 @@
 		<Replace Tag="TXT_KEY_UNIT_GAUCHO_HELP">
 			<Text>Unique Unit replacing the Knight. Receives an extra [ICON_MOVES] Movement and has an increased flanking combat bonus (200%). It may also withdraw from melee combat (50%) and can build farms and pastures faster than workers.</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_GAUCHO_STRATEGY">
-			<Text>With the extra withdraw chance, the Gaucho is a very versatile unit. It is a fantastic flanker unit. Its worker abilities can help newly found cities be more productive quickly</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GAUCHO_TEXT">
 			<Text>
 				Gaucho is a term commonly used to describe residents of the South American pampas, Gran Chaco, or Patagonian grasslands, found principally in parts of Argentina, Rio Grande do Sul in the south of Brazil, Uruguay, Paraguay, eastern and southern Bolivia and Southern Chile. In Brazil, gaúcho is also the main gentilic of the people from the state of Rio Grande do Sul.
@@ -8507,15 +8372,6 @@
 		<Replace Tag="TXT_KEY_UNIT_ISRAEL_MERKAVA_STRATEGY">
 			<Text>It's a landship. Slam stuff with it.</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_SYNAGOGUE">
-			<Text>Synagogue</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_SYNAGOGUE_STRATEGY">
-			<Text>Synagogues enhancements to culture make it a very useful building, allowing policies in exchange of faith.</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_SYNAGOGUE_HELP">
-			<Text> </Text>
-		</Replace>
 
 		<Replace Tag="TXT_KEY_BUILDING_YESHIVA">
 			<Text>Yeshiva</Text>
@@ -8591,12 +8447,6 @@
 			<Text>Increases Combat Strength by 20 on Flanking Attacks</Text>
 		</Replace>
 
-		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
-			<Text>Synagogues</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings).</Text>
-		</Replace>
 
 		<Replace Tag="TXT_KEY_BELIEF_HOLY_TEMPLE_SHORT">
 			<Text>Holy Temple</Text>
@@ -13465,11 +13315,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Church Property
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD"> 
-			<Text>
-				Holy Sites provide +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +3 [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD_SHORT"> 
 			<Text>
 				City Of God
@@ -13813,11 +13658,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BELIEF_HAJJ_SHORT"> 
 			<Text>
 				Hajj
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_HARVEST_FESTIVAL"> 
-			<Text>
-				+1 [ICON_FOOD] Food from Wheat and Maize
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_HARVEST_FESTIVAL_SHORT"> 
@@ -14270,19 +14110,9 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Religious Art
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER"> 
-			<Text>
-				Temples provide +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PRODUCTION] Production
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_CENTER_SHORT"> 
 			<Text>
 				Religious Center
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY"> 
-			<Text>
-				+1% [ICON_PRODUCTION] Production per Follower of this religion, to a maximum of 10%
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_COMMUNITY_SHORT"> 
@@ -14435,11 +14265,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				+2 [ICON_PEACE] Faith from Shrines and Temples
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SALATT"> 
-			<Text>
-				+4 [ICON_PRODUCTION] Production from the Palace
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SALATT_SHORT"> 
 			<Text>
 				Salat
@@ -14485,19 +14310,9 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Rite of Spring
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES"> 
-			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Quarries
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_STONE_CIRCLES_SHORT"> 
 			<Text>
 				Stone Circles
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
-			<Text>
-				+1 [ICON_FOOD] Food from Bananas, Citrus, Olives, Coconuts and Cocoa
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD_SHORT"> 
@@ -14553,11 +14368,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BELIEF_THIRD_ROME_SHORT"> 
 			<Text>
 				Third Rome
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_TITHE"> 
-			<Text>
-				+1 [ICON_GOLD] Gold for every 4 followers of this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TITHE_SHORT"> 
@@ -15741,11 +15551,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Darbas
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DARBAS_HELP"> 
-			<Text>
-				Replaces the Observatory. Provides +1 [ICON_RESEARCH] Science From Tundra. +4 [ICON_RESEARCH] Science and +3 [ICON_CULTURE] Culture on mountains.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DIFFERENCE_ENGINE"> 
 			<Text>
 				Difference Engine
@@ -15792,11 +15597,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_DUCAL_STABLE_HELP"> 
 			<Text>
 				Unique Polish Stable replacement. +15% [ICON_PRODUCTION] Production and  +15 XP for Mounted Units.[NEWLINE][NEWLINE]Each Pasture worked by this City produces +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.[NEWLINE]Additionally provides +1 [ICON_FOOD] Food to [ICON_RES_MAIZE] Maize
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_DUCAL_STABLE_STRATEGY"> 
-			<Text>
-				In addition to the regular abilities of the Stable, the Ducal Stable increases [ICON_GOLD] Gold on Pasture tiles and +15 XP for Mounted Units. Only the Polish may build it.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DUCAL_STABLE_STRATEGY"> 
@@ -16265,11 +16065,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			<Gender>
 				neuter:the
 			</Gender>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_HANSE_HELP"> 
-			<Text>
-				Replaces the Bank. +5% [ICON_PRODUCTION] Production for each Trade Route your civilization has with a City-State. Trade routes other players make to a city with a Hanse will generate an extra 1 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 1 [ICON_GOLD] Gold for the trade route.
-			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HANSE_STRATEGY"> 
 			<Text>
@@ -17299,11 +17094,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			<Gender>
 				neuter:the
 			</Gender>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_HELP"> 
-			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]1 Free Technology. Contains 2 slots for Great Works of Writing.[NEWLINE][NEWLINE]Must have built a University in all Cities. The cost goes up the more cities there are in the empire.
-			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OXFORD_UNIVERSITY_PEDIA"> 
 			<Text>
@@ -18537,11 +18327,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BUILDING_WORKSHOP"> 
 			<Text>
 				Workshop
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BUILDING_WORKSHOP_HELP"> 
-			<Text>
-				Allows [ICON_PRODUCTION] Production to be moved from this city along trade routes inside your civilization.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WORKSHOP_STRATEGY"> 
@@ -23583,11 +23368,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_CITY_NAME_ARLES"> 
 			<Text>
 				Arles
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_CITY_NAME_ARMANT"> 
-			<Text>
-				Armant
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITY_NAME_ARMANT"> 
@@ -69254,7 +69034,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_REVEAL_RESOURCE"> 
 			<Text>
-				Ask for directions to a nearby reseource.
+				Ask for directions to a nearby resource.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_SCOUT"> 
@@ -112400,11 +112180,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Aristocracy
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+15% [ICON_PRODUCTION] Production when building Wonders and +1 [ICON_HAPPINESS_1] Happiness for every 10 [ICON_CITIZEN] Citizens in a City.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE]+15% [ICON_PRODUCTION] Production when building Wonders and +1 [ICON_PEACE] Faith from every Workshop.
@@ -112433,11 +112208,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS"> 
 			<Text>
 				Artistic Genius
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE]A Great Artist appears. Amphitheaters, Opera Houses, Museums, and Broadcast Towers provide +1 [ICON_RESEARCH] Science. Great Works provide +3 [ICON_RESEARCH] Science and every Festival yields +2 [ICON_RESEARCH] Science
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_TEXT"> 
@@ -112483,11 +112253,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_CAP"> 
 			<Text>
 				AESTHETICS
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Aesthetics[ENDCOLOR] improves the civilization's ability to generate [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]Adopting Aesthetics allows you to earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster. Unlocks building Uffizi.[NEWLINE][NEWLINE]Adopting all policies doubles both the speed at which Archaeologists are trained and the theming bonus you receive from Museums and Wonders. It also reveals Hidden Antiquity Sites and and allows the purchase of Great Writers, Artists, or Musicians with [ICON_PEACE] Faith starting in the Industrial Era. Grants 1 free Social Policy upon completing the tree.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -112545,11 +112310,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				COMMERCE
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Commerce[ENDCOLOR] provides bonuses to empires focused on [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Adopting Commerce allows you to earn [ICON_GREAT_MERCHANT] Great Merchants 33% faster. Unlocks building Big Ben.[NEWLINE][NEWLINE]Adopting all Policies in the Commerce tree will grant you 2 free Great Merchants and double [ICON_GOLD] Gold from Great Merchant Trade Missions. It also provides +1 [ICON_FOOD] Food from Trading Posts and Caers and allows the purchase of Great Merchants with [ICON_PEACE] Faith starting in the Industrial Era.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_EUROPEAN"> 
 			<Text>
 				European
@@ -112595,11 +112355,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				HONOR
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_HONOR_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one's army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives a +33% combat bonus VS Barbarians. Gain [ICON_CULTURE] Culture for the empire for each enemy unit killed. Unlocks building the Temple of Artemis.[NEWLINE][NEWLINE]Adopting all policies in the Honor tree will grant [ICON_RESEARCH] Science for each enemy unit killed. The Heroic Epic is built twice as fast and provides +4 [ICON_CULTURE] culture, [ICON_PRODUCTION] production and [ICON_GOLD] gold. All cities receive + 10% [ICON_FOOD] Food. [ICON_GREAT_GENERAL] Great Generals can be purchased with [ICON_PEACE] Faith starting in the Industrial Era.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_LIBERTY"> 
 			<Text>
 				Liberty
@@ -112640,11 +112395,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				PATRONAGE
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Patronage[ENDCOLOR] enhances the benefits of City-State friendship.[NEWLINE][NEWLINE]Adopting Patronage will cause the resting point for [ICON_INFLUENCE] Influence with all City-States to be increased by 20. Unlocks building the Forbidden Palace.[NEWLINE][NEWLINE]Adopting all policies in the Patronage tree will cause [COLOR_POSITIVE_TEXT]Allied[ENDCOLOR] City-States to occasionally gift you [ICON_GREAT_PEOPLE] Great People. Increases [COLOR_POSITIVE_TEXT]Friendly[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Allied[ENDCOLOR] City-State gifts of [ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith by 50%, and Militaristic City-States send two units per gift.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
 			<Text>
 				Piety
@@ -112653,11 +112403,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_CAP"> 
 			<Text>
 				PIETY
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [ICON_PEACE] Faith of empires.[NEWLINE][NEWLINE]Adopting Piety provides you with +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital and +100% [ICON_PRODUCTION] Production towards Shrines and Temples. Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE]Adopting all Policies in the Piety tree causes a Great Prophet to appear. Holy Sites provide +1 [ICON_FOOD] Food and +3 [ICON_CULTURE] Culture. Provides a Free Garden in your first 4 cities and allows purchasing of 1 great person of every kind with exception to a scientist in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -112670,11 +112415,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				RATIONALISM
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Rationalism[ENDCOLOR] improves the ability to use and generate [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Adopting Rationalism allows you to earn [ICON_GREAT_SCIENTIST] Great Scientist 20% Faster. Unlocks building the Porcelain Tower.[NEWLINE][NEWLINE]Adopting all Policies in the Rationalism tree will grant +10% [ICON_RESEARCH] Science while the empire is [ICON_HAPPINESS_1] Happy.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION"> 
 			<Text>
 				Tradition
@@ -112683,11 +112423,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_CAP"> 
 			<Text>
 				TRADITION
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Tradition[ENDCOLOR] is best for small empires.[NEWLINE][NEWLINE]Adopting Tradition  grants 3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital. Unlocks building the Hanging Gardens.[NEWLINE][NEWLINE]Adopting all Policies in the Tradition tree will grant +15% [ICON_FOOD] Growth and a free Aqueduct in your first 5 cities. It also allows the purchase of [ICON_GREAT_ENGINEER] Great Engineers and one [ICON_GREAT_GENERAL] Great General with [ICON_PEACE] Faith starting in the Industrial Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_UNLOCK_SPEND"> 
@@ -112718,11 +112453,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS"> 
 			<Text>
 				Silk Road
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CARAVANS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production and [ICON_FOOD] Food from your internal trade routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CARAVANS_TEXT"> 
@@ -112855,11 +112585,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Consulates
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Gain 1 additional Delegate in the World Congress, and 1 additional Delegate for each Era you advance past the Renaissance.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_TEXT"> 
 			<Text>
 				As relations between nations became more formal, consulates were established to assist and protect the interests of a country's citizens in the territory of another country, and to promote trade and friendship between the two countries. Whereas an ambassador is the singular personal representative from one ruler to another, there can be several consuls in a country, usually one in each major city.[NEWLINE][NEWLINE]The concept of providing service to a nation's citizens while abroad arose out of the ancient Greek practice of wealthy merchants acting as a "proxenos" in other Hellenic city-states to aid fellow merchants. Although the role of the consulate expanded in the late 1800s to include cultural and educational exchanges, its role as a nation's representation on the local level in a distant land remains unchanged.
@@ -112933,11 +112658,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY"> 
 			<Text>
 				Cultural Diplomacy
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Diplomacy[ENDCOLOR][NEWLINE]Quantity of Resources gifted by City-States increased by 100%. [ICON_HAPPINESS_1] Happiness from gifted Luxuries increased by 50%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_REVOLUTION"> 
@@ -113110,11 +112830,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Entrepreneurship
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE]Maintenance paid on Roads and Railroads reduced by 50%. Maintenance paid on Buildings reduced by 25%. +2 [ICON_INTERNATIONAL_TRADE] Trade Routes.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ENTREPRENEURSHIP_NWS_HELP"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]Entrepreneurship[ENDCOLOR][NEWLINE]A Great Merchant appears. Great Merchants are earned 100% faster. +2 [ICON_GOLD] for each Bank.
@@ -113128,11 +112843,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_ETHICS"> 
 			<Text>
 				Cultural Exchange
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_ETHICS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Exchange[ENDCOLOR][NEWLINE]A Great Writer appears.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture from every Trading Post, Moai, Brazilwood Camp, Chateau, Caer, Kasbah, and Great Person tile improvement.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ETHICS_TEXT"> 
@@ -113175,11 +112885,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Fine Arts
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE]Provides a free Scriptorium, Gallery, and Conservatory in your first 4 cities. Amphitheaters, Opera Houses, Museums, and Broadcast Towers increase city [ICON_TOURISM] Tourism output by 20%.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FINE_ARTS_TEXT"> 
 			<Text>
 				The Fine Arts, as opposed to folk arts and applied arts, are those pursuits that create aesthetic objects or experiences that can be shared with others. The term "fine art" came into vogue in 17th Century Europe; the five "greater fine arts" consisted of painting, sculpture, architecture, music and poetry, with the "minor" arts including drama and dance. Intense debates rage on whether film, photography, calligraphy, fashion, comics and even videogames are "art," whether fine or not.
@@ -113203,11 +112908,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS"> 
 			<Text>
 				Flourishing of the Arts
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Flourishing of the Arts[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism from every Great Work and World Wonder. The empire immediately enters a [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FLOURISHING_OF_ARTS_TEXT"> 
@@ -113370,11 +113070,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Humanism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_HUMANISM_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Libraries, Universities, Observatories, Public Schools, and Research Labs.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HUMANISM_TEXT"> 
 			<Text>
 				Humanism is the philosophy that says that the human being is the most important thing in the world. There are no "higher beings" or supernatural powers that humans owe allegiance to or who give us guidance or wisdom. There's just us. Humanism has been around in one form or another since ancient Greece, and it also appears in Asian and Indian writings some two to three thousand years ago. It made a strong reappearance in the Renaissance, and remains a powerful philosophical force today.
@@ -113425,11 +113120,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Legalism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE]Provides a free culture building in your first 5 cities, as well as greatly expanding the rate of border growth in all cities. +3 [ICON_CULTURE] Culture from National Wonders.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_TEXT"> 
 			<Text>
 				Legalism is a policy in which the relationship between the ruler and his or her subjects are laid out in a series of laws, which both sides must adhere to strictly. If the law is fair and is properly enforced, the people will be content and the ruler's position will be secure. While this may seem to cover most governments that follow the rule of law, legalism almost achieved the status of a state religion in China during the Warring State Period.
@@ -113470,11 +113160,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Mandate of Heaven
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith in the Capital and +1 [ICON_HAPPINESS_1] Happiness from each Temple. 20% discount on all purchases of religious units and buildings with [ICON_PEACE] Faith.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
 			<Text>
 				Maritime Infrastructure
@@ -113510,11 +113195,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Mercantilism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Mercantilism[ENDCOLOR][NEWLINE]Purchasing items in Cities requires 20% less [ICON_GOLD] Gold. +2 [ICON_RESEARCH] Science from every Market, Bank, and Stock Exchange.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCANTILISM_TEXT"> 
 			<Text>
 				Mercantilism is a form of economic nationalism that encourages a nation to engage in policies of "protectionism" to promote its own exports and to limit imports from other nations. As a nation's "balance of trade" increases, the nation gains in wealth and prosperity, and if it dips below zero (the nation imports more stuff than it exports), the nation and its people grow poorer and more vulnerable to external threats. The theory was popular in Western Europe from the 16th to the 18th centuries. Today most western nations seek to open their borders to trade, albeit often with some level of taxation or quotas to protect their most important national industries.
@@ -113528,11 +113208,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY"> 
 			<Text>
 				Merchant Confederacy
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_INFLUENCE] Influence per turn for trade routes with City-States.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_NWS_HELP"> 
@@ -113741,11 +113416,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Oligarchy
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]Garrisoned units cost no maintenance and cities with a garrison gain +50% [ICON_RANGE_STRENGTH] Ranged Combat Strength.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
 			<Text>
 				Oligarchy is a form of government in which a small segment of society has all of the power. Power might be held by a specific family or tribe, or people of a certain religion or from a special caste. Some city-states in ancient Greece were oligarchies, where all power was in the hands of a few elite families. Apartheid South Africa would be a modern oligarchy, the white minority holding all of the power. Pre-9-11 Iraq too was an oligarchy, with power concentrated in the hands of members of Saddam Hussein's family and tribe.
@@ -113789,11 +113459,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION"> 
 			<Text>
 				Organized Religion
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Shrines and Temples.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OVERSEAS_EMPIRE"> 
@@ -113859,11 +113524,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY"> 
 			<Text>
 				Philanthropy
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Philanthropy[ENDCOLOR][NEWLINE][ICON_GOLD] Gold gifts to City-States produce 25% more [ICON_INFLUENCE] Influence. Influence with City-States decays 25% slower.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_TEXT"> 
@@ -113961,11 +113621,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Protectionism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every Customs House. +4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture, and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_TEXT"> 
 			<Text>
 				Protectionism is the policy of restraining trade between nations through quotas, taxes and other methods. It is employed by countries who seek to slow or stop foreign goods and services from entering national markets and thereby "protecting" the local industries. Protectionism is also used by rulers who wish to limit their citizens' contact with foreign people and goods, either because they think that foreign things are evil, or because they don't want their citizens to know how badly off they are compared with people elsewhere in the world. North Korea is an example of a grotesquely protectionist state, its leaders limiting contact with the outside world to keep the North Koreans unaware of their own backwardness.
@@ -114036,11 +113691,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Reformation
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE]If you founded a religion, gain a bonus Reformation belief. +15% [ICON_CULTURE] Border Growth from Culture.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 
 			<Text>
 				Reformation refers to a great movement to reform a religious organization or belief system that is seen to have become corrupt or to have strayed from its guiding principles. The "Protestant Reformation" was a movement to reform the Roman Catholic Church. Begun in 1517 when Martin Luther published "The Ninety-Five Theses" listing the Church's transgressions as he saw them; the movement sparked some 130 years of horrible, bloody religious warfare across Europe and in the New World. As a result Christianity was permanently fractured into various different organizations and civil authority gained ultimate primacy over religious life.
@@ -114049,11 +113699,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION"> 
 			<Text>
 				Representation
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Representation[ENDCOLOR][NEWLINE]Each city you found will increase the [ICON_CULTURE] Culture cost of policies by 33% less than normal. +1 [ICON_GOLD] Gold from Monuments and starts a [ICON_GOLDEN_AGE] Golden Age.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC"> 
@@ -114099,11 +113744,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM"> 
 			<Text>
 				Scholasticism
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE]All City-States which are [COLOR_POSITIVE_TEXT]Friends[ENDCOLOR] or [COLOR_POSITIVE_TEXT]Allies[ENDCOLOR] provide bonus [ICON_RESEARCH] Science per turn based on your current Era. The bonus from [COLOR_POSITIVE_TEXT]Allies[ENDCOLOR] is higher.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_TEXT"> 
@@ -114324,11 +113964,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS"> 
 			<Text>
 				Mercenary Army
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_TRADE_UNIONS_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Mercenary Army[ENDCOLOR][NEWLINE]Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRADITION"> 
@@ -134514,34 +134149,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				Grand Baray of Angkor
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE"> 
-			<Text>
-				Can spend [ICON_GOLD] Gold to annex or puppet a City-State that has been your ally for 5 turns.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE_SHORT"> 
 			<Text>
 				Diplomatic Marriage
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_ARARAT"> 
-			<Text>
-				Mountains (including mountain natural wonders) provide +1 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ARARAT_SHORT"> 
 			<Text>
 				Splendor of the Caucasus
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR"> 
-			<Text>
-				The Great General combat bonus is increased by 15%, and their spawn rate is increased by 50%.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_ART_OF_WAR_SHORT"> 
-			<Text>
-				Art of War
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BALTIC"> 
@@ -134573,11 +134188,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_BOER_SHORT"> 
 			<Text>
 				The Great Trek
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH"> 
-			<Text>
-				Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT"> 
@@ -134643,11 +134253,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_CITY_CONNECTION_BOOST_SHORT"> 
 			<Text>
 				Muhammad Ali's Legacy
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES"> 
-			<Text>
-				[ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith from friendly City-States increased by 50%. Units gifted by City-States start with +10 experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES_SHORT"> 
@@ -134755,11 +134360,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Dreamtime
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_EIGHT_BANNERS"> 
-			<Text>
-				All Manchu Mounted and Bomber Units receive the Volley promotion (+50% [ICON_STRENGTH] Combat strength vs fortified units and cities) and cost no maintenance. +100% [ICON_PRODUCTION] Production bonus towards Stables and they yield +1 [ICON_GOLD] Gold.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_EIGHT_BANNERS_SHORT"> 
 			<Text>
 				Eight Banners
@@ -134818,11 +134418,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT"> 
 			<Text>
 				Druidic Lore
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"> 
-			<Text>
-				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture from each Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT"> 
@@ -135070,11 +134665,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Trade Caravans
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_LELKEK"> 
-			<Text>
-				Melee and gunpowder units have +1 [ICON_MOVES] Movement and heal 25 HP upon killing a unit.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_LELKEK_SHORT"> 
 			<Text>
 				Drauhtinon
@@ -135178,11 +134768,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_NORDIC_GENETICS_SHORT"> 
 			<Text>
 				Mare Nostrum
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT"> 
-			<Text>
-				+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra Spy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT"> 
@@ -135315,11 +134900,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				Scholars of the Jade Hall
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES"> 
-			<Text>
-				Gain [ICON_GOLD] 100 Gold whenever you discover a Natural Wonder. [ICON_CULTURE] Culture, [ICON_HAPPINESS_1] Happiness, and tile yields from Natural Wonders doubled.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES_SHORT"> 
 			<Text>
 				Seven Cities of Gold
@@ -135393,11 +134973,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_SUPER_CITY_STATE_SHORT"> 
 			<Text>
 				Serenissima
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_TAMGIAO"> 
-			<Text>
-				+2 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Marsh and +1 [ICON_PEACE] Faith from Jungle. All Units receive double [ICON_MOVES] movement and a [ICON_STRENGTH] combat bonus on Marsh and Jungle tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_TAMGIAO_SHORT"> 
@@ -135543,11 +135118,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_TRAIT_VERSZ_SHORT"> 
 			<Text>
 				Verszerzodes
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY"> 
-			<Text>
-				Embarked units have +1 Movement [ICON_MOVES] and pay just 1 movement point to move from sea to land. Melee units pay no movement point cost to pillage. +1 [ICON_PRODUCTION] Production from [ICON_RES_FISH] Fish.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_VIKING_FURY_SHORT"> 
@@ -140797,11 +140367,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][TAB][TAB]"Come to me, all who labor and are heavy burdened, and I will give you rest."[NEWLINE][TAB][TAB] - The Bible, Matthew 25:28[NEWLINE][TAB]
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_CRISTO_REDENTOR_HELP"> 
-			<Text>
-				[ICON_CULTURE] Culture cost of adopting new Policies reduced by 10%.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_EIFFELTOWER_DESC"> 
 			<Text>
 				The Eiffel Tower is one of the world's most famous landmarks. Built for the Universal Exposition of 1889, the tower rises 984 feet above Paris' Champ de Mars, near the Seine River. Structural engineer Alexandre Gustave Eiffel built the tower at a cost of more than $1 million to demonstrate how steel and iron could be utilized in the construction of extremely tall buildings. The tallest building in the world when it was originally completed, the Eiffel Tower drew crowds of awestruck observers from around the world. Today, it remains one of Paris' leading tourist attractions.
@@ -140835,11 +140400,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE"> 
 			<Text>
 				[NEWLINE][TAB][TAB]"Most of us can, as we choose, make of this world either a palace or a prison."[NEWLINE][TAB][TAB] - John Lubbock[NEWLINE][TAB]
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP"> 
-			<Text>
-				Requires Patronage. Grants 2 additional Delegates in the World Congress. -10% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GLOBE_THEATER_HELP"> 
@@ -140900,11 +140460,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_GREAT_FIREWALL_TEXT"> 
 			<Text>
 				The Great Firewall is a restrictive internet monitoring and censorship program used to control the flow of information available to a civilization's people through the internet. By limiting the public's access to potentially volatile information available online, government agencies can limit potential backlash and other dissension regarding unpopular policies and government programs.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_GREAT_LIBRARY_HELP"> 
-			<Text>
-				1 Free Technology. Provides a free Library in the city in which it is built.  Contains 2 slots for Great Works of Writing.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GREAT_LIGHTHOUSE_HELP"> 
@@ -141015,11 +140570,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_LEANING_TOWER_DESC"> 
 			<Text>
 				Found in the Piazza del Duomo ("Cathedral Square") in the city of Pisa, Italy, the famous bell tower commonly known as the Leaning Tower of Pisa has stood slightly off-kilter for centuries. Construction on the tower began in 1173, and it quickly became clear that the unstable soil and minimal foundation upon which the tower was built were not enough to prevent it from sinking.  After leaving the tower incomplete for nearly a century, construction resumed in the late 13th century, with the final level completed in 1372. The tower is home to seven bells, each comprising a different note on the musical scale.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_LEANING_TOWER_HELP"> 
-			<Text>
-				+20% generation of [ICON_GREAT_PEOPLE] Great People in all Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_LEANING_TOWER_QUOTE"> 
@@ -141148,11 +140698,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_ORACLE_HEADING"> 
 			<Text>
 				The Oracle
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_ORACLE_HELP"> 
-			<Text>
-				1 Free Social Policy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ORACLE_QUOTE"> 
@@ -141880,11 +141425,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][TAB][TAB]"I live and love in God's peculiar light."[NEWLINE][TAB][TAB] - Michelangelo Buonarroti[NEWLINE][TAB]
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_SISTINE_CHAPEL_HELP"> 
-			<Text>
-				+20% [ICON_CULTURE] Culture in all Cities. Contains 2 slots for Great Works of Art.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUEOFLIBERTY_DESC"> 
 			<Text>
 				The Statue of Liberty is one of the largest statues in the world. Measuring over 300 feet tall from the base of its pedestal, the statue is constructed of copper plating over an iron framework and weighs over 250 metric tons. Designed by French sculptor Frederic Bartholdi, the statue, with upraised torch and the broken chains of tyranny at her feet, was presented to the United States by the French government in 1886 to commemorate 100 years of American independence. The statue itself, Liberty Island, and nearby Ellis Island became a national monument in 1924.[NEWLINE][NEWLINE]For more than a century, the Statue of Liberty has stood at the mouth of the New York harbor. Often the first sight seen by immigrants arriving in America, Lady Liberty symbolizes the ideals of freedom upon which the United States was founded.
@@ -141973,11 +141513,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_DESC"> 
 			<Text>
 				The Temple of Artemis, a Greek temple first constructed in 880 BC, was dedicated to the Goddess Artemis who represented the wilderness, the hunt and the moon. Originally built in the city of Ephesus, the temple is said to have been destroyed and rebuilt no less than seven times, the victim of both natural and man-made disasters. Considered one of the Seven Wonders of the Ancient World, the site was rediscovered by British archaeologists in the late 1800s, and today is marked by a single column made up of excavated remnants found at the site.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
-			<Text>
-				Requires Honor. +15% [ICON_PRODUCTION] Production and +15 XP when building ranged units. Provides +3 [ICON_PRODUCTION] Production, [ICON_GOLD] Gold and [ICON_CULTURE] Culture in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE"> 
@@ -143565,11 +143100,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from Shrines and Temples. [NEWLINE]+4 [ICON_PEACE] Faith and +4 [ICON_CULTURE] Culture from the Grand Temple.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE]+2 [ICON_PEACE] Faith +2 [ICON_CULTURE] Culture in the Capital and +1 [ICON_HAPPINESS_1] Happiness from each Temple. 20% discount on all purchases of religious units and buildings with [ICON_PEACE] Faith.
-			</Text>
-		</Replace>
 		<Row Tag="TXT_KEY_BELIEF_STUPA">
 			<Text>Use 130 [ICON_PEACE] Faith to purchase Stupas (+2 [ICON_HAPPINESS_1] Happiness, +1 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith)</Text>
 		</Row>
@@ -143861,11 +143391,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_PROMOTION_NUKE_THROW_HELP">
 			<Text>
 				5 Range
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_PROMOTION_METAL_NUKE_THROW">
-			<Text>
-				Metal Gear Launch
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_METAL_NUKE_THROW">
