@@ -341,7 +341,7 @@ Notes:
 
 ## Autocracy
 - Era requirement: `ERA_INDUSTRIAL`
-- Opener (adopt branch): Adopting Autocracy reduces Unit <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture as plunder for each point of <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture produced in the captured city.
+- Opener (adopt branch): Adopting Autocracy reduces Unit <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture as plunder for each point of <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture produced in the captured city. Workers ignore terrain movement costs.
 - Finisher (complete tree): Adopting all Policies in the Autocracy tree will grant a 25% attack bonus to all Military Units for 50 turns.
 - Policy/tenet requirements: must have adopted this ideology and have enough ideology tenets to unlock the target tier.
 

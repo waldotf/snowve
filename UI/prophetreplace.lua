@@ -518,7 +518,7 @@ GameEvents.CityConstructed.Add(GolemSacrificeNotification)
 
 -- Fertility Rites Pantheon City Growth Reward
 local fertilityRitesBeliefID = GameInfoTypes["BELIEF_FERTILITY_RITES"]
-local fertilityRitesFaithReward = 12
+local fertilityRitesFaithReward = 10
 local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
 local function ReligionHasFertilityRites(religionID)
 	if not religionID or religionID == -1 or religionID == pantheonReligionID then
@@ -640,3 +640,62 @@ function FuturismGoldenAgeOnGreatWorkUnitSpawn(iPlayer, iUnit)
 end
 
 Events.SerialEventUnitCreated.Add(FuturismGoldenAgeOnGreatWorkUnitSpawn)
+
+-- Autocracy: every UNITCLASS_WORKER unit ignores terrain movement costs.
+-- Autocracy is an ideology, so it has no opener policy to hang the promotion on.
+-- POLICY_DUMMY_AUTOCRACY carries it instead (Policy_FreePromotions ->
+-- PROMOTION_AUTOCRACY_WORKER, valid for the worker unit types only) and is kept in
+-- step with whether the player currently has the Autocracy branch.
+local iAutocracyBranch = GameInfoTypes["POLICY_BRANCH_AUTOCRACY"]
+local iAutocracyWorkerPolicy = GameInfoTypes["POLICY_DUMMY_AUTOCRACY"]
+
+-- The policy only hands the promotion out; it never takes it back, and a gifted
+-- unit keeps its old owner's promotions (CvUnit::convert copies them across). So
+-- make every worker match its current owner: a worker gifted away by an Autocracy
+-- player loses the promotion, one gifted to an Autocracy player has it.
+local iAutocracyWorkerPromotion = GameInfoTypes["PROMOTION_AUTOCRACY_WORKER"]
+local iWorkerClass = GameInfoTypes["UNITCLASS_WORKER"]
+
+function Autocracy_SyncWorkerPromotions(pPlayer, bHasAutocracy)
+	if not iAutocracyWorkerPromotion or not iWorkerClass then
+		return
+	end
+
+	for pUnit in pPlayer:Units() do
+		if pUnit:GetUnitClassType() == iWorkerClass and pUnit:IsHasPromotion(iAutocracyWorkerPromotion) ~= bHasAutocracy then
+			pUnit:SetHasPromotion(iAutocracyWorkerPromotion, bHasAutocracy)
+		end
+	end
+end
+
+function Autocracy_SyncWorkerPolicy(playerID)
+	local pPlayer = Players[playerID]
+	if not pPlayer or not pPlayer:IsAlive() then
+		return
+	end
+	if not iAutocracyBranch or not iAutocracyWorkerPolicy then
+		return
+	end
+	if pPlayer:IsMinorCiv() or pPlayer:IsBarbarian() then
+		-- never has Autocracy, but can be gifted (or capture) a worker that does
+		Autocracy_SyncWorkerPromotions(pPlayer, false)
+		return
+	end
+
+	local bHasAutocracy = pPlayer:IsPolicyBranchUnlocked(iAutocracyBranch)
+	local bHasDummy = pPlayer:HasPolicy(iAutocracyWorkerPolicy)
+	if bHasAutocracy and not bHasDummy then
+		-- same free-policy dance as GiveDummyPolicy in snowveutilities.lua
+		pPlayer:SetNumFreePolicies(1)
+		pPlayer:SetNumFreePolicies(0)
+		pPlayer:SetHasPolicy(iAutocracyWorkerPolicy, true)
+	elseif bHasDummy and not bHasAutocracy then
+		-- switched ideology: stop handing the promotion to new workers
+		pPlayer:SetHasPolicy(iAutocracyWorkerPolicy, false)
+	end
+
+	Autocracy_SyncWorkerPromotions(pPlayer, bHasAutocracy)
+end
+GameEvents.PlayerDoTurn.Add(Autocracy_SyncWorkerPolicy)
+GameEvents.PlayerAdoptPolicyBranch.Add(Autocracy_SyncWorkerPolicy)
+GameEvents.PlayerAdoptPolicy.Add(Autocracy_SyncWorkerPolicy)
