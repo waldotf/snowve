@@ -114042,6 +114042,21 @@ The ship has weather'd every rack; the prize we sought is won."
 				[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture from defensive buildings. +1 [ICON_PRODUCTION], +1 [ICON_CULTURE] from Citadels.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FASCIST_ART"> 
+			<Text>
+				Fascist Art
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FASCIST_ART_HELP"> 
+			<Text>
+				[COLOR_POSITIVE_TEXT]Fascist Art[ENDCOLOR][NEWLINE]Whenever you gain a [ICON_GREAT_GENERAL] Great General, a free [ICON_GREAT_MUSICIAN] Great Musician appears in your [ICON_CAPITAL] Capital.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_FASCIST_ART_TEXT"> 
+			<Text>
+				Fascist regimes of the early twentieth century treated the arts as an instrument of the state. Fascist Italy and Nazi Germany sponsored monumental architecture, mass rallies, film and music that glorified the nation, its leader and its armed forces, while censoring or banning work they deemed subversive or "degenerate". Military campaigns and victories were celebrated with commissioned marches, paintings and public spectacles.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSALSUFFRAGE_TEXT"> 
 			<Text>
 				Many political struggles have been concerned with gaining the right to vote (as opposed to the opportunity, an important distinction) in public elections in a democracy. Where universal suffrage exists, the right to vote cannot be restricted by gender, race, belief, wealth and property ownership, or social status. In most western nations, full universal suffrage followed universal male suffrage by one or two decades; in 1893 AD, New Zealand was the first nation to achieve universal suffrage.
