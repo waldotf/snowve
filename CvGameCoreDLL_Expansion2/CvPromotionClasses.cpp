@@ -115,6 +115,9 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bAmphib(false),
 	m_bRiver(false),
 	m_bEnemyRoute(false),
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	m_bEnemyRouteAura(false),
+#endif
 	m_bRivalTerritory(false),
 	m_bMustSetUpToRangedAttack(false),
 	m_bRangedSupportFire(false),
@@ -222,6 +225,9 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bAmphib = kResults.GetBool("Amphib");
 	m_bRiver = kResults.GetBool("River");
 	m_bEnemyRoute = kResults.GetBool("EnemyRoute");
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	m_bEnemyRouteAura = kResults.GetBool("EnemyRouteAura");
+#endif
 	m_bRivalTerritory = kResults.GetBool("RivalTerritory");
 	m_bMustSetUpToRangedAttack = kResults.GetBool("MustSetUpToRangedAttack");
 	m_bRangedSupportFire= kResults.GetBool("RangedSupportFire");
@@ -1291,6 +1297,14 @@ bool CvPromotionEntry::IsEnemyRoute() const
 	return m_bEnemyRoute;
 }
 
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+/// Accessor: Can units on this unit's team use enemy roads on and next to this unit's tile?
+bool CvPromotionEntry::IsEnemyRouteAura() const
+{
+	return m_bEnemyRouteAura;
+}
+#endif
+
 /// Accessor: Can enter rival territory
 bool CvPromotionEntry::IsRivalTerritory() const
 {
@@ -1946,6 +1960,9 @@ bool CvPromotionEntry::IsPostCombatRandomPromotion(int i) const
 //=====================================
 /// Constructor
 CvPromotionXMLEntries::CvPromotionXMLEntries(void)
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	: m_bEnemyRouteAuraCached(false)
+#endif
 {
 
 }
@@ -1991,7 +2008,32 @@ void CvPromotionXMLEntries::DeleteArray()
 	}
 
 	m_paPromotionEntries.clear();
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	m_aEnemyRouteAuraPromotions.clear();
+	m_bEnemyRouteAuraCached = false;
+#endif
 }
+
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+/// Promotions with EnemyRouteAura, worked out once after the database has loaded
+const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetEnemyRouteAuraPromotions()
+{
+	if (!m_bEnemyRouteAuraCached)
+	{
+		m_aEnemyRouteAuraPromotions.clear();
+		for (int iI = 0; iI < (int)m_paPromotionEntries.size(); iI++)
+		{
+			const CvPromotionEntry* pkEntry = m_paPromotionEntries[iI];
+			if (pkEntry != NULL && pkEntry->IsEnemyRouteAura())
+			{
+				m_aEnemyRouteAuraPromotions.push_back((PromotionTypes)iI);
+			}
+		}
+		m_bEnemyRouteAuraCached = true;
+	}
+	return m_aEnemyRouteAuraPromotions;
+}
+#endif
 
 //=====================================
 // CvUnitPromotions

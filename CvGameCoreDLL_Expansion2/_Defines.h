@@ -944,5 +944,7 @@
 /// In-game hotkey manager (ported from Lekmod). Lua rebinds actions in memory through a bit-packed PreGame.SetLeaderKey call
 /// and refreshes its GameInfoActions copy with Game.UpdateActions(). Nothing is written to the game database
 #define INGAME_HOTKEY_MANAGER
+/// Promotions with EnemyRouteAura (Paratroopers) let units on the owner's team use enemy roads on the promoted unit's tile and the six tiles around it
+#define SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 
 #endif

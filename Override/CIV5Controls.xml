@@ -5136,6 +5136,7 @@
 		<Column name="Amphib" type="boolean" default="0" />
 		<Column name="River" type="boolean" default="0" />
 		<Column name="EnemyRoute" type="boolean" default="0" />
+		<Column name="EnemyRouteAura" type="boolean" default="0" />
 		<Column name="RivalTerritory" type="boolean" default="0" />
 		<Column name="MustSetUpToRangedAttack" type="boolean" default="0" />
 		<Column name="RangedSupportFire" type="boolean" default="0" />
@@ -44916,6 +44917,19 @@
 			<PortraitIndex>59</PortraitIndex>
 			<IconAtlas>ABILITY_ATLAS</IconAtlas>
 			<IgnoreTerrainCost>true</IgnoreTerrainCost>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Paratroopers (Unit_FreePromotions): units on the owner's team can use enemy roads on and next to this unit's tile.
+		     Needs SNOWVE_PROMOTION_ENEMY_ROUTE_AURA in the DLL. -->
+		<Row>
+			<Type>PROMOTION_AIRBORNE_LOGISTICS</Type>
+			<Description>TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS</Description>
+			<Help>TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS_HELP</Help>
+			<PortraitIndex>58</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS</PediaEntry>
+			<EnemyRouteAura>true</EnemyRouteAura>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

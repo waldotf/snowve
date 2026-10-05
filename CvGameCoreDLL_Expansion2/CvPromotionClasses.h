@@ -144,6 +144,9 @@ public:
 	bool IsAmphib() const;
 	bool IsRiver() const;
 	bool IsEnemyRoute() const;
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	bool IsEnemyRouteAura() const;
+#endif
 	bool IsRivalTerritory() const;
 	bool IsMustSetUpToRangedAttack() const;
 	bool IsRangedSupportFire() const;
@@ -343,6 +346,9 @@ protected:
 	bool m_bAmphib;
 	bool m_bRiver;
 	bool m_bEnemyRoute;
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	bool m_bEnemyRouteAura;
+#endif
 	bool m_bRivalTerritory;
 	bool m_bMustSetUpToRangedAttack;
 	bool m_bRangedSupportFire;
@@ -444,8 +450,16 @@ public:
 	// Binary cache functions
 	void DeleteArray();
 
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	const std::vector<PromotionTypes>& GetEnemyRouteAuraPromotions();
+#endif
+
 private:
 	std::vector<CvPromotionEntry*> m_paPromotionEntries;
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	std::vector<PromotionTypes> m_aEnemyRouteAuraPromotions;
+	bool m_bEnemyRouteAuraCached;
+#endif
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
