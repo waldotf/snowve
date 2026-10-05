@@ -4618,7 +4618,15 @@ int UIPathValid(CvAStarNode* parent, CvAStarNode* node, int data, const void* po
 		return TRUE;
 	}
 
+#ifdef SNOWVE_UI_PATH_TURN_LIMIT
+	// node->m_iData2 is still 0 for a plot the search has not reached yet (PathAdd fills it in after this check),
+	// so checking it never stopped the search, which spread to every reachable plot. Use the turn the unit
+	// would arrive on instead: the parent's turn, plus one if the parent has no moves left.
+	const int iArrivalTurn = parent->m_iData2 + ((parent->m_iData1 == 0) ? 1 : 0);
+	if (iArrivalTurn > 3)
+#else
 	if(node->m_iData2 > 3)
+#endif
 	{
 		return FALSE;
 	}

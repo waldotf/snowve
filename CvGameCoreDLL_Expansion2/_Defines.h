@@ -928,5 +928,8 @@
 #define LEKMOD_FREE_BUILDING_FIX
 /// some optimizations from skirm mod
 #define SKIRM_OPTIMIZATIONS
+/// UIPathValid (move/attack range highlights, IsEnemyInMovementRange) stops searching past 3 turns of movement.
+/// The old check read the turn count of the plot being added, which is still 0 for plots not yet reached, so it never cut the search off
+#define SNOWVE_UI_PATH_TURN_LIMIT
 
 #endif
