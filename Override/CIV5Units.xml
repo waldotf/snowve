@@ -152301,6 +152301,7 @@ Fruitstrike
 			<Type>FEATURE_FALLOUT</Type>
 			<Description>TXT_KEY_FEATURE_FALLOUT</Description>
 			<Civilopedia>TXT_KEY_FEATURE_FALLOUT_PEDIA</Civilopedia>
+			<Help>TXT_KEY_FEATURE_FALLOUT_HELP</Help>
 			<ArtDefineTag>ART_DEF_FEATURE_FALLOUT</ArtDefineTag>
 			<StartingLocationWeight>0</StartingLocationWeight>
 			<Movement>1</Movement>

@@ -15061,12 +15061,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOMB_SHELTER_HELP"> 
 			<Text>
-				Reduces population loss from nuclear attack by 75%.
+				Halves population loss from nuclear attacks on this city. Units in the city, military and civilian, take 50 less damage from nuclear attacks (never below 0).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOMB_SHELTER_STRATEGY"> 
 			<Text>
-				Bomb Shelters reduce population loss from a nuclear attack on this city by 75%, and reduces damage dealt to units in the city by 50. Duck and Cover!
+				Bomb Shelters halve population loss from a nuclear attack on this city and reduce the damage dealt to units in the city, military and civilian, by 50 (never below 0). Duck and Cover!
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BOROBUDUR"> 
@@ -64355,6 +64355,11 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		<Replace Tag="TXT_KEY_FEATURE_FALLOUT_PEDIA"> 
 			<Text>
 				Fallout is the residual radiation left over following a nuclear explosion. The fallout "falls out" of the air as a layer of radioactive particles which are highly dangerous to plants and animals, killing them immediately or damaging their DNA, giving them cancer, other diseases, or unfortunate mutations. Depending upon the type of nuclear explosion, the land may remain poisoned for decades, possibly centuries. Cleanup requires the replacement of the contaminated buildings, soil and vegetation. Deals 20 damage per turn to units on the tile, but disappears with time.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_FEATURE_FALLOUT_HELP"> 
+			<Text>
+				Nuclear fallout left by a nuclear attack:[NEWLINE][ICON_BULLET]-3 [ICON_FOOD] Food, -3 [ICON_PRODUCTION] Production and -3 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Land units that start their turn here take 20 damage[NEWLINE][ICON_BULLET]Replaces the tile's feature (forests, jungles and marshes are lost for good) and pillages its improvement; nothing can be built here while it lasts[NEWLINE][ICON_BULLET]Lasts the number of turns the nuke left (see each nuclear weapon's Civilopedia entry); another nuke adds more turns[NEWLINE][ICON_BULLET]Workers can scrub it away
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FLOOD_PLAINS"> 
@@ -143422,12 +143427,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY">
 			<Text>
-				The Tactical Nuke deals: [NEWLINE] Target tile: 100 damage, 50 if in city [NEWLINE]Radius 1: 75 damage, 25 if in city [NEWLINE]Leaves 2 turns of fallout on the target tile and 1 on the first ring.
+				A small nuclear weapon for wiping out units in and around a target tile. It cannot destroy cities and does little to their population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TACTICAL_NUKE">
 			<Text>
-				The Tactical Nuke deals 100 damage to the target and 50 damage to a 1-tile radius, or 50 damage to each unit inside of a city. It creates 2 turns of fallout on the target and one turn of fallout in 1-tile radius.
+				Nuclear weapon with a range of 3 tiles. Requires the Manhattan Project and 1 [ICON_RES_URANIUM] Uranium.[NEWLINE][NEWLINE]Damage to units:[NEWLINE][ICON_BULLET]Target tile: 100 (50 in a city)[NEWLINE][ICON_BULLET]1 tile away: 75 (25 in a city)[NEWLINE][NEWLINE]Cities within 1 tile:[NEWLINE][ICON_BULLET]Lose 50% of their remaining HP[NEWLINE][ICON_BULLET]Lose 20% of their population (rounded down)[NEWLINE][NEWLINE]Fallout (land tiles outside cities, mountains and water):[NEWLINE][ICON_BULLET]Target tile: 2 turns[NEWLINE][ICON_BULLET]1 tile away: 1 turn[NEWLINE][NEWLINE]A Bomb Shelter reduces damage to units in its city by 50 (never below 0) and halves its population loss.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_TACTICAL_NUKE_TEXT">
@@ -143442,12 +143447,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DIRTY_NUKE_STRATEGY">
 			<Text>
-				The Dirty Nuke deals 30 damage to each unit in a 1-tile radius, or 0 to any unit in a city. It leaves 3 turns of fallout on affected tiles.
+				Deals light damage to units outside cities, but leaves long-lasting fallout and can wipe out small cities. Units inside cities are unharmed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_DIRTY_NUKE">
 			<Text>
-				The Dirty Nuke deals 30 damage to each unit not in a city in a 1-tile radius, but lays down 3 turns of fallout on each of those tiles, which deals 20 damage per turn.
+				Nuclear weapon with a range of 3 tiles. Requires the Manhattan Project and 1 [ICON_RES_URANIUM] Uranium.[NEWLINE][NEWLINE]Damage to units:[NEWLINE][ICON_BULLET]Target tile: 30 (0 in a city)[NEWLINE][ICON_BULLET]1 tile away: 30 (0 in a city)[NEWLINE][NEWLINE]Cities within 1 tile:[NEWLINE][ICON_BULLET]Lose 50% of their remaining HP[NEWLINE][ICON_BULLET]Lose 20% of their population (rounded down)[NEWLINE][ICON_BULLET]Cities under 5 population are destroyed, along with every unit in them (original capitals are spared)[NEWLINE][NEWLINE]Fallout (land tiles outside cities, mountains and water):[NEWLINE][ICON_BULLET]Target tile: 3 turns[NEWLINE][ICON_BULLET]1 tile away: 3 turns[NEWLINE][NEWLINE]A Bomb Shelter reduces damage to units in its city by 50 (never below 0) and halves its population loss.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_DIRTY_NUKE_TEXT">
@@ -143482,13 +143487,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ICBM_NUKE_STRATEGY">
 			<Text>
-			The ICBM deals:
-			[NEWLINE]Target tile: 100 damage [NEWLINE]Radius 1: 100 damage, 75 to units in cities [NEWLINE]Radius 2: 75 damage, 75 to units in cities [NEWLINE]Leaves 3 turns of fallout.
+				The most destructive nuclear weapon: heavy damage to every unit within 2 tiles, including those inside cities, long-lasting fallout, and it can wipe out small cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ICBM_NUKE">
 			<Text>
-				The ICBM deals 100 damage to each unit in a 2 tile radius.
+				Nuclear weapon with a range of 7 tiles. Requires the Manhattan Project and 2 [ICON_RES_URANIUM] Uranium.[NEWLINE][NEWLINE]Damage to units:[NEWLINE][ICON_BULLET]Target tile: 100 (100 in a city)[NEWLINE][ICON_BULLET]1 tile away: 100 (75 in a city)[NEWLINE][ICON_BULLET]2 tiles away: 75 (75 in a city)[NEWLINE][NEWLINE]Cities within 2 tiles:[NEWLINE][ICON_BULLET]Lose 50% of their remaining HP[NEWLINE][ICON_BULLET]Lose 20% of their population (rounded down)[NEWLINE][ICON_BULLET]Cities under 5 population are destroyed, along with every unit in them (original capitals are spared)[NEWLINE][NEWLINE]Fallout (land tiles outside cities, mountains and water):[NEWLINE][ICON_BULLET]Target tile: 3 turns[NEWLINE][ICON_BULLET]1 tile away: 3 turns[NEWLINE][ICON_BULLET]2 tiles away: 3 turns[NEWLINE][NEWLINE]A Bomb Shelter reduces damage to units in its city by 50 (never below 0) and halves its population loss.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_ICBM_NUKE_TEXT">
