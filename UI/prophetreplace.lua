@@ -487,6 +487,18 @@ function FascistArt_OnUnitSetXY(playerID, unitID, x, y)
 	if unit == nil or unit:GetUnitClassType() ~= iGreatGeneralClass or unit:GetGameTurnCreated() ~= 0 then
 		return
 	end
+	-- A gifted unit is a new copy created on the tile while the giver's original still stands there; it is
+	-- removed only after the copy is set up. A newly earned General never shares a tile with another player's
+	-- General, so skip it to stop a General passed between teammates from producing a Musician each time.
+	local plot = unit:GetPlot()
+	if plot ~= nil then
+		for i = 0, plot:GetNumUnits() - 1 do
+			local other = plot:GetUnit(i)
+			if other ~= nil and other:GetOwner() ~= playerID and other:GetUnitClassType() == iGreatGeneralClass then
+				return
+			end
+		end
+	end
 	local capital = player:GetCapitalCity()
 	if capital == nil then
 		return
