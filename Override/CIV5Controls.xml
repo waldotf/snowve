@@ -7681,6 +7681,7 @@
 			<PromotionPrereqOr2>PROMOTION_DRILL_2</PromotionPrereqOr2>
 			<PromotionPrereqOr3>PROMOTION_ACCURACY_1</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_BARRAGE_1</PromotionPrereqOr4>
+			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_SIEGE</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -7817,6 +7818,7 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_ACCURACY_1</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_BARRAGE_1</PromotionPrereqOr2>
+			<PromotionPrereqOr3>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr3>
 			<PediaType>PEDIA_RANGED</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_VOLLEY</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -8771,6 +8773,7 @@
 			<PromotionPrereqOr2>PROMOTION_DRILL_2</PromotionPrereqOr2>
 			<PromotionPrereqOr3>PROMOTION_HELI_AMBUSH_2</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_HELI_MOBILITY_2</PromotionPrereqOr4>
+			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CHARGE</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -9048,6 +9051,7 @@
 			<PromotionPrereqOr2>PROMOTION_DRILL_3</PromotionPrereqOr2>
 			<PromotionPrereqOr3>PROMOTION_ACCURACY_2</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_BARRAGE_2</PromotionPrereqOr4>
+			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
 			<PediaType>PEDIA_HEAL</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_MARCH</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -9596,6 +9600,7 @@
 			<PromotionPrereqOr2>PROMOTION_BARRAGE_3</PromotionPrereqOr2>
 			<PromotionPrereqOr3>PROMOTION_TARGETING_2</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_BOMBARDMENT_2</PromotionPrereqOr4>
+			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
 			<PediaType>PEDIA_RANGED</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_RANGE</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -9735,7 +9740,7 @@
 			<PromotionPrereqOr4>PROMOTION_BOMBARDMENT_1</PromotionPrereqOr4>
 			<PromotionPrereqOr5>PROMOTION_COASTAL_RAIDER_1</PromotionPrereqOr5>
 			<PromotionPrereqOr6>PROMOTION_BOARDING_PARTY_1</PromotionPrereqOr6>
-			<PromotionPrereqOr7>PROMOTION_WOLFPACK_1</PromotionPrereqOr7>
+			<PromotionPrereqOr7>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr7>
 			<PromotionPrereqOr8>PROMOTION_FLIGHT_DECK_1</PromotionPrereqOr8>
 			<PromotionPrereqOr9>PROMOTION_ARMOR_PLATING_1</PromotionPrereqOr9>
 			<PediaType>PEDIA_RANGED</PediaType>
@@ -34693,6 +34698,7 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_SHOCK_1</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_DRILL_1</PromotionPrereqOr2>
+			<PromotionPrereqOr3>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr2>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_AMBUSH_FORMATION_1</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
