@@ -928,5 +928,14 @@
 #define LEKMOD_FREE_BUILDING_FIX
 /// some optimizations from skirm mod
 #define SKIRM_OPTIMIZATIONS
+/// UIPathValid (move/attack range highlights, IsEnemyInMovementRange) stops searching past 3 turns of movement.
+/// The old check read the turn count of the plot being added, which is still 0 for plots not yet reached, so it never cut the search off
+#define SNOWVE_UI_PATH_TURN_LIMIT
+/// Civilian units take nuclear damage like military units (dying at 0 HP) instead of dying outright past NUKE_NON_COMBAT_DEATH_THRESHOLD
+#define SNOWVE_NUKE_CIVILIANS_TAKE_DAMAGE
+/// Nuclear damage to units in a city never goes below 0 (a Bomb Shelter's -50 used to heal them)
+#define SNOWVE_NUKE_UNIT_DAMAGE_NOT_NEGATIVE
+/// A city destroyed by a nuclear attack takes every unit on its tile with it
+#define SNOWVE_NUKE_DESTROYED_CITY_KILLS_UNITS
 
 #endif

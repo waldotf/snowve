@@ -457,6 +457,101 @@ end
 
 GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed)
 
+-- Fascist Art: whenever the player gains a Great General, a free Great Musician appears in their capital.
+-- There is no "unit created" GameEvent, so this listens to UnitSetXY. The DLL fires it once from inside
+-- CvUnit::init when a new unit is first placed, and at that point the unit's GetGameTurnCreated() is still 0
+-- (init sets the real turn a few lines later). That tells a brand-new Great General apart from one that is
+-- just moving, and covers every way a general appears: experience, faith, Great Person points, free units.
+local iFascistArtPolicy = GameInfoTypes["POLICY_FASCIST_ART"]
+local iGreatGeneralClass = GameInfoTypes["UNITCLASS_GREAT_GENERAL"]
+
+-- This civ's unit for a unit class: its unique unit if it has one, otherwise the class default.
+-- Returns nil if the civ can't have that class at all.
+function FascistArt_GetCivUnit(player, unitClassType)
+	local civType = GameInfo.Civilizations[player:GetCivilizationType()].Type
+	for row in GameInfo.Civilization_UnitClassOverrides{CivilizationType = civType, UnitClassType = unitClassType} do
+		if row.UnitType == nil then
+			return nil
+		end
+		return GameInfoTypes[row.UnitType]
+	end
+	return GameInfoTypes[GameInfo.UnitClasses[unitClassType].DefaultUnit]
+end
+
+function FascistArt_OnUnitSetXY(playerID, unitID, x, y)
+	local player = Players[playerID]
+	if player == nil or not player:HasPolicy(iFascistArtPolicy) or player:IsPolicyBlocked(iFascistArtPolicy) then
+		return
+	end
+	local unit = player:GetUnitByID(unitID)
+	if unit == nil or unit:GetUnitClassType() ~= iGreatGeneralClass or unit:GetGameTurnCreated() ~= 0 then
+		return
+	end
+	-- A gifted unit is a new copy created on the tile while the giver's original still stands there; it is
+	-- removed only after the copy is set up. A newly earned General never shares a tile with another player's
+	-- General, so skip it to stop a General passed between teammates from producing a Musician each time.
+	local plot = unit:GetPlot()
+	if plot ~= nil then
+		for i = 0, plot:GetNumUnits() - 1 do
+			local other = plot:GetUnit(i)
+			if other ~= nil and other:GetOwner() ~= playerID and other:GetUnitClassType() == iGreatGeneralClass then
+				return
+			end
+		end
+	end
+	local capital = player:GetCapitalCity()
+	if capital == nil then
+		return
+	end
+	local musicianType = FascistArt_GetCivUnit(player, "UNITCLASS_MUSICIAN")
+	if musicianType ~= nil then
+		player:InitUnit(musicianType, capital:GetX(), capital:GetY())
+	end
+end
+
+-- UnitSetXY fires on every step of every unit's move, so only start listening once some player actually
+-- has Fascist Art: when it is adopted, on load if a player already has it, or at the start of a turn of a player
+-- who has it. Tenets taken normally go through doAdoptPolicy, which fires PlayerAdoptPolicy; the turn check
+-- catches policies granted without it (SetHasPolicy, e.g. from IGE), from that player's next turn on. Every
+-- client sees the same adoptions, turns and save, so all clients register the listener at the same point.
+local bFascistArtListening = false
+
+function FascistArt_StartListening()
+	if not bFascistArtListening then
+		bFascistArtListening = true
+		GameEvents.UnitSetXY.Add(FascistArt_OnUnitSetXY)
+	end
+end
+
+function FascistArt_OnPolicyAdopted(playerID, policyID)
+	if policyID == iFascistArtPolicy then
+		FascistArt_StartListening()
+	end
+end
+
+function FascistArt_CheckExistingPlayers()
+	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local player = Players[playerID]
+		if player ~= nil and player:IsAlive() and player:HasPolicy(iFascistArtPolicy) then
+			FascistArt_StartListening()
+			return
+		end
+	end
+end
+
+function FascistArt_OnPlayerDoTurn(playerID)
+	if not bFascistArtListening then
+		local player = Players[playerID]
+		if player ~= nil and player:HasPolicy(iFascistArtPolicy) then
+			FascistArt_StartListening()
+		end
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(FascistArt_OnPolicyAdopted)
+GameEvents.PlayerDoTurn.Add(FascistArt_OnPlayerDoTurn)
+Events.SequenceGameInitComplete.Add(FascistArt_CheckExistingPlayers)
+
 
 local sciencePenaltyBuildingId = GameInfoTypes["BUILDING_CITY_SCIENCE_PENALTY"]
 function OnCitySettledSciencePenalty(playerID, plotX, plotY)

@@ -2551,6 +2551,11 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 				if((eAttackerOwner == NO_PLAYER || pkUnit->getOwner() != eAttackerOwner) && !pkUnit->isBarbarian())
 					uiOpposingDamageCount++;	// Count the number of non-barbarian opposing units
 
+#ifdef SNOWVE_NUKE_CIVILIANS_TAKE_DAMAGE
+				// Civilians take nuclear damage the same way military units do and die at 0 HP, instead of dying outright
+				// once the damage reaches NUKE_NON_COMBAT_DEATH_THRESHOLD. A Bomb Shelter's damage reduction covers them too.
+				pkUnit->changeDamage(kEntry.GetDamage(), eAttackerOwner);
+#else
 				if(pkUnit->IsCombatUnit() || pkUnit->IsCanAttackRanged())
 				{
 					pkUnit->changeDamage(kEntry.GetDamage(), eAttackerOwner);
@@ -2559,6 +2564,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 				{
 					pkUnit->kill(false, eAttackerOwner);
 				}
+#endif
 
 #ifdef AUI_WARNING_FIXES
 				if (pkAttacker)
@@ -2672,6 +2678,30 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 					gDLL->GameplayCitySetDamage(pkDllCity.get(), 0, pkCity->getDamage()); // to stop the fires
 					gDLL->GameplayCityDestroyed(pkDllCity.get(), NO_PLAYER);
 
+#ifdef SNOWVE_NUKE_DESTROYED_CITY_KILLS_UNITS
+					// A city wiped out by the blast takes every unit on its tile with it (CvCity::kill only removes immobile ones)
+					CvPlot* pCityPlot = pkCity->plot();
+					if (pCityPlot != NULL)
+					{
+						FFastSmallFixedList<IDInfo, 25, true, c_eCiv5GameplayDLL > cityUnits;
+						IDInfo* pCityUnitNode = pCityPlot->headUnitNode();
+						while (pCityUnitNode != NULL)
+						{
+							cityUnits.insertAtEnd(pCityUnitNode);
+							pCityUnitNode = pCityPlot->nextUnitNode(pCityUnitNode);
+						}
+						pCityUnitNode = cityUnits.head();
+						while (pCityUnitNode != NULL)
+						{
+							CvUnit* pCityUnit = ::getUnit(*pCityUnitNode);
+							pCityUnitNode = cityUnits.next(pCityUnitNode);
+							if (pCityUnit != NULL && !pCityUnit->isDelayedDeath())
+							{
+								pCityUnit->kill(false, eAttackerOwner);
+							}
+						}
+					}
+#endif
 					PlayerTypes eOldOwner = pkCity->getOwner();
 					pkCity->kill();
 
@@ -2794,6 +2824,10 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 									else
 									{
 										iNukeDamage = pkAttacker->getUnitInfo().GetNukeCityDamage(iDistance)+pLoopCity->getNukeModifier();
+#ifdef SNOWVE_NUKE_UNIT_DAMAGE_NOT_NEGATIVE
+										// A Bomb Shelter's -50 could push this below zero, which healed units in the city
+										iNukeDamage = std::max(0, iNukeDamage);
+#endif
 									}
 								}
 								CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, piDamageMembers, iMaxDamageMembers, pLoopUnit);
