@@ -352,6 +352,9 @@ Notes:
 - **(Tier 1) Fascism** (`POLICY_FORTIFIED_BORDERS`)
   - Requirements: none
   - Effect: Fascism +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness and +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards units for each National Wonder in a City.
+- **(Tier 1) Fascist Art** (`POLICY_FASCIST_ART`)
+  - Requirements: none
+  - Effect: Fascist Art Whenever you gain a <img alt="Great General" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20General.png" width="16" height="16" /> Great General, a free <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician appears in your <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 - **(Tier 1) Four Year Plan** (`POLICY_FOUR_YEAR_PLAN`)
   - Requirements: none
   - Effect: Four Year Plan +50% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> production to building buildings, however all buildings constructed with this bonus cost an additional -2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance. Workers improve tiles 50% faster.
