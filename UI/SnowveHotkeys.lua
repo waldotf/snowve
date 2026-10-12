@@ -461,15 +461,19 @@ for row in GameInfo.UnitPromotions_UnitCombats() do
 	g_ChoosablePromotions[row.PromotionType] = true;
 end
 
--- Treated as not choosable in this list even where the database still allows it
-local g_UnlistedPromotions = {
-	PROMOTION_INSTA_HEAL = true,
+-- Hidden from this list regardless of what the database says
+local g_UnlistedActions = {
+	PROMOTION_INSTA_HEAL = true,			-- no unit can choose it
+	INTERFACEMODE_MOVE_TO_TYPE = true,		-- unused
+	INTERFACEMODE_MOVE_TO_ALL = true,		-- unused
 };
 
 -- Internal actions, promotions that can't be chosen and abilities are hidden unless "Show Hidden Actions" is on
 local function IsHiddenAction( category, row )
-	if category == "UnitPromotions" then
-		return row.CannotBeChosen or row.IconAtlas == "ABILITY_ATLAS" or not g_ChoosablePromotions[row.Type] or g_UnlistedPromotions[row.Type];
+	if g_UnlistedActions[row.Type] then
+		return true;
+	elseif category == "UnitPromotions" then
+		return row.CannotBeChosen or row.IconAtlas == "ABILITY_ATLAS" or not g_ChoosablePromotions[row.Type];
 	elseif category ~= "Builds" and category ~= "Controls" then
 		return row.Visible == false;
 	end
