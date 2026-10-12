@@ -466,6 +466,9 @@ local g_UnlistedActions = {
 	PROMOTION_INSTA_HEAL = true,			-- no unit can choose it
 	INTERFACEMODE_MOVE_TO_TYPE = true,		-- unused
 	INTERFACEMODE_MOVE_TO_ALL = true,		-- unused
+	CONTROL_NEXTUNIT = true,			-- has no name text
+	CONTROL_PREVUNIT = true,			-- has no name text
+	CONTROL_SELECT_HEALTHY = true,		-- does nothing
 };
 
 -- Internal actions, promotions that can't be chosen and abilities are hidden unless "Show Hidden Actions" is on

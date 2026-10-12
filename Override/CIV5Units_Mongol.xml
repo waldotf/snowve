@@ -136,6 +136,51 @@
 			Unit Missions
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
+		<Text>
+			Diplomacy Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_MILITARY"> 
+		<Text>
+			Military Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_TECH_TREE"> 
+		<Text>
+			Tech Tree
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_NOTIFICATION_LOG"> 
+		<Text>
+			Notification Log
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_ECONOMIC"> 
+		<Text>
+			Economic Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_VICTORY"> 
+		<Text>
+			Victory Progress
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_RANGE_ATTACK"> 
+		<Text>
+			Ranged Attack
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_LEAD"> 
+		<Text>
+			Lead
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_DIE_ANIMATION"> 
+		<Text>
+			Play Death Animation
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
 		<Text>
 			Reset Turn Timer
