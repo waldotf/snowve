@@ -563,7 +563,10 @@ local function BuildHotkeyList()
 				ContextPtr:BuildInstanceForControl( "KeyEntry", instance, stackInstance.CategoryStack2 );
 
 				local tooltip = row.Help or ( category == "Builds" and row.Recommendation ) or "";
-				instance.HotkeyDescriptionLabel:LocalizeAndSetText( row.Description or row.Type or "??" );
+				-- Plain text: some descriptions carry their own color (e.g. unique improvements) for other screens
+				local name = Locale.ConvertTextKey( row.Description or row.Type or "??" );
+				name = string.gsub( string.gsub( name, "%[COLOR_[%w_]+%]", "" ), "%[ENDCOLOR%]", "" );
+				instance.HotkeyDescriptionLabel:SetText( name );
 				instance.HotkeyDescriptionLabel:LocalizeAndSetToolTip( tooltip );
 				instance.HotkeyDescriptionIcon:LocalizeAndSetToolTip( tooltip );
 				instance.HotkeyDescriptionIcon32:LocalizeAndSetToolTip( tooltip );
