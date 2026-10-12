@@ -937,5 +937,8 @@
 #define SNOWVE_NUKE_UNIT_DAMAGE_NOT_NEGATIVE
 /// A city destroyed by a nuclear attack takes every unit on its tile with it
 #define SNOWVE_NUKE_DESTROYED_CITY_KILLS_UNITS
+/// In-game hotkey manager (ported from Lekmod). Lua rebinds actions in memory through a bit-packed PreGame.SetLeaderKey call
+/// and refreshes its GameInfoActions copy with Game.UpdateActions(). Nothing is written to the game database
+#define INGAME_HOTKEY_MANAGER
 
 #endif
