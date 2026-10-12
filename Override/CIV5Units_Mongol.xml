@@ -181,6 +181,26 @@
 			Play Death Animation
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_CIVILOPEDIA"> 
+		<Text>
+			Civilopedia
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_SWAP_UNITS"> 
+		<Text>
+			Swap Units
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_AIR_SWEEP"> 
+		<Text>
+			Air Sweep
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_REBASE"> 
+		<Text>
+			Rebase
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
 		<Text>
 			Reset Turn Timer

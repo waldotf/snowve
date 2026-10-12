@@ -179,6 +179,7 @@
 		<Row>
 			<ID>3</ID>
 			<Type>MISSION_SWAP_UNITS</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_SWAP_UNITS</Description>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>0</OrderPriority>
@@ -510,6 +511,7 @@
 		<Row>
 			<ID>17</ID>
 			<Type>MISSION_AIR_SWEEP</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_AIR_SWEEP</Description>
 			<HotKey>KB_S</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -530,6 +532,7 @@
 		<Row>
 			<ID>18</ID>
 			<Type>MISSION_REBASE</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_REBASE</Description>
 			<HotKey>KB_R</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4327,6 +4330,7 @@
 		<Row>
 			<ID>29</ID>
 			<Type>CONTROL_CIVILOPEDIA</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_CIVILOPEDIA</Description>
 			<HotKey>KB_F1</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
