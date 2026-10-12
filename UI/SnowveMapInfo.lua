@@ -8,12 +8,17 @@
 -- LuaEvents.SnowveMapInfoOpen (minimap panel button).
 -------------------------------------------------
 
+-- Each line is a { name, count } pair: the name sits on the left and the count is
+-- right-aligned in its own column, so the numbers line up.
+
 local function GetIdeologyLines()
 	local ideologies = {}
 	local byBranch = {}
 	for branch in GameInfo.PolicyBranchTypes() do
 		if branch.PurchaseByLevel == true or branch.PurchaseByLevel == 1 then
-			local entry = { name = Locale.ConvertTextKey(branch.Description), count = 0 }
+			-- POLICY_BRANCH_FREEDOM -> [ICON_IDEOLOGY_FREEDOM]
+			local icon = "[ICON_IDEOLOGY_" .. string.gsub(branch.Type, "^POLICY_BRANCH_", "") .. "] "
+			local entry = { name = icon .. Locale.ConvertTextKey(branch.Description), count = 0 }
 			table.insert(ideologies, entry)
 			byBranch[branch.ID] = entry
 		end
@@ -34,9 +39,9 @@ local function GetIdeologyLines()
 
 	local lines = {}
 	for _, entry in ipairs(ideologies) do
-		table.insert(lines, string.format("%s: %d", entry.name, entry.count))
+		table.insert(lines, { entry.name, tostring(entry.count) })
 	end
-	table.insert(lines, string.format("No ideology: %d", numNone))
+	table.insert(lines, { "No ideology", tostring(numNone) })
 	return lines
 end
 
@@ -48,20 +53,22 @@ local function GetResourceName(resourceID)
 	return resource.IconString .. " " .. Locale.ConvertTextKey(resource.Description)
 end
 
+local NOT_REVEALED = { { "Not revealed in this game.", "" } }
+
 local function GetStrategicLines(counts)
 	if not counts.bStratCount then
-		return { "Not revealed in this game." }
+		return NOT_REVEALED
 	end
 	local lines = {}
 	for _, strategic in ipairs(counts.strategics) do
-		table.insert(lines, string.format("%s: %d", GetResourceName(strategic.ID), strategic.count))
+		table.insert(lines, { GetResourceName(strategic.ID), tostring(strategic.count) })
 	end
 	return lines
 end
 
 local function GetLuxuryLines(counts)
 	if not counts.bLuxuryCount then
-		return { "Not revealed in this game." }
+		return NOT_REVEALED
 	end
 	local luxuries = {}
 	for resourceID, count in pairs(counts.luxuries) do
@@ -75,22 +82,28 @@ local function GetLuxuryLines(counts)
 		return Locale.Compare(a.name, b.name) == -1
 	end)
 
-	local lines = { string.format("%d types", #luxuries) }
+	local lines = { { "Types", tostring(#luxuries) } }
 	for _, lux in ipairs(luxuries) do
-		table.insert(lines, string.format("%s x%d", lux.name, lux.count))
+		table.insert(lines, { lux.name, "x" .. lux.count })
 	end
 	return lines
 end
 
-local function AddSection(text, title, lines)
-	if text ~= "" then
-		text = text .. "[NEWLINE][NEWLINE]"
+local function AddLine(name, count)
+	local instance = {}
+	ContextPtr:BuildInstanceForControl( "InfoLine", instance, Controls.InfoStack )
+	instance.NameLabel:SetText( name )
+	instance.CountLabel:SetText( count )
+end
+
+local function AddSection(title, lines, bFirst)
+	if not bFirst then
+		ContextPtr:BuildInstanceForControl( "SectionGap", {}, Controls.InfoStack )
 	end
-	text = text .. "[COLOR_POSITIVE_TEXT]" .. title .. "[ENDCOLOR]"
+	AddLine( "[COLOR_POSITIVE_TEXT]" .. title .. "[ENDCOLOR]", "" )
 	for _, line in ipairs(lines) do
-		text = text .. "[NEWLINE]  " .. line
+		AddLine( "  " .. line[1], line[2] )
 	end
-	return text
 end
 
 local function Refresh()
@@ -98,11 +111,12 @@ local function Refresh()
 	local counts = { bLuxuryCount = false, bStratCount = false, luxuries = {}, strategics = {} }
 	LuaEvents.SnowveRevealCountsRequest(counts)
 
-	local text = ""
-	text = AddSection(text, "Strategic resources on your side", GetStrategicLines(counts))
-	text = AddSection(text, "Luxuries on your side", GetLuxuryLines(counts))
-	text = AddSection(text, "Players by ideology", GetIdeologyLines())
-	Controls.InfoLabel:SetText(text)
+	Controls.InfoStack:DestroyAllChildren()
+	AddSection("Strategic resources on your side", GetStrategicLines(counts), true)
+	AddSection("Luxuries on your side", GetLuxuryLines(counts))
+	AddSection("Players by ideology", GetIdeologyLines())
+	-- Room below the last line so it is not flush with the bottom of the scroll area
+	ContextPtr:BuildInstanceForControl( "SectionGap", {}, Controls.InfoStack )
 
 	Controls.InfoStack:CalculateSize()
 	Controls.InfoStack:ReprocessAnchoring()
