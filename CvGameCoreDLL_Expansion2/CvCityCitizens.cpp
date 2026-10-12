@@ -1321,18 +1321,18 @@ int CvCityCitizens::GetSpecialistValue(SpecialistTypes eSpecialist)
 #ifdef AUI_CITIZENS_GET_VALUE_SPLIT_EXCESS_FOOD_MUTLIPLIER
 	int iFoodYieldValue = /*12*/ GC.getAI_CITIZEN_VALUE_FOOD();
 #else
-	int iFoodYieldValue = (GC.getAI_CITIZEN_VALUE_FOOD() * (pPlayer->specialistYield(eSpecialist, YIELD_FOOD) + iFoodConsumptionBonus));
+	int iFoodYieldValue = (GC.getAI_CITIZEN_VALUE_FOOD() * (m_pCity->getSpecialistYield(eSpecialist, YIELD_FOOD) + iFoodConsumptionBonus));
 #endif
-	int iProductionYieldValue = (GC.getAI_CITIZEN_VALUE_PRODUCTION() * pPlayer->specialistYield(eSpecialist, YIELD_PRODUCTION));
+	int iProductionYieldValue = (GC.getAI_CITIZEN_VALUE_PRODUCTION() * m_pCity->getSpecialistYield(eSpecialist, YIELD_PRODUCTION));
 #ifdef AUI_CITIZENS_GOLD_YIELD_COUNTS_AS_SCIENCE_WHEN_IN_DEFICIT
-	int iGoldYieldValue = (pPlayer->specialistYield(eSpecialist, YIELD_GOLD));
-	int iScienceYieldValue = (pPlayer->specialistYield(eSpecialist, YIELD_SCIENCE));
+	int iGoldYieldValue = (m_pCity->getSpecialistYield(eSpecialist, YIELD_GOLD));
+	int iScienceYieldValue = (m_pCity->getSpecialistYield(eSpecialist, YIELD_SCIENCE));
 #else
-	int iGoldYieldValue = (GC.getAI_CITIZEN_VALUE_GOLD() * pPlayer->specialistYield(eSpecialist, YIELD_GOLD));
-	int iScienceYieldValue = (GC.getAI_CITIZEN_VALUE_SCIENCE() * pPlayer->specialistYield(eSpecialist, YIELD_SCIENCE));
+	int iGoldYieldValue = (GC.getAI_CITIZEN_VALUE_GOLD() * m_pCity->getSpecialistYield(eSpecialist, YIELD_GOLD));
+	int iScienceYieldValue = (GC.getAI_CITIZEN_VALUE_SCIENCE() * m_pCity->getSpecialistYield(eSpecialist, YIELD_SCIENCE));
 #endif
 	int iCultureYieldValue = (GC.getAI_CITIZEN_VALUE_CULTURE() * m_pCity->GetCultureFromSpecialist(eSpecialist)); 
-	int iFaithYieldValue = (GC.getAI_CITIZEN_VALUE_FAITH() * pPlayer->specialistYield(eSpecialist, YIELD_FAITH));
+	int iFaithYieldValue = (GC.getAI_CITIZEN_VALUE_FAITH() * m_pCity->getSpecialistYield(eSpecialist, YIELD_FAITH));
 #ifdef AUI_CITIZENS_GET_SPECIALIST_VALUE_ACCOUNT_FOR_GURUSHIP
 	if (pReligion)
 	{
@@ -1482,7 +1482,7 @@ int CvCityCitizens::GetSpecialistValue(SpecialistTypes eSpecialist)
 	// How much surplus food are we making?
 	int iExcessFoodTimes100 = m_pCity->getYieldRateTimes100(YIELD_FOOD, false) - (m_pCity->foodConsumption() * 100);
 #if defined(AUI_CITIZENS_GET_VALUE_SPLIT_EXCESS_FOOD_MUTLIPLIER) || defined(AUI_CITIZENS_GET_VALUE_ALTER_FOOD_VALUE_IF_FOOD_PRODUCTION) || defined(AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS)
-	int iSpecialistBaseFoodYield = pPlayer->specialistYield(eSpecialist, YIELD_FOOD);
+	int iSpecialistBaseFoodYield = m_pCity->getSpecialistYield(eSpecialist, YIELD_FOOD);
 #ifdef AUI_CITIZENS_GET_SPECIALIST_VALUE_ACCOUNT_FOR_GURUSHIP
 	if (pReligion)
 		iSpecialistBaseFoodYield += pReligion->m_Beliefs.GetYieldChangeAnySpecialist(YIELD_FOOD) * 100;

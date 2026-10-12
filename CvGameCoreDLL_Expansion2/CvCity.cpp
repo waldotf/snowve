@@ -2168,7 +2168,7 @@ void CvCity::doTurn()
 
 				for(int iJ = 0; iJ < GC.getNumSpecialistInfos(); iJ++)
 				{
-					iCount += (GET_PLAYER(getOwner()).specialistYield(((SpecialistTypes)iJ), ((YieldTypes)iI)) * (GetCityCitizens()->GetSpecialistCount((SpecialistTypes)iJ)));
+					iCount += (getSpecialistYield(((SpecialistTypes)iJ), ((YieldTypes)iI)) * (GetCityCitizens()->GetSpecialistCount((SpecialistTypes)iJ)));
 				}
 
 				for(int iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
@@ -11638,7 +11638,21 @@ void CvCity::changeLocalSpecialistYieldChange(YieldTypes eIndex, int iChange)
 	if(iChange != 0)
 	{
 		m_aiLocalSpecialistYieldChange.setAt(eIndex, m_aiLocalSpecialistYieldChange[eIndex] + iChange);
+		// Re-apply to specialists already working in this city, as CvPlayer::changeSpecialistExtraYield does
+		updateExtraSpecialistYield(eIndex);
 	}
+}
+
+// Yield of one specialist in this city: the player-wide value plus this city's local specialist yields - Ashwin
+int CvCity::getSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const
+{
+	VALIDATE_OBJECT
+	int iYield = GET_PLAYER(getOwner()).specialistYield(eSpecialist, eYield);
+	if(eSpecialist != GC.getDEFAULT_SPECIALIST())
+	{
+		iYield += getLocalSpecialistYieldChange(eYield);
+	}
+	return iYield;
 }
 
 //	--------------------------------------------------------------------------------
