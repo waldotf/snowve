@@ -276229,10 +276229,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_ACCURACY_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
