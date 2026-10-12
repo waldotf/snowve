@@ -98,5 +98,10 @@
 		</ShowOnMouseOver>
 	</Button>
 
+	<!-- Opens the hotkey manager (UI/SnowveHotkeys). Placed above the streamer panel toggle by MiniMapPanel.lua -->
+	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,181" Size="45,45" Style="SmallButton" ID="HotkeysButton" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT" >
+		<Label Anchor="C,C" Offset="0,0" String="Keys" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+	</GridButton>
+
 
 </Context>

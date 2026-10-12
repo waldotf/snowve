@@ -1,0 +1,636 @@
+-------------------------------------------------
+-- Snowve Hotkeys
+--
+-- In-game hotkey manager, ported from Lekmod's OptionsMenu hotkey tab
+-- (EnormousApplePie/Lekmod, ImmoSS) as its own context so no UI file
+-- that EUI or the base game also ships has to be overridden.
+--
+-- Rebinding goes through the DLL (INGAME_HOTKEY_MANAGER): PreGame.SetLeaderKey
+-- with the top 4 bits of the player index set to 0001 updates one action's
+-- hotkey in memory. Nothing is written to the game database, so the DB still
+-- holds the defaults and Reset reads them straight from GameInfo.
+--
+-- Bindings are saved per user in the "SnowveHotkeyManager" user data, keyed
+-- by category and action Type so they survive ID changes. Lekmod uses its own
+-- "IngameHotkeyManager" store, which Snowve never opens.
+--
+-- Loaded from InGame.lua. Saved bindings are applied when the context loads;
+-- the screen is opened by LuaEvents.SnowveHotkeysOpen (minimap panel button).
+-------------------------------------------------
+include( "IconSupport" );
+
+local g_HotkeyData = Modding.OpenUserData( "SnowveHotkeyManager", 1 );
+local STORE_PREFIX = "hk_";
+local SHOW_HIDDEN_KEY = "bShowHiddenActions";
+
+-- Index = ActionSubTypes value in the DLL (ACTIONSUBTYPE_INTERFACEMODE = 0, ...)
+local Categories = { [0] = "InterfaceModes", "Commands", "Builds", "UnitPromotions", "Specialists", "Controls", "Automates", "Missions" };
+-- Not shown in the screen (same as Lekmod)
+local HiddenCategories = { Specialists = true, Automates = true };
+
+local CategoryText = {
+	InterfaceModes = "TXT_KEY_SNOWVE_HOTKEYS_CAT_INTERFACEMODES",
+	Commands = "TXT_KEY_SNOWVE_HOTKEYS_CAT_COMMANDS",
+	Builds = "TXT_KEY_SNOWVE_HOTKEYS_CAT_BUILDS",
+	UnitPromotions = "TXT_KEY_SNOWVE_HOTKEYS_CAT_UNITPROMOTIONS",
+	Controls = "TXT_KEY_SNOWVE_HOTKEYS_CAT_CONTROLS",
+	Missions = "TXT_KEY_SNOWVE_HOTKEYS_CAT_MISSIONS",
+};
+
+local g_StackChildren = {};		-- [cat][id] = KeyEntry instance
+local g_CategoryStacks = {};	-- [cat] = CategoryStackInstance
+local g_CurrentEditable = nil;	-- KeyEntry instance being edited
+local g_ListenInput = false;
+local g_InputSeq = { false, false, false, "" };	-- ctrl, alt, shift, KB_ key name
+local g_bShowHidden = ( g_HotkeyData.GetValue( SHOW_HIDDEN_KEY ) == 1 );
+
+-- Map from the game's KB_ hotkey names to { virtual key code, VK name, display text }
+local g_KeyMap = {
+	KB_MOUSE_LBUTTON = {1, "VK_LBUTTON", "LMB"}, --//not used
+	KB_MOUSE_RBUTTON = {2, "VK_RBUTTON", "RMB"}, --//not used
+	KB_CANCEL = {},
+	KB_MOUSE_MIDDLEBUTTON = {4, "VK_MBUTTON", "MMB"}, --//not used
+	KB_MOUSE_XBUTTON1 = {}, --//not used
+	KB_MOUSE_XBUTTON2 = {}, --//not used
+	KB_UNUSED_07 = {}, --//not used
+	KB_BACKSPACE = {8, "VK_BACK", "Backspace"},
+	KB_TAB = {9, "VK_TAB", "TAB"},
+	KB_UNUSED_0A = {},
+	KB_UNUSED_0B = {},
+	KB_CLEAR = {12, "VK_CLEAR", "CLEAR"},
+	KB_RETURN = {13, "VK_RETURN", "Enter"},
+	KB_UNUSED_0E = {},
+	KB_UNUSED_0F = {},
+	KB_SHIFT = {16, "VK_SHIFT", "..."},
+	KB_CTRL = {17, "VK_CONTROL", "..."},
+	KB_ALT = {18, "VK_MENU", "..."},
+	KB_PAUSE = {19, "VK_PAUSE", "Pause Break"},
+	KB_CAPSLOCK = {20, "VK_CAPITAL", "Caps Lock"},
+	KB_KANA = {}, --//language key
+	KB_UNUSED_16 = {},
+	KB_JUNJA = {}, --//Language key
+	KB_FINAL = {}, --//Language key
+	KB_HANJA = {},  --//Language key
+	KB_UNUSED_1A = {},
+	KB_ESCAPE = {27, "VK_ESCAPE", "Esc"},
+	KB_CONVERT = {}, --//language key
+	KB_NONCONVERT = {}, --//language key
+	KB_ACCEPT = {}, --//language key
+	KB_MODECHANGE = {}, --//language key
+	KB_SPACE = {32, "VK_SPACE", "Spacebar"},
+	KB_PGUP = {33, "VK_PRIOR", "Page Up"},
+	KB_PGDN = {34, "VK_NEXT", "Page Down"},
+	KB_END = {35, "VK_END", "End"},
+	KB_HOME = {36, "VK_HOME", "Home"},
+	KB_LEFT = {37, "VK_LEFT", "Left Arrow"},
+	KB_UP = {38, "VK_UP", "Up Arrow"},
+	KB_RIGHT = {39, "VK_RIGHT", "Right Arrow"},
+	KB_DOWN = {40, "VK_DOWN", "Down Arrow"},
+	KB_SELECT = {41, "VK_SELECT", "SELECT"},
+	KB_PRINT = {42, "VK_PRINT", "PRINT"},
+	KB_EXECUTE = {43, "VK_EXECUTE ", "EXECUTE"},
+	KB_PRINTSCRN = {44, "VK_SNAPSHOT", "Print Screen"},
+	KB_INSERT = {45, "VK_INSERT", "Insert"},
+	KB_DELETE = {46, "VK_DELETE", "Delete"},
+	KB_HELP = {47, "VK_HELP", "HELP"},
+	KB_0 = {48, "0", "0"},
+	KB_1 = {49, "1", "1"},
+	KB_2 = {50, "2", "2"},
+	KB_3 = {51, "3", "3"},
+	KB_4 = {52, "4", "4"},
+	KB_5 = {53, "5", "5"},
+	KB_6 = {54, "6", "6"},
+	KB_7 = {55, "7", "7"},
+	KB_8 = {56, "8", "8"},
+	KB_9 = {57, "9", "9"},
+	KB_UNUSED_3A = {},
+	KB_UNUSED_3B = {},
+	KB_UNUSED_3C = {},
+	KB_UNUSED_3D = {},
+	KB_UNUSED_3E = {},
+	KB_UNUSED_3F = {},
+	KB_UNUSED_40 = {},
+	KB_A = {65, "A", "A"},
+	KB_B = {66, "B", "B"},
+	KB_C = {67, "C", "C"},
+	KB_D = {68, "D", "D"},
+	KB_E = {69, "E", "E"},
+	KB_F = {70, "F", "F"},
+	KB_G = {71, "G", "G"},
+	KB_H = {72, "H", "H"},
+	KB_I = {73, "I", "I"},
+	KB_J = {74, "J", "J"},
+	KB_K = {75, "K", "K"},
+	KB_L = {76, "L", "L"},
+	KB_M = {77, "M", "M"},
+	KB_N = {78, "N", "N"},
+	KB_O = {79, "O", "O"},
+	KB_P = {80, "P", "P"},
+	KB_Q = {81, "Q", "Q"},
+	KB_R = {82, "R", "R"},
+	KB_S = {83, "S", "S"},
+	KB_T = {84, "T", "T"},
+	KB_U = {85, "U", "U"},
+	KB_V = {86, "V", "V"},
+	KB_W = {87, "W", "W"},
+	KB_X = {88, "X", "X"},
+	KB_Y = {89, "Y", "Y"},
+	KB_Z = {90, "Z", "Z"},
+	KB_LWIN = {91, "VK_LWIN", "[COLOR_GREY]L WIN"},
+	KB_RWIN = {92, "VK_RWIN", "[COLOR_GREY]R WIN"},
+	KB_APPS = {93, "VK_APPS", "[COLOR_GREY]APPS"},
+	KB_UNUSED_5E = {},
+	KB_SLEEP = {},
+	KB_NUMPAD0 = {96, "VK_NUMPAD0", "NUMPAD 0"},
+	KB_NUMPAD1 = {97, "VK_NUMPAD1", "NUMPAD 1"},
+	KB_NUMPAD2 = {98, "VK_NUMPAD2", "NUMPAD 2"},
+	KB_NUMPAD3 = {99, "VK_NUMPAD3", "NUMPAD 3"},
+	KB_NUMPAD4 = {100, "VK_NUMPAD4", "NUMPAD 4"},
+	KB_NUMPAD5 = {101, "VK_NUMPAD5", "NUMPAD 5"},
+	KB_NUMPAD6 = {102, "VK_NUMPAD6", "NUMPAD 6"},
+	KB_NUMPAD7 = {103, "VK_NUMPAD7", "NUMPAD 7"},
+	KB_NUMPAD8 = {104, "VK_NUMPAD8", "NUMPAD 8"},
+	KB_NUMPAD9 = {105, "VK_NUMPAD9", "NUMPAD 9"},
+	KB_NUMPADSTAR = {106, "VK_MULTIPLY", "NUMPAD *"},
+	KB_NUMPADPLUS = {107, "VK_ADD", "NUMPAD +"},
+	KB_SEPERATOR = {108, "VK_SEPARATOR", "SEPARATOR"},
+	KB_NUMPADMINUS = {109, "VK_SUBTRACT", "NUMPAD -"},
+	KB_NUMPADPERIOD = {110, "VK_DECIMAL", "[COLOR_GREY]NUMPAD ."},
+	KB_NUMPADSLASH = {111, "VK_DIVIDE", "[COLOR_GREY]NUMPAD /"},
+	KB_F1 = {112, "VK_F1", "F1"},
+	KB_F2 = {113, "VK_F2", "F2"},
+	KB_F3 = {114, "VK_F3", "F3"},
+	KB_F4 = {115, "VK_F4", "F4"},
+	KB_F5 = {116, "VK_F5", "F5"},
+	KB_F6 = {117, "VK_F6", "F6"},
+	KB_F7 = {118, "VK_F7", "F7"},
+	KB_F8 = {119, "VK_F8", "F8"},
+	KB_F9 = {120, "VK_F9", "F9"},
+	KB_F10 = {121, "VK_F10", "F10"},
+	KB_F11 = {122, "VK_F11", "F11"},
+	KB_F12 = {123, "VK_F12", "F12"},
+	KB_F13 = {124, "VK_F13", "[COLOR_GREY]F13"},
+	KB_F14 = {125, "VK_F14", "[COLOR_GREY]F14"},
+	KB_F15 = {126, "VK_F15", "[COLOR_GREY]F15"},
+	KB_F16 = {127, "VK_F16", "[COLOR_GREY]F16"},
+	KB_F17 = {128, "VK_F17", "[COLOR_GREY]F17"},
+	KB_F18 = {129, "VK_F18", "[COLOR_GREY]F18"},
+	KB_F19 = {130, "VK_F19", "[COLOR_GREY]F19"},
+	KB_F20 = {131, "VK_F20", "[COLOR_GREY]F20"},
+	KB_F21 = {132, "VK_F21", "[COLOR_GREY]F21"},
+	KB_F22 = {133, "VK_F22", "[COLOR_GREY]F22"},
+	KB_F23 = {134, "VK_F23", "[COLOR_GREY]F23"},
+	KB_F24 = {135, "VK_F24", "[COLOR_GREY]F24"},
+	KB_UNUSED_88 = {},
+	KB_UNUSED_89 = {},
+	KB_UNUSED_8A = {},
+	KB_UNUSED_8B = {},
+	KB_UNUSED_8C = {},
+	KB_UNUSED_8D = {},
+	KB_UNUSED_8E = {},
+	KB_UNUSED_8F = {},
+	KB_NUMLOCK = {144, "VK_NUMLOCK", "Num Lock"},
+	KB_SCROLL = {145, "VK_SCROLL", "Scroll Lock"},
+	KB_UNUSED_92_OEM = {},
+	KB_UNUSED_93_OEM = {},
+	KB_UNUSED_94_OEM = {},
+	KB_UNUSED_95_OEM = {},
+	KB_UNUSED_96_OEM = {},
+	KB_UNUSED_97 = {},
+	KB_UNUSED_98 = {},
+	KB_UNUSED_99 = {},
+	KB_UNUSED_9A = {},
+	KB_UNUSED_9B = {},
+	KB_UNUSED_9C = {},
+	KB_UNUSED_9D = {},
+	KB_UNUSED_9E = {},
+	KB_UNUSED_9F = {},
+	KB_LSHIFT = {160, "VK_LSHIFT", "[COLOR_GREY]L SHIFT"},
+	KB_RSHIFT = {161, "VK_RSHIFT", "[COLOR_GREY]R SHIFT"},
+	KB_LCTRL = {162, "VK_LCONTROL", "[COLOR_GREY]L CONTROL"},
+	KB_RCTRL = {163, "VK_RCONTROL", "[COLOR_GREY]R CONTROL"},
+	KB_LMENU = {164, "VK_LMENU", "[COLOR_GREY]L ALT"},
+	KB_RMENU = {165, "VK_RMENU", "[COLOR_GREY]R ALT"},
+	KB_BROWSER_BACK = {166, "VK_BROWSER_BACK", "[COLOR_GREY]BROWSER BACK"},
+	KB_BROWSER_FORWARD = {167, "VK_BROWSER_FORWARD", "[COLOR_GREY]BROWSER FORWARD"},
+	KB_BROWSER_REFRESH = {168, "VK_BROWSER_REFRESH", "[COLOR_GREY]BROWSER REFRESH"},
+	KB_BROWSER_STOP = {169, "VK_BROWSER_STOP", "[COLOR_GREY]BROWSER STOP"},
+	KB_BROWSER_SEARCH = {170, "VK_BROWSER_SEARCH", "[COLOR_GREY]BROWSER SEARCH"},
+	KB_BROWSER_FAVORITES = {171, "VK_BROWSER_FAVORITES", "[COLOR_GREY]BROWSER FAVORITES"},
+	KB_BROWSER_HOME = {172, "VK_BROWSER_HOME", "[COLOR_GREY]BROWSER HOME"},
+	KB_VOLUME_MUTE = {173, "VK_VOLUME_MUTE", "[COLOR_GREY]VOLUME MUTE"},
+	KB_VOLUMEDOWN = {174, "VK_VOLUME_DOWN", "VOLUME DOWN"},
+	KB_VOLUMEUP = {175, "VK_VOLUME_UP", "VOLUME UP"},
+	KB_MEDIA_NEXT_TRACK = {176, "VK_MEDIA_NEXT_TRACK", "[COLOR_GREY]NEXT TRACK"},
+	KB_MEDIA_PREV_TRACK = {177, "VK_MEDIA_PREV_TRACK", "[COLOR_GREY]PREVIOUS TRACK"},
+	KB_MEDIA_STOP = {178, "VK_MEDIA_STOP", "[COLOR_GREY]STOP MEDIA"},
+	KB_MEDIA_PLAY = {179, "VK_MEDIA_PLAY_PAUSE", "[COLOR_GREY]PLAY/PAUSE MEDIA"},
+	KB_LAUNCH_MAIL = {180, "VK_LAUNCH_MAIL", "[COLOR_GREY]START MAIL"},
+	KB_LAUNCH_MEDIA_SELECT = {181, "VK_LAUNCH_MEDIA_SELECT", "[COLOR_GREY]SELECT MEDIA"},
+	KB_LAUNCH_APP1 = {182, "VK_LAUNCH_APP1", "[COLOR_GREY]START APP1"},
+	KB_LAUNCH_APP2 = {183, "VK_LAUNCH_APP2", "[COLOR_GREY]START APP2"},
+	KB_UNUSED_B8 = {},
+	KB_UNUSED_B9 = {},
+	KB_SEMICOLON = {186, "VK_OEM_1", ";"}, --//semicolon for US keyboards
+	KB_EQUALS = {187, "VK_OEM_PLUS", "="}, --//plus key in US
+	KB_COMMA = {188, "VK_OEM_COMMA", ","}, --//comma key in US
+	KB_MINUS = {189, "VK_OEM_MINUS", "-"}, --//minus key in US
+	KB_PERIOD = {190, "VK_OEM_PERIOD", "."}, --//period key in US
+	KB_SLASH = {191, "VK_OEM_2", "/"}, --//question mark key in US
+	KB_GRAVE = {192, "VK_OEM_3", "~"}, --//tidle key in US
+
+	KB_LBRACKET = {219, "VK_OEM_4", "{"}, --//left bracket
+	KB_BACKSLASH = {220, "VK_OEM_5", "\\"}, --//backslash
+	KB_RBRACKET = {221, "VK_OEM_6", "}"}, --//right bracket
+	KB_APOSTROPHE = {222, "VK_OEM_7", "\'"}, --//quotation key
+	KB_OEM_8 = {223, "VK_OEM_8", "VK_OEM_8"}, --//misc keys
+
+	KB_LASTINPUT = {},
+};
+
+-------------------------------------------------
+-- Display
+-------------------------------------------------
+local function KeySequenceToString( key, bCtrl, bAlt, bShift )
+	local str = "";
+	if bCtrl then
+		str = str .. "Ctrl + ";
+	end
+	if bAlt then
+		str = str .. "Alt + ";
+	end
+	if bShift then
+		str = str .. "Shift + ";
+	end
+	local keyText = key and g_KeyMap[key] and g_KeyMap[key][3];
+	return str .. ( keyText or "--" );
+end
+
+local function HotkeyToString( HK )
+	return KeySequenceToString( HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown );
+end
+
+-------------------------------------------------
+-- Defaults and saved bindings
+-------------------------------------------------
+-- The game database is never changed, so GameInfo always has the default
+local function GetDefaultHotkey( cat, id )
+	local row = GameInfo[Categories[cat]][id];
+	if row == nil then
+		return {};
+	end
+	return { HotKey = row.HotKey, CtrlDown = row.CtrlDown == true, AltDown = row.AltDown == true, ShiftDown = row.ShiftDown == true };
+end
+
+local function StoreName( cat, actionType )
+	return STORE_PREFIX .. Categories[cat] .. "_" .. actionType;
+end
+
+-- Value format: KEY|ctrl|alt|shift, e.g. "KB_F|1|0|0"
+local function EncodeHotkey( key, bCtrl, bAlt, bShift )
+	return string.format( "%s|%d|%d|%d", key or "", bCtrl and 1 or 0, bAlt and 1 or 0, bShift and 1 or 0 );
+end
+
+local function DecodeHotkey( value )
+	if type( value ) ~= "string" then
+		return nil;
+	end
+	local key, ctrl, alt, shift = string.match( value, "^([^|]*)|(%d)|(%d)|(%d)$" );
+	if ctrl == nil then
+		return nil;
+	end
+	return { HotKey = key, CtrlDown = ctrl == "1", AltDown = alt == "1", ShiftDown = shift == "1" };
+end
+
+-- returns cat, actionType for a store name, or nil
+local function ParseStoreName( name )
+	for cat, category in pairs( Categories ) do
+		local prefix = STORE_PREFIX .. category .. "_";
+		if string.sub( name, 1, #prefix ) == prefix then
+			return cat, string.sub( name, #prefix + 1 );
+		end
+	end
+	return nil;
+end
+
+local function GetSavedHotkey( cat, id )
+	local row = GameInfo[Categories[cat]][id];
+	if row == nil then
+		return nil;
+	end
+	return DecodeHotkey( g_HotkeyData.GetValue( StoreName( cat, row.Type ) ) );
+end
+
+local function GetHotkey( cat, id )
+	return GetSavedHotkey( cat, id ) or GetDefaultHotkey( cat, id );
+end
+
+local function SaveHotkey( cat, id, HK )
+	local row = GameInfo[Categories[cat]][id];
+	if row ~= nil then
+		g_HotkeyData.SetValue( StoreName( cat, row.Type ), EncodeHotkey( HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown ) );
+	end
+end
+
+local function DeleteSavedHotkey( name )
+	for _ in g_HotkeyData.Query( string.format( "DELETE FROM SimpleValues WHERE Name = '%s'", string.gsub( name, "'", "''" ) ) ) do
+	end
+end
+
+-- Pack the arguments into one integer and send them to the DLL through PreGame.SetLeaderKey:
+-- bits 28-31 = 0001 (hotkey channel), 24-27 = category, 8-23 = action ID, 6 = Ctrl, 5 = Alt, 4 = Shift
+local function ApplyHotkey( cat, id, HK )
+	if cat < 0 or cat > 15 or id < 0 or id > 65535 then
+		print( "SnowveHotkeys: action out of range", cat, id );
+		return;
+	end
+	local packed = ( 2 ^ 28 ) + ( cat * 2 ^ 24 ) + ( id * 2 ^ 8 ) + ( ( HK.CtrlDown and 1 or 0 ) * 2 ^ 6 ) + ( ( HK.AltDown and 1 or 0 ) * 2 ^ 5 ) + ( ( HK.ShiftDown and 1 or 0 ) * 2 ^ 4 );
+	PreGame.SetLeaderKey( packed, HK.HotKey or "" );
+end
+
+-- Send every saved binding to the DLL
+local function ApplySavedHotkeys()
+	local applied = 0;
+	for row in g_HotkeyData.Query( "SELECT Name, Value FROM SimpleValues WHERE Name LIKE '" .. STORE_PREFIX .. "%'" ) do
+		local cat, actionType = ParseStoreName( row.Name );
+		local HK = DecodeHotkey( row.Value );
+		local info = cat and GameInfo[Categories[cat]][actionType];
+		if info ~= nil and HK ~= nil then
+			ApplyHotkey( cat, info.ID, HK );
+			applied = applied + 1;
+		end
+	end
+	print( string.format( "SnowveHotkeys: applied %d saved binding(s)", applied ) );
+end
+
+-------------------------------------------------
+-- Editing
+-------------------------------------------------
+local function ShowEntryIdle( entry, HK )
+	entry.HotkeyEditFrontLabel:SetText( HotkeyToString( HK ) );
+	entry.HotkeyEditButtonsBox:SetHide( true );
+	entry.HotkeyOuterBox:SetColorVal( 255/255, 255/255, 200/255, 255/255 );	-- COLOR_BEIGE
+end
+
+local function StopEditing()
+	g_ListenInput = false;
+	if g_CurrentEditable ~= nil then
+		local cat = g_CurrentEditable.HotkeyEditButton:GetVoid1();
+		local id = g_CurrentEditable.HotkeyEditButton:GetVoid2();
+		ShowEntryIdle( g_CurrentEditable, GetHotkey( cat, id ) );
+		g_CurrentEditable = nil;
+	end
+end
+
+function OnHotkeyEditMode( cat, id )
+	StopEditing();
+	g_InputSeq = { false, false, false, "" };
+	local entry = g_StackChildren[cat][id];
+	entry.HotkeyEditFrontLabel:LocalizeAndSetText( "TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE" );
+	entry.HotkeyEditButtonsBox:SetHide( false );
+	entry.HotkeyOuterBox:SetColorVal( 231/255, 213/255, 0/255, 255/255 );	-- COLOR_YIELD_GOLD
+	g_CurrentEditable = entry;
+	g_ListenInput = true;
+end
+
+function OnConfirmEditClick( cat, id )
+	g_ListenInput = false;
+	if g_CurrentEditable ~= nil then
+		local HK = { HotKey = g_InputSeq[4], CtrlDown = g_InputSeq[1], AltDown = g_InputSeq[2], ShiftDown = g_InputSeq[3] };
+		ApplyHotkey( cat, id, HK );
+		SaveHotkey( cat, id, HK );
+		ShowEntryIdle( g_CurrentEditable, HK );
+		g_CurrentEditable = nil;
+	end
+end
+
+function OnCancelEditClick( cat, id )
+	StopEditing();
+end
+
+function OnResetHotkeyClick( cat, id )
+	g_ListenInput = false;
+	local row = GameInfo[Categories[cat]][id];
+	if row ~= nil then
+		DeleteSavedHotkey( StoreName( cat, row.Type ) );
+	end
+	local HK = GetDefaultHotkey( cat, id );
+	ApplyHotkey( cat, id, HK );
+	if g_CurrentEditable ~= nil then
+		ShowEntryIdle( g_CurrentEditable, HK );
+		g_CurrentEditable = nil;
+	end
+end
+
+function OnResetAllHotkeysClick()
+	StopEditing();
+	local names = {};
+	for row in g_HotkeyData.Query( "SELECT Name FROM SimpleValues WHERE Name LIKE '" .. STORE_PREFIX .. "%'" ) do
+		table.insert( names, row.Name );
+	end
+	for _, name in ipairs( names ) do
+		DeleteSavedHotkey( name );
+		local cat, actionType = ParseStoreName( name );
+		local info = cat and GameInfo[Categories[cat]][actionType];
+		if info ~= nil then
+			local HK = GetDefaultHotkey( cat, info.ID );
+			ApplyHotkey( cat, info.ID, HK );
+			if g_StackChildren[cat] ~= nil and g_StackChildren[cat][info.ID] ~= nil then
+				ShowEntryIdle( g_StackChildren[cat][info.ID], HK );
+			end
+		end
+	end
+	Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
+end
+Controls.ResetAllHotkeysButton:RegisterCallback( Mouse.eLClick, function()
+	StopEditing();
+	Controls.ConfirmResetAllHotkeysPopup:SetHide( false );
+end );
+Controls.ConfirmResetAllHotkeysYes:RegisterCallback( Mouse.eLClick, OnResetAllHotkeysClick );
+Controls.ConfirmResetAllHotkeysNo:RegisterCallback( Mouse.eLClick, function()
+	Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
+end );
+
+-------------------------------------------------
+-- List
+-------------------------------------------------
+-- Internal actions, embedded promotions and abilities are hidden unless "Show Hidden Actions" is on
+local function IsHiddenAction( category, row )
+	if category == "UnitPromotions" then
+		return row.CannotBeChosen or row.IconAtlas == "ABILITY_ATLAS";
+	elseif category ~= "Builds" and category ~= "Controls" then
+		return row.Visible == false;
+	end
+	return false;
+end
+
+local function RefreshLayout()
+	for _, stackInstance in pairs( g_CategoryStacks ) do
+		stackInstance.CategoryStack2:CalculateSize();
+		stackInstance.CategoryStack2:ReprocessAnchoring();
+		stackInstance.Root:SetSizeY( stackInstance.CategoryStack2:GetSizeY() );
+	end
+	Controls.HotkeysStack:CalculateSize();
+	Controls.HotkeysStack:ReprocessAnchoring();
+	Controls.ScrollPanel:CalculateInternalSize();
+end
+
+function OnShowHiddenCheckbox( bIsChecked )
+	g_bShowHidden = bIsChecked;
+	g_HotkeyData.SetValue( SHOW_HIDDEN_KEY, bIsChecked and 1 or 0 );
+	for cat, entries in pairs( g_StackChildren ) do
+		local category = Categories[cat];
+		for id, entry in pairs( entries ) do
+			if IsHiddenAction( category, GameInfo[category][id] ) then
+				entry.Root:SetHide( not bIsChecked );
+			end
+		end
+	end
+	RefreshLayout();
+end
+Controls.ShowInvalidHotkeysCheckbox:RegisterCheckHandler( OnShowHiddenCheckbox );
+
+function OnCategoryButtonClick( cat )
+	g_CategoryStacks[cat].Root:SetHide( not g_CategoryStacks[cat].Root:IsHidden() );
+	RefreshLayout();
+end
+
+local function SetActionIcon( instance, category, row )
+	if category == "Controls" then
+		instance.HotkeyDescriptionIcon:SetHide( true );
+	elseif category == "UnitPromotions" then
+		if row.PortraitIndex ~= -1 then
+			if row.IconAtlas == "ABILITY_ATLAS" then	-- no size 45 icons in this atlas
+				IconHookup( row.PortraitIndex, 32, row.IconAtlas, instance.HotkeyDescriptionIcon32 );
+				instance.HotkeyDescriptionIcon:SetHide( true );
+				instance.HotkeyDescriptionIcon32:SetHide( false );
+			else
+				IconHookup( row.PortraitIndex, 45, row.IconAtlas, instance.HotkeyDescriptionIcon );
+			end
+		else
+			instance.HotkeyDescriptionIcon:SetHide( true );
+		end
+	elseif row.Type == "MISSION_FOUND" then
+		instance.HotkeyDescriptionIcon:SetTextureAndResize( "Assets/UI/Art/Icons/BuildCity36.dds" );
+		instance.HotkeyDescriptionIcon:SetOffsetVal( instance.HotkeyDescriptionIcon:GetOffsetX() + 5, instance.HotkeyDescriptionIcon:GetOffsetY() );
+	elseif row.IconIndex ~= nil and row.IconIndex ~= -1 then
+		IconHookup( row.IconIndex, 45, row.IconAtlas, instance.HotkeyDescriptionIcon );
+	else
+		instance.HotkeyDescriptionIcon:SetHide( true );
+	end
+end
+
+local function BuildHotkeyList()
+	for cat = 0, #Categories do
+		local category = Categories[cat];
+		if not HiddenCategories[category] then
+			local separator = {};
+			ContextPtr:BuildInstanceForControl( "CategorySeparator", separator, Controls.HotkeysStack );
+			separator.ControlCategoryText:LocalizeAndSetText( CategoryText[category] );
+			separator.CategoryButton:SetVoid1( cat );
+			separator.CategoryButton:RegisterCallback( Mouse.eLClick, OnCategoryButtonClick );
+
+			local stackInstance = {};
+			ContextPtr:BuildInstanceForControl( "CategoryStackInstance", stackInstance, Controls.HotkeysStack );
+			g_CategoryStacks[cat] = stackInstance;
+			g_StackChildren[cat] = {};
+
+			local rows = {};
+			for row in GameInfo[category]() do
+				table.insert( rows, row );
+			end
+			table.sort( rows, function( a, b ) return a.ID < b.ID; end );
+
+			for _, row in ipairs( rows ) do
+				local id = row.ID;
+				local instance = {};
+				ContextPtr:BuildInstanceForControl( "KeyEntry", instance, stackInstance.CategoryStack2 );
+
+				local tooltip = row.Help or ( category == "Builds" and row.Recommendation ) or "";
+				instance.HotkeyDescriptionLabel:LocalizeAndSetText( row.Description or row.Type or "??" );
+				instance.HotkeyDescriptionLabel:LocalizeAndSetToolTip( tooltip );
+				instance.HotkeyDescriptionIcon:LocalizeAndSetToolTip( tooltip );
+				instance.HotkeyDescriptionIcon32:LocalizeAndSetToolTip( tooltip );
+				SetActionIcon( instance, category, row );
+
+				instance.HotkeyEditFrontLabel:SetText( HotkeyToString( GetHotkey( cat, id ) ) );
+
+				instance.HotkeyEditButton:SetVoids( cat, id );
+				instance.HotkeyEditButton:RegisterCallback( Mouse.eLClick, OnHotkeyEditMode );
+				instance.HotkeyEditCancelButton:SetVoids( cat, id );
+				instance.HotkeyEditCancelButton:RegisterCallback( Mouse.eLClick, OnCancelEditClick );
+				instance.HotkeyEditConfirmButton:SetVoids( cat, id );
+				instance.HotkeyEditConfirmButton:RegisterCallback( Mouse.eLClick, OnConfirmEditClick );
+				instance.HotkeyEditResetButton:SetVoids( cat, id );
+				instance.HotkeyEditResetButton:RegisterCallback( Mouse.eLClick, OnResetHotkeyClick );
+
+				if not g_bShowHidden and IsHiddenAction( category, row ) then
+					instance.Root:SetHide( true );
+				end
+				g_StackChildren[cat][id] = instance;
+			end
+		end
+	end
+	ContextPtr:BuildInstanceForControl( "ScrollFinisher", {}, Controls.HotkeysStack );
+	Controls.ShowInvalidHotkeysCheckbox:SetCheck( g_bShowHidden );
+	RefreshLayout();
+end
+
+-------------------------------------------------
+-- Popup
+-------------------------------------------------
+local function OnClose()
+	StopEditing();
+	Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
+	UIManager:DequeuePopup( ContextPtr );
+end
+Controls.CloseButton:RegisterCallback( Mouse.eLClick, OnClose );
+
+LuaEvents.SnowveHotkeysOpen.Add( function()
+	UIManager:QueuePopup( ContextPtr, PopupPriority.OptionsMenu );
+end );
+
+ContextPtr:SetShowHideHandler( function( bIsHide, bIsInit )
+	if bIsHide then
+		StopEditing();
+	end
+end );
+
+local VK_SHIFT, VK_CONTROL, VK_MENU = 16, 17, 18;
+local WM_SYSKEYDOWN = 260;	-- key down while Alt is held
+
+ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
+	if g_ListenInput and g_CurrentEditable ~= nil then
+		if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE then
+			StopEditing();
+		elseif uiMsg == KeyEvents.KeyDown or uiMsg == WM_SYSKEYDOWN then
+			g_InputSeq[1] = UIManager:GetControl();
+			g_InputSeq[2] = UIManager:GetAlt();
+			g_InputSeq[3] = UIManager:GetShift();
+			if wParam ~= VK_SHIFT and wParam ~= VK_CONTROL and wParam ~= VK_MENU then
+				for name, info in pairs( g_KeyMap ) do
+					if info[1] == wParam then
+						g_InputSeq[4] = name;
+					end
+				end
+			end
+			local text = KeySequenceToString( g_InputSeq[4] ~= "" and g_InputSeq[4] or nil, g_InputSeq[1], g_InputSeq[2], g_InputSeq[3] );
+			g_CurrentEditable.HotkeyEditFrontLabel:SetText( text );
+		end
+	elseif uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE then
+		if not Controls.ConfirmResetAllHotkeysPopup:IsHidden() then
+			Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
+		else
+			OnClose();
+		end
+	end
+	-- Modal while open
+	return true;
+end );
+
+-------------------------------------------------
+-- Init
+-------------------------------------------------
+ApplySavedHotkeys();
+BuildHotkeyList();
+ContextPtr:SetHide( true );
