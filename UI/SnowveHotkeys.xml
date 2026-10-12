@@ -25,7 +25,7 @@
 		<GridButton ID="ResetAllHotkeysButton" Offset="50,54" Anchor="L,B" Size="200,32" Style="SmallButton">
 			<Label Anchor="C,C" String="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 		</GridButton>
-		<CheckBox ID="ShowInvalidHotkeysCheckbox" WrapWidth="200" Offset="270,58" Anchor="L,B" String="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN" Font="TwCenMT18" IsChecked="0" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN_TT" ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" />
+		<CheckBox ID="ShowInvalidHotkeysCheckbox" WrapWidth="200" Offset="480,58" Anchor="L,B" String="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN" Font="TwCenMT18" IsChecked="0" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN_TT" ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" />
 
 		<GridButton Anchor="R,B" ID="CloseButton" Offset="38,54" Size="260,45" Style="BaseButton">
 			<Label Anchor="C,C" String="TXT_KEY_SNOWVE_HOTKEYS_CLOSE" Font="TwCenMT22" ColorSet="Beige_Black" FontStyle="Shadow" />
