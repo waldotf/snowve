@@ -469,6 +469,8 @@ local g_UnlistedActions = {
 	CONTROL_NEXTUNIT = true,			-- has no name text
 	CONTROL_PREVUNIT = true,			-- has no name text
 	CONTROL_SELECT_HEALTHY = true,		-- does nothing
+	MISSION_LEAD = true,				-- no unit can lead
+	MISSION_DIE_ANIMATION = true,		-- only plays an animation
 };
 
 -- Internal actions, promotions that can't be chosen and abilities are hidden unless "Show Hidden Actions" is on
