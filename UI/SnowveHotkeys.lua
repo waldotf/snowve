@@ -364,6 +364,60 @@ local function ApplySavedHotkeys()
 end
 
 -------------------------------------------------
+-- Linked actions
+-------------------------------------------------
+-- Actions that share one key and are never available at the same time.
+-- Rebinding or resetting one of them moves the rest of its group too.
+local g_LinkedGroups = {
+	-- F: a unit can sleep, fortify or garrison, and the same key wakes it again
+	{ { 7, "MISSION_SLEEP" }, { 7, "MISSION_FORTIFY" }, { 7, "MISSION_GARRISON" }, { 1, "COMMAND_WAKE" } },
+};
+
+-- Builds that show the same name with the same default key are one action
+-- for different civs or units (e.g. the Fishing Boats variants)
+do
+	local byName = {};
+	for row in GameInfo.Builds() do
+		if row.HotKey ~= nil and row.Description ~= nil then
+			local name = row.Description .. "|" .. EncodeHotkey( row.HotKey, row.CtrlDown, row.AltDown, row.ShiftDown );
+			byName[name] = byName[name] or {};
+			table.insert( byName[name], { 2, row.Type } );
+		end
+	end
+	for _, group in pairs( byName ) do
+		if #group > 1 then
+			table.insert( g_LinkedGroups, group );
+		end
+	end
+end
+
+local g_LinkedActions = {};		-- [cat][id] = list of { cat, id }, including itself
+for _, group in ipairs( g_LinkedGroups ) do
+	local members = {};
+	for _, member in ipairs( group ) do
+		local row = GameInfo[Categories[member[1]]][member[2]];
+		if row ~= nil then
+			table.insert( members, { member[1], row.ID } );
+		end
+	end
+	for _, member in ipairs( members ) do
+		g_LinkedActions[member[1]] = g_LinkedActions[member[1]] or {};
+		g_LinkedActions[member[1]][member[2]] = members;
+	end
+end
+
+local function GetLinkedActions( cat, id )
+	return ( g_LinkedActions[cat] and g_LinkedActions[cat][id] ) or { { cat, id } };
+end
+
+local function ShowEntryHotkey( cat, id, HK )
+	local entry = g_StackChildren[cat] and g_StackChildren[cat][id];
+	if entry ~= nil then
+		entry.HotkeyEditFrontLabel:SetText( HotkeyToString( HK ) );
+	end
+end
+
+-------------------------------------------------
 -- Editing
 -------------------------------------------------
 local function ShowEntryIdle( entry, HK )
@@ -397,8 +451,11 @@ function OnConfirmEditClick( cat, id )
 	g_ListenInput = false;
 	if g_CurrentEditable ~= nil then
 		local HK = { HotKey = g_InputSeq[4], CtrlDown = g_InputSeq[1], AltDown = g_InputSeq[2], ShiftDown = g_InputSeq[3] };
-		ApplyHotkey( cat, id, HK );
-		SaveHotkey( cat, id, HK );
+		for _, member in ipairs( GetLinkedActions( cat, id ) ) do
+			ApplyHotkey( member[1], member[2], HK );
+			SaveHotkey( member[1], member[2], HK );
+			ShowEntryHotkey( member[1], member[2], HK );
+		end
 		ShowEntryIdle( g_CurrentEditable, HK );
 		g_CurrentEditable = nil;
 	end
@@ -410,12 +467,16 @@ end
 
 function OnResetHotkeyClick( cat, id )
 	g_ListenInput = false;
-	local row = GameInfo[Categories[cat]][id];
-	if row ~= nil then
-		DeleteSavedHotkey( StoreName( cat, row.Type ) );
+	for _, member in ipairs( GetLinkedActions( cat, id ) ) do
+		local row = GameInfo[Categories[member[1]]][member[2]];
+		if row ~= nil then
+			DeleteSavedHotkey( StoreName( member[1], row.Type ) );
+		end
+		local memberHK = GetDefaultHotkey( member[1], member[2] );
+		ApplyHotkey( member[1], member[2], memberHK );
+		ShowEntryHotkey( member[1], member[2], memberHK );
 	end
 	local HK = GetDefaultHotkey( cat, id );
-	ApplyHotkey( cat, id, HK );
 	if g_CurrentEditable ~= nil then
 		ShowEntryIdle( g_CurrentEditable, HK );
 		g_CurrentEditable = nil;
