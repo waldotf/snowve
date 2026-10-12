@@ -42,7 +42,13 @@ local function GetIdeologyLines()
 		table.insert(lines, { entry.name, tostring(entry.count) })
 	end
 	table.insert(lines, { "No ideology", tostring(numNone) })
-	return lines
+	local bAnyAdopted = false
+	for _, entry in ipairs(ideologies) do
+		if entry.count > 0 then
+			bAnyAdopted = true
+		end
+	end
+	return lines, bAnyAdopted
 end
 
 local function GetResourceName(resourceID)
@@ -112,9 +118,16 @@ local function Refresh()
 	LuaEvents.SnowveRevealCountsRequest(counts)
 
 	Controls.InfoStack:DestroyAllChildren()
-	AddSection("Strategic resources on your side", GetStrategicLines(counts), true)
+	-- Ideologies go first once any player has adopted one
+	local ideologyLines, bAnyAdopted = GetIdeologyLines()
+	if bAnyAdopted then
+		AddSection("Players by ideology", ideologyLines, true)
+	end
+	AddSection("Strategic resources on your side", GetStrategicLines(counts), not bAnyAdopted)
 	AddSection("Luxuries on your side", GetLuxuryLines(counts))
-	AddSection("Players by ideology", GetIdeologyLines())
+	if not bAnyAdopted then
+		AddSection("Players by ideology", ideologyLines)
+	end
 	-- Room below the last line so it is not flush with the bottom of the scroll area
 	ContextPtr:BuildInstanceForControl( "SectionGap", {}, Controls.InfoStack )
 
