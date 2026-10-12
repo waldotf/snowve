@@ -454,10 +454,17 @@ end );
 -------------------------------------------------
 -- List
 -------------------------------------------------
--- Internal actions, embedded promotions and abilities are hidden unless "Show Hidden Actions" is on
+-- Promotions with no UnitPromotions_UnitCombats row can never be picked on level-up
+-- (the DLL checks the unit's combat class), so they are only ever granted for free
+local g_ChoosablePromotions = {};
+for row in GameInfo.UnitPromotions_UnitCombats() do
+	g_ChoosablePromotions[row.PromotionType] = true;
+end
+
+-- Internal actions, promotions that can't be chosen and abilities are hidden unless "Show Hidden Actions" is on
 local function IsHiddenAction( category, row )
 	if category == "UnitPromotions" then
-		return row.CannotBeChosen or row.IconAtlas == "ABILITY_ATLAS";
+		return row.CannotBeChosen or row.IconAtlas == "ABILITY_ATLAS" or not g_ChoosablePromotions[row.Type];
 	elseif category ~= "Builds" and category ~= "Controls" then
 		return row.Visible == false;
 	end
