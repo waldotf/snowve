@@ -532,6 +532,7 @@ local g_UnlistedActions = {
 	CONTROL_SELECT_HEALTHY = true,		-- does nothing
 	MISSION_LEAD = true,				-- no unit can lead
 	MISSION_DIE_ANIMATION = true,		-- only plays an animation
+	MISSION_GARRISON = true,			-- not functional since BNW
 };
 
 -- Internal actions, promotions that can't be chosen and abilities are hidden unless "Show Hidden Actions" is on
