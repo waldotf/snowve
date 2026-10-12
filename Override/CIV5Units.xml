@@ -275979,10 +275979,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_SHOCK_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
