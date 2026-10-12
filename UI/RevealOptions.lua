@@ -21,38 +21,46 @@ horseCount = 0
 ironCount = 0
 
 function MapReveals()
-	turn = Game.GetGameTurn()
-	if turn < 10 then
-		iMaxX = Map.GetWidth()
-		iMaxY = Map.GetHeight()
-		iTeam1 = Players[0]:GetTeam()
-		iTeam2 = Players[1]:GetTeam()
-		local pPlot
-		for x = 0, iMaxX-1 do
-			for y = 0, iMaxY-1 do
-				pPlot = Map.GetPlot(x, y)
-				if pPlot then
+	-- Reveals and notifications only happen at the start of the game, but the counts are
+	-- taken on every load too, since UI/SnowveMapInfo.lua shows them for the whole game.
+	local bEarly = Game.GetGameTurn() < 10
+	local bCount = bLuxuryCount or bPantheonCount or bStratCount
+	if not (bEarly or bCount) then
+		return
+	end
+	iMaxX = Map.GetWidth()
+	iMaxY = Map.GetHeight()
+	iTeam1 = Players[0]:GetTeam()
+	iTeam2 = Players[1]:GetTeam()
+	local pPlot
+	for x = 0, iMaxX-1 do
+		for y = 0, iMaxY-1 do
+			pPlot = Map.GetPlot(x, y)
+			if pPlot then
+				if bEarly then
 					if bRevealSides then
 						revealPlot(pPlot, iTeam1, iTeam2, iMaxX, iMaxY)
 					elseif bRevealWonders then
 						revealWonder(pPlot, iTeam1, iTeam2, iMaxX, iMaxY)
 					end
-					if bLuxuryCount or bPantheonCount or bStratCount then
-						local resourceID = pPlot:GetResourceType(-1)
-						if bLuxuryCount then
-							countLuxury(resourceID)
-						end
-						if bPantheonCount then
-							countPantheon(resourceID)
-						end
-						if bStratCount and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW) then
-							countHorse(resourceID)
-							countIron(resourceID)
-						end
+				end
+				if bCount then
+					local resourceID = pPlot:GetResourceType(-1)
+					if bLuxuryCount then
+						countLuxury(resourceID)
+					end
+					if bPantheonCount then
+						countPantheon(resourceID)
+					end
+					if bStratCount and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW) then
+						countHorse(resourceID)
+						countIron(resourceID)
 					end
 				end
 			end
 		end
+	end
+	if bEarly then
 		if bLuxuryCount then
 			luxuryNotification()
 		end
@@ -171,6 +179,24 @@ function strategicsNotification()
 		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d [ICON_RES_IRON] Iron tiles and %d [ICON_RES_HORSE] Horse tiles on the map.", ironCount / 2, horseCount /2), "Strategics Count", -1, -1, -1)
 	end
 end
+
+-- Per-side counts (as the notifications give them) for UI/SnowveMapInfo.lua. The caller
+-- passes a table to fill in, since Lua contexts share tables through LuaEvents.
+function OnRevealCountsRequest(info)
+	info.bLuxuryCount = bLuxuryCount
+	info.bStratCount = bStratCount
+	info.luxuries = {}
+	for lux, count in pairs(luxCount) do
+		if count >= 2 then
+			info.luxuries[lux] = math.floor(count / 2)
+		end
+	end
+	info.strategics = {
+		{ID = 0, count = math.floor(ironCount / 2)},
+		{ID = 1, count = math.floor(horseCount / 2)},
+	}
+end
+LuaEvents.SnowveRevealCountsRequest.Add(OnRevealCountsRequest)
 
 if (bRevealWonders or bRevealSides or bLuxuryCount or bPantheonCount or bStratCount) then 
 	Events.SequenceGameInitComplete.Add(MapReveals)

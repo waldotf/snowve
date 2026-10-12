@@ -103,5 +103,10 @@
 		<Label Anchor="C,C" Offset="0,0" String="Keys" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 	</GridButton>
 
+	<!-- Opens the map info window (UI/SnowveMapInfo). Placed above the hotkey manager button by MiniMapPanel.lua -->
+	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,226" Size="45,45" Style="SmallButton" ID="MapInfoButton" ToolTip="Map info: strategic resources, luxuries and ideologies" >
+		<Label Anchor="C,C" Offset="0,0" String="Map" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+	</GridButton>
+
 
 </Context>
