@@ -12612,6 +12612,15 @@ CvPlot* CvCity::GetNextBuyablePlot(void)
 #endif
 	GetBuyablePlotList(aiPlotList);
 
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+	// GetBuyablePlotList has already settled every tie, so it holds at most one plot. No dice roll here:
+	// the tile the city screen highlights is the tile the city takes.
+	if (aiPlotList.empty())
+	{
+		return NULL;
+	}
+	return GC.getMap().plotByIndex(aiPlotList[0]);
+#else
 #ifndef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
 	// NQMP GJS - Shoshone + Colonialism better extra territory fix begin
 	// get the cheapest tile to currently buy, since that's usually the best one
@@ -12668,7 +12677,26 @@ CvPlot* CvCity::GetNextBuyablePlot(void)
 	}
 
 	return pPickedPlot;
+#endif
 }
+
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+//	--------------------------------------------------------------------------------
+/// Fixed tiebreak between equally good border-growth plots. Scrambles the plot index (salted with the city's own plot)
+/// so ties do not always resolve toward one corner of the map, but it is a pure function of the two plots: identical on
+/// every client, and the same on the turn the tile is previewed as on the turn it is claimed.
+static unsigned int BorderGrowthTiebreak(const CvPlot* pCityPlot, const CvPlot* pCandidatePlot)
+{
+	unsigned int uiHash = static_cast<unsigned int>(pCandidatePlot->GetPlotIndex()) * 2654435761u;
+	uiHash ^= static_cast<unsigned int>(pCityPlot->GetPlotIndex()) * 2246822519u;
+	uiHash ^= uiHash >> 15;
+	uiHash *= 2246822519u;
+	uiHash ^= uiHash >> 13;
+	uiHash *= 3266489917u;
+	uiHash ^= uiHash >> 16;
+	return uiHash;
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
@@ -12726,7 +12754,14 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 	CityAIFocusTypes eFocus = NO_CITY_AI_FOCUS_TYPE;
 #endif
 #endif
-#ifdef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+#ifndef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
+#error SNOWVE_DETERMINISTIC_BORDER_GROWTH requires AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
+#endif
+	aiPlotList.clear();
+	int iBestBuyCost = MAX_INT;
+	unsigned int uiBestTiebreak = 0;
+#elif defined(NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST)
 	int iLowestBuyCost = MAX_INT;
 #endif
 
@@ -13184,6 +13219,28 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 					}
 #endif
 
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+					// Keep a single winner: lowest influence cost, then lowest gold cost, then the fixed tiebreak.
+					// Gold cost is only looked up for plots that can still win.
+					if (iInfluenceCost <= iLowestCost)
+					{
+						int iCurBuyCost = GetBuyPlotCost(pLoopPlot->getX(), pLoopPlot->getY());
+						unsigned int uiCurTiebreak = BorderGrowthTiebreak(pThisPlot, pLoopPlot);
+						bool bBetter = aiPlotList.empty() || iInfluenceCost < iLowestCost;
+						if (!bBetter)
+						{
+							bBetter = iCurBuyCost < iBestBuyCost || (iCurBuyCost == iBestBuyCost && uiCurTiebreak < uiBestTiebreak);
+						}
+						if (bBetter)
+						{
+							aiPlotList.clear();
+							aiPlotList.push_back(pLoopPlot->GetPlotIndex());
+							iLowestCost = iInfluenceCost;
+							iBestBuyCost = iCurBuyCost;
+							uiBestTiebreak = uiCurTiebreak;
+						}
+					}
+#else
 					// Are we cheap enough to get picked next?
 					if (iInfluenceCost < iLowestCost)
 					{
@@ -13222,6 +13279,7 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 						}
 #endif
 					}
+#endif // SNOWVE_DETERMINISTIC_BORDER_GROWTH
 				}
 			}
 		}

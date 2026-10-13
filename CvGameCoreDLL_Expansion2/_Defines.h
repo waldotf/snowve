@@ -937,5 +937,9 @@
 #define SNOWVE_NUKE_UNIT_DAMAGE_NOT_NEGATIVE
 /// A city destroyed by a nuclear attack takes every unit on its tile with it
 #define SNOWVE_NUKE_DESTROYED_CITY_KILLS_UNITS
+/// Border growth never rolls dice. GetBuyablePlotList returns exactly one plot (lowest influence cost, then lowest gold cost,
+/// then a fixed per-plot tiebreak), and GetNextBuyablePlot takes that plot. The city screen highlights every plot in that list,
+/// so it now only ever shows the single tile the city will actually claim. Requires AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE.
+#define SNOWVE_DETERMINISTIC_BORDER_GROWTH
 
 #endif
