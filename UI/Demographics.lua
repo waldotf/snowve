@@ -1,4 +1,5 @@
 include( "IconSupport" );
+include( "ScoreVisibility" );
 ----------------------------------------------------------------
 -------------------------------------------------
 -- edit: Do not show AI in Demographics
@@ -12,6 +13,7 @@ local m_LandTable = {};
 local m_ArmyTable = {};
 local m_ApprovalTable = {};
 local m_LiteracyTable = {};
+local m_VisibleTable = {};	-- false for players on other teams while their demographics are hidden
 
 local m_bIsEndGame = (ContextPtr:GetID() == "EndGameDemographics");
 
@@ -19,7 +21,6 @@ local m_bIsEndGame = (ContextPtr:GetID() == "EndGameDemographics");
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function BuildTables()
-    local iTurn = Game.GetGameTurn();
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
         m_PopulationTable[ i ] = 0;
         m_FoodTable[ i ] = 0;
@@ -30,7 +31,10 @@ function BuildTables()
         m_ApprovalTable[ i ] = 0;
         m_LiteracyTable[ i ] = 0;
         
-        if iTurn >= 10 then
+        -- other teams are hidden early on when GAMEOPTION_HIDE_ENEMY_SCORES is set (see ScoreVisibility.lua)
+        m_VisibleTable[ i ] = m_bIsEndGame or CanSeePlayerScore( i );
+        
+        if m_VisibleTable[ i ] then
             m_PopulationTable[ i ] = GetPopulationValue( i );
             m_FoodTable[ i ] = GetFoodValue( i );
             m_ProductionTable[ i ] = GetProductionValue( i );
@@ -45,6 +49,17 @@ end
 
 
 ----------------------------------------------------------------
+-- Players included in best / average / worst / rank: no AI in MP,
+-- and nobody whose demographics are currently hidden.
+----------------------------------------------------------------
+function IsCountedPlayer( pPlayer, i )
+    -- exclude AI from Demographics
+    return (pPlayer:IsAlive() and not Game.IsNetworkMultiPlayer() or pPlayer:IsHuman()) and not pPlayer:IsMinorCiv()
+        and m_VisibleTable[ i ] == true;
+end
+
+
+----------------------------------------------------------------
 ----------------------------------------------------------------
 function GetBest( table, iPlayer )
     local highest = nil;
@@ -52,7 +67,7 @@ function GetBest( table, iPlayer )
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
 		local pPlayer = Players[i];
         -- exclude AI from Demographics
-        if((pPlayer:IsAlive() and not Game.IsNetworkMultiPlayer() or pPlayer:IsHuman()) and not pPlayer:IsMinorCiv()) then
+        if(IsCountedPlayer( pPlayer, i )) then
             if( highest == nil or table[i] > highest ) then
                 highest = table[i];
                 highestID = i;
@@ -60,7 +75,7 @@ function GetBest( table, iPlayer )
        end
     end
     
-    return { highest, highestID };
+    return { highest or 0, highestID };
 end
 
 
@@ -73,12 +88,15 @@ function GetAverage( table, iPlayer )
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
        	local pPlayer = Players[i];
         -- exclude AI from Demographics
-        if((pPlayer:IsAlive() and not Game.IsNetworkMultiPlayer() or pPlayer:IsHuman()) and not pPlayer:IsMinorCiv()) then
+        if(IsCountedPlayer( pPlayer, i )) then
             count = count + 1;
             accum = accum + table[i];
         end
     end
     
+    if( count == 0 ) then
+        return 0;
+    end
     return accum / count;
 end
 
@@ -91,7 +109,7 @@ function GetWorst( table, iPlayer )
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
         local pPlayer = Players[i];
         -- exclude AI from Demographics
-		if((pPlayer:IsAlive() and not Game.IsNetworkMultiPlayer() or pPlayer:IsHuman()) and not pPlayer:IsMinorCiv()) then
+		if(IsCountedPlayer( pPlayer, i )) then
             if( lowest == nil or table[i] <= lowest ) then
                 lowest = table[i];
                 lowestID = i;
@@ -99,7 +117,7 @@ function GetWorst( table, iPlayer )
        end
     end
     
-    return { lowest, lowestID };
+    return { lowest or 0, lowestID };
 end
 
 
@@ -112,7 +130,7 @@ function GetRank( table, iPlayer )
     for i = 0, GameDefines.MAX_MAJOR_CIVS do
         local pPlayer = Players[i];
         -- exclude AI from Demographics
-		if((pPlayer:IsAlive() and not Game.IsNetworkMultiPlayer() or pPlayer:IsHuman()) and not pPlayer:IsMinorCiv()) then
+		if(IsCountedPlayer( pPlayer, i )) then
             if( table[i] > playerVal ) then
                 rank = rank + 1;
             end

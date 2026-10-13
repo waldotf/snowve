@@ -153720,6 +153720,27 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>50</ID>
+			<Type>GAMEOPTION_HIDE_ENEMY_SCORES</Type>
+			<Description>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES</Description>
+			<Help>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Not a checkbox: integer turn count for GAMEOPTION_HIDE_ENEMY_SCORES, set by the number box next to it in the lobby. -->
+		<Row>
+			<ID>51</ID>
+			<Type>GAMEOPTION_SCORE_REVEAL_TURN</Type>
+			<Description>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES</Description>
+			<Help>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP</Help>
+			<Default>30</Default>
+			<Visible>false</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

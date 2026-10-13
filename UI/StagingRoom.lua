@@ -1543,6 +1543,9 @@ function UpdateOptions()
 					local controlTable = g_AdvancedOptionIM:GetInstance();
 					g_AdvancedOptionsList[count] = controlTable;
 					controlTable.Text:LocalizeAndSetText(option.Description);
+					if(option.Type == "GAMEOPTION_HIDE_ENEMY_SCORES") then
+						controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY", GetScoreRevealTurnOption());
+					end
 					count = count + 1;
 				end
 			end

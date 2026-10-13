@@ -4,6 +4,7 @@
 include( "IconSupport" );
 include( "SupportFunctions"  );
 include( "InstanceManager" );
+include( "ScoreVisibility" );
 
 local g_pLocalTeam = Teams[ Players[ Game.GetActivePlayer() ]:GetTeam() ];
 local g_bRebuildMPList = false;
@@ -219,17 +220,13 @@ function UpdatePlayerData( pPlayer, controlTable )
         controlTable.Name:SetColorByName( "White" );
     end
     
-    -- score
-	local iTurn = Game.GetGameTurn();
-	if iTurn <= 10 then
-	controlTable.Score:SetText( "0" );
-	else
-    controlTable.Score:SetText( pPlayer:GetScore() );
-	end
+    -- score: other teams are hidden early on when GAMEOPTION_HIDE_ENEMY_SCORES is set (see ScoreVisibility.lua)
+	local iScore = CanSeePlayerScore( pPlayer:GetID() ) and pPlayer:GetScore() or 0;
+	controlTable.Score:SetText( iScore );
 	if(sortByPlayerID(pPlayer)) then
 		g_SortTable[ tostring( controlTable.Root ) ] = GameDefines.MAX_PLAYERS - pPlayer:GetID();
 	else
-    	g_SortTable[ tostring( controlTable.Root ) ] = pPlayer:GetScore();
+    	g_SortTable[ tostring( controlTable.Root ) ] = iScore;
 	end
 	
 	if(pPlayer:IsObserver()) then
@@ -415,7 +412,7 @@ function BuildControls()
 
             g_TeamEntries[ iTeam ] = teamEntry;
 			
-            g_SortTable[ tostring( teamEntry.Root ) ] = pTeam:GetScore();
+            g_SortTable[ tostring( teamEntry.Root ) ] = CanSeeTeamScore( iTeam ) and pTeam:GetScore() or 0;
         end
     end
     
@@ -441,13 +438,9 @@ function UpdateAndSort()
 	
   for iTeam, teamEntry in pairs( g_TeamEntries ) do
 		local pTeam = Teams[ iTeam ];
-		local score = pTeam:GetScore();
-		local iTurn = Game.GetGameTurn();
-		if iTurn <= 10 then
-			teamEntry.Score:SetText( 0 );
-		else
-			teamEntry.Score:SetText( score );
-		end
+		local bCanSeeTeamScore = CanSeeTeamScore( iTeam );
+		local score = bCanSeeTeamScore and pTeam:GetScore() or 0;
+		teamEntry.Score:SetText( score );
 		teamEntry.TeamClickEntry:SetHide( not bIsNetworkMP );
 	
 		teamEntry.TeamStack:CalculateSize();
@@ -458,14 +451,14 @@ function UpdateAndSort()
 					
 		g_SortTable[ tostring( teamEntry.Root ) ] = score;
 			
-		-- sort all the players on the team
-		if (Game.GetGameTurn() > 10) then
+		-- sort all the players on the team (only once their scores are visible)
+		if (bCanSeeTeamScore) then
 			teamEntry.TeamStack:SortChildren( MPListSort );
 		end				
 	end
     
-  -- sort all of the teams
-  if (Game.GetGameTurn() > 10) then
+  -- sort all of the teams (sorting while enemy scores are hidden would leak who is ahead)
+  if (not AreEnemyScoresHidden()) then
 		Controls.MPListStack:SortChildren( MPListSort );
 	end
 end

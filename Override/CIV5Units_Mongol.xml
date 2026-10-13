@@ -4446,6 +4446,19 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
 			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES">
+			<Text>Hide Enemy Scores</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP">
+			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (30 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_UNITS">
+			<Text>turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY">
+			<Text>Hide Enemy Scores: {1_Num} turns</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
