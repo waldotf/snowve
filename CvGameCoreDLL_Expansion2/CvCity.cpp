@@ -15266,6 +15266,16 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 
 			kPlayer.ChangeFaith(-iFaithCost);
 
+			// Gold gained (Mausoleum of Halicarnassus) - faith-bought great people count as spawned too
+			if (pUnit->IsGreatPerson())
+			{
+				int iExpendGold = kPlayer.GetGreatPersonExpendGold();
+				if (iExpendGold > 0)
+				{
+					kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+				}
+			}
+
 			UnitClassTypes eUnitClass = pUnit->getUnitClassType();
 			if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER"))
 			{
