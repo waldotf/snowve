@@ -118724,6 +118724,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				May Paradrop
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS"> 
+			<Text>
+				Airborne Logistics
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS_HELP"> 
+			<Text>
+				Units on your team can use enemy Roads and Railroads on this unit's tile and the tiles next to it as if they were in friendly territory.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
 				Heals 25 Damage If Kills a Unit

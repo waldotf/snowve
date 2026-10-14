@@ -4404,6 +4404,13 @@ bool CvPlot::isValidRoute(const CvUnit* pUnit) const
 		{
 			return true;
 		}
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+		// Enemy road, but a unit on our team with EnemyRouteAura (Paratroopers) is on or next to this tile
+		if (IsEnemyRouteAuraNearby(pUnit->getTeam()))
+		{
+			return true;
+		}
+#endif
 	}
 #ifdef AUI_UNIT_MOVEMENT_IROQUOIS_ROAD_TRANSITION_FIX
 	if (pUnit->getOwner() != NO_PLAYER && GET_PLAYER(pUnit->getOwner()).GetPlayerTraits()->IsMoveFriendlyWoodsAsRoad())
@@ -4417,6 +4424,50 @@ bool CvPlot::isValidRoute(const CvUnit* pUnit) const
 
 	return false;
 }
+
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+//	--------------------------------------------------------------------------------
+/// Is a unit on this team with an EnemyRouteAura promotion on this plot or one of the six adjacent plots?
+bool CvPlot::IsEnemyRouteAuraNearby(TeamTypes eTeam) const
+{
+	const std::vector<PromotionTypes>& aAuraPromotions = GC.GetGamePromotions()->GetEnemyRouteAuraPromotions();
+	if (aAuraPromotions.empty())
+	{
+		return false;
+	}
+
+	// -1 is this plot, then each adjacent plot
+	for (int iDirection = -1; iDirection < NUM_DIRECTION_TYPES; iDirection++)
+	{
+		const CvPlot* pLoopPlot = (iDirection < 0) ? this : plotDirection(getX(), getY(), (DirectionTypes)iDirection);
+		if (pLoopPlot == NULL)
+		{
+			continue;
+		}
+
+		const IDInfo* pUnitNode = pLoopPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			const CvUnit* pLoopUnit = ::getUnit(*pUnitNode);
+			pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit == NULL || pLoopUnit->getTeam() != eTeam || pLoopUnit->isDelayedDeath())
+			{
+				continue;
+			}
+
+			for (uint iI = 0; iI < aAuraPromotions.size(); iI++)
+			{
+				if (pLoopUnit->isHasPromotion(aAuraPromotions[iI]))
+				{
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 void CvPlot::SetTradeRoute(PlayerTypes ePlayer, bool bActive)

@@ -283175,6 +283175,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_PARATROOPER</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARATROOPER</UnitType>
 			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType>
 		</Row>
 		<Row>
@@ -283989,6 +283993,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
 			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType>
 		</Row>
 		<Row>
@@ -284247,6 +284255,10 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_XCOM_SQUAD</UnitType>
 			<PromotionType>PROMOTION_EXTENDED_PARADROP</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_XCOM_SQUAD</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_MAMLUKK</UnitType>
@@ -285040,12 +285052,24 @@ Fruitstrike
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_VIETCONG</UnitType>
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_VIETCONG</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ANTI_AIRCRAFT_GUN</UnitType>
