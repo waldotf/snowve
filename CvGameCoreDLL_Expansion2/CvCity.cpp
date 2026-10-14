@@ -6954,9 +6954,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							// NQMP GJS - this code only runs when a building spawns a unit that can found a religion (currently ONLY Hagia Sophia)
 							// Since that Great Prophet should be free, I changed the 2 boolean parameters below from true to false
 							GetCityCitizens()->DoSpawnGreatPerson(eFreeUnitType, false /*bIncrementCount*/, false);
-#ifdef ENHANCED_GRAPHS
-							owningPlayer.ChangeNumProphetsTotal(1);
-#endif
 						}
 						else
 						{
@@ -15280,31 +15277,52 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER"))
 			{
 				kPlayer.incrementWritersFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumWritersTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ARTIST"))
 			{
 				kPlayer.incrementArtistsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumArtistsTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
 			{
 				kPlayer.incrementMusiciansFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumMusiciansTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
 			{
 				pUnit->SetResearchBulbAmount(kPlayer.GetScienceYieldFromPreviousTurns(GC.getGame().getGameTurn(), pUnit->getUnitInfo().GetBaseBeakersTurnsToCount()));
 				kPlayer.incrementScientistsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumScientistsTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
 			{
 				kPlayer.incrementMerchantsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumMerchantsTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
 			{
 				kPlayer.incrementEngineersFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumEngineersTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL"))
 			{
 				kPlayer.incrementGeneralsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumGeneralsTotal(1);
+#endif
 #ifdef NQ_WAR_HERO
 				if (kPlayer.IsWarHero())
 				{
@@ -15315,6 +15333,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_ADMIRAL"))
 			{
 				kPlayer.incrementAdmiralsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumAdmiralsTotal(1);
+#endif
 				CvPlot *pSpawnPlot = kPlayer.GetGreatAdmiralSpawnPlot(pUnit);
 				if (pUnit->plot() != pSpawnPlot)
 				{
@@ -15324,6 +15345,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
 			{
 				kPlayer.GetReligions()->ChangeNumProphetsSpawned(1);
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumProphetsTotal(1);
+#endif
 			}
 
 			if(GC.getLogging())
