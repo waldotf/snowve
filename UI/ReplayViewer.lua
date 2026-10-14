@@ -167,6 +167,7 @@ g_GraphHorizontalMarkers = {
 
 g_ReplayMessageInstanceManager = InstanceManager:new("ReplayMessageInstance", "Base", Controls.ReplayMessageStack);
 g_GraphLegendInstanceManager = InstanceManager:new("GraphLegendInstance", "GraphLegend", Controls.GraphLegendStack);
+g_GraphHoverInstanceManager = InstanceManager:new("GraphHoverEntryInstance", "GraphHoverEntry", Controls.GraphHoverStack);
 g_LineSegmentInstanceManager = InstanceManager:new("GraphLineInstance","LineSegment", Controls.GraphCanvas);
 
 g_ReplayInfo = {};
@@ -371,8 +372,85 @@ Panels = {
 			
 			local verticalMouseGuide = Controls.VerticalMouseGuide;
 			local horizontalMouseGuide = Controls.HorizontalMouseGuide;
+			local graphHoverPopup = Controls.GraphHoverPopup;
+			local graphHoverTurnLabel = Controls.GraphHoverTurnLabel;
+			local graphHoverStack = Controls.GraphHoverStack;
 			
 			local uiManager = UIManager;
+			
+			-- Shows each visible civ's recorded value for the turn under the cursor
+			local function UpdateHoverPopup(xRelative, yRelative)
+				local graphMinTurn = panel.XRangeMinTurn;
+				local graphMaxTurn = panel.XRangeMaxTurn;
+				local scoreType = panel.CurrentGraphDataSetIndex;
+				
+				if(graphMinTurn == nil or graphMaxTurn == nil or scoreType == nil) then
+					graphHoverPopup:SetHide(true);
+					return;
+				end
+				
+				local turn = graphMinTurn;
+				local turnRange = graphMaxTurn - graphMinTurn;
+				if(turnRange > 0) then
+					turn = graphMinTurn + (xRelative / graphDisplayWidth) * turnRange;
+				end
+				turn = math.floor(turn + 0.5);
+				
+				graphHoverTurnLabel:SetText(Locale.ConvertTextKey("TXT_KEY_TP_TURN_COUNTER", turn));
+				
+				g_GraphHoverInstanceManager:ResetInstances();
+				for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+					local civ = GameInfo.Civilizations[playerInfo.Civilization];
+					if(civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR") then
+						local graphLegend = panel.GraphLegendsByPlayer[i];
+						if(graphLegend == nil or graphLegend.ShowHide:IsChecked()) then
+							local hoverEntry = g_GraphHoverInstanceManager:GetInstance();
+							IconHookup(civ.PortraitIndex, 32, civ.IconAtlas, hoverEntry.HoverIcon);
+							
+							local civName;
+							if(playerInfo.CivShortDescription ~= nil) then
+								civName = Locale.Lookup(playerInfo.CivShortDescription);
+							else
+								civName = Locale.Lookup(civ.ShortDescription);
+							end
+							
+							local turnScores = playerInfo.Scores[turn];
+							local value = turnScores and turnScores[scoreType];
+							if(value ~= nil) then
+								hoverEntry.HoverText:SetText(civName .. ": " .. Locale.ToNumber(value, "#,###,###,###"));
+							else
+								hoverEntry.HoverText:SetText(civName .. ": -");
+							end
+						end
+					end
+				end
+				
+				graphHoverStack:CalculateSize();
+				graphHoverStack:ReprocessAnchoring();
+				
+				local _, stackHeight = graphHoverStack:GetSizeVal();
+				local popupWidth = 240;
+				local popupHeight = stackHeight + 36;
+				graphHoverPopup:SetSizeVal(popupWidth, popupHeight);
+				
+				local popupX = xRelative + 12;
+				local popupY = yRelative - 10;
+				
+				if(popupX + popupWidth > graphDisplayWidth) then
+					popupX = xRelative - popupWidth - 12;
+				end
+				
+				if(popupY + popupHeight > graphDisplayHeight) then
+					popupY = graphDisplayHeight - popupHeight;
+				end
+				
+				if(popupY < 0) then
+					popupY = 0;
+				end
+				
+				graphHoverPopup:SetOffsetVal(popupX, popupY);
+				graphHoverPopup:SetHide(false);
+			end
 			
 			local GetMousePos = function()
 				return uiManager:GetMousePos();
@@ -410,12 +488,15 @@ Panels = {
 					if(xRelative > 0 and xRelative < graphDisplayWidth and
 					   yRelative > 0 and yRelative < graphDisplayHeight) then
 						DrawCursor(xRelative, yRelative);
+						UpdateHoverPopup(xRelative, yRelative);
 						ToggleHideLines(false);
 					else
 						ToggleHideLines(true);
+						graphHoverPopup:SetHide(true);
 					end
 				else
 					ToggleHideLines(true);
+					graphHoverPopup:SetHide(true);
 				end
 			end
 		end,
@@ -1231,6 +1312,7 @@ function ShowHideHandler( bIsHide )
 		-- Free Instances
 		g_ReplayMessageInstanceManager:ResetInstances();
 		g_GraphLegendInstanceManager:ResetInstances();
+		g_GraphHoverInstanceManager:ResetInstances();
 		g_LineSegmentInstanceManager:ResetInstances();
 		
 		-- Graph Panel
