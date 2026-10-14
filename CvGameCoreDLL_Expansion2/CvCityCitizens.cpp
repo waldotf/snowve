@@ -3811,6 +3811,18 @@ void CvCityCitizens::DoSpawnGreatPerson(UnitTypes eUnit, bool bIncrementCount, b
 		{
 			kPlayer.ChangeNumMusiciansTotal(1);
 		}
+		else if (newUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
+		{
+			kPlayer.ChangeNumScientistsTotal(1);
+		}
+		else if (newUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
+		{
+			kPlayer.ChangeNumEngineersTotal(1);
+		}
+		else if (newUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
+		{
+			kPlayer.ChangeNumMerchantsTotal(1);
+		}
 		else if (newUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
 		{
 			kPlayer.ChangeNumProphetsTotal(1);

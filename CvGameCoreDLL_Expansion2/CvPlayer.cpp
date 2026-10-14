@@ -25001,9 +25001,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 									{
 										//Ashwin: think this just separates the class so the counter doesn't go up for other units
 										//incrementGreatPatronsCreated();
-#ifdef ENHANCED_GRAPHS
-										ChangeNumProphetsTotal(1);
-#endif
+										// Patrons are not counted in the great person graphs
 										// Gold gained
 										int iExpendGold = GetGreatPersonExpendGold();
 										if(iExpendGold > 0)
