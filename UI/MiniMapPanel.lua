@@ -573,4 +573,8 @@ Controls.StreamerViewButtonClose:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStream
 Controls.HotkeysButton:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY + 45 );
 Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveHotkeysOpen(); end );
 
+-- Map info button sits one slot above the hotkey manager button
+Controls.MapInfoButton:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY + 90 );
+Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
+
 UpdateStreamerButtons( IsStreamerPanelEnabled() );

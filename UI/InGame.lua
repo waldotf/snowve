@@ -1284,6 +1284,7 @@ ContextPtr:LoadNewContext("yaink")
 ContextPtr:LoadNewContext("france")--]]
 ContextPtr:LoadNewContext("mountain")
 ContextPtr:LoadNewContext("RevealOptions")
+ContextPtr:LoadNewContext("SnowveMapInfo")
 
 ContextPtr:LoadNewContext("civilizations")
 ContextPtr:LoadNewContext("nukes")
