@@ -12755,9 +12755,6 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 #endif
 #endif
 #ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
-#ifndef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-#error SNOWVE_DETERMINISTIC_BORDER_GROWTH requires AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-#endif
 	aiPlotList.clear();
 	int iBestBuyCost = MAX_INT;
 	unsigned int uiBestTiebreak = 0;
