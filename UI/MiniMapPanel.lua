@@ -569,4 +569,8 @@ end
 Controls.StreamerViewButtonOpen:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY );
 Controls.StreamerViewButtonClose:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY );
 
+-- Hotkey manager button sits one slot above the streamer toggle
+Controls.HotkeysButton:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY + 45 );
+Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveHotkeysOpen(); end );
+
 UpdateStreamerButtons( IsStreamerPanelEnabled() );

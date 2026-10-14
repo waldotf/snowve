@@ -120,13 +120,13 @@ check** -- it reads as coverage. Add a fixture whenever you add a check.
 
 - `CvPlayer::Read` used `nVersion`, declared nowhere in the source tree; the function
   declares `uiVersion` and uses `uiVersion >= N` in ten other guards. **Fixed.**
-- `CvCityCitizens.cpp:3714` uses `bSpawnWithNoExpendedTrigger`, which appears exactly once
-  in the whole tree and is declared nowhere. Its `#ifdef` flag
-  (`AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION`) **is** defined
-  in `_Defines.h`, so this is live code and a hard compile error. **Still open** --
-  `DoSpawnGreatPerson` takes no such parameter in either header overload, so fixing it means
-  adding a parameter and touching every caller, or dropping the block. That is an API
-  decision, not a guess. See `docs/building-the-dll.md`.
+- `CvCityCitizens.cpp` (~line 3667) uses `bSpawnWithNoExpendedTrigger`, which is declared
+  nowhere. This is **not** a compile error: its `#ifdef` flag
+  (`AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION`) is `#define`d in
+  `_Defines.h` only inside a `/* ... */` comment block, so it is never defined and the line is
+  never compiled. Confirmed by a clean build of HEAD. An earlier version of this note called it
+  a live hard error; that was wrong. Check for an enclosing `/* */` before trusting a
+  `#define` in `_Defines.h`.
 
 ## Don't panic at `git diff` through the Cowork Linux mount
 

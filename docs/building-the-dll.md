@@ -9,8 +9,7 @@ session cannot see, so check it locally.
 The DLL cannot be compiled from a Cowork session (no MSVC, and the shell runs in
 a Linux VM). Every C++ change sits inert until someone builds it here. Worse, a
 plain compile error can sit in HEAD unnoticed -- `nVersion` in `CvPlayer::Read`
-did exactly that, and `bSpawnWithNoExpendedTrigger` in `CvCityCitizens.cpp:3714`
-still does. `tests/lint_cpp.py` is a stand-in; an actual build is the real gate.
+did exactly that. `tests/lint_cpp.py` is a stand-in; an actual build is the real gate.
 
 ## What the project needs (verified)
 
@@ -110,10 +109,6 @@ after whatever thread it could walk, not the actual fault.
 See `docs/sentry-monitoring.md` for what the DLL actually reports and why.
 
 ## Before the first build
-
-Fix `bSpawnWithNoExpendedTrigger` (`CvCityCitizens.cpp:3714`) or the build will
-fail. It is a hard error under a live `#ifdef`; see the note in Claude.md -- it
-needs an API decision, not a guess.
 
 Run `python3 tests/lint_cpp.py CvGameCoreDLL_Expansion2/<changed files>` first;
 it catches this class of thing without a compiler.

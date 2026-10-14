@@ -179,6 +179,7 @@
 		<Row>
 			<ID>3</ID>
 			<Type>MISSION_SWAP_UNITS</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_SWAP_UNITS</Description>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>0</OrderPriority>
@@ -510,6 +511,7 @@
 		<Row>
 			<ID>17</ID>
 			<Type>MISSION_AIR_SWEEP</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_AIR_SWEEP</Description>
 			<HotKey>KB_S</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -530,6 +532,7 @@
 		<Row>
 			<ID>18</ID>
 			<Type>MISSION_REBASE</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_REBASE</Description>
 			<HotKey>KB_R</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -550,6 +553,7 @@
 		<Row>
 			<ID>19</ID>
 			<Type>MISSION_RANGE_ATTACK</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_RANGE_ATTACK</Description>
 			<HotKey>KB_B</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -902,6 +906,7 @@
 		<Row>
 			<ID>34</ID>
 			<Type>MISSION_LEAD</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_LEAD</Description>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
 			<OrderPriority>0</OrderPriority>
@@ -923,6 +928,7 @@
 		<Row>
 			<ID>35</ID>
 			<Type>MISSION_DIE_ANIMATION</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_MISSION_DIE_ANIMATION</Description>
 			<HotKey>KB_K</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4192,7 +4198,7 @@
 		<Row>
 			<ID>20</ID>
 			<Type>CONTROL_UNIT_ICONS</Type>
-			<Description>TXT_KEY_ACTION_UNIT_ICONS</Description>
+			<Description>TXT_KEY_CONTROL_RESET_TURN_TIMER</Description>
 			<Help>TXT_KEY_GLOBELAYER_UNITS</Help>
 			<HotKey>KB_U</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
@@ -4207,7 +4213,7 @@
 		<Row>
 			<ID>21</ID>
 			<Type>CONTROL_SCORES</Type>
-			<Description>TXT_KEY_ACTION_SCORES</Description>
+			<Description>TXT_KEY_CONTROL_PAUSE_TURN_TIMER</Description>
 			<Help>TXT_KEY_ACTION_SCORES_HELP</Help>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4324,6 +4330,7 @@
 		<Row>
 			<ID>29</ID>
 			<Type>CONTROL_CIVILOPEDIA</Type>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_CIVILOPEDIA</Description>
 			<HotKey>KB_F1</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4351,7 +4358,7 @@
 		<Row>
 			<ID>31</ID>
 			<Type>CONTROL_FOREIGN_SCREEN</Type>
-			<Description>TXT_KEY_FOREIGN_ADVISOR_TITLE</Description>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY</Description>
 			<HotKey>KB_F4</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4365,7 +4372,7 @@
 		<Row>
 			<ID>32</ID>
 			<Type>CONTROL_MILITARY_SCREEN</Type>
-			<Description>TXT_KEY_MILITARY_ADVISOR_TITLE</Description>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_MILITARY</Description>
 			<HotKey>KB_F3</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4379,7 +4386,7 @@
 		<Row>
 			<ID>33</ID>
 			<Type>CONTROL_TECH_CHOOSER</Type>
-			<Description>TXT_KEY_TECH_CHOOSER_TITLE</Description>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_TECH_TREE</Description>
 			<HotKey>KB_F6</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4393,7 +4400,7 @@
 		<Row>
 			<ID>34</ID>
 			<Type>CONTROL_TURN_LOG</Type>
-			<Description>TXT_KEY_EVENT_LOG</Description>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_NOTIFICATION_LOG</Description>
 			<HotKey>KB_F7</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4407,7 +4414,7 @@
 		<Row>
 			<ID>35</ID>
 			<Type>CONTROL_DOMESTIC_SCREEN</Type>
-			<Description>TXT_KEY_DOMESTIC_ADVISOR_TITLE</Description>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_ECONOMIC</Description>
 			<HotKey>KB_F2</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -4421,7 +4428,7 @@
 		<Row>
 			<ID>36</ID>
 			<Type>CONTROL_VICTORY_SCREEN</Type>
-			<Description>TXT_KEY_VICTORY_SCREEN_TITLE</Description>
+			<Description>TXT_KEY_SNOWVE_HOTKEYS_CONTROL_VICTORY</Description>
 			<HotKey>KB_F8</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -34698,7 +34705,7 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_SHOCK_1</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_DRILL_1</PromotionPrereqOr2>
-			<PromotionPrereqOr3>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr2>
+			<PromotionPrereqOr3>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr3>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_AMBUSH_FORMATION_1</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>

@@ -41,6 +41,166 @@
 			Close Streamer Panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
+		<Text>
+			HOTKEYS
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT"> 
+		<Text>
+			Change Hotkeys
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
+		<Text>
+			[COLOR_YIELD_GOLD]Press any key...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONFIRM"> 
+		<Text>
+			Confirm
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CANCEL"> 
+		<Text>
+			Cancel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_RESET"> 
+		<Text>
+			Reset
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL"> 
+		<Text>
+			Reset All Hotkeys
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL_CONFIRM"> 
+		<Text>
+			Reset every hotkey to its default?
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_YES"> 
+		<Text>
+			Yes
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_NO"> 
+		<Text>
+			No
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLOSE"> 
+		<Text>
+			Close
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN"> 
+		<Text>
+			Show Hidden Actions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN_TT"> 
+		<Text>
+			Also show debug, invisible or inaccessible actions and embedded promotions.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_INTERFACEMODES"> 
+		<Text>
+			Interface Modes
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_COMMANDS"> 
+		<Text>
+			Unit Commands
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_BUILDS"> 
+		<Text>
+			Build Actions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_UNITPROMOTIONS"> 
+		<Text>
+			Unit Promotions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_CONTROLS"> 
+		<Text>
+			Game Controls
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_MISSIONS"> 
+		<Text>
+			Unit Missions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
+		<Text>
+			Diplomacy Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_MILITARY"> 
+		<Text>
+			Military Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_TECH_TREE"> 
+		<Text>
+			Tech Tree
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_NOTIFICATION_LOG"> 
+		<Text>
+			Notification Log
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_ECONOMIC"> 
+		<Text>
+			Economic Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_VICTORY"> 
+		<Text>
+			Victory Progress
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_RANGE_ATTACK"> 
+		<Text>
+			Ranged Attack
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_LEAD"> 
+		<Text>
+			Lead
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_DIE_ANIMATION"> 
+		<Text>
+			Play Death Animation
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_CIVILOPEDIA"> 
+		<Text>
+			Civilopedia
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_SWAP_UNITS"> 
+		<Text>
+			Swap Units
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_AIR_SWEEP"> 
+		<Text>
+			Air Sweep
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_REBASE"> 
+		<Text>
+			Rebase
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
 		<Text>
 			Reset Turn Timer

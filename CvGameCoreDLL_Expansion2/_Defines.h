@@ -941,5 +941,8 @@
 /// then a fixed per-plot tiebreak), and GetNextBuyablePlot takes that plot. The city screen highlights every plot in that list,
 /// so it now only ever shows the single tile the city will actually claim.
 #define SNOWVE_DETERMINISTIC_BORDER_GROWTH
+/// In-game hotkey manager (ported from Lekmod). Lua rebinds actions in memory through a bit-packed PreGame.SetLeaderKey call
+/// and refreshes its GameInfoActions copy with Game.UpdateActions(). Nothing is written to the game database
+#define INGAME_HOTKEY_MANAGER
 
 #endif

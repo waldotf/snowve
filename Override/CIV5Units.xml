@@ -276000,10 +276000,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_SHOCK_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
@@ -276247,10 +276243,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_ALLWATER_EMBARKATION</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
 		<Row>
