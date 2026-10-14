@@ -4023,9 +4023,7 @@ int CvLuaCity::lGetSpecialistYield(lua_State* L)
 	const SpecialistTypes eSpecialist = (SpecialistTypes) lua_tointeger(L, 2);
 	const YieldTypes eYield = (YieldTypes) lua_tointeger(L, 3);
 
-	const PlayerTypes ePlayer = pkCity->getOwner();
-
-	const int iValue = GET_PLAYER(ePlayer).specialistYield(eSpecialist, eYield);
+	const int iValue = pkCity->getSpecialistYield(eSpecialist, eYield);
 
 	lua_pushinteger(L, iValue);
 
