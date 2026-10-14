@@ -28567,6 +28567,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALGOLD"), iGameTurn, GetTreasury()->GetGold());
 		// 	Gold per Turn
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDPERTURN"), iGameTurn, calculateTotalYield(YIELD_GOLD));
+		// 	Total Gold Generated (net gold per turn, income minus maintenance, summed over the game)
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALGOLDGENERATED"), iGameTurn, GetTreasury()->GetLifetimeNetGold());
 		// 	Num Cities
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_CITYCOUNT"), iGameTurn, getNumCities());
 

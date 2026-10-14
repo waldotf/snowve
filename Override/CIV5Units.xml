@@ -247551,6 +247551,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_HAPPINESSFROMLUXURIES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TOTALGOLDGENERATED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
