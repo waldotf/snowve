@@ -247547,6 +247547,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_TURNRESETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_HAPPINESSFROMLUXURIES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
