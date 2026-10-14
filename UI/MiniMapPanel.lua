@@ -83,16 +83,12 @@ function OnStrategicViewStateChanged(bStrategicView)
 	if bStrategicView then
 		Controls.ShowResources:SetDisabled( true );
 		Controls.ShowResources:SetAlpha( 0.5 );
-		Controls.StrategicViewButton:SetTexture( "assets/UI/Art/Icons/MainWorldButton.dds" );
-		Controls.StrategicMO:SetTexture( "assets/UI/Art/Icons/MainWorldButton.dds" );
-		Controls.StrategicHL:SetTexture( "assets/UI/Art/Icons/MainWorldButtonHL.dds" );
+		Controls.StrategicViewLabel:SetText( "World View" );
 	else
 		Controls.ShowGrid:SetCheck(OptionsManager.GetGridOn());
 		Controls.ShowResources:SetDisabled( false );
 		Controls.ShowResources:SetAlpha( 1.0 );
-		Controls.StrategicViewButton:SetTexture( "assets/UI/Art/Icons/MainStrategicButton.dds" );
-		Controls.StrategicMO:SetTexture( "assets/UI/Art/Icons/MainStrategicButton.dds" );
-		Controls.StrategicHL:SetTexture( "assets/UI/Art/Icons/MainStrategicButtonHL.dds" );
+		Controls.StrategicViewLabel:SetText( "Strategic View" );
 	end
 
 	SetLegend();
@@ -556,25 +552,33 @@ end
 Controls.StreamerViewButtonOpen:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( true ); end );
 Controls.StreamerViewButtonClose:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( false ); end );
 
--- The toggle sits directly above the buttons beside the minimap. The turn timer
--- button occupies the slot below it only when the turn timer is on, so drop
--- down into that slot when it is hidden instead of leaving a gap.
-local STREAMER_BUTTON_OFFSET_X = 346;
-local STREAMER_BUTTON_OFFSET_Y = 136;	-- above the turn timer button
-local STREAMER_BUTTON_OFFSET_Y_NO_TIMER = 91;	-- the turn timer button's own slot
-local iStreamerButtonY = STREAMER_BUTTON_OFFSET_Y;
-if Controls.ResetTurnTimerButton:IsHidden() then
-	iStreamerButtonY = STREAMER_BUTTON_OFFSET_Y_NO_TIMER;
-end
-Controls.StreamerViewButtonOpen:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY );
-Controls.StreamerViewButtonClose:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY );
-
--- Hotkey manager button sits one slot above the streamer toggle
-Controls.HotkeysButton:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY + 45 );
 Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveHotkeysOpen(); end );
-
--- Map info button sits one slot above the hotkey manager button
-Controls.MapInfoButton:SetOffsetVal( STREAMER_BUTTON_OFFSET_X, iStreamerButtonY + 90 );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
+
+----------------------------------------------------------------
+-- Button column beside the minimap, bottom to top: map options, turn timer
+-- (only when the turn timer is on), streamer toggle, hotkey manager, map info.
+-- Every slot is placed here from one running offset so a new button can't land
+-- on top of another one. The strategic view toggle used to sit at the bottom;
+-- it now lives in the map options panel.
+----------------------------------------------------------------
+local BUTTON_COLUMN_X = 346;
+local BUTTON_COLUMN_FIRST_Y = 46;	-- directly above the map options button
+local BUTTON_SLOT_HEIGHT = 45;
+
+function LayoutButtonColumn()
+	local y = BUTTON_COLUMN_FIRST_Y;
+	if not Controls.ResetTurnTimerButton:IsHidden() then
+		Controls.ResetTurnTimerButton:SetOffsetVal( BUTTON_COLUMN_X, y );
+		y = y + BUTTON_SLOT_HEIGHT;
+	end
+	Controls.StreamerViewButtonOpen:SetOffsetVal( BUTTON_COLUMN_X, y );
+	Controls.StreamerViewButtonClose:SetOffsetVal( BUTTON_COLUMN_X, y );
+	y = y + BUTTON_SLOT_HEIGHT;
+	Controls.HotkeysButton:SetOffsetVal( BUTTON_COLUMN_X, y );
+	y = y + BUTTON_SLOT_HEIGHT;
+	Controls.MapInfoButton:SetOffsetVal( BUTTON_COLUMN_X, y );
+end
+LayoutButtonColumn();
 
 UpdateStreamerButtons( IsStreamerPanelEnabled() );
