@@ -142874,7 +142874,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
-			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT" />
 		<Row Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT">
@@ -143205,7 +143205,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
-			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief.</Text>
+			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief, and Prophets are generated 25% faster.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>

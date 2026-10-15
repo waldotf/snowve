@@ -33149,7 +33149,7 @@ Fruitstrike
 			<SpreadDistanceModifier>0</SpreadDistanceModifier>
 			<SpreadStrengthModifier>0</SpreadStrengthModifier>
 			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>-25</ProphetCostModifier>
+			<ProphetCostModifier>0</ProphetCostModifier>
 			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
 			<MissionaryCostModifier>0</MissionaryCostModifier>
 			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
@@ -36662,6 +36662,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_CITY_OF_GOD</Description>
 			<ShortDescription>TXT_KEY_BELIEF_CITY_OF_GOD_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
+			<ProphetCostModifier>-25</ProphetCostModifier>
 		</Row>
 		<Row>
 			<Type>BELIEF_ZACRED_SITES</Type>
