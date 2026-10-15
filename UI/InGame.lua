@@ -1268,6 +1268,7 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
 ContextPtr:LoadNewContext("snowveutilities")
+ContextPtr:LoadNewContext("SnowveHotkeys")
 ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
 ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")
@@ -1283,6 +1284,7 @@ ContextPtr:LoadNewContext("yaink")
 ContextPtr:LoadNewContext("france")--]]
 ContextPtr:LoadNewContext("mountain")
 ContextPtr:LoadNewContext("RevealOptions")
+ContextPtr:LoadNewContext("SnowveMapInfo")
 
 ContextPtr:LoadNewContext("civilizations")
 ContextPtr:LoadNewContext("nukes")

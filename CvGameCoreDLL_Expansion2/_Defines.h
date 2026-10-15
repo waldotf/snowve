@@ -937,5 +937,14 @@
 #define SNOWVE_NUKE_UNIT_DAMAGE_NOT_NEGATIVE
 /// A city destroyed by a nuclear attack takes every unit on its tile with it
 #define SNOWVE_NUKE_DESTROYED_CITY_KILLS_UNITS
+/// Border growth never rolls dice. GetBuyablePlotList returns exactly one plot (lowest influence cost, then lowest gold cost,
+/// then a fixed per-plot tiebreak), and GetNextBuyablePlot takes that plot. The city screen highlights every plot in that list,
+/// so it now only ever shows the single tile the city will actually claim.
+#define SNOWVE_DETERMINISTIC_BORDER_GROWTH
+/// In-game hotkey manager (ported from Lekmod). Lua rebinds actions in memory through a bit-packed PreGame.SetLeaderKey call
+/// and refreshes its GameInfoActions copy with Game.UpdateActions(). Nothing is written to the game database
+#define INGAME_HOTKEY_MANAGER
+/// Promotions with EnemyRouteAura (Paratroopers) let units on the owner's team use enemy roads on the promoted unit's tile and the six tiles around it
+#define SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 
 #endif

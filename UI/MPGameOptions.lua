@@ -938,6 +938,48 @@ function OnTurnTimerChecked()
 end
 Controls.TurnTimerCheck:RegisterCallback( Mouse.eLClick, OnTurnTimerChecked );
 
+-------------------------------------------------
+-- Hide Enemy Scores: checkbox + number of turns (see UI/ScoreVisibility.lua).
+-- The checkbox is GAMEOPTION_HIDE_ENEMY_SCORES; the turn count is stored in its
+-- own hidden integer option, GAMEOPTION_SCORE_REVEAL_TURN. Keep that name from
+-- sharing a prefix with any other option: CvPreGame matches option names with
+-- strncmp over the stored name's length, so "X" would also match "X_TURNS".
+-------------------------------------------------
+local DEFAULT_SCORE_REVEAL_TURN = 30;
+
+function GetScoreRevealTurnOption()
+	local iTurn = PreGame.GetGameOption("GAMEOPTION_SCORE_REVEAL_TURN");
+	if(iTurn == nil or iTurn <= 0) then
+		iTurn = DEFAULT_SCORE_REVEAL_TURN;
+	end
+	return iTurn;
+end
+
+function OnHideScoresEditBoxChange()
+	if(not CanEditGameOptions()) then
+		return;
+	end
+	local iTurn = tonumber( Controls.HideScoresEdit:GetText() );
+	if(iTurn ~= nil and iTurn > 0) then
+		PreGame.SetGameOption("GAMEOPTION_SCORE_REVEAL_TURN", iTurn);
+		SendGameOptionChanged();
+	end
+end
+Controls.HideScoresEdit:RegisterCallback( OnHideScoresEditBoxChange )
+
+function SetHideScoresOption()
+	local isChecked = Controls.HideScoresCheck:IsChecked();
+	Controls.HideScoresEditbox:SetHide(not isChecked);
+	PreGame.SetGameOption("GAMEOPTION_HIDE_ENEMY_SCORES", isChecked);
+	Controls.HideScoresEdit:SetText( GetScoreRevealTurnOption() );
+end
+
+function OnHideScoresChecked()
+	SetHideScoresOption();
+	SendGameOptionChanged();
+end
+Controls.HideScoresCheck:RegisterCallback( Mouse.eLClick, OnHideScoresChecked );
+
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function RefreshDropDownOptions()
@@ -1094,7 +1136,8 @@ function RefreshGameOptions()
 		-- Don't show several of the game options because they are handled elsewhere.
 		if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
 				and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"
-				and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS") then 
+				and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS"
+				and option.Type ~= "GAMEOPTION_HIDE_ENEMY_SCORES") then 
 			local savedValue = PreGame.GetGameOption(option.Type);
 			if(savedValue ~= nil) then
 				option.Checked = savedValue == 1;
@@ -1191,6 +1234,11 @@ function RefreshGameOptions()
 	-- Set turn timer units label.
 	RefreshTurnTimerUnits();
 
+	-- Configure initial hide enemy scores setting.
+	Controls.HideScoresCheck:SetCheck(PreGame.GetGameOption("GAMEOPTION_HIDE_ENEMY_SCORES") == 1);
+	SetHideScoresOption();
+	Controls.HideScoresCheck:SetDisabled( not bCanEdit );
+
 	local bCanEditDLC = CanEditDLCGameOptions();
 	---------------------------------
 	-- DLC Allowed
@@ -1228,6 +1276,9 @@ function RefreshGameOptions()
 	
 	Controls.TurnTimerStack:CalculateSize();
 	Controls.TurnTimerStack:ReprocessAnchoring();	
+
+	Controls.HideScoresStack:CalculateSize();
+	Controls.HideScoresStack:ReprocessAnchoring();
 
 	Controls.GameOptionsStack:CalculateSize();
 	Controls.GameOptionsStack:ReprocessAnchoring();

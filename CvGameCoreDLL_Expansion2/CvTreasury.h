@@ -79,6 +79,7 @@ public:
 	int CalculateGrossGold();
 	int CalculateGrossGoldTimes100();
 	int GetLifetimeGrossGold();
+	int GetLifetimeNetGold() const;
 	int CalculateBaseNetGold();
 	int CalculateBaseNetGoldTimes100();
 	int CalculateUnitCost(int& iFreeUnits, int& iPaidUnits, int& iBaseUnitCost, int& iExtraCost);
@@ -124,6 +125,7 @@ protected:
 	int m_iBaseImprovementGoldMaintenance;
 
 	int m_iLifetimeGrossGoldIncome;
+	int m_iLifetimeNetGoldTimes100;
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	int m_iCurrentGoldChange;
 	int m_iCurrentGrossGoldChange;

@@ -2168,7 +2168,7 @@ void CvCity::doTurn()
 
 				for(int iJ = 0; iJ < GC.getNumSpecialistInfos(); iJ++)
 				{
-					iCount += (GET_PLAYER(getOwner()).specialistYield(((SpecialistTypes)iJ), ((YieldTypes)iI)) * (GetCityCitizens()->GetSpecialistCount((SpecialistTypes)iJ)));
+					iCount += (getSpecialistYield(((SpecialistTypes)iJ), ((YieldTypes)iI)) * (GetCityCitizens()->GetSpecialistCount((SpecialistTypes)iJ)));
 				}
 
 				for(int iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
@@ -6954,9 +6954,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							// NQMP GJS - this code only runs when a building spawns a unit that can found a religion (currently ONLY Hagia Sophia)
 							// Since that Great Prophet should be free, I changed the 2 boolean parameters below from true to false
 							GetCityCitizens()->DoSpawnGreatPerson(eFreeUnitType, false /*bIncrementCount*/, false);
-#ifdef ENHANCED_GRAPHS
-							owningPlayer.ChangeNumProphetsTotal(1);
-#endif
 						}
 						else
 						{
@@ -11638,7 +11635,21 @@ void CvCity::changeLocalSpecialistYieldChange(YieldTypes eIndex, int iChange)
 	if(iChange != 0)
 	{
 		m_aiLocalSpecialistYieldChange.setAt(eIndex, m_aiLocalSpecialistYieldChange[eIndex] + iChange);
+		// Re-apply to specialists already working in this city, as CvPlayer::changeSpecialistExtraYield does
+		updateExtraSpecialistYield(eIndex);
 	}
+}
+
+// Yield of one specialist in this city: the player-wide value plus this city's local specialist yields - Ashwin
+int CvCity::getSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const
+{
+	VALIDATE_OBJECT
+	int iYield = GET_PLAYER(getOwner()).specialistYield(eSpecialist, eYield);
+	if(eSpecialist != GC.getDEFAULT_SPECIALIST())
+	{
+		iYield += getLocalSpecialistYieldChange(eYield);
+	}
+	return iYield;
 }
 
 //	--------------------------------------------------------------------------------
@@ -12612,6 +12623,15 @@ CvPlot* CvCity::GetNextBuyablePlot(void)
 #endif
 	GetBuyablePlotList(aiPlotList);
 
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+	// GetBuyablePlotList has already settled every tie, so it holds at most one plot. No dice roll here:
+	// the tile the city screen highlights is the tile the city takes.
+	if (aiPlotList.empty())
+	{
+		return NULL;
+	}
+	return GC.getMap().plotByIndex(aiPlotList[0]);
+#else
 #ifndef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
 	// NQMP GJS - Shoshone + Colonialism better extra territory fix begin
 	// get the cheapest tile to currently buy, since that's usually the best one
@@ -12668,7 +12688,26 @@ CvPlot* CvCity::GetNextBuyablePlot(void)
 	}
 
 	return pPickedPlot;
+#endif
 }
+
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+//	--------------------------------------------------------------------------------
+/// Fixed tiebreak between equally good border-growth plots. Scrambles the plot index (salted with the city's own plot)
+/// so ties do not always resolve toward one corner of the map, but it is a pure function of the two plots: identical on
+/// every client, and the same on the turn the tile is previewed as on the turn it is claimed.
+static unsigned int BorderGrowthTiebreak(const CvPlot* pCityPlot, const CvPlot* pCandidatePlot)
+{
+	unsigned int uiHash = static_cast<unsigned int>(pCandidatePlot->GetPlotIndex()) * 2654435761u;
+	uiHash ^= static_cast<unsigned int>(pCityPlot->GetPlotIndex()) * 2246822519u;
+	uiHash ^= uiHash >> 15;
+	uiHash *= 2246822519u;
+	uiHash ^= uiHash >> 13;
+	uiHash *= 3266489917u;
+	uiHash ^= uiHash >> 16;
+	return uiHash;
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
@@ -12726,7 +12765,11 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 	CityAIFocusTypes eFocus = NO_CITY_AI_FOCUS_TYPE;
 #endif
 #endif
-#ifdef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+	aiPlotList.clear();
+	int iBestBuyCost = MAX_INT;
+	unsigned int uiBestTiebreak = 0;
+#elif defined(NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST)
 	int iLowestBuyCost = MAX_INT;
 #endif
 
@@ -13184,6 +13227,28 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 					}
 #endif
 
+#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
+					// Keep a single winner: lowest influence cost, then lowest gold cost, then the fixed tiebreak.
+					// Gold cost is only looked up for plots that can still win.
+					if (iInfluenceCost <= iLowestCost)
+					{
+						int iCurBuyCost = GetBuyPlotCost(pLoopPlot->getX(), pLoopPlot->getY());
+						unsigned int uiCurTiebreak = BorderGrowthTiebreak(pThisPlot, pLoopPlot);
+						bool bBetter = aiPlotList.empty() || iInfluenceCost < iLowestCost;
+						if (!bBetter)
+						{
+							bBetter = iCurBuyCost < iBestBuyCost || (iCurBuyCost == iBestBuyCost && uiCurTiebreak < uiBestTiebreak);
+						}
+						if (bBetter)
+						{
+							aiPlotList.clear();
+							aiPlotList.push_back(pLoopPlot->GetPlotIndex());
+							iLowestCost = iInfluenceCost;
+							iBestBuyCost = iCurBuyCost;
+							uiBestTiebreak = uiCurTiebreak;
+						}
+					}
+#else
 					// Are we cheap enough to get picked next?
 					if (iInfluenceCost < iLowestCost)
 					{
@@ -13222,6 +13287,7 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 						}
 #endif
 					}
+#endif // SNOWVE_DETERMINISTIC_BORDER_GROWTH
 				}
 			}
 		}
@@ -15197,35 +15263,66 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 
 			kPlayer.ChangeFaith(-iFaithCost);
 
+			// Gold gained (Mausoleum of Halicarnassus) - faith-bought great people count as spawned too
+			if (pUnit->IsGreatPerson())
+			{
+				int iExpendGold = kPlayer.GetGreatPersonExpendGold();
+				if (iExpendGold > 0)
+				{
+					kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+				}
+			}
+
 			UnitClassTypes eUnitClass = pUnit->getUnitClassType();
 			if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER"))
 			{
 				kPlayer.incrementWritersFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumWritersTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ARTIST"))
 			{
 				kPlayer.incrementArtistsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumArtistsTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
 			{
 				kPlayer.incrementMusiciansFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumMusiciansTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
 			{
 				pUnit->SetResearchBulbAmount(kPlayer.GetScienceYieldFromPreviousTurns(GC.getGame().getGameTurn(), pUnit->getUnitInfo().GetBaseBeakersTurnsToCount()));
 				kPlayer.incrementScientistsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumScientistsTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
 			{
 				kPlayer.incrementMerchantsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumMerchantsTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
 			{
 				kPlayer.incrementEngineersFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumEngineersTotal(1);
+#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL"))
 			{
 				kPlayer.incrementGeneralsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumGeneralsTotal(1);
+#endif
 #ifdef NQ_WAR_HERO
 				if (kPlayer.IsWarHero())
 				{
@@ -15236,6 +15333,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_ADMIRAL"))
 			{
 				kPlayer.incrementAdmiralsFromFaith();
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumAdmiralsTotal(1);
+#endif
 				CvPlot *pSpawnPlot = kPlayer.GetGreatAdmiralSpawnPlot(pUnit);
 				if (pUnit->plot() != pSpawnPlot)
 				{
@@ -15245,6 +15345,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
 			{
 				kPlayer.GetReligions()->ChangeNumProphetsSpawned(1);
+#ifdef ENHANCED_GRAPHS
+				kPlayer.ChangeNumProphetsTotal(1);
+#endif
 			}
 
 			if(GC.getLogging())

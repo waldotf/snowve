@@ -28,6 +28,7 @@ CvTreasury::CvTreasury():
 	m_iBaseBuildingGoldMaintenance(0),
 	m_iBaseImprovementGoldMaintenance(0),
 	m_iLifetimeGrossGoldIncome(0),
+	m_iLifetimeNetGoldTimes100(0),
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	m_iCurrentGoldChange(0),
 	m_iCurrentGrossGoldChange(0),
@@ -57,6 +58,7 @@ void CvTreasury::Init(CvPlayer* pPlayer)
 	m_iBaseBuildingGoldMaintenance = 0;
 	m_iBaseImprovementGoldMaintenance = 0;
 	m_iLifetimeGrossGoldIncome = 0;
+	m_iLifetimeNetGoldTimes100 = 0;
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	m_iCurrentGoldChange = 0;
 	m_iCurrentGrossGoldChange = 0;
@@ -106,6 +108,8 @@ void CvTreasury::DoGold()
 	int iGoldAfterThisTurn = iGoldChange + GetGoldTimes100();
 	if(iGoldAfterThisTurn < 0)
 	{
+		// Only the gold actually in the treasury is lost
+		m_iLifetimeNetGoldTimes100 -= GetGoldTimes100();
 		SetGold(0);
 
 		if(iGoldAfterThisTurn <= /*-5*/ GC.getDEFICIT_UNIT_DISBANDING_THRESHOLD() * 100)
@@ -113,6 +117,7 @@ void CvTreasury::DoGold()
 	}
 	else
 	{
+		m_iLifetimeNetGoldTimes100 += iGoldChange;
 		ChangeGoldTimes100(iGoldChange);
 	}
 
@@ -538,6 +543,12 @@ int CvTreasury::CalculateGrossGoldTimes100()
 int CvTreasury::GetLifetimeGrossGold()
 {
 	return m_iLifetimeGrossGoldIncome;
+}
+
+/// Net income (income minus maintenance) summed over every turn of the game, counting only gold actually lost on deficit turns
+int CvTreasury::GetLifetimeNetGold() const
+{
+	return m_iLifetimeNetGoldTimes100 / 100;
 }
 
 /// Net income for turn times 100
@@ -1086,6 +1097,7 @@ void CvTreasury::Read(FDataStream& kStream)
 	kStream >> m_GoldBalanceForTurnTimes100;
 	kStream >> m_GoldChangeForTurnTimes100;
 	kStream >> m_iLifetimeGrossGoldIncome;
+	kStream >> m_iLifetimeNetGoldTimes100;
 }
 
 /// Serialization write
@@ -1107,6 +1119,7 @@ void CvTreasury::Write(FDataStream& kStream)
 	kStream << m_GoldBalanceForTurnTimes100;
 	kStream << m_GoldChangeForTurnTimes100;
 	kStream << m_iLifetimeGrossGoldIncome;
+	kStream << m_iLifetimeNetGoldTimes100;
 }
 
 void TreasuryHelpers::AppendToLog(CvString& strHeader, CvString& strLog, CvString strHeaderValue, CvString strValue)

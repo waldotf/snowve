@@ -294,6 +294,9 @@ public:
 
 	bool isRoute() const;
 	bool isValidRoute(const CvUnit* pUnit) const;
+#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+	bool IsEnemyRouteAuraNearby(TeamTypes eTeam) const;
+#endif
 
 	void SetTradeRoute(PlayerTypes ePlayer, bool bActive);
 	bool IsTradeRoute(PlayerTypes ePlayer = NO_PLAYER) const;

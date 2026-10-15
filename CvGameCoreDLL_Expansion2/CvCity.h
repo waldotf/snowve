@@ -699,6 +699,7 @@ public:
 
 	int getLocalSpecialistYieldChange(YieldTypes eIndex) const;
 	void changeLocalSpecialistYieldChange(YieldTypes eIndex, int iChange);
+	int getSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const;
 
 	int getProductionToYieldModifier(YieldTypes eIndex) const;
 	void changeProductionToYieldModifier(YieldTypes eIndex, int iChange);

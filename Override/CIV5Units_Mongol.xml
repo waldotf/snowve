@@ -41,6 +41,166 @@
 			Close Streamer Panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
+		<Text>
+			HOTKEYS
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT"> 
+		<Text>
+			Change Hotkeys
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
+		<Text>
+			[COLOR_YIELD_GOLD]Press any key...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONFIRM"> 
+		<Text>
+			Confirm
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CANCEL"> 
+		<Text>
+			Cancel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_RESET"> 
+		<Text>
+			Reset
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL"> 
+		<Text>
+			Reset All Hotkeys
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL_CONFIRM"> 
+		<Text>
+			Reset every hotkey to its default?
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_YES"> 
+		<Text>
+			Yes
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_NO"> 
+		<Text>
+			No
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLOSE"> 
+		<Text>
+			Close
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN"> 
+		<Text>
+			Show Hidden Actions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN_TT"> 
+		<Text>
+			Also show debug, invisible or inaccessible actions and embedded promotions.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_INTERFACEMODES"> 
+		<Text>
+			Interface Modes
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_COMMANDS"> 
+		<Text>
+			Unit Commands
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_BUILDS"> 
+		<Text>
+			Build Actions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_UNITPROMOTIONS"> 
+		<Text>
+			Unit Promotions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_CONTROLS"> 
+		<Text>
+			Game Controls
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_MISSIONS"> 
+		<Text>
+			Unit Missions
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
+		<Text>
+			Diplomacy Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_MILITARY"> 
+		<Text>
+			Military Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_TECH_TREE"> 
+		<Text>
+			Tech Tree
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_NOTIFICATION_LOG"> 
+		<Text>
+			Notification Log
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_ECONOMIC"> 
+		<Text>
+			Economic Overview
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_VICTORY"> 
+		<Text>
+			Victory Progress
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_RANGE_ATTACK"> 
+		<Text>
+			Ranged Attack
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_LEAD"> 
+		<Text>
+			Lead
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_DIE_ANIMATION"> 
+		<Text>
+			Play Death Animation
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_CIVILOPEDIA"> 
+		<Text>
+			Civilopedia
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_SWAP_UNITS"> 
+		<Text>
+			Swap Units
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_AIR_SWEEP"> 
+		<Text>
+			Air Sweep
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_MISSION_REBASE"> 
+		<Text>
+			Rebase
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
 		<Text>
 			Reset Turn Timer
@@ -4445,6 +4605,19 @@
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
 			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES">
+			<Text>Hide Enemy Scores</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP">
+			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (30 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_UNITS">
+			<Text>turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY">
+			<Text>Hide Enemy Scores: {1_Num} turns</Text>
 		</Row>
 	<!-- --> 
 
@@ -14333,7 +14506,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES"> 
 			<Text>
-				Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)
+				Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT"> 
@@ -118551,6 +118724,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				May Paradrop
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS"> 
+			<Text>
+				Airborne Logistics
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS_HELP"> 
+			<Text>
+				Units on your team can use enemy Roads and Railroads on this unit's tile and the tiles next to it as if they were in friendly territory.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY"> 
 			<Text>
 				Heals 25 Damage If Kills a Unit
@@ -120084,6 +120267,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNRESETS">
 			<Text>
 				Turn Resets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">
+			<Text>
+				Happiness [ICON_HAPPINESS_1] From Luxuries
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED">
+			<Text>
+				Total Gold [ICON_GOLD] Generated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -142339,7 +142532,7 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Language_en_US>
 		<Delete Tag="TXT_KEY_BELIEF_CATHEDRALS" />
 		<Row Tag="TXT_KEY_BELIEF_CATHEDRALS">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Cathedrals (+5 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness)</Text>
+			<Text>Use 180 [ICON_PEACE] Faith to purchase Cathedrals (+5 [ICON_CULTURE] Culture, +2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP" />
 		<Row Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP">
@@ -142347,7 +142540,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 150 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -142681,7 +142874,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS" />
 		<Row Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
-			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites and Prophets are generated 25% faster.</Text>
+			<Text>+3 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from Holy Sites.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT" />
 		<Row Tag="TXT_KEY_BELIEF_UNDERGROUND_SECT">
@@ -143012,7 +143205,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
-			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief.</Text>
+			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief, and Prophets are generated 25% faster.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>

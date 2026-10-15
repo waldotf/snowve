@@ -33149,7 +33149,7 @@ Fruitstrike
 			<SpreadDistanceModifier>0</SpreadDistanceModifier>
 			<SpreadStrengthModifier>0</SpreadStrengthModifier>
 			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>-25</ProphetCostModifier>
+			<ProphetCostModifier>0</ProphetCostModifier>
 			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
 			<MissionaryCostModifier>0</MissionaryCostModifier>
 			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
@@ -36662,6 +36662,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_CITY_OF_GOD</Description>
 			<ShortDescription>TXT_KEY_BELIEF_CITY_OF_GOD_SHORT</ShortDescription>
 			<Reformation>true</Reformation>
+			<ProphetCostModifier>-25</ProphetCostModifier>
 		</Row>
 		<Row>
 			<Type>BELIEF_ZACRED_SITES</Type>
@@ -49930,6 +49931,11 @@ Fruitstrike
 			<BuildingType>BUILDING_CATHEDRAL</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>5</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CATHEDRAL</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
@@ -67392,7 +67398,7 @@ Fruitstrike
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
 			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
+			<FaithCost>270</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
@@ -94475,7 +94481,7 @@ Fruitstrike
 			<Type>BUILDING_SYNAGOGUE</Type>
 			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
+			<FaithCost>195</FaithCost>
 			<Happiness>1</Happiness>
 			<BuildingProductionModifier>15</BuildingProductionModifier>
 			<UnlockedByBelief>true</UnlockedByBelief>
@@ -153719,6 +153725,27 @@ Fruitstrike
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>50</ID>
+			<Type>GAMEOPTION_HIDE_ENEMY_SCORES</Type>
+			<Description>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES</Description>
+			<Help>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Not a checkbox: integer turn count for GAMEOPTION_HIDE_ENEMY_SCORES, set by the number box next to it in the lobby. -->
+		<Row>
+			<ID>51</ID>
+			<Type>GAMEOPTION_SCORE_REVEAL_TURN</Type>
+			<Description>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES</Description>
+			<Help>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP</Help>
+			<Default>30</Default>
+			<Visible>false</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>false</SupportsMultiplayer>
 		</Row>
 	</GameOptions>
 
@@ -247526,6 +247553,14 @@ Fruitstrike
 			<Type>REPLAYDATASET_TURNRESETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_HAPPINESSFROMLUXURIES</Type>
+			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TOTALGOLDGENERATED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">
@@ -275979,10 +276014,6 @@ Fruitstrike
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-		</Row>
-		<Row>
 			<PromotionType>PROMOTION_SHOCK_1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
@@ -276226,10 +276257,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_ALLWATER_EMBARKATION</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_INSTA_HEAL</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
 		<Row>
@@ -283162,6 +283189,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_PARATROOPER</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARATROOPER</UnitType>
 			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType>
 		</Row>
 		<Row>
@@ -283976,6 +284007,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_NEW_ZEALAND_MAORI_BATTALION</UnitType>
 			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType>
 		</Row>
 		<Row>
@@ -284234,6 +284269,10 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_XCOM_SQUAD</UnitType>
 			<PromotionType>PROMOTION_EXTENDED_PARADROP</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_XCOM_SQUAD</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_MAMLUKK</UnitType>
@@ -285027,12 +285066,24 @@ Fruitstrike
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_INFANTRY</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_VIETCONG</UnitType>
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_VIETCONG</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
 			<PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
+			<PromotionType>PROMOTION_AIRBORNE_LOGISTICS</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ANTI_AIRCRAFT_GUN</UnitType>

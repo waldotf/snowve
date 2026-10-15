@@ -122,6 +122,22 @@
               </Stack>
             </Box>
 
+            <!-- Hide Enemy Scores Check & Edit Box (number of turns) -->
+            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+
+              <Stack ID="HideScoresStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+                <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
+                  <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES" ToolTip="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP" IsChecked="0" ID="HideScoresCheck" ConsumeMouse="1" />
+                </Box>
+                <Box Hidden="1" Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="HideScoresEditbox">
+                  <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                    <EditBox Size="30,18" Anchor="L,C" ID="HideScoresEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" CallOnChar="1" />
+                  </Box>
+                  <Label  Anchor="R,C"  AnchorSide="O,I" Offset="5,0" ID="HideScoresUnits" String="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_UNITS" Font="TwCenMT20" />
+                </Box>
+              </Stack>
+            </Box>
+
             <!-- List of Check Boxes -->
             <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 

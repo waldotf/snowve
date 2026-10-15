@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snowve hotkey manager screen. Layout ported from the hotkey tab of Lekmod's OptionsMenu.xml -->
+<Context ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow">
+
+	<Box Style="BGBlock" ID="BGBlock" />
+
+	<Grid Size="960,658" Anchor="C,C" Offset="0,36" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+
+		<!-- Side treatments -->
+		<Box Style="MenuLeftSideTreatment"/>
+		<Box Style="MenuRightSideTreatment"/>
+		<Box Style="MenuTopTreatment"/>
+		<Box Style="MenuBottomTreatment"/>
+
+		<Label Anchor="C,T" Offset="0,20" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SNOWVE_HOTKEYS_TITLE" />
+
+		<ScrollPanel Anchor="C,T" Size="880,467" Offset="0,80" Vertical="1" ID="ScrollPanel" >
+			<Stack ID="HotkeysStack" Anchor="C,T" Padding="0" StackGrowth="Bottom">
+			</Stack>
+			<ScrollBar  Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="430" />
+			<UpButton   Offset="0,0"  Anchor="R,T" AnchorSide="O,I" Style="ScrollBarUp" />
+			<DownButton Offset="0,1"  Anchor="R,B" AnchorSide="O,I" Style="ScrollBarDown" />
+		</ScrollPanel>
+
+		<GridButton ID="ResetAllHotkeysButton" Offset="50,54" Anchor="L,B" Size="200,32" Style="SmallButton">
+			<Label Anchor="C,C" String="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+		</GridButton>
+		<CheckBox ID="ShowInvalidHotkeysCheckbox" WrapWidth="200" Offset="480,58" Anchor="L,B" String="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN" Font="TwCenMT18" IsChecked="0" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_SHOW_HIDDEN_TT" ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" />
+
+		<GridButton Anchor="R,B" ID="CloseButton" Offset="38,54" Size="260,45" Style="BaseButton">
+			<Label Anchor="C,C" String="TXT_KEY_SNOWVE_HOTKEYS_CLOSE" Font="TwCenMT22" ColorSet="Beige_Black" FontStyle="Shadow" />
+		</GridButton>
+	</Grid>
+
+	<!-- Reset all confirmation -->
+	<Box ID="ConfirmResetAllHotkeysPopup" Color="Black.128" Size="Full.Full" Hidden="1" ConsumeMouseOver="1" >
+		<Grid Size="400,300" Anchor="C,C" Padding="0,20" Style="Grid9DetailFive140" Hidden="0" >
+
+			<!-- Side treatments -->
+			<Box Style="PopupLeftSideTreatment"/>
+			<Box Style="PopupRightSideTreatment"/>
+			<Box Style="PopupNotificationTopTreatment"/>
+
+			<Label Anchor="C,T" Offset="0,74" WrapWidth="300" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SNOWVE_HOTKEYS_RESET_ALL_CONFIRM" />
+
+			<Stack Anchor="C,B" Offset="0,80" Padding="24" StackGrowth="Bottom" ID="ButtonStack">
+				<GridButton ID="ConfirmResetAllHotkeysYes" Style="SmallButton" Size="250,36" Anchor="C,T" Hidden="0">
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SNOWVE_HOTKEYS_YES" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
+				</GridButton>
+				<GridButton ID="ConfirmResetAllHotkeysNo" Style="SmallButton" Size="250,36" Anchor="C,T" Hidden="0">
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SNOWVE_HOTKEYS_NO" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
+				</GridButton>
+			</Stack>
+		</Grid>
+	</Box>
+
+	<!-- One action: key box, edit buttons, icon and name -->
+	<Instance Name="KeyEntry" >
+		<Container ID="Root" Anchor="L,T" Size="200,34" Offset="-30,0" ConsumeMouse="1" Hidden="0">
+			<Box Anchor="L,C" Size="200,34" ID="HotkeyEditButtonsBox" Color="0,0,0,0" Hidden="1">
+				<Button Offset="210,-36" Anchor="R,C" TextAnchorSide="Right" Font="TwCenMT22" Size="100,36" ConsumeMouse="1" ID="HotkeyEditCancelButton">
+					<HideOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_SNOWVE_HOTKEYS_CANCEL" />
+							<Image Color="Red,220" Anchor="L,C" AnchorSide="O.I" Offset="2,-2" Texture="checkx.dds" Size="26,26" />
+						</Stack>
+					</HideOnMouseOver>
+					<ShowOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="SoftShadow" String="TXT_KEY_SNOWVE_HOTKEYS_CANCEL" />
+							<Image Color="Red,220" Anchor="L,C" AnchorSide="O.I" Offset="2,-2" Texture="checkx.dds" Size="26,26" />
+						</Stack>
+					</ShowOnMouseOver>
+				</Button>
+				<Button Offset="210,0" Anchor="R,C" TextAnchorSide="Right" Font="TwCenMT22" Size="100,36" ConsumeMouse="1" ID="HotkeyEditConfirmButton">
+					<HideOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_SNOWVE_HOTKEYS_CONFIRM" />
+							<Image Anchor="L,C" AnchorSide="O.I" Offset="2,0" Texture="checkmark.dds" Size="26,26" />
+						</Stack>
+					</HideOnMouseOver>
+					<ShowOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="SoftShadow" String="TXT_KEY_SNOWVE_HOTKEYS_CONFIRM" />
+							<Image Anchor="L,C" AnchorSide="O.I" Offset="2,0" Texture="checkmark.dds" Size="26,26" />
+						</Stack>
+					</ShowOnMouseOver>
+				</Button>
+				<Button Offset="210,36" Anchor="R,C" TextAnchorSide="Right" Font="TwCenMT22" Size="100,36" ConsumeMouse="1" ID="HotkeyEditResetButton">
+					<HideOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_SNOWVE_HOTKEYS_RESET" />
+							<Label Offset="0,-1" String="[ICON_SWAP]" />
+						</Stack>
+					</HideOnMouseOver>
+					<ShowOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="SoftShadow" String="TXT_KEY_SNOWVE_HOTKEYS_RESET" />
+							<Label Offset="0,-1" String="[ICON_SWAP]" />
+						</Stack>
+					</ShowOnMouseOver>
+				</Button>
+			</Box>
+			<Box Anchor="L,C" Size="154,24" Color="255,255,200,255" ID="HotkeyOuterBox" >
+				<Box Anchor="C,C" Size="152,22" Offset="0,0" Color="0,0,0,255" />
+			</Box>
+			<Button ID="HotkeyEditButton" Anchor="L,C" Size="154,24" ConsumeMouse="1">
+				<Label ID="HotkeyEditFrontLabel" Size="150,18" Anchor="C,C" Font="TwCenMT16" />
+			</Button>
+			<Image ID="HotkeyDescriptionIcon" Offset="153,0" Anchor="L,C" Size="45,45" />
+			<Image ID="HotkeyDescriptionIcon32" Offset="160,0" Anchor="L,C" Size="32,32" Hidden="1" />
+			<Label ID="HotkeyDescriptionLabel" Offset="197,0" Anchor="L,C" Font="TwCenMT20" />
+		</Container>
+	</Instance>
+
+	<Instance Name="CategorySeparator" >
+		<Container ID="Root" Anchor="C,T" Size="200,55" ConsumeMouse="1" Hidden="0">
+			<Button ID="CategoryButton" Anchor="C,T" Size="300,35" Offset="0,10" Font="TwCenMT18" >
+				<ShowOnMouseOver>
+					<AlphaAnim Anchor="C,T" Size="300,30" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+						<Grid Anchor="C,T" Size="300,38" Offset="0,-2" Style="Grid9FrameTurnsHL" />
+					</AlphaAnim>
+				</ShowOnMouseOver>
+			</Button>
+			<Image Offset="0,12" Anchor="C,T" Texture="bar300x2.dds" Size="300.1"/>
+			<Label ID="ControlCategoryText" Offset="0,21" Anchor="C,T" Font="TwCenMT20" />
+			<Image Offset="0,42" Anchor="C,T" Texture="bar300x2.dds" Size="300.1"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="CategoryStackInstance" >
+		<Container ID="Root" Anchor="C,T" Size="200,450" ConsumeMouse="1" Hidden="1">
+			<Stack ID="CategoryStack2" Anchor="L,T" Padding="0" StackGrowth="Bottom">
+			</Stack>
+		</Container>
+	</Instance>
+
+	<Instance Name="ScrollFinisher" >
+		<Container ID="Root" Anchor="C,T" Size="200,55" >
+			<Box Anchor="C,T" Size="200,55" Color="0,0,0,0" />
+		</Container>
+	</Instance>
+
+</Context>

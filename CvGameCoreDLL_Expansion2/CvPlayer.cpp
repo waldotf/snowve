@@ -25001,9 +25001,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 									{
 										//Ashwin: think this just separates the class so the counter doesn't go up for other units
 										//incrementGreatPatronsCreated();
-#ifdef ENHANCED_GRAPHS
-										ChangeNumProphetsTotal(1);
-#endif
+										// Patrons are not counted in the great person graphs
 										// Gold gained
 										int iExpendGold = GetGreatPersonExpendGold();
 										if(iExpendGold > 0)
@@ -28569,6 +28567,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALGOLD"), iGameTurn, GetTreasury()->GetGold());
 		// 	Gold per Turn
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDPERTURN"), iGameTurn, calculateTotalYield(YIELD_GOLD));
+		// 	Total Gold Generated (net gold per turn, income minus maintenance, summed over the game)
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALGOLDGENERATED"), iGameTurn, GetTreasury()->GetLifetimeNetGold());
 		// 	Num Cities
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_CITYCOUNT"), iGameTurn, getNumCities());
 
@@ -28591,6 +28591,7 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_EXCESSHAPINESS"), iGameTurn, GetExcessHappiness());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_HAPPINESS"), iGameTurn, GetHappiness());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNHAPPINESS"), iGameTurn, GetUnhappiness());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_HAPPINESSFROMLUXURIES"), iGameTurn, GetHappinessFromResources());
 
 		// 	Golden Age turns
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDENAGETURNS"), iGameTurn, getGoldenAgeTurns());

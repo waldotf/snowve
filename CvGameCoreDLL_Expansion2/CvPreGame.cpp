@@ -2658,8 +2658,41 @@ void setLeaderName(PlayerTypes p, const CvString& n)
 		s_leaderNames.setAt(p, n);
 }
 
+#ifdef INGAME_HOTKEY_MANAGER
+// Rebinds one action in memory: finds the CvActionInfo with this subtype and original index and updates its hotkey.
+// Unlike the Lekmod original, nothing is written to the game database.
+static void UpdateHotkey(int iSubType, int iIndex, const char* szHotkeyStr, bool bCtrl, bool bAlt, bool bShift)
+{
+	typedef std::vector<CvActionInfo*> ActionInfoVector;
+	ActionInfoVector& actionInfos = GC.getActionInfo();
+	for(ActionInfoVector::iterator it = actionInfos.begin(); it != actionInfos.end(); ++it)
+	{
+		if((*it) && (int)(*it)->getSubType() == iSubType && (*it)->getOriginalIndex() == iIndex)
+		{
+			(*it)->UpdateHotkey(szHotkeyStr, bAlt, bShift, bCtrl);
+			break;
+		}
+	}
+}
+
+#endif
 void setLeaderKey(PlayerTypes p, const CvString& szKey)
 {
+#ifdef INGAME_HOTKEY_MANAGER
+	// Hotkey channel from Lua: PreGame.SetLeaderKey(p, hotkey) where the top 4 bits of p are 0001.
+	// Bits 24-27: action subtype, 8-23: action original index, 6: Ctrl, 5: Alt, 4: Shift.
+	// Real player indexes are far below 2^28, so they never reach this branch.
+	if((((uint)p >> 28) & 15) == 1)
+	{
+		const int iSubType = (((uint)p >> 24) & 15);
+		const int iIndex = (((uint)p >> 8) & 65535);
+		const bool bCtrl = (((uint)p >> 6) & 1) != 0;
+		const bool bAlt = (((uint)p >> 5) & 1) != 0;
+		const bool bShift = (((uint)p >> 4) & 1) != 0;
+		UpdateHotkey(iSubType, iIndex, szKey.c_str(), bCtrl, bAlt, bShift);
+		return;
+	}
+#endif
 	if(p >= 0 && p < MAX_PLAYERS)
 	{
 		s_leaderKeys[p] = szKey;
