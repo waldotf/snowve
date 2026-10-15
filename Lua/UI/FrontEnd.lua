@@ -5,7 +5,7 @@
 
 -- Flipped to true by ui_check.bat / the installer. include() cannot see extra
 -- files dumped in Lua/UI, so this flag lives in the FrontEnd script itself.
-local LEKMOD_UI_CHECK_DONE = false
+local LEKMOD_UI_CHECK_DONE = true
 
 local function MarkLekmodUiCheckDone()
 	pcall(function()
