@@ -49932,6 +49932,11 @@ Fruitstrike
 			<Yield>5</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_CATHEDRAL</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_WRITER_HOUSE</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
@@ -67392,7 +67397,7 @@ Fruitstrike
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
 			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
+			<FaithCost>270</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
@@ -94475,7 +94480,7 @@ Fruitstrike
 			<Type>BUILDING_SYNAGOGUE</Type>
 			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>225</FaithCost>
+			<FaithCost>195</FaithCost>
 			<Happiness>1</Happiness>
 			<BuildingProductionModifier>15</BuildingProductionModifier>
 			<UnlockedByBelief>true</UnlockedByBelief>
