@@ -73,9 +73,6 @@ function MapReveals()
 		if bLuxuryCount then
 			luxuryNotification()
 		end
-		if bStratCount then
-			strategicsNotification()
-		end
 	end
 end
 
@@ -142,7 +139,10 @@ function countIron(resourceID)
 	end
 end
 
-function luxuryNotification()
+-- Whole-map luxury copies, as the Luxury Count notification gives them: copies are
+-- counted per side (a count of 4 on the map is 2 per side), and the team size sets
+-- which copy counts matter.
+function GetLuxuryCountSummary()
 	local numLuxes = 0
 	local numSingles = 0
 	local numDupes = 0
@@ -170,22 +170,30 @@ function luxuryNotification()
 			teamSize = teamSize + 1
 		end
 	end
+	return {
+		teamSize = teamSize,
+		numLuxes = numLuxes,
+		numSingles = numSingles,
+		numAtLeast2 = numDupes + numTrips + numQuads,
+		numAtLeast3 = numTrips + numQuads,
+		numAtLeast4 = numQuads,
+	}
+end
+
+function luxuryNotification()
+	local summary = GetLuxuryCountSummary()
+	local teamSize = summary.teamSize
+	local numLuxes = summary.numLuxes
 	for playerID, player in pairs(Players) do
 		if teamSize == 1 then
 			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map.", numLuxes), "Luxury Count", -1, -1, -1)
 		elseif teamSize == 2 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d of these are duplicates.", numLuxes, numDupes + numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d of these are duplicates.", numLuxes, summary.numAtLeast2), "Luxury Count", -1, -1, -1)
 		elseif teamSize == 3 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, and %d have at least three.", numLuxes, numDupes+numTrips+numQuads, numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, and %d have at least three.", numLuxes, summary.numAtLeast2, summary.numAtLeast3), "Luxury Count", -1, -1, -1)
 		else
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, %d have at least three, and %d have at least four.", numLuxes, numDupes+numTrips+numQuads, numTrips+numQuads, numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, %d have at least three, and %d have at least four.", numLuxes, summary.numAtLeast2, summary.numAtLeast3, summary.numAtLeast4), "Luxury Count", -1, -1, -1)
 		end
-	end
-end
-
-function strategicsNotification()
-	for playerID, player in pairs(Players) do
-		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d [ICON_RES_IRON] Iron tiles and %d [ICON_RES_HORSE] Horse tiles on the map.", ironCount / 2, horseCount /2), "Strategics Count", -1, -1, -1)
 	end
 end
 
@@ -193,6 +201,7 @@ end
 -- passes a table to fill in, since Lua contexts share tables through LuaEvents.
 function OnRevealCountsRequest(info)
 	info.bLuxuryCount = bLuxuryCount
+	info.luxuryCount = GetLuxuryCountSummary()
 	info.bStratCount = bStratCount
 	info.luxuries = {}
 	for lux, count in pairs(luxCount) do

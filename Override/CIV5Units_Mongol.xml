@@ -4604,7 +4604,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
-			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
+			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles on each side is shown in the Map window (minimap Map button).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES">
 			<Text>Hide Enemy Scores</Text>

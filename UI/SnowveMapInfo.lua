@@ -96,6 +96,27 @@ local function GetLuxuryLines(counts)
 	return lines
 end
 
+-- Copies of each luxury per side, as the Luxury Count notification gives them:
+-- larger teams care about more copies.
+local function GetLuxuryCountLines(counts)
+	if not counts.bLuxuryCount then
+		return NOT_REVEALED
+	end
+	local summary = counts.luxuryCount
+	local lines = { { "Unique luxuries", tostring(summary.numLuxes) } }
+	if summary.teamSize >= 2 then
+		table.insert(lines, { "Singles (1 copy)", tostring(summary.numSingles) })
+		table.insert(lines, { "Duplicates (2+ copies)", tostring(summary.numAtLeast2) })
+	end
+	if summary.teamSize >= 3 then
+		table.insert(lines, { "Triplicates (3+ copies)", tostring(summary.numAtLeast3) })
+	end
+	if summary.teamSize >= 4 then
+		table.insert(lines, { "Quadruplicates (4+ copies)", tostring(summary.numAtLeast4) })
+	end
+	return lines
+end
+
 -- Goddess of the Hunt, Harvest Festival and Stone Circles (quarry) tiles, each followed by the resources
 -- that make it up
 local function GetPantheonLines(counts)
@@ -163,6 +184,7 @@ local function Refresh()
 		AddSection("Players by ideology", ideologyLines, true)
 	end
 	AddSection("Strategic resources on your side", GetStrategicLines(counts), not bAnyAdopted)
+	AddSection("Luxury Count", GetLuxuryCountLines(counts))
 	AddSection("Luxuries on your side", GetLuxuryLines(counts))
 	AddSection("Pantheon tiles on your side", GetPantheonLines(counts))
 	if not bAnyAdopted then
