@@ -4,7 +4,7 @@
 -- A small window with what the player knows about the map: strategic resources,
 -- luxuries and pantheon tiles on their side (cached by UI/RevealOptions.lua, and only
 -- shown when the host turned on the matching count option) and how many players
--- follow each ideology. Each section is a dropdown: click its title to collapse it.
+-- follow each ideology. Each section is a dropdown, closed at first: click its title to open it.
 -- Loaded from UI/InGame.lua, so it works with any UI; it is opened by
 -- LuaEvents.SnowveMapInfoOpen (minimap panel button).
 -------------------------------------------------
@@ -132,9 +132,9 @@ local function GetPantheonLines(counts)
 	return lines
 end
 
--- Collapsed sections by title. Kept while the game is open, so a section stays
--- collapsed the next time the window is opened.
-local collapsed = {}
+-- Expanded sections by title; every section starts collapsed. Kept while the game is
+-- open, so a section stays expanded the next time the window is opened.
+local expanded = {}
 
 local function RecalculateSize()
 	Controls.InfoStack:CalculateSize()
@@ -159,13 +159,13 @@ local function AddSection(title, lines, bFirst)
 	body.Root:CalculateSize()
 
 	local function Update()
-		local icon = collapsed[title] and "[ICON_PLUS] " or "[ICON_MINUS] "
+		local icon = expanded[title] and "[ICON_MINUS] " or "[ICON_PLUS] "
 		header.TitleLabel:SetText( icon .. "[COLOR_POSITIVE_TEXT]" .. title .. "[ENDCOLOR]" )
-		body.Root:SetHide( collapsed[title] == true )
+		body.Root:SetHide( not expanded[title] )
 	end
 	Update()
 	header.Root:RegisterCallback( Mouse.eLClick, function()
-		collapsed[title] = not collapsed[title]
+		expanded[title] = not expanded[title]
 		Update()
 		RecalculateSize()
 	end )
@@ -180,14 +180,14 @@ local function Refresh()
 	-- Ideologies go first once any player has adopted one
 	local ideologyLines, bAnyAdopted = GetIdeologyLines()
 	if bAnyAdopted then
-		AddSection("Players by ideology", ideologyLines, true)
+		AddSection("Ideology Count", ideologyLines, true)
 	end
 	AddSection("Luxury Count", GetLuxuryCountLines(counts), not bAnyAdopted)
-	AddSection("Strategic resources on your side", GetStrategicLines(counts))
-	AddSection("Pantheon tiles on your side", GetPantheonLines(counts))
-	AddSection("Luxuries on your side", GetLuxuryLines(counts))
+	AddSection("Strategics Count", GetStrategicLines(counts))
+	AddSection("Pantheon Count", GetPantheonLines(counts))
+	AddSection("Total Luxuries", GetLuxuryLines(counts))
 	if not bAnyAdopted then
-		AddSection("Players by ideology", ideologyLines)
+		AddSection("Ideology Count", ideologyLines)
 	end
 	-- Room below the last line so it is not flush with the bottom of the scroll area
 	ContextPtr:BuildInstanceForControl( "SectionGap", {}, Controls.InfoStack )
