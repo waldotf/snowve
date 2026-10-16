@@ -173,7 +173,6 @@ function GetLuxuryCountSummary()
 	return {
 		teamSize = teamSize,
 		numLuxes = numLuxes,
-		numSingles = numSingles,
 		numAtLeast2 = numDupes + numTrips + numQuads,
 		numAtLeast3 = numTrips + numQuads,
 		numAtLeast4 = numQuads,

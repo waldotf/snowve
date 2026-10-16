@@ -103,16 +103,15 @@ local function GetLuxuryCountLines(counts)
 		return NOT_REVEALED
 	end
 	local summary = counts.luxuryCount
-	local lines = { { "Unique luxuries", tostring(summary.numLuxes) } }
+	local lines = { { "Uniques", tostring(summary.numLuxes) } }
 	if summary.teamSize >= 2 then
-		table.insert(lines, { "Singles (1 copy)", tostring(summary.numSingles) })
-		table.insert(lines, { "Duplicates (2+ copies)", tostring(summary.numAtLeast2) })
+		table.insert(lines, { "At least 2", tostring(summary.numAtLeast2) })
 	end
 	if summary.teamSize >= 3 then
-		table.insert(lines, { "Triplicates (3+ copies)", tostring(summary.numAtLeast3) })
+		table.insert(lines, { "At least 3", tostring(summary.numAtLeast3) })
 	end
 	if summary.teamSize >= 4 then
-		table.insert(lines, { "Quadruplicates (4+ copies)", tostring(summary.numAtLeast4) })
+		table.insert(lines, { "At least 4", tostring(summary.numAtLeast4) })
 	end
 	return lines
 end
