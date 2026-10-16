@@ -96,7 +96,7 @@ local function GetLuxuryLines(counts)
 	return lines
 end
 
--- Goddess of the Hunt and Harvest Festival tiles, each followed by the resources
+-- Goddess of the Hunt, Harvest Festival and Stone Circles (quarry) tiles, each followed by the resources
 -- that make it up
 local function GetPantheonLines(counts)
 	if not counts.bPantheonCount then

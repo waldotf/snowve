@@ -16,6 +16,15 @@ campIDs = {9, 19, 20, 33, 40}
 campCount = 0
 harvestIDs = {6, 55}
 harvestCount = 0
+-- Stone Circles: every resource a quarry can be built on
+quarryIDs = {}
+for row in GameInfo.Improvement_ResourceTypes{ImprovementType = "IMPROVEMENT_QUARRY"} do
+	local resource = GameInfo.Resources[row.ResourceType]
+	if resource ~= nil then
+		table.insert(quarryIDs, resource.ID)
+	end
+end
+quarryCount = 0
 
 horseCount = 0
 ironCount = 0
@@ -63,9 +72,6 @@ function MapReveals()
 	if bEarly then
 		if bLuxuryCount then
 			luxuryNotification()
-		end
-		if bPantheonCount then
-			pantheonNotification()
 		end
 		if bStratCount then
 			strategicsNotification()
@@ -116,6 +122,10 @@ function countPantheon(resourceID)
 	end
 	if array_has_value(harvestIDs, resourceID) then
 		harvestCount = harvestCount + 1
+		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
+	end
+	if array_has_value(quarryIDs, resourceID) then
+		quarryCount = quarryCount + 1
 		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
 	end
 end
@@ -173,12 +183,6 @@ function luxuryNotification()
 	end
 end
 
-function pantheonNotification()
-	for playerID, player in pairs(Players) do
-		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d Goddess of the Hunt tiles and %d Harvest Festival tiles on the map.", campCount / 2, harvestCount / 2), "Pantheon Count", -1, -1, -1)
-	end
-end
-
 function strategicsNotification()
 	for playerID, player in pairs(Players) do
 		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d [ICON_RES_IRON] Iron tiles and %d [ICON_RES_HORSE] Horse tiles on the map.", ironCount / 2, horseCount /2), "Strategics Count", -1, -1, -1)
@@ -205,6 +209,7 @@ function OnRevealCountsRequest(info)
 	for _, pantheon in ipairs({
 		{belief = "TXT_KEY_BELIEF_GODDESS_HUNT_SHORT", resourceIDs = campIDs, count = campCount},
 		{belief = "TXT_KEY_BELIEF_HARVEST_FESTIVAL_SHORT", resourceIDs = harvestIDs, count = harvestCount},
+		{belief = "TXT_KEY_BELIEF_STONE_CIRCLES_SHORT", resourceIDs = quarryIDs, count = quarryCount},
 	}) do
 		local resources = {}
 		for _, resourceID in ipairs(pantheon.resourceIDs) do
