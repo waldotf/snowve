@@ -1,10 +1,11 @@
 -------------------------------------------------
 -- Snowve map info
 --
--- A small window with what the player knows about the map: strategic resources
--- and luxuries on their side (cached by UI/RevealOptions.lua, and only shown when
--- the host turned on the matching count option) and how many players follow each
--- ideology. Loaded from UI/InGame.lua, so it works with any UI; it is opened by
+-- A small window with what the player knows about the map: strategic resources,
+-- luxuries and pantheon tiles on their side (cached by UI/RevealOptions.lua, and only
+-- shown when the host turned on the matching count option) and how many players
+-- follow each ideology. Each section is a dropdown: click its title to collapse it.
+-- Loaded from UI/InGame.lua, so it works with any UI; it is opened by
 -- LuaEvents.SnowveMapInfoOpen (minimap panel button).
 -------------------------------------------------
 
@@ -95,26 +96,64 @@ local function GetLuxuryLines(counts)
 	return lines
 end
 
-local function AddLine(name, count)
-	local instance = {}
-	ContextPtr:BuildInstanceForControl( "InfoLine", instance, Controls.InfoStack )
-	instance.NameLabel:SetText( name )
-	instance.CountLabel:SetText( count )
+-- Goddess of the Hunt and Harvest Festival tiles, each followed by the resources
+-- that make it up
+local function GetPantheonLines(counts)
+	if not counts.bPantheonCount then
+		return NOT_REVEALED
+	end
+	local lines = {}
+	for _, pantheon in ipairs(counts.pantheons) do
+		table.insert(lines, { Locale.ConvertTextKey(pantheon.belief), tostring(pantheon.count) })
+		for _, resource in ipairs(pantheon.resources) do
+			table.insert(lines, { "    " .. GetResourceName(resource.ID), "x" .. resource.count })
+		end
+	end
+	return lines
+end
+
+-- Collapsed sections by title. Kept while the game is open, so a section stays
+-- collapsed the next time the window is opened.
+local collapsed = {}
+
+local function RecalculateSize()
+	Controls.InfoStack:CalculateSize()
+	Controls.InfoStack:ReprocessAnchoring()
+	Controls.ScrollPanel:CalculateInternalSize()
 end
 
 local function AddSection(title, lines, bFirst)
 	if not bFirst then
 		ContextPtr:BuildInstanceForControl( "SectionGap", {}, Controls.InfoStack )
 	end
-	AddLine( "[COLOR_POSITIVE_TEXT]" .. title .. "[ENDCOLOR]", "" )
+	local header = {}
+	ContextPtr:BuildInstanceForControl( "SectionHeader", header, Controls.InfoStack )
+	local body = {}
+	ContextPtr:BuildInstanceForControl( "SectionBody", body, Controls.InfoStack )
 	for _, line in ipairs(lines) do
-		AddLine( "  " .. line[1], line[2] )
+		local instance = {}
+		ContextPtr:BuildInstanceForControl( "InfoLine", instance, body.Root )
+		instance.NameLabel:SetText( "  " .. line[1] )
+		instance.CountLabel:SetText( line[2] )
 	end
+	body.Root:CalculateSize()
+
+	local function Update()
+		local icon = collapsed[title] and "[ICON_PLUS] " or "[ICON_MINUS] "
+		header.TitleLabel:SetText( icon .. "[COLOR_POSITIVE_TEXT]" .. title .. "[ENDCOLOR]" )
+		body.Root:SetHide( collapsed[title] == true )
+	end
+	Update()
+	header.Root:RegisterCallback( Mouse.eLClick, function()
+		collapsed[title] = not collapsed[title]
+		Update()
+		RecalculateSize()
+	end )
 end
 
 local function Refresh()
 	-- RevealOptions fills this in; Lua contexts share tables through LuaEvents.
-	local counts = { bLuxuryCount = false, bStratCount = false, luxuries = {}, strategics = {} }
+	local counts = { bLuxuryCount = false, bStratCount = false, bPantheonCount = false, luxuries = {}, strategics = {}, pantheons = {} }
 	LuaEvents.SnowveRevealCountsRequest(counts)
 
 	Controls.InfoStack:DestroyAllChildren()
@@ -125,15 +164,14 @@ local function Refresh()
 	end
 	AddSection("Strategic resources on your side", GetStrategicLines(counts), not bAnyAdopted)
 	AddSection("Luxuries on your side", GetLuxuryLines(counts))
+	AddSection("Pantheon tiles on your side", GetPantheonLines(counts))
 	if not bAnyAdopted then
 		AddSection("Players by ideology", ideologyLines)
 	end
 	-- Room below the last line so it is not flush with the bottom of the scroll area
 	ContextPtr:BuildInstanceForControl( "SectionGap", {}, Controls.InfoStack )
 
-	Controls.InfoStack:CalculateSize()
-	Controls.InfoStack:ReprocessAnchoring()
-	Controls.ScrollPanel:CalculateInternalSize()
+	RecalculateSize()
 	Controls.ScrollPanel:SetScrollValue(0)
 end
 

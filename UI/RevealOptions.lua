@@ -106,12 +106,17 @@ function countLuxury(resourceID)
 	end
 end
 
+-- Per resource too, so UI/SnowveMapInfo.lua can list which resources make up each count
+pantheonResCount = {}
+
 function countPantheon(resourceID)
 	if array_has_value(campIDs, resourceID) then
 		campCount = campCount + 1
+		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
 	end
 	if array_has_value(harvestIDs, resourceID) then
 		harvestCount = harvestCount + 1
+		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
 	end
 end
 
@@ -195,6 +200,21 @@ function OnRevealCountsRequest(info)
 		{ID = 0, count = math.floor(ironCount / 2)},
 		{ID = 1, count = math.floor(horseCount / 2)},
 	}
+	info.bPantheonCount = bPantheonCount
+	info.pantheons = {}
+	for _, pantheon in ipairs({
+		{belief = "TXT_KEY_BELIEF_GODDESS_HUNT_SHORT", resourceIDs = campIDs, count = campCount},
+		{belief = "TXT_KEY_BELIEF_HARVEST_FESTIVAL_SHORT", resourceIDs = harvestIDs, count = harvestCount},
+	}) do
+		local resources = {}
+		for _, resourceID in ipairs(pantheon.resourceIDs) do
+			local count = math.floor((pantheonResCount[resourceID] or 0) / 2)
+			if count > 0 then
+				table.insert(resources, {ID = resourceID, count = count})
+			end
+		end
+		table.insert(info.pantheons, {belief = pantheon.belief, count = math.floor(pantheon.count / 2), resources = resources})
+	end
 end
 LuaEvents.SnowveRevealCountsRequest.Add(OnRevealCountsRequest)
 
