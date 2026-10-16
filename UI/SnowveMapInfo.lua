@@ -182,10 +182,10 @@ local function Refresh()
 	if bAnyAdopted then
 		AddSection("Players by ideology", ideologyLines, true)
 	end
-	AddSection("Strategic resources on your side", GetStrategicLines(counts), not bAnyAdopted)
-	AddSection("Luxury Count", GetLuxuryCountLines(counts))
-	AddSection("Luxuries on your side", GetLuxuryLines(counts))
+	AddSection("Luxury Count", GetLuxuryCountLines(counts), not bAnyAdopted)
+	AddSection("Strategic resources on your side", GetStrategicLines(counts))
 	AddSection("Pantheon tiles on your side", GetPantheonLines(counts))
+	AddSection("Luxuries on your side", GetLuxuryLines(counts))
 	if not bAnyAdopted then
 		AddSection("Players by ideology", ideologyLines)
 	end
