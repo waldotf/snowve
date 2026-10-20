@@ -145046,7 +145046,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>City of Riches</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS">
-			<Text>Builds Atlantean Cargo Ships instead of Caravans. They establish land [ICON_INTERNATIONAL_TRADE] Trade Routes and can be built in any city. After researching Civil Service, River tiles provide +1 [ICON_GOLD] Gold. Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +1 [ICON_CULTURE] Culture.</Text>
+			<Text>Builds Atlantean Cargo Ships instead of Caravans. Their land [ICON_INTERNATIONAL_TRADE] Trade Routes bring Atlantean cities as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. After researching Civil Service, River tiles provide +1 [ICON_GOLD] Gold. Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +1 [ICON_CULTURE] Culture.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN">
 			<Text>River Guardian</Text>
@@ -145064,10 +145064,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Atlantean Cargo Ship</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_CARGO_SHIP">
-			<Text>Unique Atlantean Caravan. Establishes land [ICON_INTERNATIONAL_TRADE] Trade Routes and can be built in any city.</Text>
+			<Text>Unique Atlantean Caravan. Its internal [ICON_INTERNATIONAL_TRADE] Trade Routes over land bring as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship's, twice a Caravan's.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_STRATEGY">
-			<Text>The Atlantean Cargo Ship replaces the Caravan. Use it like a Caravan to set up land Trade Routes; internal routes also bring Atlantis [ICON_CULTURE] Culture.</Text>
+			<Text>The Atlantean Cargo Ship replaces the Caravan. Send it on internal Trade Routes: over land it brings as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship, plus [ICON_CULTURE] Culture. The Trade Route screens show a Caravan's yield; the extra appears in the destination City from the next turn on.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_TEXT">
 			<Text>Atlantean merchants did not stop at the shore. Their ships were hauled along rivers and over the land on rollers, so the same hulls that crossed the shallow sea also reached the inland cities.</Text>
@@ -145089,6 +145089,18 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_RIVER_GOLD_HELP">
 			<Text>Added by City of Riches (Atlantis) after Civil Service: River tiles worked by this City provide +1 [ICON_GOLD] Gold.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD">
+			<Text>Atlantean Trade: Food</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP">
+			<Text>Added by City of Riches (Atlantis): +1 [ICON_FOOD] Food per copy, as much as the internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City bring, so they yield as much as a Cargo Ship's.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION">
+			<Text>Atlantean Trade: Production</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP">
+			<Text>Added by City of Riches (Atlantis): +1 [ICON_PRODUCTION] Production per copy, as much as the internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City bring, so they yield as much as a Cargo Ship's.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_ATLANTIS_TEXT">
 			<Text>Hail, Queen Amphitrite, bride of the sea and ruler of Atlantis! Beyond the Pillars of Heracles lies your island kingdom, ringed by canals and rich in orichalcum. Its rivers carry grain and gold to the capital, and its merchants send their ships wherever water and land allow. But the gods are jealous of such wealth. Will you build an empire that endures, or will the sea reclaim what it gave?</Text>

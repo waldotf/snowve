@@ -2565,7 +2565,8 @@ local scivs = {
 	"Russia",
 	"Uruguay",
 	"Hawaii",
-	"Wales"
+	"Wales",
+	"Atlantis"
 }
 
 local acivs = {
@@ -2615,8 +2616,7 @@ local bcivs = {
 	"Colombia",
     "Iroquois",
     "Normandy",
-    "Zimbabwe",
-    "Atlantis"
+    "Zimbabwe"
 }
 
 local ccivs = {

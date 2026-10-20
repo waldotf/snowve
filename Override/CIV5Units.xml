@@ -15853,8 +15853,8 @@
 			<Type>ART_DEF_UNIT_ATLANTIS_CARGO_SHIP</Type>
 			<DamageStates>1</DamageStates>
 			<Formation>DefaultCavalry</Formation>
-			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
-			<PortraitIndex>4</PortraitIndex>
+			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
+			<PortraitIndex>2</PortraitIndex>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -34243,6 +34243,28 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_ATLANTIS_TRADE_FOOD</Type>
+			<DefaultBuilding>BUILDING_ATLANTIS_TRADE_FOOD</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_ATLANTIS_TRADE_PRODUCTION</Type>
+			<DefaultBuilding>BUILDING_ATLANTIS_TRADE_PRODUCTION</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses> 
 
 	<Table name="Building_AreaYieldModifiers">
@@ -43352,6 +43374,17 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!-- Atlantis -->
+		<Row>
+			<BuildingType>BUILDING_ATLANTIS_TRADE_FOOD</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ATLANTIS_TRADE_PRODUCTION</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_YieldChanges> 
 
 	<Table name="Building_YieldChangesPerPop">
@@ -49990,6 +50023,40 @@
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_ATLANTIS_RIVER_GOLD</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_ATLANTIS_TRADE_FOOD</Type>
+			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD</Description>
+			<Civilopedia>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP</Help>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_ATLANTIS_TRADE_FOOD</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_ATLANTIS_TRADE_PRODUCTION</Type>
+			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION</Description>
+			<Civilopedia>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP</Help>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_ATLANTIS_TRADE_PRODUCTION</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<GreatWorkCount>-1</GreatWorkCount>
 			<PortraitIndex>0</PortraitIndex>
@@ -133331,6 +133398,13 @@
 			<IconSize>16</IconSize>
 			<Filename>AtlantisAlpha_16.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ATLANTIS_UNIT_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AtlantisUnitFlags_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
 	</IconTextureAtlases> 
@@ -283103,9 +283177,10 @@
 			<XPValueDefense>3</XPValueDefense>
 			<Conscription>2</Conscription>
 			<UnitArtInfo>ART_DEF_UNIT_U_GREEK_HOPLITE</UnitArtInfo>
-			<UnitFlagIconOffset>10</UnitFlagIconOffset>
-			<PortraitIndex>10</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagIconOffset>1</UnitFlagIconOffset>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
+			<UnitFlagAtlas>ATLANTIS_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 		<Row>
 			<Type>UNIT_ATLANTIS_CARGO_SHIP</Type>
@@ -283131,10 +283206,10 @@
 			<XPValueDefense>3</XPValueDefense>
 			<NoMaintenance>true</NoMaintenance>
 			<UnitArtInfo>ART_DEF_UNIT_ATLANTIS_CARGO_SHIP</UnitArtInfo>
-			<UnitFlagIconOffset>4</UnitFlagIconOffset>
-			<PortraitIndex>4</PortraitIndex>
-			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
-			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
+			<UnitFlagAtlas>ATLANTIS_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 
