@@ -23926,16 +23926,6 @@
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -24504,7 +24494,7 @@
 		<Row>
 			<BeliefType>BELIEF_APO</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
@@ -24516,20 +24506,20 @@
 		<Row>
 			<BeliefType>BELIEF_APO</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_FOOD</YieldType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_APO</BeliefType>
+			<BeliefType>BELIEF_APO2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_APO</BeliefType>
+			<BeliefType>BELIEF_APO2</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>5</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JEZZA</BeliefType>
@@ -24707,24 +24697,6 @@
 			<BuildingClassType>BUILDINGCLASS_MUSICIANS_GUILD</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>4</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WALAYAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HAWKS</BeliefType>
@@ -25107,12 +25079,6 @@
 			<ImprovementType>IMPROVEMENT_ROCK_HEWN</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_GOD_EFFICIENCY</BeliefType>
-			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GODDESS_HUNT</BeliefType>
@@ -31137,9 +31103,9 @@
 		</Row>
 		<Row>
 			<ID>529</ID>
-			<Type>BELIEF_WALAYAH</Type>
-			<Description>TXT_KEY_BELIEF_WALAYAH</Description>
-			<ShortDescription>TXT_KEY_BELIEF_WALAYAH_SHORT</ShortDescription>
+			<Type>BELIEF_APO2</Type>
+			<Description>TXT_KEY_BELIEF_APO2</Description>
+			<ShortDescription>TXT_KEY_BELIEF_APO2_SHORT</ShortDescription>
 			<Pantheon>false</Pantheon>
 			<Founder>false</Founder>
 			<Follower>false</Follower>
@@ -34220,6 +34186,17 @@
 			<NoLimit>false</NoLimit> 
 			<Monument>false</Monument> 
 		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_RED_FORT_DEFENSE</Type>
+			<DefaultBuilding>BUILDING_RED_FORT_DEFENSE</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_RED_FORT_DEFENSE</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses> 
 
 	<Table name="Building_AreaYieldModifiers">
@@ -34956,11 +34933,6 @@
 			<BuildingType>BUILDING_FORGE</BuildingType> 
 			<DomainType>DOMAIN_LAND</DomainType> 
 			<Modifier>15</Modifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_SKALD_DUMMY</BuildingType> 
-			<DomainType>DOMAIN_LAND</DomainType> 
-			<Modifier>20</Modifier> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_GERMANY_FORGE</BuildingType> 
@@ -37346,11 +37318,6 @@
 			<BuildingType>BUILDING_BIG_BEN</BuildingType> 
 			<HurryType>HURRY_GOLD</HurryType> 
 			<HurryCostModifier>-15</HurryCostModifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_ARVENEZ</BuildingType> 
-			<HurryType>HURRY_GOLD</HurryType> 
-			<HurryCostModifier>-25</HurryCostModifier> 
 		</Row>
 	</Building_HurryModifiers> 
 
@@ -40822,6 +40789,18 @@
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>3</Yield> 
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_ResourceYieldChanges> 
 
 	<Table name="Building_ResourceYieldModifiers">
@@ -42621,11 +42600,6 @@
 			<Yield>3</Yield> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_EGY</BuildingType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>2</Yield> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_STONEHENGE</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>6</Yield> 
@@ -43320,6 +43294,11 @@
 			<BuildingType>BUILDING_GEORGIA_TSIKHE</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>3</Yield> 
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SCRIPTORIUM</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_YieldChanges> 
 
@@ -46778,7 +46757,7 @@
 			<ConquestProb>100</ConquestProb> 
 			<Happiness>4</Happiness> 
 			<Defense>1200</Defense> 
-			<GlobalDefenseMod>25</GlobalDefenseMod> 
+			<GlobalDefenseMod>0</GlobalDefenseMod> 
 			<BuildingClass>BUILDINGCLASS_RED_FORT</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_RED_FORT</ArtDefineTag> 
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra> 
@@ -47042,6 +47021,8 @@
 			<PrereqTech>TECH_CURRENCY</PrereqTech> 
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
+			<Airlift>true</Airlift>
+			<AirModifier>1</AirModifier>
 			<PortraitIndex>17</PortraitIndex> 
 			<IconAtlas>TECH_ATLAS_1</IconAtlas> 
 			<ArtInfoEraVariation>true</ArtInfoEraVariation> 
@@ -47283,6 +47264,7 @@
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
+			<Happiness>1</Happiness>
 			<BuildingClass>BUILDINGCLASS_GALLERY</BuildingClass> 
 			<TrainedFreePromotion>PROMOTION_WAR_HEROES</TrainedFreePromotion> 
 			<ArtDefineTag>ART_DEF_BUILDING_ARTISTS_GUILD</ArtDefineTag> 
@@ -47309,6 +47291,7 @@
 			<TrainedFreePromotion>PROMOTION_ATTACK_MOD</TrainedFreePromotion> 
 			<ArtDefineTag>ART_DEF_BUILDING_MUSICIANS_GUILD</ArtDefineTag> 
 			<EnhancedYieldTech>TECH_AGRICULTURE</EnhancedYieldTech> 
+			<TechEnhancedTourism>1</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType> 
 			<SpecialistCount>1</SpecialistCount> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType> 
@@ -48262,10 +48245,10 @@
 			<Description>TXT_KEY_BUILDING_GUG</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_GUG_HELP</Help> 
-			 
-			<Cost>-1</Cost> 
-			<FaithCost>90</FaithCost> 
+			<Help>TXT_KEY_BUILDING_GUG_HELP</Help>
+
+			<Cost>-1</Cost>
+			<FaithCost>105</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -48871,6 +48854,7 @@
 			<Help>TXT_KEY_BUILDING_FIELD_HOSPITAL_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			<WLTKDProductionModifier>50</WLTKDProductionModifier>
+			<TrainedFreePromotion>PROMOTION_MEDIC</TrainedFreePromotion>
 			<Cost>122</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
@@ -49922,6 +49906,24 @@
 			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
 			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes>
 			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
+		</Row>
+		<Row>
+			<Type>BUILDING_RED_FORT_DEFENSE</Type>
+			<Description>TXT_KEY_BUILDING_RED_FORT_DEFENSE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_RED_FORT_DEFENSE_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_RED_FORT_DEFENSE_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_RED_FORT_DEFENSE_HELP</Help>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<Defense>25</Defense>
+			<BuildingClass>BUILDINGCLASS_RED_FORT_DEFENSE</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas>
 		</Row>
 	</Buildings> 
 	<Table name="Builds">
@@ -71618,10 +71620,6 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_MAORI</CivilizationType>
-			<TechType>TECH_AGRICULTURE</TechType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_TONGA</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 		<Row>
@@ -135819,12 +135817,6 @@
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<TechType>TECH_FERTILZIER</TechType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<TechType>TECH_PRINTING_PRESS</TechType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -135845,12 +135837,6 @@
 		<Row>
 			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
 			<TechType>TECH_CIVIL_SERVICE</TechType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<TechType>TECH_FERTILZIER</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -138412,7 +138398,7 @@
 			<GraphicalOnly>false</GraphicalOnly> 
 			<CreatedByGreatPerson>false</CreatedByGreatPerson> 
 			<NoTwoAdjacent>true</NoTwoAdjacent> 
-			<AdjacentLuxury>false</AdjacentLuxury> 
+			<AdjacentLuxury>true</AdjacentLuxury> 
 			<AllowsWalkWater>false</AllowsWalkWater> 
 			<TilesPerGoody>0</TilesPerGoody> 
 			<GoodyRange>0</GoodyRange> 
@@ -184823,7 +184809,6 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<ProductionTowardWorkerAfterShrine>13</ProductionTowardWorkerAfterShrine>
-			<FoodWhileConstructingShrineOrTemple>1</FoodWhileConstructingShrineOrTemple>
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
@@ -188450,7 +188435,7 @@
 			<UnitSupplyMod>0</UnitSupplyMod>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<CityStrengthMod>0</CityStrengthMod>
-			<CityGrowthMod>0</CityGrowthMod>
+			<CityGrowthMod>20</CityGrowthMod>
 			<CapitalGrowthMod>0</CapitalGrowthMod>
 			<SettlerProductionModifier>0</SettlerProductionModifier>
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier>
@@ -189958,7 +189943,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>10</GreatWorkBuildingTrainedUnitXP>
+			<TrainedUnitPromotionType>PROMOTION_EPIC_TRAINING</TrainedUnitPromotionType>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -200264,13 +200249,25 @@
 		<Delete />
 
 		<Row> 
-			<PolicyType>POLICY_MERITOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<YieldChange>1</YieldChange>  
+			<PolicyType>POLICY_MERITOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
-		<Row> 
-			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+		<Row>
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<YieldChange>1</YieldChange>  
@@ -201573,6 +201570,10 @@
 		<Row> 
 			<PolicyType>POLICY_ELITE_FORCES</PolicyType> 
 			<PromotionType>PROMOTION_ELITE_FORCES</PromotionType> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AFFINITY</PolicyType>
+			<PromotionType>PROMOTION_MOUNTED_FASTER_EXPERIENCE</PromotionType>
 		</Row>
 	</Policy_FreePromotions> 
 	
@@ -204365,11 +204366,6 @@
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType> 
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType> 
 			<Flavor>10</Flavor> 
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_MAIZE</ResourceType>
-			<FlavorType>FLAVOR_FOOD</FlavorType>
-			<Flavor>10</Flavor>
 		</Row>
 	</Resource_Flavors> 
 
@@ -216044,41 +216040,6 @@
 			<PromotionType>PROMOTION_HORDE</PromotionType> 
 		</Row>
 		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
-			<TraitType>TRAIT_GREENLAND</TraitType> 
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
-			<PromotionType>PROMOTION_GREENLAND</PromotionType> 
-		</Row>
-		<Row> 
 			<TraitType>TRAIT_WIRR</TraitType> 
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
 			<PromotionType>PROMOTION_NORM</PromotionType> 
@@ -216298,11 +216259,6 @@
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_FINLAND</TraitType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<PromotionType>PROMOTION_GOLD</PromotionType>
-		</Row>
 
 		<Row> 
 			<TraitType>TRAIT_MOLDOVA</TraitType> 
@@ -216338,6 +216294,51 @@
 			<TraitType>TRAIT_MOLDOVA</TraitType> 
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
 			<PromotionType>PROMOTION_MOLDOVA</PromotionType> 
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SENSHI_GREENLAND</TraitType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			<PromotionType>PROMOTION_GREENLAND</PromotionType>
 		</Row>
 	</Trait_FreePromotionUnitCombats> 
 
@@ -217208,7 +217209,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_GUG</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>45</Cost> <!-- Half the Faith cost -->
+            <Cost>53</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
@@ -222894,6 +222895,8 @@
 			<Description>TXT_KEY_TRAIT_POTALA</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_POTALA_SHORT</ShortDescription> 
 			<FreeBuildingCapital>BUILDING_POTALA</FreeBuildingCapital>
+			<FreeBuilding>BUILDING_STUPA</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_STUPA</FreeBuildingOnConquest>
 		</Row>
 		<Row> 
 			<ID>70</ID> 
@@ -224847,6 +224850,8 @@
 			<Description>TXT_KEY_TRAIT_JFD_ICELAND_ARNARSON</Description>
 			<ShortDescription>TXT_KEY_TRAIT_JFD_ICELAND_ARNARSON_SHORT</ShortDescription>
 			<SameTypeProductionModifier>5</SameTypeProductionModifier>
+			<FreeUnit>UNITCLASS_MUSICIAN</FreeUnit>
+			<FreeUnitPrereqTech>TECH_GUILDS</FreeUnitPrereqTech>
 		</Row>
 		<Row> 
 			<ID>101</ID> 
@@ -225148,7 +225153,6 @@
 			<CrossesMountainsAfterGreatGeneral>false</CrossesMountainsAfterGreatGeneral> 
 			<MayaCalendarBonuses>false</MayaCalendarBonuses> 
 			<NoAnnexing>false</NoAnnexing> 
-			<FreeBuilding>BUILDING_ISRAEL</FreeBuilding>
 			<TechFromCityConquer>false</TechFromCityConquer> 
 			<UniqueLuxuryRequiresNewArea>false</UniqueLuxuryRequiresNewArea> 
 			<RiverTradeRoad>false</RiverTradeRoad> 
@@ -225272,7 +225276,7 @@
 			<Type>TRAIT_GREAT_ZIMBABWE</Type>
 			<Description>TXT_KEY_TRAIT_GREAT_ZIMBABWE</Description>
 			<ShortDescription>TXT_KEY_GREAT_ZIMBABWE_SHORT</ShortDescription>
-			<FreeBuildingCapital>BUILDING_ZIMBABWE</FreeBuildingCapital>
+			<FreeBuildingCapital>BUILDING_ZIMBABWE_TRAIT</FreeBuildingCapital>
 		</Row>
 		<Row> 
 			<ID>113</ID> 
@@ -227464,11 +227468,6 @@
 			<FirstSelectionSound>AS2D_BIRTH_ARCHER</FirstSelectionSound> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<SelectionSound>AS2D_SELECT_MUSKETMAN</SelectionSound> 
-			<FirstSelectionSound>AS2D_BUILD_MUSKETMAN</FirstSelectionSound> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_SPANISH_CONQUISTADOR</UnitType> 
 			<SelectionSound>AS2D_SELECT_KNIGHT</SelectionSound> 
 			<FirstSelectionSound>AS2D_BIRTH_KNIGHT</FirstSelectionSound> 
@@ -227612,11 +227611,6 @@
 			<UnitType>UNIT_SHOSHONE_COMANCHE_RIDERS</UnitType> 
 			<SelectionSound>AS2D_SELECT_CAVALRY</SelectionSound> 
 			<FirstSelectionSound>AS2D_BIRTH_CAVALRY</FirstSelectionSound> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<SelectionSound>AS2D_SELECT_SCOUT</SelectionSound> 
-			<FirstSelectionSound>AS2D_BIRTH_SCOUT</FirstSelectionSound> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_WRITER</UnitType> 
@@ -254420,7 +254414,7 @@
 			<UpgradeDiscount>0</UpgradeDiscount> 
 			<ExperiencePercent>0</ExperiencePercent> 
 			<AdjacentMod>0</AdjacentMod> 
-			<AttackMod>0</AttackMod> 
+			<AttackMod>15</AttackMod> 
 			<DefenseMod>0</DefenseMod> 
 			<DropRange>0</DropRange> 
 			<GreatGeneral>false</GreatGeneral> 
@@ -257471,10 +257465,10 @@
 			<HillsAttack>0</HillsAttack> 
 			<HillsDefense>0</HillsDefense> 
 			<OpenAttack>0</OpenAttack> 
-			<OpenRangedAttackMod>25</OpenRangedAttackMod> 
+			<OpenRangedAttackMod>0</OpenRangedAttackMod> 
 			<OpenDefense>0</OpenDefense> 
 			<RoughAttack>0</RoughAttack> 
-			<RoughRangedAttackMod>25</RoughRangedAttackMod> 
+			<RoughRangedAttackMod>0</RoughRangedAttackMod> 
 			<RoughDefense>0</RoughDefense> 
 			<AttackFortifiedMod>0</AttackFortifiedMod> 
 			<AttackWoundedMod>0</AttackWoundedMod> 
@@ -260469,10 +260463,10 @@
 			<Help>TXT_KEY_PROMOTION_GREENLAND_HELP</Help> 
 			<PortraitIndex>59</PortraitIndex> 
 			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
-			<CombatPercent>20</CombatPercent> 
-			<Sound>AS2D_IF_LEVELUP</Sound> 
-			<PediaType>PEDIA_ATTRIBUTES</PediaType> 
-			<PediaEntry>TXT_KEY_PEDIA_PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</PediaEntry> 
+			<CombatPercent>0</CombatPercent>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_GREENLAND</PediaEntry>
 		</Row>
 		<Row> 
 			<ID>297</ID> 
@@ -261422,7 +261416,32 @@
 			<CityDefense>50</CityDefense> 
 			<CannotBeChosen>true</CannotBeChosen> 
 		</Row>
+		<Row> 
+			<Type>PROMOTION_EPIC_TRAINING</Type> 
+			<Description>TXT_KEY_PROMOTION_EPIC_TRAINING</Description> 
+			<Help>TXT_KEY_PROMOTION_EPIC_TRAINING_HELP</Help> 
+			<PortraitIndex>59</PortraitIndex> 
+			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
+			<Sound>AS2D_IF_LEVELUP</Sound> 
+			<CannotBeChosen>true</CannotBeChosen> 
+			<PediaType>PEDIA_SHARED</PediaType> 
+			<PediaEntry>TXT_KEY_PROMOTION_EPIC_TRAINING</PediaEntry> 
+			<DefenseMod>15</DefenseMod> 
+		</Row>
 		
+		<Row>
+			<Type>PROMOTION_CAPITAL_GUARDIAN</Type>
+			<Description>TXT_KEY_PROMOTION_CAPITAL_GUARDIAN</Description>
+			<Help>TXT_KEY_PROMOTION_CAPITAL_GUARDIAN_HELP</Help>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_CAPITAL_GUARDIAN</PediaEntry>
+			<CapitalDefenseModifier>30</CapitalDefenseModifier>
+			<CapitalDefenseFalloff>-3</CapitalDefenseFalloff>
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -261929,16 +261948,6 @@
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_2</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 			<Modifier>25</Modifier> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_FORMATION_1</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<Modifier>25</Modifier> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_FORMATION_2</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
-			<Modifier>30</Modifier> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_1</PromotionType> 
@@ -264359,6 +264368,54 @@
 			<PromotionType>PROMOTION_SWISS_MOUNTAINEER</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType> 
+		</Row>
+		<Row> 
+			<PromotionType>PROMOTION_EPIC_TRAINING</PromotionType> 
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType> 
+		</Row>
 	</UnitPromotions_UnitCombats> 
 
 	<Table name="Unit_AITypes">
@@ -265233,18 +265290,6 @@
 			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<UnitAIType>UNITAI_ATTACK</UnitAIType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<UnitAIType>UNITAI_DEFENSE</UnitAIType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<UnitAIType>UNITAI_EXPLORE</UnitAIType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_DUTCH_SEA_BEGGAR</UnitType> 
 			<UnitAIType>UNITAI_COUNTER</UnitAIType> 
 		</Row>
@@ -265489,14 +265534,6 @@
 			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<UnitAIType>UNITAI_DEFENSE</UnitAIType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_SHOSHONE_COMANCHE_RIDERS</UnitType> 
 			<UnitAIType>UNITAI_DEFENSE</UnitAIType> 
 		</Row>
@@ -265595,10 +265632,6 @@
 		<Row> 
 			<UnitType>UNIT_HITTITE_CHARIOT</UnitType> 
 			<UnitAIType>UNITAI_RANGED</UnitAIType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<UnitAIType>UNITAI_EXPLORE</UnitAIType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_MACHINE_GUN</UnitType> 
@@ -267148,10 +267181,6 @@
 			<UnitClassType>UNITCLASS_WWI_TANK</UnitClassType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<UnitClassType>UNITCLASS_GREAT_WAR_INFANTRY</UnitClassType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_WWI_TANK</UnitType> 
 			<UnitClassType>UNITCLASS_TANK</UnitClassType> 
 		</Row>
@@ -268663,16 +268692,6 @@
 			<Flavor>14</Flavor> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
-			<Flavor>20</Flavor> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
-			<Flavor>20</Flavor> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_DUTCH_SEA_BEGGAR</UnitType> 
 			<FlavorType>FLAVOR_NAVAL</FlavorType> 
 			<Flavor>16</Flavor> 
@@ -268970,11 +268989,6 @@
 		<Row> 
 			<UnitType>UNIT_BERBER_CAVALRY</UnitType> 
 			<FlavorType>FLAVOR_MOBILE</FlavorType> 
-			<Flavor>14</Flavor> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<FlavorType>FLAVOR_RECON</FlavorType> 
 			<Flavor>14</Flavor> 
 		</Row>
 		<Row> 
@@ -269718,7 +269732,7 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_PERCIVAL</UnitType> 
-			<PromotionType>PROMOTION_MEDIC_I</PromotionType> 
+			<PromotionType>PROMOTION_MEDIC</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_PERCIVAL</UnitType> 
@@ -270661,10 +270675,6 @@
 			<PromotionType>PROMOTION_FLANK_ATTACK_BONUS</PromotionType> 
 		</Row>
 		<Row> 
-			<UnitType>UNIT_SWEDISH_CAROLEAN</UnitType> 
-			<PromotionType>PROMOTION_MARCH</PromotionType> 
-		</Row>
-		<Row> 
 			<UnitType>UNIT_MEOWGUARD</UnitType> 
 			<PromotionType>PROMOTION_GENERAL_STACKING</PromotionType> 
 		</Row>
@@ -270895,14 +270905,6 @@
 		<Row> 
 			<UnitType>UNIT_SHOSHONE_COMANCHE_RIDERS</UnitType> 
 			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<PromotionType>PROMOTION_GOODY_HUT_PICKER</PromotionType> 
-		</Row>
-		<Row> 
-			<UnitType>UNIT_SHOSHONE_PATHFINDER</UnitType> 
-			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType> 
 		</Row>
 		<Row> 
 			<UnitType>UNIT_AKKAD_SPEARMAN</UnitType> 
@@ -271511,6 +271513,30 @@
 		<Row> 
 			<UnitType>UNIT_GEORGIA_KHEVSUR</UnitType> 
 			<PromotionType>PROMOTION_GEORGIA_KHEVSUR</PromotionType> 
+		</Row>
+		<Row>
+			<UnitType>UNIT_GERMAN_JAEGER</UnitType>
+			<PromotionType>PROMOTION_GERMANY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SWITZ</UnitType>
+			<PromotionType>PROMOTION_MEDIC</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SWITZ</UnitType>
+			<PromotionType>PROMOTION_MEDIC_II</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BRAZILIAN_PRACINHA</UnitType>
+			<PromotionType>PROMOTION_FOREIGN_LANDS</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ETHIOPIAN_MEHAL_SEFARI</UnitType>
+			<PromotionType>PROMOTION_CAPITAL_GUARDIAN</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FINNISH_FOREST_PATROL</UnitType>
+			<PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType>
 		</Row>
 	</Unit_FreePromotions> 
 
@@ -274690,6 +274716,11 @@
 			<UnitType>UNIT_ISRAEL_MACCABEE</UnitType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>100</Yield>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SWISS_REISLAUFER</UnitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>200</Yield>
 		</Row>
 	</Unit_YieldFromKills> 
 
@@ -279713,33 +279744,6 @@
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>JFD_NRI_ATLAS</IconAtlas> 
 			<UnitFlagAtlas>JFD_UNIT_FLAG_MBURICHI_ATLAS</UnitFlagAtlas> 
-		</Row>
-		<Row> 
-			<ID>196</ID> 
-			<Type>UNIT_MABA</Type> 
-			<Description>TXT_KEY_UNIT_GREAT_PROPHET</Description> 
-			<Civilopedia>TXT_KEY_CIV5_GREATPROPHETS_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_UNIT_GREAT_PROPHET_STRATEGY</Strategy> 
-			<Cost>-1</Cost> 
-			<Moves>2</Moves> 
-			<Class>UNITCLASS_MABA</Class> 
-			<Capture>UNITCLASS_PROPHET</Capture> 
-			<Domain>DOMAIN_LAND</Domain> 
-			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority> 
-			<DefaultUnitAI>UNITAI_PROPHET</DefaultUnitAI> 
-			<AdvancedStartCost>-1</AdvancedStartCost> 
-			<WorkRate>1</WorkRate> 
-			<SpreadReligion>true</SpreadReligion> 
-			<ReligionSpreads>4</ReligionSpreads> 
-			<ReligiousStrength>1000</ReligiousStrength> 
-			<FoundReligion>true</FoundReligion> 
-			<CombatLimit>0</CombatLimit> 
-			<UnitArtInfo>ART_DEF_UNIT_GREAT_PROPHET</UnitArtInfo> 
-			<ShowInPedia>false</ShowInPedia> 
-			<UnitFlagIconOffset>16</UnitFlagIconOffset> 
-			<PortraitIndex>16</PortraitIndex> 
-			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas> 
-			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas> 
 		</Row>
 		<Row> 
 			<ID>197</ID> 

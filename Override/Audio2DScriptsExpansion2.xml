@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Replaces Brave New World's 2D sound scripts to change the main menu music, the same way as the ffa branch.
+     Like there, the caravan trade route sound is kept. The sound itself is defined in AudioDefinesExpansion1.xml. -->
+<Script2DFile>
+	<Script2DSounds>
+		<Script2DSound>
+			<ScriptID>AS2D_MUSIC_MAIN_MENU</ScriptID>
+			<SoundID>SND_MUSIC_MAIN_MENU_SKIRM</SoundID>
+			<SoundType>GAME_MUSIC</SoundType>
+			<iMinVolume>80</iMinVolume>
+			<iMaxVolume>80</iMaxVolume>
+			<bIsMusic>1</bIsMusic>
+			<bLooping>1</bLooping>
+		</Script2DSound>
+		<Script2DSound>
+			<ScriptID>AS2D_INTERFACE_CARAVAN_TRADE_ROUTE</ScriptID>
+			<SoundID>SND_INTERFACE_CARAVAN_TRADE_ROUTE</SoundID>
+			<SoundType>GAME_SFX</SoundType>
+			<iMinVolume>80</iMinVolume>
+			<iMaxVolume>80</iMaxVolume>
+		</Script2DSound>
+	</Script2DSounds>
+</Script2DFile>

@@ -1,0 +1,50 @@
+Registering SkirmHttpGet in the DLL's CvLuaGame (the Game table in Lua).
+Add SkirmHttpGet.h and SkirmHttpGet.cpp to the DLL project, then:
+
+=== CvLuaGame.h, next to the other static Lua functions ===
+
+	static int lStartSkirmHttpGet(lua_State* L);
+	static int lGetSkirmHttpGetResult(lua_State* L);
+
+=== CvLuaGame.cpp, top ===
+
+#include "SkirmHttpGet.h"
+
+=== CvLuaGame.cpp, CvLuaGame::RegisterMembers ===
+
+	Method(StartSkirmHttpGet);
+	Method(GetSkirmHttpGetResult);
+
+=== CvLuaGame.cpp, implementations ===
+
+//------------------------------------------------------------------------------
+// int StartSkirmHttpGet(string url): request ID, or nil when the download could not start.
+int CvLuaGame::lStartSkirmHttpGet(lua_State* L)
+{
+	const int iRequestId = SkirmHttpGet::Start(luaL_checkstring(L, 1));
+	if(iRequestId == 0)
+		lua_pushnil(L);
+	else
+		lua_pushinteger(L, iRequestId);
+	return 1;
+}
+//------------------------------------------------------------------------------
+// string state, string payload, int requestId GetSkirmHttpGetResult(string url)
+int CvLuaGame::lGetSkirmHttpGetResult(lua_State* L)
+{
+	std::string strPayload;
+	int iRequestId = 0;
+	const char* szState = SkirmHttpGet::GetResult(luaL_checkstring(L, 1), strPayload, iRequestId);
+	lua_pushstring(L, szState);
+	lua_pushlstring(L, strPayload.data(), strPayload.size());
+	lua_pushinteger(L, iRequestId);
+	return 3;
+}
+
+=== Check in the game ===
+
+Both functions are needed in the front end (main menu and staging room). Print
+Game and Game.StartSkirmHttpGet in the main menu, for example with FireTuner. If
+Game is nil there, register the two functions in a table that exists before a
+game starts and change M.CanDownload, M.StartDownload and M.GetDownload in
+UI/StagingRoom/SkirmEloRatings.lua.

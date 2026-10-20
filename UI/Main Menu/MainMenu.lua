@@ -2,6 +2,9 @@
 -- Main Menu
 -------------------------------------------------
 include( "MPGameDefaults" );
+include( "InstanceManager" );
+include( "SkirmPatchNotes" );
+include( "SkirmEloRatings" );
 
 -------------------------------------------------
 -- Script Body
@@ -14,6 +17,21 @@ local fTime = 0;
 local i1, i2 = string.find( UI.GetVersionInfo(), " " );
 versionNumber = string.sub(UI.GetVersionInfo(), 1, i2-1);
 Controls.VersionNumber:SetText(versionNumber);
+Controls.ModVersion:SetText(g_PatchNotes.ModVersion);
+
+-- Lobby ratings (SkirmEloRatings.lua): download the match archive in the background when the main menu
+-- shows, at most every few minutes, so returning from a game also picks up that game's result.
+local ELO_DOWNLOAD_INTERVAL = 300;
+local g_iEloDownloadTime = nil;
+
+function StartEloDownload()
+	local iNow = os.time and os.time() or 0;
+	if( g_iEloDownloadTime == nil or iNow - g_iEloDownloadTime >= ELO_DOWNLOAD_INTERVAL ) then
+		if( SkirmEloRatings.StartDownload() ) then
+			g_iEloDownloadTime = iNow;
+		end
+	end
+end
 
 
 function ShowHideHandler( bIsHide, bIsInit )
@@ -34,6 +52,9 @@ function ShowHideHandler( bIsHide, bIsInit )
 			-- Send out an event to continue on, as the ActivateDLC may have swapped out the UI	
 			Events.SystemUpdateUI( SystemUpdateUIType.RestoreUI, "MainMenu" );
 		end
+
+		-- After ActivateDLC, so the mod's DLL is the one loaded.
+		StartEloDownload();
     else
         Controls.Civ5Logo:UnloadTexture();
     end
@@ -62,6 +83,45 @@ Controls.PreviousBG:RegisterCallback( Mouse.eLClick, function()
 end)
 Controls.NextBG:RegisterCallback( Mouse.eLClick, function()
 	LuaEvents.Suk_ChangeBackground(1)
+end)
+
+-------------------------------------------------
+-- Patch Notes
+-------------------------------------------------
+local g_PatchNotesHeaderIM = InstanceManager:new( "PatchNotesHeader", "Root", Controls.PatchNotesStack );
+local g_PatchNotesEntryIM = InstanceManager:new( "PatchNotesEntry", "Text", Controls.PatchNotesStack );
+
+function BuildPatchNotes()
+	Controls.PatchNotesTitle:SetText( g_PatchNotes.ModVersion );
+	Controls.PatchNotesSubtitle:SetText( g_PatchNotes.Subtitle );
+
+	for _, tSection in ipairs( g_PatchNotes.Sections ) do
+		g_PatchNotesHeaderIM:GetInstance().Text:SetText( tSection.Header );
+		for _, sEntry in ipairs( tSection.Entries ) do
+			g_PatchNotesEntryIM:GetInstance().Text:SetText( "[ICON_BULLET]" .. sEntry );
+		end
+	end
+
+	Controls.PatchNotesStack:CalculateSize();
+	Controls.PatchNotesStack:ReprocessAnchoring();
+	Controls.PatchNotesScroll:CalculateInternalSize();
+end
+BuildPatchNotes();
+
+-- Hiding stores the notes' ID, so the panel stays hidden until the notes change.
+function ShowPatchNotes( bShow )
+	Controls.PatchNotesPanel:SetHide( not bShow );
+	Controls.PatchNotesShow:SetHide( bShow );
+end
+ShowPatchNotes( Modding.GetSystemProperty("SkirmPatchNotesHidden") ~= g_PatchNotes.ID );
+
+Controls.PatchNotesHide:RegisterCallback( Mouse.eLClick, function()
+	Modding.SetSystemProperty("SkirmPatchNotesHidden", g_PatchNotes.ID);
+	ShowPatchNotes( false );
+end)
+Controls.PatchNotesShow:RegisterCallback( Mouse.eLClick, function()
+	Modding.SetSystemProperty("SkirmPatchNotesHidden", "0");
+	ShowPatchNotes( true );
 end)
 -------------------------------------------------
 -- StartGame Button Handler

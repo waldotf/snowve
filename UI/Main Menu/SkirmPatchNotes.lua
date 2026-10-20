@@ -1,0 +1,56 @@
+-------------------------------------------------
+-- Patch notes shown on the main menu (MainMenu.lua).
+-- Player-facing summary of CHANGELOG.md: gameplay and lobby changes, no technical notes.
+-- Change ID whenever the notes change, so players who hid the panel see it again.
+-- ModVersion is also shown at the bottom of the main menu. Keep it in sync with the chat line in InGame.lua.
+-------------------------------------------------
+g_PatchNotes = {
+	ID = "8.5.3-B1",
+	ModVersion = "Malros Mod 8.5.3-B1 (unofficial)",
+	Subtitle = "Patch notes - changes since v8.5.3",
+	Sections = {
+		{
+			Header = "[COLOR_WARNING_TEXT]Before you play[ENDCOLOR]",
+			Entries = {
+				"[COLOR_YELLOW]Update your Defiance maps.[ENDCOLOR] The map files changed (see Bug Fixes). Every player needs the new files in their Maps folder. The file names are the same as before, so replace the old ones.",
+			},
+		},
+		{
+			Header = "Lobby",
+			Entries = {
+				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected.",
+				"[COLOR_YELLOW]Balance teams[ENDCOLOR] (host only): splits the human players into two equal teams with the closest average rating.",
+			},
+		},
+		{
+			Header = "Balance",
+			Entries = {
+				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +15% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
+				"[COLOR_YELLOW]Apostolic Palace[ENDCOLOR] is split into two Reformation beliefs. Both work through the Grand Temple:\n   - Apostolic Palace: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture\n   - Holy See (new): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science\nBefore, Apostolic Palace alone gave +5 Food, +5 Production, +5 Gold, +3 Science and +3 Culture.",
+				"[COLOR_YELLOW]Walayah[ENDCOLOR] (Reformation belief) has been removed.",
+				"[COLOR_YELLOW]Prussia - Zielstrebigkeit:[ENDCOLOR] Can no longer be combined with Logistics or Blitz. Before, Prussian units could stack these and attack three times per turn.",
+				"[COLOR_YELLOW]Gurdwaras[ENDCOLOR] cost 70 [ICON_PEACE] Faith (was 60). Georgia builds them for 53 [ICON_PRODUCTION] Production (was 45).",
+				"[COLOR_YELLOW]Piety - Mandate of Heaven:[ENDCOLOR] +1 [ICON_FOOD] Food from every Shrine and +2 [ICON_FOOD] Food from every Temple. Before, it gave +1 Food only while a city was building one.",
+			},
+		},
+		{
+			Header = "Effects that were only in the descriptions",
+			Entries = {
+				"[COLOR_YELLOW]Civilizations:[ENDCOLOR] Tibet gets +5 [ICON_PEACE] Faith on Mountains in every city. Iceland gets a free Skald at Guilds. Greenland's land units get +5% [ICON_STRENGTH] Combat Strength in Tundra (and no longer an unlisted +20% everywhere).",
+				"[COLOR_YELLOW]Units:[ENDCOLOR] Jaeger +20% [ICON_STRENGTH] when defending. Swiss Guard starts with Medic and Medic II. Reisläufer earn [ICON_GOLD] Gold from kills (twice the enemy's strength). Pracinha +20% [ICON_STRENGTH] outside friendly territory. Mehal Sefari +30% [ICON_STRENGTH] in or near the capital, 3% less per tile away. Sissi pillage without spending movement.",
+				"[COLOR_YELLOW]Buildings and wonders:[ENDCOLOR] Red Fort makes defensive buildings 25% stronger in all cities. Field Hospital gives trained units Medic I. Serai: +1 air unit slot and Airlift. Scriptorium +1 [ICON_CULTURE] Culture, Gallery +1 [ICON_HAPPINESS_1] Happiness, Conservatory +1 [ICON_TOURISM] Tourism. Blast Furnace +1 [ICON_PRODUCTION] Production from Coal and Aluminum. Chateau must be built next to a luxury resource.",
+				"[COLOR_YELLOW]Policies:[ENDCOLOR] Tradition finisher +20% [ICON_FOOD] Growth in every city. Affinity: mounted and armored units earn XP 50% faster. Lightning Warfare: armored units +15% [ICON_STRENGTH] when attacking.",
+			},
+		},
+		{
+			Header = "Bug Fixes",
+			Entries = {
+				"[COLOR_YELLOW]Prussia - Fleiss:[ENDCOLOR] Now gives +25% [ICON_STRENGTH] Attack to all units, as its description says. Ranged units wrongly got +50%.",
+				"[COLOR_YELLOW]Zimbabwe:[ENDCOLOR] The capital's +25% [ICON_PRODUCTION] Production towards buildings and military units now works. It never applied before.",
+				"[COLOR_YELLOW]Percival:[ENDCOLOR] Now gets Medic I too. Before, it only had Medic II and III.",
+				"[COLOR_YELLOW]Georgia:[ENDCOLOR] Cities can only build a religious building if their religion has the belief for it, the same rule as buying it with [ICON_PEACE] Faith. Cities without a religion cannot build any of them.",
+				"[COLOR_YELLOW]Defiance maps:[ENDCOLOR] Citrus no longer appears on desert. It now goes on forested or jungle hills, like Coconut and Rubber. Desert tiles no longer get a forest under Deer, Fur, Citrus, Dye, Truffles or Cocoa. Applies to Defiance Skirmish v7, Ball, Donut, Seton's Clutch and North vs South.",
+			},
+		},
+	},
+};

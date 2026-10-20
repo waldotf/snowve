@@ -7,6 +7,7 @@ include( "InstanceManager" );
 include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
+include( "SkirmEloLobby" ); -- ELO panel and team balancing
 
 -------------------------------------------------
 -- Globals
@@ -396,7 +397,12 @@ Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
-	-- OnUpdate only runs when the game start countdown is ticking down.
+	-- OnUpdate only runs when the game start countdown is ticking down or the ratings are downloading.
+	SkirmElo.Update( fDTime );
+	if( g_fCountdownTimer == -1 ) then
+		return;
+	end
+
 	g_fCountdownTimer = g_fCountdownTimer - fDTime;
 	if( not Network.IsEveryoneConnected() ) then
 		-- not all players are connected anymore.  This is probably due to a player join in progress.
@@ -421,7 +427,7 @@ end
 -------------------------------------------------
 function StartCountdown()
 	g_fCountdownTimer = 10;
-	ContextPtr:SetUpdate( OnUpdate );
+	UpdateContextUpdate();
 end
 
 -------------------------------------------------
@@ -430,7 +436,18 @@ end
 function StopCountdown()
 	Controls.CountdownButton:SetHide(true);
 	g_fCountdownTimer = -1;
-	ContextPtr:ClearUpdate();
+	UpdateContextUpdate();
+end
+
+-------------------------------------------------
+-- Runs OnUpdate while the countdown or the ratings download needs it
+-------------------------------------------------
+function UpdateContextUpdate()
+	if( g_fCountdownTimer ~= -1 or SkirmElo.IsLoading() ) then
+		ContextPtr:SetUpdate( OnUpdate );
+	else
+		ContextPtr:ClearUpdate();
+	end
 end
 
 
@@ -827,6 +844,7 @@ function RefreshPlayerList()
 	Controls.SlotStack:ReprocessAnchoring();
 	ApplyStagingRoomListLayout();
 	ApplyTierDraftPanelLayout();
+	SkirmElo.Refresh();
 end
 
 
@@ -3115,7 +3133,7 @@ function ApplyTierDraftPanelLayout()
 	end
 
 	local listTop = GetListingPanelOffsetY();
-	local _, mainGridHeight = Controls.MainGrid:GetSizeVal();
+	local mainGridWidth, mainGridHeight = Controls.MainGrid:GetSizeVal();
 
 	if( mainGridHeight == nil or mainGridHeight < ( listTop + 140 ) ) then
 		local _, screenY = UIManager:GetScreenSizeVal();
@@ -3160,6 +3178,10 @@ function ApplyTierDraftPanelLayout()
 		Controls.TierDraftScroll:SetSizeY( panelHeight - 62 );
 		Controls.TierDraftScroll:CalculateInternalSize();
 	end
+
+	-- ELO panel: mirror of the tier panels on the right, from the lobby tier top to the drafter bottom.
+	local eloTop = math.max( listTop - LOBBY_TIER_PANEL_HEIGHT - LOBBY_TIER_PANEL_GAP, 0 );
+	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop );
 end
 
 function RenderTierDraftPanel( draftResults, gameRankKey )
