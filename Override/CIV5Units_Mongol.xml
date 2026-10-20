@@ -4590,7 +4590,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP">
-			<Text>With this option enabled, the number of Goddess of the Hunt, Harvest Festival and Stone Circles tiles on each side is shown in the Map window (minimap Map button).</Text>
+			<Text>With this option enabled, the number of Goddess of the Hunt, Harvest Festival and Stone Circles tiles on each side is shown in the Map window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_REVEAL">
 			<Text>Strategics Reveal</Text>
@@ -4604,7 +4604,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
-			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles on each side is shown in the Map window (minimap Map button).</Text>
+			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles on each side is shown in the Map window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES">
 			<Text>Hide Enemy Scores</Text>

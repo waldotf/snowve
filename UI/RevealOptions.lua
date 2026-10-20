@@ -16,14 +16,7 @@ campIDs = {9, 19, 20, 33, 40}
 campCount = 0
 harvestIDs = {6, 55}
 harvestCount = 0
--- Stone Circles: every resource a quarry can be built on
-quarryIDs = {}
-for row in GameInfo.Improvement_ResourceTypes{ImprovementType = "IMPROVEMENT_QUARRY"} do
-	local resource = GameInfo.Resources[row.ResourceType]
-	if resource ~= nil then
-		table.insert(quarryIDs, resource.ID)
-	end
-end
+quarryIDs = {12, 18, 53}
 quarryCount = 0
 
 horseCount = 0
