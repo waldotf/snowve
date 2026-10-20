@@ -26,9 +26,10 @@ g_PatchNotes = {
 			},
 		},
 		{
-			Header = "New Civilization",
+			Header = "New Civilizations",
 			Entries = {
 				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans: land Trade Routes that bring as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, all lost on upgrade.",
+				"[COLOR_YELLOW]Qin[ENDCOLOR] (Qin Shi Huang): gains [ICON_CULTURE] Culture equal to the base [ICON_STRENGTH] Combat Strength of each unit it loses. Cast Iron Forge (Forge): available with Engineering, needs no Iron, +20% [ICON_PRODUCTION] Production towards melee units, but melee units trained in its city are Mass Produced (-10% [ICON_STRENGTH]). Nu Bing (Composite Bowman): starts with Cover I and Ambush Formation I and keeps them on upgrade.",
 			},
 		},
 		{

@@ -2610,6 +2610,7 @@ local bcivs = {
     "Norway",
 	"Persia", 
     "Hungary",
+	"Qin",
 	"Netherlands",
 	"Texas",
 	"Songhai",
