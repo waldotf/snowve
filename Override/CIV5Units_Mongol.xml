@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Defiance Mod v1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B1 (unofficial)[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -144954,7 +144954,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
     <Text>Adjacent Different Unit Type Bonus</Text>
 </Row>
 
-		<!-- Defiance Mod v1: text keys that the game data references but no text defined -->
+		<!-- 8.5.3-B1: text keys that the game data references but no text defined -->
 		<Replace Tag="TXT_KEY_UNIT_GERMAN_LANDSKNECHT">
 			<Text>Landsknecht</Text>
 		</Replace>
@@ -145013,7 +145013,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Societies have long honored those who distinguished themselves in battle, from the triumphs of victorious Roman generals to modern medals for valor. Celebrating war heroes in art and monuments inspired new generations of soldiers.</Text>
 		</Replace>
 
-		<!-- Defiance Mod v1: texts for effects added to match their descriptions -->
+		<!-- 8.5.3-B1: texts for effects added to match their descriptions -->
 		<Replace Tag="TXT_KEY_BUILDING_RED_FORT_DEFENSE">
 			<Text>Red Fort Defense</Text>
 		</Replace>

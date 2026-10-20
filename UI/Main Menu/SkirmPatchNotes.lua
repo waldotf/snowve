@@ -5,9 +5,9 @@
 -- ModVersion is also shown at the bottom of the main menu. Keep it in sync with the chat line in InGame.lua.
 -------------------------------------------------
 g_PatchNotes = {
-	ID = "defiance-v1",
-	ModVersion = "Defiance Mod v1",
-	Subtitle = "Patch notes - changes since Malros Mod v8.5.3",
+	ID = "8.5.3-B1",
+	ModVersion = "Malros Mod 8.5.3-B1 (unofficial)",
+	Subtitle = "Patch notes - changes since v8.5.3",
 	Sections = {
 		{
 			Header = "[COLOR_WARNING_TEXT]Before you play[ENDCOLOR]",
