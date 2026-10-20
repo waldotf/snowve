@@ -51,7 +51,6 @@ local function GetMalrosTierDraftPairCount()
 	return count;
 end
 
-local MALROS_TIER_DRAFT_REROLL_SALT = 7919;
 local MALROS_GAME_RANK_ROLL_SALT = 524287;
 local MALROS_TIER_DISTANCE_LIMIT = 1;
 local g_LastDisplayedTierDraftKey = nil;
@@ -1701,6 +1700,7 @@ function ShowHideHandler( bIsHide, bIsInit )
     end
     
     if( not bIsHide ) then
+		g_HostLobbyDraftInitialized = false; -- new lobby: the host rolls a new draft
 		if( Matchmaking.IsHost() and
 			not IsInGameScreen() and
 			PreGame.GetGameOption("GAMEOPTION_PITBOSS") == 1 and
@@ -2634,17 +2634,42 @@ local function NormalizeGameOptionInt( value )
 	return tonumber( value );
 end
 
-local function CreateTierDraftRNG( seed )
+-- Combined generator of L'Ecuyer (1988). Civ V's Lua 5.1 computes with doubles, which are exact only up
+-- to 2^53; every product here stays below 2^47, so the numbers are exact and evenly spread on every
+-- machine. (The former generator multiplied up to 2.4e18, lost its low bits and drafted some civs four
+-- times as often as others.) Returns numbers from 1 to 2147483562, after skipping the first ones.
+local DRAFT_RNG_M1, DRAFT_RNG_A1 = 2147483563, 40014;
+local DRAFT_RNG_M2, DRAFT_RNG_A2 = 2147483399, 40692;
+local DRAFT_RNG_WARMUP = 10;
+
+local function CreateTierDraftRNG( seed, skip )
 	local state = NormalizeGameOptionInt( seed ) or 0;
-	state = state % 2147483647;
-	if( state <= 0 ) then
-		state = 1;
+	local s1 = 1 + state % ( DRAFT_RNG_M1 - 1 );
+	local s2 = 1 + state % ( DRAFT_RNG_M2 - 1 );
+
+	local function nextRand()
+		s1 = ( s1 * DRAFT_RNG_A1 ) % DRAFT_RNG_M1;
+		s2 = ( s2 * DRAFT_RNG_A2 ) % DRAFT_RNG_M2;
+		local value = s1 - s2;
+		if( value < 1 ) then
+			value = value + DRAFT_RNG_M1 - 1;
+		end
+		return value;
 	end
 
-	return function()
-		state = ( state * 1103515245 + 12345 ) % 2147483647;
-		return state;
+	for i = 1, DRAFT_RNG_WARMUP + ( skip or 0 ) do
+		nextRand();
 	end
+	return nextRand;
+end
+
+-- Each pair draft draws from its own block of the lobby's random stream (pair + 16 * reroll), so pairs
+-- and rerolls do not share numbers. A pair draft draws at most 5 numbers: the tier and 4 civs.
+local DRAFT_RNG_BLOCK = 16;
+local DRAFT_RNG_PAIR_BLOCKS = 16; -- more than the 12 pairs GetMalrosTierDraftPairCount allows
+
+local function GetTierDraftRNGSkip( pairIndex, rerollCount )
+	return DRAFT_RNG_BLOCK * ( pairIndex + DRAFT_RNG_PAIR_BLOCKS * rerollCount );
 end
 
 local function GameRankValueFromTierKey( tierKey )
@@ -3013,19 +3038,6 @@ local function FilterUsedCivs( list, usedCivs )
 	return filtered;
 end
 
-local function CopyUsedCivSet( usedCivs )
-	if( usedCivs == nil ) then
-		return nil;
-	end
-
-	local copy = {};
-	for civ, _ in pairs( usedCivs ) do
-		copy[ civ ] = true;
-	end
-
-	return copy;
-end
-
 local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey, usedCivs )
 	rerollCount = rerollCount or 0;
 
@@ -3033,24 +3045,23 @@ local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey,
 		return nil;
 	end
 
+	-- Only tiers with at least 4 civs no other pair shows, weighted by those civs, so all 4 civs come
+	-- from the tier the drafter names.
 	local tierPools = BuildFilteredTierPoolsForGameRank( gameRankKey );
-	local nextRand = CreateTierDraftRNG( seed + ( pairIndex * 10007 ) + ( rerollCount * MALROS_TIER_DRAFT_REROLL_SALT ) );
+	for poolTierKey, civList in pairs( tierPools ) do
+		local unusedCivs = FilterUsedCivs( civList, usedCivs );
+		tierPools[ poolTierKey ] = ( #unusedCivs >= 4 ) and unusedCivs or {};
+	end
+
+	local nextRand = CreateTierDraftRNG( seed, GetTierDraftRNGSkip( pairIndex, rerollCount ) );
 	local tierKey = GetWeightedRandomTierKeyOrdered( tierPools, nextRand );
-
-	if( tierKey == nil ) then
-		return nil;
-	end
-
-	local civList = tierPools[ tierKey ];
-	if( civList == nil ) then
-		return nil;
-	end
-
-	local filteredCivList = FilterUsedCivs( civList, usedCivs );
-	local civs = GetRandomCivsFromListSeeded( filteredCivList, 4, nextRand );
-	if( #civs < 4 ) then
-		local allowedPool = FilterUsedCivs( BuildAllowedCivPoolForGameRank( gameRankKey ), usedCivs );
-		civs = GetRandomCivsFromListSeeded( allowedPool, 4, nextRand );
+	local civs;
+	if( tierKey ~= nil ) then
+		civs = GetRandomCivsFromListSeeded( tierPools[ tierKey ], 4, nextRand );
+	else
+		-- No tier has 4 civs left (only with very short tier lists): any allowed civs, shown as mixed.
+		tierKey = "Mixed";
+		civs = GetRandomCivsFromListSeeded( FilterUsedCivs( BuildAllowedCivPoolForGameRank( gameRankKey ), usedCivs ), 4, nextRand );
 	end
 
 	if( #civs < 4 ) then
@@ -3087,23 +3098,37 @@ local function BuildTierDraftResults( seed, gameRankKey )
 		return results;
 	end
 
-	-- Cross-pair civ exclusion uses the reroll-0 baseline chain so rerolling one
-	-- pair does not reshuffle pairs below it via a mutated shared usedCivs table.
+	-- Pairs without a reroll keep the reroll-0 drafts, each without the civs of the pairs above it, so
+	-- rerolling one pair does not reshuffle the others.
+	local pairCount = GetMalrosTierDraftPairCount();
+	local baseline = {};
 	local baselineUsedCivs = {};
+	for pairIndex = 0, pairCount - 1 do
+		baseline[ pairIndex ] = GeneratePairTierDraft( pairIndex, seed, 0, gameRankKey, baselineUsedCivs );
+	end
 
-	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
-		local draft = GeneratePairTierDraft(
-			pairIndex,
-			seed,
-			GetSyncedTierDraftPairReroll( pairIndex ),
-			gameRankKey,
-			CopyUsedCivSet( baselineUsedCivs )
-		);
-		if( draft ~= nil ) then
-			table.insert( results, draft );
+	-- A rerolled pair leaves out the civs every other pair shows (rerolled pairs further down: their
+	-- reroll-0 civs), so no civ is shown twice.
+	local drafts = {};
+	for pairIndex = 0, pairCount - 1 do
+		local rerollCount = GetSyncedTierDraftPairReroll( pairIndex );
+		if( rerollCount == 0 ) then
+			drafts[ pairIndex ] = baseline[ pairIndex ];
+		else
+			local usedCivs = {};
+			for otherIndex = 0, pairCount - 1 do
+				local other = ( otherIndex < pairIndex and drafts[ otherIndex ] ) or baseline[ otherIndex ];
+				if( otherIndex ~= pairIndex and other ~= nil ) then
+					for _, civ in ipairs( other.player1Civs ) do usedCivs[ civ ] = true; end
+					for _, civ in ipairs( other.player2Civs ) do usedCivs[ civ ] = true; end
+				end
+			end
+			drafts[ pairIndex ] = GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey, usedCivs );
 		end
 
-		GeneratePairTierDraft( pairIndex, seed, 0, gameRankKey, baselineUsedCivs );
+		if( drafts[ pairIndex ] ~= nil ) then
+			table.insert( results, drafts[ pairIndex ] );
+		end
 	end
 
 	return results;
@@ -3229,7 +3254,7 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 		local instance = g_TierDraftPairIM:GetInstance();
 		local player1 = draft.pairIndex * 2;
 		local player2 = player1 + 1;
-		local tierLabel = string.upper( draft.tierKey ) .. " Tier";
+		local tierLabel = ( draft.tierKey == "Mixed" ) and "Mixed Tiers" or ( string.upper( draft.tierKey ) .. " Tier" );
 
 		instance.Header:SetText( string.format(
 			"Pair %d (%d & %d): %s",
@@ -3316,7 +3341,9 @@ function TryAutoUpdateTierDraftDisplay()
 			SendGameOptionChanged();
 		end
 	else
-		g_HostLobbyDraftInitialized = false;
+		-- The draft belongs to this lobby: a player who becomes host when the host leaves keeps it.
+		-- Reset when the lobby opens or is left.
+		g_HostLobbyDraftInitialized = true;
 	end
 
 	UpdateLobbyTierPulldownDisplay();
