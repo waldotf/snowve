@@ -25,7 +25,9 @@ g_PatchNotes = {
 		{
 			Header = "Balance",
 			Entries = {
-				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +15% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
+				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +10% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
+				"[COLOR_YELLOW]Art of War - Finisher:[ENDCOLOR] No longer grants a free Social Policy. Instead, upgrading military units costs 33% less [ICON_GOLD] Gold.",
+				"[COLOR_YELLOW]Nine Garrisons:[ENDCOLOR] +15% [ICON_PRODUCTION] Military Production in its city (was +5% per Great Work in the city).",
 				"[COLOR_YELLOW]Apostolic Palace[ENDCOLOR] is split into two Reformation beliefs. Both work through the Grand Temple:\n   - Apostolic Palace: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture\n   - Holy See (new): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science\nBefore, Apostolic Palace alone gave +5 Food, +5 Production, +5 Gold, +3 Science and +3 Culture.",
 				"[COLOR_YELLOW]Walayah[ENDCOLOR] (Reformation belief) has been removed.",
 				"[COLOR_YELLOW]Prussia - Zielstrebigkeit:[ENDCOLOR] Can no longer be combined with Logistics or Blitz. Before, Prussian units could stack these and attack three times per turn.",
