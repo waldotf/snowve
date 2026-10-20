@@ -4,7 +4,6 @@
 include( "MPGameDefaults" );
 include( "InstanceManager" );
 include( "SkirmPatchNotes" );
-include( "SkirmEloRatings" );
 
 -------------------------------------------------
 -- Script Body
@@ -19,24 +18,10 @@ versionNumber = string.sub(UI.GetVersionInfo(), 1, i2-1);
 Controls.VersionNumber:SetText(versionNumber);
 Controls.ModVersion:SetText(g_PatchNotes.ModVersion);
 
--- Lobby ratings (SkirmEloRatings.lua): download the match archive in the background when the main menu
--- shows, at most every few minutes, so returning from a game also picks up that game's result.
-local ELO_DOWNLOAD_INTERVAL = 300;
-local g_iEloDownloadTime = nil;
-
-function StartEloDownload()
-	local iNow = os.time and os.time() or 0;
-	if( g_iEloDownloadTime == nil or iNow - g_iEloDownloadTime >= ELO_DOWNLOAD_INTERVAL ) then
-		if( SkirmEloRatings.StartDownload() ) then
-			g_iEloDownloadTime = iNow;
-		end
-	end
-end
-
 
 function ShowHideHandler( bIsHide, bIsInit )
     if( not bIsHide ) then
-        Controls.Civ5Logo:SetTexture( "CivilzationV_Logo.dds" );
+        Controls.Civ5Logo:SetTexture( "SkirmLogo.dds" );
         
         -- This is a catch all to ensure that mods are not activated at this point in the UI.
         -- Also, since certain maps and settings will only be available in either the modding or multiplayer
@@ -52,9 +37,6 @@ function ShowHideHandler( bIsHide, bIsInit )
 			-- Send out an event to continue on, as the ActivateDLC may have swapped out the UI	
 			Events.SystemUpdateUI( SystemUpdateUIType.RestoreUI, "MainMenu" );
 		end
-
-		-- After ActivateDLC, so the mod's DLL is the one loaded.
-		StartEloDownload();
     else
         Controls.Civ5Logo:UnloadTexture();
     end

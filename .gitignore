@@ -1,2 +1,6 @@
 # Python bytecode from the scripts in tools/.
 __pycache__/
+
+# Written by UpdateRatings.cmd on each player's machine.
+UI/StagingRoom/SkirmEloArchive.lua
+UI/StagingRoom/SkirmEloArchive.lua.tmp

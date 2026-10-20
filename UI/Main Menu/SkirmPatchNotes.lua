@@ -5,9 +5,9 @@
 -- ModVersion is also shown at the bottom of the main menu. Keep it in sync with the chat line in InGame.lua.
 -------------------------------------------------
 g_PatchNotes = {
-	ID = "8.5.3-B1",
-	ModVersion = "Malros Mod 8.5.3-B1 (unofficial)",
-	Subtitle = "Patch notes - changes since v8.5.3",
+	ID = "defiance-v1",
+	ModVersion = "Defiance Mod v1",
+	Subtitle = "Patch notes - changes since Malros Mod v8.5.3",
 	Sections = {
 		{
 			Header = "[COLOR_WARNING_TEXT]Before you play[ENDCOLOR]",
@@ -18,14 +18,25 @@ g_PatchNotes = {
 		{
 			Header = "Lobby",
 			Entries = {
-				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected.",
-				"[COLOR_YELLOW]Balance teams[ENDCOLOR] (host only): splits the human players into two equal teams with the closest average rating.",
+				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected. For current ratings, run UpdateRatings.cmd in the mod folder, then start or restart the game.",
+				"[COLOR_YELLOW]Suggest teams[ENDCOLOR] (host only): posts in the chat which two equal teams have the closest average rating, and who has to switch. Each player changes their own team.",
+				"[COLOR_YELLOW]Teams:[ENDCOLOR] Players who join start in Team 1 (slots 1, 3, 5...) or Team 2 (slots 2, 4, 6...), so the drafter pairs play against each other. Teams 3, 4... can still be picked by hand.",
+				"[COLOR_YELLOW]Draft picks:[ENDCOLOR] Pick one of the two civs the drafter gave you, or mirror the civ of your drafter opponent. Drafter pairs follow the teams: the first player of Team 1 against the first of Team 2, and so on (with the default teams slot 5 against slot 6). You can only ready up with one of these civs. Settle the teams before you pick. The host can allow every civ with the game option Free Civ Pick.",
+				"[COLOR_YELLOW]Drafter fixes:[ENDCOLOR] Every civ now comes up about equally often (before, some came up almost four times as often as others). A reroll no longer shows a civ another pair already has, and when the host leaves, the new host keeps the draft.",
+			},
+		},
+		{
+			Header = "New Civilization",
+			Entries = {
+				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans, which set up land Trade Routes from any city. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, all lost on upgrade.",
 			},
 		},
 		{
 			Header = "Balance",
 			Entries = {
-				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +15% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
+				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +10% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
+				"[COLOR_YELLOW]Art of War - Finisher:[ENDCOLOR] No longer grants a free Social Policy. Instead, upgrading military units costs 33% less [ICON_GOLD] Gold.",
+				"[COLOR_YELLOW]Nine Garrisons:[ENDCOLOR] +15% [ICON_PRODUCTION] Military Production in its city (was +5% per Great Work in the city).",
 				"[COLOR_YELLOW]Apostolic Palace[ENDCOLOR] is split into two Reformation beliefs. Both work through the Grand Temple:\n   - Apostolic Palace: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture\n   - Holy See (new): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science\nBefore, Apostolic Palace alone gave +5 Food, +5 Production, +5 Gold, +3 Science and +3 Culture.",
 				"[COLOR_YELLOW]Walayah[ENDCOLOR] (Reformation belief) has been removed.",
 				"[COLOR_YELLOW]Prussia - Zielstrebigkeit:[ENDCOLOR] Can no longer be combined with Logistics or Blitz. Before, Prussian units could stack these and attack three times per turn.",
