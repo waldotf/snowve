@@ -1,11 +1,11 @@
 Main menu music: SkirmMenuTheme.mp3
 
-Orlando Gibbons (bap. 1583-1625): Fantasia a4, No.1 for Treble, Tenor & Bass Viols with Great Bass
-Performed by Phillip W. Serna.
-Source: https://commons.wikimedia.org/wiki/File:Orlando_Gibbons_(bap.1583-1625)_-_Fantasia_%C3%A04,_No.1_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass.oga
-License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-https://creativecommons.org/licenses/by-sa/4.0/
+Pyotr Ilyich Tchaikovsky (1840-1893): 1812 Overture (Ouverture solennelle "1812"), Op. 49
+Performed by the Skidmore College Orchestra. Recording provided by Musopen (https://musopen.org).
+Source: https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg
+License: Public domain (composition and recording; Wikimedia Commons permission ticket 2008012110017088).
+Musopen asks, as a courtesy, that its recordings are not sold directly and that derived works credit Musopen.
 
-Changes: converted from Ogg Vorbis (48 kHz) to MP3 (44.1 kHz, 192 kbit/s), trailing silence
-shortened from 4.1 to 1.5 seconds for looping, 20 ms fade-in and 0.5 s fade-out.
-This version is licensed under CC BY-SA 4.0 as well.
+Changes: converted from Ogg Vorbis (48 kHz) to MP3 (44.1 kHz, 192 kbit/s), the first second of room noise
+removed, 20 ms fade-in, volume lowered by 2.5 dB so the peaks stay below 0 dBFS. The recording already ends
+with 1.5 seconds of silence, which is kept for looping.
