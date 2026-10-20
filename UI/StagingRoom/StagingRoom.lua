@@ -2529,7 +2529,8 @@ local bcivs = {
 	"Colombia",
     "Iroquois",
     "Normandy",
-    "Zimbabwe"
+    "Zimbabwe",
+    "Atlantis"
 }
 
 local ccivs = {

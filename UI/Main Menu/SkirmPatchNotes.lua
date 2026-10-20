@@ -23,6 +23,12 @@ g_PatchNotes = {
 			},
 		},
 		{
+			Header = "New Civilization",
+			Entries = {
+				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans, which set up land Trade Routes from any city. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, all lost on upgrade.",
+			},
+		},
+		{
 			Header = "Balance",
 			Entries = {
 				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +15% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",

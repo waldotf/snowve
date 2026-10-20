@@ -1,0 +1,126 @@
+River crossing without movement penalty for single units (Atlantis River Guardian).
+
+New UnitPromotions column RiverCrossingNoMovementPenalty: a unit with such a promotion crosses rivers
+without losing its remaining movement. Only PROMOTION_ATLANTIS_RIVER_GUARDIAN sets it. That promotion has
+LostWithUpgrade, and CvUnit::convert does not pass such promotions on, so the ability is gone after the
+upgrade to Pikeman. Other units, including those with the River (Amphibious) promotion, are unchanged.
+
+Override/CIV5Units.xml already defines the column and sets it on the promotion; a DLL without this change
+ignores it. The player-wide trait FasterAlongRiver is no alternative: it affects all units, and with
+NQ_FIX_FASTER_ALONG_RIVER not combat units at all.
+
+Written against CvGameCoreDLL_Expansion2 on the snowve branch. The Skirm DLL source is not in this
+repository, so find the places by the surrounding code: every step sits next to the existing River
+promotion (IsRiver, m_iRiverCrossingNoPenaltyCount). The counter is saved with the unit's m_syncArchive,
+like the other promotion counters.
+
+=== CvPromotionClasses.h, class CvPromotionEntry, after bool IsRiver() const; ===
+
+	bool IsRiverCrossingNoMovementPenalty() const;
+
+=== CvPromotionClasses.h, members, after bool m_bRiver; ===
+
+	bool m_bRiverCrossingNoMovementPenalty;
+
+=== CvPromotionClasses.cpp, CvPromotionEntry constructor, after m_bRiver(false), ===
+
+	m_bRiverCrossingNoMovementPenalty(false),
+
+=== CvPromotionClasses.cpp, CvPromotionEntry::CacheResults, after m_bRiver = kResults.GetBool("River"); ===
+
+	m_bRiverCrossingNoMovementPenalty = kResults.GetBool("RiverCrossingNoMovementPenalty");
+
+=== CvPromotionClasses.cpp, after CvPromotionEntry::IsRiver() ===
+
+//------------------------------------------------------------------------------
+/// Do units with this promotion cross rivers without losing their remaining movement?
+bool CvPromotionEntry::IsRiverCrossingNoMovementPenalty() const
+{
+	return m_bRiverCrossingNoMovementPenalty;
+}
+
+=== CvUnit.h, after void changeRiverCrossingNoPenaltyCount(int iChange); ===
+
+	int getRiverCrossingNoMovementPenaltyCount() const;
+	bool isRiverCrossingNoMovementPenalty() const;
+	void changeRiverCrossingNoMovementPenaltyCount(int iChange);
+
+=== CvUnit.h, members, after FAutoVariable<int, CvUnit> m_iRiverCrossingNoPenaltyCount; ===
+
+	FAutoVariable<int, CvUnit> m_iRiverCrossingNoMovementPenaltyCount;
+
+=== CvUnit.cpp, constructor, after , m_iRiverCrossingNoPenaltyCount("CvUnit::m_iRiverCrossingNoPenaltyCount", m_syncArchive) ===
+
+	, m_iRiverCrossingNoMovementPenaltyCount("CvUnit::m_iRiverCrossingNoMovementPenaltyCount", m_syncArchive)
+
+=== CvUnit.cpp, CvUnit::reset, after m_iRiverCrossingNoPenaltyCount = 0; ===
+
+	m_iRiverCrossingNoMovementPenaltyCount = 0;
+
+=== CvUnit.cpp, after CvUnit::changeRiverCrossingNoPenaltyCount ===
+
+//	--------------------------------------------------------------------------------
+int CvUnit::getRiverCrossingNoMovementPenaltyCount() const
+{
+	VALIDATE_OBJECT
+	return m_iRiverCrossingNoMovementPenaltyCount;
+}
+
+
+//	--------------------------------------------------------------------------------
+bool CvUnit::isRiverCrossingNoMovementPenalty() const
+{
+	VALIDATE_OBJECT
+	return (getRiverCrossingNoMovementPenaltyCount() > 0);
+}
+
+
+//	--------------------------------------------------------------------------------
+void CvUnit::changeRiverCrossingNoMovementPenaltyCount(int iChange)
+{
+	VALIDATE_OBJECT
+	m_iRiverCrossingNoMovementPenaltyCount = (m_iRiverCrossingNoMovementPenaltyCount + iChange);
+	CvAssert(getRiverCrossingNoMovementPenaltyCount() >= 0);
+}
+
+=== CvUnit.cpp, CvUnit::setHasPromotion, after changeRiverCrossingNoPenaltyCount((thisPromotion.IsRiver()) ? iChange : 0); ===
+
+		changeRiverCrossingNoMovementPenaltyCount((thisPromotion.IsRiverCrossingNoMovementPenalty()) ? iChange : 0);
+
+=== CvUnitMovement.cpp, CvUnitMovement::GetCostsForMove ===
+
+After bRiverCrossing is set (and after the LEKMOD_WATER_WALK_IMPROVEMENT_RULES block, if the DLL has one):
+
+	// Units with RiverCrossingNoMovementPenalty cross rivers without losing their remaining movement.
+	bool bRiverCrossingPenalty = bRiverCrossing && !pUnit->isRiverCrossingNoMovementPenalty();
+
+Then use bRiverCrossingPenalty instead of bRiverCrossing where the crossing costs movement. On the snowve
+branch these are the check that sets iRegularCost = INT_MAX:
+
+	if ((pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn()) || (!(bIgnoreTerrainCost || bFasterAlongRiver && !pUnit->IsCombatUnit()) && bRiverCrossingPenalty))
+
+and, without NQ_FIX_MOVES_THAT_CONSUME_ALL_MOVEMENT, the RIVER_EXTRA_MOVEMENT check:
+
+		if(!(bIgnoreTerrainCost || bFasterAlongRiver) && bRiverCrossingPenalty)
+
+Leave the road check as it is (isBridgeBuilding() or no river crossing): before Engineering, roads do not
+connect across rivers, for the River Guardian too. If that check uses bRiverCrossing, keep bRiverCrossing
+there. The pathfinder gets its costs from this function, so the movement preview follows on its own.
+
+=== Texts, once the DLL has this ===
+
+Override/CIV5Units_Mongol.xml:
+
+	TXT_KEY_UNIT_HELP_ATLANTIS_RIVER_GUARDIAN:
+	Unique Atlantean Spearman. +1 [ICON_MOVES] Movement. No movement penalty when crossing Rivers. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. All of these are lost on upgrade.
+
+	TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN_HELP:
+	No movement penalty when crossing Rivers. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. Lost on upgrade.
+
+Also add the river crossing to the River Guardian in CHANGELOG.md and UI/Main Menu/SkirmPatchNotes.lua.
+
+=== Check in the game ===
+
+- A River Guardian with movement left crosses a river and can keep moving; the path preview agrees.
+- After the upgrade to Pikeman, crossing a river ends the move again and the River Guardian promotion is gone.
+- Other units, including Amphibious ones, still lose their remaining movement when crossing a river.

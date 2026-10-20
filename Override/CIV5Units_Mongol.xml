@@ -145022,5 +145022,182 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 
 
+		<!-- Atlantis -->
+		<!-- Atlantis -->
+		<Replace Tag="TXT_KEY_CIV_ATLANTIS_DESC">
+			<Text>Kingdom of the Shallow Sea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_ATLANTIS_SHORT_DESC">
+			<Text>Atlantis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_ATLANTIS_ADJECTIVE">
+			<Text>Atlantean</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_AMPHITRITE">
+			<Text>Amphitrite</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS_SHORT">
+			<Text>City of Riches</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS">
+			<Text>Builds Atlantean Cargo Ships instead of Caravans. They establish land [ICON_INTERNATIONAL_TRADE] Trade Routes and can be built in any city. After researching Civil Service, River tiles provide +1 [ICON_GOLD] Gold. Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +1 [ICON_CULTURE] Culture.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN">
+			<Text>River Guardian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_RIVER_GUARDIAN">
+			<Text>Unique Atlantean Spearman. +1 [ICON_MOVES] Movement. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. All of these are lost on upgrade.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_STRATEGY">
+			<Text>The River Guardian replaces the Spearman. Its extra Movement lets it reach threatened river valleys quickly, and it fights best on River tiles. Like the Spearman, it is strong against mounted units.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_TEXT">
+			<Text>The river valleys of Atlantis carried its grain and its trade. The River Guardians patrolled the banks and fords, wading through marsh and flood plain where heavier troops could not follow.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP">
+			<Text>Atlantean Cargo Ship</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_CARGO_SHIP">
+			<Text>Unique Atlantean Caravan. Establishes land [ICON_INTERNATIONAL_TRADE] Trade Routes and can be built in any city.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_STRATEGY">
+			<Text>The Atlantean Cargo Ship replaces the Caravan. Use it like a Caravan to set up land Trade Routes; internal routes also bring Atlantis [ICON_CULTURE] Culture.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_TEXT">
+			<Text>Atlantean merchants did not stop at the shore. Their ships were hauled along rivers and over the land on rollers, so the same hulls that crossed the shallow sea also reached the inland cities.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN">
+			<Text>River Guardian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN_HELP">
+			<Text>Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. Lost on upgrade.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK">
+			<Text>Riverbank</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK_HELP">
+			<Text>+20% [ICON_STRENGTH] Combat Strength while standing on a River tile.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_RIVER_GOLD">
+			<Text>River Trade</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_RIVER_GOLD_HELP">
+			<Text>Added by City of Riches (Atlantis) after Civil Service: River tiles worked by this City provide +1 [ICON_GOLD] Gold.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_ATLANTIS_TEXT">
+			<Text>Hail, Queen Amphitrite, bride of the sea and ruler of Atlantis! Beyond the Pillars of Heracles lies your island kingdom, ringed by canals and rich in orichalcum. Its rivers carry grain and gold to the capital, and its merchants send their ships wherever water and land allow. But the gods are jealous of such wealth. Will you build an empire that endures, or will the sea reclaim what it gave?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_ATLANTIS_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_ATLANTIS_TEXT_1">
+			<Text>Atlantis is known from two dialogues of Plato, the Timaeus and the Critias, written around 360 BC. Plato describes an island power beyond the Pillars of Heracles that Poseidon gave to the ten sons he had with the mortal Cleito. Their capital stood on a hill surrounded by rings of water and land, joined by canals and bridges, and the plain around it was crossed by a great network of channels that carried water and goods. According to Plato, Atlantis grew proud and attacked Athens, and in a single day and night it sank into the sea. Most scholars read the story as a philosophical allegory, but the image of a rich, drowned kingdom has inspired writers and explorers ever since.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_AMPHITRITE_PEDIA">
+			<Text>In Greek myth, Amphitrite was a sea goddess, a daughter of Nereus or of Oceanus, and the wife of Poseidon. When Poseidon courted her she fled to Atlas, until a dolphin found her and persuaded her to return and become queen of the sea. Ancient artists showed her riding in a shell chariot drawn by sea creatures, often holding a trident or a sceptre. In this game she rules Atlantis, the island that Poseidon gave to his descendants.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_NAME">
+			<Text>Amphitrite</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_SUBTITLE">
+			<Text>Queen of the Shallow Sea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_LIVED">
+			<Text>Mythical</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_TITLES_1">
+			<Text>Queen of the Sea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_1">
+			<Text>Poseidonia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_2">
+			<Text>Gadeira</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_3">
+			<Text>Cleito</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_4">
+			<Text>Ampheres</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_5">
+			<Text>Euaemon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_6">
+			<Text>Mneseus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_7">
+			<Text>Autochthon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_8">
+			<Text>Elasippus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_9">
+			<Text>Mestor</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_10">
+			<Text>Azaes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_11">
+			<Text>Diaprepes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_12">
+			<Text>Euenor</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_13">
+			<Text>Leucippe</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_14">
+			<Text>Thalassa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_15">
+			<Text>Tritonis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_16">
+			<Text>Nereis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_17">
+			<Text>Pelagia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_18">
+			<Text>Okeanis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_19">
+			<Text>Coralline</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_20">
+			<Text>Orichalca</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_1">
+			<Text>Triton</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_2">
+			<Text>Proteus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_3">
+			<Text>Nereus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_4">
+			<Text>Glaucus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_5">
+			<Text>Galatea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_6">
+			<Text>Thetis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_7">
+			<Text>Doris</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_8">
+			<Text>Palaemon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_9">
+			<Text>Ino</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_10">
+			<Text>Rhode</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>
