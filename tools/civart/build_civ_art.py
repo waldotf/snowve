@@ -15,7 +15,8 @@ without mipmaps, the same format as the other civ atlases in Mods/Skirmish Mod.
           background color; "badge" adds a small emblem disc at the lower right.
 - flags:  unit flag atlas (UnitFlagAtlas, 32 px cells): white silhouettes, either the civ symbol
           ("symbol") or a ship with the symbol on its sail ("ship").
-- alpha:  white emblem silhouette on transparent background (AlphaIconAtlas).
+- alpha:  white emblem silhouette on transparent background (AlphaIconAtlas, or a unit flag
+          atlas). Optional "fill": share of the cell the shape fills (default 0.67, like the disc).
 - dawn:   Dawn of Man image.
 
 There is no leader screen: the game does not load LeaderScene XMLs from this package ("Could
@@ -324,7 +325,7 @@ def main(config_path):
 
 	alpha = config.get("alpha")
 	if alpha:
-		mask = emblem_mask(base / alpha["source"], round(MASTER * DISC))
+		mask = emblem_mask(base / alpha["source"], round(MASTER * alpha.get("fill", DISC)))
 		master = Image.new("RGBA", (MASTER, MASTER), (255, 255, 255, 0))
 		master.putalpha(mask)
 		for size in alpha["sizes"]:
