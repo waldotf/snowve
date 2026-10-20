@@ -10,8 +10,10 @@ without mipmaps, the same format as the other civ atlases in Mods/Skirmish Mod.
           IconsPerRow = columns and IconsPerColumn = rows). An "emblem" cell is drawn as a disc in
           the civ colors with the emblem on top; a "portrait" cell is the image cut to a circle.
 - alpha:  white emblem silhouette on transparent background (AlphaIconAtlas).
-- scene:  static leader screen (FallbackImage of a LeaderScene XML, also written here).
 - dawn:   Dawn of Man image.
+
+There is no leader screen: the game does not load LeaderScene XMLs from this package ("Could
+not load font XML file"), so leaders use a scene of the base game (Leaders.ArtDefineTag).
 
 Emblem sources are a white shape on a transparent background; only their alpha is used.
 Requires Pillow.
@@ -177,16 +179,11 @@ def main(config_path):
 			write_dds(master.resize((size, size), Image.LANCZOS), path)
 			written.append(path)
 
-	for key in ("scene", "dawn"):
-		entry = config.get(key)
-		if entry:
-			path = out_dir / entry["file"]
-			write_dds(cover(base / entry["source"], entry["width"], entry["height"]), path)
-			written.append(path)
-			if "xml" in entry:
-				xml = out_dir / entry["xml"]
-				xml.write_text('<LeaderScene FallbackImage="%s">\n</LeaderScene>\n' % entry["file"], encoding="utf-8")
-				written.append(xml)
+	dawn = config.get("dawn")
+	if dawn:
+		path = out_dir / dawn["file"]
+		write_dds(cover(base / dawn["source"], dawn["width"], dawn["height"]), path)
+		written.append(path)
 
 	for path in written:
 		print(path.relative_to(REPO_ROOT))

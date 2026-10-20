@@ -169691,7 +169691,7 @@
 			<Description>TXT_KEY_LEADER_AMPHITRITE</Description>
 			<Civilopedia>TXT_KEY_LEADER_AMPHITRITE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE</CivilopediaTag>
-			<ArtDefineTag>Amphitrite_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>

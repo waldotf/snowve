@@ -19,13 +19,6 @@
 		"source": "src/emblem.png",
 		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
 	},
-	"scene": {
-		"file": "Amphitrite_Diplo.dds",
-		"xml": "Amphitrite_Scene.xml",
-		"source": "src/scene.jpg",
-		"width": 1600,
-		"height": 900
-	},
 	"dawn": {
 		"file": "Atlantis_DoM.dds",
 		"source": "src/scene.jpg",
