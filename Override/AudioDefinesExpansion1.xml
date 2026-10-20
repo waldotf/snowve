@@ -3,8 +3,8 @@
 <AudioDefinesFile> 
 
 	<SoundDatas>
-		<!-- Main menu music (AS2D_MUSIC_MAIN_MENU in Audio2DScriptsExpansion2.xml): Orlando Gibbons, Fantasia a4 No.1,
-		     performed by Phillip W. Serna, CC BY-SA 4.0. Credits: Mods/Skirmish Mod/Audio/SkirmMenuTheme.txt -->
+		<!-- Main menu music (AS2D_MUSIC_MAIN_MENU in Audio2DScriptsExpansion2.xml): Tchaikovsky, 1812 Overture,
+		     performed by the Skidmore College Orchestra (Musopen), public domain. Credits: Mods/Skirmish Mod/Audio/SkirmMenuTheme.txt -->
 		<SoundData> 
 			<SoundID>SND_MUSIC_MAIN_MENU_SKIRM</SoundID> 
 			<Filename>SkirmMenuTheme</Filename> 
