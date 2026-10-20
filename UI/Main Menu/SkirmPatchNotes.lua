@@ -18,8 +18,8 @@ g_PatchNotes = {
 		{
 			Header = "Lobby",
 			Entries = {
-				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected.",
-				"[COLOR_YELLOW]Balance teams[ENDCOLOR] (host only): splits the human players into two equal teams with the closest average rating.",
+				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected. For current ratings, run UpdateRatings.cmd in the mod folder, then start or restart the game.",
+				"[COLOR_YELLOW]Suggest teams[ENDCOLOR] (host only): posts in the chat which two equal teams have the closest average rating, and who has to switch. Each player changes their own team.",
 			},
 		},
 		{

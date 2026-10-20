@@ -397,12 +397,7 @@ Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
-	-- OnUpdate only runs when the game start countdown is ticking down or the ratings are downloading.
-	SkirmElo.Update( fDTime );
-	if( g_fCountdownTimer == -1 ) then
-		return;
-	end
-
+	-- OnUpdate only runs when the game start countdown is ticking down.
 	g_fCountdownTimer = g_fCountdownTimer - fDTime;
 	if( not Network.IsEveryoneConnected() ) then
 		-- not all players are connected anymore.  This is probably due to a player join in progress.
@@ -427,7 +422,7 @@ end
 -------------------------------------------------
 function StartCountdown()
 	g_fCountdownTimer = 10;
-	UpdateContextUpdate();
+	ContextPtr:SetUpdate( OnUpdate );
 end
 
 -------------------------------------------------
@@ -436,18 +431,7 @@ end
 function StopCountdown()
 	Controls.CountdownButton:SetHide(true);
 	g_fCountdownTimer = -1;
-	UpdateContextUpdate();
-end
-
--------------------------------------------------
--- Runs OnUpdate while the countdown or the ratings download needs it
--------------------------------------------------
-function UpdateContextUpdate()
-	if( g_fCountdownTimer ~= -1 or SkirmElo.IsLoading() ) then
-		ContextPtr:SetUpdate( OnUpdate );
-	else
-		ContextPtr:ClearUpdate();
-	end
+	ContextPtr:ClearUpdate();
 end
 
 
