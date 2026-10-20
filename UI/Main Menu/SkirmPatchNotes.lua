@@ -20,6 +20,7 @@ g_PatchNotes = {
 			Entries = {
 				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected.",
 				"[COLOR_YELLOW]Balance teams[ENDCOLOR] (host only): splits the human players into two equal teams with the closest average rating.",
+				"[COLOR_YELLOW]Drafter fixes:[ENDCOLOR] Every civ now comes up about equally often (before, some came up almost four times as often as others). A reroll no longer shows a civ another pair already has, and when the host leaves, the new host keeps the draft.",
 			},
 		},
 		{
