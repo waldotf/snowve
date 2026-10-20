@@ -8,6 +8,7 @@ include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
 include( "SkirmEloLobby" ); -- ELO panel and team balancing
+include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
 
 -------------------------------------------------
 -- Globals
@@ -115,33 +116,40 @@ function ShouldUseFixedLocalSlot()
 	return PreGame.IsHotSeatGame();
 end
 
+-- Slots 1, 3, 5... start in Team 1, slots 2, 4, 6... in Team 2, so the drafter pairs (1 & 2, 3 & 4...)
+-- play against each other. A player or AI gets this team when they take the slot; a team picked by
+-- hand afterwards (Team 3, 4...) stays.
 function GetDefaultSkirmishTeam( playerID )
 	return playerID % 2;
 end
 
-function EnsureDefaultSkirmishTeam( playerID )
-	if( not Matchmaking.IsHost() or PreGame.GameStarted() ) then
-		return;
+-- Returns true when the team changed; the caller broadcasts it.
+function SetDefaultSkirmishTeam( playerID )
+	if( PreGame.GameStarted() or PreGame.GetLoadFileName() ~= "" ) then
+		return false;
 	end
 
-	local slotStatus = PreGame.GetSlotStatus( playerID );
-	if( slotStatus == SlotStatus.SS_CLOSED ) then
-		return;
+	if( PreGame.GetTeam( playerID ) == GetDefaultSkirmishTeam( playerID ) ) then
+		return false;
 	end
 
-	-- Only override vanilla per-slot default team (team == player #).
-	if( PreGame.GetTeam( playerID ) == playerID ) then
-		PreGame.SetTeam( playerID, GetDefaultSkirmishTeam( playerID ) );
-	end
+	PreGame.SetTeam( playerID, GetDefaultSkirmishTeam( playerID ) );
+	return true;
 end
 
-function ApplyDefaultSkirmishTeams()
-	if( not Matchmaking.IsHost() or PreGame.GameStarted() ) then
+-- Each player sets their own team when they take a slot (join or swap), so no host update can
+-- overwrite it. Reset when the lobby opens or is left.
+local g_iLocalDefaultTeamSlot = nil;
+
+function ApplyLocalDefaultTeam()
+	local playerID = Matchmaking.GetLocalID();
+	if( playerID == g_iLocalDefaultTeamSlot or PreGame.GetSlotStatus( playerID ) ~= SlotStatus.SS_TAKEN ) then
 		return;
 	end
 
-	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		EnsureDefaultSkirmishTeam( playerID );
+	g_iLocalDefaultTeamSlot = playerID;
+	if( SetDefaultSkirmishTeam( playerID ) ) then
+		Network.BroadcastPlayerInfo();
 	end
 end
 
@@ -523,7 +531,7 @@ function CivSelected( selectionIndex, civID )
 	end
 
 	local playerID = GetPlayerIDBySelectionIndex(selectionIndex);
-	if( playerID >= 0 ) then
+	if( playerID >= 0 and SkirmDraft.IsAllowed( playerID, civID ) ) then
 		PreGame.SetCivilization( playerID, civID );
 		Network.BroadcastPlayerInfo();
 		UpdateDisplay();
@@ -582,6 +590,11 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnReadyCheck( bChecked )
+	-- Draft picks (SkirmDraftPicks.lua): ready only with a drafted civ or the mirror.
+	if( bChecked and not SkirmDraft.IsPickValid( Matchmaking.GetLocalID() ) ) then
+		bChecked = false;
+		AddLobbyNote( SkirmDraft.GetNotReadyText( Matchmaking.GetLocalID(), false ) );
+	end
 	PreGame.SetReady( Matchmaking.GetLocalID(), bChecked );
 	Network.BroadcastPlayerInfo();
 	UpdateDisplay();
@@ -615,6 +628,7 @@ function OnSelectTeam( selectionIndex, playerChoiceID )
 	Network.BroadcastPlayerInfo();
 	
 	DoCheckTeams();
+	UpdateDisplay(); -- the drafter pairs and draft picks follow the teams (SkirmDraftPicks.lua)
 end
 
 
@@ -756,7 +770,11 @@ function OnSlotType( playerID, id )
 	end	
 
 	-- CURSORSTART
-	EnsureDefaultSkirmishTeam( playerID );
+	-- A player or AI who takes the slot starts in its default team.
+	local newSlotStatus = PreGame.GetSlotStatus( playerID );
+	if( resetReadyStatus and ( newSlotStatus == SlotStatus.SS_TAKEN or newSlotStatus == SlotStatus.SS_COMPUTER ) ) then
+		SetDefaultSkirmishTeam( playerID );
+	end
 	-- CURSOREND
 
 	UpdateDisplay();
@@ -777,7 +795,7 @@ function RefreshPlayerList()
 	m_SlotPlayerIDs = {};
 
 	-- CURSORSTART
-	ApplyDefaultSkirmishTeams();
+	ApplyLocalDefaultTeam();
 
 	if( playerTable ) then
 		table.sort( playerTable, function( a, b )
@@ -1111,6 +1129,20 @@ function UpdatePlayer( slotInstance, playerInfo )
 		slotInstance.HandicapLabel:SetHide( bIsDisabled or not bIsHuman or not bHideHandicapPulldown );
 		-- CURSOREND
 
+		-- Draft picks (SkirmDraftPicks.lua): the pulldown offers only the drafted civs and the mirror.
+		if( not bHideCivPulldown ) then
+			local picks = UpdateCivPulldownPicks( slotInstance.CivPulldown, playerID + 1, playerID );
+			local civButton = slotInstance.CivPulldown:GetButton();
+			if( picks == nil ) then
+				civButton:SetToolTipString();
+			else
+				civButton:SetToolTipString( SkirmDraft.Describe( picks ) );
+				if( not SkirmDraft.IsPickValid( playerID ) ) then
+					civButton:SetText( "[COLOR_WARNING_TEXT]Choose a draft civ[ENDCOLOR]" );
+				end
+			end
+		end
+
         --slotInstance.DisableBlock:SetHide( not bIsDisabled );
         
 		if( m_bIsHost ) then
@@ -1347,6 +1379,7 @@ function HandleExitRequest()
 		ClearLobbyTierDraft();
 	end
 	g_HostLobbyDraftInitialized = false;
+	g_iLocalDefaultTeamSlot = nil;
 	-- CURSOREND
 	
 	local isHost = Matchmaking.IsHost();
@@ -1439,6 +1472,7 @@ Events.MultiplayerGameHostMigration.Add( OnHostMigration );
 ----------------------------------------------------------------
 function UpdateDisplay()
 	if( ContextPtr:IsHidden() == false ) then
+		CheckLocalDraftPick();
 		UpdateOptions();
 		RefreshPlayerList();
 		DoCheckTeams();
@@ -1485,7 +1519,8 @@ function CheckGameAutoStart()
 	local maxPlayers = GetMaxPlayersForCurrentMap();
 	local bPlayerCountValid = (totalPlayers <= maxPlayers);
 		
-	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected()) then
+	-- Draft picks (SkirmDraftPicks.lua): no countdown while a player's civ is not allowed.
+	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and SkirmDraft.AllPicksValid() and not PreGame.GameStarted() and Network.IsEveryoneConnected()) then
 		-- Everyone has readied up and we can start.
 		if(PreGame.IsHotSeatGame()) then
 			-- Hotseat skips the countdown.
@@ -1701,6 +1736,8 @@ function ShowHideHandler( bIsHide, bIsInit )
     end
     
     if( not bIsHide ) then
+		g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
+
 		if( Matchmaking.IsHost() and
 			not IsInGameScreen() and
 			PreGame.GetGameOption("GAMEOPTION_PITBOSS") == 1 and
@@ -1923,6 +1960,7 @@ local g_AllCivEntries = nil;
 local g_CivPulldownSearchText = {};
 local g_CivPulldownCivButtons = {};
 local g_CivPulldownCallbackRegistered = {};
+local g_CivPulldownPicksKey = {}; -- SkirmDraft.GetKey of the entries each civ pulldown shows
 
 local function BuildAllCivEntries()
 	if( g_AllCivEntries ~= nil ) then
@@ -1952,6 +1990,16 @@ local function BuildAllCivEntries()
 	table.sort( civEntries, function( a, b ) return Locale.Compare( a.Title, b.Title ) == -1; end );
 	g_AllCivEntries = civEntries;
 	return civEntries;
+end
+
+local function FindCivEntry( civID )
+	for _, entry in ipairs( BuildAllCivEntries() ) do
+		if( entry.ID == civID ) then
+			return entry;
+		end
+	end
+
+	return nil;
 end
 
 local function CivEntryMatchesFilter( entry, filterText )
@@ -1995,11 +2043,24 @@ local function ApplyCivPulldownFilter( pullDown )
 	end
 end
 
-local function BuildCivPulldownEntries( pullDown, playerID )
+local function BuildCivPulldownEntries( pullDown, playerID, picks )
 	local filterText = g_CivPulldownSearchText[ pullDown ] or "";
 
 	pullDown:ClearEntries();
 	g_CivPulldownCivButtons[ pullDown ] = {};
+
+	-- Draft picks (SkirmDraftPicks.lua): only the drafted civs and the mirror, without search and random.
+	if( picks ~= nil ) then
+		for _, pick in ipairs( SkirmDraft.GetEntries( picks ) ) do
+			local entry = FindCivEntry( pick.CivID );
+			if( entry ~= nil ) then
+				local title = pick.bMirror and ( "Mirror: " .. entry.Title ) or entry.Title;
+				AddCivPulldownButtonEntry( pullDown, playerID, entry.ID, title, entry.Description );
+			end
+		end
+		pullDown:CalculateInternals();
+		return;
+	end
 
 	local searchTable = {};
 	pullDown:BuildEntry( "CivSearchEntry", searchTable );
@@ -2039,12 +2100,29 @@ end
 -------------------------------------------------
 function PopulateCivPulldown( pullDown, playerID )
 	g_CivPulldownSearchText[ pullDown ] = "";
+	g_CivPulldownPicksKey[ pullDown ] = SkirmDraft.GetKey( nil );
 	BuildCivPulldownEntries( pullDown, playerID );
 
 	if( not g_CivPulldownCallbackRegistered[ pullDown ] ) then
 		pullDown:RegisterSelectionCallback( CivSelected );
 		g_CivPulldownCallbackRegistered[ pullDown ] = true;
 	end
+end
+
+-------------------------------------------------
+-- Draft picks (SkirmDraftPicks.lua): rebuilds a civ pulldown when the civs the player may pick
+-- change, and back to all civs when the limit ends. Returns the picks, nil for a free pick.
+-------------------------------------------------
+function UpdateCivPulldownPicks( pullDown, selectionIndex, playerID )
+	local picks = SkirmDraft.GetPicks( playerID );
+	local key = SkirmDraft.GetKey( picks );
+	if( g_CivPulldownPicksKey[ pullDown ] ~= key ) then
+		g_CivPulldownPicksKey[ pullDown ] = key;
+		g_CivPulldownSearchText[ pullDown ] = "";
+		BuildCivPulldownEntries( pullDown, selectionIndex, picks );
+	end
+
+	return picks;
 end
 
 
@@ -2227,35 +2305,57 @@ end
 -------------------------------------------------
 -------------------------------------------------
 local bFlipper = false;
+function AddChatLine( text )
+	local controlTable = {};
+	ContextPtr:BuildInstanceForControl( "ChatEntry", controlTable, Controls.ChatStack );
+
+	table.insert( g_ChatInstances, controlTable );
+	if( #g_ChatInstances > 100 ) then
+
+		Controls.ChatStack:ReleaseChild( g_ChatInstances[ 1 ].Box );
+		table.remove( g_ChatInstances, 1 );
+	end
+
+	controlTable.String:SetText( text );
+	controlTable.Box:SetSizeY( controlTable.String:GetSizeY() + 15 );
+	controlTable.Box:ReprocessAnchoring();
+
+	if( bFlipper ) then
+		controlTable.Box:SetColorChannel( 3, 0.4 );
+	end
+	bFlipper = not bFlipper;
+
+	Events.AudioPlay2DSound( "AS2D_IF_MP_CHAT_DING" );
+
+	Controls.ChatStack:CalculateSize();
+	Controls.ChatScroll:CalculateInternalSize();
+	Controls.ChatScroll:SetScrollValue( 1 );
+end
+
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
 	if( ContextPtr:IsHidden() == false and m_PlayerNames[ fromPlayer ] ~= nil ) then
-		local controlTable = {};
-		ContextPtr:BuildInstanceForControl( "ChatEntry", controlTable, Controls.ChatStack );
-	    
-		table.insert( g_ChatInstances, controlTable );
-		if( #g_ChatInstances > 100 ) then
-	    
-			Controls.ChatStack:ReleaseChild( g_ChatInstances[ 1 ].Box );
-			table.remove( g_ChatInstances, 1 );
-		end
-	    
-		controlTable.String:SetText( m_PlayerNames[ fromPlayer ] .. ": " .. text );
-		controlTable.Box:SetSizeY( controlTable.String:GetSizeY() + 15 );
-		controlTable.Box:ReprocessAnchoring();
-
-		if( bFlipper ) then
-			controlTable.Box:SetColorChannel( 3, 0.4 );
-		end
-		bFlipper = not bFlipper;
-
-		Events.AudioPlay2DSound( "AS2D_IF_MP_CHAT_DING" );		
-
-		Controls.ChatStack:CalculateSize();
-		Controls.ChatScroll:CalculateInternalSize();
-		Controls.ChatScroll:SetScrollValue( 1 );
+		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );
 	end
 end
 Events.GameMessageChat.Add( OnChat );
+
+-- Chat line only the local player sees.
+function AddLobbyNote( text )
+	if( ContextPtr:IsHidden() == false ) then
+		AddChatLine( "[COLOR_WARNING_TEXT]" .. text .. "[ENDCOLOR]" );
+	end
+end
+
+-- Draft picks (SkirmDraftPicks.lua): a ready player whose civ is no longer allowed (reroll, or the
+-- mirrored opponent picked another civ) is set back to not ready.
+function CheckLocalDraftPick()
+	local playerID = Matchmaking.GetLocalID();
+	if( PreGame.IsReady( playerID ) and not SkirmDraft.IsPickValid( playerID ) ) then
+		PreGame.SetReady( playerID, false );
+		Network.BroadcastPlayerInfo();
+		AddLobbyNote( SkirmDraft.GetNotReadyText( playerID, true ) );
+	end
+end
 
 
 -------------------------------------------------
@@ -2294,7 +2394,9 @@ function OnEnable( bIsCheck, slotNumber )
 	end
 
 	-- CURSORSTART
-	EnsureDefaultSkirmishTeam( playerID );
+	if( bCanEnableAISlots and bIsCheck ) then
+		SetDefaultSkirmishTeam( playerID );
+	end
 	-- CURSOREND
 
     UpdateDisplay();
@@ -3109,6 +3211,27 @@ local function BuildTierDraftResults( seed, gameRankKey )
 	return results;
 end
 
+-- Draft of the lobby for SkirmDraftPicks.lua: the same pairs every player's drafter shows, from the
+-- synced seed, rank and rerolls. Nil until the host has rolled it.
+local g_SyncedDraftKey = nil;
+local g_SyncedDraftResults = nil;
+
+function GetSyncedTierDraftResults()
+	local seed = GetSyncedTierDraftSeed();
+	local gameRankKey = GetSyncedGameRankTierKey( seed );
+	if( seed == nil or gameRankKey == nil ) then
+		return nil;
+	end
+
+	local key = BuildTierDraftDisplayKey( seed, gameRankKey );
+	if( key ~= g_SyncedDraftKey ) then
+		g_SyncedDraftKey = key;
+		g_SyncedDraftResults = BuildTierDraftResults( seed, gameRankKey );
+	end
+
+	return g_SyncedDraftResults;
+end
+
 function InitializeTierDraftPanel()
 	if( Controls.TierDraftPanel == nil or Controls.TierDraftStack == nil ) then
 		return;
@@ -3227,26 +3350,28 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 
 	for _, draft in ipairs( draftResults ) do
 		local instance = g_TierDraftPairIM:GetInstance();
-		local player1 = draft.pairIndex * 2;
-		local player2 = player1 + 1;
+		-- Pairs follow the teams (SkirmDraftPicks.lua); "-" when the smaller team has no player left.
+		local player1, player2 = SkirmDraft.GetPairPlayers( draft.pairIndex );
+		local slot1 = player1 and tostring( player1 + 1 ) or "-";
+		local slot2 = player2 and tostring( player2 + 1 ) or "-";
 		local tierLabel = string.upper( draft.tierKey ) .. " Tier";
 
 		instance.Header:SetText( string.format(
-			"Pair %d (%d & %d): %s",
+			"Pair %d (%s & %s): %s",
 			draft.pairIndex + 1,
-			player1 + 1,
-			player2 + 1,
+			slot1,
+			slot2,
 			tierLabel
 		) );
 		instance.Player1Line:SetText( string.format(
-			"P%d: %s, %s",
-			player1 + 1,
+			"P%s: %s, %s",
+			slot1,
 			draft.player1Civs[ 1 ],
 			draft.player1Civs[ 2 ]
 		) );
 		instance.Player2Line:SetText( string.format(
-			"P%d: %s, %s",
-			player2 + 1,
+			"P%s: %s, %s",
+			slot2,
 			draft.player2Civs[ 1 ],
 			draft.player2Civs[ 2 ]
 		) );
@@ -3323,7 +3448,8 @@ function TryAutoUpdateTierDraftDisplay()
 
 	local seed = hostSeed or GetSyncedTierDraftSeed();
 	local gameRankKey = hostGameRankKey or GetSyncedGameRankTierKey( seed );
-	local displayKey = BuildTierDraftDisplayKey( seed, gameRankKey );
+	-- The pairs follow the teams, so team changes redraw the panel too.
+	local displayKey = BuildTierDraftDisplayKey( seed, gameRankKey ) .. "|" .. SkirmDraft.GetPairingKey();
 
 	if( displayKey == g_LastDisplayedTierDraftKey ) then
 		return;
