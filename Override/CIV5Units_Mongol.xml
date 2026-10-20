@@ -101104,7 +101104,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Grants a free Social Policy.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] [ICON_GOLD] Gold cost of upgrading military units reduced by 33%.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -142749,7 +142749,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +15% [ICON_STRENGTH] Combat Strength when defending.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +10% [ICON_STRENGTH] Combat Strength when defending.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>
@@ -143250,7 +143250,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Nine Garrisons</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_NINE_GARRISONS_HELP">
-			<Text>Requires Art of War. Has 2 empty [ICON_GREAT_WORK] Great Work of Art slots. +5% Military [ICON_PRODUCTION] Production per Great Work in this city.</Text>
+			<Text>Requires Art of War. Has 2 empty [ICON_GREAT_WORK] Great Work of Art slots. +15% Military [ICON_PRODUCTION] Production in this city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RESOURCE_EXCALIBUR">
 			<Text>Excalibur</Text>
@@ -143277,7 +143277,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Epic Training</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_EPIC_TRAINING_HELP">
-			<Text>+15% [ICON_STRENGTH] Combat Strength when defending.</Text>
+			<Text>+10% [ICON_STRENGTH] Combat Strength when defending.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EXTENDED_DEAL_DURATION">
 			<Text>+50 Turns</Text>

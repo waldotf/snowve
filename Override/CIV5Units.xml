@@ -49707,7 +49707,7 @@
 			<Quote>TXT_KEY_WONDER_PORCELAINTOWER_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>500</Cost> 
-			<MilitaryProductionModifierPerGreatWork>5</MilitaryProductionModifierPerGreatWork>
+			<MilitaryProductionModifier>15</MilitaryProductionModifier>
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -190440,7 +190440,7 @@
 			<GoldenAgeMeterMod>0</GoldenAgeMeterMod> 
 			<GoldenAgeDurationMod>0</GoldenAgeDurationMod> 
 			<NumFreeTechs>0</NumFreeTechs> 
-			<NumFreePolicies>1</NumFreePolicies> 
+			<NumFreePolicies>0</NumFreePolicies> 
 			<NumFreeGreatPeople>0</NumFreeGreatPeople> 
 			<MedianTechPercentChange>0</MedianTechPercentChange> 
 			<StrategicResourceMod>0</StrategicResourceMod> 
@@ -190500,7 +190500,7 @@
 			<BuildingGoldMaintenanceMod>0</BuildingGoldMaintenanceMod> 
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
+			<UnitUpgradeCostMod>-33</UnitUpgradeCostMod> 
 			<CityStrengthMod>0</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
@@ -261426,7 +261426,7 @@
 			<CannotBeChosen>true</CannotBeChosen> 
 			<PediaType>PEDIA_SHARED</PediaType> 
 			<PediaEntry>TXT_KEY_PROMOTION_EPIC_TRAINING</PediaEntry> 
-			<DefenseMod>15</DefenseMod> 
+			<DefenseMod>10</DefenseMod> 
 		</Row>
 		
 		<Row>
