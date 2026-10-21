@@ -192919,6 +192919,7 @@
 			<ID>55</ID> 
 			<Type>POLICY_AESTHETICS_FINISHER</Type> 
 			<Description>TXT_KEY_POLICY_BRANCH_AESTHETICS</Description> 
+			<FreeBuildingAllCities>BUILDING_MILITARY_ACADEMY</FreeBuildingAllCities>
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>0</CultureCost> 
 			<GridX>0</GridX> 
@@ -192999,7 +193000,7 @@
 			<BuildingGoldMaintenanceMod>0</BuildingGoldMaintenanceMod> 
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
-			<UnitUpgradeCostMod>-33</UnitUpgradeCostMod> 
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
 			<CityStrengthMod>0</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
