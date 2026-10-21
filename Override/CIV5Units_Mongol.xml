@@ -146365,13 +146365,13 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>The Stars Are Right</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_RLYEH">
-			<Text>Holy Sites provide +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. Great Prophets build the R'lyeh Holy Site, a dark crypt that counts as a Holy Site, instead of the Holy Site.</Text>
+			<Text>Holy Sites provide +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE">
 			<Text>R'lyeh Holy Site</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE_TEXT">
-			<Text>The Holy Site of R'lyeh: it has the Holy Site's yields and counts as a Holy Site for all beliefs, policies and abilities. Great Prophets of R'lyeh build it instead of the Holy Site. It looks like a crypt of black stone, lit red from within, where the cult keeps watch over its dead until the stars are right and dead Cthulhu wakes.</Text>
+			<Text>The Holy Site of R'lyeh: it has the Holy Site's yields and counts as a Holy Site for all beliefs, policies and abilities. Great Prophets of R'lyeh build it instead of the Holy Site.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR">
 			<Text>Eldritch Terror</Text>
