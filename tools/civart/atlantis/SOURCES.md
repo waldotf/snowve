@@ -5,9 +5,15 @@
 | `src/emblem.png` | Civ icon, alpha icon | Trident drawn for this mod | – |
 | `src/portrait.jpg` | Leader icon (Amphitrite) | [Statue of Amphitrite by Yves-Étienne Collet](https://commons.wikimedia.org/wiki/File:Amphitrite_Collet.jpg), Musée national de la Marine, Brest; photo S. Déniel. Cropped to the head: box (646, 69, 2729, 2152) of the 3333×5000 original, scaled to 1024×1024. | Public domain |
 | `src/scene.jpg` | Dawn of Man | [Mosaic of Neptune and Amphitrite, Herculaneum](https://commons.wikimedia.org/wiki/File:Neptune_Amphitrite_mosaic_Herculaneum.jpg), photo by Jebulon. Cropped to box (0, 187, 4502, 2719) of the 4502×3056 original, scaled to 1920×1080. | CC0 |
-| `src/cargo_ship.png` | Atlantean Cargo Ship icon (sail symbol swapped, trident badge) | The game's Cargo Ship unit portrait (256×256), as hosted on the [Civilization Wiki](https://civilization.fandom.com/wiki/File:Cargo_Ship_(Civ5).png) | Game art © Firaxis / 2K, reused like the other game art in this mod |
-| `src/hoplite.png` | River Guardian icon (shield symbol swapped, trident badge) | The game's Hoplite unit portrait (256×256), as hosted on the [Civilization Wiki](https://civilization.fandom.com/wiki/File:Hoplite_(Civ5).png) | Game art © Firaxis / 2K, reused like the other game art in this mod |
+| `src/thalamako.png` | River Guardian icon | From the Steam Workshop mod [Atlantean Civilization – New Atlantis Version](https://steamcommunity.com/sharedfiles/filedetails/?id=786192116) by DTurner: the Thalamako unit portrait, `Icon_THALAMAKO256.dds`, unchanged. | Community art, reused with credit like the other community civs in this mod |
+| `Mods/Skirmish Mod/Civilization Art/Atlantis/thalamako.fxsxml`, `.gr2`, `_diff.dds`, `sv_thalamako.dds` | River Guardian model and strategic view icon | From the same mod: the Thalamako model, copied unchanged. | Community art, reused with credit |
+| `Mods/Skirmish Mod/Civilization Art/Atlantis/AtlantisGuardianFlag_32.dds` | River Guardian map flag (a feathered crown) | From the same mod: `flag_thalamako.dds`, renamed. | Community art, reused with credit |
+| `src/galea.png` | Atlantean Cargo Ship icon | From the Steam Workshop mod [MC's Minoans](https://steamcommunity.com/sharedfiles/filedetails/?id=382652213) (art by Sukritact, unit model by Leugi): the galea portrait, cell 3 of `MC_Minoa_256.dds`, unchanged. | Community art, reused with credit |
+| `Mods/Skirmish Mod/Civilization Art/Atlantis/minoan_galea.fxsxml`, `.gr2`, `_diff.dds`, `_sref.dds`, `sv_galea.dds` | Atlantean Cargo Ship model and strategic view icon | From the same mod: Leugi's galea model, copied unchanged. | Community art, reused with credit |
+| `Mods/Skirmish Mod/Civilization Art/Atlantis/AtlantisGaleaFlag_32.dds` | Atlantean Cargo Ship map flag (a galley) | From the same mod: `GaleaFlag.dds`, renamed. | Community art, reused with credit |
 
-Reused from the game: leader screen (Alexander's), River Guardian model (Greek Hoplite), Atlantean Cargo Ship model (Cargo Ship), music (Greece). The unit flags are drawn by the script from `src/emblem.png`.
+Neither mod's description lists terms of use. MC's Minoans credits Pouakai (XML), Sukritact (art, Lua), Leugi (unit model, leaderhead), JFD (Lua), Reedstilt (pedias).
+
+Reused from the game: leader screen (Alexander's), River Guardian animations (Spearman), Atlantean Cargo Ship animations (Carthaginian Quinquereme), music (Greece).
 
 Rebuild the DDS files after changing a source: `python3 tools/civart/build_civ_art.py tools/civart/atlantis/civart.json`
