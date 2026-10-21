@@ -37726,11 +37726,6 @@
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
-			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
-			<Flavor>5</Flavor>
-		</Row>
 	</Building_Flavors> 
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -44005,12 +44000,12 @@
 		<Row>
 			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 	</Building_YieldChanges> 
 
@@ -50812,7 +50807,6 @@
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
-			<TrainedFreePromotion>PROMOTION_OLMEC_PACK_HUNTER</TrainedFreePromotion>
 			<PrereqTech>TECH_POTTERY</PrereqTech>
 			<PortraitIndex>5</PortraitIndex>
 			<IconAtlas>OLMEC_ATLAS</IconAtlas>
@@ -265807,6 +265801,7 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_DINOSAUR</PediaEntry>
+			<ExperiencePercent>33</ExperiencePercent>
 		</Row>
 		<Row>
 			<Type>PROMOTION_OLMEC_JUNGLE_STALKER</Type>
@@ -265818,6 +265813,17 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_JUNGLE_STALKER</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_SPEAR_PREY</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_SPEAR_PREY</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_SPEAR_PREY_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_SPEAR_PREY</PediaEntry>
 		</Row>
 		<Row>
 			<Type>PROMOTION_OLMEC_PACK_HUNTER</Type>
@@ -265866,20 +265872,38 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR</PediaEntry>
 			<AttackWoundedMod>20</AttackWoundedMod>
+			<HPHealedIfDestroyEnemy>15</HPHealedIfDestroyEnemy>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_PRIMAL_FURY</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_PRIMAL_FURY</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_PRIMAL_FURY_HELP</Help>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>false</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_PRIMAL_FURY</PediaEntry>
+			<OpenAttack>10</OpenAttack>
+			<OpenDefense>10</OpenDefense>
+			<FlankAttackModifier>25</FlankAttackModifier>
+			<PromotionPrereq>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionPrereq>
 		</Row>
 		<Row>
 			<Type>PROMOTION_OLMEC_DEATH_ROAR</Type>
 			<Description>TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR</Description>
 			<Help>TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR_HELP</Help>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>false</CannotBeChosen>
-			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR</PediaEntry>
+			<CombatPercent>10</CombatPercent>
 			<NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod>
 			<GiveDomain>DOMAIN_LAND</GiveDomain>
 			<NearbyEnemyCombatRange>1</NearbyEnemyCombatRange>
+			<PromotionPrereq>PROMOTION_OLMEC_PRIMAL_FURY</PromotionPrereq>
 		</Row>
 	</UnitPromotions> 
 
@@ -266273,6 +266297,17 @@
 			<PromotionType>PROMOTION_ANTI_FIGHTER</PromotionType> 
 			<UnitClassType>UNITCLASS_FIGHTER</UnitClassType> 
 			<Modifier>33</Modifier> 
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_PREY</PromotionType>
+			<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
+			<Modifier>-33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_PREY</PromotionType>
+			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+			<Modifier>-33</Modifier>
 		</Row>
 	</UnitPromotions_UnitClasses> 
 
@@ -268884,36 +268919,16 @@
 		</Row>
 		<!-- Olmec -->
 		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<PromotionType>PROMOTION_OLMEC_PRIMAL_FURY</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<PromotionType>PROMOTION_OLMEC_PRIMAL_FURY</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<PromotionType>PROMOTION_OLMEC_PRIMAL_FURY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_OLMEC_DEATH_ROAR</PromotionType>
@@ -276355,6 +276370,10 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_PREY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
 			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
 		</Row>
 		<Row>
@@ -276368,6 +276387,10 @@
 		<Row>
 			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
 			<PromotionType>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_PREY</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
@@ -276855,12 +276878,6 @@
 		<!-- Paraguay -->
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
-			<ResourceType>RESOURCE_HORSE</ResourceType>
-			<Cost>1</Cost>
-		</Row>
-		<!-- Olmec -->
-		<Row>
-			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -287524,9 +287541,7 @@
 			<Civilopedia>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN</Help>
-			<Combat>21</Combat>
-			<CombatRenaissance>27</CombatRenaissance>
-			<CombatIndustrial>36</CombatIndustrial>
+			<Combat>20</Combat>
 			<Cost>150</Cost>
 			<FaithCost>375</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -287539,7 +287554,7 @@
 			<MilitaryProduction>true</MilitaryProduction>
 			<Pillage>true</Pillage>
 			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech>
-			<ObsoleteTech>TECH_REPLACEABLE_PARTS</ObsoleteTech>
+			<ObsoleteTech>TECH_RIFLING</ObsoleteTech>
 			<AdvancedStartCost>20</AdvancedStartCost>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
@@ -287557,11 +287572,9 @@
 			<Civilopedia>TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER</Help>
-			<Combat>26</Combat>
-			<CombatRenaissance>31</CombatRenaissance>
-			<CombatIndustrial>40</CombatIndustrial>
-			<Cost>195</Cost>
-			<FaithCost>475</FaithCost>
+			<Combat>28</Combat>
+			<Cost>235</Cost>
+			<FaithCost>570</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>4</Moves>
 			<Class>UNITCLASS_KNIGHT</Class>
