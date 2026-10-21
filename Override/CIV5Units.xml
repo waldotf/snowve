@@ -264792,9 +264792,9 @@
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
-			<LostWithUpgrade>true</LostWithUpgrade>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN</PediaEntry>
+			<MovesChange>1</MovesChange>
 			<Amphib>true</Amphib>
 			<River>true</River>
 		</Row>
@@ -264806,7 +264806,6 @@
 			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
-			<LostWithUpgrade>true</LostWithUpgrade>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK</PediaEntry>
 			<CombatPercent>20</CombatPercent>
@@ -286165,7 +286164,7 @@
 			<Cost>65</Cost>
 			<FaithCost>160</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
-			<Moves>3</Moves>
+			<Moves>2</Moves>
 			<Class>UNITCLASS_SPEARMAN</Class>
 			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>

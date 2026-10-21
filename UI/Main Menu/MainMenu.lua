@@ -21,7 +21,7 @@ Controls.ModVersion:SetText(g_PatchNotes.ModVersion);
 
 function ShowHideHandler( bIsHide, bIsInit )
     if( not bIsHide ) then
-        Controls.Civ5Logo:SetTexture( "SkirmLogo.dds" );
+        Controls.Civ5Logo:SetTexture( "CivilzationV_Logo.dds" );
         
         -- This is a catch all to ensure that mods are not activated at this point in the UI.
         -- Also, since certain maps and settings will only be available in either the modding or multiplayer
