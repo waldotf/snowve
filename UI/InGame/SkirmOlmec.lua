@@ -6,10 +6,18 @@
 -- at the start of each turn of its owner.
 -- Dinosaurs cannot be upgraded (no Unit_ClassUpgrades rows), and CanHaveUpgrade stops Spearmen and Horsemen from being
 -- upgraded into the Triceratops Pikeman and the Rex Rider.
+-- Classical era start: the era gives every player two starting defense units (Eras.StartingDefenseUnits, Warriors). An
+-- Olmec player gets one Warrior and one Raptor Scout instead: when this script loads on the first turn of a game that
+-- started in the Classical era (the starting units are created before it runs), one Warrior of each Olmec player with at
+-- least two Warriors and no Raptor Scout is replaced by a Raptor Scout on the same tile. Loading a save changes nothing:
+-- the Olmec player then already has the Raptor Scout.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;
 local iPackBonus = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER_BONUS;
+local iOlmec = GameInfoTypes.CIVILIZATION_OLMEC;
+local iRaptor = GameInfoTypes.UNIT_OLMEC_RAPTOR_SCOUT;
+local iWarriorClass = GameInfoTypes.UNITCLASS_WARRIOR;
 
 local tNoUpgradeInto = {
 	[ GameInfoTypes.UNIT_OLMEC_RAPTOR_SCOUT ] = true,
@@ -80,3 +88,30 @@ function SkirmOlmecCanHaveUpgrade( iPlayer, iUnit, iUnitClass, iUnitType )
 end
 GameEvents.CanHaveUpgrade.Add( SkirmOlmecCanHaveUpgrade );
 
+local function GiveClassicalRaptor( pPlayer )
+	local tWarriors = {};
+	for pUnit in pPlayer:Units() do
+		if pUnit:GetUnitType() == iRaptor then
+			return;
+		end
+		if pUnit:GetUnitClassType() == iWarriorClass then
+			table.insert( tWarriors, pUnit );
+		end
+	end
+	if #tWarriors < 2 then
+		return;
+	end
+	local pWarrior = tWarriors[ #tWarriors ];
+	local iX, iY = pWarrior:GetX(), pWarrior:GetY();
+	pWarrior:Kill( false, -1 );
+	pPlayer:InitUnit( iRaptor, iX, iY, UnitAITypes.UNITAI_EXPLORE );
+end
+
+if Game.GetElapsedGameTurns() == 0 and Game.GetStartEra() == GameInfoTypes.ERA_CLASSICAL then
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local pPlayer = Players[ iPlayer ];
+		if pPlayer ~= nil and pPlayer:IsAlive() and pPlayer:GetCivilizationType() == iOlmec then
+			GiveClassicalRaptor( pPlayer );
+		end
+	end
+end
