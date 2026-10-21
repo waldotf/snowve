@@ -1721,6 +1721,7 @@ function ShowHideHandler( bIsHide, bIsInit )
     if( not bIsHide ) then
 		g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
 		g_HostLobbyDraftInitialized = false; -- new lobby: the host rolls a new draft
+		SkirmElo.NewLobby(); -- new lobby: the host shares all its ratings again
 
 		if( Matchmaking.IsHost() and
 			not IsInGameScreen() and
@@ -3317,7 +3318,7 @@ function ApplyTierDraftPanelLayout()
 
 	-- ELO panel: mirror of the tier panels on the right, from the lobby tier top to the drafter bottom.
 	local eloTop = math.max( listTop - LOBBY_TIER_PANEL_HEIGHT - LOBBY_TIER_PANEL_GAP, 0 );
-	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop );
+	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop, listBottom - eloTop );
 end
 
 function RenderTierDraftPanel( draftResults, gameRankKey )

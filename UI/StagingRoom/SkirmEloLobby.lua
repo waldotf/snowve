@@ -12,6 +12,7 @@ M.Mode = M.Mode or "Overall";
 local PANEL_WIDTH = 300;
 local SCROLL_TOP = 76;
 local BOTTOM_RESERVE = 120;
+local MIN_LIST_HEIGHT = 4 * 24;    -- a 1v1: two team lines and two player lines
 local NAME_WIDTH = 190;
 local UPDATE_HINT = "the host runs UpdateRatings.cmd in the mod folder, then restarts Civ V.";
 
@@ -29,6 +30,9 @@ local g_bInitialized = false;
 local g_bDataLoaded = false;
 local g_Data = nil;                -- ratings from SkirmEloArchive.lua, or nil
 local g_FileError = nil;           -- why SkirmEloArchive.lua could not be rated
+
+local g_Shared = {};               -- option values this host wrote in this lobby
+local g_ShareError = nil;          -- why the host could not share its ratings
 
 local function GetData()
 	if not g_bDataLoaded then
@@ -50,9 +54,11 @@ local function RatingOption( mode, playerID )
 	return "MALROS_ELO_" .. string.upper( mode ) .. "_" .. playerID;
 end
 
--- Value of a game option, or 0 when it is not set.
+-- Value of a game option, or 0 when it is not set. The drafter only reads options after setting them;
+-- a client can read one before the host's update arrives, so a failed read counts as not set.
 local function GetOption( key )
-	local value = tonumber( PreGame.GetGameOption( key ) );
+	local ok, value = pcall( PreGame.GetGameOption, key );
+	value = ok and tonumber( value ) or nil;
 	if value == nil or value <= 0 then
 		return 0;
 	end
@@ -207,7 +213,9 @@ local function Initialize()
 end
 
 -- The host writes the ratings of the lobby's human players into game options for the other players.
--- Only changed values are written and sent, so the refresh that the broadcast causes sends nothing.
+-- It compares with the values it wrote before and does not read the options back, so it never reads an
+-- option nobody set. Unrated pools get a 0, so the clients find every option of a player. Only changed
+-- values are written and sent, so the refresh that the broadcast causes sends nothing.
 local function ShareRatings( players )
 	if not Matchmaking.IsHost() or PreGame.GameStarted() then
 		return;
@@ -215,8 +223,9 @@ local function ShareRatings( players )
 
 	local bChanged = false;
 	local function Set( key, value )
-		if GetOption( key ) ~= value then
+		if g_Shared[ key ] ~= value then
 			PreGame.SetGameOption( key, value );
+			g_Shared[ key ] = value;
 			bChanged = true;
 		end
 	end
@@ -241,9 +250,17 @@ local function ShareRatings( players )
 	end
 end
 
+-- The staging room opened for a lobby: the host writes all its options again.
+function M.NewLobby()
+	g_Shared = {};
+end
+
 -- Status line under the panel. It has room for two lines, so details go into the tooltip.
 local function GetSourceText()
 	local legend = " (n) = games played, unrated players count as " .. GetStartRating() .. ".";
+	if g_ShareError ~= nil then
+		return "[COLOR_NEGATIVE_TEXT]Could not share the ratings: " .. g_ShareError .. "[ENDCOLOR]";
+	end
 	if UsesHostRatings() then
 		return "Host's ratings as of " .. FormatDate( GetOption( OPTION_DATE ) ) .. ", " .. GetOption( OPTION_MATCHES ) .. " games." .. legend;
 	end
@@ -275,16 +292,17 @@ local function GetSourceTooltip()
 	return table.concat( lines, "[NEWLINE]" );
 end
 
-function M.Refresh()
-	if Controls.EloPanel == nil then
-		return;
-	end
+local function Draw()
 	Initialize();
 
 	-- Before the panel is drawn: if the broadcast refreshes the lobby right away, that refresh draws it
-	-- completely first.
+	-- completely first. The panel shows the local ratings even when sharing fails.
 	local players = GetLobbyPlayers();
-	ShareRatings( players );
+	local bShared, shareError = pcall( ShareRatings, players );
+	g_ShareError = not bShared and tostring( shareError ) or nil;
+	if g_ShareError ~= nil then
+		print( "SkirmElo: could not share the ratings: " .. g_ShareError );
+	end
 
 	Controls.EloModePulldown:GetButton():SetText( "Rating: " .. M.Mode );
 	g_LineIM:ResetInstances();
@@ -345,6 +363,20 @@ function M.Refresh()
 	Controls.EloScroll:CalculateInternalSize();
 end
 
+-- Runs from the staging room's RefreshPlayerList. An error shows in the status line instead of leaving
+-- the panel empty, and goes to Lua.log.
+function M.Refresh()
+	if Controls.EloPanel == nil then
+		return;
+	end
+
+	local ok, err = pcall( Draw );
+	if not ok then
+		print( "SkirmElo.Refresh: " .. tostring( err ) );
+		Controls.EloSourceLabel:SetText( "[COLOR_NEGATIVE_TEXT]Ratings error: " .. tostring( err ) .. "[ENDCOLOR]" );
+	end
+end
+
 -- Posts the balanced split in the chat and changes no teams: setting other human players' teams from
 -- the host is not a vanilla path, and their own player info can overwrite it on the other clients.
 -- The split goes into Team 1 and Team 2, whichever way needs fewer team changes.
@@ -395,10 +427,16 @@ function M.SuggestTeams()
 	Network.SendChat( text );
 end
 
--- The staging room computes the side panel layout and passes the panel's position and height.
-function M.ApplyLayout( x, y, height )
+-- The staging room computes the side panel layout and passes the panel's position, its height and the
+-- room down to the chat. On small maps the drafter is short; the panel then grows until a 1v1 fits.
+function M.ApplyLayout( x, y, height, maxHeight )
 	if Controls.EloPanel == nil then
 		return;
+	end
+
+	height = math.max( height, SCROLL_TOP + MIN_LIST_HEIGHT + BOTTOM_RESERVE );
+	if maxHeight ~= nil and maxHeight > 0 then
+		height = math.min( height, maxHeight );
 	end
 
 	Controls.EloPanel:SetOffsetVal( x, y );
