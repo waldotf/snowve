@@ -1,0 +1,28 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Triumvirate",
+	"colors": {
+		"icon": [0.95, 0.8, 0.4],
+		"background": [0.47, 0.05, 0.27]
+	},
+	"atlas": {
+		"file": "TriumvirateAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/portrait.jpg" }
+		]
+	},
+	"alpha": {
+		"file": "TriumvirateAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Triumvirate_DoM.dds",
+		"source": "src/scene.jpg",
+		"width": 1024,
+		"height": 768
+	}
+}

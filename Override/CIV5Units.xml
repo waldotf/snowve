@@ -34265,6 +34265,18 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>BUILDINGCLASS_TRIUMVIRATE_CLIENTELA</Type>
+			<DefaultBuilding>BUILDING_TRIUMVIRATE_CLIENTELA</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses> 
 
 	<Table name="Building_AreaYieldModifiers">
@@ -37251,6 +37263,52 @@
 			<BuildingType>BUILDING_QIN_CAST_IRON_FORGE</BuildingType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>30</Flavor>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>2</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>20</Flavor>
 		</Row>
 	</Building_Flavors> 
 
@@ -41770,6 +41828,12 @@
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_CLIENTELA</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_GarrisonYieldChanges>
 	
 	<Table name="Building_ResourceReplacement">
@@ -43427,6 +43491,12 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_YieldChanges> 
 
 	<Table name="Building_YieldChangesPerPop">
@@ -43476,6 +43546,12 @@
 			<BuildingType>BUILDING_STEAM</BuildingType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>25</Yield> 
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>50</Yield>
 		</Row>
 	</Building_YieldChangesPerPop> 
 
@@ -43730,6 +43806,12 @@
 		<Row>
 			<BuildingType>BUILDING_VIHARA</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>10</Yield>
 		</Row>
 	</Building_YieldModifiers> 
@@ -50124,6 +50206,46 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>BUILDING_TRIUMVIRATE_CLIENTELA</Type>
+			<Description>TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA</Description>
+			<Civilopedia>TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA_HELP</Help>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_TRIUMVIRATE_CLIENTELA</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<GoldPurchasedUnitXP>15</GoldPurchasedUnitXP>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TRIUMVIRATE_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</Type>
+			<Description>TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM</Description>
+			<Civilopedia>TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_HELP</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<Cost>122</Cost>
+			<HurryCostModifier>25</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes>
+			<BuildingClass>BUILDINGCLASS_WORKSHOP</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
+			<PrereqTech>TECH_METAL_CASTING</PrereqTech>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+			<SpecialistCount>1</SpecialistCount>
+			<PortraitIndex>28</PortraitIndex>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+		</Row>
 	</Buildings> 
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -53340,6 +53462,12 @@
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
 			<BuildingType>BUILDING_QIN_CAST_IRON_FORGE</BuildingType>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
+			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -70880,6 +71008,79 @@
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_QIN_20</CityName>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_18</CityName>
+		</Row>
 	</Civilization_CityNames> 
 
 	<Table name="Civilization_DisableTechs">
@@ -71478,6 +71679,11 @@
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -72039,6 +72245,11 @@
 		<!-- Qin -->
 		<Row>
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs> 
@@ -72892,6 +73103,13 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits> 
 
 	<Table name="Civilization_Leaders">
@@ -73459,6 +73677,11 @@
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<LeaderheadType>LEADER_QIN_SHI_HUANG</LeaderheadType>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<LeaderheadType>LEADER_CRASSUS</LeaderheadType>
+		</Row>
 	</Civilization_Leaders> 
 
 	<Table name="Civilization_Religions">
@@ -74001,6 +74224,11 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
 		</Row>
 	</Civilization_Religions> 
 
@@ -79506,6 +79734,47 @@
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_QIN_10</SpyName>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_10</SpyName>
+		</Row>
 	</Civilization_SpyNames> 
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -80489,6 +80758,12 @@
 			<CivilizationType>CIVILIZATION_QIN</CivilizationType>
 			<UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType>
 			<UnitType>UNIT_QIN_NU_BING</UnitType>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -83619,6 +83894,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_QIN_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Qin_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>China</SoundtrackTag>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>CIVILIZATION_TRIUMVIRATE</Type>
+			<Description>TXT_KEY_CIV_TRIUMVIRATE_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_TRIUMVIRATE</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_TRIUMVIRATE_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_TRIUMVIRATE_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_TRIUMVIRATE</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType>
+			<ArtStyleSuffix>_MED</ArtStyleSuffix>
+			<ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TRIUMVIRATE_ATLAS</IconAtlas>
+			<AlphaIconAtlas>TRIUMVIRATE_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>generic_map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_TRIUMVIRATE_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Triumvirate_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>Greece</SoundtrackTag>
 		</Row>
 	</Civilizations> 
 
@@ -87057,6 +87354,21 @@
 			<Red>0.72</Red>
 			<Green>0.16</Green>
 			<Blue>0.12</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>COLOR_PLAYER_TRIUMVIRATE_ICON</Type>
+			<Red>0.95</Red>
+			<Green>0.8</Green>
+			<Blue>0.4</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_TRIUMVIRATE_BACKGROUND</Type>
+			<Red>0.47</Red>
+			<Green>0.05</Green>
+			<Blue>0.27</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors> 
@@ -133773,6 +134085,105 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Atlas>TRIUMVIRATE_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TriumvirateAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TriumvirateAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TriumvirateAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TriumvirateAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TriumvirateAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TriumvirateAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TriumvirateAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TriumvirateAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TriumvirateAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TriumvirateAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TriumvirateAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TriumvirateAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TriumvirateAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TriumvirateAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -163682,6 +164093,197 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
 	</Leader_Flavors> 
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -166979,6 +167581,11 @@
 		<Row>
 			<LeaderType>LEADER_QIN_SHI_HUANG</LeaderType>
 			<TraitType>TRAIT_QIN</TraitType>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<LeaderType>LEADER_CRASSUS</LeaderType>
+			<TraitType>TRAIT_TRIUMVIRATE</TraitType>
 		</Row>
 	</Leader_Traits> 
 
@@ -170366,6 +170973,29 @@
 			<Meanness>8</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>QIN_ATLAS</IconAtlas>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>LEADER_CRASSUS</Type>
+			<Description>TXT_KEY_LEADER_CRASSUS</Description>
+			<Civilopedia>TXT_KEY_LEADER_CRASSUS_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS</CivilopediaTag>
+			<ArtDefineTag>Augustus_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>5</WonderCompetitiveness>
+			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
+			<Boldness>7</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>4</WarmongerHate>
+			<DenounceWillingness>6</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>3</Loyalty>
+			<Neediness>8</Neediness>
+			<Forgiveness>4</Forgiveness>
+			<Chattiness>6</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>TRIUMVIRATE_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -182537,6 +183167,13 @@
 			<Type>PLAYERCOLOR_QIN</Type>
 			<PrimaryColor>COLOR_PLAYER_QIN_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_QIN_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>PLAYERCOLOR_TRIUMVIRATE</Type>
+			<PrimaryColor>COLOR_PLAYER_TRIUMVIRATE_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_TRIUMVIRATE_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors> 
@@ -200693,6 +201330,17 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>POLICY_TRIUMVIRATE_CLIENTELA</Type>
+			<Description>TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA</Description>
+			<Civilopedia>TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA_HELP</Civilopedia>
+			<Help>TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA_HELP</Help>
+			<UnitPurchaseCostModifier>-20</UnitPurchaseCostModifier>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TRIUMVIRATE_ATLAS</IconAtlas>
+			<IconAtlasAchieved>TRIUMVIRATE_ATLAS</IconAtlasAchieved>
 		</Row>
 	</Policies> 
 
@@ -226892,6 +227540,15 @@
 			<ShortDescription>TXT_KEY_TRAIT_QIN_SHORT</ShortDescription>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>TRAIT_TRIUMVIRATE</Type>
+			<Description>TXT_KEY_TRAIT_TRIUMVIRATE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TRIUMVIRATE_SHORT</ShortDescription>
+			<FreeBuilding>BUILDING_TRIUMVIRATE_CLIENTELA</FreeBuilding>
+			<FreeBuildingOnConquest>BUILDING_TRIUMVIRATE_CLIENTELA</FreeBuildingOnConquest>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 	</Traits> 
 
 	<Table name="TurnTimers">
@@ -228936,6 +229593,12 @@
 			<UnitType>UNIT_QIN_NU_BING</UnitType>
 			<SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<SelectionSound>AS2D_SELECT_SWORDSMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SWORDSMAN</FirstSelectionSound>
 		</Row>
 	</UnitGameplay2DScripts> 
 
@@ -267124,6 +267787,19 @@
 			<UnitType>UNIT_QIN_NU_BING</UnitType>
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<UnitAIType>UNITAI_ATTACK</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<UnitAIType>UNITAI_WORKER</UnitAIType>
+		</Row>
 	</Unit_AITypes> 
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -268122,6 +268798,23 @@
 			<UnitType>UNIT_ARGENTINA_KNIGHT</UnitType> 
 			<BuildType>BUILD_PASTURE</BuildType> 
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<BuildType>BUILD_ROAD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<BuildType>BUILD_REMOVE_ROUTE</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<BuildType>BUILD_REPAIR</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<BuildType>BUILD_FORT</BuildType>
+		</Row>
 	</Unit_Builds> 
 
 	<Table name="Unit_ClassUpgrades">
@@ -268853,6 +269546,11 @@
 		<Row>
 			<UnitType>UNIT_QIN_NU_BING</UnitType>
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
 		</Row>
 	</Unit_ClassUpgrades> 
 
@@ -270735,6 +271433,22 @@
 			<UnitType>UNIT_QIN_NU_BING</UnitType>
 			<FlavorType>FLAVOR_RANGED</FlavorType>
 			<Flavor>6</Flavor>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>10</Flavor>
 		</Row>
 	</Unit_Flavors> 
 
@@ -273442,6 +274156,12 @@
 			<UnitType>UNIT_GEORGIA_KHEVSUR</UnitType> 
 			<ResourceType>RESOURCE_IRON</ResourceType> 
 			<Cost>1</Cost> 
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Cost>1</Cost>
 		</Row>
 	</Unit_ResourceQuantityRequirements> 
 
@@ -276177,6 +276897,12 @@
 			<UnitType>UNIT_SWISS_REISLAUFER</UnitType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>200</Yield>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>50</Yield>
 		</Row>
 	</Unit_YieldFromKills> 
 
@@ -283904,6 +284630,39 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>QIN_ATLAS</IconAtlas>
 			<UnitFlagAtlas>QIN_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</Type>
+			<Description>TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</Description>
+			<Civilopedia>TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_TRIUMVIRATE_LEGIO_MERCENARIA</Help>
+			<Combat>15</Combat>
+			<Cost>80</Cost>
+			<PurchaseOnly>true</PurchaseOnly>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_SWORDSMAN</Class>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+			<ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>20</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<WorkRate>100</WorkRate>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>1</Conscription>
+			<UnitArtInfo>ART_DEF_UNIT_U_ROMAN_LEGION</UnitArtInfo>
+			<MoveRate>HEAVY_BIPED</MoveRate>
+			<UnitFlagIconOffset>15</UnitFlagIconOffset>
+			<PortraitIndex>15</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 		</Row>
 	</Units> 
 

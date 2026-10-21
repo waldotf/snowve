@@ -2615,6 +2615,7 @@ local bcivs = {
 	"Texas",
 	"Songhai",
 	"Colombia",
+	"Triumvirate",
     "Iroquois",
     "Normandy",
     "Zimbabwe"
