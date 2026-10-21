@@ -1,6 +1,6 @@
 -- Lobby ELO panel: shows every human player's rating by team and lets the host post a team suggestion.
 -- Ratings come from SkirmEloRatings.lua, which rates the match archive that UpdateRatings.cmd saved in
--- the mod folder.
+-- the mod folder. The host shares its ratings with the other players, so only the host needs the archive.
 include( "SkirmEloRatings" );
 
 SkirmElo = SkirmElo or {};
@@ -13,7 +13,15 @@ local PANEL_WIDTH = 300;
 local SCROLL_TOP = 76;
 local BOTTOM_RESERVE = 120;
 local NAME_WIDTH = 190;
-local UPDATE_HINT = "Run UpdateRatings.cmd in the mod folder, then restart Civ V.";
+local UPDATE_HINT = "the host runs UpdateRatings.cmd in the mod folder, then restarts Civ V.";
+
+-- The host shares its ratings through game options, like the drafter its seed. Game options only hold
+-- integers: the archive date as YYYYMMDD (0 = the host shares no ratings), the rated games, and per human
+-- slot a check value of the player's name plus one option per pool with rating * RATING_FACTOR + rated
+-- games (0 = unrated). The name check keeps a slot's values from showing for the next player in that slot.
+local OPTION_DATE = "MALROS_ELO_DATE";
+local OPTION_MATCHES = "MALROS_ELO_MATCHES";
+local RATING_FACTOR = 100000;
 
 local g_LineIM = nil;
 local g_bInitialized = false;
@@ -34,8 +42,62 @@ local function GetStartRating()
 	return SkirmEloRatings.START;
 end
 
+local function NameOption( playerID )
+	return "MALROS_ELO_NAME_" .. playerID;
+end
+
+local function RatingOption( mode, playerID )
+	return "MALROS_ELO_" .. string.upper( mode ) .. "_" .. playerID;
+end
+
+-- Value of a game option, or 0 when it is not set.
+local function GetOption( key )
+	local value = tonumber( PreGame.GetGameOption( key ) );
+	if value == nil or value <= 0 then
+		return 0;
+	end
+	return value;
+end
+
+-- Check value of a player name, from 1 to 2147483629. The products stay below 2^53, so Civ V's Lua 5.1
+-- computes it exactly on every machine.
+local function NameCheck( playerName )
+	local key = SkirmEloRatings.NameKey( playerName );
+	local hash = 0;
+	for i = 1, #key do
+		hash = ( hash * 31 + string.byte( key, i ) ) % 2147483629;
+	end
+	return hash + 1;
+end
+
+-- Date of the local archive as YYYYMMDD, or nil when there is nothing to share.
+local function GetShareDate()
+	local data = GetData();
+	if data.LatestMatch == nil or data.RatedMatches == 0 then
+		return nil;
+	end
+	return tonumber( ( string.gsub( data.LatestMatch, "%-", "" ) ) );
+end
+
+local function FormatDate( value )
+	return string.format( "%04d-%02d-%02d", math.floor( value / 10000 ), math.floor( value / 100 ) % 100, value % 100 );
+end
+
+-- True when this player shows the host's ratings instead of the own archive.
+local function UsesHostRatings()
+	return not Matchmaking.IsHost() and GetOption( OPTION_DATE ) > 0;
+end
+
 -- Rating and rated games of a player in a pool, or nil and 0 when the player is unrated there.
-function M.GetRating( playerName, mode )
+function M.GetRating( playerID, playerName, mode )
+	if UsesHostRatings() then
+		local value = GetOption( RatingOption( mode, playerID ) );
+		if value == 0 or GetOption( NameOption( playerID ) ) ~= NameCheck( playerName ) then
+			return nil, 0;
+		end
+		return math.floor( value / RATING_FACTOR ), value % RATING_FACTOR;
+	end
+
 	local entry = GetData().Players[ SkirmEloRatings.NameKey( playerName ) ];
 	local pool = entry and entry[ mode ];
 	if pool == nil then
@@ -101,7 +163,7 @@ local function GetLobbyPlayers()
 	local players = {};
 	for _, info in ipairs( Matchmaking.GetPlayerList() or {} ) do
 		if PreGame.GetSlotStatus( info.playerID ) == SlotStatus.SS_TAKEN then
-			local rating, games = M.GetRating( info.playerName, M.Mode );
+			local rating, games = M.GetRating( info.playerID, info.playerName, M.Mode );
 			table.insert( players, {
 				playerID = info.playerID,
 				name = info.playerName or "",
@@ -144,22 +206,71 @@ local function Initialize()
 	Controls.EloBalanceButton:RegisterCallback( Mouse.eLClick, M.SuggestTeams );
 end
 
+-- The host writes the ratings of the lobby's human players into game options for the other players.
+-- Only changed values are written and sent, so the refresh that the broadcast causes sends nothing.
+local function ShareRatings( players )
+	if not Matchmaking.IsHost() or PreGame.GameStarted() then
+		return;
+	end
+
+	local bChanged = false;
+	local function Set( key, value )
+		if GetOption( key ) ~= value then
+			PreGame.SetGameOption( key, value );
+			bChanged = true;
+		end
+	end
+
+	local date = GetShareDate();
+	if date == nil then
+		Set( OPTION_DATE, 0 );
+	else
+		Set( OPTION_DATE, date );
+		Set( OPTION_MATCHES, GetData().RatedMatches );
+		for _, player in ipairs( players ) do
+			Set( NameOption( player.playerID ), NameCheck( player.name ) );
+			for _, mode in ipairs( M.MODES ) do
+				local rating, games = M.GetRating( player.playerID, player.name, mode );
+				Set( RatingOption( mode, player.playerID ), rating and rating * RATING_FACTOR + games or 0 );
+			end
+		end
+	end
+
+	if bChanged then
+		SendGameOptionChanged(); -- MPGameOptions.lua, included by StagingRoom.lua
+	end
+end
+
 -- Status line under the panel. It has room for two lines, so details go into the tooltip.
 local function GetSourceText()
+	local legend = " (n) = games played, unrated players count as " .. GetStartRating() .. ".";
+	if UsesHostRatings() then
+		return "Host's ratings as of " .. FormatDate( GetOption( OPTION_DATE ) ) .. ", " .. GetOption( OPTION_MATCHES ) .. " games." .. legend;
+	end
 	local data = GetData();
 	if data.LatestMatch == nil then
-		return "No rating data. " .. UPDATE_HINT;
+		return "No rating data. For ratings, " .. UPDATE_HINT;
 	end
-	return "Ratings as of " .. data.LatestMatch .. ", " .. data.RatedMatches .. " rated games. (n) = games played, unrated players count as " .. GetStartRating() .. ".";
+	return "Ratings as of " .. data.LatestMatch .. ", " .. data.RatedMatches .. " rated games." .. legend;
 end
 
 local function GetSourceTooltip()
-	local lines = { "Newer ratings: " .. UPDATE_HINT };
-	if g_Data ~= nil and g_Data.FetchedAt ~= nil then
-		table.insert( lines, "Archive saved " .. g_Data.FetchedAt .. "." );
+	local lines = {};
+	if UsesHostRatings() then
+		table.insert( lines, "The host's match archive rates all players, so everyone in the lobby sees the same ratings." );
+	elseif not Matchmaking.IsHost() and g_Data ~= nil then
+		table.insert( lines, "The host shares no ratings, so these come from your own archive." );
+	elseif Matchmaking.IsHost() and GetShareDate() ~= nil then
+		table.insert( lines, "All players in the lobby see these ratings." );
 	end
-	if g_FileError ~= nil then
-		table.insert( lines, g_FileError );
+	table.insert( lines, "For newer ratings, " .. UPDATE_HINT );
+	if not UsesHostRatings() then
+		if g_Data ~= nil and g_Data.FetchedAt ~= nil then
+			table.insert( lines, "Archive saved " .. g_Data.FetchedAt .. "." );
+		end
+		if g_FileError ~= nil then
+			table.insert( lines, g_FileError );
+		end
 	end
 	return table.concat( lines, "[NEWLINE]" );
 end
@@ -170,10 +281,14 @@ function M.Refresh()
 	end
 	Initialize();
 
+	-- Before the panel is drawn: if the broadcast refreshes the lobby right away, that refresh draws it
+	-- completely first.
+	local players = GetLobbyPlayers();
+	ShareRatings( players );
+
 	Controls.EloModePulldown:GetButton():SetText( "Rating: " .. M.Mode );
 	g_LineIM:ResetInstances();
 
-	local players = GetLobbyPlayers();
 	local teams, teamIDs = {}, {};
 	for _, player in ipairs( players ) do
 		local team = teams[ player.team ];

@@ -46,4 +46,4 @@ $Temp = $Target + '.tmp'
 Remove-Item $Temp
 
 Write-Host ("Saved the match archive ({0:N0} KB) to {1}" -f ($Bytes.Length / 1KB), $Target)
-Write-Host 'Start or restart Civilization V to use the new ratings.'
+Write-Host 'Start or restart Civilization V to use the new ratings. Only the host of a lobby needs them.'
