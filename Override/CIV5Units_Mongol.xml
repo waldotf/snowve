@@ -146031,10 +146031,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Raptor Scout</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT">
-			<Text>Unique Olmec Scout. 3 [ICON_MOVES] Movement (Scout 2). A Dinosaur with Jungle Stalker and Pack Hunter (+10% when attacking next to another Dinosaur). -15% [ICON_STRENGTH] against Spearmen and Pikemen. Cannot be upgraded.</Text>
+			<Text>Unique Olmec Scout. A Dinosaur with Jungle Stalker and Pack Hunter (+10% when attacking next to another Dinosaur). -15% [ICON_STRENGTH] against Spearmen and Pikemen. Cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY">
-			<Text>The Raptor Scout replaces the Scout. It has the Scout's Combat Strength and cost, but 3 [ICON_MOVES] Movement instead of 2. As a Dinosaur it fights 15% better in Forest and Jungle, earns more XP and can take the Dinosaur promotions; with Pack Hunter it attacks 10% better next to another Dinosaur. It is a little weaker against Spearmen and Pikemen (-15%) and cannot be upgraded.</Text>
+			<Text>The Raptor Scout replaces the Scout and has its Combat Strength, Movement and cost. As a Dinosaur it fights 15% better in Forest and Jungle, earns more XP and can take the Dinosaur promotions; with Pack Hunter it attacks 10% better next to another Dinosaur. It is a little weaker against Spearmen and Pikemen (-15%) and cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT">
 			<Text>Velociraptor was a small, feathered hunter of the Late Cretaceous, about the size of a turkey, with a sickle-shaped claw on each foot. It lived some 75 million years ago, in what is now Mongolia, long before any human. In this game the Olmec ride and keep dinosaurs for fun, not because anyone thinks they did.</Text>
