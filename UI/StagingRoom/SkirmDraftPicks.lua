@@ -118,6 +118,7 @@ local CIV_TYPES = {
 	["Prussia"] = "CIVILIZATION_PRUSSIA",
 	["Qin"] = "CIVILIZATION_QIN",
 	["Quebec"] = "CIVILIZATION_ROC_QUEBEC",
+	["R'lyeh"] = "CIVILIZATION_RLYEH",
 	["Rashidun"] = "CIVILIZATION_RASHIDUN",
 	["Romania"] = "CIVILIZATION_ROMANIA",
 	["Rome"] = "CIVILIZATION_ROME",

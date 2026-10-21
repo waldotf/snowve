@@ -162,6 +162,20 @@
 	</Row>
 	
 	
+		<!-- R'lyeh -->
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_ImprovementYieldChanges>
 
 	<Table name="Building_ImprovementYieldChangesGlobal">
@@ -5246,6 +5260,12 @@
 			<Type>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</Type>
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Frontier Post</FriendlyName>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>ART_DEF_IMPROVEMENT_RLYEH_HOLY_SITE</Type>
+			<LandmarkType>Improvement</LandmarkType>
+			<FriendlyName>RlyehHolySite</FriendlyName>
 		</Row>
 	</ArtDefine_LandmarkTypes> 
 
@@ -11500,6 +11520,27 @@
 			<Model>FTPPL.fxsxml</Model>
 			<TerrainContour>1</TerrainContour>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Era>Any</Era>
+			<State>Constructed</State>
+			<Scale>1.0</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>CryptBig.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>1.0</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>CryptBig_PL.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
 	</ArtDefine_Landmarks> 
 
 	<ArtDefine_StrategicView>
@@ -13145,6 +13186,17 @@
 			<StrategicViewType>ART_DEF_UNIT_ATLANTIS_RIVER_GUARDIAN</StrategicViewType>
 			<TileType>Unit</TileType>
 			<Asset>sv_thalamako.dds</Asset>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_RLYEH_SHOGGOTH</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>sv_rlyeh_shoggoth.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_RLYEH_HOLY_SITE</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>SV_Holy_Site.dds</Asset>
 		</Row>
 	</ArtDefine_StrategicView> 
 
@@ -14857,6 +14909,12 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ATLANTIS_RIVER_GUARDIAN</UnitMemberInfoType>
 			<NumMembers>6</NumMembers>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_RLYEH_SHOGGOTH</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_RLYEH_SHOGGOTH</UnitMemberInfoType>
+			<NumMembers>1</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos> 
 
 	<ArtDefine_UnitInfos>
@@ -16027,6 +16085,12 @@
 			<Type>ART_DEF_UNIT_ATLANTIS_RIVER_GUARDIAN</Type>
 			<DamageStates>1</DamageStates>
 			<Formation>Phalanx</Formation>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>ART_DEF_UNIT_RLYEH_SHOGGOTH</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>UnFormed</Formation>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -18915,6 +18979,14 @@
 			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
 			<MissTargetSlopRadius>10</MissTargetSlopRadius>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_RLYEH_SHOGGOTH</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<WeaponTypeTag>BLUNT</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>BLUNT</WeaponTypeSoundOverrideTag>
+		</Row>
 	</ArtDefine_UnitMemberCombatWeapons> 
 
 	<ArtDefine_UnitMemberCombats>
@@ -21712,6 +21784,21 @@
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
 			<ReformBeforeCombat>1</ReformBeforeCombat>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_RLYEH_SHOGGOTH</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.35</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<ReformBeforeCombat>2</ReformBeforeCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
 	</ArtDefine_UnitMemberCombats> 
 
 	<ArtDefine_UnitMemberInfos>
@@ -24030,6 +24117,15 @@
 			<MaterialTypeTag>CLOTH</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_RLYEH_SHOGGOTH</Type>
+			<Scale>0.1</Scale>
+			<ZOffset>5</ZOffset>
+			<Model>Rlyeh_Shoggoth.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
 	</ArtDefine_UnitMemberInfos> 
 
 	<Table name="ArtStyleTypes">
@@ -25935,6 +26031,79 @@
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row>
+			<BeliefType>BELIEF_DISCIPLEZ</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DISCIPLEZ</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DISCIPLEZ</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DISCIPLEZ</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_DISCIPLEZ</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Belief_ImprovementYieldChanges>
 
@@ -32458,6 +32627,31 @@
 			<Cost>0</Cost>
 			<Remove>true</Remove>
 		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<BuildType>BUILD_RLYEH_HOLY_SITE</BuildType> 
+			<FeatureType>FEATURE_JUNGLE</FeatureType> 
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech> 
+			<Production>20</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove> 
+		</Row>
+		<Row> 
+			<BuildType>BUILD_RLYEH_HOLY_SITE</BuildType> 
+			<FeatureType>FEATURE_FOREST</FeatureType> 
+			<PrereqTech>TECH_MINING</PrereqTech> 
+			<Production>20</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove> 
+		</Row>
+		<Row> 
+			<BuildType>BUILD_RLYEH_HOLY_SITE</BuildType> 
+			<FeatureType>FEATURE_MARSH</FeatureType> 
+			<PrereqTech>TECH_MASONRY</PrereqTech> 
+			<Production>20</Production> 
+			<Cost>0</Cost> 
+			<Remove>true</Remove> 
+		</Row>
 	</BuildFeatures> 
 
 	<Table name="Build_TechTimeChanges">
@@ -34792,6 +34986,18 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>BUILDINGCLASS_RLYEH_BLOOD_SHRINE_SCIENCE</Type>
+			<DefaultBuilding>BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses> 
 
 	<Table name="Building_AreaYieldModifiers">
@@ -35240,6 +35446,11 @@
 		<Row> 
 			<BuildingType>BUILDING_DANCE_HALL</BuildingType> 
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
 	</Building_ClassesNeededInCity> 
 
@@ -37880,6 +38091,22 @@
 			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
 			<Flavor>10</Flavor>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<BuildingType>BUILDING_RLYEH_BLOOD_SHRINE</BuildingType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_BLOOD_SHRINE</BuildingType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>15</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>40</Flavor>
 		</Row>
 	</Building_Flavors> 
 
@@ -44161,6 +44388,22 @@
 			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<BuildingType>BUILDING_RLYEH_BLOOD_SHRINE</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
 		</Row>
 	</Building_YieldChanges> 
 
@@ -50966,6 +51209,60 @@
 			<PortraitIndex>5</PortraitIndex>
 			<IconAtlas>OLMEC_ATLAS</IconAtlas>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>BUILDING_RLYEH_BLOOD_SHRINE</Type>
+			<Description>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_HELP</Help>
+			<GoldMaintenance>1</GoldMaintenance>
+			<Cost>40</Cost>
+			<HurryCostModifier>25</HurryCostModifier>
+			<ConquestProb>66</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>RLYEH_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE</Type>
+			<Description>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE_HELP</Help>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_RLYEH_BLOOD_SHRINE_SCIENCE</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>RLYEH_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_RLYEH_NAMELESS_TEMPLE</Type>
+			<Description>TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_HELP</Help>
+			<GoldMaintenance>2</GoldMaintenance>
+			<Cost>100</Cost>
+			<HurryCostModifier>25</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
+			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<PortraitIndex>4</PortraitIndex>
+			<IconAtlas>RLYEH_ATLAS</IconAtlas>
+		</Row>
 	</Buildings> 
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -52724,6 +53021,35 @@
 			<IconAtlas>OREGON_ATLAS</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+<Type>BUILD_RLYEH_HOLY_SITE</Type> 
+			<Description>TXT_KEY_BUILD_HOLY_SITE</Description> 
+			<Help>TXT_KEY_BUILD_HOLY_SITE_HELP</Help> 
+			<HotKey>KB_L</HotKey> 
+			<HotKeyPriority>0</HotKeyPriority> 
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt> 
+			<OrderPriority>96</OrderPriority> 
+			<AltDown>false</AltDown> 
+			<AltDownAlt>false</AltDownAlt> 
+			<ShiftDown>false</ShiftDown> 
+			<ShiftDownAlt>false</ShiftDownAlt> 
+			<CtrlDown>false</CtrlDown> 
+			<CtrlDownAlt>false</CtrlDownAlt> 
+			<Cost>0</Cost> 
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
+			<Kill>true</Kill> 
+			<Repair>false</Repair> 
+			<RemoveRoute>false</RemoveRoute> 
+			<Water>false</Water> 
+			<CanBeEmbarked>false</CanBeEmbarked> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent> 
+			<IconIndex>1</IconIndex> 
+			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas> 
+			<ShowInPedia>true</ShowInPedia> 
+			<ShowInTechTree>false</ShowInTechTree> 
+		</Row>
 	</Builds> 
 
 	<Table name="Calendars">
@@ -54220,6 +54546,17 @@
 			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingType>BUILDING_RLYEH_BLOOD_SHRINE</BuildingType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -72145,6 +72482,87 @@
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_OREGON_20</CityName>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_RLYEH_20</CityName>
+		</Row>
 	</Civilization_CityNames> 
 
 	<Table name="Civilization_DisableTechs">
@@ -72768,6 +73186,11 @@
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -73354,6 +73777,11 @@
 		<!-- Oregon -->
 		<Row>
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs> 
@@ -74242,6 +74670,13 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits> 
 
 	<Table name="Civilization_Leaders">
@@ -74834,6 +75269,11 @@
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<LeaderheadType>LEADER_JOHN_MCLOUGHLIN</LeaderheadType>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<LeaderheadType>LEADER_CTHULHU</LeaderheadType>
+		</Row>
 	</Civilization_Leaders> 
 
 	<Table name="Civilization_Religions">
@@ -75401,6 +75841,11 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
 		</Row>
 	</Civilization_Religions> 
 
@@ -81111,6 +81556,47 @@
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_OREGON_10</SpyName>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_RLYEH_10</SpyName>
+		</Row>
 	</Civilization_SpyNames> 
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -82144,6 +82630,12 @@
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<UnitClassType>UNITCLASS_CARAVAN</UnitClassType>
 			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
+			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -85384,6 +85876,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_OREGON_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Oregon_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>CIVILIZATION_RLYEH</Type>
+			<Description>TXT_KEY_CIV_RLYEH_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_RLYEH</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_RLYEH_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_RLYEH_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_RLYEH</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ARABIA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
+			<ArtStyleSuffix>_AFRI</ArtStyleSuffix>
+			<ArtStylePrefix>AFRICAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>RLYEH_ATLAS</IconAtlas>
+			<AlphaIconAtlas>RLYEH_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Rlyeh_Map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_RLYEH_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Rlyeh_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>Indonesia</SoundtrackTag>
 		</Row>
 	</Civilizations> 
 
@@ -88897,6 +89411,21 @@
 			<Red>0.0</Red>
 			<Green>0.16</Green>
 			<Blue>0.39</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>COLOR_PLAYER_RLYEH_ICON</Type>
+			<Red>0.42</Red>
+			<Green>0.86</Green>
+			<Blue>0.66</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_RLYEH_BACKGROUND</Type>
+			<Red>0.06</Red>
+			<Green>0.22</Green>
+			<Blue>0.2</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors> 
@@ -136150,6 +136679,112 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Atlas>RLYEH_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>RlyehAtlas_256.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>RlyehAtlas_128.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>RlyehAtlas_80.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>RlyehAtlas_64.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>RlyehAtlas_45.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>RlyehAtlas_32.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>RlyehAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>RlyehAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>RlyehAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>RlyehAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>RlyehAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>RlyehAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>RlyehAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>RlyehAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RLYEH_SHOGGOTH_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>RlyehShoggothFlag_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -138645,6 +139280,55 @@
 			<DiscoveryRand>0</DiscoveryRand> 
 			<QuantityRequirement>0</QuantityRequirement> 
 		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<ResourceType>RESOURCE_IRON</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<ResourceType>RESOURCE_COAL</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<ResourceType>RESOURCE_OIL</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<ResourceType>RESOURCE_URANIUM</ResourceType> 
+			<ResourceMakesValid>true</ResourceMakesValid> 
+			<ResourceTrade>true</ResourceTrade> 
+			<DiscoveryRand>0</DiscoveryRand> 
+			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
 	</Improvement_ResourceTypes> 
 
 	<Table name="Improvement_RiverSideYields">
@@ -139267,6 +139951,37 @@
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<TechType>TECH_THEOLOGY</TechType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>4</Yield> 
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<TechType>TECH_STEEL</TechType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<TechType>TECH_CIVIL_SERVICE</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<TechType>TECH_PRINTING_PRESS</TechType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<TechType>TECH_PRINTING_PRESS</TechType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Improvement_TechYieldChanges> 
 
 	<Table name="Improvement_ValidFeatures">
@@ -139788,6 +140503,27 @@
 			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
 			<TerrainType>TERRAIN_TUNDRA</TerrainType>
 		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<TerrainType>TERRAIN_GRASS</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<TerrainType>TERRAIN_PLAINS</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<TerrainType>TERRAIN_DESERT</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<TerrainType>TERRAIN_TUNDRA</TerrainType> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<TerrainType>TERRAIN_SNOW</TerrainType> 
+		</Row>
 	</Improvement_ValidTerrains> 
 
 	<Table name="Improvement_YieldPerEra">
@@ -140088,6 +140824,17 @@
 			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>5</Yield> 
+		</Row>
+		<Row> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<Yield>1</Yield> 
 		</Row>
 	</Improvement_Yields> 
 
@@ -142441,6 +143188,60 @@
 			<PillageGold>18</PillageGold>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>OREGON_ATLAS</IconAtlas>
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+<Type>IMPROVEMENT_RLYEH_HOLY_SITE</Type> 
+			<Description>TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE</Description> 
+			<Civilopedia>TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE_TEXT</Civilopedia> 
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_RLYEH_HOLY_SITE</ArtDefineTag> 
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType> 
+			<HillsMakesValid>false</HillsMakesValid> 
+			<FreshWaterMakesValid>false</FreshWaterMakesValid> 
+			<RiverSideMakesValid>false</RiverSideMakesValid> 
+			<NoFreshWater>false</NoFreshWater> 
+			<RequiresFlatlands>false</RequiresFlatlands> 
+			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater> 
+			<RequiresFeature>false</RequiresFeature> 
+			<RequiresImprovement>false</RequiresImprovement> 
+			<RemovesResource>false</RemovesResource> 
+			<PromptWhenComplete>false</PromptWhenComplete> 
+			<Coastal>false</Coastal> 
+			<Water>false</Water> 
+			<DestroyedWhenPillaged>false</DestroyedWhenPillaged> 
+			<DisplacePillager>false</DisplacePillager> 
+			<BuildableOnResources>true</BuildableOnResources> 
+			<BarbarianCamp>false</BarbarianCamp> 
+			<Goody>false</Goody> 
+			<Permanent>false</Permanent> 
+			<OutsideBorders>false</OutsideBorders> 
+			<InAdjacentFriendly>false</InAdjacentFriendly> 
+			<IgnoreOwnership>false</IgnoreOwnership> 
+			<OnlyCityStateTerritory>false</OnlyCityStateTerritory> 
+			<GraphicalOnly>false</GraphicalOnly> 
+			<CreatedByGreatPerson>true</CreatedByGreatPerson> 
+			<NoTwoAdjacent>false</NoTwoAdjacent> 
+			<AdjacentLuxury>false</AdjacentLuxury> 
+			<AllowsWalkWater>false</AllowsWalkWater> 
+			<TilesPerGoody>0</TilesPerGoody> 
+			<GoodyRange>0</GoodyRange> 
+			<FeatureGrowth>0</FeatureGrowth> 
+			<UpgradeTime>0</UpgradeTime> 
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod> 
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod> 
+			<HillsUpgradeMod>0</HillsUpgradeMod> 
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod> 
+			<DefenseModifier>0</DefenseModifier> 
+			<NearbyEnemyDamage>0</NearbyEnemyDamage> 
+			<PillageGold>20</PillageGold> 
+			<ResourceExtractionMod>0</ResourceExtractionMod> 
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor> 
+			<GoldMaintenance>0</GoldMaintenance> 
+			<CultureBombRadius>0</CultureBombRadius> 
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand> 
+			<PortraitIndex>1</PortraitIndex> 
+			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas> 
 		</Row>
 	</Improvements> 
 
@@ -167073,6 +167874,202 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>2</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
 	</Leader_Flavors> 
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -170395,6 +171392,11 @@
 		<Row>
 			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
 			<TraitType>TRAIT_OREGON</TraitType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<LeaderType>LEADER_CTHULHU</LeaderType>
+			<TraitType>TRAIT_RLYEH</TraitType>
 		</Row>
 	</Leader_Traits> 
 
@@ -173897,6 +174899,29 @@
 			<Meanness>3</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>OREGON_ATLAS</IconAtlas>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>LEADER_CTHULHU</Type>
+			<Description>TXT_KEY_LEADER_CTHULHU</Description>
+			<Civilopedia>TXT_KEY_LEADER_CTHULHU_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CTHULHU</CivilopediaTag>
+			<ArtDefineTag>Huns_Attila_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>9</VictoryCompetitiveness>
+			<WonderCompetitiveness>6</WonderCompetitiveness>
+			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
+			<Boldness>9</Boldness>
+			<DiploBalance>3</DiploBalance>
+			<WarmongerHate>4</WarmongerHate>
+			<DenounceWillingness>7</DenounceWillingness>
+			<DoFWillingness>4</DoFWillingness>
+			<Loyalty>4</Loyalty>
+			<Neediness>3</Neediness>
+			<Forgiveness>4</Forgiveness>
+			<Chattiness>4</Chattiness>
+			<Meanness>7</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>RLYEH_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -186103,6 +187128,13 @@
 			<Type>PLAYERCOLOR_OREGON</Type>
 			<PrimaryColor>COLOR_PLAYER_OREGON_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_OREGON_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>PLAYERCOLOR_RLYEH</Type>
+			<PrimaryColor>COLOR_PLAYER_RLYEH_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_RLYEH_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors> 
@@ -206616,6 +207648,12 @@
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType> 
 			<CultureChange>4</CultureChange> 
 		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<CultureChange>3</CultureChange> 
+		</Row>
 	</Policy_ImprovementCultureChanges> 
 
 	<Table name="Policy_ImprovementYieldChanges">
@@ -206788,6 +207826,19 @@
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<PolicyType>POLICY_PIETY_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_NEW_DEAL</PolicyType> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>4</Yield> 
 		</Row>
 	</Policy_ImprovementYieldChanges> 
 
@@ -221351,6 +222402,50 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<TraitType>TRAIT_RLYEH</TraitType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_RLYEH</TraitType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_CULTURE</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row> 
+			<TraitType>TRAIT_VATICAN</TraitType> 
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>3</Yield> 
+		</Row>
+		<Row>
+			<TraitType>TRAIT_RLYEH</TraitType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_RLYEH</TraitType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Trait_ImprovementYieldChanges> 
 	
 	<Table name="Trait_ResourceYieldChanges">
@@ -221460,6 +222555,11 @@
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType> 
 		</Row>
 		
+		<!-- R'lyeh -->
+		<Row>
+			<TraitType>TRAIT_RLYEH</TraitType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+		</Row>
 	</Trait_NoBuildImprovement> 
 	
 	
@@ -230514,6 +231614,12 @@
 			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>TRAIT_RLYEH</Type>
+			<Description>TXT_KEY_TRAIT_RLYEH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_RLYEH_SHORT</ShortDescription>
+		</Row>
 	</Traits> 
 
 	<Table name="TurnTimers">
@@ -232598,6 +233704,12 @@
 			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
 			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<SelectionSound>AS2D_SELECT_LONGSWORDSMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_LONGSWORDSMAN</FirstSelectionSound>
 		</Row>
 	</UnitGameplay2DScripts> 
 
@@ -266692,6 +267804,44 @@
 			<PediaEntry>TXT_KEY_PROMOTION_OREGON_SETTLER</PediaEntry>
 			<MovesChange>1</MovesChange>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>PROMOTION_RLYEH_ELDRITCH_TERROR</Type>
+			<Description>TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR</Description>
+			<Help>TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR</PediaEntry>
+			<NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod>
+			<GiveDomain>DOMAIN_LAND</GiveDomain>
+			<NearbyEnemyCombatRange>1</NearbyEnemyCombatRange>
+		</Row>
+		<Row>
+			<Type>PROMOTION_RLYEH_ABSORPTION</Type>
+			<Description>TXT_KEY_PROMOTION_RLYEH_ABSORPTION</Description>
+			<Help>TXT_KEY_PROMOTION_RLYEH_ABSORPTION_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_RLYEH_ABSORPTION</PediaEntry>
+			<HPHealedIfDestroyEnemy>15</HPHealedIfDestroyEnemy>
+		</Row>
+		<Row>
+			<Type>PROMOTION_RLYEH_AMORPHOUS</Type>
+			<Description>TXT_KEY_PROMOTION_RLYEH_AMORPHOUS</Description>
+			<Help>TXT_KEY_PROMOTION_RLYEH_AMORPHOUS_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_RLYEH_AMORPHOUS</PediaEntry>
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -267281,6 +268431,32 @@
 			<PromotionType>PROMOTION_PFLICH</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType> 
 			<Modifier>50</Modifier> 
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>25</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>25</Modifier>
 		</Row>
 	</UnitPromotions_UnitCombatMods> 
 
@@ -271138,6 +272314,15 @@
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<UnitAIType>UNITAI_ATTACK</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
 	</Unit_AITypes> 
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -272171,6 +273356,32 @@
 			<UnitType>UNIT_CALI_WORKER</UnitType>
 			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
 		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<BuildType>BUILD_ROAD</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<BuildType>BUILD_FORT</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<BuildType>BUILD_MINE</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<BuildType>BUILD_QUARRY</BuildType>
+		</Row>
+		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
+		<Row> 
+			<UnitType>UNIT_PROPHET</UnitType> 
+			<BuildType>BUILD_RLYEH_HOLY_SITE</BuildType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_DALAILAMA</UnitType> 
+			<BuildType>BUILD_RLYEH_HOLY_SITE</BuildType> 
+		</Row>
 	</Unit_Builds> 
 
 	<Table name="Unit_ClassUpgrades">
@@ -272912,6 +274123,11 @@
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 			<UnitClassType>UNITCLASS_ANTI_TANK_RIFLE</UnitClassType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
 		</Row>
 	</Unit_ClassUpgrades> 
 
@@ -274879,6 +276095,22 @@
 			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>10</Flavor>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>3</Flavor>
 		</Row>
 	</Unit_Flavors> 
 
@@ -277245,6 +278477,19 @@
 		<Row>
 			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
 			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<PromotionType>PROMOTION_RLYEH_ELDRITCH_TERROR</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<PromotionType>PROMOTION_RLYEH_ABSORPTION</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
+			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
 		</Row>
 	</Unit_FreePromotions> 
 
@@ -288451,6 +289696,39 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>OREGON_ATLAS</IconAtlas>
 			<UnitFlagAtlas>OREGON_WAGON_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<!-- R'lyeh -->
+		<Row>
+			<Type>UNIT_RLYEH_SHOGGOTH</Type>
+			<Description>TXT_KEY_UNIT_RLYEH_SHOGGOTH</Description>
+			<Civilopedia>TXT_KEY_UNIT_RLYEH_SHOGGOTH_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_RLYEH_SHOGGOTH_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_RLYEH_SHOGGOTH</Help>
+			<Combat>21</Combat>
+			<Cost>150</Cost>
+			<FaithCost>400</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_LONGSWORDSMAN</Class>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_STEEL</PrereqTech>
+			<ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass>
+			<AdvancedStartCost>25</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>3</Conscription>
+			<WorkRate>100</WorkRate>
+			<UnitArtInfo>ART_DEF_UNIT_RLYEH_SHOGGOTH</UnitArtInfo>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>RLYEH_ATLAS</IconAtlas>
+			<UnitFlagAtlas>RLYEH_SHOGGOTH_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 
