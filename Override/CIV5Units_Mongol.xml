@@ -145094,13 +145094,13 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Atlantean Trade: Food</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP">
-			<Text>Added by City of Riches (Atlantis): +1 [ICON_FOOD] Food per copy, as much as the internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City bring, so they yield as much as a Cargo Ship's.</Text>
+			<Text>Added by City of Riches (Atlantis): extra [ICON_FOOD] Food so that internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City yield as much as a Cargo Ship's.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION">
 			<Text>Atlantean Trade: Production</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP">
-			<Text>Added by City of Riches (Atlantis): +1 [ICON_PRODUCTION] Production per copy, as much as the internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City bring, so they yield as much as a Cargo Ship's.</Text>
+			<Text>Added by City of Riches (Atlantis): extra [ICON_PRODUCTION] Production so that internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City yield as much as a Cargo Ship's.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_ATLANTIS_TEXT">
 			<Text>Hail, Queen Amphitrite, bride of the sea and ruler of Atlantis! Beyond the Pillars of Heracles lies your island kingdom, ringed by canals and rich in orichalcum. Its rivers carry grain and gold to the capital, and its merchants send their ships wherever water and land allow. But the gods are jealous of such wealth. Will you build an empire that endures, or will the sea reclaim what it gave?</Text>
