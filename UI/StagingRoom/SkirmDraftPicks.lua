@@ -104,6 +104,7 @@ local CIV_TYPES = {
 	["Normandy"] = "CIVILIZATION_NORM",
 	["Norway"] = "CIVILIZATION_NORSK",
 	["Nubia"] = "CIVILIZATION_NUBIA",
+	["Olmec"] = "CIVILIZATION_OLMEC",
 	["Ottomans"] = "CIVILIZATION_OTTOMAN",
 	["Palmyra"] = "CIVILIZATION_PALMYRA",
 	["Papal States"] = "CIVILIZATION_VATICAN",

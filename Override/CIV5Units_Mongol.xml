@@ -145948,5 +145948,220 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Antonio</Text>
 		</Replace>
 
+		<!-- Olmec -->
+		<Replace Tag="TXT_KEY_CIV_OLMEC_DESC">
+			<Text>Olmec Civilization</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OLMEC_SHORT_DESC">
+			<Text>Olmec</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OLMEC_ADJECTIVE">
+			<Text>Olmec</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_LO_POK">
+			<Text>Lo-Pok</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OLMEC_SHORT">
+			<Text>Jaguar Sun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OLMEC">
+			<Text>Dinosaur units (Raptor Scout, Triceratops Pikeman, Rex Rider) have Jungle Stalker: +15% [ICON_STRENGTH] Combat Strength in Forest and Jungle. Each also starts with its own promotion: Pack Hunter, Thick Hide or Apex Predator. Dinosaurs cannot be upgraded, and no unit can be upgraded into one.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR">
+			<Text>Dinosaur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR_HELP">
+			<Text>Counts as a Dinosaur for Pack Hunter and Death Roar. Cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_JUNGLE_STALKER">
+			<Text>Jungle Stalker</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_JUNGLE_STALKER_HELP">
+			<Text>+15% [ICON_STRENGTH] Combat Strength when attacking or defending in Forest and Jungle.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER">
+			<Text>Pack Hunter</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_HELP">
+			<Text>+10% [ICON_STRENGTH] Combat Strength when attacking while at least one other friendly Dinosaur stands on an adjacent tile.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS">
+			<Text>Pack Hunter: Pack Nearby</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS_HELP">
+			<Text>A friendly Dinosaur is adjacent: +10% [ICON_STRENGTH] Combat Strength when attacking. Gained and lost automatically.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_THICK_HIDE">
+			<Text>Thick Hide</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_THICK_HIDE_HELP">
+			<Text>+25% [ICON_STRENGTH] Defense against Ranged attacks.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR">
+			<Text>Apex Predator</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR_HELP">
+			<Text>+20% [ICON_STRENGTH] Combat Strength when attacking wounded units.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR">
+			<Text>Death Roar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR_HELP">
+			<Text>Enemy land units on adjacent tiles have -10% [ICON_STRENGTH] Combat Strength. Does not add up with other such effects (Haka War Dance). Only for Dinosaurs, and only while the empire has an Obsidian Altar.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT">
+			<Text>Raptor Scout</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT">
+			<Text>Unique Olmec Scout. A Dinosaur with Jungle Stalker and Pack Hunter. Cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY">
+			<Text>The Raptor Scout replaces the Scout and has its Combat Strength, Movement and cost. As a Dinosaur it fights 15% better in Forest and Jungle, and with Pack Hunter it attacks 10% better next to another Dinosaur. It cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT">
+			<Text>Velociraptor was a small, feathered hunter of the Late Cretaceous, about the size of a turkey, with a sickle-shaped claw on each foot. It lived some 75 million years ago, in what is now Mongolia, long before any human. In this game the Olmec ride and keep dinosaurs for fun, not because anyone thinks they did.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN">
+			<Text>Triceratops Pikeman</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN">
+			<Text>Unique Olmec Pikeman. 21 [ICON_STRENGTH] Combat Strength (Pikeman 16), 27 in the Renaissance era and 36 from the Industrial era on. A Dinosaur with Jungle Stalker and Thick Hide (+25% Defense against Ranged attacks). Cannot be upgraded, and Spearmen cannot be upgraded into it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
+			<Text>The Triceratops Pikeman replaces the Pikeman. It is much stronger (21 instead of 16) and costs more (150 instead of 110 [ICON_PRODUCTION] Production). Its Combat Strength rises to 27 in the Renaissance era and to 36 from the Industrial era on, so it stays a match for Musketmen and Riflemen; it can be trained until Replaceable Parts. It keeps the Pikeman's bonus against mounted units, fights 15% better in Forest and Jungle and takes less damage from ranged attacks. It can only be trained or bought: it cannot be upgraded, and Spearmen cannot be upgraded into it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
+			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER">
+			<Text>Rex Rider</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER">
+			<Text>Unique Olmec Knight. 26 [ICON_STRENGTH] Combat Strength (Knight 20), 31 in the Renaissance era and 40 from the Industrial era on. A Dinosaur with Jungle Stalker and Apex Predator (+20% when attacking wounded units). Cannot be upgraded, and Horsemen cannot be upgraded into it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
+			<Text>The Rex Rider replaces the Knight. It is much stronger (26 instead of 20) and costs more (195 instead of 150 [ICON_PRODUCTION] Production); like the Knight it needs Horses. Its Combat Strength rises to 31 in the Renaissance era and to 40 from the Industrial era on, so it stays a match for Lancers and Cavalry; it can be trained until Combustion. It finishes off wounded units with Apex Predator and fights 15% better in Forest and Jungle. It can only be trained or bought: it cannot be upgraded, and Horsemen cannot be upgraded into it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
+			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR">
+			<Text>Obsidian Altar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_HELP">
+			<Text>+2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture. No [ICON_GOLD] Gold maintenance. Land units trained in this City get Pack Hunter. While you have an Obsidian Altar, Dinosaurs can take Death Roar (-10% [ICON_STRENGTH] Combat Strength for adjacent enemies) as a promotion.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_STRATEGY">
+			<Text>The Obsidian Altar replaces the Shrine. It gives +2 [ICON_PEACE] Faith and +2 [ICON_CULTURE] Culture instead of the Shrine's +1 [ICON_PEACE] Faith and costs no [ICON_GOLD] Gold maintenance. Land units trained in its City start with Pack Hunter (+10% when attacking next to a friendly Dinosaur). As long as you own at least one, your Dinosaurs can pick Death Roar when they gain a level.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_TEXT">
+			<Text>The Olmec carved great altars from single blocks of basalt. On Altar 4 of La Venta a ruler sits in a niche at the front, as if coming out of a cave into the world, holding a rope that leads around the stone; above him a jaguar mask spreads its fangs. Such altars were probably thrones where the ruler sat between the people and the underworld. Obsidian, a black volcanic glass, was traded over long distances and worked into blades for tools and for bloodletting.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_OLMEC_TEXT">
+			<Text>Greetings, Lo-Pok, Lord of the Rubber People! On the steaming coast of the Gulf, your ancestors raised the first great cities of Mesoamerica. At San Lorenzo and La Venta they carved the faces of their rulers into colossal heads of basalt, dragged from mountains far away, and built pyramids of clay where the jaguar was worshipped. Your traders carry jade, obsidian and rubber balls to distant lands, and the peoples who come after you will follow the gods you first gave form. Now the beasts of the jungle answer to your call. Will you lead them, Lord of the Jaguar Sun, and build a civilization that will stand the test of time?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OLMEC_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OLMEC_TEXT_1">
+			<Text>The Olmec were the earliest known major civilization of Mexico. From about 1600 BC they lived in the tropical lowlands of the Gulf Coast, in today's Veracruz and Tabasco. Their name means "rubber people" in Nahuatl and was given to them by the Aztecs much later; what they called themselves is not known. San Lorenzo was their first great center, flourishing from about 1200 to 900 BC; after it declined, La Venta took its place until about 400 BC, and Tres Zapotes lasted longer still. The Olmec are best known for their colossal heads, seventeen of which have been found, each carved from a single basalt boulder brought from the Tuxtla Mountains. They also carved jade and serpentine, built earthen pyramids, and may have been the first to play the Mesoamerican ballgame with rubber balls. Jaguar imagery and the "were-jaguar", half human and half jaguar, run through their art. Their trade and their style reached far into Mexico and Central America, to Chalcatzingo, Tlatilco and Takalik Abaj, and many later peoples, among them the Maya, built on their beliefs and inventions. By about 400 BC the Olmec heartland was largely abandoned.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_LO_POK_PEDIA">
+			<Text>No Olmec ruler is known by name: the Olmec left no texts that can be read today, and the few signs on their monuments are not deciphered. Lo-Pok is a ruler imagined for this game. The colossal heads of San Lorenzo and La Venta are thought to be portraits of real rulers, each with his own face and his own helmet-like headdress, and the great altars show rulers seated at the mouth of a cave, the entrance to the underworld. Such a ruler was priest and war leader at once, and the jaguar was the emblem of his power.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_NAME">
+			<Text>Lo-Pok</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_SUBTITLE">
+			<Text>Lord of the Jaguar Sun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_LIVED">
+			<Text>imagined for this game</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_TITLES_1">
+			<Text>Lord of the Rubber People</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_1">
+			<Text>San Lorenzo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_2">
+			<Text>La Venta</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_3">
+			<Text>Tres Zapotes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_4">
+			<Text>Laguna de los Cerros</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_5">
+			<Text>Chalcatzingo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_6">
+			<Text>Tlatilco</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_7">
+			<Text>Las Limas</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_8">
+			<Text>El Manatí</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_9">
+			<Text>Arroyo Pesquero</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_10">
+			<Text>Cerro de las Mesas</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_11">
+			<Text>Takalik Abaj</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_12">
+			<Text>Chalchuapa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_13">
+			<Text>Teopantecuanitlán</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_14">
+			<Text>Estero Rabón</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_15">
+			<Text>La Mojarra</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_16">
+			<Text>El Azuzul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_17">
+			<Text>Loma del Zapote</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_1">
+			<Text>El Rey</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_2">
+			<Text>El Señor de las Limas</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_3">
+			<Text>El Luchador</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_4">
+			<Text>El Gobernante</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_5">
+			<Text>Jaguar Baby</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_6">
+			<Text>Rain Spirit</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_7">
+			<Text>Maize God</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_8">
+			<Text>Feathered Serpent</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_9">
+			<Text>Twin of Azuzul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_10">
+			<Text>Kunz</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>

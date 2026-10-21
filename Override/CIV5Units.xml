@@ -13076,6 +13076,22 @@
 			<TileType>Unit</TileType>
 			<Asset>sv_Praetorian.dds</Asset>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_OLMEC_RAPTOR</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>SV_ForestElephant.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_OLMEC_TRICERATOPS</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>SV_ForestElephant.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_OLMEC_REX</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>SV_ForestElephant.dds</Asset>
+		</Row>
 	</ArtDefine_StrategicView> 
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14749,6 +14765,32 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_TRIUMVIRATE_LEGIO_MERCENARIA</UnitMemberInfoType>
 			<NumMembers>6</NumMembers>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OLMEC_RAPTOR</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR</UnitMemberInfoType>
+			<NumMembers>3</NumMembers>
+		</Row>
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OLMEC_RAPTOR</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR_V2</UnitMemberInfoType>
+			<NumMembers>2</NumMembers>
+		</Row>
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OLMEC_TRICERATOPS</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS</UnitMemberInfoType>
+			<NumMembers>1</NumMembers>
+		</Row>
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OLMEC_TRICERATOPS</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS_V2</UnitMemberInfoType>
+			<NumMembers>1</NumMembers>
+		</Row>
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OLMEC_REX</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OLMEC_REX</UnitMemberInfoType>
+			<NumMembers>1</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos> 
 
 	<ArtDefine_UnitInfos>
@@ -15891,6 +15933,22 @@
 			<Type>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</Type>
 			<DamageStates>1</DamageStates>
 			<Formation>Phalanx</Formation>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>ART_DEF_UNIT_OLMEC_RAPTOR</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>DefaultCavalry</Formation>
+		</Row>
+		<Row>
+			<Type>ART_DEF_UNIT_OLMEC_TRICERATOPS</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>ChariotElephant</Formation>
+		</Row>
+		<Row>
+			<Type>ART_DEF_UNIT_OLMEC_REX</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>ChariotElephant</Formation>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -18676,6 +18734,92 @@
 			<WeaponTypeTag>METAL</WeaponTypeTag>
 			<WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>METAL</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR</UnitMemberType>
+			<Index>1</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR_V2</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>METAL</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR_V2</UnitMemberType>
+			<Index>1</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>METAL</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS</UnitMemberType>
+			<Index>1</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS_V2</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>METAL</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS_V2</UnitMemberType>
+			<Index>1</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_REX</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>METAL</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_REX</UnitMemberType>
+			<Index>1</Index>
+			<SubIndex>0</SubIndex>
+			<VisKillStrengthMin>10.0</VisKillStrengthMin>
+			<VisKillStrengthMax>20.0</VisKillStrengthMax>
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
+		</Row>
 	</ArtDefine_UnitMemberCombatWeapons> 
 
 	<ArtDefine_UnitMemberCombats>
@@ -21371,6 +21515,92 @@
 			<TargetHeight>8</TargetHeight>
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<MoveRadius>7.0</MoveRadius>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasLongRangedAttack>1</HasLongRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR_V2</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<MoveRadius>7.0</MoveRadius>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasLongRangedAttack>1</HasLongRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<MoveRadius>7.0</MoveRadius>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasLongRangedAttack>1</HasLongRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS_V2</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<MoveRadius>7.0</MoveRadius>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasLongRangedAttack>1</HasLongRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OLMEC_REX</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<MoveRadius>7.0</MoveRadius>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasLongRangedAttack>1</HasLongRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
 	</ArtDefine_UnitMemberCombats> 
 
 	<ArtDefine_UnitMemberInfos>
@@ -23636,6 +23866,42 @@
 			<Model>Longswordsman_Rome.fxsxml</Model>
 			<MaterialTypeTag>ARMOR</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR</Type>
+			<Scale>0.23</Scale>
+			<Model>velociraptor.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OLMEC_RAPTOR_V2</Type>
+			<Scale>0.23</Scale>
+			<Model>velociraptor_v2.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS</Type>
+			<Scale>0.1</Scale>
+			<Model>triceratops.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OLMEC_TRICERATOPS_V2</Type>
+			<Scale>0.1</Scale>
+			<Model>triceratops_v2.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OLMEC_REX</Type>
+			<Scale>0.08</Scale>
+			<Model>trex.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
 		</Row>
 	</ArtDefine_UnitMemberInfos> 
 
@@ -37449,6 +37715,22 @@
 			<FlavorType>FLAVOR_GROWTH</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
 	</Building_Flavors> 
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -43718,6 +44000,17 @@
 			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 	</Building_YieldChanges> 
 
@@ -50504,6 +50797,26 @@
 			<PortraitIndex>7</PortraitIndex>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>BUILDING_OLMEC_OBSIDIAN_ALTAR</Type>
+			<Description>TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR</Description>
+			<Civilopedia>TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_HELP</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<Cost>40</Cost>
+			<HurryCostModifier>25</HurryCostModifier>
+			<ConquestProb>66</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
+			<TrainedFreePromotion>PROMOTION_OLMEC_PACK_HUNTER</TrainedFreePromotion>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<PortraitIndex>5</PortraitIndex>
+			<IconAtlas>OLMEC_ATLAS</IconAtlas>
+		</Row>
 	</Buildings> 
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -53738,6 +54051,12 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
 			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingType>BUILDING_OLMEC_OBSIDIAN_ALTAR</BuildingType>
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -71513,6 +71832,75 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_20</CityName>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OLMEC_17</CityName>
+		</Row>
 	</Civilization_CityNames> 
 
 	<Table name="Civilization_DisableTechs">
@@ -72126,6 +72514,11 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -72702,6 +73095,11 @@
 		<!-- Paraguay -->
 		<Row>
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs> 
@@ -73576,6 +73974,13 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits> 
 
 	<Table name="Civilization_Leaders">
@@ -74158,6 +74563,11 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<LeaderheadType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderheadType>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<LeaderheadType>LEADER_LO_POK</LeaderheadType>
+		</Row>
 	</Civilization_Leaders> 
 
 	<Table name="Civilization_Religions">
@@ -74714,6 +75124,11 @@
 		<!-- Paraguay -->
 		<Row>
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
 		</Row>
 	</Civilization_Religions> 
@@ -80343,6 +80758,47 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_10</SpyName>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OLMEC_10</SpyName>
+		</Row>
 	</Civilization_SpyNames> 
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -80574,6 +81030,11 @@
 		<!-- Tikal -->
 		<Row>
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<RegionType>REGION_JUNGLE</RegionType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
 			<RegionType>REGION_JUNGLE</RegionType>
 		</Row>
 	</Civilization_Start_Region_Priority> 
@@ -81349,6 +81810,22 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OLMEC</CivilizationType>
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -84545,6 +85022,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_PARAGUAY_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Paraguay_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Brazil</SoundtrackTag>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>CIVILIZATION_OLMEC</Type>
+			<Description>TXT_KEY_CIV_OLMEC_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_OLMEC</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_OLMEC_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_OLMEC_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_OLMEC</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
+			<ArtStyleSuffix>_AMER</ArtStyleSuffix>
+			<ArtStylePrefix>AMERICAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>OLMEC_ATLAS</IconAtlas>
+			<AlphaIconAtlas>OLMEC_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>generic_map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_OLMEC_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Olmec_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>Aztec</SoundtrackTag>
 		</Row>
 	</Civilizations> 
 
@@ -88028,6 +88527,21 @@
 			<Red>0.0</Red>
 			<Green>0.22</Green>
 			<Blue>0.56</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>COLOR_PLAYER_OLMEC_ICON</Type>
+			<Red>0.96</Red>
+			<Green>0.86</Green>
+			<Blue>0.55</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_OLMEC_BACKGROUND</Type>
+			<Red>0.12</Red>
+			<Green>0.35</Green>
+			<Blue>0.22</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors> 
@@ -135062,6 +135576,112 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Atlas>OLMEC_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>OlmecAtlas_256.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>OlmecAtlas_128.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>OlmecAtlas_80.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>OlmecAtlas_64.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>OlmecAtlas_45.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OlmecAtlas_32.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>OlmecAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>OlmecAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>OlmecAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>OlmecAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>OlmecAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OlmecAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>OlmecAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>OlmecAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OLMEC_UNIT_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OlmecUnitFlags_32.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -165549,6 +166169,202 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
 	</Leader_Flavors> 
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -168861,6 +169677,11 @@
 		<Row>
 			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
 			<TraitType>TRAIT_PARAGUAY</TraitType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<LeaderType>LEADER_LO_POK</LeaderType>
+			<TraitType>TRAIT_OLMEC</TraitType>
 		</Row>
 	</Leader_Traits> 
 
@@ -172317,6 +173138,29 @@
 			<Meanness>7</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>LEADER_LO_POK</Type>
+			<Description>TXT_KEY_LEADER_LO_POK</Description>
+			<Civilopedia>TXT_KEY_LEADER_LO_POK_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK</CivilopediaTag>
+			<ArtDefineTag>Montezuma_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>5</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>8</Boldness>
+			<DiploBalance>4</DiploBalance>
+			<WarmongerHate>3</WarmongerHate>
+			<DenounceWillingness>6</DenounceWillingness>
+			<DoFWillingness>5</DoFWillingness>
+			<Loyalty>5</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>4</Forgiveness>
+			<Chattiness>4</Chattiness>
+			<Meanness>7</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>OLMEC_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -184509,6 +185353,13 @@
 			<Type>PLAYERCOLOR_PARAGUAY</Type>
 			<PrimaryColor>COLOR_PLAYER_PARAGUAY_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_PARAGUAY_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>PLAYERCOLOR_OLMEC</Type>
+			<PrimaryColor>COLOR_PLAYER_OLMEC_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_OLMEC_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors> 
@@ -228905,6 +229756,13 @@
 			<ShortDescription>TXT_KEY_TRAIT_PARAGUAY_SHORT</ShortDescription>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>TRAIT_OLMEC</Type>
+			<Description>TXT_KEY_TRAIT_OLMEC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_OLMEC_SHORT</ShortDescription>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 	</Traits> 
 
 	<Table name="TurnTimers">
@@ -230967,6 +231825,22 @@
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 			<SelectionSound>AS2D_SELECT_HORSEMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_HORSEMAN</FirstSelectionSound>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<SelectionSound>AS2D_SELECT_SCOUT</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SCOUT</FirstSelectionSound>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<SelectionSound>AS2D_SELECT_PIKEMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_PIKEMAN</FirstSelectionSound>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<SelectionSound>AS2D_SELECT_KNIGHT</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_KNIGHT</FirstSelectionSound>
 		</Row>
 	</UnitGameplay2DScripts> 
 
@@ -264922,6 +265796,91 @@
 			<PediaEntry>TXT_KEY_PROMOTION_PARAGUAY_MBARETE</PediaEntry>
 			<FriendlyLandsModifier>20</FriendlyLandsModifier>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>PROMOTION_OLMEC_DINOSAUR</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_DINOSAUR</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_DINOSAUR_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_DINOSAUR</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_JUNGLE_STALKER</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_JUNGLE_STALKER</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_JUNGLE_STALKER_HELP</Help>
+			<PortraitIndex>56</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_JUNGLE_STALKER</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_PACK_HUNTER</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_PACK_HUNTER_BONUS</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS</PediaEntry>
+			<AttackMod>10</AttackMod>
+			<LostWithUpgrade>true</LostWithUpgrade>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_THICK_HIDE</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_THICK_HIDE</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_THICK_HIDE_HELP</Help>
+			<PortraitIndex>14</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_THICK_HIDE</PediaEntry>
+			<RangedDefenseMod>25</RangedDefenseMod>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_APEX_PREDATOR</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR</PediaEntry>
+			<AttackWoundedMod>20</AttackWoundedMod>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_DEATH_ROAR</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>false</CannotBeChosen>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_DEATH_ROAR</PediaEntry>
+			<NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod>
+			<GiveDomain>DOMAIN_LAND</GiveDomain>
+			<NearbyEnemyCombatRange>1</NearbyEnemyCombatRange>
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -265132,6 +266091,19 @@
 			<Defense>0</Defense>
 			<DoubleMove>true</DoubleMove>
 			<Impassable>false</Impassable>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<Attack>15</Attack>
+			<Defense>15</Defense>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<Attack>15</Attack>
+			<Defense>15</Defense>
 		</Row>
 	</UnitPromotions_Features> 
 
@@ -267910,6 +268882,51 @@
 			<PromotionType>PROMOTION_QIN_MASS_PRODUCED</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_DEATH_ROAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_DEATH_ROAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_DEATH_ROAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
 	</UnitPromotions_UnitCombats> 
 
 	<Table name="Unit_AITypes">
@@ -269278,6 +270295,35 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<UnitAIType>UNITAI_EXPLORE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<UnitAIType>UNITAI_ATTACK</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<UnitAIType>UNITAI_COUNTER</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<UnitAIType>UNITAI_EXPLORE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
 		</Row>
 	</Unit_AITypes> 
@@ -272967,6 +274013,37 @@
 			<FlavorType>FLAVOR_MOBILE</FlavorType>
 			<Flavor>7</Flavor>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
 	</Unit_Flavors> 
 
 	<Table name="Unit_FreePromotions">
@@ -275263,6 +276340,63 @@
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 			<PromotionType>PROMOTION_PARAGUAY_MBARETE</PromotionType>
 		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<PromotionType>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<PromotionType>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<PromotionType>PROMOTION_OLMEC_THICK_HIDE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<PromotionType>PROMOTION_OLMEC_JUNGLE_STALKER</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<PromotionType>PROMOTION_OLMEC_APEX_PREDATOR</PromotionType>
+		</Row>
 	</Unit_FreePromotions> 
 
 	<Table name="Unit_GreatPersons">
@@ -275721,6 +276855,12 @@
 		<!-- Paraguay -->
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -286346,6 +287486,102 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
 			<UnitFlagAtlas>PARAGUAY_MBARETE_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>UNIT_OLMEC_RAPTOR_SCOUT</Type>
+			<Description>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT</Description>
+			<Civilopedia>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT</Help>
+			<Combat>5</Combat>
+			<Cost>26</Cost>
+			<FaithCost>80</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_SCOUT</Class>
+			<CombatClass>UNITCOMBAT_RECON</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<NoBadGoodies>true</NoBadGoodies>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<ObsoleteTech>TECH_SCIENTIFIC_THEORY</ObsoleteTech>
+			<AdvancedStartCost>10</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_OLMEC_RAPTOR</UnitArtInfo>
+			<MoveRate>QUADRUPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>OLMEC_ATLAS</IconAtlas>
+			<UnitFlagAtlas>OLMEC_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_OLMEC_TRICERATOPS_PIKEMAN</Type>
+			<Description>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN</Description>
+			<Civilopedia>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN</Help>
+			<Combat>21</Combat>
+			<CombatRenaissance>27</CombatRenaissance>
+			<CombatIndustrial>36</CombatIndustrial>
+			<Cost>150</Cost>
+			<FaithCost>375</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_PIKEMAN</Class>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech>
+			<ObsoleteTech>TECH_REPLACEABLE_PARTS</ObsoleteTech>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>3</Conscription>
+			<UnitArtInfo>ART_DEF_UNIT_OLMEC_TRICERATOPS</UnitArtInfo>
+			<MoveRate>QUADRUPED</MoveRate>
+			<UnitFlagIconOffset>1</UnitFlagIconOffset>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>OLMEC_ATLAS</IconAtlas>
+			<UnitFlagAtlas>OLMEC_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_OLMEC_REX_RIDER</Type>
+			<Description>TXT_KEY_UNIT_OLMEC_REX_RIDER</Description>
+			<Civilopedia>TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER</Help>
+			<Combat>26</Combat>
+			<CombatRenaissance>31</CombatRenaissance>
+			<CombatIndustrial>40</CombatIndustrial>
+			<Cost>195</Cost>
+			<FaithCost>475</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>4</Moves>
+			<Class>UNITCLASS_KNIGHT</Class>
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_CHIVALRY</PrereqTech>
+			<ObsoleteTech>TECH_COMBUSTION</ObsoleteTech>
+			<AdvancedStartCost>25</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_OLMEC_REX</UnitArtInfo>
+			<MoveRate>QUADRUPED</MoveRate>
+			<UnitFlagIconOffset>2</UnitFlagIconOffset>
+			<PortraitIndex>4</PortraitIndex>
+			<IconAtlas>OLMEC_ATLAS</IconAtlas>
+			<UnitFlagAtlas>OLMEC_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 

@@ -14,7 +14,8 @@ without mipmaps, the same format as the other civ atlases in Mods/Skirmish Mod.
           (only the largest connected patch with "largest") and draws the civ symbol there in the
           background color; "badge" adds a small emblem disc at the lower right.
 - flags:  unit flag atlas (UnitFlagAtlas, 32 px cells): white silhouettes, either the civ symbol
-          ("symbol") or a ship with the symbol on its sail ("ship").
+          ("symbol", any white or black shape; wide ones are fitted to the cell width) or a ship
+          with the symbol on its sail ("ship").
 - alpha:  white emblem silhouette on transparent background (AlphaIconAtlas, or a unit flag
           atlas). Optional "fill": share of the cell the shape fills (default 0.67, like the disc).
 - dawn:   Dawn of Man image.
@@ -269,6 +270,9 @@ def draw_flag_cell(cell, base):
 		mark.paste(alpha, ((size - alpha.width) // 2, round(6.5 * FLAG_SCALE)))
 	else:
 		alpha = symbol_alpha(symbol, 27 * FLAG_SCALE, bold=9)
+		if alpha.width > 30 * FLAG_SCALE:
+			# Wide shapes (an animal in profile) are fitted to the width instead.
+			alpha = symbol_alpha(symbol, round(27 * FLAG_SCALE * 30 * FLAG_SCALE / alpha.width), bold=9)
 		shape.paste(alpha, ((size - alpha.width) // 2, (size - alpha.height) // 2))
 	# The mark is dark grey, so the player color only tints the white parts around it.
 	flag = Image.new("RGBA", (size, size), (255, 255, 255, 0))
