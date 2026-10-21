@@ -2634,6 +2634,7 @@ local bcivs = {
 	"Triumvirate",
 	"Paraguay",
 	"Olmec",
+	"Oregon",
     "Iroquois",
     "Normandy",
     "Zimbabwe"

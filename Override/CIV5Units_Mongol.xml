@@ -146163,5 +146163,172 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Kunz</Text>
 		</Replace>
 
+		<!-- Oregon -->
+		<Replace Tag="TXT_KEY_CIV_OREGON_DESC">
+			<Text>Oregon Country</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OREGON_SHORT_DESC">
+			<Text>Oregon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OREGON_ADJECTIVE">
+			<Text>Oregonian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN">
+			<Text>John McLoughlin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OREGON_SHORT">
+			<Text>Manifest Destiny</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OREGON">
+			<Text>Settlers have +1 [ICON_MOVES] Movement. Roads and Railroads cost 50% less [ICON_GOLD] Gold maintenance.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN">
+			<Text>Wagon Train</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
+			<Text>Unique Oregonian Caravan. Costs 64 instead of 80 [ICON_PRODUCTION] Production (+25% [ICON_PRODUCTION] Production when training it). Establishes a land Trade Route like the Caravan.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY">
+			<Text>The Wagon Train replaces the Caravan. It works exactly like a Caravan but is cheaper to build, so Oregon can fill its Trade Route slots early. Like any Caravan it can be plundered by enemy units at war with you. When a Trade Route ends, the returning unit is a regular Caravan.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
+			<Text>Between 1841 and 1869 several hundred thousand emigrants travelled the Oregon Trail, some 2,000 miles from the Missouri River to the Willamette Valley. Families joined in wagon trains of dozens of covered wagons, each pulled by oxen or mules and loaded with food, tools and seeds. The journey took four to six months; the travellers crossed prairies, rivers, deserts and the Blue Mountains, and many of them walked most of the way beside their wagons.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OREGON_SETTLER">
+			<Text>Manifest Destiny</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OREGON_SETTLER_HELP">
+			<Text>+1 [ICON_MOVES] Movement.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_OREGON_FRONTIER_POST">
+			<Text>Frontier Post</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP">
+			<Text>+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. +1 [ICON_GOLD] Gold for each adjacent Frontier Post. Only on flat Grassland, Plains, Desert and Tundra without resources; Forest, Jungle and Marsh are removed.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT">
+			<Text>Before the settlers came, the Oregon Country was held together by a chain of fur trading posts of the Hudson's Bay Company: Fort Vancouver, Fort Nisqually, Fort Walla Walla, Fort Hall and Fort Boise, among others. They bought furs from Native trappers, grew their own grain and kept cattle, and later sold supplies to the emigrants of the Oregon Trail, who often reached them at the end of their strength.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST">
+			<Text>Construct a [LINK=IMPROVEMENT_OREGON_FRONTIER_POST]Frontier Post[\LINK]</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP">
+			<Text>+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. +1 [ICON_GOLD] Gold for each adjacent Frontier Post.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_OREGON_TEXT">
+			<Text>Welcome, Doctor John McLoughlin, Chief Factor of Fort Vancouver and Father of Oregon! For twenty years you have ruled the Columbia District for the Hudson's Bay Company, from the Rocky Mountains to the Pacific. Now the wagons are coming: every summer more families cross the plains and the mountains on the long trail to the Willamette Valley, hungry, sick and penniless. You have fed them, lent them seed and tools and given them a start in the new land. The frontier is wide and rich. Will you lead your people across it and build a nation of farms, roads and towns that stands the test of time?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OREGON_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OREGON_TEXT_1">
+			<Text>The Oregon Country was the land west of the Rocky Mountains between Spanish California and Russian Alaska. Britain and the United States both claimed it and agreed in 1818 to occupy it jointly. For two decades the Hudson's Bay Company ruled it in practice from Fort Vancouver on the Columbia River. American missionaries arrived in the 1830s, and from 1841 the first wagon trains crossed the continent on the Oregon Trail. In 1843 the settlers of the Willamette Valley met at Champoeg and set up a provisional government. The Oregon Treaty of 1846 divided the region along the 49th parallel; the southern part became the Oregon Territory in 1848, and Oregon became the 33rd state of the United States in 1859.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA">
+			<Text>John McLoughlin was born in 1784 at Rivière-du-Loup in Quebec. He trained as a physician and joined the North West Company as a doctor and fur trader, and after its merger with the Hudson's Bay Company in 1821 he was sent to the Columbia District. In 1825 he founded Fort Vancouver, which he ran for more than twenty years as the centre of the fur trade in the Pacific Northwest, with farms, mills and a shipyard. Against the interests of his company he helped the American emigrants who arrived exhausted from the Oregon Trail with food, seed and credit. He left the company in 1846, settled at Oregon City and became an American citizen. He died there in 1857. In 1957 the Oregon Legislative Assembly named him the Father of Oregon.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_NAME">
+			<Text>John McLoughlin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_SUBTITLE">
+			<Text>Chief Factor of Fort Vancouver</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_LIVED">
+			<Text>1784 - 1857 AD</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_TITLES_1">
+			<Text>Father of Oregon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_1">
+			<Text>Oregon City</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_2">
+			<Text>Fort Vancouver</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_3">
+			<Text>Portland</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_4">
+			<Text>Salem</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_5">
+			<Text>Astoria</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_6">
+			<Text>Champoeg</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_7">
+			<Text>Eugene</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_8">
+			<Text>The Dalles</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_9">
+			<Text>Albany</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_10">
+			<Text>Corvallis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_11">
+			<Text>Jacksonville</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_12">
+			<Text>Pendleton</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_13">
+			<Text>Coos Bay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_14">
+			<Text>Roseburg</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_15">
+			<Text>Baker City</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_16">
+			<Text>Bend</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_17">
+			<Text>Medford</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_18">
+			<Text>Tillamook</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_19">
+			<Text>Hood River</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_20">
+			<Text>Klamath Falls</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_1">
+			<Text>Jesse</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_2">
+			<Text>Narcissa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_3">
+			<Text>Joseph</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_4">
+			<Text>Abigail</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_5">
+			<Text>Peter</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_6">
+			<Text>Tabitha</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_7">
+			<Text>Robert</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_8">
+			<Text>Marguerite</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_9">
+			<Text>Ewing</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_10">
+			<Text>Sarah</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>
