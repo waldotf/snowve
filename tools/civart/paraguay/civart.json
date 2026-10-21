@@ -1,0 +1,28 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Paraguay",
+	"colors": {
+		"icon": [0.97, 0.97, 0.95],
+		"background": [0.0, 0.22, 0.56]
+	},
+	"atlas": {
+		"file": "ParaguayAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/portrait.jpg" }
+		]
+	},
+	"alpha": {
+		"file": "ParaguayAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Paraguay_DoM.dds",
+		"source": "src/scene.jpg",
+		"width": 1024,
+		"height": 768
+	}
+}

@@ -26,9 +26,10 @@ g_PatchNotes = {
 			},
 		},
 		{
-			Header = "New Civilization",
+			Header = "New Civilizations",
 			Entries = {
 				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans: land Trade Routes that bring as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, all lost on upgrade.",
+				"[COLOR_YELLOW]Paraguay[ENDCOLOR] (Francisco Solano López): enemy land units spend 1 extra [ICON_MOVES] Movement for each tile they enter in Paraguayan territory, but Paraguayan land units spend 50% more [ICON_MOVES] Movement in enemy territory (only at war). Mbareté (Lancer): 23 [ICON_STRENGTH] instead of 26, cheaper, +20% [ICON_STRENGTH] in friendly territory (lost on upgrade). Red de Estancias (Stable): +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from each Horses, Sheep, Cattle and Maize.",
 			},
 		},
 		{
