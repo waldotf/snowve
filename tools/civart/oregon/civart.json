@@ -11,7 +11,9 @@
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
 			{ "index": 0, "emblem": "src/emblem.png" },
-			{ "index": 1, "portrait": "src/portrait.jpg" }
+			{ "index": 1, "portrait": "src/portrait.jpg" },
+			{ "index": 2, "unit": "src/wagon.png", "symbol": "src/emblem.png" },
+			{ "index": 3, "unit": "src/frontier_post.png", "symbol": "src/emblem.png" }
 		]
 	},
 	"alpha": {

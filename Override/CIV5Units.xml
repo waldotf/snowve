@@ -5241,6 +5241,12 @@
      <LandmarkType>Improvement</LandmarkType>
      <FriendlyName>Beach Sand</FriendlyName>
 	</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</Type>
+			<LandmarkType>Improvement</LandmarkType>
+			<FriendlyName>Frontier Post</FriendlyName>
+		</Row>
 	</ArtDefine_LandmarkTypes> 
 
 	<ArtDefine_Landmarks>
@@ -11463,6 +11469,37 @@
 			<Model>beach_sand.fxsxml</Model>
 			<TerrainContour>1</TerrainContour> 
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Era>Any</Era>
+			<State>UnderConstruction</State>
+			<Scale>0.9</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>FTPHB.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Constructed</State>
+			<Scale>0.9</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>FTP.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>0.9</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>FTPPL.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
 	</ArtDefine_Landmarks> 
 
 	<ArtDefine_StrategicView>
@@ -13075,6 +13112,17 @@
 			<StrategicViewType>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</StrategicViewType>
 			<TileType>Unit</TileType>
 			<Asset>sv_Praetorian.dds</Asset>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_OREGON_WAGON_TRAIN</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>sv_oregon_wagon.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>sv_oregon_frontier_post.dds</Asset>
 		</Row>
 	</ArtDefine_StrategicView> 
 
@@ -14749,6 +14797,12 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_TRIUMVIRATE_LEGIO_MERCENARIA</UnitMemberInfoType>
 			<NumMembers>6</NumMembers>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OREGON_WAGON_TRAIN</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OREGON_WAGON_TRAIN</UnitMemberInfoType>
+			<NumMembers>2</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos> 
 
 	<ArtDefine_UnitInfos>
@@ -15891,6 +15945,12 @@
 			<Type>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</Type>
 			<DamageStates>1</DamageStates>
 			<Formation>Phalanx</Formation>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>ART_DEF_UNIT_OREGON_WAGON_TRAIN</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>ChariotElephant</Formation>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -21371,6 +21431,12 @@
 			<TargetHeight>8</TargetHeight>
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OREGON_WAGON_TRAIN</UnitMemberType>
+			<EnableActions>Idle Death BombardDefend Run</EnableActions>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+		</Row>
 	</ArtDefine_UnitMemberCombats> 
 
 	<ArtDefine_UnitMemberInfos>
@@ -23636,6 +23702,14 @@
 			<Model>Longswordsman_Rome.fxsxml</Model>
 			<MaterialTypeTag>ARMOR</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OREGON_WAGON_TRAIN</Type>
+			<Scale>0.11999999731779</Scale>
+			<Model>SupplyTrain.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>WOODSM</MaterialTypeSoundOverrideTag>
 		</Row>
 	</ArtDefine_UnitMemberInfos> 
 
@@ -52286,8 +52360,8 @@
 			<Help>TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP</Help>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<OrderPriority>95</OrderPriority>
-			<IconIndex>41</IconIndex>
-			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
+			<IconIndex>3</IconIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 		</Row>
 	</Builds> 
@@ -135395,6 +135469,13 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>OREGON_WAGON_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OregonWagonFlag_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -141679,13 +141760,13 @@
 			<Description>TXT_KEY_IMPROVEMENT_OREGON_FRONTIER_POST</Description>
 			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT</Civilopedia>
 			<Help>TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP</Help>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TRADING_POST</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ArtDefineTag>
 			<RequiresFlatlands>true</RequiresFlatlands>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<PillageGold>18</PillageGold>
-			<PortraitIndex>32</PortraitIndex>
-			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
 		</Row>
 	</Improvements> 
 
@@ -287035,12 +287116,11 @@
 			<Trade>true</Trade>
 			<XPValueDefense>3</XPValueDefense>
 			<NoMaintenance>true</NoMaintenance>
-			<UnitArtInfo>ART_DEF_UNIT_CARAVAN</UnitArtInfo>
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
-			<UnitFlagIconOffset>3</UnitFlagIconOffset>
-			<PortraitIndex>3</PortraitIndex>
-			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
-			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitArtInfo>ART_DEF_UNIT_OREGON_WAGON_TRAIN</UnitArtInfo>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
+			<UnitFlagAtlas>OREGON_WAGON_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 
