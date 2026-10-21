@@ -13064,6 +13064,12 @@
 			<TileType>Unit</TileType>
 			<Asset>SV_CargoShip.dds</Asset>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_PARAGUAY_MBARETE</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>sv_caraya.dds</Asset>
+		</Row>
 	</ArtDefine_StrategicView> 
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14725,6 +14731,12 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ATLANTIS_CARGO_SHIP</UnitMemberInfoType>
 			<NumMembers>1</NumMembers>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_PARAGUAY_MBARETE</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberInfoType>
+			<NumMembers>3</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos> 
 
 	<ArtDefine_UnitInfos>
@@ -15855,6 +15867,12 @@
 			<Formation>DefaultCavalry</Formation>
 			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
 			<PortraitIndex>2</PortraitIndex>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>ART_DEF_UNIT_PARAGUAY_MBARETE</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>DefaultCavalry</Formation>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -18624,6 +18642,14 @@
 			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
 			<MissTargetSlopRadius>10.0</MissTargetSlopRadius>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<WeaponTypeTag>BULLET</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>BULLET</WeaponTypeSoundOverrideTag>
+		</Row>
 	</ArtDefine_UnitMemberCombatWeapons> 
 
 	<ArtDefine_UnitMemberCombats>
@@ -21293,6 +21319,23 @@
 			<EnableActions>Idle Death BombardDefend Run</EnableActions>
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<ShortMoveRadius>24</ShortMoveRadius>
+			<ShortMoveRate>0.34999999403954</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15</TurnFacingRateMin>
+			<TurnFacingRateMax>20</TurnFacingRateMax>
+			<TargetHeight>12</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<ReformBeforeCombat>1</ReformBeforeCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
 	</ArtDefine_UnitMemberCombats> 
 
 	<ArtDefine_UnitMemberInfos>
@@ -23542,6 +23585,14 @@
 			<Model>Cargo_Ship_Early.fxsxml</Model>
 			<MaterialTypeTag>WOOD</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>WOODLRG</MaterialTypeSoundOverrideTag>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</Type>
+			<Scale>0.11999999731779</Scale>
+			<Model>aca_caraya.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
 		</Row>
 	</ArtDefine_UnitMemberInfos> 
 
@@ -133816,6 +133867,13 @@
 			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
 			<IconSize>16</IconSize>
 			<Filename>ParaguayAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_MBARETE_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ParaguayMbareteFlag_32.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
@@ -283959,11 +284017,12 @@
 			<AdvancedStartCost>30</AdvancedStartCost>
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
-			<UnitArtInfo>ART_DEF_UNIT_LANCER</UnitArtInfo>
+			<UnitArtInfo>ART_DEF_UNIT_PARAGUAY_MBARETE</UnitArtInfo>
 			<MoveRate>QUADRUPED</MoveRate>
-			<UnitFlagIconOffset>44</UnitFlagIconOffset>
-			<PortraitIndex>1</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
+			<UnitFlagAtlas>PARAGUAY_MBARETE_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 
