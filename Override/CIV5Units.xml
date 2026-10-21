@@ -289606,9 +289606,9 @@
 			<Civilopedia>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT</Help>
-			<Combat>5</Combat>
-			<Cost>26</Cost>
-			<FaithCost>80</FaithCost>
+			<Combat>7</Combat>
+			<Cost>36</Cost>
+			<FaithCost>110</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>2</Moves>
 			<Class>UNITCLASS_SCOUT</Class>
