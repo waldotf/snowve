@@ -32037,6 +32037,34 @@
 			<Remove>true</Remove> 
 		</Row>
 		
+		<!-- Oregon -->
+		<Row>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>600</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
 	</BuildFeatures> 
 
 	<Table name="Build_TechTimeChanges">
@@ -52248,6 +52276,20 @@
 			<IconIndex>0</IconIndex>
 			<IconAtlas>EXPANSION_UNIT_ACTION_ATLAS</IconAtlas>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>BUILD_OREGON_FRONTIER_POST</Type>
+			<PrereqTech>TECH_TRAPPING</PrereqTech>
+			<Time>700</Time>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<Description>TXT_KEY_BUILD_OREGON_FRONTIER_POST</Description>
+			<Help>TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP</Help>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<OrderPriority>95</OrderPriority>
+			<IconIndex>41</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+		</Row>
 	</Builds> 
 
 	<Table name="Calendars">
@@ -71513,6 +71555,87 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_20</CityName>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_20</CityName>
+		</Row>
 	</Civilization_CityNames> 
 
 	<Table name="Civilization_DisableTechs">
@@ -72126,6 +72249,11 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -72702,6 +72830,11 @@
 		<!-- Paraguay -->
 		<Row>
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs> 
@@ -73576,6 +73709,13 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits> 
 
 	<Table name="Civilization_Leaders">
@@ -74158,6 +74298,11 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<LeaderheadType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderheadType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<LeaderheadType>LEADER_JOHN_MCLOUGHLIN</LeaderheadType>
+		</Row>
 	</Civilization_Leaders> 
 
 	<Table name="Civilization_Religions">
@@ -74715,6 +74860,11 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
 		</Row>
 	</Civilization_Religions> 
 
@@ -80343,6 +80493,47 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_10</SpyName>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_10</SpyName>
+		</Row>
 	</Civilization_SpyNames> 
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -81349,6 +81540,12 @@
 			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<UnitClassType>UNITCLASS_CARAVAN</UnitClassType>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -84545,6 +84742,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_PARAGUAY_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Paraguay_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Brazil</SoundtrackTag>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>CIVILIZATION_OREGON</Type>
+			<Description>TXT_KEY_CIV_OREGON_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_OREGON</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_OREGON_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_OREGON_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_OREGON</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>OREGON_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>generic_map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_OREGON_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Oregon_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
 	</Civilizations> 
 
@@ -88028,6 +88247,21 @@
 			<Red>0.0</Red>
 			<Green>0.22</Green>
 			<Blue>0.56</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>COLOR_PLAYER_OREGON_ICON</Type>
+			<Red>0.99</Red>
+			<Green>0.78</Green>
+			<Blue>0.18</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_OREGON_BACKGROUND</Type>
+			<Red>0.0</Red>
+			<Green>0.16</Green>
+			<Blue>0.39</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors> 
@@ -135062,6 +135296,105 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>OregonAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>OregonAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>OregonAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>OregonAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>OregonAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OregonAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>OregonAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>OregonAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>OregonAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>OregonAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>OregonAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OregonAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>OregonAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>OregonAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -135097,6 +135430,13 @@
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
 			<OtherImprovementType>IMPROVEMENT_MOAI</OtherImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<OtherImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</OtherImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Improvement_AdjacencyYield>
@@ -138676,6 +139016,23 @@
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType> 
 			<TerrainType>TERRAIN_COAST</TerrainType> 
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
 	</Improvement_ValidTerrains> 
 
 	<Table name="Improvement_YieldPerEra">
@@ -138964,6 +139321,17 @@
 		<Row>
 			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Improvement_Yields> 
@@ -141304,6 +141672,20 @@
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas>
 			<NoTwoAdjacent>true</NoTwoAdjacent>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>IMPROVEMENT_OREGON_FRONTIER_POST</Type>
+			<Description>TXT_KEY_IMPROVEMENT_OREGON_FRONTIER_POST</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_TRADING_POST</ArtDefineTag>
+			<RequiresFlatlands>true</RequiresFlatlands>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<PillageGold>18</PillageGold>
+			<PortraitIndex>32</PortraitIndex>
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
 		</Row>
 	</Improvements> 
 
@@ -165549,6 +165931,197 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>2</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
 	</Leader_Flavors> 
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -168861,6 +169434,11 @@
 		<Row>
 			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
 			<TraitType>TRAIT_PARAGUAY</TraitType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
+			<TraitType>TRAIT_OREGON</TraitType>
 		</Row>
 	</Leader_Traits> 
 
@@ -172317,6 +172895,29 @@
 			<Meanness>7</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>LEADER_JOHN_MCLOUGHLIN</Type>
+			<Description>TXT_KEY_LEADER_JOHN_MCLOUGHLIN</Description>
+			<Civilopedia>TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN</CivilopediaTag>
+			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>5</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>5</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>4</DenounceWillingness>
+			<DoFWillingness>7</DoFWillingness>
+			<Loyalty>7</Loyalty>
+			<Neediness>4</Neediness>
+			<Forgiveness>7</Forgiveness>
+			<Chattiness>6</Chattiness>
+			<Meanness>3</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -184509,6 +185110,13 @@
 			<Type>PLAYERCOLOR_PARAGUAY</Type>
 			<PrimaryColor>COLOR_PLAYER_PARAGUAY_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_PARAGUAY_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>PLAYERCOLOR_OREGON</Type>
+			<PrimaryColor>COLOR_PLAYER_OREGON_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_OREGON_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors> 
@@ -228905,6 +229513,14 @@
 			<ShortDescription>TXT_KEY_TRAIT_PARAGUAY_SHORT</ShortDescription>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>TRAIT_OREGON</Type>
+			<Description>TXT_KEY_TRAIT_OREGON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_OREGON_SHORT</ShortDescription>
+			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 	</Traits> 
 
 	<Table name="TurnTimers">
@@ -230967,6 +231583,12 @@
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 			<SelectionSound>AS2D_SELECT_HORSEMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_HORSEMAN</FirstSelectionSound>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
 		</Row>
 	</UnitGameplay2DScripts> 
 
@@ -264922,6 +265544,19 @@
 			<PediaEntry>TXT_KEY_PROMOTION_PARAGUAY_MBARETE</PediaEntry>
 			<FriendlyLandsModifier>20</FriendlyLandsModifier>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>PROMOTION_OREGON_SETTLER</Type>
+			<Description>TXT_KEY_PROMOTION_OREGON_SETTLER</Description>
+			<Help>TXT_KEY_PROMOTION_OREGON_SETTLER_HELP</Help>
+			<PortraitIndex>33</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OREGON_SETTLER</PediaEntry>
+			<MovesChange>1</MovesChange>
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -270300,6 +270935,19 @@
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 			<BuildType>BUILD_CITADEL</BuildType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_FAST_WORKER</UnitType>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_CALI_WORKER</UnitType>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+		</Row>
 	</Unit_Builds> 
 
 	<Table name="Unit_ClassUpgrades">
@@ -272967,6 +273615,17 @@
 			<FlavorType>FLAVOR_MOBILE</FlavorType>
 			<Flavor>7</Flavor>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
 	</Unit_Flavors> 
 
 	<Table name="Unit_FreePromotions">
@@ -275262,6 +275921,11 @@
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 			<PromotionType>PROMOTION_PARAGUAY_MBARETE</PromotionType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
 		</Row>
 	</Unit_FreePromotions> 
 
@@ -286346,6 +287010,37 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
 			<UnitFlagAtlas>PARAGUAY_MBARETE_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>UNIT_OREGON_WAGON_TRAIN</Type>
+			<Description>TXT_KEY_UNIT_OREGON_WAGON_TRAIN</Description>
+			<Civilopedia>TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN</Help>
+			<Cost>64</Cost>
+			<Moves>1</Moves>
+			<Immobile>true</Immobile>
+			<Class>UNITCLASS_CARAVAN</Class>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_TRADE_UNIT</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Mechanized>true</Mechanized>
+			<PrereqTech>TECH_ANIMAL_HUSBANDRY</PrereqTech>
+			<HurryCostModifier>20</HurryCostModifier>
+			<AdvancedStartCost>10</AdvancedStartCost>
+			<CombatLimit>0</CombatLimit>
+			<Trade>true</Trade>
+			<XPValueDefense>3</XPValueDefense>
+			<NoMaintenance>true</NoMaintenance>
+			<UnitArtInfo>ART_DEF_UNIT_CARAVAN</UnitArtInfo>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<UnitFlagIconOffset>3</UnitFlagIconOffset>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 
