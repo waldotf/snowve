@@ -13064,6 +13064,12 @@
 			<TileType>Unit</TileType>
 			<Asset>SV_CargoShip.dds</Asset>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_PARAGUAY_MBARETE</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>sv_caraya.dds</Asset>
+		</Row>
 	</ArtDefine_StrategicView> 
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14725,6 +14731,12 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ATLANTIS_CARGO_SHIP</UnitMemberInfoType>
 			<NumMembers>1</NumMembers>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_PARAGUAY_MBARETE</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberInfoType>
+			<NumMembers>3</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos> 
 
 	<ArtDefine_UnitInfos>
@@ -15855,6 +15867,12 @@
 			<Formation>DefaultCavalry</Formation>
 			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
 			<PortraitIndex>2</PortraitIndex>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>ART_DEF_UNIT_PARAGUAY_MBARETE</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>DefaultCavalry</Formation>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -18624,6 +18642,14 @@
 			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag>
 			<MissTargetSlopRadius>10.0</MissTargetSlopRadius>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<WeaponTypeTag>BULLET</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>BULLET</WeaponTypeSoundOverrideTag>
+		</Row>
 	</ArtDefine_UnitMemberCombatWeapons> 
 
 	<ArtDefine_UnitMemberCombats>
@@ -21293,6 +21319,23 @@
 			<EnableActions>Idle Death BombardDefend Run</EnableActions>
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<ShortMoveRadius>24</ShortMoveRadius>
+			<ShortMoveRate>0.34999999403954</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15</TurnFacingRateMin>
+			<TurnFacingRateMax>20</TurnFacingRateMax>
+			<TargetHeight>12</TargetHeight>
+			<HasShortRangedAttack>1</HasShortRangedAttack>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<ReformBeforeCombat>1</ReformBeforeCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+		</Row>
 	</ArtDefine_UnitMemberCombats> 
 
 	<ArtDefine_UnitMemberInfos>
@@ -23542,6 +23585,14 @@
 			<Model>Cargo_Ship_Early.fxsxml</Model>
 			<MaterialTypeTag>WOOD</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>WOODLRG</MaterialTypeSoundOverrideTag>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</Type>
+			<Scale>0.11999999731779</Scale>
+			<Model>aca_caraya.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
 		</Row>
 	</ArtDefine_UnitMemberInfos> 
 
@@ -37334,6 +37385,27 @@
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
 	</Building_Flavors> 
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -37837,6 +37909,23 @@
 		<Row>
 			<BuildingType>BUILDING_KYAWWAT</BuildingType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
 		</Row>
 	</Building_LocalResourceOrs> 
 
@@ -40987,6 +41076,55 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<ResourceType>RESOURCE_MAIZE</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_ResourceYieldChanges> 
 
 	<Table name="Building_ResourceYieldModifiers">
@@ -41827,6 +41965,17 @@
 			<BuildingType>BUILDING_QIN_CAST_IRON_FORGE</BuildingType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 			<Modifier>20</Modifier>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<Modifier>15</Modifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>15</Modifier>
 		</Row>
 	</Building_UnitCombatProductionModifiers> 
 	
@@ -50295,6 +50444,23 @@
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>TIKAL_ATLAS</IconAtlas>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>BUILDING_PARAGUAY_ESTANCIAS</Type>
+			<Description>TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS</Description>
+			<Civilopedia>TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_HELP</Help>
+			<GoldMaintenance>1</GoldMaintenance>
+			<Cost>100</Cost>
+			<HurryCostModifier>25</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag>
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+			<PortraitIndex>7</PortraitIndex>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+		</Row>
 	</Buildings> 
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -53523,6 +53689,12 @@
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+			<BuildingType>BUILDING_PARAGUAY_ESTANCIAS</BuildingType>
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -71217,6 +71389,87 @@
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_TIKAL_20</CityName>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_PARAGUAY_20</CityName>
+		</Row>
 	</Civilization_CityNames> 
 
 	<Table name="Civilization_DisableTechs">
@@ -71825,6 +72078,11 @@
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -72396,6 +72654,11 @@
 		<!-- Tikal -->
 		<Row>
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs> 
@@ -73263,6 +73526,13 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits> 
 
 	<Table name="Civilization_Leaders">
@@ -73840,6 +74110,11 @@
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<LeaderheadType>LEADER_CHAK_TOK_ICHAAK</LeaderheadType>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<LeaderheadType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderheadType>
+		</Row>
 	</Civilization_Leaders> 
 
 	<Table name="Civilization_Religions">
@@ -74391,6 +74666,11 @@
 		<!-- Tikal -->
 		<Row>
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
 		</Row>
 	</Civilization_Religions> 
@@ -79979,6 +80259,47 @@
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_TIKAL_10</SpyName>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_PARAGUAY_10</SpyName>
+		</Row>
 	</Civilization_SpyNames> 
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -80979,6 +81300,12 @@
 			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<CivilizationType>CIVILIZATION_PARAGUAY</CivilizationType>
+			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -84153,6 +84480,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_TIKAL_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Tikal_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Aztec</SoundtrackTag>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>CIVILIZATION_PARAGUAY</Type>
+			<Description>TXT_KEY_CIV_PARAGUAY_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_PARAGUAY</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_PARAGUAY_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_PARAGUAY_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_PARAGUAY</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_BRAZIL</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
+			<ArtStyleSuffix>_AMER</ArtStyleSuffix>
+			<ArtStylePrefix>AMERICAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
+			<AlphaIconAtlas>PARAGUAY_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>generic_map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_PARAGUAY_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Paraguay_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>Brazil</SoundtrackTag>
 		</Row>
 	</Civilizations> 
 
@@ -87621,6 +87970,21 @@
 			<Red>0.1</Red>
 			<Green>0.38</Green>
 			<Blue>0.3</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>COLOR_PLAYER_PARAGUAY_ICON</Type>
+			<Red>0.97</Red>
+			<Green>0.97</Green>
+			<Blue>0.95</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_PARAGUAY_BACKGROUND</Type>
+			<Red>0.0</Red>
+			<Green>0.22</Green>
+			<Blue>0.56</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors> 
@@ -134542,6 +134906,112 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Atlas>PARAGUAY_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ParaguayAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ParaguayAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ParaguayAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ParaguayAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ParaguayAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ParaguayAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ParaguayAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ParaguayAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ParaguayAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>ParaguayAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ParaguayAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ParaguayAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>ParaguayAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>ParaguayAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PARAGUAY_MBARETE_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ParaguayMbareteFlag_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -164838,6 +165308,197 @@
 			<FlavorType>FLAVOR_TOURISM</FlavorType>
 			<Flavor>5</Flavor>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
 	</Leader_Flavors> 
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -168145,6 +168806,11 @@
 		<Row>
 			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
 			<TraitType>TRAIT_TIKAL</TraitType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<LeaderType>LEADER_FRANCISCO_SOLANO_LOPEZ</LeaderType>
+			<TraitType>TRAIT_PARAGUAY</TraitType>
 		</Row>
 	</Leader_Traits> 
 
@@ -171578,6 +172244,29 @@
 			<Meanness>6</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>TIKAL_ATLAS</IconAtlas>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>LEADER_FRANCISCO_SOLANO_LOPEZ</Type>
+			<Description>TXT_KEY_LEADER_FRANCISCO_SOLANO_LOPEZ</Description>
+			<Civilopedia>TXT_KEY_LEADER_FRANCISCO_SOLANO_LOPEZ_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ</CivilopediaTag>
+			<ArtDefineTag>Brazil_Pedro_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>4</WonderCompetitiveness>
+			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
+			<Boldness>9</Boldness>
+			<DiploBalance>3</DiploBalance>
+			<WarmongerHate>5</WarmongerHate>
+			<DenounceWillingness>7</DenounceWillingness>
+			<DoFWillingness>3</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>2</Forgiveness>
+			<Chattiness>4</Chattiness>
+			<Meanness>7</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -183763,6 +184452,13 @@
 			<Type>PLAYERCOLOR_TIKAL</Type>
 			<PrimaryColor>COLOR_PLAYER_TIKAL_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_TIKAL_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>PLAYERCOLOR_PARAGUAY</Type>
+			<PrimaryColor>COLOR_PLAYER_PARAGUAY_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_PARAGUAY_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors> 
@@ -228152,6 +228848,13 @@
 			<Description>TXT_KEY_TRAIT_TIKAL</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TIKAL_SHORT</ShortDescription>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>TRAIT_PARAGUAY</Type>
+			<Description>TXT_KEY_TRAIT_PARAGUAY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PARAGUAY_SHORT</ShortDescription>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 	</Traits> 
 
 	<Table name="TurnTimers">
@@ -230208,6 +230911,12 @@
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 			<SelectionSound>AS2D_SELECT_ARCHER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_ARCHER</FirstSelectionSound>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<SelectionSound>AS2D_SELECT_HORSEMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_HORSEMAN</FirstSelectionSound>
 		</Row>
 	</UnitGameplay2DScripts> 
 
@@ -264150,6 +264859,20 @@
 			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7</PediaEntry>
 			<RangedAttackModifier>1567</RangedAttackModifier>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>PROMOTION_PARAGUAY_MBARETE</Type>
+			<Description>TXT_KEY_PROMOTION_PARAGUAY_MBARETE</Description>
+			<Help>TXT_KEY_PROMOTION_PARAGUAY_MBARETE_HELP</Help>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<LostWithUpgrade>true</LostWithUpgrade>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_PARAGUAY_MBARETE</PediaEntry>
+			<FriendlyLandsModifier>20</FriendlyLandsModifier>
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -268499,6 +269222,15 @@
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 			<UnitAIType>UNITAI_GENERAL</UnitAIType>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
+		</Row>
 	</Unit_AITypes> 
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -270255,6 +270987,11 @@
 		<Row>
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<UnitClassType>UNITCLASS_ANTI_TANK_RIFLE</UnitClassType>
 		</Row>
 	</Unit_ClassUpgrades> 
 
@@ -272164,6 +272901,22 @@
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 			<FlavorType>FLAVOR_DEFENSE</FlavorType>
 			<Flavor>1</Flavor>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>7</Flavor>
 		</Row>
 	</Unit_Flavors> 
 
@@ -274440,6 +275193,27 @@
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 			<PromotionType>PROMOTION_LOGISTICS</PromotionType>
 		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<PromotionType>PROMOTION_CITY_PENALTY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<PromotionType>PROMOTION_AMBUSH_FORMATION_1</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<PromotionType>PROMOTION_PARAGUAY_MBARETE</PromotionType>
+		</Row>
 	</Unit_FreePromotions> 
 
 	<Table name="Unit_GreatPersons">
@@ -274893,6 +275667,12 @@
 		<Row>
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Cost>1</Cost>
 		</Row>
 	</Unit_ResourceQuantityRequirements> 
@@ -285483,6 +286263,39 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>TIKAL_ATLAS</IconAtlas>
 			<UnitFlagAtlas>TIKAL_AJAW_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<!-- Paraguay -->
+		<Row>
+			<Type>UNIT_PARAGUAY_MBARETE</Type>
+			<Description>TXT_KEY_UNIT_PARAGUAY_MBARETE</Description>
+			<Civilopedia>TXT_KEY_UNIT_PARAGUAY_MBARETE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_PARAGUAY_MBARETE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_PARAGUAY_MBARETE</Help>
+			<Combat>23</Combat>
+			<Cost>190</Cost>
+			<FaithCost>488</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>4</Moves>
+			<Class>UNITCLASS_LANCER</Class>
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqTech>TECH_METALLURGY</PrereqTech>
+			<ObsoleteTech>TECH_BALLISTICS</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_ANTI_TANK_RIFLE</GoodyHutUpgradeUnitClass>
+			<AdvancedStartCost>30</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_PARAGUAY_MBARETE</UnitArtInfo>
+			<MoveRate>QUADRUPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>PARAGUAY_ATLAS</IconAtlas>
+			<UnitFlagAtlas>PARAGUAY_MBARETE_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 

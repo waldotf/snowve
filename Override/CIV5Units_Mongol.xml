@@ -145784,5 +145784,169 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Jasaw Chan K'awiil II</Text>
 		</Replace>
 
+		<!-- Paraguay -->
+		<Replace Tag="TXT_KEY_CIV_PARAGUAY_DESC">
+			<Text>Republic of Paraguay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_PARAGUAY_SHORT_DESC">
+			<Text>Paraguay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_PARAGUAY_ADJECTIVE">
+			<Text>Paraguayan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_FRANCISCO_SOLANO_LOPEZ">
+			<Text>Francisco Solano López</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_PARAGUAY_SHORT">
+			<Text>Baluarte Guaraní</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_PARAGUAY">
+			<Text>Enemy land units spend 1 extra [ICON_MOVES] Movement for each tile they enter in Paraguayan territory. Paraguayan land units spend 50% more [ICON_MOVES] Movement for each tile they enter in enemy territory. Only applies between players at war.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE">
+			<Text>Mbareté</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_PARAGUAY_MBARETE">
+			<Text>Unique Paraguayan Lancer. Weaker than the Lancer (23 instead of 26 [ICON_STRENGTH] Combat Strength) and cheaper to build, but +20% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE_STRATEGY">
+			<Text>The Mbareté replaces the Lancer. Outside its borders it is weaker than a Lancer, but in friendly territory its +20% bonus makes it stronger (27.6 [ICON_STRENGTH]). Use it to strike enemy units that have been slowed down inside Paraguay. The bonus is lost on upgrade.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE_TEXT">
+			<Text>In Guaraní, mbarete means strong or powerful. During the War of the Triple Alliance (1864-1870), Paraguayan cavalrymen often fought with lances and sabres alone, as firearms were scarce. Mounted on small horses and at home in the marshes, forests and grasslands of their country, they harassed the far larger armies of Brazil, Argentina and Uruguay for five years.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_PARAGUAY_MBARETE">
+			<Text>Mbareté</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_PARAGUAY_MBARETE_HELP">
+			<Text>+20% [ICON_STRENGTH] Combat Strength in friendly territory. Lost on upgrade.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS">
+			<Text>Red de Estancias</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_HELP">
+			<Text>+15% [ICON_PRODUCTION] Production when building Mounted Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produces +2 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. Each source of [ICON_RES_MAIZE] Maize produces +2 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE][NEWLINE]City must have at least one of these resources improved.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_STRATEGY">
+			<Text>The Red de Estancias replaces the Stable. Each Stable resource gives +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production more than with the Stable, so it pays off in any city with pastures, not only in those that build Mounted Units.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_TEXT">
+			<Text>After independence, the Paraguayan state took over the old Jesuit and church ranches and founded new ones. These estancias de la patria raised cattle and horses on a large scale, fed the army and supplied the state with hides for export. In the war against the Triple Alliance they provided much of the meat and many of the horses with which Paraguay held out for five years.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_PARAGUAY_TEXT">
+			<Text>Hail, Marshal Francisco Solano López, President of the Republic of Paraguay! Your father and Dr. Francia before him built a nation apart, between the great rivers Paraná and Paraguay: a state with its own foundries, its own railway and the largest army in South America. Now the empire of Brazil and the republic of Argentina press against your borders, and the small republic of Uruguay is in their hands. Behind the trenches of Humaitá and Curupayty your soldiers wait for the invader. Will Paraguay stand, or will it fall to the Triple Alliance?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_PARAGUAY_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_PARAGUAY_TEXT_1">
+			<Text>Paraguay declared its independence from Spain in 1811. Its first ruler, José Gaspar Rodríguez de Francia, closed the country to the outside world for almost thirty years and made the state the owner of most of the land. His successor Carlos Antonio López opened Paraguay again and modernized it with foreign engineers: an iron foundry, a shipyard, one of the first railways in South America and the fortress of Humaitá on the Paraguay River. In 1864 his son Francisco Solano López intervened in a civil war in Uruguay and went to war with Brazil and Argentina. The War of the Triple Alliance lasted until 1870 and was the bloodiest in the history of South America. The Paraguayans repelled the allies at Curupayty in 1866 and held Humaitá until 1868, but in the end Asunción was occupied and López was killed at Cerro Corá. Paraguay lost a large part of its territory and of its population. In the Chaco War against Bolivia (1932-1935) it won back the Chaco Boreal. Today Paraguay is one of the few countries where an indigenous language, Guaraní, is spoken by most of the people.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_FRANCISCO_SOLANO_LOPEZ_PEDIA">
+			<Text>Francisco Solano López was born in 1827 in Asunción, the eldest son of Carlos Antonio López. He became a brigadier general at eighteen and in 1853 travelled to Europe, where he bought weapons and ships and hired engineers for his country. When his father died in 1862, he became president. Two years later he went to war to protect Uruguay against Brazil, and when Argentina refused to let his army cross its territory, against Argentina too. The Triple Alliance of Brazil, Argentina and Uruguay was far stronger, but López fought on for more than five years, retreating into the interior of the country with the remnants of his army. He was killed by Brazilian soldiers at Cerro Corá on 1 March 1870, reportedly saying "¡Muero con mi patria!", "I die with my country!" He is still a controversial figure: a national hero to many Paraguayans, a tyrant to others.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_NAME">
+			<Text>Francisco Solano López</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_SUBTITLE">
+			<Text>President of Paraguay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_LIVED">
+			<Text>1827 - 1870 AD</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_TITLES_1">
+			<Text>Mariscal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_1">
+			<Text>Asunción</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_2">
+			<Text>Humaitá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_3">
+			<Text>Villarrica</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_4">
+			<Text>Concepción</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_5">
+			<Text>Encarnación</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_6">
+			<Text>Pilar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_7">
+			<Text>Luque</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_8">
+			<Text>Caacupé</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_9">
+			<Text>Paraguarí</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_10">
+			<Text>San Pedro</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_11">
+			<Text>Piribebuy</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_12">
+			<Text>Caazapá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_13">
+			<Text>Itauguá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_14">
+			<Text>Areguá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_15">
+			<Text>Yaguarón</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_16">
+			<Text>Ybycuí</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_17">
+			<Text>Itá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_18">
+			<Text>San Lorenzo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_19">
+			<Text>Coronel Oviedo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_20">
+			<Text>Cerro Corá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_1">
+			<Text>José</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_2">
+			<Text>Bernardino</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_3">
+			<Text>Elisa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_4">
+			<Text>Juan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_5">
+			<Text>Rosa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_6">
+			<Text>Vicente</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_7">
+			<Text>Francisca</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_8">
+			<Text>Pedro</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_9">
+			<Text>Ramona</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_10">
+			<Text>Antonio</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>
