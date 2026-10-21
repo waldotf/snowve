@@ -228507,8 +228507,6 @@
 		<!--blehclean-->
 <Column name="ConvertDomain" type="text" default="NULL" reference="Domains(Type)" />
 <Column name="ConvertDomainUnit" type="text" default="NULL" reference="Units(Type)" />
-		<!-- Atlantis: only read by a DLL with tools/dll/SkirmRiverCrossing.txt -->
-		<Column name="RiverCrossingNoMovementPenalty" type="boolean" default="false" />
 
 	</Table>
 	<UnitPromotions>
@@ -262161,7 +262159,8 @@
 			<LostWithUpgrade>true</LostWithUpgrade>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN</PediaEntry>
-			<RiverCrossingNoMovementPenalty>true</RiverCrossingNoMovementPenalty>
+			<Amphib>true</Amphib>
+			<River>true</River>
 		</Row>
 		<Row>
 			<Type>PROMOTION_ATLANTIS_RIVERBANK</Type>

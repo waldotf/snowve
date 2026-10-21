@@ -145052,10 +145052,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>River Guardian</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_RIVER_GUARDIAN">
-			<Text>Unique Atlantean Spearman. +1 [ICON_MOVES] Movement. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. All of these are lost on upgrade.</Text>
+			<Text>Unique Atlantean Spearman. +1 [ICON_MOVES] Movement. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. Amphibious: no penalty when attacking across a river or from the sea. All of these are lost on upgrade.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_STRATEGY">
-			<Text>The River Guardian replaces the Spearman. Its extra Movement lets it reach threatened river valleys quickly, and it fights best on River tiles. Like the Spearman, it is strong against mounted units.</Text>
+			<Text>The River Guardian replaces the Spearman. Its extra Movement lets it reach threatened river valleys quickly, it fights best on River tiles, and it attacks across rivers without penalty. Like the Spearman, it is strong against mounted units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_TEXT">
 			<Text>The river valleys of Atlantis carried its grain and its trade. The River Guardians patrolled the banks and fords, wading through marsh and flood plain where heavier troops could not follow.</Text>
@@ -145064,10 +145064,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Atlantean Cargo Ship</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_CARGO_SHIP">
-			<Text>Unique Atlantean Caravan. Its internal [ICON_INTERNATIONAL_TRADE] Trade Routes over land bring as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship's, twice a Caravan's.</Text>
+			<Text>Unique Atlantean Caravan. Its internal [ICON_INTERNATIONAL_TRADE] Trade Routes over land bring as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship's (at the start 7 [ICON_FOOD] Food instead of a Caravan's 3.5).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_STRATEGY">
-			<Text>The Atlantean Cargo Ship replaces the Caravan. Send it on internal Trade Routes: over land it brings as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship, plus [ICON_CULTURE] Culture. The Trade Route screens show a Caravan's yield; the extra appears in the destination City from the next turn on.</Text>
+			<Text>The Atlantean Cargo Ship replaces the Caravan. Send it on internal Trade Routes: over land it brings as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship, plus [ICON_CULTURE] Culture. The Trade Route Overview shows only a Caravan's yield; the destination City lists the rest as Atlantean Trade.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_TEXT">
 			<Text>Atlantean merchants did not stop at the shore. Their ships were hauled along rivers and over the land on rollers, so the same hulls that crossed the shallow sea also reached the inland cities.</Text>
@@ -145076,7 +145076,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>River Guardian</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN_HELP">
-			<Text>Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. Lost on upgrade.</Text>
+			<Text>Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. No penalty when attacking across a river or from the sea. Lost on upgrade.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK">
 			<Text>Riverbank</Text>

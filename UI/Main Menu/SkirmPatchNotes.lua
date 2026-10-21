@@ -28,7 +28,7 @@ g_PatchNotes = {
 		{
 			Header = "New Civilization",
 			Entries = {
-				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans: land Trade Routes that bring as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, all lost on upgrade.",
+				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans: land Trade Routes that bring as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, Amphibious (no penalty attacking across rivers or from the sea), all lost on upgrade.",
 			},
 		},
 		{
