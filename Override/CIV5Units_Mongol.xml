@@ -145548,5 +145548,241 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Tertulla</Text>
 		</Replace>
 
+		<!-- Tikal -->
+		<Replace Tag="TXT_KEY_CIV_TIKAL_DESC">
+			<Text>Kingdom of Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TIKAL_SHORT_DESC">
+			<Text>Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TIKAL_ADJECTIVE">
+			<Text>Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CHAK_TOK_ICHAAK">
+			<Text>Chak Tok Ich'aak I</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TIKAL_SHORT">
+			<Text>Mutal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TIKAL">
+			<Text>Jungle tiles provide +2 [ICON_PRODUCTION] Production.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH">
+			<Text>K'uh Nah</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_HELP">
+			<Text>+1 [ICON_PEACE] Faith. Jungle tiles worked by this City provide +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_STRATEGY">
+			<Text>The K'uh Nah replaces the Shrine. Besides the Shrine's +1 [ICON_PEACE] Faith, every Jungle tile the City works gives +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture, so cities in the rainforest found a Pantheon early and grow their borders quickly.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_TEXT">
+			<Text>K'uh nah, "god house", is how the Classic Maya named the temples on top of their pyramids. At Tikal they rise above the rainforest canopy: Temple I, the tomb of the king Jasaw Chan K'awiil, stands 47 metres high over the Great Plaza. Inside the small rooms at the summit, priests and kings burned incense, let their own blood and called on the gods and ancestors.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW">
+			<Text>Ajaw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TIKAL_AJAW">
+			<Text>Unique Tikal Great General. Fights as a ranged unit and gives nearby units the Great General's combat bonus. Has Logistics and March, and its kills give [ICON_CULTURE] Culture. Its [ICON_RANGE_STRENGTH] Ranged Combat Strength grows with the era: 12, 19, 25, 32, 43, 75, 120, 200.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW_STRATEGY">
+			<Text>The Ajaw replaces the Great General. It cannot be trained; it is earned like a Great General and gives the same bonus to nearby units. Unlike a Great General it can attack from range, twice a turn, and move after attacking. Each enemy it kills gives [ICON_CULTURE] Culture equal to that unit's [ICON_STRENGTH] Combat Strength. Its [ICON_RANGE_STRENGTH] Ranged Combat Strength rises in every era, and its [ICON_STRENGTH] Combat Strength in defense rises in the Medieval, Renaissance, Industrial and Modern eras. It cannot share a tile with another military unit, and it can still build a Citadel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW_TEXT">
+			<Text>Ajaw, "lord", was the title of Maya rulers; the greatest of them were k'uhul ajaw, "holy lord". A king of Tikal was priest, judge and war leader at once. Monuments show him in full war dress, holding the spear-thrower and darts brought to Tikal from Teotihuacan, with a captive bound at his feet. Victories were celebrated with the capture and sacrifice of enemy nobles, and the ruler who took them earned titles that he carried for the rest of his life.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_TIKAL_TEXT">
+			<Text>Hail, Chak Tok Ich'aak, Holy Lord of Mutal! In the heart of the rainforest your ancestors raised temples of stone above the trees, and your city became the greatest of the Maya lowlands. Your palace stands at the center of the Central Acropolis, and your sons will honor it for centuries. But strangers from the great city of Teotihuacan are marching east, and rival kings in Calakmul and Caracol wait for Tikal to fall. Lead your warriors through the jungle, Ajaw. Will your dynasty endure, and will the temples of Mutal still rise above the forest when the long count turns?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TIKAL_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TIKAL_TEXT_1">
+			<Text>Tikal lies in the rainforest of the Peten in northern Guatemala. Its people called their kingdom Mutal, a name written with the knotted-hair emblem glyph. The site was settled before 800 BC, and in the last centuries BC its builders raised the first great pyramids. Around the first century AD Yax Ehb Xook founded the dynasty that ruled Tikal for some eight hundred years. In 378 AD, on the day the king Chak Tok Ich'aak I died, the warrior Siyaj K'ak' arrived from Teotihuacan in central Mexico, and a new king, Yax Nuun Ahiin, was placed on the throne. Under his successors Tikal dominated the central lowlands. In 562 it was defeated by Caracol, an ally of its great rival Calakmul, and for more than a century no new monuments were raised. In 695 the king Jasaw Chan K'awiil defeated Calakmul, and in the following decades Tikal built its most famous temples. In the ninth century its power faded, as did that of the other cities of the southern lowlands; the last dated monument was set up in 869, and by the end of the tenth century the city was abandoned to the forest.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CHAK_TOK_ICHAAK_PEDIA">
+			<Text>Chak Tok Ich'aak I was the fourteenth king in the dynastic line of Tikal and ruled from about 360 AD. His name is often translated as "Great Jaguar Paw" or "Great Burning Claw". On Stela 39 he stands over a bound captive. His palace in the Central Acropolis was not built over, as most royal buildings were, but kept and honored by the kings who came after him. He died on 14 January 378, the same day the warrior Siyaj K'ak' arrived from Teotihuacan. Whether he was killed in battle or by the newcomers is not known; within a year Siyaj K'ak' had placed Yax Nuun Ahiin, son of a Teotihuacan lord, on the throne of Tikal.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_NAME">
+			<Text>Chak Tok Ich'aak I</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_SUBTITLE">
+			<Text>Holy Lord of Mutal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_LIVED">
+			<Text>died 378 AD</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_TITLES_1">
+			<Text>K'uhul Mutal Ajaw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1">
+			<Text>Ajaw of the Classical Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1_HELP">
+			<Text>+58% [ICON_RANGE_STRENGTH] Ranged Combat Strength (19 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2">
+			<Text>Ajaw of the Medieval Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2_HELP">
+			<Text>+108% [ICON_RANGE_STRENGTH] Ranged Combat Strength (25 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3">
+			<Text>Ajaw of the Renaissance Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3_HELP">
+			<Text>+167% [ICON_RANGE_STRENGTH] Ranged Combat Strength (32 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4">
+			<Text>Ajaw of the Industrial Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4_HELP">
+			<Text>+258% [ICON_RANGE_STRENGTH] Ranged Combat Strength (43 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5">
+			<Text>Ajaw of the Modern Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5_HELP">
+			<Text>+525% [ICON_RANGE_STRENGTH] Ranged Combat Strength (75 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6">
+			<Text>Ajaw of the Atomic Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6_HELP">
+			<Text>+900% [ICON_RANGE_STRENGTH] Ranged Combat Strength (120 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7">
+			<Text>Ajaw of the Information Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7_HELP">
+			<Text>+1567% [ICON_RANGE_STRENGTH] Ranged Combat Strength (200 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_1">
+			<Text>Mutal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_2">
+			<Text>Nakum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_3">
+			<Text>El Zotz</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_4">
+			<Text>Holmul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_5">
+			<Text>Rio Azul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_6">
+			<Text>Xultun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_7">
+			<Text>Bejucal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_8">
+			<Text>Motul de San Jose</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_9">
+			<Text>Ixlu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_10">
+			<Text>Topoxte</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_11">
+			<Text>Ucanal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_12">
+			<Text>Jimbal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_13">
+			<Text>Zacpeten</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_14">
+			<Text>Uolantun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_15">
+			<Text>Aguateca</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_16">
+			<Text>Tamarindito</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_17">
+			<Text>Machaquila</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_18">
+			<Text>Ixkun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_19">
+			<Text>El Encanto</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_20">
+			<Text>Sacul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_1">
+			<Text>Yax Ehb Xook</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_2">
+			<Text>Une' B'ahlam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_3">
+			<Text>K'inich Muwaan Jol</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_4">
+			<Text>Lady of Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_5">
+			<Text>Bird Claw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_6">
+			<Text>Animal Skull</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_7">
+			<Text>Tun Kaywak</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_8">
+			<Text>Foliated Jaguar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_9">
+			<Text>Animal Headdress</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_10">
+			<Text>Dark Sun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_1">
+			<Text>Siyaj K'ak'</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_2">
+			<Text>Yax Nuun Ahiin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_3">
+			<Text>Siyaj Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_4">
+			<Text>K'an Chitam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_5">
+			<Text>Chak Tok Ich'aak II</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_6">
+			<Text>Kaloomte' B'ahlam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_7">
+			<Text>Wak Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_8">
+			<Text>Nuun Ujol Chaak</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_9">
+			<Text>Jasaw Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_10">
+			<Text>Yik'in Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_11">
+			<Text>Yax Nuun Ahiin II</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_12">
+			<Text>Jasaw Chan K'awiil II</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>

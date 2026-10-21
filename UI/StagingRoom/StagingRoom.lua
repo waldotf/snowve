@@ -2592,7 +2592,8 @@ local acivs = {
 	"Soviet Union",
 	"Polynesia",
     "Zulu",
-	"Brunei"
+	"Brunei",
+	"Tikal"
 }
 
 local bcivs = {
