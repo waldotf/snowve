@@ -145217,5 +145217,172 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Rhode</Text>
 		</Replace>
 
+		<!-- Qin -->
+		<Replace Tag="TXT_KEY_CIV_QIN_DESC">
+			<Text>Qin Empire</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_QIN_SHORT_DESC">
+			<Text>Qin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_QIN_ADJECTIVE">
+			<Text>Qin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_QIN_SHI_HUANG">
+			<Text>Qin Shi Huang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_QIN_SHORT">
+			<Text>Legalist Statecraft</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_QIN">
+			<Text>When one of your units is killed, gain [ICON_CULTURE] Culture equal to its base [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_QIN_LEGALIST_POPUP">
+			<Text>+{1_Num} [ICON_CULTURE]</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE">
+			<Text>Cast Iron Forge</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_HELP">
+			<Text>+15% [ICON_PRODUCTION] Production when building Land Units and another +20% when building Melee units. Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [ICON_PRODUCTION] Production. Melee units trained in this City are Mass Produced: -10% [ICON_STRENGTH] Combat Strength.[NEWLINE][NEWLINE]Unlike the Forge it replaces, it is available with Engineering and does not need a source of [ICON_RES_IRON] Iron nearby.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_STRATEGY">
+			<Text>The Cast Iron Forge replaces the Forge. It comes earlier, with Engineering, and needs no Iron. Melee units are built faster here, but they are Mass Produced and fight 10% weaker, so it pays off when numbers matter more than quality.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_TEXT">
+			<Text>Chinese smiths cast iron in moulds centuries before it was common in the West. In the state workshops of Qin, weapons were made to standard measures and inscribed with the names of the official in charge and of the craftsman who made them, so that poor work could be traced and punished. The result was an arsenal large enough to equip the armies that unified China.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_QIN_MASS_PRODUCED">
+			<Text>Mass Produced</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_QIN_MASS_PRODUCED_HELP">
+			<Text>-10% [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING">
+			<Text>Nu Bing</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_QIN_NU_BING">
+			<Text>Unique Qin Composite Bowman. Starts with Cover I and Ambush Formation I and keeps them when upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_STRATEGY">
+			<Text>The Nu Bing replaces the Composite Bowman. Cover I protects it from ranged attacks, and Ambush Formation I makes it stronger against Mounted and Armor units. Both promotions stay with it when it upgrades to a Crossbowman and beyond.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_TEXT">
+			<Text>The nu bing were the crossbowmen of the Qin armies. Their bronze trigger mechanisms were cast to standard measures, so a broken part could be replaced from any armoury. In battle they are thought to have shot in alternating ranks, one rank loosing while the next reloaded. In the tomb of the First Emperor, a formation of kneeling and standing crossbowmen still guards the second pit of the Terracotta Army.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_QIN_TEXT">
+			<Text>Hail, Ying Zheng, King of Qin! From the valley of the Wei River your armies march east against the six Warring States. Han, Zhao, Wei, Chu, Yan and Qi will fall one after another, and you will take a title no one has held before: Shi Huangdi, the First Emperor. One script, one currency, one law and one measure for all under Heaven; roads and canals across the land, and a great wall against the nomads of the north. But the empire must outlast its founder. Will your dynasty endure ten thousand generations?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_QIN_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_QIN_TEXT_1">
+			<Text>Qin began as a small state on the western frontier of the Zhou kingdom, in the valley of the Wei River. In the 4th century BC the minister Shang Yang reformed it along Legalist lines: strict laws applied to everyone, rewards for farming and for merit in war, and punishment for whole groups of households when one of them broke the law. Qin grew into the strongest of the Warring States, and between 230 and 221 BC King Ying Zheng conquered the other six. He proclaimed himself Shi Huangdi, the First Emperor, divided the empire into commanderies run by appointed officials, and standardized writing, coins, weights, measures and even the axle width of carts. Hundreds of thousands of conscripts built roads, canals, the first Great Wall and the Emperor's tomb with its Terracotta Army. The burden was immense. Soon after the First Emperor died in 210 BC, rebellions broke out, and in 206 BC the Qin dynasty fell. Its institutions survived it: the Han and every later dynasty ruled the unified empire that Qin had created, and China still bears its name.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_QIN_SHI_HUANG_PEDIA">
+			<Text>Ying Zheng was born in 259 BC in Handan, where his father was held as a hostage, and became King of Qin at the age of thirteen. After he took power from his regent Lü Buwei, he and his chancellor Li Si conquered the rival states one by one, surviving an attempt on his life by the assassin Jing Ke on the way. In 221 BC he united China and took the title Shi Huangdi, First Emperor. He ruled through law and fear: books of rival schools were burned, and critics were punished. In his later years he sought the elixir of immortality and sent expeditions across the sea to find it. He died in 210 BC on a tour of the east and was buried at Mount Li, guarded by an army of thousands of life-sized clay soldiers.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_NAME">
+			<Text>Qin Shi Huang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_SUBTITLE">
+			<Text>First Emperor of China</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_LIVED">
+			<Text>259 - 210 BC</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_TITLES_1">
+			<Text>Shi Huangdi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_1">
+			<Text>Xi'an</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_2">
+			<Text>Xianyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_3">
+			<Text>Yongcheng</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_4">
+			<Text>Yueyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_5">
+			<Text>Linzi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_6">
+			<Text>Daliang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_7">
+			<Text>Ying</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_8">
+			<Text>Jinyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_9">
+			<Text>Langya</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_10">
+			<Text>Kuaiji</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_11">
+			<Text>Shouchun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_12">
+			<Text>Hanzhong</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_13">
+			<Text>Longxi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_14">
+			<Text>Yunzhong</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_15">
+			<Text>Jiuyuan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_16">
+			<Text>Nanhai</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_17">
+			<Text>Guilin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_18">
+			<Text>Dingtao</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_19">
+			<Text>Pingyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_20">
+			<Text>Lantian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_1">
+			<Text>Li Si</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_2">
+			<Text>Zhao Gao</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_3">
+			<Text>Meng Tian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_4">
+			<Text>Meng Yi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_5">
+			<Text>Wang Jian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_6">
+			<Text>Wang Ben</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_7">
+			<Text>Bai Qi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_8">
+			<Text>Xu Fu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_9">
+			<Text>Lü Buwei</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_10">
+			<Text>Zhang Han</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>
