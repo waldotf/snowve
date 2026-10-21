@@ -289586,7 +289586,7 @@
 			<Cost>26</Cost>
 			<FaithCost>80</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
-			<Moves>3</Moves>
+			<Moves>2</Moves>
 			<Class>UNITCLASS_SCOUT</Class>
 			<CombatClass>UNITCOMBAT_RECON</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
