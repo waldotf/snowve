@@ -26,9 +26,10 @@ g_PatchNotes = {
 			},
 		},
 		{
-			Header = "New Civilization",
+			Header = "New Civilizations",
 			Entries = {
 				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): builds Atlantean Cargo Ships instead of Caravans: land Trade Routes that bring as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. River tiles +1 [ICON_GOLD] Gold after Civil Service, internal Trade Routes +1 [ICON_CULTURE] Culture. River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, all lost on upgrade.",
+				"[COLOR_YELLOW]Triumvirate[ENDCOLOR] (Crassus): all units cost 20% less [ICON_GOLD] Gold to buy, and military units bought with Gold start with 15 XP. +2 [ICON_GOLD] Gold in cities with a garrisoned unit. Legio Mercenaria (Swordsman): cannot be trained, only bought with Gold; as strong as the Legion, builds Roads and Forts, and gains [ICON_GOLD] Gold equal to half the [ICON_STRENGTH] Combat Strength of each enemy it defeats. Cohors Vigilum (Workshop): no maintenance, +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens.",
 			},
 		},
 		{

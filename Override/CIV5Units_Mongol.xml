@@ -145217,5 +145217,169 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Rhode</Text>
 		</Replace>
 
+		<!-- Triumvirate -->
+		<Replace Tag="TXT_KEY_CIV_TRIUMVIRATE_DESC">
+			<Text>First Triumvirate</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TRIUMVIRATE_SHORT_DESC">
+			<Text>Triumvirate</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TRIUMVIRATE_ADJECTIVE">
+			<Text>Triumviral</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CRASSUS">
+			<Text>Marcus Licinius Crassus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TRIUMVIRATE_SHORT">
+			<Text>Amicitia et Clientela</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TRIUMVIRATE">
+			<Text>Units purchased with [ICON_GOLD] Gold cost 20% less. Military units purchased with [ICON_GOLD] Gold start with 15 XP. +2 [ICON_GOLD] Gold in cities with a garrisoned unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA">
+			<Text>Amicitia et Clientela</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA_HELP">
+			<Text>Added to every City by Amicitia et Clientela (Triumvirate): units purchased with [ICON_GOLD] Gold in this City start with 15 XP, and the City produces +2 [ICON_GOLD] Gold while a unit is garrisoned in it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA">
+			<Text>Amicitia et Clientela</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Amicitia et Clientela[ENDCOLOR] (Triumvirate)[NEWLINE][ICON_GOLD] Gold cost of purchasing units reduced by 20%.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM">
+			<Text>Cohors Vigilum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_HELP">
+			<Text>Allows [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization. +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens in the City.[NEWLINE][NEWLINE]Unlike the Workshop it replaces, it has no [ICON_GOLD] Gold maintenance.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_STRATEGY">
+			<Text>The Cohors Vigilum replaces the Workshop. It speeds the City's [ICON_PRODUCTION] Production like a Workshop, costs no maintenance and earns more [ICON_GOLD] Gold the larger the City grows, Gold that buys the units the Triumvirate cannot train.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_TEXT">
+			<Text>Rome had no public fire service in the late Republic. According to Plutarch, Crassus owned more than five hundred slaves who were builders and architects. When a house caught fire, he bought it, and the houses next to it, from owners who sold for almost nothing in their fear, and had his men rebuild them; in this way much of Rome came into his hands. Later retellings add that his own fire brigade put out a fire only once the owner had sold. A public fire service came only under Augustus, who in AD 6 founded the cohortes vigilum: seven cohorts of freedmen that fought fires and kept watch over the city at night.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA">
+			<Text>Legio Mercenaria</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TRIUMVIRATE_LEGIO_MERCENARIA">
+			<Text>Unique Triumvirate Swordsman. Cannot be trained, only bought with [ICON_GOLD] Gold. As strong as the Legion and, like it, can build Roads and Forts. Gains [ICON_GOLD] Gold equal to half the [ICON_STRENGTH] Combat Strength of each enemy unit it defeats.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_STRATEGY">
+			<Text>The Legio Mercenaria replaces the Swordsman. It cannot be built in a City and has to be bought with [ICON_GOLD] Gold, so keep the treasury full. It fights like a Legion, builds Roads and Forts between campaigns, and every enemy it defeats pays back part of its price.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_TEXT">
+			<Text>When the slave army of Spartacus had defeated the consuls, the Senate gave the command to Crassus. He restored discipline among the beaten legions by decimating a unit that had fled, and when Spartacus was cornered in the toe of Italy, Crassus' soldiers dug a ditch and raised a wall across the whole peninsula. The revolt was crushed in 71 BC. Plutarch reports Crassus' saying that no one was rich who could not keep an army on his own income.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_TRIUMVIRATE_TEXT">
+			<Text>Hail, Marcus Licinius Crassus, richest man in Rome! Your fortune rose from the estates of the proscribed and the ashes of burning houses, and with it you crushed the slave army of Spartacus. Now the Republic is held by three men: you, Pompey the Great and Gaius Julius Caesar, bound by a pact that no law created. Gold buys votes, friends and legions, but not glory. That is won in the field, and beyond the Euphrates the riches of the East lie open. Will you buy the world, or win it?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TRIUMVIRATE_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TRIUMVIRATE_TEXT_1">
+			<Text>The First Triumvirate was the private alliance of Gnaeus Pompeius Magnus, Marcus Licinius Crassus and Gaius Julius Caesar, formed in 60 or 59 BC. It had no legal standing. Each of the three wanted something the Senate refused him: Pompey land for his veterans and the approval of his settlement of the East, Crassus relief for the tax farmers of Asia, whose bid had proved too high, and Caesar the consulship and a great command. Together they had the votes, the money and the soldiers to get it. As consul in 59 BC, Caesar passed their laws, by force where needed, and his daughter Julia married Pompey to seal the bond. In 56 BC the three renewed their pact at Luca: Pompey and Crassus became consuls again in 55 BC, Caesar's command in Gaul was extended, and Crassus received Syria. In search of military glory to match his partners', Crassus invaded Parthia and died after his defeat at Carrhae in 53 BC. With Julia dead in 54 BC and Crassus gone, nothing held Pompey and Caesar together. In 49 BC Caesar crossed the Rubicon, and the civil war that followed ended the Republic.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CRASSUS_PEDIA">
+			<Text>Marcus Licinius Crassus was born about 115 BC into a noble plebeian family. His father and a brother died in the purges of Marius and Cinna, and the young Crassus hid for months in a cave in Spain before he joined Sulla. In Sulla's civil war he commanded the right wing at the Colline Gate in 82 BC, and in the proscriptions that followed he bought the confiscated estates of the condemned at a fraction of their value. He went on to deal in slaves, silver mines and above all Roman property, and became the richest man in Rome. He lent money freely to senators and defended clients in court, which bound many to him. After he crushed the revolt of Spartacus, he was consul with his rival Pompey in 70 BC, and around 60 BC he joined Pompey and Caesar in the First Triumvirate. Consul again in 55 BC, he took the province of Syria and went to war against Parthia, in search of the military glory his partners had. In 53 BC his army was surrounded by Parthian horse archers at Carrhae; his son Publius fell, and Crassus was killed during a parley. Later writers told that the Parthians poured molten gold into his mouth.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_NAME">
+			<Text>Marcus Licinius Crassus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_SUBTITLE">
+			<Text>Triumvir</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_LIVED">
+			<Text>c. 115 - 53 BC</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_TITLES_1">
+			<Text>Consul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_1">
+			<Text>Roma</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_2">
+			<Text>Ostia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_3">
+			<Text>Tibur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_4">
+			<Text>Praeneste</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_5">
+			<Text>Capua</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_6">
+			<Text>Cumae</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_7">
+			<Text>Neapolis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_8">
+			<Text>Puteoli</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_9">
+			<Text>Tarentum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_10">
+			<Text>Brundisium</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_11">
+			<Text>Rhegium</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_12">
+			<Text>Syracusae</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_13">
+			<Text>Massilia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_14">
+			<Text>Carthago Nova</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_15">
+			<Text>Ephesus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_16">
+			<Text>Pergamum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_17">
+			<Text>Antiochia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_18">
+			<Text>Samosata</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_1">
+			<Text>Publius Crassus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_2">
+			<Text>Gaius Cassius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_3">
+			<Text>Octavius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_4">
+			<Text>Mummius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_5">
+			<Text>Vargunteius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_6">
+			<Text>Censorinus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_7">
+			<Text>Megabacchus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_8">
+			<Text>Clodius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_9">
+			<Text>Catilina</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_10">
+			<Text>Tertulla</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>
