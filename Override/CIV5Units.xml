@@ -266529,6 +266529,17 @@
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_SPEAR_PREY</PediaEntry>
 		</Row>
 		<Row>
+			<Type>PROMOTION_OLMEC_SPEAR_SHY</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_SPEAR_SHY</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_SPEAR_SHY_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_SPEAR_SHY</PediaEntry>
+		</Row>
+		<Row>
 			<Type>PROMOTION_OLMEC_PACK_HUNTER</Type>
 			<Description>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER</Description>
 			<Help>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_HELP</Help>
@@ -267024,6 +267035,16 @@
 			<PromotionType>PROMOTION_OLMEC_SPEAR_PREY</PromotionType>
 			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
 			<Modifier>-33</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_SHY</PromotionType>
+			<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
+			<Modifier>-15</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_SHY</PromotionType>
+			<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+			<Modifier>-15</Modifier>
 		</Row>
 	</UnitPromotions_UnitClasses> 
 
@@ -277110,7 +277131,7 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
-			<PromotionType>PROMOTION_OLMEC_SPEAR_PREY</PromotionType>
+			<PromotionType>PROMOTION_OLMEC_SPEAR_SHY</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_OLMEC_RAPTOR_SCOUT</UnitType>
@@ -288260,7 +288281,7 @@
 			<Cost>26</Cost>
 			<FaithCost>80</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
-			<Moves>2</Moves>
+			<Moves>3</Moves>
 			<Class>UNITCLASS_SCOUT</Class>
 			<CombatClass>UNITCOMBAT_RECON</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
