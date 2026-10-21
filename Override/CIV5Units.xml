@@ -13070,6 +13070,12 @@
 			<TileType>Unit</TileType>
 			<Asset>sv_caraya.dds</Asset>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>sv_Praetorian.dds</Asset>
+		</Row>
 	</ArtDefine_StrategicView> 
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14737,6 +14743,12 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_PARAGUAY_MBARETE</UnitMemberInfoType>
 			<NumMembers>3</NumMembers>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_TRIUMVIRATE_LEGIO_MERCENARIA</UnitMemberInfoType>
+			<NumMembers>6</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos> 
 
 	<ArtDefine_UnitInfos>
@@ -15873,6 +15885,12 @@
 			<Type>ART_DEF_UNIT_PARAGUAY_MBARETE</Type>
 			<DamageStates>1</DamageStates>
 			<Formation>DefaultCavalry</Formation>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>Phalanx</Formation>
 		</Row>
 	</ArtDefine_UnitInfos> 
 
@@ -18650,6 +18668,14 @@
 			<WeaponTypeTag>BULLET</WeaponTypeTag>
 			<WeaponTypeSoundOverrideTag>BULLET</WeaponTypeSoundOverrideTag>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_TRIUMVIRATE_LEGIO_MERCENARIA</UnitMemberType>
+			<Index>0</Index>
+			<SubIndex>0</SubIndex>
+			<WeaponTypeTag>METAL</WeaponTypeTag>
+			<WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag>
+		</Row>
 	</ArtDefine_UnitMemberCombatWeapons> 
 
 	<ArtDefine_UnitMemberCombats>
@@ -21336,6 +21362,15 @@
 			<ReformBeforeCombat>1</ReformBeforeCombat>
 			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
 		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_TRIUMVIRATE_LEGIO_MERCENARIA</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions>
+			<ShortMoveRadius>12</ShortMoveRadius>
+			<ShortMoveRate>0.34999999403954</ShortMoveRate>
+			<TargetHeight>8</TargetHeight>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+		</Row>
 	</ArtDefine_UnitMemberCombats> 
 
 	<ArtDefine_UnitMemberInfos>
@@ -23593,6 +23628,14 @@
 			<Model>aca_caraya.fxsxml</Model>
 			<MaterialTypeTag>CLOTH</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
+		<!-- Triumvirate -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_TRIUMVIRATE_LEGIO_MERCENARIA</Type>
+			<Scale>0.14000000059605</Scale>
+			<Model>Longswordsman_Rome.fxsxml</Model>
+			<MaterialTypeTag>ARMOR</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag>
 		</Row>
 	</ArtDefine_UnitMemberInfos> 
 
@@ -134797,6 +134840,13 @@
 			<Atlas>TRIUMVIRATE_ALPHA_ATLAS</Atlas>
 			<IconSize>16</IconSize>
 			<Filename>TriumvirateAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TRIUMVIRATE_LEGIO_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TriumvirateLegioFlag_32.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
@@ -286225,11 +286275,12 @@
 			<XPValueAttack>3</XPValueAttack>
 			<XPValueDefense>3</XPValueDefense>
 			<Conscription>1</Conscription>
-			<UnitArtInfo>ART_DEF_UNIT_U_ROMAN_LEGION</UnitArtInfo>
+			<UnitArtInfo>ART_DEF_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitArtInfo>
 			<MoveRate>HEAVY_BIPED</MoveRate>
-			<UnitFlagIconOffset>15</UnitFlagIconOffset>
-			<PortraitIndex>15</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>TRIUMVIRATE_ATLAS</IconAtlas>
+			<UnitFlagAtlas>TRIUMVIRATE_LEGIO_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 		<!-- Tikal -->
 		<Row>
