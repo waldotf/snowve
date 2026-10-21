@@ -146407,10 +146407,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Blood Shrine</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_HELP">
-			<Text>+1 [ICON_PEACE] Faith. +1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in the city, at most +3 [ICON_RESEARCH] Science.</Text>
+			<Text>+1 [ICON_PEACE] Faith. +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, at most +2 [ICON_RESEARCH] Science.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_STRATEGY">
-			<Text>The Blood Shrine replaces the Shrine. Besides the Shrine's +1 [ICON_PEACE] Faith it provides +1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in the city, up to +3 [ICON_RESEARCH] Science at 6 Citizens. The city's Science modifiers apply to it. Like the Shrine it costs 40 [ICON_PRODUCTION] Production and 1 [ICON_GOLD] Gold maintenance.</Text>
+			<Text>The Blood Shrine replaces the Shrine. Besides the Shrine's +1 [ICON_PEACE] Faith it provides +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, up to +2 [ICON_RESEARCH] Science at 6 Citizens. The city's Science modifiers apply to it. Like the Shrine it costs 40 [ICON_PRODUCTION] Production and 1 [ICON_GOLD] Gold maintenance.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_TEXT">
 			<Text>Throughout the ages, adepts of the Great Old Ones have raised shrines in which to revere their gods. Within these walls they held appalling and degenerate rites, and received many rewards for them...</Text>
@@ -146419,16 +146419,16 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Blood Shrine Rites</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE_HELP">
-			<Text>+1 [ICON_RESEARCH] Science. A city with a Blood Shrine holds one for every 2 [ICON_CITIZEN] Citizens, at most three.</Text>
+			<Text>+1 [ICON_RESEARCH] Science. A city with a Blood Shrine holds one for every 3 [ICON_CITIZEN] Citizens, at most two.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE">
 			<Text>Temple of the Nameless City</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_HELP">
-			<Text>+3 [ICON_PEACE] Faith. Holy Sites worked by the city provide +1 [ICON_PEACE] Faith.</Text>
+			<Text>+3 [ICON_PEACE] Faith. Holy Sites worked by the city provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_STRATEGY">
-			<Text>The Temple of the Nameless City replaces the Temple. It has the Temple's +3 [ICON_PEACE] Faith, cost and maintenance and also needs a Shrine in the city. In addition, every Holy Site the city works provides +1 [ICON_PEACE] Faith.</Text>
+			<Text>The Temple of the Nameless City replaces the Temple. It has the Temple's +3 [ICON_PEACE] Faith, cost and maintenance and also needs a Shrine in the city. In addition, every Holy Site the city works provides +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_TEXT">
 			<Text>In H. P. Lovecraft's story The Nameless City (1921), a traveller finds a city in the Arabian desert older than any human city. Its temples are hewn into the cliff and so low that he can only crawl through them on his belly, for they were built by a race of reptiles, whose mummies lie in cases along the walls and whose history is painted on the frescoes. One of them leads into a passage going down into the depths, from where a howling wind rises. Of this city the mad Arab Abdul Alhazred is said to have dreamt the night before he wrote his unexplained couplet: "That is not dead which can eternal lie, / And with strange aeons even death may die."</Text>

@@ -1,5 +1,5 @@
 -- Skirm R'lyeh. Runs inside the game core's events on every client, so it must stay deterministic.
--- Blood Shrine: +1 Science for every 2 Citizens, at most 3. Building_YieldChangesPerPop has no cap, so a city with a
+-- Blood Shrine: +1 Science for every 3 Citizens, at most 2. Building_YieldChangesPerPop has no cap, so a city with a
 -- Blood Shrine holds that many copies of the hidden BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE (+1 Science each), whoever owns
 -- it, like any building effect. Updated when the population changes (SetPopulation), the Blood Shrine is built, bought
 -- or sold, the city is captured (the copies are NeverCapture, the Blood Shrine may survive) and at the start of each
@@ -31,7 +31,7 @@ local function UpdateShrineScience( pCity )
 	end
 	local iWanted = 0;
 	if pCity:IsHasBuilding( iBloodShrine ) then
-		iWanted = math.min( 3, math.floor( pCity:GetPopulation() / 2 ) );
+		iWanted = math.min( 2, math.floor( pCity:GetPopulation() / 3 ) );
 	end
 	if pCity:GetNumRealBuilding( iShrineScience ) ~= iWanted then
 		pCity:SetNumRealBuilding( iShrineScience, iWanted );

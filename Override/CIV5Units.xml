@@ -167,6 +167,18 @@
 			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<!-- R'lyeh: copies of the Holy Site rows for the R'lyeh Holy Site -->
@@ -174,6 +186,18 @@
 			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
+			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Building_ImprovementYieldChanges>
