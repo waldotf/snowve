@@ -124,7 +124,9 @@ function OnConnectionCompete()
 		UIManager:QueuePopup( Controls.StagingRoomScreen, PopupPriority.StagingScreen );
         UIManager:DequeuePopup( ContextPtr );
 	end
-    
+
+    -- Version mismatch vs host lobby name (TXT_KEY_LEKMOD_VERSION).
+    checkLekmodMismatch();
 end
 
 -------------------------------------------------
@@ -158,20 +160,29 @@ Events.PlayerVersionMismatchEvent.Add( OnVersionMismatch );
 
 function checkLekmodMismatch(player_id)
 
-	local current_game_version = Matchmaking.GetCurrentGameName();
-	print("current_game_version: " .. current_game_version);
+	if Matchmaking.IsHost() then
+		return;
+	end
+	if g_joinFailed then
+		return;
+	end
+
+	local current_game_version = Matchmaking.GetCurrentGameName() or "";
 	local lekmod_version = Locale.ConvertTextKey("TXT_KEY_LEKMOD_VERSION");
-	print("lekmod_version: " .. lekmod_version);
-	--if not host
-	if not Matchmaking.IsHost() then
-		-- check if the game name includes the lekmod version
-		if not string.find(current_game_version, lekmod_version) then
-			-- did not find the lekmod version in the game name, assume player does not have it, kick player
-			Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_MP_VERSION_MISMATCH_FOR_PLAYER" ) );
-			g_joinFailed = true;
-			Matchmaking.LeaveMultiplayerGame();
-			UIManager:DequeuePopup( ContextPtr );
-		end
+	print("current_game_version: " .. tostring(current_game_version));
+	print("lekmod_version: " .. tostring(lekmod_version));
+	if current_game_version == "" then
+		return;
+	end
+	if lekmod_version == nil or lekmod_version == "" or lekmod_version == "TXT_KEY_LEKMOD_VERSION" then
+		return;
+	end
+	-- Plain find: dots in v35.006 must not be Lua patterns.
+	if string.find(current_game_version, lekmod_version, 1, true) == nil then
+		Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_MP_VERSION_MISMATCH_FOR_PLAYER" ) );
+		g_joinFailed = true;
+		Matchmaking.LeaveMultiplayerGame();
+		UIManager:DequeuePopup( ContextPtr );
 	end
 
 end

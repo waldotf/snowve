@@ -125,9 +125,8 @@ function OnConnectionCompete()
         UIManager:DequeuePopup( ContextPtr );
 	end
 
-    -- TOURNAMENT MOD:
-    Network.SendChat(Locale.ConvertTextKey("TXT_KEY_UI_CHECK_BAT"))
-
+    -- Version mismatch vs host lobby name (TXT_KEY_LEKMOD_VERSION).
+    checkLekmodMismatch();
 end
 
 -------------------------------------------------
@@ -154,6 +153,39 @@ function OnVersionMismatch( iPlayerID, playerName, bIsHost )
 end
 Events.PlayerVersionMismatchEvent.Add( OnVersionMismatch );
 
+-------------------------------------------------
+-- 
+-------------------------------------------------
+
+
+function checkLekmodMismatch(player_id)
+
+	if Matchmaking.IsHost() then
+		return;
+	end
+	if g_joinFailed then
+		return;
+	end
+
+	local current_game_version = Matchmaking.GetCurrentGameName() or "";
+	local lekmod_version = Locale.ConvertTextKey("TXT_KEY_LEKMOD_VERSION");
+	print("current_game_version: " .. tostring(current_game_version));
+	print("lekmod_version: " .. tostring(lekmod_version));
+	if current_game_version == "" then
+		return;
+	end
+	if lekmod_version == nil or lekmod_version == "" or lekmod_version == "TXT_KEY_LEKMOD_VERSION" then
+		return;
+	end
+	-- Plain find: dots in v35.006 must not be Lua patterns.
+	if string.find(current_game_version, lekmod_version, 1, true) == nil then
+		Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_MP_VERSION_MISMATCH_FOR_PLAYER" ) );
+		g_joinFailed = true;
+		Matchmaking.LeaveMultiplayerGame();
+		UIManager:DequeuePopup( ContextPtr );
+	end
+
+end
 -------------------------------------------------
 -- Show / Hide Handler
 -------------------------------------------------
@@ -192,6 +224,8 @@ function RegisterEvents()
     Events.MultiplayerNetRegistered.Add( OnNetRegistered );   
     Events.MultiplayerConnectionFailed.Add( OnMultiplayerConnectionFailed );
     Events.MultiplayerGameAbandoned.Add( OnMultiplayerGameAbandoned );
+
+	Events.MultiplayerJoinRoomComplete.Add( checkLekmodMismatch );
 end
 
 
@@ -205,6 +239,8 @@ function UnregisterEvents()
 		Events.MultiplayerNetRegistered.Remove( OnNetRegistered );   
     Events.MultiplayerConnectionFailed.Remove( OnMultiplayerConnectionFailed );
     Events.MultiplayerGameAbandoned.Remove( OnMultiplayerGameAbandoned );
+
+	Events.MultiplayerJoinRoomComplete.Remove( checkLekmodMismatch );
 end
 
 

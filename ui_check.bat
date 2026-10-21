@@ -6,6 +6,15 @@ set euifolder=UI_bc1_xits
 IF EXIST "UI_bc1" (
   set euifolder=UI_bc1
 )
+IF EXIST "%patchfolder%\Lua\UI\CityStatePersonalityHelper.lua" (
+  copy /y "%patchfolder%\Lua\UI\CityStatePersonalityHelper.lua" "%patchfolder%\CityStatePersonalityHelper.lua.bak" > nul
+)
+IF EXIST "%patchfolder%\Lua\UI\LegalScreen.lua" (
+  copy /y "%patchfolder%\Lua\UI\LegalScreen.lua" "%patchfolder%\LegalScreen.lua.bak" > nul
+)
+IF EXIST "%patchfolder%\Lua\UI\LegalScreen.xml" (
+  copy /y "%patchfolder%\Lua\UI\LegalScreen.xml" "%patchfolder%\LegalScreen.xml.bak" > nul
+)
 DEL /q "%patchfolder%\Lua\UI\"
 REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\AncientRuins\GoodyHutPopup.lua.ignore" "%patchfolder%\Lua\UI\GoodyHutPopup.lua" > nul
@@ -45,8 +54,10 @@ IF NOT EXIST "%euifolder%\CityView\ProductionPopup.lua" (
   copy /y "%patchfolder%\Lua\tmp\ui\CityView\ProductionPopup.xml.ignore" "%patchfolder%\Lua\UI\ProductionPopup.xml" > nul
 )
 REM --------------------------------------------------------------------------------------------------
-IF NOT EXIST "%euifolder%\Core\CityStateStatusHelper.lua" (
-  copy /y "%patchfolder%\Lua\tmp\ui\Core\CityStateStatusHelper.lua.ignore" "%patchfolder%\Lua\UI\CityStateStatusHelper.lua" > nul
+IF EXIST "%euifolder%\Core\CityStateStatusHelper.lua" (
+  copy /y "%patchfolder%\Lua\tmp\eui\Core\CityStateStatusHelper.lua.ignore" "%patchfolder%\Lua\UI\CityStateStatusHelper.lua" > nul
+) ELSE (
+copy /y "%patchfolder%\Lua\tmp\ui\Core\CityStateStatusHelper.lua.ignore" "%patchfolder%\Lua\UI\CityStateStatusHelper.lua" > nul
 )
 IF EXIST "%euifolder%\Core\EUI_tooltip_library.lua" (
   copy /y "%patchfolder%\Lua\tmp\eui\Core\EUI_tooltip_library.lua.ignore" "%patchfolder%\Lua\UI\EUI_tooltip_library.lua" > nul
@@ -55,6 +66,9 @@ IF EXIST "%euifolder%\Core\EUI_unit_include.lua" (
   copy /y "%patchfolder%\Lua\tmp\eui\Core\EUI_unit_include.lua.ignore" "%patchfolder%\Lua\UI\EUI_unit_include.lua" > nul
 )
 copy /y "%patchfolder%\Lua\tmp\ui\Core\IconSupport.lua.ignore" "%patchfolder%\Lua\UI\IconSupport.lua" > nul
+IF NOT EXIST "%patchfolder%\Lua\UI\IconSupport.lua" (
+  copy /y "%patchfolder%\Lua\tmp\ui\Core\IconSupport.lua" "%patchfolder%\Lua\UI\IconSupport.lua" > nul
+)
 REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\CultureOverview\CultureOverview.lua.ignore" "%patchfolder%\Lua\UI\CultureOverview.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\CultureOverview\CultureOverview.xml.ignore" "%patchfolder%\Lua\UI\CultureOverview.xml" > nul
@@ -68,6 +82,8 @@ IF NOT EXIST "%euifolder%\EconomicGeneralInfo.lua" (
 REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\EULA.lua.ignore" "%patchfolder%\Lua\UI\EULA.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\FrontEnd.lua.ignore" "%patchfolder%\Lua\UI\FrontEnd.lua" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\MainMenu.lua.ignore" "%patchfolder%\Lua\UI\MainMenu.lua" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\MainMenu.xml.ignore" "%patchfolder%\Lua\UI\MainMenu.xml" > nul
 REM --------------------------------------------------------------------------------------------------
 IF NOT EXIST "%euifolder%\GameSetup\SelectCivilization.lua" (
   copy /y "%patchfolder%\Lua\tmp\ui\GameSetup\SelectCivilization.lua.ignore" "%patchfolder%\Lua\UI\SelectCivilization.lua" > nul
@@ -143,10 +159,12 @@ REM ----------------------------------------------------------------------------
 IF NOT EXIST "%euifolder%\TechTree\TechTree.lua" (
   copy /y "%patchfolder%\Lua\tmp\ui\TechTree\TechPopup.lua.ignore" "%patchfolder%\Lua\UI\TechPopup.lua" > nul
   copy /y "%patchfolder%\Lua\tmp\ui\TechTree\TechTree.lua.ignore" "%patchfolder%\Lua\UI\TechTree.lua" > nul
+  copy /y "%patchfolder%\Lua\tmp\ui\TechTree\TechTree.xml.ignore" "%patchfolder%\Lua\UI\TechTree.xml" > nul
 ) ELSE (
   copy /y "%patchfolder%\Lua\tmp\eui\TechTree\TechPopup.lua.ignore" "%patchfolder%\Lua\UI\TechPopup.lua" > nul
   copy /y "%patchfolder%\Lua\tmp\eui\TechTree\TechPopup.xml.ignore" "%patchfolder%\Lua\UI\TechPopup.xml" > nul
   copy /y "%patchfolder%\Lua\tmp\eui\TechTree\TechTree.lua.ignore" "%patchfolder%\Lua\UI\TechTree.lua" > nul
+  copy /y "%patchfolder%\Lua\tmp\eui\TechTree\TechTree.xml.ignore" "%patchfolder%\Lua\UI\TechTree.xml" > nul
 )
 REM --------------------------------------------------------------------------------------------------
 IF NOT EXIST "%euifolder%\ToolTips\TechButtonInclude.lua" (
@@ -172,6 +190,8 @@ copy /y "%patchfolder%\Lua\tmp\ui\UnitList\UnitList.lua.ignore" "%patchfolder%\L
 copy /y "%patchfolder%\Lua\tmp\ui\UnitList\UnitList.xml.ignore" "%patchfolder%\Lua\UI\UnitList.xml" > nul
 REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\UnitPanel\EnemyUnitPanel.lua.ignore" "%patchfolder%\Lua\UI\EnemyUnitPanel.lua" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\UnitPanel\EnemyUnitPanel.xml.ignore" "%patchfolder%\Lua\UI\EnemyUnitPanel.xml" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\UnitPanel\EnemyUnitPanel_small.xml.ignore" "%patchfolder%\Lua\UI\EnemyUnitPanel_small.xml" > nul
 set text="-- modified by bc1 from Civ V 1.0.3.276 code"
 FIND %text% "%euifolder%\UnitPanel\UnitPanel.lua" > nul 2>&1 && (
   copy /y "%patchfolder%\Lua\tmp\eui\UnitPanel\UnitPanel.lua.ignore" "%patchfolder%\Lua\UI\UnitPanel.lua" > nul
@@ -199,8 +219,6 @@ copy /y "%patchfolder%\Lua\tmp\ui\InGame.lua.ignore" "%patchfolder%\Lua\UI\InGam
 copy /y "%patchfolder%\Lua\tmp\ui\ActionInfoPanel.lua.ignore" "%patchfolder%\Lua\UI\ActionInfoPanel.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\ActionInfoPanel.xml.ignore" "%patchfolder%\Lua\UI\ActionInfoPanel.xml" > nul
 REM --------------------------------------------------------------------------------------------------
-copy /y "%patchfolder%\Lua\tmp\ui\mountain.lua.ignore" "%patchfolder%\Lua\UI\mountain.lua" > nul
-REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\prophetreplace.lua.ignore" "%patchfolder%\Lua\UI\prophetreplace.lua" > nul
 REM --------------------------------------------------------------------------------------------------
 IF NOT EXIST "%euifolder%\Improvements\YieldIconManager.lua" (
@@ -215,5 +233,31 @@ IF NOT EXIST "%euifolder%\TopPanel\TopPanel.lua" (
   copy /y "%patchfolder%\Lua\tmp\eui\TopPanel.lua.ignore" "%patchfolder%\Lua\UI\TopPanel.lua" > nul
   copy /y "%patchfolder%\Lua\tmp\eui\TopPanel.xml.ignore" "%patchfolder%\Lua\UI\TopPanel.xml" > nul
 )
+REM --------------------------------------------------------------------------------------------------
+IF EXIST "%patchfolder%\CityStatePersonalityHelper.lua.bak" (
+  copy /y "%patchfolder%\CityStatePersonalityHelper.lua.bak" "%patchfolder%\Lua\UI\CityStatePersonalityHelper.lua" > nul
+  del "%patchfolder%\CityStatePersonalityHelper.lua.bak"
+)
+IF EXIST "%patchfolder%\LegalScreen.lua.bak" (
+  copy /y "%patchfolder%\LegalScreen.lua.bak" "%patchfolder%\Lua\UI\LegalScreen.lua" > nul
+  del "%patchfolder%\LegalScreen.lua.bak"
+)
+IF EXIST "%patchfolder%\LegalScreen.xml.bak" (
+  copy /y "%patchfolder%\LegalScreen.xml.bak" "%patchfolder%\Lua\UI\LegalScreen.xml" > nul
+  del "%patchfolder%\LegalScreen.xml.bak"
+)
+echo LekmodUiConfigured = true> "%patchfolder%\Lua\UI\LekmodUiConfigured.lua"
+echo LekmodUiConfigured = true> "%patchfolder%\Lua\Utilities\LekmodUiConfigured.lua"
+set "LEKMOD_FRONTEND=%patchfolder%\Lua\UI\FrontEnd.lua"
+powershell -NoProfile -Command "$p=$env:LEKMOD_FRONTEND; if([IO.File]::Exists($p)){ $c=[IO.File]::ReadAllText($p); $n=$c.Replace('local LEKMOD_UI_CHECK_DONE = false','local LEKMOD_UI_CHECK_DONE = true'); if($n -ne $c){ [IO.File]::WriteAllText($p,$n) } }"
+REM --------------------------------------------------------------------------------------------------
+IF NOT EXIST "%euifolder%\Improvements\SocialPolicyPopup.lua" (
+  copy /y "%patchfolder%\Lua\tmp\ui\Popups\SocialPolicyPopup.lua.ignore" "%patchfolder%\Lua\UI\SocialPolicyPopup.lua" > nul
+) ELSE (
+  copy /y "%patchfolder%\Lua\tmp\eui\Improvements\SocialPolicyPopup.lua.ignore" "%patchfolder%\Lua\UI\SocialPolicyPopup.lua" > nul
+)
+copy /y "%patchfolder%\Lua\tmp\ui\Popups\ChooseInternationalTradeRoutePopup.lua.ignore" "%patchfolder%\Lua\UI\ChooseInternationalTradeRoutePopup.lua" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\Popups\TradeRouteOverview.lua.ignore" "%patchfolder%\Lua\UI\TradeRouteOverview.lua" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\ToolTips\TradeRouteHelpers.lua.ignore" "%patchfolder%\Lua\UI\TradeRouteHelpers.lua" > nul
 REM --------------------------------------------------------------------------------------------------
 EXIT
