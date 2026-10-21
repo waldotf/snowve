@@ -134,6 +134,7 @@ local CIV_TYPES = {
 	["Teutonic Order"] = "CIVILIZATION_TEUTONIC",
 	["Texas"] = "CIVILIZATION_JWW_TEXAS",
 	["Tibet"] = "CIVILIZATION_TIBET",
+	["Tikal"] = "CIVILIZATION_TIKAL",
 	["Timurids"] = "CIVILIZATION_TIMUR",
 	["Triumvirate"] = "CIVILIZATION_TRIUMVIRATE",
 	["Turkey"] = "CIVILIZATION_TURKEY",

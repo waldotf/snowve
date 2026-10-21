@@ -35313,6 +35313,19 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_FeatureYieldChanges> 
 
 	<Table name="Building_Flavors">
@@ -37309,6 +37322,17 @@
 			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>20</Flavor>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>10</Flavor>
 		</Row>
 	</Building_Flavors> 
 
@@ -43496,6 +43520,12 @@
 			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_YieldChanges> 
 
@@ -50246,6 +50276,25 @@
 			<PortraitIndex>28</PortraitIndex>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>BUILDING_TIKAL_KUH_NAH</Type>
+			<Description>TXT_KEY_BUILDING_TIKAL_KUH_NAH</Description>
+			<Civilopedia>TXT_KEY_BUILDING_TIKAL_KUH_NAH_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TIKAL_KUH_NAH_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_TIKAL_KUH_NAH_HELP</Help>
+			<GoldMaintenance>1</GoldMaintenance>
+			<Cost>40</Cost>
+			<HurryCostModifier>25</HurryCostModifier>
+			<ConquestProb>66</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass>
+			<ArtDefineTag>TEMPLE</ArtDefineTag>
+			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
+			<PrereqTech>TECH_POTTERY</PrereqTech>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>TIKAL_ATLAS</IconAtlas>
+		</Row>
 	</Buildings> 
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -53468,6 +53517,12 @@
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+			<BuildingType>BUILDING_TIKAL_KUH_NAH</BuildingType>
 		</Row>
 	</Civilization_BuildingClassOverrides> 
 
@@ -71081,6 +71136,87 @@
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_TRIUMVIRATE_18</CityName>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_TIKAL_20</CityName>
+		</Row>
 	</Civilization_CityNames> 
 
 	<Table name="Civilization_DisableTechs">
@@ -71684,6 +71820,11 @@
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses> 
 
 	<Table name="Civilization_FreeTechs">
@@ -72250,6 +72391,11 @@
 		<!-- Triumvirate -->
 		<Row>
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs> 
@@ -73110,6 +73256,13 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits> 
 
 	<Table name="Civilization_Leaders">
@@ -73682,6 +73835,11 @@
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<LeaderheadType>LEADER_CRASSUS</LeaderheadType>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<LeaderheadType>LEADER_CHAK_TOK_ICHAAK</LeaderheadType>
+		</Row>
 	</Civilization_Leaders> 
 
 	<Table name="Civilization_Religions">
@@ -74228,6 +74386,11 @@
 		<!-- Triumvirate -->
 		<Row>
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
+			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
 		</Row>
 	</Civilization_Religions> 
@@ -79775,6 +79938,47 @@
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_TRIUMVIRATE_10</SpyName>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_TIKAL_10</SpyName>
+		</Row>
 	</Civilization_SpyNames> 
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -80002,6 +80206,11 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_S_NEBRASKA</CivilizationType>
 			<RegionType>REGION_PLAINS</RegionType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<RegionType>REGION_JUNGLE</RegionType>
 		</Row>
 	</Civilization_Start_Region_Priority> 
 
@@ -80764,6 +80973,12 @@
 			<CivilizationType>CIVILIZATION_TRIUMVIRATE</CivilizationType>
 			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<CivilizationType>CIVILIZATION_TIKAL</CivilizationType>
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides> 
 
@@ -83916,6 +84131,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_TRIUMVIRATE_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Triumvirate_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Greece</SoundtrackTag>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>CIVILIZATION_TIKAL</Type>
+			<Description>TXT_KEY_CIV_TIKAL_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_TIKAL</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_TIKAL_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_TIKAL_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_TIKAL</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
+			<ArtStyleSuffix>_AMER</ArtStyleSuffix>
+			<ArtStylePrefix>AMERICAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TIKAL_ATLAS</IconAtlas>
+			<AlphaIconAtlas>TIKAL_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>generic_map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_TIKAL_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Tikal_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>Aztec</SoundtrackTag>
 		</Row>
 	</Civilizations> 
 
@@ -87369,6 +87606,21 @@
 			<Red>0.47</Red>
 			<Green>0.05</Green>
 			<Blue>0.27</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>COLOR_PLAYER_TIKAL_ICON</Type>
+			<Red>0.95</Red>
+			<Green>0.82</Green>
+			<Blue>0.5</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_TIKAL_BACKGROUND</Type>
+			<Red>0.1</Red>
+			<Green>0.38</Green>
+			<Blue>0.3</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors> 
@@ -134184,6 +134436,112 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Atlas>TIKAL_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TikalAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TikalAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TikalAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TikalAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TikalAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TikalAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TikalAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TikalAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TikalAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TikalAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TikalAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TikalAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TikalAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TikalAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TIKAL_AJAW_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TikalAjawFlag_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases> 
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -164284,6 +164642,202 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
 	</Leader_Flavors> 
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -167586,6 +168140,11 @@
 		<Row>
 			<LeaderType>LEADER_CRASSUS</LeaderType>
 			<TraitType>TRAIT_TRIUMVIRATE</TraitType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<LeaderType>LEADER_CHAK_TOK_ICHAAK</LeaderType>
+			<TraitType>TRAIT_TIKAL</TraitType>
 		</Row>
 	</Leader_Traits> 
 
@@ -170996,6 +171555,29 @@
 			<Meanness>6</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>TRIUMVIRATE_ATLAS</IconAtlas>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>LEADER_CHAK_TOK_ICHAAK</Type>
+			<Description>TXT_KEY_LEADER_CHAK_TOK_ICHAAK</Description>
+			<Civilopedia>TXT_KEY_LEADER_CHAK_TOK_ICHAAK_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK</CivilopediaTag>
+			<ArtDefineTag>Maya_Pacal_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>6</WonderCompetitiveness>
+			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
+			<Boldness>7</Boldness>
+			<DiploBalance>5</DiploBalance>
+			<WarmongerHate>4</WarmongerHate>
+			<DenounceWillingness>6</DenounceWillingness>
+			<DoFWillingness>5</DoFWillingness>
+			<Loyalty>5</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>4</Forgiveness>
+			<Chattiness>4</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>TIKAL_ATLAS</IconAtlas>
 		</Row>
 	</Leaders> 
 
@@ -183174,6 +183756,13 @@
 			<Type>PLAYERCOLOR_TRIUMVIRATE</Type>
 			<PrimaryColor>COLOR_PLAYER_TRIUMVIRATE_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_TRIUMVIRATE_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>PLAYERCOLOR_TIKAL</Type>
+			<PrimaryColor>COLOR_PLAYER_TIKAL_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_TIKAL_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors> 
@@ -217207,6 +217796,13 @@
         <YieldType>YIELD_FOOD</YieldType>
         <Yield>1</Yield>
     </Row>
+		<!-- Tikal -->
+		<Row>
+			<TraitType>TRAIT_TIKAL</TraitType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
 </Trait_FeatureYieldChanges>
 
 	<Table name="Trait_TerrainYieldChanges">
@@ -227549,6 +228145,12 @@
 			<FreeBuildingOnConquest>BUILDING_TRIUMVIRATE_CLIENTELA</FreeBuildingOnConquest>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>TRAIT_TIKAL</Type>
+			<Description>TXT_KEY_TRAIT_TIKAL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TIKAL_SHORT</ShortDescription>
+		</Row>
 	</Traits> 
 
 	<Table name="TurnTimers">
@@ -229599,6 +230201,12 @@
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 			<SelectionSound>AS2D_SELECT_SWORDSMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_SWORDSMAN</FirstSelectionSound>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<SelectionSound>AS2D_SELECT_ARCHER</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_ARCHER</FirstSelectionSound>
 		</Row>
 	</UnitGameplay2DScripts> 
 
@@ -263456,6 +264064,91 @@
 			<PediaEntry>TXT_KEY_PROMOTION_QIN_MASS_PRODUCED</PediaEntry>
 			<CombatPercent>-10</CombatPercent>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_1</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1</PediaEntry>
+			<RangedAttackModifier>58</RangedAttackModifier>
+		</Row>
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_2</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2</PediaEntry>
+			<RangedAttackModifier>108</RangedAttackModifier>
+		</Row>
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_3</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3</PediaEntry>
+			<RangedAttackModifier>167</RangedAttackModifier>
+		</Row>
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_4</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4</PediaEntry>
+			<RangedAttackModifier>258</RangedAttackModifier>
+		</Row>
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_5</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5</PediaEntry>
+			<RangedAttackModifier>525</RangedAttackModifier>
+		</Row>
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_6</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6</PediaEntry>
+			<RangedAttackModifier>900</RangedAttackModifier>
+		</Row>
+		<Row>
+			<Type>PROMOTION_TIKAL_AJAW_ERA_7</Type>
+			<Description>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7</Description>
+			<Help>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7</PediaEntry>
+			<RangedAttackModifier>1567</RangedAttackModifier>
+		</Row>
 	</UnitPromotions> 
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -267800,6 +268493,11 @@
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 			<UnitAIType>UNITAI_WORKER</UnitAIType>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UnitAIType>UNITAI_GENERAL</UnitAIType>
+		</Row>
 	</Unit_AITypes> 
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -268814,6 +269512,11 @@
 		<Row>
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 			<BuildType>BUILD_FORT</BuildType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<BuildType>BUILD_CITADEL</BuildType>
 		</Row>
 	</Unit_Builds> 
 
@@ -271450,6 +272153,17 @@
 			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>1</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>1</Flavor>
+		</Row>
 	</Unit_Flavors> 
 
 	<Table name="Unit_FreePromotions">
@@ -273707,6 +274421,23 @@
 		<Row>
 			<UnitType>UNIT_QIN_NU_BING</UnitType>
 			<PromotionType>PROMOTION_AMBUSH_FORMATION_1</PromotionType>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<PromotionType>PROMOTION_GREAT_GENERAL</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<PromotionType>PROMOTION_MARCH</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<PromotionType>PROMOTION_LOGISTICS</PromotionType>
 		</Row>
 	</Unit_FreePromotions> 
 
@@ -276848,6 +277579,55 @@
 			<UnitType>UNIT_JFD_VOIVODE</UnitType> 
 			<UniqueName>TXT_KEY_GREAT_PERSON_JFD_VOIVODE_20</UniqueName> 
 		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_1</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_2</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_3</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_4</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_5</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_6</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_7</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_8</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_9</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_10</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_11</UniqueName>
+		</Row>
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_12</UniqueName>
+		</Row>
 	</Unit_UniqueNames> 
 
 	<Table name="Unit_YieldFromKills">
@@ -276903,6 +277683,12 @@
 			<UnitType>UNIT_TRIUMVIRATE_LEGIO_MERCENARIA</UnitType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>50</Yield>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<UnitType>UNIT_TIKAL_AJAW</UnitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>100</Yield>
 		</Row>
 	</Unit_YieldFromKills> 
 
@@ -284663,6 +285449,39 @@
 			<UnitFlagIconOffset>15</UnitFlagIconOffset>
 			<PortraitIndex>15</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+		</Row>
+		<!-- Tikal -->
+		<Row>
+			<Type>UNIT_TIKAL_AJAW</Type>
+			<Description>TXT_KEY_UNIT_TIKAL_AJAW</Description>
+			<Civilopedia>TXT_KEY_UNIT_TIKAL_AJAW_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_TIKAL_AJAW_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_TIKAL_AJAW</Help>
+			<Combat>8</Combat>
+			<CombatMedieval>16</CombatMedieval>
+			<CombatRenaissance>21</CombatRenaissance>
+			<CombatIndustrial>28</CombatIndustrial>
+			<CombatModern>50</CombatModern>
+			<RangedCombat>12</RangedCombat>
+			<Range>2</Range>
+			<Cost>-1</Cost>
+			<Moves>4</Moves>
+			<Class>UNITCLASS_GREAT_GENERAL</Class>
+			<Special>SPECIALUNIT_PEOPLE</Special>
+			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<WorkRate>1</WorkRate>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_U_MAYAN_ATLALIST</UnitArtInfo>
+			<DontShowYields>true</DontShowYields>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>TIKAL_ATLAS</IconAtlas>
+			<UnitFlagAtlas>TIKAL_AJAW_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units> 
 
