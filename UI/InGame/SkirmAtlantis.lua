@@ -12,10 +12,9 @@
 -- copies too, but not to route yields. Updated in the second UnitPrekill call of the trade unit (when doDelayedDeath
 -- removes it; makeTradeRoute has created the route by then), so the extra counts from the turn the route starts, and at
 -- turn end. International Gold needs nothing: this DLL gives sea routes no extra Gold.
--- When a land route ends, the DLL always gives back a plain UNIT_CARAVAN (CvPlayerTrade::GetTradeUnit). Atlantis players
--- get an Atlantean Cargo Ship in its place right away (UnitCreated fires at the end of CvUnit::init, and the trade code
--- does not use the returned unit), and at turn end for any Caravan that slipped through. Removing the Caravan updates the
--- trade copies too, after the ended route is gone.
+-- When a land route ends, the DLL gives back a plain UNIT_CARAVAN and at once orders it to set up the same route again
+-- (automatic renewal, only in the shipped DLL's machine code at 0x10217da0). That Caravan must stay: replacing it broke the
+-- renewal, so routes vanished or reopened. The renewed route updates the copies through UnitPrekill like a new one.
 
 include( "SkirmAtlantisTrade" );
 
@@ -76,25 +75,6 @@ local function UpdateTradeBonus( pPlayer )
 	end
 end
 
-local function ReplaceCaravan( pPlayer, pCaravan )
-	local pShip = pPlayer:InitUnit( iCargoShip, pCaravan:GetX(), pCaravan:GetY() );
-	if pShip ~= nil then
-		pCaravan:Kill( true, -1 );
-	end
-end
-
-local function ReplaceCaravans( pPlayer )
-	local tCaravans = {};
-	for pUnit in pPlayer:Units() do
-		if pUnit:GetUnitType() == iCaravan and not pUnit:IsDelayedDeath() then
-			table.insert( tCaravans, pUnit );
-		end
-	end
-	for _, pCaravan in ipairs( tCaravans ) do
-		ReplaceCaravan( pPlayer, pCaravan );
-	end
-end
-
 local function UpdateRiverbank( pUnit )
 	local bOnRiver = false;
 	if pUnit:IsHasPromotion( iGuardian ) then
@@ -113,24 +93,11 @@ function SkirmAtlantisDoTurn( iPlayer )
 	end
 	UpdateRiverGold( pPlayer );
 	UpdateTradeBonus( pPlayer );
-	ReplaceCaravans( pPlayer );
 	for pUnit in pPlayer:Units() do
 		UpdateRiverbank( pUnit );
 	end
 end
 GameEvents.PlayerDoTurn.Add( SkirmAtlantisDoTurn );
-
-function SkirmAtlantisUnitCreated( iPlayer, iUnit )
-	local pPlayer = Players[ iPlayer ];
-	if not IsAtlantis( pPlayer ) then
-		return;
-	end
-	local pUnit = pPlayer:GetUnitByID( iUnit );
-	if pUnit ~= nil and pUnit:GetUnitType() == iCaravan then
-		ReplaceCaravan( pPlayer, pUnit );
-	end
-end
-GameEvents.UnitCreated.Add( SkirmAtlantisUnitCreated );
 
 function SkirmAtlantisUnitPrekill( iPlayer, iUnit, iUnitType, iX, iY, bDelay )
 	if bDelay or ( iUnitType ~= iCaravan and iUnitType ~= iCargoShip ) then
