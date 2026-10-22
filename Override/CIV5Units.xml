@@ -265826,7 +265826,7 @@
 			<PortraitIndex>9</PortraitIndex>
 			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>true</CannotBeChosen>
+			<CannotBeChosen>false</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER</PediaEntry>
 			<FlankAttackModifier>25</FlankAttackModifier>
@@ -268862,6 +268862,18 @@
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
 		<!-- Olmec -->
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_OLMEC_PACK_HUNTER</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
 		<Row>
 			<PromotionType>PROMOTION_OLMEC_THICK_HIDE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
