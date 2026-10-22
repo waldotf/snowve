@@ -3,9 +3,10 @@
 -- GameEvents.CityTrained (fired for training, Gold and Faith purchases). The building's TrainedFreePromotion cannot be
 -- used: it would reach every unit of the listed combat classes, and Pack Hunter opens Thick Hide and Apex Predator.
 -- Its +10% when attacking while a friendly Dinosaur (PROMOTION_OLMEC_DINOSAUR) stands on an adjacent tile: the DLL only
--- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of
--- its owner's units moves (UnitSetXY), is created, upgraded or killed (UnitPrekill, the dying unit no longer counts), and
--- at the start of each turn of its owner.
+-- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the
+-- hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of its owner's units moves (UnitSetXY), is
+-- created, trained, upgraded or killed (UnitPrekill, the dying unit no longer counts), and at the start of each turn of
+-- its owner.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;
