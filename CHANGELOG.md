@@ -56,7 +56,6 @@ Not yet tested in a live game.
 - **Triceratops Pikeman** (replaces the Pikeman): 18 Combat Strength instead of 16, costs 120 Production instead of 110. Keeps the Pikeman's bonus against mounted units. Starts with **Terror**: enemy land units on adjacent tiles have -10% Combat Strength. Can be trained until Rifling (the Pikeman until Metallurgy).
 - **Rex Rider** (replaces the Knight): 26 Combat Strength instead of 20, needs no Horses, costs 180 Production instead of 150. Starts with **Terror**. Can be trained until Combustion (the Knight until Military Science).
 - **Obsidian Altar** (replaces the Shrine): +1 Faith and +1 Culture, no Gold maintenance. Dinosaurs trained or bought in its city start with Pack Hunter.
-- Each Dinosaur has its own model (from the Wildlife (Reborn) mod), icon and map flag.
 
 ### New civilization: Oregon
 
