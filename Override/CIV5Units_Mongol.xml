@@ -145046,16 +145046,16 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>City of Riches</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS">
-			<Text>Builds Atlantean Cargo Ships instead of Caravans. Their land [ICON_INTERNATIONAL_TRADE] Trade Routes bring Atlantean cities as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. After researching Civil Service, River tiles provide +1 [ICON_GOLD] Gold. Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +1 [ICON_CULTURE] Culture.</Text>
+			<Text>Internal land [ICON_INTERNATIONAL_TRADE] Trade Routes provide as much [ICON_FOOD] Food and [ICON_PRODUCTION] Production as a Cargo Ship's. Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +1 [ICON_CULTURE] Culture. River tiles provide +1 [ICON_GOLD] Gold after researching Civil Service.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN">
 			<Text>River Guardian</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_RIVER_GUARDIAN">
-			<Text>Unique Atlantean Spearman. +1 [ICON_MOVES] Movement. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. Amphibious: no penalty when attacking across a river or from the sea. All of these are kept on upgrade.</Text>
+			<Text>Ancient Era Unit which specializes in defeating Mounted Units. Only Atlantis may build it. This Unit moves faster, moves at double speed through Marsh, fights better on River tiles and has no penalty when attacking across a river or from the sea, unlike the Spearman which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_STRATEGY">
-			<Text>The River Guardian replaces the Spearman. Its extra Movement lets it reach threatened river valleys quickly, it fights best on River tiles, and it attacks across rivers without penalty. Like the Spearman, it is strong against mounted units.</Text>
+			<Text>The River Guardian is the Atlantean unique unit, replacing the Spearman. It has +1 [ICON_MOVES] Movement, moves at double speed through Marsh and receives +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. It has no penalty when attacking across a river or from the sea. Like the Spearman, it is strong against mounted Units. It keeps these abilities when upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_TEXT">
 			<Text>The river valleys of Atlantis carried its grain and its trade. The River Guardians patrolled the banks and fords, wading through marsh and flood plain where heavier troops could not follow.</Text>
@@ -145064,10 +145064,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Atlantean Cargo Ship</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_CARGO_SHIP">
-			<Text>Unique Atlantean Caravan. Its internal [ICON_INTERNATIONAL_TRADE] Trade Routes over land bring as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship's (at the start 7 [ICON_FOOD] Food instead of a Caravan's 3.5).</Text>
+			<Text>Establishes land-based Trade Routes. Only Atlantis may build it. Its internal Trade Routes deliver as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship's, unlike the Caravan which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_STRATEGY">
-			<Text>The Atlantean Cargo Ship replaces the Caravan. Send it on internal Trade Routes: over land it brings as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship, plus [ICON_CULTURE] Culture. The Trade Route Overview shows only a Caravan's yield; the destination City lists the rest as Atlantean Trade.</Text>
+			<Text>The Atlantean Cargo Ship is the Atlantean unique unit, replacing the Caravan. Its internal Trade Routes over land deliver as much [ICON_FOOD] Food or [ICON_PRODUCTION] Production as a Cargo Ship's: at the start 7 [ICON_FOOD] Food instead of the Caravan's 3.5. The Trade Route Overview shows only a Caravan's yield; the destination city lists the rest as Atlantean Trade.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_TEXT">
 			<Text>Atlantean merchants did not stop at the shore. Their ships were hauled along rivers and over the land on rollers, so the same hulls that crossed the shallow sea also reached the inland cities.</Text>
@@ -145076,7 +145076,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>River Guardian</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN_HELP">
-			<Text>+1 [ICON_MOVES] Movement. Moves at double speed through Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. No penalty when attacking across a river or from the sea. Kept on upgrade.</Text>
+			<Text>+1 [ICON_MOVES] Movement. Double movement in Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. No penalty when attacking across a river or from the sea.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK">
 			<Text>Riverbank</Text>
@@ -145088,19 +145088,19 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>River Trade</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_RIVER_GOLD_HELP">
-			<Text>Added by City of Riches (Atlantis) after Civil Service: River tiles worked by this City provide +1 [ICON_GOLD] Gold.</Text>
+			<Text>River tiles worked by this city provide +1 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD">
 			<Text>Atlantean Trade: Food</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP">
-			<Text>Added by City of Riches (Atlantis): extra [ICON_FOOD] Food so that internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City yield as much as a Cargo Ship's.</Text>
+			<Text>Extra [ICON_FOOD] Food from internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this city.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION">
 			<Text>Atlantean Trade: Production</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP">
-			<Text>Added by City of Riches (Atlantis): extra [ICON_PRODUCTION] Production so that internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this City yield as much as a Cargo Ship's.</Text>
+			<Text>Extra [ICON_PRODUCTION] Production from internal land [ICON_INTERNATIONAL_TRADE] Trade Routes to this city.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_ATLANTIS_TEXT">
 			<Text>Hail, Queen Amphitrite, bride of the sea and ruler of Atlantis! Beyond the Pillars of Heracles lies your island kingdom, ringed by canals and rich in orichalcum. Its rivers carry grain and gold to the capital, and its merchants send their ships wherever water and land allow. But the gods are jealous of such wealth. Will you build an empire that endures, or will the sea reclaim what it gave?</Text>
@@ -145243,10 +145243,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Cast Iron Forge</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_HELP">
-			<Text>+15% [ICON_PRODUCTION] Production when building Land Units and another +20% when building Melee units. Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [ICON_PRODUCTION] Production. Melee units trained in this City are Mass Produced: -10% [ICON_STRENGTH] Combat Strength.[NEWLINE][NEWLINE]Unlike the Forge it replaces, it is available with Engineering and does not need a source of [ICON_RES_IRON] Iron nearby.</Text>
+			<Text>Unique Qin Forge replacement. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units and +20% when building Melee Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Melee Units created in the city start with the Mass Produced promotion.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_STRATEGY">
-			<Text>The Cast Iron Forge replaces the Forge. It comes earlier, with Engineering, and needs no Iron. Melee units are built faster here, but they are Mass Produced and fight 10% weaker, so it pays off when numbers matter more than quality.</Text>
+			<Text>In addition to the regular abilities of the Forge which it replaces, the Cast Iron Forge provides +20% [ICON_PRODUCTION] Production when building Melee Units. It is available with Engineering instead of Metal Casting and needs no source of [ICON_RES_IRON] Iron nearby. Melee Units created within the city start with the Mass Produced promotion: -10% [ICON_STRENGTH] Combat Strength. Only the Qin may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_TEXT">
 			<Text>Chinese smiths cast iron in moulds centuries before it was common in the West. In the state workshops of Qin, weapons were made to standard measures and inscribed with the names of the official in charge and of the craftsman who made them, so that poor work could be traced and punished. The result was an arsenal large enough to equip the armies that unified China.</Text>
@@ -145261,10 +145261,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Nu Bing</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_QIN_NU_BING">
-			<Text>Unique Qin Composite Bowman. Starts with Cover I and Ambush Formation I and keeps them when upgraded.</Text>
+			<Text>Classical ranged infantry Unit. Only the Qin may build it. This Unit starts with the Cover I and Ambush Formation I promotions and keeps them when upgraded, unlike the Composite Bowman which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_STRATEGY">
-			<Text>The Nu Bing replaces the Composite Bowman. Cover I protects it from ranged attacks, and Ambush Formation I makes it stronger against Mounted and Armor units. Both promotions stay with it when it upgrades to a Crossbowman and beyond.</Text>
+			<Text>The Nu Bing is the Qin unique unit, replacing the Composite Bowman. It starts with Cover I (+25% Defense against Ranged attacks) and Ambush Formation I (+25% [ICON_STRENGTH] Combat Strength against Mounted and Armor Units) and keeps both promotions when upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_TEXT">
 			<Text>The nu bing were the crossbowmen of the Qin armies. Their bronze trigger mechanisms were cast to standard measures, so a broken part could be replaced from any armoury. In battle they are thought to have shot in alternating ranks, one rank loosing while the next reloaded. In the tomb of the First Emperor, a formation of kneeling and standing crossbowmen still guards the second pit of the Terracotta Army.</Text>
@@ -145407,7 +145407,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Amicitia et Clientela</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA_HELP">
-			<Text>Added to every City by Amicitia et Clientela (Triumvirate): units purchased with [ICON_GOLD] Gold in this City start with 15 XP, and the City produces +2 [ICON_GOLD] Gold while a unit is garrisoned in it.</Text>
+			<Text>Units purchased with [ICON_GOLD] Gold in this city start with 15 XP. +2 [ICON_GOLD] Gold while a unit is garrisoned in the city.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA">
 			<Text>Amicitia et Clientela</Text>
@@ -145419,10 +145419,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Cohors Vigilum</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_HELP">
-			<Text>Allows [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization. +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens in the City.[NEWLINE][NEWLINE]Unlike the Workshop it replaces, it has no [ICON_GOLD] Gold maintenance.</Text>
+			<Text>Unique Triumvirate Workshop replacement. Allows [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization. +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens in the city. Requires no [ICON_GOLD] Gold maintenance.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_STRATEGY">
-			<Text>The Cohors Vigilum replaces the Workshop. It speeds the City's [ICON_PRODUCTION] Production like a Workshop, costs no maintenance and earns more [ICON_GOLD] Gold the larger the City grows, Gold that buys the units the Triumvirate cannot train.</Text>
+			<Text>In addition to the regular abilities of the Workshop which it replaces, the Cohors Vigilum provides +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens in the city and costs no [ICON_GOLD] Gold maintenance. Only the Triumvirate may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_TEXT">
 			<Text>Rome had no public fire service in the late Republic. According to Plutarch, Crassus owned more than five hundred slaves who were builders and architects. When a house caught fire, he bought it, and the houses next to it, from owners who sold for almost nothing in their fear, and had his men rebuild them; in this way much of Rome came into his hands. Later retellings add that his own fire brigade put out a fire only once the owner had sold. A public fire service came only under Augustus, who in AD 6 founded the cohortes vigilum: seven cohorts of freedmen that fought fires and kept watch over the city at night.</Text>
@@ -145431,10 +145431,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Legio Mercenaria</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TRIUMVIRATE_LEGIO_MERCENARIA">
-			<Text>Unique Triumvirate Swordsman. Cannot be trained, only bought with [ICON_GOLD] Gold. As strong as the Legion and, like it, can build Roads and Forts. Gains [ICON_GOLD] Gold equal to half the [ICON_STRENGTH] Combat Strength of each enemy unit it defeats.</Text>
+			<Text>Strong, front-line land Unit of the Classical Era. Only the Triumvirate may build it. This Unit can only be purchased with [ICON_GOLD] Gold. It has a higher [ICON_STRENGTH] Combat Strength, can construct Roads and Forts and earns [ICON_GOLD] Gold from defeated enemies, unlike the Swordsman which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_STRATEGY">
-			<Text>The Legio Mercenaria replaces the Swordsman. It cannot be built in a City and has to be bought with [ICON_GOLD] Gold, so keep the treasury full. It fights like a Legion, builds Roads and Forts between campaigns, and every enemy it defeats pays back part of its price.</Text>
+			<Text>The Legio Mercenaria is the Triumvirate unique unit, replacing the Swordsman. It cannot be trained and can only be purchased with [ICON_GOLD] Gold. It is as powerful as the Legion and, like it, can construct Roads and Forts. It earns [ICON_GOLD] Gold equal to half the [ICON_STRENGTH] Combat Strength of each enemy unit it defeats.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_TEXT">
 			<Text>When the slave army of Spartacus had defeated the consuls, the Senate gave the command to Crassus. He restored discipline among the beaten legions by decimating a unit that had fled, and when Spartacus was cornered in the toe of Italy, Crassus' soldiers dug a ditch and raised a wall across the whole peninsula. The revolt was crushed in 71 BC. Plutarch reports Crassus' saying that no one was rich who could not keep an army on his own income.</Text>
@@ -145571,10 +145571,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>K'uh Nah</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_HELP">
-			<Text>+1 [ICON_PEACE] Faith. Jungle tiles worked by this City provide +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture.</Text>
+			<Text>Unique Tikal Shrine replacement. Jungle tiles worked by this city provide +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_STRATEGY">
-			<Text>The K'uh Nah replaces the Shrine. Besides the Shrine's +1 [ICON_PEACE] Faith, every Jungle tile the City works gives +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture, so cities in the rainforest found a Pantheon early and grow their borders quickly.</Text>
+			<Text>In addition to the regular abilities of the Shrine which it replaces, the K'uh Nah makes every Jungle tile worked by the city provide +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture. Only Tikal may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_TEXT">
 			<Text>K'uh nah, "god house", is how the Classic Maya named the temples on top of their pyramids. At Tikal they rise above the rainforest canopy: Temple I, the tomb of the king Jasaw Chan K'awiil, stands 47 metres high over the Great Plaza. Inside the small rooms at the summit, priests and kings burned incense, let their own blood and called on the gods and ancestors.</Text>
@@ -145583,10 +145583,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Ajaw</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_TIKAL_AJAW">
-			<Text>Unique Tikal Great General. Fights as a ranged unit and gives nearby units the Great General's combat bonus. Has Logistics and March, and its kills give [ICON_CULTURE] Culture. Its [ICON_RANGE_STRENGTH] Ranged Combat Strength grows with the era: 12, 19, 25, 32, 43, 75, 120, 200.</Text>
+			<Text>Great Person unit that provides a combat bonus to nearby units. Only Tikal may build it. This Unit can make ranged attacks, attacks twice per turn, moves after attacking and earns [ICON_CULTURE] Culture for each enemy unit it kills, unlike the Great General which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW_STRATEGY">
-			<Text>The Ajaw replaces the Great General. It cannot be trained; it is earned like a Great General and gives the same bonus to nearby units. Unlike a Great General it can attack from range, twice a turn, and move after attacking. Each enemy it kills gives [ICON_CULTURE] Culture equal to that unit's [ICON_STRENGTH] Combat Strength. Its [ICON_RANGE_STRENGTH] Ranged Combat Strength rises in every era, and its [ICON_STRENGTH] Combat Strength in defense rises in the Medieval, Renaissance, Industrial and Modern eras. It cannot share a tile with another military unit, and it can still build a Citadel.</Text>
+			<Text>The Ajaw is the Tikal unique unit, replacing the Great General. It is earned like a Great General and provides the same combat bonus to nearby units. Unlike the Great General, it can make ranged attacks (Range 2), attacks twice per turn, can move after attacking and heals every turn, even if it performs an action. Each enemy unit it kills provides [ICON_CULTURE] Culture equal to that unit's [ICON_STRENGTH] Combat Strength. Its [ICON_RANGE_STRENGTH] Ranged Combat Strength rises in every era (12, 19, 25, 32, 43, 75, 120, 200), its [ICON_STRENGTH] Combat Strength in the Medieval, Renaissance, Industrial and Modern eras. It cannot share a tile with another military unit. It can construct a Citadel.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW_TEXT">
 			<Text>Ajaw, "lord", was the title of Maya rulers; the greatest of them were k'uhul ajaw, "holy lord". A king of Tikal was priest, judge and war leader at once. Monuments show him in full war dress, holding the spear-thrower and darts brought to Tikal from Teotihuacan, with a captive bound at his feet. Victories were celebrated with the capture and sacrifice of enemy nobles, and the ruler who took them earned titles that he carried for the rest of his life.</Text>
@@ -145807,10 +145807,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Mbareté</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_PARAGUAY_MBARETE">
-			<Text>Unique Paraguayan Lancer. Weaker than the Lancer (23 instead of 26 [ICON_STRENGTH] Combat Strength) and cheaper to build, but +20% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+			<Text>Mounted Unit specialized in defeating enemy Mounted Units. Only Paraguay may build it. This Unit is cheaper and has a lower [ICON_STRENGTH] Combat Strength than the Lancer, which it replaces, but receives +20% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE_STRATEGY">
-			<Text>The Mbareté replaces the Lancer. Outside its borders it is weaker than a Lancer, but in friendly territory its +20% bonus makes it stronger (27.6 [ICON_STRENGTH]). Use it to strike enemy units that have been slowed down inside Paraguay. The bonus is lost on upgrade.</Text>
+			<Text>The Mbareté is the Paraguayan unique unit, replacing the Lancer. It costs less than the Lancer and has a lower [ICON_STRENGTH] Combat Strength (23 instead of 26), but receives +20% [ICON_STRENGTH] Combat Strength in friendly territory. It loses this bonus when upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE_TEXT">
 			<Text>In Guaraní, mbarete means strong or powerful. During the War of the Triple Alliance (1864-1870), Paraguayan cavalrymen often fought with lances and sabres alone, as firearms were scarce. Mounted on small horses and at home in the marshes, forests and grasslands of their country, they harassed the far larger armies of Brazil, Argentina and Uruguay for five years.</Text>
@@ -145819,16 +145819,16 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Mbareté</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_PARAGUAY_MBARETE_HELP">
-			<Text>+20% [ICON_STRENGTH] Combat Strength in friendly territory. Lost on upgrade.</Text>
+			<Text>+20% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS">
 			<Text>Red de Estancias</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_HELP">
-			<Text>+15% [ICON_PRODUCTION] Production when building Mounted Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produces +2 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food. Each source of [ICON_RES_MAIZE] Maize produces +2 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE][NEWLINE]City must have at least one of these resources improved.</Text>
+			<Text>Unique Paraguayan Stable replacement. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Mounted Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produces +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_FOOD] Food. Each source of [ICON_RES_MAIZE] Maize produces +2 [ICON_FOOD] Food and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have at least one of these resources improved.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_STRATEGY">
-			<Text>The Red de Estancias replaces the Stable. Each Stable resource gives +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production more than with the Stable, so it pays off in any city with pastures, not only in those that build Mounted Units.</Text>
+			<Text>In addition to the regular abilities of the Stable which it replaces, the Red de Estancias provides +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from each source of [ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep, [ICON_RES_COW] Cattle and [ICON_RES_MAIZE] Maize worked by the city. Only Paraguay may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_TEXT">
 			<Text>After independence, the Paraguayan state took over the old Jesuit and church ranches and founded new ones. These estancias de la patria raised cattle and horses on a large scale, fed the army and supplied the state with hides for export. In the war against the Triple Alliance they provided much of the meat and many of the horses with which Paraguay held out for five years.</Text>
@@ -146180,10 +146180,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Wagon Train</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
-			<Text>Unique Oregonian Caravan. Costs 64 instead of 80 [ICON_PRODUCTION] Production (+25% [ICON_PRODUCTION] Production when training it). Establishes a land Trade Route like the Caravan.</Text>
+			<Text>Establishes land-based Trade Routes. Only Oregon may build it. This Unit is cheaper than the Caravan, which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY">
-			<Text>The Wagon Train replaces the Caravan. It works exactly like a Caravan but is cheaper to build, so Oregon can fill its Trade Route slots early. Like any Caravan it can be plundered by enemy units at war with you. When a Trade Route ends, the returning unit is a regular Caravan.</Text>
+			<Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 64 instead of 80 [ICON_PRODUCTION] Production and otherwise works like the Caravan. When its Trade Route ends, it returns as a Caravan.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
 			<Text>Between 1841 and 1869 several hundred thousand emigrants travelled the Oregon Trail, some 2,000 miles from the Missouri River to the Willamette Valley. Families joined in wagon trains of dozens of covered wagons, each pulled by oxen or mules and loaded with food, tools and seeds. The journey took four to six months; the travellers crossed prairies, rivers, deserts and the Blue Mountains, and many of them walked most of the way beside their wagons.</Text>
@@ -146198,7 +146198,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Frontier Post</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP">
-			<Text>+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. +1 [ICON_GOLD] Gold for each adjacent Frontier Post. Only on flat Grassland, Plains, Desert and Tundra without resources; Forest, Jungle and Marsh are removed.</Text>
+			<Text>A Frontier Post can only be built on flat Grassland, Plains, Desert or Tundra tiles without a resource. It provides +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold for each adjacent Frontier Post. Building it removes Forest, Jungle and Marsh. Can only be built by Oregon.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT">
 			<Text>Before the settlers came, the Oregon Country was held together by a chain of fur trading posts of the Hudson's Bay Company: Fort Vancouver, Fort Nisqually, Fort Walla Walla, Fort Hall and Fort Boise, among others. They bought furs from Native trappers, grew their own grain and kept cattle, and later sold supplies to the emigrants of the Oregon Trail, who often reached them at the end of their strength.</Text>
@@ -146207,7 +146207,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Construct a [LINK=IMPROVEMENT_OREGON_FRONTIER_POST]Frontier Post[\LINK]</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP">
-			<Text>+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. +1 [ICON_GOLD] Gold for each adjacent Frontier Post.</Text>
+			<Text>Constructs a Frontier Post, which increases the amount of [ICON_FOOD] Food and [ICON_PRODUCTION] Production provided by this tile. +1 [ICON_GOLD] Gold for each adjacent Frontier Post.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_OREGON_TEXT">
 			<Text>Welcome, Doctor John McLoughlin, Chief Factor of Fort Vancouver and Father of Oregon! For twenty years you have ruled the Columbia District for the Hudson's Bay Company, from the Rocky Mountains to the Pacific. Now the wagons are coming: every summer more families cross the plains and the mountains on the long trail to the Willamette Valley, hungry, sick and penniless. You have fed them, lent them seed and tools and given them a start in the new land. The frontier is wide and rich. Will you lead your people across it and build a nation of farms, roads and towns that stands the test of time?</Text>
@@ -146347,34 +146347,34 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>R'lyeh Holy Site</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE_TEXT">
-			<Text>The Holy Site of R'lyeh: it has the Holy Site's yields and counts as a Holy Site for all beliefs, policies and abilities. Great Prophets of R'lyeh build it instead of the Holy Site.</Text>
+			<Text>Has the same yields as the Holy Site and counts as a Holy Site for all beliefs, policies and abilities. Great Prophets of R'lyeh build it instead of the Holy Site.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR">
 			<Text>Eldritch Terror</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR_HELP">
-			<Text>Enemy land units on adjacent tiles have -10% [ICON_STRENGTH] Combat Strength; this does not add up with other such effects (Haka War Dance, Terror).</Text>
+			<Text>Enemy units receive -10% [ICON_STRENGTH] Combat Strength when adjacent to any unit with this promotion.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ABSORPTION">
 			<Text>Absorption</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ABSORPTION_HELP">
-			<Text>Heals 15 HP for each enemy unit it destroys.</Text>
+			<Text>Heals 15 HP when it destroys an enemy unit.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_AMORPHOUS">
 			<Text>Amorphous</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_AMORPHOUS_HELP">
-			<Text>+25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted units (also mounted ranged units and Paratroopers). Cannot take Cover I or II; a unit upgraded into a Shoggoth loses them and may choose other promotions instead.</Text>
+			<Text>+25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted units. Cannot take Cover I or II.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH">
 			<Text>Shoggoth</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_RLYEH_SHOGGOTH">
-			<Text>Unique R'lyeh Longswordsman. Needs no Iron. Builds Roads, Forts, Mines and Quarries. Amorphous: +25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted units, cannot take Cover. Eldritch Terror: enemy land units on adjacent tiles -10% [ICON_STRENGTH] Combat Strength. Absorption: heals 15 HP for each enemy unit it destroys.</Text>
+			<Text>Powerful Medieval infantry Unit. Only R'lyeh may build it. This Unit needs no [ICON_RES_IRON] Iron, can construct Roads, Forts, Mines and Quarries, is stronger against melee, gunpowder and mounted Units, weakens adjacent enemy Units and heals when it destroys an enemy Unit, unlike the Longswordsman which it replaces. Cannot take Cover.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH_STRATEGY">
-			<Text>The Shoggoth replaces the Longswordsman. It has the same Combat Strength (21), costs a little more (150 instead of 135 [ICON_PRODUCTION] Production) and needs no Iron. Like the shoggoths the Elder Things bred for heavy labour, it builds Roads, Forts, Mines and Quarries, as fast as a Worker. It can rebuild a pillaged Road, but other pillaged improvements need a Worker. It fights 25% better against melee, gunpowder and mounted units, but it cannot take Cover, so archers and siege units are its weakness. Enemy land units next to it fight 10% worse, and it heals 15 HP for each enemy unit it destroys. It upgrades to the Musketman and keeps Amorphous, Eldritch Terror and Absorption, but not the ability to build.</Text>
+			<Text>The Shoggoth is the R'lyeh unique unit, replacing the Longswordsman. It has the same [ICON_STRENGTH] Combat Strength as the Longswordsman, costs more and needs no [ICON_RES_IRON] Iron. It can construct Roads, Forts, Mines and Quarries as fast as a Worker and repair pillaged Roads. It receives +25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted Units, but cannot take Cover I or II; a Swordsman upgraded into a Shoggoth loses them and may choose other promotions instead. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength, and it heals 15 HP when it destroys an enemy Unit. It upgrades to the Musketman and keeps these promotions, but not the ability to build.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH_TEXT">
 			<Text>Shoggoths are the servants of the Elder Things in H. P. Lovecraft's At the Mountains of Madness (1936): shapeless masses of protoplasm, faintly self-luminous, with countless temporary eyes forming and un-forming on their surface. The Elder Things bred them as laborers that could shape their bodies into whatever limb or organ a task required, until the shoggoths grew cunning and rose against their masters. Here they serve Cthulhu, digging, building and devouring for him.</Text>
@@ -146383,10 +146383,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Blood Shrine</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_HELP">
-			<Text>+1 [ICON_PEACE] Faith. +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, at most +2 [ICON_RESEARCH] Science.</Text>
+			<Text>Unique R'lyeh Shrine replacement. +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, at most +2 [ICON_RESEARCH] Science.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_STRATEGY">
-			<Text>The Blood Shrine replaces the Shrine. Besides the Shrine's +1 [ICON_PEACE] Faith it provides +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, up to +2 [ICON_RESEARCH] Science at 6 Citizens. The city's Science modifiers apply to it. Like the Shrine it costs 40 [ICON_PRODUCTION] Production and 1 [ICON_GOLD] Gold maintenance.</Text>
+			<Text>In addition to the regular abilities of the Shrine which it replaces, the Blood Shrine provides +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, up to +2 [ICON_RESEARCH] Science at 6 Citizens. Only R'lyeh may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_TEXT">
 			<Text>Throughout the ages, adepts of the Great Old Ones have raised shrines in which to revere their gods. Within these walls they held appalling and degenerate rites, and received many rewards for them...</Text>
@@ -146395,16 +146395,16 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Blood Shrine Rites</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE_HELP">
-			<Text>+1 [ICON_RESEARCH] Science. A city with a Blood Shrine holds one for every 3 [ICON_CITIZEN] Citizens, at most two.</Text>
+			<Text>+1 [ICON_RESEARCH] Science.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE">
 			<Text>Temple of the Nameless City</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_HELP">
-			<Text>+3 [ICON_PEACE] Faith. Holy Sites worked by the city provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.</Text>
+			<Text>Unique R'lyeh Temple replacement. Holy Sites worked by this city provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_STRATEGY">
-			<Text>The Temple of the Nameless City replaces the Temple. It has the Temple's +3 [ICON_PEACE] Faith, cost and maintenance and also needs a Shrine in the city. In addition, every Holy Site the city works provides +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.</Text>
+			<Text>In addition to the regular abilities of the Temple which it replaces, the Temple of the Nameless City makes every Holy Site worked by the city provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture. Only R'lyeh may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_TEXT">
 			<Text>In H. P. Lovecraft's story The Nameless City (1921), a traveller finds a city in the Arabian desert older than any human city. Its temples are hewn into the cliff and so low that he can only crawl through them on his belly, for they were built by a race of reptiles, whose mummies lie in cases along the walls and whose history is painted on the frescoes. One of them leads into a passage going down into the depths, from where a howling wind rises. Of this city the mad Arab Abdul Alhazred is said to have dreamt the night before he wrote his unexplained couplet: "That is not dead which can eternal lie, / And with strange aeons even death may die."</Text>

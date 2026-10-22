@@ -9,7 +9,6 @@ Not yet tested in a live game.
 **Atlantis – Kingdom of the Shallow Sea**, led by Queen Amphitrite. Starts along a river. S tier in the drafter.
 
 - **City of Riches:** builds Atlantean Cargo Ships instead of Caravans. Their internal land trade routes bring as much Food and Production as a Cargo Ship's (at the start 7 Food instead of a Caravan's 3.5). After Civil Service, River tiles provide +1 Gold. Internal trade routes provide +1 Culture.
-- Atlantean Cargo Ship and River Guardian have their own models, icons and map flags: the Cargo Ship is a Minoan galley, the River Guardian an Atlantean warrior of the Sea Peoples with a feathered crown and a round shield showing the rings of Atlantis.
 - **River Guardian** (replaces the Spearman): +1 Movement, moves at double speed through Marsh, +20% Combat Strength when fighting on a River tile, Amphibious (no penalty when attacking across a river or from the sea). All of these are kept on upgrade.
 
 ### New civilization: Qin
@@ -18,14 +17,14 @@ Not yet tested in a live game.
 
 - **Legalist Statecraft:** when one of your units is killed, you gain Culture equal to its base Combat Strength. Upgrading or disbanding a unit gives nothing.
 - **Cast Iron Forge** (replaces the Forge): available with Engineering instead of Metal Casting and needs no Iron nearby. In addition to the Forge's effects, +20% Production towards melee units. Melee units trained or bought in its city get **Mass Produced**: -10% Combat Strength, kept on upgrade.
-- **Nu Bing** (replaces the Composite Bowman): starts with Cover I and Ambush Formation I and keeps them on upgrade. It has the Crossbowman's model, but its own icon and map flag (a crossbow), so it can be told apart from a Crossbowman.
+- **Nu Bing** (replaces the Composite Bowman): starts with Cover I and Ambush Formation I and keeps them on upgrade.
 
 ### New civilization: Triumvirate
 
 **First Triumvirate**, led by Marcus Licinius Crassus, capital Roma. B tier in the drafter.
 
 - **Amicitia et Clientela:** units purchased with Gold cost 20% less. This applies to all units, Settlers, Workers and Caravans included. Military units purchased with Gold start with 15 XP. +2 Gold in cities with a garrisoned unit.
-- **Legio Mercenaria** (replaces the Swordsman): cannot be trained, only purchased with Gold. Same Combat Strength as the Legion (15) and, like it, builds Roads and Forts. Gains Gold equal to half the Combat Strength of each enemy unit it defeats. It looks like a Praetorian (red shield, crested helmet): its own model, icon and map flag (a legionary's helmet), so it can be told apart from Rome's Legion.
+- **Legio Mercenaria** (replaces the Swordsman): cannot be trained, only purchased with Gold. Same Combat Strength as the Legion (15) and, like it, builds Roads and Forts. Gains Gold equal to half the Combat Strength of each enemy unit it defeats.
 - **Cohors Vigilum** (replaces the Workshop): the Workshop's effects without its Gold maintenance, plus +1 Gold for every 2 Citizens.
 
 ### New civilization: Tikal
@@ -34,14 +33,14 @@ Not yet tested in a live game.
 
 - **Mutal:** Jungle tiles provide +2 Production, also when they carry a Plantation or Trading Post.
 - **K'uh Nah** (replaces the Shrine): the Shrine's effects; Jungle tiles worked by the city also provide +1 Faith and +1 Culture.
-- **Ajaw** (replaces the Great General): cannot be trained, earned like a Great General and gives the same combat bonus to nearby units. Fights as a ranged unit (Range 2) with Logistics (attacks twice, moves after attacking) and March. Each enemy it kills gives Culture equal to that unit's Combat Strength. Ranged Combat Strength by era: Ancient 12, Classical 19, Medieval 25, Renaissance 32, Industrial 43, Modern 75, Atomic 120, Information 200. Combat Strength (defense): 8, from the Medieval era 16, Renaissance 21, Industrial 28, Modern 50. As a combat unit it cannot share a tile with another military unit. It has its own icon and map flag, so it can be told apart from a Great General.
+- **Ajaw** (replaces the Great General): cannot be trained, earned like a Great General and gives the same combat bonus to nearby units. Fights as a ranged unit (Range 2) with Logistics (attacks twice, moves after attacking) and March. Each enemy it kills gives Culture equal to that unit's Combat Strength. Ranged Combat Strength by era: Ancient 12, Classical 19, Medieval 25, Renaissance 32, Industrial 43, Modern 75, Atomic 120, Information 200. Combat Strength (defense): 8, from the Medieval era 16, Renaissance 21, Industrial 28, Modern 50. As a combat unit it cannot share a tile with another military unit.
 
 ### New civilization: Paraguay
 
 **Republic of Paraguay**, led by Francisco Solano López, capital Asunción. B tier in the drafter.
 
 - **Baluarte Guaraní:** enemy land units spend 1 extra Movement for each tile they enter in Paraguayan territory, like the Great Wall in the unmodded game. In return, Paraguayan land units spend 50% more Movement for each tile they enter in enemy territory. Both only apply between players at war, and never take more Movement than the unit has left.
-- **Mbareté** (replaces the Lancer): 23 Combat Strength instead of 26, costs 190 Production instead of 210, +20% Combat Strength in friendly territory (27.6). The bonus is lost on upgrade. It looks like the Acá Carayá, Paraguay's guard cavalry: its own model, icon and map flag (a plumed helmet), so it can be told apart from a Lancer.
+- **Mbareté** (replaces the Lancer): 23 Combat Strength instead of 26, costs 190 Production instead of 210, +20% Combat Strength in friendly territory (27.6). The bonus is lost on upgrade.
 - **Red de Estancias** (replaces the Stable): +1 Food and +1 Production from each Horses, Sheep, Cattle and Maize on top of the Stable's yields, so +1 Food and +2 Production from Horses, Sheep and Cattle and +2 Food and +1 Production from Maize.
 
 ### New civilization: Olmec
@@ -62,15 +61,15 @@ Not yet tested in a live game.
 **Oregon Country**, led by John McLoughlin, capital Oregon City. B tier in the drafter.
 
 - **Manifest Destiny:** Settlers have +1 Movement (3 instead of 2). Roads and Railroads cost 50% less Gold maintenance (all of them, not only those between your cities).
-- **Wagon Train** (replaces the Caravan): costs 64 Production instead of 80, the same as +25% Production when training it. Otherwise a Caravan: it can be plundered, and a route that ends gives back a regular Caravan. It looks like an ox wagon: its own model, icon and map flag (a covered wagon), so it can be told apart from a Caravan.
-- **Frontier Post** (unique improvement, built by Workers, needs Trapping): +1 Food and +1 Production, +1 Gold for each adjacent Frontier Post. Only on flat Grassland, Plains, Desert and Tundra without resources; Forest, Jungle and Marsh are removed first. It looks like a log blockhouse: its own model and icon, so it can be told apart from a Trading Post.
+- **Wagon Train** (replaces the Caravan): costs 64 Production instead of 80, the same as +25% Production when training it. Otherwise a Caravan: it can be plundered, and a route that ends gives back a regular Caravan.
+- **Frontier Post** (unique improvement, built by Workers, needs Trapping): +1 Food and +1 Production, +1 Gold for each adjacent Frontier Post. Only on flat Grassland, Plains, Desert and Tundra without resources; Forest, Jungle and Marsh are removed first.
 
 ### New civilization: R'lyeh
 
 **R'lyeh Empire**, led by Cthulhu, capital R'lyeh. Not in the drafter for now: like the other unused civs it is listed as "zzR'lyeh" at the end of the civ list and left out of the tier lists (B tier when it returns). Built from the Steam Workshop mod Cthulhu Civ by Charles Zhao (icons, Dawn of Man, map image, texts), balanced for this mod. It has two unique buildings.
 
 - **The Stars Are Right:** Holy Sites provide +1 Food and +1 Production. Great Prophets build the **R'lyeh Holy Site** instead of the Holy Site; it counts as a Holy Site in every respect (yields, beliefs, policies, these bonuses).
-- **Shoggoth** (replaces the Longswordsman): same Combat Strength (21), costs 150 Production instead of 135 and needs no Iron. Builds Roads, Forts, Mines and Quarries as fast as a Worker, nothing else (the heavy labour the Elder Things bred their shoggoths for). It can rebuild a pillaged Road; other pillaged improvements need a Worker. **Amorphous:** +25% Combat Strength against melee, gunpowder and mounted units (also mounted ranged units and Paratroopers), but it cannot take Cover I or II; a Swordsman upgraded into a Shoggoth loses them and gets the levels back to choose other promotions. **Eldritch Terror:** enemy land units on adjacent tiles have -10% Combat Strength (does not add up with Haka War Dance or Terror). **Absorption:** heals 15 HP for each enemy unit it destroys. Upgrades to the Musketman and keeps these three promotions (and so the Cover ban), but not the ability to build.
+- **Shoggoth** (replaces the Longswordsman): same Combat Strength (21), costs 150 Production instead of 135 and needs no Iron. Builds Roads, Forts, Mines and Quarries as fast as a Worker, nothing else. It can rebuild a pillaged Road; other pillaged improvements need a Worker. **Amorphous:** +25% Combat Strength against melee, gunpowder and mounted units (also mounted ranged units and Paratroopers), but it cannot take Cover I or II; a Swordsman upgraded into a Shoggoth loses them and gets the levels back to choose other promotions. **Eldritch Terror:** enemy land units on adjacent tiles have -10% Combat Strength (does not add up with Haka War Dance or Terror). **Absorption:** heals 15 HP for each enemy unit it destroys. Upgrades to the Musketman and keeps these three promotions (and so the Cover ban), but not the ability to build.
 - **Blood Shrine** (replaces the Shrine): the Shrine's +1 Faith, cost and maintenance; +1 Science for every 3 Citizens in the city, at most +2 (from 6 Citizens). The city's Science modifiers apply to it.
 - **Temple of the Nameless City** (replaces the Temple): the Temple's +3 Faith, cost and maintenance, and like the Temple it needs a Shrine; Holy Sites worked by the city provide +2 Faith, +1 Gold and +1 Culture.
 
