@@ -6,8 +6,9 @@
 -- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of
 -- its owner's units moves (UnitSetXY), is created, upgraded or killed (UnitPrekill, the dying unit no longer counts), and
 -- at the start of each turn of its owner.
--- Dinosaurs cannot be upgraded (no Unit_ClassUpgrades rows), and CanHaveUpgrade stops Spearmen and Horsemen from being
--- upgraded into the Triceratops Pikeman and the Rex Rider.
+-- The Raptor Scout has no Unit_ClassUpgrades row; the Triceratops Pikeman and the Rex Rider upgrade to the Lancer and
+-- the Cavalry. CanHaveUpgrade stops Spearmen and Horsemen from being upgraded into the Triceratops Pikeman and the Rex
+-- Rider.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;

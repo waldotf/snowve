@@ -265802,6 +265802,7 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_DINOSAUR</PediaEntry>
 			<ExperiencePercent>33</ExperiencePercent>
+			<LostWithUpgrade>true</LostWithUpgrade>
 		</Row>
 		<Row>
 			<Type>PROMOTION_OLMEC_TERROR</Type>
@@ -265813,6 +265814,7 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_TERROR</PediaEntry>
+			<LostWithUpgrade>true</LostWithUpgrade>
 			<NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod>
 			<GiveDomain>DOMAIN_LAND</GiveDomain>
 			<NearbyEnemyCombatRange>1</NearbyEnemyCombatRange>
@@ -272044,6 +272046,15 @@
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
 			<UnitClassType>UNITCLASS_ANTI_TANK_RIFLE</UnitClassType>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
+			<UnitClassType>UNITCLASS_LANCER</UnitClassType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
 		</Row>
 	</Unit_ClassUpgrades> 
 
