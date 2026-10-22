@@ -146353,7 +146353,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Eldritch Terror</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR_HELP">
-			<Text>Enemy land units on adjacent tiles have -10% [ICON_STRENGTH] Combat Strength; this does not add up with other such effects (Haka War Dance, Death Roar).</Text>
+			<Text>Enemy land units on adjacent tiles have -10% [ICON_STRENGTH] Combat Strength; this does not add up with other such effects (Haka War Dance, Terror).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ABSORPTION">
 			<Text>Absorption</Text>
