@@ -6,20 +6,11 @@
 -- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of
 -- its owner's units moves (UnitSetXY), is created, upgraded or killed (UnitPrekill, the dying unit no longer counts), and
 -- at the start of each turn of its owner.
--- The Raptor Scout has no Unit_ClassUpgrades row; the Triceratops Pikeman and the Rex Rider upgrade to the Lancer and
--- the Cavalry. CanHaveUpgrade stops Spearmen and Horsemen from being upgraded into the Triceratops Pikeman and the Rex
--- Rider.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;
 local iPackBonus = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER_BONUS;
 local iAltar = GameInfoTypes.BUILDING_OLMEC_OBSIDIAN_ALTAR;
-
-local tNoUpgradeInto = {
-	[ GameInfoTypes.UNIT_OLMEC_RAPTOR_SCOUT ] = true,
-	[ GameInfoTypes.UNIT_OLMEC_TRICERATOPS_PIKEMAN ] = true,
-	[ GameInfoTypes.UNIT_OLMEC_REX_RIDER ] = true,
-};
 
 local function HasDinosaurNeighbor( pUnit, iOwner, iExcluded )
 	local iX, iY = pUnit:GetX(), pUnit:GetY();
@@ -78,11 +69,6 @@ function SkirmOlmecDoTurn( iPlayer )
 	UpdatePlayer( iPlayer, -1 );
 end
 GameEvents.PlayerDoTurn.Add( SkirmOlmecDoTurn );
-
-function SkirmOlmecCanHaveUpgrade( iPlayer, iUnit, iUnitClass, iUnitType )
-	return not tNoUpgradeInto[ iUnitType ];
-end
-GameEvents.CanHaveUpgrade.Add( SkirmOlmecCanHaveUpgrade );
 
 function SkirmOlmecCityTrained( iPlayer, iCity, iUnit )
 	local pPlayer = Players[ iPlayer ];
