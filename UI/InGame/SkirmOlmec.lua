@@ -1,7 +1,9 @@
 -- Skirm Olmec. Runs inside the game core's events on every client, so it must stay deterministic.
--- Pack Hunter (Raptor Scout): +10% when attacking while a friendly Dinosaur (PROMOTION_OLMEC_DINOSAUR) stands on an
--- adjacent tile. The DLL only has AdjacentMod, which counts any friendly unit, so every unit with
--- PROMOTION_OLMEC_PACK_HUNTER gets or loses the hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of
+-- Pack Hunter, the first Dinosaur promotion: Dinosaurs trained or bought in a city with an Obsidian Altar get it in
+-- GameEvents.CityTrained (fired for training, Gold and Faith purchases). The building's TrainedFreePromotion cannot be
+-- used: it would reach every unit of the listed combat classes, and Pack Hunter opens Thick Hide and Apex Predator.
+-- Its +10% when attacking while a friendly Dinosaur (PROMOTION_OLMEC_DINOSAUR) stands on an adjacent tile: the DLL only
+-- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of
 -- its owner's units moves (UnitSetXY), is created, upgraded or killed (UnitPrekill, the dying unit no longer counts), and
 -- at the start of each turn of its owner.
 -- Dinosaurs cannot be upgraded (no Unit_ClassUpgrades rows), and CanHaveUpgrade stops Spearmen and Horsemen from being
@@ -10,6 +12,7 @@
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;
 local iPackBonus = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER_BONUS;
+local iAltar = GameInfoTypes.BUILDING_OLMEC_OBSIDIAN_ALTAR;
 
 local tNoUpgradeInto = {
 	[ GameInfoTypes.UNIT_OLMEC_RAPTOR_SCOUT ] = true,
@@ -80,3 +83,16 @@ function SkirmOlmecCanHaveUpgrade( iPlayer, iUnit, iUnitClass, iUnitType )
 end
 GameEvents.CanHaveUpgrade.Add( SkirmOlmecCanHaveUpgrade );
 
+function SkirmOlmecCityTrained( iPlayer, iCity, iUnit )
+	local pPlayer = Players[ iPlayer ];
+	local pCity = pPlayer and pPlayer:GetCityByID( iCity );
+	local pUnit = pPlayer and pPlayer:GetUnitByID( iUnit );
+	if pCity == nil or pUnit == nil or not pUnit:IsHasPromotion( iDinosaur ) or not pCity:IsHasBuilding( iAltar ) then
+		return;
+	end
+	if not pUnit:IsHasPromotion( iPackHunter ) then
+		pUnit:SetHasPromotion( iPackHunter, true );
+	end
+	UpdatePlayer( iPlayer, -1 );
+end
+GameEvents.CityTrained.Add( SkirmOlmecCityTrained );
