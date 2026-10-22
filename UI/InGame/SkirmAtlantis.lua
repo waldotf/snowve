@@ -4,30 +4,20 @@
 -- once its team knows Civil Service.
 -- River Guardian: +20% Combat Strength on River tiles. Promotions cannot check rivers, so PROMOTION_ATLANTIS_RIVERBANK
 -- is added while a unit with PROMOTION_ATLANTIS_RIVER_GUARDIAN stands on a River tile and removed when it leaves.
--- City of Riches, trade: internal land routes of Atlantis bring as much Food and Production as sea routes. A sea route
--- brings a base value once more than a land route (see SkirmAtlantisTrade.lua). Each city of an Atlantis player gets
--- hidden BUILDING_ATLANTIS_TRADE_FOOD / _PRODUCTION copies (+1 each) for that difference over its incoming internal land
--- routes. The city adds its route yields in hundredths and rounds the total down, so the copies are the rounded-down
--- sea total minus the rounded-down land total (3.5 Food + 4 copies = 7, like a Cargo Ship). City % modifiers apply to the
--- copies too, but not to route yields. Updated in the second UnitPrekill call of the trade unit (when doDelayedDeath
--- removes it; makeTradeRoute has created the route by then), so the extra counts from the turn the route starts, and at
--- turn end. International Gold needs nothing: this DLL gives sea routes no extra Gold.
--- When a land route ends, the DLL gives back a plain UNIT_CARAVAN and at once orders it to set up the same route again
--- (automatic renewal, only in the shipped DLL's machine code at 0x10217da0). That Caravan must stay: replacing it broke the
--- renewal, so routes vanished or reopened. The renewed route updates the copies through UnitPrekill like a new one.
-
-include( "SkirmAtlantisTrade" );
 
 local iCivilService = GameInfoTypes.TECH_CIVIL_SERVICE;
 local iRiverGold = GameInfoTypes.BUILDING_ATLANTIS_RIVER_GOLD;
 local iGuardian = GameInfoTypes.PROMOTION_ATLANTIS_RIVER_GUARDIAN;
 local iRiverbank = GameInfoTypes.PROMOTION_ATLANTIS_RIVERBANK;
-local iTradeFood = GameInfoTypes.BUILDING_ATLANTIS_TRADE_FOOD;
-local iTradeProduction = GameInfoTypes.BUILDING_ATLANTIS_TRADE_PRODUCTION;
-local iCaravan = GameInfoTypes.UNIT_CARAVAN;
-local iCargoShip = GameInfoTypes.UNIT_ATLANTIS_CARGO_SHIP;
 
-local IsAtlantis = SkirmAtlantisTrade.IsAtlantis;
+local tLeaders = {};
+for row in GameInfo.Leader_Traits{ TraitType = "TRAIT_ATLANTIS" } do
+	tLeaders[ GameInfoTypes[ row.LeaderType ] ] = true;
+end
+
+local function IsAtlantis( pPlayer )
+	return pPlayer ~= nil and pPlayer:IsAlive() and tLeaders[ pPlayer:GetLeaderType() ] == true;
+end
 
 local function UpdateRiverGold( pPlayer )
 	if not IsAtlantis( pPlayer ) then
@@ -41,37 +31,6 @@ local function UpdateRiverGold( pPlayer )
 		if pCity:GetNumRealBuilding( iRiverGold ) ~= iWanted then
 			pCity:SetNumRealBuilding( iRiverGold, iWanted );
 		end
-	end
-end
-
-local function SetTradeCopies( pCity, iBuilding, iLand, iBonus )
-	local iWanted = math.floor( ( iLand + iBonus ) / 100 ) - math.floor( iLand / 100 );
-	if pCity:GetNumRealBuilding( iBuilding ) ~= iWanted then
-		pCity:SetNumRealBuilding( iBuilding, iWanted );
-	end
-end
-
-local function UpdateTradeBonus( pPlayer )
-	local iPlayer = pPlayer:GetID();
-	local iFoodBonus = SkirmAtlantisTrade.GetSeaBonusTimes100( pPlayer, YieldTypes.YIELD_FOOD );
-	local iProductionBonus = SkirmAtlantisTrade.GetSeaBonusTimes100( pPlayer, YieldTypes.YIELD_PRODUCTION );
-	local tFood, tFoodRoutes, tProduction, tProductionRoutes = {}, {}, {}, {};
-	for _, route in ipairs( pPlayer:GetTradeRoutes() ) do
-		if route.Domain == DomainTypes.DOMAIN_LAND and route.ToID == iPlayer and route.ToCity ~= nil then
-			local iCity = route.ToCity:GetID();
-			if route.ToFood > 0 then
-				tFood[ iCity ] = ( tFood[ iCity ] or 0 ) + route.ToFood;
-				tFoodRoutes[ iCity ] = ( tFoodRoutes[ iCity ] or 0 ) + 1;
-			elseif route.ToProduction > 0 then
-				tProduction[ iCity ] = ( tProduction[ iCity ] or 0 ) + route.ToProduction;
-				tProductionRoutes[ iCity ] = ( tProductionRoutes[ iCity ] or 0 ) + 1;
-			end
-		end
-	end
-	for pCity in pPlayer:Cities() do
-		local iCity = pCity:GetID();
-		SetTradeCopies( pCity, iTradeFood, tFood[ iCity ] or 0, ( tFoodRoutes[ iCity ] or 0 ) * iFoodBonus );
-		SetTradeCopies( pCity, iTradeProduction, tProduction[ iCity ] or 0, ( tProductionRoutes[ iCity ] or 0 ) * iProductionBonus );
 	end
 end
 
@@ -92,23 +51,11 @@ function SkirmAtlantisDoTurn( iPlayer )
 		return;
 	end
 	UpdateRiverGold( pPlayer );
-	UpdateTradeBonus( pPlayer );
 	for pUnit in pPlayer:Units() do
 		UpdateRiverbank( pUnit );
 	end
 end
 GameEvents.PlayerDoTurn.Add( SkirmAtlantisDoTurn );
-
-function SkirmAtlantisUnitPrekill( iPlayer, iUnit, iUnitType, iX, iY, bDelay )
-	if bDelay or ( iUnitType ~= iCaravan and iUnitType ~= iCargoShip ) then
-		return;
-	end
-	local pPlayer = Players[ iPlayer ];
-	if IsAtlantis( pPlayer ) then
-		UpdateTradeBonus( pPlayer );
-	end
-end
-GameEvents.UnitPrekill.Add( SkirmAtlantisUnitPrekill );
 
 function SkirmAtlantisTechResearched( iTeam, iTech, iChange )
 	if iTech ~= iCivilService then

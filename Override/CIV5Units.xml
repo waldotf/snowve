@@ -34976,28 +34976,6 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_ATLANTIS_TRADE_FOOD</Type>
-			<DefaultBuilding>BUILDING_ATLANTIS_TRADE_FOOD</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD</Description>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-		<Row>
-			<Type>BUILDINGCLASS_ATLANTIS_TRADE_PRODUCTION</Type>
-			<DefaultBuilding>BUILDING_ATLANTIS_TRADE_PRODUCTION</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION</Description>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
 		<!-- Triumvirate -->
 		<Row>
 			<Type>BUILDINGCLASS_TRIUMVIRATE_CLIENTELA</Type>
@@ -44379,17 +44357,6 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<!-- Atlantis -->
-		<Row>
-			<BuildingType>BUILDING_ATLANTIS_TRADE_FOOD</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ATLANTIS_TRADE_PRODUCTION</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
 		<!-- Triumvirate -->
 		<Row>
 			<BuildingType>BUILDING_TRIUMVIRATE_COHORS_VIGILUM</BuildingType>
@@ -51079,40 +51046,6 @@
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<BuildingClass>BUILDINGCLASS_ATLANTIS_RIVER_GOLD</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<GreatWorkCount>-1</GreatWorkCount>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_ATLANTIS_TRADE_FOOD</Type>
-			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD</Description>
-			<Civilopedia>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP</Strategy>
-			<Help>TXT_KEY_BUILDING_ATLANTIS_TRADE_FOOD_HELP</Help>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>true</NukeImmune>
-			<Cost>-1</Cost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_ATLANTIS_TRADE_FOOD</BuildingClass>
-			<ArtDefineTag>MONUMENT</ArtDefineTag>
-			<GreatWorkCount>-1</GreatWorkCount>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>ATLANTIS_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<Type>BUILDING_ATLANTIS_TRADE_PRODUCTION</Type>
-			<Description>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION</Description>
-			<Civilopedia>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP</Strategy>
-			<Help>TXT_KEY_BUILDING_ATLANTIS_TRADE_PRODUCTION_HELP</Help>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>true</NukeImmune>
-			<Cost>-1</Cost>
-			<HurryCostModifier>-1</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<BuildingClass>BUILDINGCLASS_ATLANTIS_TRADE_PRODUCTION</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<GreatWorkCount>-1</GreatWorkCount>
 			<PortraitIndex>0</PortraitIndex>
@@ -223017,6 +222950,11 @@
 			<TraitType>TRAIT_ATLANTIS</TraitType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ATLANTIS</TraitType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
 		</Row>
 	</Trait_InternalTradeRouteYieldChanges> 
 	<!--End New Tables-->

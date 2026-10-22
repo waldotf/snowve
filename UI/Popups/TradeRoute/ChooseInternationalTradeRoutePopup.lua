@@ -7,7 +7,6 @@ include( "IconSupport" );
 include( "InstanceManager" );
 include( "CommonBehaviors" );
 include( "TradeRouteHelpers" );
-include( "SkirmAtlantisTrade" );
 
 -- Used for Piano Keys
 local ltBlue = {19/255,32/255,46/255,120/255};
@@ -149,14 +148,6 @@ function RefreshData()
 	
 	g_Model = {};
 	
-	-- Atlantis: internal land routes bring as much as sea routes (SkirmAtlantis.lua adds the difference in the city),
-	-- so show that instead of the land value the DLL reports.
-	local tSeaBonus = {};
-	if (eDomain == DomainTypes.DOMAIN_LAND and SkirmAtlantisTrade.IsAtlantis(pPlayer)) then
-		tSeaBonus[YieldTypes.YIELD_FOOD] = SkirmAtlantisTrade.GetSeaBonusTimes100(pPlayer, YieldTypes.YIELD_FOOD);
-		tSeaBonus[YieldTypes.YIELD_PRODUCTION] = SkirmAtlantisTrade.GetSeaBonusTimes100(pPlayer, YieldTypes.YIELD_PRODUCTION);
-	end
-	
 	local potentialTradeSpots = pPlayer:GetPotentialInternationalTradeRouteDestinations(pUnit);
 	for i,v in ipairs(potentialTradeSpots) do
 		
@@ -192,10 +183,6 @@ function RefreshData()
 		
 		for j,u in ipairs(v.Yields) do
 			local iYield = j - 1;
-			local iTheirs = u.Theirs;
-			if (iTargetOwner == iActivePlayer and iTheirs > 0 and tSeaBonus[iYield] ~= nil) then
-				iTheirs = iTheirs + tSeaBonus[iYield];
-			end
 			
 			if(iYield == YieldTypes.YIELD_GOLD) then
 				tradeRoute.Gold = u.Mine;
@@ -211,8 +198,8 @@ function RefreshData()
 					table.insert(myBonuses, "[ICON_ARROW_LEFT] " .. Locale.Lookup(entry, u.Mine / 100));
 				end
 				
-				if(iTheirs ~= 0) then
-					table.insert(theirBonuses, "[ICON_ARROW_RIGHT] " .. Locale.Lookup(entry, iTheirs / 100));
+				if(u.Theirs ~= 0) then
+					table.insert(theirBonuses, "[ICON_ARROW_RIGHT] " .. Locale.Lookup(entry, u.Theirs / 100));
 				end
 			end
 		end
