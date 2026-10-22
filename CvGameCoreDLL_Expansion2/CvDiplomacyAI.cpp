@@ -12301,7 +12301,9 @@ void CvDiplomacyAI::DoContactPlayer(PlayerTypes ePlayer)
 	else if(!GC.getGame().isOption(GAMEOPTION_ALWAYS_WAR))
 	{
 		//	OFFERS - all members but ePlayer passed by address
-		DoPeaceOffer(ePlayer, eStatement, pDeal);
+		// Snowve: AI never proposes peace to a major civ, human or AI. It can still accept a peace deal a human offers,
+		// and still makes peace with city-states in DoMakePeaceWithMinors()
+		//DoPeaceOffer(ePlayer, eStatement, pDeal);
 	}
 
 #if !defined(FINAL_RELEASE)
