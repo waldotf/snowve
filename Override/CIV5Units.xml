@@ -278843,7 +278843,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_TRIREME</UnitType>
-			<BuildType>BUILD_NELA</BuildType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_VOORTREKKER</UnitType>
@@ -278895,7 +278895,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_NELAYAN</UnitType>
-			<BuildType>BUILD_NELA</BuildType>
+			<BuildType>BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL</BuildType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_NELAYAN</UnitType>

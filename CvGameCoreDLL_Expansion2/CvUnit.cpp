@@ -10328,6 +10328,11 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible,
  	{
 		if ((isEmbarked() && !pkBuildInfo->IsCanBeEmbarked())  && (strcmp("UNIT_JAPANESE_SAMURAI", getUnitInfo().GetType()) != 0))
 		{
+#ifdef SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
+			// Embarked workers can still build the land improvement a stranded land resource needs. Kill builds (Great People) are left out
+			ImprovementTypes eBuildImprovement = (ImprovementTypes)pkBuildInfo->getImprovement();
+			if (eBuildImprovement == NO_IMPROVEMENT || pkBuildInfo->isKill() || !pPlot->IsStrandedLandResourceImprovement(eBuildImprovement, getTeam()))
+#endif
  			return false;
 		}
  	}

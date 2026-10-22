@@ -946,5 +946,8 @@
 #define INGAME_HOTKEY_MANAGER
 /// Promotions with EnemyRouteAura (Paratroopers) let units on the owner's team use enemy roads on the promoted unit's tile and the six tiles around it
 #define SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
+/// A land resource stranded under a water tile (a map script putting a lake over Silver) can get the land improvement it needs
+/// (Mine, Plantation, Camp, Quarry...), built by an embarked worker. Resources that belong on that water terrain (Fish, offshore Oil) are unaffected
+#define SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
 
 #endif

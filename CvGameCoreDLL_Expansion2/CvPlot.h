@@ -149,6 +149,9 @@ public:
 
 	bool canHaveResource(ResourceTypes eResource, bool bIgnoreLatitude = false) const;
 	bool canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam = NO_TEAM, bool bOnlyTestVisible = false) const;
+#ifdef SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
+	bool IsStrandedLandResourceImprovement(ImprovementTypes eImprovement, TeamTypes eTeam = NO_TEAM) const;
+#endif
 
 	bool canBuild(BuildTypes eBuild, PlayerTypes ePlayer = NO_PLAYER, bool bTestVisible = false, bool bTestPlotOwner = true) const;
 	int getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const;

@@ -2098,6 +2098,9 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 
 	if(pkImprovementInfo->IsWater() != isWater())
 	{
+#ifdef SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
+		if (!IsStrandedLandResourceImprovement(eImprovement, eTeam))
+#endif
 		return false;
 	}
 
@@ -2273,6 +2276,34 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 }
 
 
+#ifdef SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
+//	--------------------------------------------------------------------------------
+/// Is this a water plot whose resource only belongs on land (a lake spawned over Silver), and is eImprovement the land improvement it needs?
+bool CvPlot::IsStrandedLandResourceImprovement(ImprovementTypes eImprovement, TeamTypes eTeam) const
+{
+	if (!isWater())
+	{
+		return false;
+	}
+
+	CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(eImprovement);
+	if (!pkImprovementInfo || pkImprovementInfo->IsWater())
+	{
+		return false;
+	}
+
+	ResourceTypes eResource = getResourceType(eTeam);
+	if (eResource == NO_RESOURCE || !pkImprovementInfo->IsImprovementResourceMakesValid(eResource))
+	{
+		return false;
+	}
+
+	// Fish, Whales and offshore Oil can be placed on this terrain, so they keep their water improvements only
+	CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
+	return (pkResourceInfo && !pkResourceInfo->isTerrain(getTerrainType()));
+}
+
+#endif
 //	--------------------------------------------------------------------------------
 bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible, bool bTestPlotOwner) const
 {
