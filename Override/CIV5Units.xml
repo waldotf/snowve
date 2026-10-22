@@ -287533,8 +287533,8 @@
 			<Strategy>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT</Help>
 			<Combat>7</Combat>
-			<Cost>32</Cost>
-			<FaithCost>100</FaithCost>
+			<Cost>30</Cost>
+			<FaithCost>90</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>2</Moves>
 			<Class>UNITCLASS_SCOUT</Class>
@@ -287563,8 +287563,8 @@
 			<Strategy>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN</Help>
 			<Combat>20</Combat>
-			<Cost>150</Cost>
-			<FaithCost>375</FaithCost>
+			<Cost>125</Cost>
+			<FaithCost>310</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>2</Moves>
 			<Class>UNITCLASS_PIKEMAN</Class>
@@ -287594,8 +287594,8 @@
 			<Strategy>TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER</Help>
 			<Combat>28</Combat>
-			<Cost>235</Cost>
-			<FaithCost>570</FaithCost>
+			<Cost>200</Cost>
+			<FaithCost>485</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>4</Moves>
 			<Class>UNITCLASS_KNIGHT</Class>
