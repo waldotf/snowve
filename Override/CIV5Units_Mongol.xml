@@ -145965,7 +145965,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Jaguar Sun</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OLMEC">
-			<Text>Dinosaur units (Raptor Scout, Triceratops Pikeman, Rex Rider) earn 33% more experience and can earn unique promotions. No unit can be upgraded into them, and the Raptor Scout cannot be upgraded.</Text>
+			<Text>Dinosaur units (Raptor Scout, Triceratops Pikeman, Rex Rider) earn 33% more experience and can earn unique promotions. The Raptor Scout cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR">
 			<Text>Dinosaur</Text>
@@ -146022,7 +146022,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Pikeman, which it replaces, weakens adjacent enemy Units and earns more experience.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
-			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has a higher [ICON_STRENGTH] Combat Strength than the Pikeman and, like it, gets a bonus against mounted Units. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It earns 33% more experience. Built in a city with an Obsidian Altar, it starts with the Pack Hunter promotion, which leads to Thick Hide and Apex Predator. Spearmen cannot be upgraded into it. When it upgrades, it loses the extra experience and Terror and keeps the Dinosaur promotions.</Text>
+			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has a higher [ICON_STRENGTH] Combat Strength than the Pikeman and, like it, gets a bonus against mounted Units. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It earns 33% more experience. Built in a city with an Obsidian Altar, it starts with the Pack Hunter promotion, which leads to Thick Hide and Apex Predator. When it upgrades, it loses the extra experience and Terror and keeps the Dinosaur promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
 			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
@@ -146034,7 +146034,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, needs no Horses, weakens adjacent enemy Units and earns more experience.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
-			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and needs no Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It earns 33% more experience. Built in a city with an Obsidian Altar, it starts with the Pack Hunter promotion, which leads to Thick Hide and Apex Predator. Horsemen cannot be upgraded into it. When it upgrades, it loses the extra experience and Terror and keeps the Dinosaur promotions.</Text>
+			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and needs no Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It earns 33% more experience. Built in a city with an Obsidian Altar, it starts with the Pack Hunter promotion, which leads to Thick Hide and Apex Predator. When it upgrades, it loses the extra experience and Terror and keeps the Dinosaur promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
 			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
