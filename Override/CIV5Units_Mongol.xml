@@ -146353,7 +146353,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>R'lyeh Empire</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_RLYEH_SHORT_DESC">
-			<Text>R'lyeh</Text>
+			<Text>zzR'lyeh</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_RLYEH_ADJECTIVE">
 			<Text>R'lyeh</Text>
