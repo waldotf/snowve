@@ -41604,7 +41604,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT"> 
 			<Text>
-				Unique Improvement available to Brunei. Available at Optics. This improvement may only be built on a water tile and next to at least 1 land tile. This improvement yields + 1 [ICON_CULTURE] Culture, +1 [ICON_GOLD] Gold and +1 [ICON_FOOD] Food. +1 [ICON_PRODUCTION] Production at the Astronomy Technology. 
+				Unique Improvement available to Brunei. Available at Guilds. May be built on Marsh and Flood Plains, and on water tiles adjacent to at least 3 land tiles (including Lakes). Yields +3 [ICON_PRODUCTION] Production. Gains +2 [ICON_PEACE] Faith at Theology, and +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through this improvement. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 
@@ -134411,7 +134411,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE"> 
 			<Text>
-				Upon discovery of Optics, +3 [ICON_PRODUCTION] Production from Lakes.
+				Purchasing a building or unit with [ICON_GOLD] Gold begins a [COLOR_POSITIVE_TEXT]We Love the King Day[ENDCOLOR] in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE_SHORT"> 
