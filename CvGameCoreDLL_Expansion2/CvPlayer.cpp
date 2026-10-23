@@ -62,7 +62,7 @@
 // Version 1 
 //	 * CvPlayer save version reset for expansion pack 2.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 18;
+const int g_CurrentCvPlayerVersion = 17;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -23771,14 +23771,7 @@ void CvPlayer::Read(FDataStream& kStream)
 			m_iUnitHammersSpent = 0;
 		}
 		kStream >> m_iKingsdayCount;
-		if(uiVersion >= 18)
-		{
-			kStream >> m_iTotalKingsdays;
-		}
-		else
-		{
-			m_iTotalKingsdays = 0;
-		}
+		kStream >> m_iTotalKingsdays;
 		kStream >> m_iTotalScience;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
