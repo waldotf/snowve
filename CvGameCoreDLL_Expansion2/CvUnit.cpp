@@ -1335,7 +1335,13 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 			bool bGivePromotion = false;
 
 			// Old unit has the promotion
+#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
+			// Embarkation only carries over if the new unit could have gotten it on its own (an Anti-Tank Gun upgrading into a Helicopter loses it)
+			if(pUnit->isHasPromotion(ePromotion) && !pkPromotionInfo->IsLostWithUpgrade() &&
+			        (!pkPromotionInfo->IsAllowsEmbarkation() || ::IsPromotionValidForUnitCombatType(ePromotion, getUnitType()) || ::IsPromotionValidForCivilianUnitType(ePromotion, getUnitType())))
+#else
 			if(pUnit->isHasPromotion(ePromotion) && !pkPromotionInfo->IsLostWithUpgrade())
+#endif
 			{
 				bGivePromotion = true;
 			}
@@ -1993,6 +1999,27 @@ void CvUnit::doTurn()
 	}
 
 	testPromotionReady();
+
+#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
+	// A Helicopter upgraded under an older version may still carry embark promotions or be embarked
+	if(IsHoveringUnit() && (GetEmbarkAbilityCount() > 0 || isEmbarked()))
+	{
+		for(uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+			CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
+			if(pkPromotionInfo && pkPromotionInfo->IsAllowsEmbarkation() && isHasPromotion(ePromotion))
+			{
+				setHasPromotion(ePromotion, false);
+			}
+		}
+
+		if(isEmbarked())
+		{
+			disembark(plot());
+		}
+	}
+#endif
 
 	FeatureTypes eFeature = plot()->getFeatureType();
 	if(NO_FEATURE != eFeature)
@@ -5164,7 +5191,11 @@ bool CvUnit::canEmbarkOnto(const CvPlot& originPlot, const CvPlot& targetPlot, b
 		return false;
 	}
 
+#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
+	if(!IsHasEmbarkAbility())
+#else
 	if(m_iEmbarkAbilityCount <= 0)
+#endif
 	{
 		return false;
 	}
@@ -5331,6 +5362,11 @@ void CvUnit::setEmbarked(bool bValue)
 /// Does this Unit have the ability to embark?
 bool CvUnit::IsHasEmbarkAbility() const
 {
+#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
+	// Hovering units (Helicopters) never embark
+	if(IsHoveringUnit())
+		return false;
+#endif
 	return GetEmbarkAbilityCount() > 0;
 }
 

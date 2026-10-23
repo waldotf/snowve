@@ -949,5 +949,11 @@
 /// A land resource stranded under a water tile (a map script putting a lake over Silver) can get the land improvement it needs
 /// (Mine, Plantation, Camp, Quarry...), built by an embarked worker. Resources that belong on that water terrain (Fish, offshore Oil) are unaffected
 #define SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
+/// Hovering units (Helicopters) never embark. An upgrade no longer passes on embark promotions the new unit's combat type can't get
+/// (Anti-Tank Gun or Forest Elephant into Helicopter), and a hovering unit that already has one from an older save loses it and stops being embarked at the start of its turn
+#define SNOWVE_HOVERING_UNITS_NEVER_EMBARK
+/// The pathfinder's penalty for a land unit ending its turn on water without embarking no longer applies to units that can move over all terrain,
+/// so a Helicopter can move onto water with its last movement point instead of waiting a turn
+#define SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER
 
 #endif

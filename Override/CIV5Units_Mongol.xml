@@ -118221,7 +118221,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HOVERING_UNIT_HELP"> 
 			<Text>
-				Unit may pass over Mountains, but takes damage if ending its turn on a Mountain.
+				Unit may pass over Mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST"> 
@@ -137350,7 +137350,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HELICOPTER_GUNSHIP"> 
 			<Text>
-				Unit specialized in fighting Modern Armor and Tanks. It is capable of hovering over mountains, but takes damage if ending its turn on one.
+				Unit specialized in fighting Modern Armor and Tanks. It is capable of hovering over mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HOPLITE"> 
