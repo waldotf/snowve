@@ -17550,6 +17550,7 @@ void CvCity::CheckForAchievementBuilding(BuildingTypes eBuilding)
 //	--------------------------------------------------------------------------------
 void CvCity::IncrementUnitStatCount(CvUnit* pUnit)
 {
+	UNREFERENCED_PARAMETER(pUnit);
 #ifdef STEAM_REPORTING
 	CvString szUnitType = pUnit->getUnitInfo().GetType();
 

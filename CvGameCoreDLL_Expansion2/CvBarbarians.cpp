@@ -254,7 +254,7 @@ void CvBarbarians::Uninit()
 #ifdef AUI_WARNING_FIXES
 void CvBarbarians::Read(FDataStream& kStream, uint /*uiParentVersion*/)
 #else
-void CvBarbarians::Read(FDataStream& kStream, uint uiParentVersion)
+void CvBarbarians::Read(FDataStream& kStream, uint /*uiParentVersion*/)
 #endif
 {
 	// Version number to maintain backwards compatibility

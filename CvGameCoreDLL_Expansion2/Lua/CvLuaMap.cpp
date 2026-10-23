@@ -372,7 +372,7 @@ int CvLuaMap::lRand(lua_State* L)
 #ifdef AUI_WARNING_FIXES
 int CvLuaMap::lCalculateAreas(lua_State*)
 #else
-int CvLuaMap::lCalculateAreas(lua_State* L)
+int CvLuaMap::lCalculateAreas(lua_State* /*L*/)
 #endif
 {
 	GC.getMap().calculateAreas();
@@ -381,7 +381,7 @@ int CvLuaMap::lCalculateAreas(lua_State* L)
 #ifdef AUI_WARNING_FIXES
 int CvLuaMap::lRecalculateAreas(lua_State*)
 #else
-int CvLuaMap::lRecalculateAreas(lua_State* L)
+int CvLuaMap::lRecalculateAreas(lua_State* /*L*/)
 #endif
 {
 	GC.getMap().recalculateAreas();
@@ -428,7 +428,7 @@ int CvLuaMap::lPlotDirection(lua_State* L)
 #ifdef AUI_WARNING_FIXES
 int CvLuaMap::lDefaultContinentStamper(lua_State*)
 #else
-int CvLuaMap::lDefaultContinentStamper(lua_State* L)
+int CvLuaMap::lDefaultContinentStamper(lua_State* /*L*/)
 #endif
 {
 	GC.getMap().DefaultContinentStamper();
@@ -438,7 +438,7 @@ int CvLuaMap::lDefaultContinentStamper(lua_State* L)
 #ifdef AUI_WARNING_FIXES
 int CvLuaMap::lDoPlaceNaturalWonders(lua_State*)
 #else
-int CvLuaMap::lDoPlaceNaturalWonders(lua_State* L)
+int CvLuaMap::lDoPlaceNaturalWonders(lua_State* /*L*/)
 #endif
 {
 	GC.getMap().DoPlaceNaturalWonders();
@@ -461,7 +461,7 @@ int CvLuaMap::lGetCustomOption(lua_State* L)
 #ifdef AUI_WARNING_FIXES
 int CvLuaMap::lUpdateDeferredFog(lua_State*)
 #else
-int CvLuaMap::lUpdateDeferredFog(lua_State* L)
+int CvLuaMap::lUpdateDeferredFog(lua_State* /*L*/)
 #endif
 {
 	GC.getMap().updateDeferredFog();

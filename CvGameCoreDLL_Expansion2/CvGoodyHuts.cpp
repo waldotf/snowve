@@ -108,7 +108,7 @@ void CvGoodyHuts::Uninit()
 #ifdef AUI_WARNING_FIXES
 void CvGoodyHuts::Read(FDataStream& kStream, uint /*uiParentVersion*/)
 #else
-void CvGoodyHuts::Read(FDataStream& kStream, uint uiParentVersion)
+void CvGoodyHuts::Read(FDataStream& kStream, uint /*uiParentVersion*/)
 #endif
 {
 	Reset();

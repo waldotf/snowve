@@ -38,7 +38,7 @@ const char* CvLuaGame::GetInstanceName()
 #ifdef AUI_WARNING_FIXES
 CvGame* CvLuaGame::GetInstance(lua_State*, int)
 #else
-CvGame* CvLuaGame::GetInstance(lua_State* L, int idx)
+CvGame* CvLuaGame::GetInstance(lua_State* /*L*/, int /*idx*/)
 #endif
 {
 	return &GC.getGame();

@@ -1135,6 +1135,7 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 /// Can the supplied religion be created?
 CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, CvCity* pkHolyCity)
 {
+	UNREFERENCED_PARAMETER(szCustomName);
 	if(GetNumReligionsStillToFound() <= 0)
 		return FOUNDING_NO_RELIGIONS_AVAILABLE;
 

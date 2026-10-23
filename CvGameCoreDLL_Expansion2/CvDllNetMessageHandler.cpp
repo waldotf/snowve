@@ -222,7 +222,7 @@ void CvDllNetMessageHandler::ResponseCitySwapOrder(PlayerTypes ePlayer, int iCit
 #ifdef AUI_WARNING_FIXES
 void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes, int, int)
 #else
-void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes ePlayer, int iSelection, int iVoteId)
+void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes /*ePlayer*/, int /*iSelection*/, int /*iVoteId*/)
 #endif
 {
 	// Unused
@@ -442,7 +442,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 #ifdef AUI_WARNING_FIXES
 void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char*, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
 #else
-void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
+void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* /*szCustomName*/, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
 #endif
 {
 	CvGame& kGame(GC.getGame());
@@ -1234,7 +1234,7 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 #ifdef AUI_WARNING_FIXES
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes, int iData1, int iData2, int, bool bShift)
 #else
-void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
+void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes /*eMission*/, int iData1, int iData2, int /*iFlags*/, bool bShift)
 #endif
 {
 	CvUnit::dispatchingNetMessage(true);

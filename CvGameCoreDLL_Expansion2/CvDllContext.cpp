@@ -881,7 +881,7 @@ void CvDllGameContext::SetOutOfSyncDebuggingEnabled(bool isEnabled)
 #ifdef AUI_WARNING_FIXES
 bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes, ICvRandom1* pRandom, bool)
 #else
-bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes ePlayer, ICvRandom1* pRandom, bool bIsHost)
+bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, ICvRandom1* pRandom, bool /*bIsHost*/)
 #endif
 {
 	// uh oh! Check the Random number generator!

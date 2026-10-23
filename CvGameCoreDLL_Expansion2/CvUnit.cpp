@@ -6312,6 +6312,7 @@ bool CvUnit::airlift(int iX, int iY)
 //	--------------------------------------------------------------------------------
 bool CvUnit::isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam, int iDamageLevel) const
 {
+	UNREFERENCED_PARAMETER(iDamageLevel);
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot;
 	int iDX, iDY;
