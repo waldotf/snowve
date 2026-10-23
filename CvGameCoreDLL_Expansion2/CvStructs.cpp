@@ -559,9 +559,6 @@ void CvMissionDefinition::setSecondaryPlot(const CvPlot* plot)
 //------------------------------------------------------------------------------------------------
 CvAirMissionDefinition::CvAirMissionDefinition() :
 	CvMissionDefinition()
-#ifdef AUI_WARNING_FIXES
-	, m_aDamage()		//!< The ending damage of the units
-#endif
 {
 	m_fMissionTime = 0.0f;
 	m_eMissionType = CvTypes::getMISSION_AIRPATROL();

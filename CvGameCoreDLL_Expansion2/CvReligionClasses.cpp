@@ -287,20 +287,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvReligion& readFrom)
 
 CvString CvReligion::GetName() const
 {
-#ifdef AUI_WARNING_FIXES
-	CvString szReligionName = m_szCustomName;
-	if (szReligionName.IsEmpty())
-	{
-		CvReligionEntry* pEntry = GC.getReligionInfo(m_eReligion);
-		CvAssertMsg(pEntry, "pEntry for religion not expected to be NULL. Please send Anton or Ed your save file and version.");
-		if (pEntry)
-			szReligionName = pEntry->GetDescriptionKey();
-		else
-			szReligionName = "No Religion";
-	}
-	
-	return szReligionName;
-#else
 	CvReligionEntry* pEntry = GC.getReligionInfo(m_eReligion);
 	CvAssertMsg(pEntry, "pEntry for religion not expected to be NULL. Please send Anton or Ed your save file and version.");
 	if (pEntry)
@@ -311,7 +297,6 @@ CvString CvReligion::GetName() const
 
 	const char* szReligionNameBackup = "No Religion";
 	return szReligionNameBackup;
-#endif
 }
 
 //=====================================
@@ -429,10 +414,6 @@ void CvGameReligions::SpreadReligion()
 /// Spread religious pressure to one city
 void CvGameReligions::SpreadReligionToOneCity(CvCity* pCity)
 {
-#ifdef AUI_WARNING_FIXES
-	if (!pCity)
-		return;
-#endif
 	// Used to calculate how many trade routes are applying pressure to this city. This resets the value so we get a true count every turn.
 	pCity->GetCityReligions()->ResetNumTradeRoutePressure();
 
@@ -498,13 +479,11 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 	bool bCouldAtStartAffordFaithPurchase = kPlayer.GetReligions()->CanAffordFaithPurchase();
 	const PlayerTypes ePlayer = kPlayer.GetID();
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	int iFaithPerTurn = kPlayer.GetTotalFaithPerTurn();
 	if(iFaithPerTurn > 0)
 	{
 		kPlayer.ChangeFaith(iFaithPerTurn);
 	}
-#endif
 
 	// If just now can afford missionary, add a notification
 	bool bCanNowAffordFaithPurchase = kPlayer.GetReligions()->CanAffordFaithPurchase();
@@ -556,11 +535,7 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 
 	// Pick a Reformation belief?
 	ReligionTypes eReligionCreated = GetReligionCreatedByPlayer(ePlayer);
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	if (eReligionCreated > RELIGION_PANTHEON && CanAddReformationBelief(ePlayer) == FOUNDING_OK)
-#else
 	if (eReligionCreated > RELIGION_PANTHEON && !HasAddedReformationBelief(ePlayer) && kPlayer.GetPlayerPolicies()->HasPolicyGrantingReformationBelief())
-#endif
 	{
 		if (!kPlayer.isHuman())
 		{
@@ -717,12 +692,8 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanCreatePantheon(PlayerTypes 
 	}
 
 	// Has a religion been enhanced yet (and total number of religions/pantheons is equal to number of religions allowed)?
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_bEnhanced)
 		{
@@ -751,11 +722,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanCreatePantheon(PlayerTypes 
 		}
 	}
 
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	if (!IsAnyAvailablePantheonBeliefs())
-#else
 	if (GetAvailablePantheonBeliefs().size() == 0)
-#endif
 		return FOUNDING_NO_BELIEFS_AVAILABLE;
 
 	return FOUNDING_OK;
@@ -778,11 +745,7 @@ ReligionTypes CvGameReligions::GetReligionToFound(PlayerTypes ePlayer)
 		int iValue = 0;
 		if (LuaSupport::CallAccumulator(pkScriptSystem, "GetReligionToFound", args.get(), iValue)) 
 		{
-#ifdef AUI_WARNING_FIXES
-			if (uint(iValue) < GC.getNumReligionInfos() && iValue != RELIGION_PANTHEON)
-#else
 			if (iValue >= 0 && iValue < GC.getNumReligionInfos() && iValue != RELIGION_PANTHEON)
-#endif
 			{
 				eCivReligion = (ReligionTypes)iValue;
 			}
@@ -799,11 +762,7 @@ ReligionTypes CvGameReligions::GetReligionToFound(PlayerTypes ePlayer)
 	}
 
 	// Need to "borrow" from another civ.  Loop through all religions looking for one that is eligible
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumReligionInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumReligionInfos(); iI++)
-#endif
 	{
 		ReligionTypes eReligion = (ReligionTypes)iI;
 		CvReligionEntry* pEntry = GC.getReligionInfo(eReligion);
@@ -831,11 +790,7 @@ ReligionTypes CvGameReligions::GetReligionToFound(PlayerTypes ePlayer)
 	}
 
 	// Will have to use a religion that someone else prefers
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumReligionInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumReligionInfos(); iI++)
-#endif
 	{
 		ReligionTypes eReligion = (ReligionTypes)iI;
 		CvReligionEntry* pEntry = GC.getReligionInfo(eReligion);
@@ -874,9 +829,6 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 
 	// Update game systems
 	kPlayer.UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	kPlayer.doSelfConsistencyCheckAllCities();
-#endif
 	kPlayer.ChangeFaith(-GetMinimumFaithNextPantheon());
 
 	int iIncrement = GC.getRELIGION_GAME_FAITH_DELTA_NEXT_PANTHEON();
@@ -884,30 +836,18 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 	iIncrement /= 100;
 	SetMinimumFaithNextPantheon(GetMinimumFaithNextPantheon() + iIncrement);
 
-#ifdef AUI_RELIGION_FIX_FOUND_PANTHEON_NULL_POINTER_DEREFERENCE
-	CvCity* pCapitol = GET_PLAYER(ePlayer).getCapitalCity();
-	if (pCapitol)
-	{
-#endif
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem) 
 	{
 		CvLuaArgsHandle args;
 		args->Push(ePlayer);
-#ifdef AUI_RELIGION_FIX_FOUND_PANTHEON_NULL_POINTER_DEREFERENCE
-		args->Push(pCapitol->GetID());
-#else
 		args->Push(GET_PLAYER(ePlayer).getCapitalCity()->GetID());
-#endif
 		args->Push(RELIGION_PANTHEON);
 		args->Push(eBelief);
 
 		bool bResult;
 		LuaSupport::CallHook(pkScriptSystem, "PantheonFounded", args.get(), bResult);
 	}
-#ifdef AUI_RELIGION_FIX_FOUND_PANTHEON_NULL_POINTER_DEREFERENCE
-	}
-#endif
 
 	// Spread the pantheon into each of their cities
 	int iLoop;
@@ -1020,14 +960,9 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 
 	// Update game systems
 	kPlayer.UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	kPlayer.doSelfConsistencyCheckAllCities();
-#endif
 	kPlayer.GetReligions()->SetFoundingReligion(false);
 
-#ifdef NQ_ALLOW_RELIGION_ONE_SHOTS
 	kPlayer.DoReligionOneShots(eReligion);
-#endif
 
 	// In case we have another prophet sitting around, make sure he's set to this religion
 	int iLoopUnit;
@@ -1148,61 +1083,18 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	DEBUG_VARIABLE(kPlayer);
 
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	if (!IsAnyAvailableFounderBeliefs() || !IsAnyAvailableFollowerBeliefs())
-	{
-		return FOUNDING_NO_BELIEFS_AVAILABLE;
-	}
-	if (eReligion == NO_RELIGION || pkHolyCity == NULL || eBelief1 == NO_BELIEF || eBelief2 == NO_BELIEF)
-	{
-		if (kPlayer.GetReligions()->IsFoundingReligion())
-		{
-			return FOUNDING_PLAYER_ALREADY_CREATED_RELIGION;
-		}
-		return FOUNDING_OK;
-	}
-#endif
 
 	CvReligion kReligion(eReligion, ePlayer, pkHolyCity, false);
 
-#ifndef ALLOW_SAMETURN_BELIEFS
-	// Copy over belief from your pantheon
-	BeliefTypes eBelief = GC.getGame().GetGameReligions()->GetBeliefInPantheon(kPlayer.GetID());
-	if(eBelief != NO_BELIEF)
-		kReligion.m_Beliefs.AddBelief(eBelief);
-
-	kReligion.m_Beliefs.AddBelief(eBelief1);
-	kReligion.m_Beliefs.AddBelief(eBelief2);
-
-	if(eBelief3 != NO_BELIEF)
-	{
-		kReligion.m_Beliefs.AddBelief(eBelief3);
-	}
-
-	if(eBelief4 != NO_BELIEF)
-	{
-		kReligion.m_Beliefs.AddBelief(eBelief4);
-	}
-
-	if(szCustomName != NULL && strlen(szCustomName) <= sizeof(kReligion.m_szCustomName))
-	{
-		strcpy_s(kReligion.m_szCustomName, szCustomName);
-	}
-#endif
 
 	// Now see if there are any conflicts.
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	for(ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if ((*it).m_eFounder != ePlayer)	// Only check other player's religions
 		{
 			if(kReligion.m_eReligion == (*it).m_eReligion)
 				return FOUNDING_RELIGION_IN_USE;
 			
-#ifdef ALLOW_SAMETURN_BELIEFS
 			if(eBelief1 != NO_BELIEF && IsInSomeReligion(eBelief1))
 				return FOUNDING_BELIEF_IN_USE;
 			if(eBelief2 != NO_BELIEF && IsInSomeReligion(eBelief2))
@@ -1213,7 +1105,6 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 				return FOUNDING_BELIEF_IN_USE;
 
 			// return FOUNDING_OK;
-#endif
 
 			for(int iSrcBelief = (*it).m_Beliefs.GetNumBeliefs(); iSrcBelief--;)
 			{
@@ -1223,11 +1114,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 					for(int iDestBelief = kReligion.m_Beliefs.GetNumBeliefs(); iDestBelief--;)
 					{
 						BeliefTypes eDestBelief = kReligion.m_Beliefs.GetBelief(iDestBelief);
-#ifdef ALLOW_SAMETURN_BELIEFS
 						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief && kReligion.m_Beliefs.m_paiBeliefAdoptionTurn[eDestBelief] > 0 && GC.getGame().getGameTurn() > 0) // was "!adoptionTurn < gameTurn", which parses as (!adoptionTurn) < gameTurn, i.e. this (C4804)
-#else
-						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief)
-#endif
 							return FOUNDING_BELIEF_IN_USE;
 					}
 				}
@@ -1244,11 +1131,7 @@ void CvGameReligions::EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligi
 	bool bFoundIt = false;
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	ReligionList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -1262,24 +1145,13 @@ void CvGameReligions::EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligi
 		return;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	it->m_bEnhanced = true;
-#endif
 	it->m_Beliefs.AddBelief(eBelief1);
 	it->m_Beliefs.AddBelief(eBelief2);
-#ifndef AUI_WARNING_FIXES
 	it->m_bEnhanced = true;
-#endif
 
 	// Update game systems
 	UpdateAllCitiesThisReligion(eReligion);
 	kPlayer.UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	kPlayer.doSelfConsistencyCheckAllCities();
-#endif
-#ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
-	kPlayer.GetReligions()->SetFoundingReligion(false);
-#endif
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem) 
@@ -1298,9 +1170,7 @@ void CvGameReligions::EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligi
 	SentryReportReligionEvent("enhanced", ePlayer, eReligion, it->m_Beliefs);
 #endif
 
-#ifdef NQ_ALLOW_RELIGION_ONE_SHOTS
 	kPlayer.DoReligionOneShots(eReligion);
-#endif
 
 	//Notify the masses
 	for(int iNotifyLoop = 0; iNotifyLoop < MAX_MAJOR_CIVS; ++iNotifyLoop){
@@ -1352,52 +1222,17 @@ void CvGameReligions::EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligi
 /// Can the new beliefs be added to the religion?
 CvGameReligions::FOUNDING_RESULT CvGameReligions::CanEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, BeliefTypes eBelief1, BeliefTypes eBelief2)
 {
-#ifdef AUI_WARNING_FIXES
-	if (eBelief1 != NO_BELIEF && IsInSomeReligion(eBelief1))
-		return FOUNDING_BELIEF_IN_USE;
-	if (eBelief2 != NO_BELIEF && IsInSomeReligion(eBelief2))
-		return FOUNDING_BELIEF_IN_USE;
-#else
 	bool bFoundIt = false;
-#endif
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	if (eReligion == NO_RELIGION)
-		return FOUNDING_INVALID_PLAYER;
-	if (!IsAnyAvailableEnhancerBeliefs() || !IsAnyAvailableFollowerBeliefs())
-	{
-		return FOUNDING_NO_BELIEFS_AVAILABLE;
-	}
-	if (eBelief1 == NO_BELIEF || eBelief2 == NO_BELIEF)
-	{
-		if (GET_PLAYER(ePlayer).GetReligions()->IsFoundingReligion())
-		{
-			return FOUNDING_PLAYER_ALREADY_CREATED_RELIGION;
-		}
-	}
-#endif
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion && it->m_eFounder == ePlayer)
 		{
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-			if (it->m_bEnhanced)
-				return FOUNDING_RELIGION_ENHANCED;
-#endif
-#ifdef AUI_WARNING_FIXES
-			return FOUNDING_OK;
-#else
 			bFoundIt = true;
 			break;
-#endif
 		}
 	}
 
-#ifndef AUI_WARNING_FIXES
 	if(bFoundIt)
 	{
 		if(eBelief1 != NO_BELIEF && IsInSomeReligion(eBelief1))
@@ -1407,7 +1242,6 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanEnhanceReligion(PlayerTypes
 
 		return FOUNDING_OK;
 	}
-#endif
 
 	return FOUNDING_RELIGION_IN_USE;
 }
@@ -1418,11 +1252,7 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 	bool bFoundIt = false;
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	ReligionList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -1441,11 +1271,7 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 	// Update game systems
 	UpdateAllCitiesThisReligion(eReligion);
 	kPlayer.UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	kPlayer.doSelfConsistencyCheckAllCities();
-#endif
 
-#ifdef NQ_ADD_REFORMATION_LUA_HOOK
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem) 
 	{
@@ -1456,7 +1282,6 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 		bool bResult;
 		LuaSupport::CallHook(pkScriptSystem, "ReformationAdded", args.get(), bResult);
 	}
-#endif
 
 #ifdef SNOWVE_SENTRY_MONITORING
 	// Deliberately outside the NQ_ADD_REFORMATION_LUA_HOOK block above -- this report should not
@@ -1512,47 +1337,12 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 	GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 }
 
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-CvGameReligions::FOUNDING_RESULT CvGameReligions::CanAddReformationBelief(PlayerTypes ePlayer, BeliefTypes eBelief) const
-{
-	if (ePlayer == NO_PLAYER)
-	{
-		return FOUNDING_INVALID_PLAYER;
-	}
-	if (!GET_PLAYER(ePlayer).GetPlayerPolicies()->HasPolicyGrantingReformationBelief())
-	{
-		return FOUNDING_INVALID_PLAYER;
-	}
-	if (!IsAnyAvailableReformationBeliefs())
-	{
-		return FOUNDING_NO_BELIEFS_AVAILABLE;
-	}
-	if (HasAddedReformationBelief(ePlayer))
-	{
-		return FOUNDING_PLAYER_ALREADY_CREATED_RELIGION;
-	}
-	if (!GET_PLAYER(ePlayer).GetReligions()->HasCreatedReligion())
-	{
-		return FOUNDING_INVALID_PLAYER;
-	}
-	if (eBelief != NO_BELIEF && IsInSomeReligion(eBelief))
-	{
-		return FOUNDING_BELIEF_IN_USE;
-	}
-
-	return FOUNDING_OK;
-}
-#endif
 
 /// Move the Holy City for a religion (useful for scenario scripting)
 void CvGameReligions::SetHolyCity(ReligionTypes eReligion, CvCity* pkHolyCity)
 {
 	ReligionList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		// If talking about a pantheon, make sure to match the player
 		if(it->m_eReligion == eReligion)
@@ -1567,12 +1357,8 @@ void CvGameReligions::SetHolyCity(ReligionTypes eReligion, CvCity* pkHolyCity)
 /// Switch founder for a religion (useful for scenario scripting)
 void CvGameReligions::SetFounder(ReligionTypes eReligion, PlayerTypes eFounder)
 {
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		// If talking about a pantheon, make sure to match the player
 		if(it->m_eReligion == eReligion)
@@ -1608,33 +1394,21 @@ void CvGameReligions::UpdateAllCitiesThisReligion(ReligionTypes eReligion)
 /// Return a pointer to a religion that has been founded
 const CvReligion* CvGameReligions::GetReligion(ReligionTypes eReligion, PlayerTypes ePlayer) const
 {
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		// If talking about a pantheon, make sure to match the player
-#ifdef AUI_WARNING_FIXES
-		if (it->m_eReligion == eReligion)
-		{
-			if (it->m_eReligion != RELIGION_PANTHEON || it->m_eFounder == ePlayer)
-#else
 		if(it->m_eReligion == eReligion && it->m_eReligion == RELIGION_PANTHEON)
 		{
 			if(it->m_eFounder == ePlayer)
-#endif
 			{
 				return it;
 			}
 		}
-#ifndef AUI_WARNING_FIXES
 		else if(it->m_eReligion == eReligion)
 		{
 			return it;
 		}
-#endif
 	}
 
 	return NULL;
@@ -1643,16 +1417,11 @@ const CvReligion* CvGameReligions::GetReligion(ReligionTypes eReligion, PlayerTy
 /// Has some religion already claimed this belief?
 bool CvGameReligions::IsInSomeReligion(BeliefTypes eBelief) const
 {
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_Beliefs.HasBelief(eBelief))
 		{
-#ifdef ALLOW_SAMETURN_BELIEFS
 			int iOption = -1;
 			CvPreGame::GetGameOption("GAMEOPTION_ALLOW_SAMETURN_BELIEFS", iOption);
 			if (iOption == 0)
@@ -1678,9 +1447,6 @@ bool CvGameReligions::IsInSomeReligion(BeliefTypes eBelief) const
 				if(it->m_Beliefs.m_paiBeliefAdoptionTurn[eBelief] > 0 && it->m_Beliefs.m_paiBeliefAdoptionTurn[eBelief] < GC.getGame().getGameTurn())
 					return true;
 			}
-#else
-			return true;
-#endif
 		}
 	}
 
@@ -1690,12 +1456,8 @@ bool CvGameReligions::IsInSomeReligion(BeliefTypes eBelief) const
 /// Get the belief in this player's pantheon
 BeliefTypes CvGameReligions::GetBeliefInPantheon(PlayerTypes ePlayer) const
 {
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eFounder == ePlayer && it->m_bPantheon)
 		{
@@ -1709,12 +1471,8 @@ BeliefTypes CvGameReligions::GetBeliefInPantheon(PlayerTypes ePlayer) const
 /// Has this player created a pantheon?
 bool CvGameReligions::HasCreatedPantheon(PlayerTypes ePlayer) const
 {
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eFounder == ePlayer && it->m_bPantheon)
 		{
@@ -1732,12 +1490,8 @@ int CvGameReligions::GetNumPantheonsCreated() const
 
 	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 		ReligionList::const_iterator it;
 		for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 		{
 			if (it->m_eFounder == iI)
 			{
@@ -1762,17 +1516,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-#ifdef AUI_WARNING_FIXES
-		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-		if (pEntry && pEntry->IsPantheonBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-#else
 		if(!IsInSomeReligion(eBelief))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsPantheonBelief())
-#endif
 			{
 				availableBeliefs.push_back(eBelief);
 			}
@@ -1783,24 +1530,13 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs()
 }
 
 // Is the supplied belief available to a pantheon?
-#ifdef AUI_CONSTIFY
-bool CvGameReligions::IsPantheonBeliefAvailable(BeliefTypes eBelief) const
-#else
 bool CvGameReligions::IsPantheonBeliefAvailable(BeliefTypes eBelief)
-#endif
 {
 	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-#ifdef AUI_WARNING_FIXES
-	CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-	if (pEntry && pEntry->IsPantheonBelief())
-	{
-		if (!IsInSomeReligion(eBelief))
-#else
 	if(!IsInSomeReligion(eBelief))
 	{
 		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 		if(pEntry && pEntry->IsPantheonBelief())
-#endif
 		{
 			return true;
 		}
@@ -1861,16 +1597,12 @@ int CvGameReligions::GetNumCitiesFollowing(ReligionTypes eReligion) const
 /// Has this player created a religion?
 bool CvGameReligions::HasCreatedReligion(PlayerTypes ePlayer) const
 {
-#ifdef AUI_WARNING_FIXES
-	return GetReligionCreatedByPlayer(ePlayer) > RELIGION_PANTHEON;
-#else
     if (GetReligionCreatedByPlayer(ePlayer) > RELIGION_PANTHEON)
 	{
 		return true;
 	}
 
 	return false;
-#endif
 }
 
 /// Has this player reformed their religion?
@@ -1924,11 +1656,7 @@ bool CvGameReligions::IsEligibleForFounderBenefits(ReligionTypes eReligion, Play
 }
 
 /// Is this city state friendly with the player that founded this religion?
-#ifdef AUI_CONSTIFY
-bool CvGameReligions::IsCityStateFriendOfReligionFounder(ReligionTypes eReligion, PlayerTypes ePlayer) const
-#else
 bool CvGameReligions::IsCityStateFriendOfReligionFounder(ReligionTypes eReligion, PlayerTypes ePlayer)
-#endif
 {
 	const CvReligion* religion = GetReligion(eReligion, NO_PLAYER);
 	if(religion)
@@ -1949,21 +1677,14 @@ ReligionTypes CvGameReligions::GetReligionCreatedByPlayer(PlayerTypes ePlayer) c
 {
 	ReligionTypes eRtnValue = NO_RELIGION;
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eFounder == ePlayer)
 		{
 			if(!it->m_bPantheon)
 			{
 				eRtnValue = it->m_eReligion;
-#ifdef AUI_WARNING_FIXES
-				break;
-#endif
 			}
 		}
 	}
@@ -2005,12 +1726,8 @@ int CvGameReligions::GetNumReligionsFounded() const
 {
 	int iRtnValue = 0;
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(!it->m_bPantheon)
 		{
@@ -2026,12 +1743,8 @@ int CvGameReligions::GetNumReligionsEnhanced() const
 {
 	int iRtnValue = 0;
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	ReligionList::const_iterator it;
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if (it->m_bEnhanced)
 		{
@@ -2060,17 +1773,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFounderBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-#ifdef AUI_WARNING_FIXES
-		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-		if (pEntry && pEntry->IsFounderBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-#else
 		if(!IsInSomeReligion(eBelief))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsFounderBelief())
-#endif
 			{
 				availableBeliefs.push_back(eBelief);
 			}
@@ -2092,17 +1798,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFollowerBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-#ifdef AUI_WARNING_FIXES
-		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-		if (pEntry && pEntry->IsFollowerBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-#else
 		if(!IsInSomeReligion(eBelief))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsFollowerBelief())
-#endif
 			{
 				availableBeliefs.push_back(eBelief);
 			}
@@ -2124,17 +1823,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableEnhancerBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-#ifdef AUI_WARNING_FIXES
-		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-		if (pEntry && pEntry->IsEnhancerBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-#else
 		if(!IsInSomeReligion(eBelief))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsEnhancerBelief())
-#endif
 			{
 				availableBeliefs.push_back(eBelief);
 			}
@@ -2156,17 +1848,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableBonusBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-#ifdef AUI_WARNING_FIXES
-		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-		if (pEntry && (pEntry->IsEnhancerBelief() || pEntry->IsFollowerBelief() || pEntry->IsFounderBelief() || pEntry->IsPantheonBelief()))
-		{
-			if (!IsInSomeReligion(eBelief))
-#else
 		if(!IsInSomeReligion(eBelief))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && (pEntry->IsEnhancerBelief() || pEntry->IsFollowerBelief() || pEntry->IsFounderBelief() || pEntry->IsPantheonBelief()))
-#endif
 			{
 				availableBeliefs.push_back(eBelief);
 			}
@@ -2188,17 +1873,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableReformationBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-#ifdef AUI_WARNING_FIXES
-		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
-		if (pEntry && pEntry->IsReformationBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-#else
 		if(!IsInSomeReligion(eBelief))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsReformationBelief())
-#endif
 			{
 				availableBeliefs.push_back(eBelief);
 			}
@@ -2208,129 +1886,9 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableReformationBeliefs()
 	return availableBeliefs;
 }
 
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-bool CvGameReligions::IsAnyAvailablePantheonBeliefs() const
-{
-	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	const CvBeliefEntry* pLoopEntry = NULL;
-	BeliefTypes eBelief = NO_BELIEF;
-	for (int iI = 0; iI < pkBeliefs->GetNumBeliefs(); iI++)
-	{
-		eBelief = static_cast<BeliefTypes>(iI);
-		pLoopEntry = pkBeliefs->GetEntry(eBelief);
-		if (pLoopEntry && pLoopEntry->IsPantheonBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-bool CvGameReligions::IsAnyAvailableFounderBeliefs() const
-{
-	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	const CvBeliefEntry* pLoopEntry = NULL;
-	BeliefTypes eBelief = NO_BELIEF;
-	for (int iI = 0; iI < pkBeliefs->GetNumBeliefs(); iI++)
-	{
-		eBelief = static_cast<BeliefTypes>(iI);
-		pLoopEntry = pkBeliefs->GetEntry(eBelief);
-		if (pLoopEntry && pLoopEntry->IsFounderBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-bool CvGameReligions::IsAnyAvailableFollowerBeliefs() const
-{
-	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	const CvBeliefEntry* pLoopEntry = NULL;
-	BeliefTypes eBelief = NO_BELIEF;
-	for (int iI = 0; iI < pkBeliefs->GetNumBeliefs(); iI++)
-	{
-		eBelief = static_cast<BeliefTypes>(iI);
-		pLoopEntry = pkBeliefs->GetEntry(eBelief);
-		if (pLoopEntry && pLoopEntry->IsFollowerBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-bool CvGameReligions::IsAnyAvailableEnhancerBeliefs() const
-{
-	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	const CvBeliefEntry* pLoopEntry = NULL;
-	BeliefTypes eBelief = NO_BELIEF;
-	for (int iI = 0; iI < pkBeliefs->GetNumBeliefs(); iI++)
-	{
-		eBelief = static_cast<BeliefTypes>(iI);
-		pLoopEntry = pkBeliefs->GetEntry(eBelief);
-		if (pLoopEntry && pLoopEntry->IsEnhancerBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-bool CvGameReligions::IsAnyAvailableBonusBeliefs() const
-{
-	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	const CvBeliefEntry* pLoopEntry = NULL;
-	BeliefTypes eBelief = NO_BELIEF;
-	for (int iI = 0; iI < pkBeliefs->GetNumBeliefs(); iI++)
-	{
-		eBelief = static_cast<BeliefTypes>(iI);
-		pLoopEntry = pkBeliefs->GetEntry(eBelief);
-		if (pLoopEntry && (pLoopEntry->IsEnhancerBelief() || pLoopEntry->IsFollowerBelief() || pLoopEntry->IsFounderBelief() || pLoopEntry->IsPantheonBelief()))
-		{
-			if (!IsInSomeReligion(eBelief))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-bool CvGameReligions::IsAnyAvailableReformationBeliefs() const
-{
-	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	const CvBeliefEntry* pLoopEntry = NULL;
-	BeliefTypes eBelief = NO_BELIEF;
-	for (int iI = 0; iI < pkBeliefs->GetNumBeliefs(); iI++)
-	{
-		eBelief = static_cast<BeliefTypes>(iI);
-		pLoopEntry = pkBeliefs->GetEntry(eBelief);
-		if (pLoopEntry && pLoopEntry->IsReformationBelief())
-		{
-			if (!IsInSomeReligion(eBelief))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-#endif
 
 /// How much pressure is exerted between these cities?
-#ifdef AUI_CONSTIFY
-int CvGameReligions::GetAdjacentCityReligiousPressure(ReligionTypes eReligion, const CvCity* pFromCity, const CvCity* pToCity, int& iNumTradeRoutesInfluencing, bool bPretendTradeConnection) const
-#else
 int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, CvCity *pFromCity, CvCity *pToCity, int& iNumTradeRoutesInfluencing, bool bPretendTradeConnection)
-#endif
 {
 	int iPressure = 0;
 	iNumTradeRoutesInfluencing = 0;
@@ -2420,7 +1978,6 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 			iPressure /= 100;
 		}
 
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 		// modifier if this religion spreads to cities owned by founder or not owned by founder
 		int iOwnedCityModifier = 0;
 		if (pToCity->getOwner() == pReligion->m_eFounder)
@@ -2436,7 +1993,6 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 			iPressure *= (100 + iOwnedCityModifier);
 			iPressure /= 100;
 		}
-#endif
 
 		// Strengthened spread from World Congress? (World Religion)
 		int iLeaguesMod = GC.getGame().GetGameLeagues()->GetReligionSpreadStrengthModifier(pFromCity->getOwner(), eReligion);
@@ -2499,11 +2055,7 @@ int CvGameReligions::GetFaithGreatPersonNumber(int iNum) const
 }
 
 /// Does the religion in nearby city give this battle winner a yield? If so return multipler of losing unit strength
-#ifdef AUI_CONSTIFY
-int CvGameReligions::GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, PlayerTypes eWinningPlayer) const
-#else
 int CvGameReligions::GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, PlayerTypes eWinningPlayer)
-#endif
 {
 	int iRtnValue = 0;
 	int iMultiplier;
@@ -2565,18 +2117,10 @@ CvString CvGameReligions::GetLogFileName() const
 // PRIVATE METHODS
 
 /// Has this religion already been founded?
-#ifdef AUI_CONSTIFY
-bool CvGameReligions::HasBeenFounded(ReligionTypes eReligion) const
-#else
 bool CvGameReligions::HasBeenFounded(ReligionTypes eReligion)
-#endif
 {
 	ReligionList::const_iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); ++it)
-#else
 	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -2588,11 +2132,7 @@ bool CvGameReligions::HasBeenFounded(ReligionTypes eReligion)
 }
 
 /// Does any civ in the game like this religion?
-#ifdef AUI_CONSTIFY
-bool CvGameReligions::IsPreferredByCivInGame(ReligionTypes eReligion) const
-#else
 bool CvGameReligions::IsPreferredByCivInGame(ReligionTypes eReligion)
-#endif
 {
 	PlayerTypes eLoopPlayer;
 
@@ -2664,11 +2204,7 @@ bool CvGameReligions::CheckSpawnGreatProphet(CvPlayer& kPlayer)
 	if(pSpawnCity != NULL && pSpawnCity->getOwner() == kPlayer.GetID())
 	{
 		pSpawnCity->GetCityCitizens()->DoSpawnGreatPerson(eUnit, false /*bIncrementCount*/, true);
-#ifdef NQ_SPAWN_PROPHETS_REMOVE_ONLY_REQUIRED_FAITH
 		kPlayer.ChangeFaith(-iCost);
-#else
-		kPlayer.SetFaith(0);
-#endif
 	}
 	else
 	{
@@ -2676,11 +2212,7 @@ bool CvGameReligions::CheckSpawnGreatProphet(CvPlayer& kPlayer)
 		if(pSpawnCity != NULL)
 		{
 			pSpawnCity->GetCityCitizens()->DoSpawnGreatPerson(eUnit, false /*bIncrementCount*/, true);
-#ifdef NQ_SPAWN_PROPHETS_REMOVE_ONLY_REQUIRED_FAITH
 			kPlayer.ChangeFaith(-iCost);
-#else
-			kPlayer.SetFaith(0);
-#endif
 		}
 	}
 
@@ -2821,11 +2353,7 @@ FDataStream& operator<<(FDataStream& saveTo, const CvGameReligions& readFrom)
 
 	ReligionList::const_iterator it;
 	saveTo << readFrom.m_CurrentReligions.size();
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = readFrom.m_CurrentReligions.begin(); it != readFrom.m_CurrentReligions.end(); ++it)
-#else
 	for(it = readFrom.m_CurrentReligions.begin(); it != readFrom.m_CurrentReligions.end(); it++)
-#endif
 	{
 		saveTo << *it;
 	}
@@ -2940,12 +2468,10 @@ int CvPlayerReligions::GetCostNextProphet(bool bIncludeBeliefDiscounts, bool bAd
 		}
 	}
 
-#ifdef NQ_SPAWN_PROPHETS_REMOVE_ONLY_REQUIRED_FAITH
 	// Make the number not be funky
 	int iDivisor = /*10*/ GC.getGOLD_PURCHASE_VISIBLE_DIVISOR();
 	iCost /= iDivisor;
 	iCost *= iDivisor;
-#endif
 
 	return iCost;
 }
@@ -2981,11 +2507,7 @@ bool CvPlayerReligions::CanAffordFaithPurchase() const
 	CvCity* pCapital = m_pPlayer->getCapitalCity();
 	if(pCapital)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumUnitInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
-#endif
 		{
 			const UnitTypes eUnit = static_cast<UnitTypes>(iI);
 			CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -3001,11 +2523,7 @@ bool CvPlayerReligions::CanAffordFaithPurchase() const
 				}
 			}
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
 		{
 			const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
 			CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -3262,12 +2780,7 @@ int CvPlayerReligions::GetNumGlobalFollowers() const
 // CvCityReligions
 //=====================================
 /// Constructor
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-CvCityReligions::CvCityReligions(CvCity* pCity) :
-	m_pCity(pCity),
-#else
 CvCityReligions::CvCityReligions(void):
-#endif
 	m_bHasPaidAdoptionBonus(false),
 	m_iReligiousPressureModifier(0)
 {
@@ -3311,15 +2824,9 @@ void CvCityReligions::Copy(CvCityReligions* pOldCity)
 }
 
 /// How many citizens here are following this religion?
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetNumFollowers(ReligionTypes eReligion) const
-{
-	ReligionInCityList::const_iterator religionIt;
-#else
 int CvCityReligions::GetNumFollowers(ReligionTypes eReligion)
 {
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	// Find the religion in the list
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
@@ -3334,15 +2841,9 @@ int CvCityReligions::GetNumFollowers(ReligionTypes eReligion)
 }
 
 /// Number of followers of this religion
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetNumSimulatedFollowers(ReligionTypes eReligion) const
-{
-	ReligionInCityList::const_iterator religionIt;
-#else
 int CvCityReligions::GetNumSimulatedFollowers(ReligionTypes eReligion)
 {
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	// Find the religion in the list
 	for(religionIt = m_SimulatedStatus.begin(); religionIt != m_SimulatedStatus.end(); ++religionIt)
@@ -3357,18 +2858,10 @@ int CvCityReligions::GetNumSimulatedFollowers(ReligionTypes eReligion)
 }
 
 /// How many religions have at least 1 follower?
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetNumReligionsWithFollowers() const
-#else
 int CvCityReligions::GetNumReligionsWithFollowers()
-#endif
 {
 	int iRtnValue = 0;
-#ifdef AUI_CONSTIFY
-	ReligionInCityList::const_iterator religionIt;
-#else
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	// Find the religion in the list
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
@@ -3383,15 +2876,9 @@ int CvCityReligions::GetNumReligionsWithFollowers()
 }
 
 ///Any religion in this city?
-#ifdef AUI_CONSTIFY
-bool CvCityReligions::IsReligionInCity() const
-{
-	ReligionInCityList::const_iterator religionIt;
-#else
 bool CvCityReligions::IsReligionInCity()
 {
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
 	{
@@ -3405,15 +2892,9 @@ bool CvCityReligions::IsReligionInCity()
 }
 
 /// Is this the holy city for a specific religion?
-#ifdef AUI_CONSTIFY
-bool CvCityReligions::IsHolyCityForReligion(ReligionTypes eReligion) const
-{
-	ReligionInCityList::const_iterator religionIt;
-#else
 bool CvCityReligions::IsHolyCityForReligion(ReligionTypes eReligion)
 {
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	// Find the religion in the list
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
@@ -3428,15 +2909,9 @@ bool CvCityReligions::IsHolyCityForReligion(ReligionTypes eReligion)
 }
 
 /// Is this the holy city for any religion?
-#ifdef AUI_CONSTIFY
-bool CvCityReligions::IsHolyCityAnyReligion() const
-{
-	ReligionInCityList::const_iterator religionIt;
-#else
 bool CvCityReligions::IsHolyCityAnyReligion()
 {
 	ReligionInCityList::iterator religionIt;
-#endif
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
 	{
 		if(religionIt->m_bFoundedHere)
@@ -3449,20 +2924,10 @@ bool CvCityReligions::IsHolyCityAnyReligion()
 }
 
 /// Is there a "heretical" religion here that can be stomped out?
-#ifdef AUI_CONSTIFY
-bool CvCityReligions::IsReligionHereOtherThan(ReligionTypes eReligion) const
-{
-	ReligionInCityList::const_iterator it;
-#else
 bool CvCityReligions::IsReligionHereOtherThan(ReligionTypes eReligion)
 {
 	ReligionInCityList::iterator it;
-#endif
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion != NO_RELIGION && it->m_eReligion != eReligion)
 		{
@@ -3473,22 +2938,14 @@ bool CvCityReligions::IsReligionHereOtherThan(ReligionTypes eReligion)
 }
 
 /// Is there an inquisitor from another religion here?
-#ifdef AUI_CONSTIFY
-bool CvCityReligions::IsDefendedAgainstSpread(ReligionTypes eReligion) const
-#else
 bool CvCityReligions::IsDefendedAgainstSpread(ReligionTypes eReligion)
-#endif
 {
 	CvUnit* pLoopUnit;
 
 	CvPlot* pCityPlot = m_pCity->plot();
 	if(pCityPlot)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iUnitLoop = 0; iUnitLoop < pCityPlot->getNumUnits(); iUnitLoop++)
-#else
 		for(int iUnitLoop = 0; iUnitLoop < pCityPlot->getNumUnits(); iUnitLoop++)
-#endif
 		{
 			pLoopUnit = pCityPlot->getUnitByIndex(iUnitLoop);
 			CvUnitEntry* pkEntry = GC.getUnitInfo(pLoopUnit->getUnitType());
@@ -3509,19 +2966,11 @@ bool CvCityReligions::IsDefendedAgainstSpread(ReligionTypes eReligion)
 
 		if(pAdjacentPlot != NULL)
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iUnitLoop = 0; iUnitLoop < pAdjacentPlot->getNumUnits(); iUnitLoop++)
-#else
 			for(int iUnitLoop = 0; iUnitLoop < pAdjacentPlot->getNumUnits(); iUnitLoop++)
-#endif
 			{
 				pLoopUnit = pAdjacentPlot->getUnitByIndex(iUnitLoop);
-#ifdef AUI_CONSTIFY
-				if (pLoopUnit->getUnitInfo().IsProhibitsSpread())
-#else
 				CvUnitEntry* pkEntry = GC.getUnitInfo(pLoopUnit->getUnitType());
 				if(pkEntry && pkEntry->IsProhibitsSpread())
-#endif
 				{
 					if(pLoopUnit->getOwner() == m_pCity->getOwner() && pLoopUnit->GetReligionData()->GetReligion() != eReligion)
 					{
@@ -3536,21 +2985,13 @@ bool CvCityReligions::IsDefendedAgainstSpread(ReligionTypes eReligion)
 }
 
 /// Is there a religion that at least half of the population follows?
-#ifdef AUI_CONSTIFY
-ReligionTypes CvCityReligions::GetReligiousMajority() const
-#else
 ReligionTypes CvCityReligions::GetReligiousMajority()
-#endif
 {
 	int iTotalFollowers = 0;
 	int iMostFollowerPressure = 0;
 	int iMostFollowers = -1;
 	ReligionTypes eMostFollowers = NO_RELIGION;
-#ifdef AUI_CONSTIFY
-	ReligionInCityList::const_iterator religionIt;
-#else
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
 	{
@@ -3575,21 +3016,13 @@ ReligionTypes CvCityReligions::GetReligiousMajority()
 }
 
 /// Just asked to simulate a conversion - who would be the majority religion?
-#ifdef AUI_CONSTIFY
-ReligionTypes CvCityReligions::GetSimulatedReligiousMajority() const
-#else
 ReligionTypes CvCityReligions::GetSimulatedReligiousMajority()
-#endif
 {
 	int iTotalFollowers = 0;
 	int iMostFollowerPressure = 0;
 	int iMostFollowers = -1;
 	ReligionTypes eMostFollowers = NO_RELIGION;
-#ifdef AUI_CONSTIFY
-	ReligionInCityList::const_iterator religionIt;
-#else
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	for(religionIt = m_SimulatedStatus.begin(); religionIt != m_SimulatedStatus.end(); ++religionIt)
 	{
@@ -3614,21 +3047,13 @@ ReligionTypes CvCityReligions::GetSimulatedReligiousMajority()
 }
 
 /// What is the second most popular religion in this city with a majority religion?
-#ifdef AUI_CONSTIFY
-ReligionTypes CvCityReligions::GetSecondaryReligion() const
-#else
 ReligionTypes CvCityReligions::GetSecondaryReligion()
-#endif
 {
 	int iMostFollowers = -1;
 	int iMostPressure = -1;
 	ReligionTypes eMajority = GetReligiousMajority();
 	ReligionTypes eMostFollowers = NO_RELIGION;
-#ifdef AUI_CONSTIFY
-	ReligionInCityList::const_iterator religionIt;
-#else
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	if (eMajority != NO_RELIGION)
 	{	
@@ -3656,11 +3081,7 @@ ReligionTypes CvCityReligions::GetSecondaryReligion()
 }
 
 /// Is there a pantheon belief in the secondary religion here?
-#ifdef AUI_CONSTIFY
-BeliefTypes CvCityReligions::GetSecondaryReligionPantheonBelief() const
-#else
 BeliefTypes CvCityReligions::GetSecondaryReligionPantheonBelief()
-#endif
 {
 	BeliefTypes eRtnValue = NO_BELIEF;
 
@@ -3691,18 +3112,10 @@ BeliefTypes CvCityReligions::GetSecondaryReligionPantheonBelief()
 }
 
 /// How many followers are there of religions OTHER than this one?
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetFollowersOtherReligions(ReligionTypes eReligion) const
-#else
 int CvCityReligions::GetFollowersOtherReligions(ReligionTypes eReligion)
-#endif
 {
 	int iOtherFollowers = 0;
-#ifdef AUI_CONSTIFY
-	ReligionInCityList::const_iterator religionIt;
-#else
 	ReligionInCityList::iterator religionIt;
-#endif
 
 	for(religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
 	{
@@ -3716,24 +3129,12 @@ int CvCityReligions::GetFollowersOtherReligions(ReligionTypes eReligion)
 }
 
 /// Total pressure exerted by all religions
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetTotalPressure() const
-#else
 int CvCityReligions::GetTotalPressure()
-#endif
 {
 	int iTotalPressure = 0;
 
-#ifdef AUI_CONSTIFY
-	ReligionInCityList::const_iterator it;
-#else
 	ReligionInCityList::iterator it;
-#endif
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		iTotalPressure += it->m_iPressure;
 	}
@@ -3742,20 +3143,10 @@ int CvCityReligions::GetTotalPressure()
 }
 
 /// Pressure exerted by one religion
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetPressure(ReligionTypes eReligion) const
-{
-	ReligionInCityList::const_iterator it;
-#else
 int CvCityReligions::GetPressure(ReligionTypes eReligion)
 {
 	ReligionInCityList::iterator it;
-#endif
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -3767,11 +3158,7 @@ int CvCityReligions::GetPressure(ReligionTypes eReligion)
 }
 
 /// Pressure exerted by one religion per turn
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetPressurePerTurn(ReligionTypes eReligion, int& iNumTradeRoutesInvolved) const
-#else
 int CvCityReligions::GetPressurePerTurn(ReligionTypes eReligion, int& iNumTradeRoutesInvolved)
-#endif
 {
 	int iPressure = 0;
 	iNumTradeRoutesInvolved = 0;
@@ -3817,20 +3204,10 @@ int CvCityReligions::GetPressurePerTurn(ReligionTypes eReligion, int& iNumTradeR
 }
 
 /// How many trade routes are applying pressure to this city
-#ifdef AUI_CONSTIFY
-int CvCityReligions::GetNumTradeRouteConnections(ReligionTypes eReligion) const
-{
-	ReligionInCityList::const_iterator it;
-#else
 int CvCityReligions::GetNumTradeRouteConnections (ReligionTypes eReligion)
 {
 	ReligionInCityList::iterator it;
-#endif
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -3842,11 +3219,7 @@ int CvCityReligions::GetNumTradeRouteConnections (ReligionTypes eReligion)
 }
 
 /// Would this city exert religious pressure toward the target city if connected with a trade route
-#ifdef AUI_CONSTIFY
-bool CvCityReligions::WouldExertTradeRoutePressureToward(const CvCity* pTargetCity, ReligionTypes& eReligion, int& iAmount) const
-#else
 bool CvCityReligions::WouldExertTradeRoutePressureToward (CvCity* pTargetCity, ReligionTypes& eReligion, int& iAmount)
-#endif
 {
 	eReligion = NO_RELIGION;
 	iAmount = 0;
@@ -3932,11 +3305,7 @@ void CvCityReligions::AddProphetSpread(ReligionTypes eReligion, int iPressure, P
 	bool bProphetsReligionFoundedHere = false;
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if (it->m_eReligion == NO_RELIGION)
 		{
@@ -4009,11 +3378,7 @@ void CvCityReligions::AddReligiousPressure(CvReligiousFollowChangeReason eReason
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -4060,11 +3425,7 @@ void CvCityReligions::SimulateProphetSpread(ReligionTypes eReligion, int iPressu
 	CopyToSimulatedStatus();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); ++it)
-#else
 	for(it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == NO_RELIGION)
 		{
@@ -4114,11 +3475,7 @@ void CvCityReligions::SimulateReligiousPressure(ReligionTypes eReligion, int iPr
 	CopyToSimulatedStatus();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); ++it)
-#else
 	for(it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -4161,11 +3518,7 @@ void CvCityReligions::ConvertPercentFollowers(ReligionTypes eToReligion, Religio
 
 	// Find old religion
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eFromReligion)
 		{
@@ -4187,11 +3540,7 @@ void CvCityReligions::AddHolyCityPressure()
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_bFoundedHere)
 		{
@@ -4218,11 +3567,7 @@ void CvCityReligions::AddSpyPressure(ReligionTypes eReligion, int iBasePressure)
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -4269,28 +3614,18 @@ void CvCityReligions::AdoptReligionFully(ReligionTypes eReligion)
 /// Remove presence of old owner's pantheon (used when a city is conquered)
 void CvCityReligions::RemoveFormerPantheon()
 {
-#ifndef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
 	bool bFoundIt = false;
-#endif
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end() && !bFoundIt; it++)
-#endif
 	{
 		if(it->m_eReligion == RELIGION_PANTHEON)
 		{
 			m_ReligionStatus.erase(it);
 
 			// Found it, so we're done
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-			break;
-#else
 			bFoundIt = true;
-#endif
 		}
 	}
 
@@ -4305,11 +3640,7 @@ void CvCityReligions::RemoveOtherReligions(ReligionTypes eReligion, PlayerTypes 
 	// Copy list
 	ReligionInCityList tempList;
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		tempList.push_back(*it);
 	}
@@ -4318,11 +3649,7 @@ void CvCityReligions::RemoveOtherReligions(ReligionTypes eReligion, PlayerTypes 
 	m_ReligionStatus.clear();
 
 	// Recopy just what we want to keep
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = tempList.begin(); it != tempList.end(); ++it)
-#else
 	for(it = tempList.begin(); it != tempList.end(); it++)
-#endif
 	{
 		int iPressureRetained = 0;
 
@@ -4388,11 +3715,7 @@ void CvCityReligions::UpdateNumTradeRouteConnections(CvCity* pOtherCity)
 void CvCityReligions::IncrementNumTradeRouteConnections(ReligionTypes eReligion, int iNum)
 {
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		if(it->m_eReligion == eReligion)
 		{
@@ -4434,11 +3757,7 @@ ReligionTypes CvCityReligions::GetMajorityReligionAfterProphetSpread(ReligionTyp
 void CvCityReligions::ResetNumTradeRoutePressure()
 {
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		it->m_iNumTradeRoutesApplyingPressure = 0;
 	}
@@ -4463,11 +3782,7 @@ void CvCityReligions::RecomputeFollowers(CvReligiousFollowChangeReason eReason, 
 	// Find total pressure
 	int iTotalPressure = 0;
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		iTotalPressure += it->m_iPressure;
 	}
@@ -4490,11 +3805,7 @@ void CvCityReligions::RecomputeFollowers(CvReligiousFollowChangeReason eReason, 
 	iPressurePerFollower = iTotalPressure / iUnassignedFollowers;
 
 	// Loop through each religion
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		it->m_iFollowers = it->m_iPressure / iPressurePerFollower;
 		iUnassignedFollowers -= it->m_iFollowers;
@@ -4507,11 +3818,7 @@ void CvCityReligions::RecomputeFollowers(CvReligiousFollowChangeReason eReason, 
 		ReligionInCityList::iterator itLargestRemainder = NULL;
 		int iLargestRemainder = 0;
 
-#ifdef AUI_WARNING_FIXES
-		for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end() && it; ++it)
-#else
 		for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 		{
 			if (it->m_iTemp > iLargestRemainder)
 			{
@@ -4547,11 +3854,7 @@ void CvCityReligions::SimulateFollowers()
 	// Find total pressure
 	int iTotalPressure = 0;
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); ++it)
-#else
 	for(it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); it++)
-#endif
 	{
 		iTotalPressure += it->m_iPressure;
 	}
@@ -4566,11 +3869,7 @@ void CvCityReligions::SimulateFollowers()
 	iPressurePerFollower = iTotalPressure / iUnassignedFollowers;
 
 	// Loop through each religion
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); ++it)
-#else
 	for(it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); it++)
-#endif
 	{
 		it->m_iFollowers = it->m_iPressure / iPressurePerFollower;
 		iUnassignedFollowers -= it->m_iFollowers;
@@ -4583,11 +3882,7 @@ void CvCityReligions::SimulateFollowers()
 		ReligionInCityList::iterator itLargestRemainder = NULL;
 		int iLargestRemainder = 0;
 
-#ifdef AUI_WARNING_FIXES
-		for (it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end() && it; ++it)
-#else
 		for (it = m_SimulatedStatus.begin(); it != m_SimulatedStatus.end(); it++)
-#endif
 		{
 			if (it->m_iTemp > iLargestRemainder)
 			{
@@ -4610,11 +3905,7 @@ void CvCityReligions::CopyToSimulatedStatus()
 	m_SimulatedStatus.clear();
 
 	ReligionInCityList::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
-#else
 	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); it++)
-#endif
 	{
 		m_SimulatedStatus.push_back(*it);
 	}
@@ -4631,18 +3922,12 @@ void CvCityReligions::CityConvertsReligion(ReligionTypes eMajority, ReligionType
 	{
 		const CvReligion* pOldReligion = pReligions->GetReligion(eOldMajority, NO_PLAYER);
 		GET_PLAYER(pOldReligion->m_eFounder).UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GET_PLAYER(pOldReligion->m_eFounder).doSelfConsistencyCheckAllCities();
-#endif
 	}
 
 	if(eMajority > RELIGION_PANTHEON)
 	{
 		const CvReligion* pNewReligion = pReligions->GetReligion(eMajority, NO_PLAYER);
 		GET_PLAYER(pNewReligion->m_eFounder).UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GET_PLAYER(pNewReligion->m_eFounder).doSelfConsistencyCheckAllCities();
-#endif
 
 		// Pay adoption bonuses (if any)
 		if(!m_bHasPaidAdoptionBonus)
@@ -4716,7 +4001,6 @@ void CvCityReligions::CityConvertsReligion(ReligionTypes eMajority, ReligionType
 			}
 		}
 
-#ifndef AUI_ACHIEVEMENT_FIX_RELIGION_WE_ARE_FAMILY_WORKING
 		if(m_pCity->isCapital() && pNewReligion->m_eFounder == GC.getGame().getActivePlayer())
 		{
 			//Determine if this is a standard size or larger map.
@@ -4771,7 +4055,6 @@ void CvCityReligions::CityConvertsReligion(ReligionTypes eMajority, ReligionType
 				}
 			}
 		}
-#endif
 
 		// Diplo implications (there must have been religion switch and a responsible party)
 		if(eMajority != eOldMajority && eResponsibleParty != NO_PLAYER)
@@ -4980,11 +4263,7 @@ FDataStream& operator<<(FDataStream& saveTo, const CvCityReligions& readFrom)
 
 	ReligionInCityList::const_iterator it;
 	saveTo << readFrom.m_ReligionStatus.size();
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = readFrom.m_ReligionStatus.begin(); it != readFrom.m_ReligionStatus.end(); ++it)
-#else
 	for(it = readFrom.m_ReligionStatus.begin(); it != readFrom.m_ReligionStatus.end(); it++)
-#endif
 	{
 		saveTo << *it;
 	}
@@ -5056,9 +4335,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvUnitReligion& readFrom)
 //=====================================
 /// Constructor
 CvReligionAI::CvReligionAI(void):
-#ifdef AUI_WARNING_FIXES
-	m_pBeliefs(NULL),
-#endif
 	m_pPlayer(NULL)
 {
 }
@@ -5126,16 +4402,10 @@ BeliefTypes CvReligionAI::ChoosePantheonBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = pGameReligions->GetAvailablePantheonBeliefs();
-
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailablePantheonBeliefs();
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
@@ -5165,16 +4435,10 @@ BeliefTypes CvReligionAI::ChooseFounderBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = pGameReligions->GetAvailableFounderBeliefs();
-
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableFounderBeliefs();
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
@@ -5204,16 +4468,10 @@ BeliefTypes CvReligionAI::ChooseFollowerBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = pGameReligions->GetAvailableFollowerBeliefs();
-
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableFollowerBeliefs();
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
@@ -5243,16 +4501,10 @@ BeliefTypes CvReligionAI::ChooseEnhancerBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = pGameReligions->GetAvailableEnhancerBeliefs();
-
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableEnhancerBeliefs();
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
@@ -5282,16 +4534,10 @@ BeliefTypes CvReligionAI::ChooseBonusBelief(int iExcludeBelief1, int iExcludeBel
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = pGameReligions->GetAvailableBonusBeliefs();
-
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableBonusBeliefs();
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
@@ -5324,16 +4570,10 @@ BeliefTypes CvReligionAI::ChooseReformationBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = pGameReligions->GetAvailableReformationBeliefs();
-
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableReformationBeliefs();
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
@@ -5358,11 +4598,7 @@ BeliefTypes CvReligionAI::ChooseReformationBelief()
 }
 
 /// Find the city where a missionary should next spread his religion
-#ifdef AUI_CONSTIFY
-CvCity* CvReligionAI::ChooseMissionaryTargetCity(UnitHandle pUnit) const
-#else
 CvCity* CvReligionAI::ChooseMissionaryTargetCity(UnitHandle pUnit)
-#endif
 {
 	ReligionTypes eMyReligion = GetReligionToSpread();
 	int iBestScore = 0;
@@ -5406,11 +4642,7 @@ CvCity* CvReligionAI::ChooseMissionaryTargetCity(UnitHandle pUnit)
 }
 
 /// Choose a plot next to the target city for the missionary to maneuver to
-#ifdef AUI_CONSTIFY
-CvPlot* CvReligionAI::ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns) const
-#else
 CvPlot* CvReligionAI::ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns)
-#endif
 {
 	CvCity* pCity = ChooseMissionaryTargetCity(pUnit);
 	int iBestNumTurns = MAX_INT;
@@ -5441,11 +4673,7 @@ CvPlot* CvReligionAI::ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns)
 
 #pragma warning ( push )
 #pragma warning ( disable : 6011 ) // Dereferencing NULL pointer
-#ifdef AUI_PERF_LOGGING_FORMATTING_TWEAKS
-	AI_PERF_FORMAT("AI-perf-tact.csv", ("ChooseMissionaryTargetPlot: %s %d (Targeting %s), Turn %03d, %s", pUnit->getName().c_str(), pUnit->GetID(), pCity->getName().c_str(), GC.getGame().getElapsedGameTurns(), m_pPlayer->getCivilizationShortDescription()));
-#else
 	AI_PERF_FORMAT("AI-perf-tact.csv", ("ChooseMissionaryTargetPlot: %s %d; %s, Turn %03d, %s", pUnit->getName().c_str(), pUnit->GetID(), pCity->getName().c_str(), GC.getGame().getElapsedGameTurns(), m_pPlayer->getCivilizationShortDescription()) );
-#endif
 #pragma warning ( pop )
 
 	// Find adjacent plot with no units (that aren't our own)
@@ -5492,11 +4720,7 @@ CvPlot* CvReligionAI::ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns)
 }
 
 /// Find the city where an inquisitor should next remove heresy
-#ifdef AUI_CONSTIFY
-CvCity* CvReligionAI::ChooseInquisitorTargetCity(UnitHandle pUnit) const
-#else
 CvCity* CvReligionAI::ChooseInquisitorTargetCity(UnitHandle pUnit)
-#endif
 {
 	ReligionTypes eMyReligion = GetReligionToSpread();
 	int iBestScore = 0;
@@ -5532,11 +4756,7 @@ CvCity* CvReligionAI::ChooseInquisitorTargetCity(UnitHandle pUnit)
 }
 
 /// Choose a plot next to the target city for the inquisitor to maneuver to
-#ifdef AUI_CONSTIFY
-CvPlot* CvReligionAI::ChooseInquisitorTargetPlot(UnitHandle pUnit, int* piTurns) const
-#else
 CvPlot* CvReligionAI::ChooseInquisitorTargetPlot(UnitHandle pUnit, int* piTurns)
-#endif
 {
 	CvCity* pCity = ChooseInquisitorTargetCity(pUnit);
 	int iBestNumTurns = MAX_INT;
@@ -5684,18 +4904,10 @@ CvCity *CvReligionAI::ChooseProphetConversionCity(bool bOnlyBetterThanEnhancingR
 			CvPlayer &kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayerLoop);
 			if(kLoopPlayer.isAlive() && iPlayerLoop != m_pPlayer->GetID())
 			{
-#ifdef NQM_AI_GIMP_NO_RELIGION_SPREAD
 				if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD") && kLoopPlayer.isHuman())
 					continue;
-#endif
-#ifdef NQ_AI_GIMP_NO_MINOR_SPREAD // NQMP_Bing - AI cannot spread religion to City-States
 				if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD") && kLoopPlayer.isMinorCiv())
 					continue;
-#endif
-#ifdef AUI_RELIGION_FIX_CHOOSE_PROPHET_CONVERSION_CITY_HONOR_NONCONVERT_PROMISE
-				if (m_pPlayer->GetDiplomacyAI()->IsPlayerAgreeNotToConvert((PlayerTypes)iPlayerLoop))
-					continue;
-#endif
 				int iCityLoop;
 				for(pLoopCity = GET_PLAYER((PlayerTypes)iPlayerLoop).firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iPlayerLoop).nextCity(&iCityLoop))
 				{
@@ -5743,11 +4955,7 @@ CvCity *CvReligionAI::ChooseProphetConversionCity(bool bOnlyBetterThanEnhancingR
 }
 
 /// Choose a plot next to the target city for the prophet to maneuver to
-#ifdef AUI_CONSTIFY
-CvPlot* CvReligionAI::ChooseProphetTargetPlot(UnitHandle pUnit, int* piTurns) const
-#else
 CvPlot* CvReligionAI::ChooseProphetTargetPlot(UnitHandle pUnit, int* piTurns)
-#endif
 {
 	CvCity* pCity = ChooseProphetConversionCity(false/*bOnlyBetterThanEnhancingReligion*/);
 	int iBestNumTurns = MAX_INT;
@@ -5862,11 +5070,7 @@ void CvReligionAI::DoFaithPurchases()
 
 	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
 	const CvReligion* pMyReligion = pReligions->GetReligion(eReligion, m_pPlayer->GetID());
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-	std::vector<BuildingClassTypes> eFaithBuilding = FaithBuildingAvailable(eReligion);
-#else
 	BuildingClassTypes eFaithBuilding = FaithBuildingAvailable(eReligion);
-#endif
 	bool bTooManyMissionaries = m_pPlayer->GetNumUnitsWithUnitAI(UNITAI_MISSIONARY) > GC.getRELIGION_MAX_MISSIONARIES();
 
 	CvString strLogMsg;
@@ -5932,18 +5136,9 @@ void CvReligionAI::DoFaithPurchases()
 		}
 
 		// Next priority is to establish our faith building in every non-puppet city
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-		else if (eFaithBuilding.size() > 0 && !AreAllOurCitiesHaveFaithBuilding(eReligion, false /*bIncludePuppets*/))
-		{
-			for (std::vector<BuildingClassTypes>::iterator it = eFaithBuilding.begin(); it != eFaithBuilding.end(); ++it)
-			{
-				BuyFaithBuilding(eReligion, (*it));
-			}
-#else
 		else if(eFaithBuilding != NO_BUILDINGCLASS && !AreAllOurCitiesHaveFaithBuilding(eReligion, false /*bIncludePuppets*/))
 		{
 			BuyFaithBuilding(eReligion, eFaithBuilding);
-#endif
 
 			if(GC.getLogging())
 			{
@@ -5972,22 +5167,12 @@ void CvReligionAI::DoFaithPurchases()
 			if(GC.getLogging())
 			{
 				strLogMsg += ", Saving for Great Person, ";
-#ifdef AUI_WARNING_FIXES
-				CvUnitEntry* pGPInfo = GC.getUnitInfo(eGPType);
-				if (pGPInfo)
-					strLogMsg += pGPInfo->GetDescription();
-#else
 				strLogMsg += GC.getUnitInfo(eGPType)->GetDescription();
-#endif
 			}				
 		}
 
 		// Might as well convert puppet-cities to build our religious strength
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-		else if (!bTooManyMissionaries && eFaithBuilding.size() > 0 && !AreAllOurCitiesHaveFaithBuilding(eReligion, true /*bIncludePuppets*/))
-#else
 		else if(!bTooManyMissionaries && eFaithBuilding != NO_BUILDINGCLASS && !AreAllOurCitiesHaveFaithBuilding(eReligion, true /*bIncludePuppets*/))
-#endif
 		{
 			BuyMissionary(eReligion);
 
@@ -6134,11 +5319,7 @@ bool CvReligionAI::BuyAnyAvailableNonFaithBuilding()
 	CvCity* pLoopCity;
 	for(pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingTypes eBuilding = (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings(iI);
 			if(eBuilding != NO_BUILDING)
@@ -6172,19 +5353,10 @@ bool CvReligionAI::BuyAnyAvailableFaithBuilding()
 		ReligionTypes eReligion = pLoopCity->GetCityReligions()->GetReligiousMajority();
 		if(eReligion > RELIGION_PANTHEON)
 		{
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-			std::vector<BuildingClassTypes> eBuildingClass = FaithBuildingAvailable(eReligion);
-			if (eBuildingClass.size() > 0)
-			{
-				for (std::vector<BuildingClassTypes>::iterator it = eBuildingClass.begin(); it != eBuildingClass.end(); ++it)
-				{
-					BuildingTypes eBuilding = (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings((*it));
-#else
 			BuildingClassTypes eBuildingClass = FaithBuildingAvailable(eReligion);
 			if(eBuildingClass != NO_BUILDINGCLASS)
 			{
 				BuildingTypes eBuilding = (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings(eBuildingClass);
-#endif
 				if(eBuilding != NO_BUILDING)
 				{
 					if(pLoopCity->IsCanPurchase(true, true, (UnitTypes)-1, eBuilding, (ProjectTypes)-1, YIELD_FAITH))
@@ -6193,9 +5365,6 @@ bool CvReligionAI::BuyAnyAvailableFaithBuilding()
 						return true;
 					}
 				}
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-				}
-#endif
 			}
 		}
 	}
@@ -6203,23 +5372,14 @@ bool CvReligionAI::BuyAnyAvailableFaithBuilding()
 }
 
 /// AI's perceived worth of a belief
-#if defined(AUI_CONSTIFY) || defined(AUI_RELIGION_SCORE_BELIEF_AT_PLOT_REMADE) || defined(AUI_RELIGION_SCORE_BELIEF_AT_CITY_REMADE) || defined(AUI_RELIGION_USE_DOUBLES)
-int CvReligionAI::ScoreBelief(const CvBeliefEntry* pEntry) const
-#else
 int CvReligionAI::ScoreBelief(CvBeliefEntry* pEntry)
-#endif
 {
 	int iRtnValue = 5;  // Base value since everything has SOME value
 
 	// Loop through each plot on map
-#ifdef AUI_WARNING_FIXES
-	CvPlot* pPlot;
-	for (uint iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#else
 	int iPlotLoop;
 	CvPlot* pPlot;
 	for(iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#endif
 	{
 		pPlot = GC.getMap().plotByIndexUnchecked(iPlotLoop);
 
@@ -6277,11 +5437,7 @@ int CvReligionAI::ScoreBelief(CvBeliefEntry* pEntry)
 }
 
 /// AI's evaluation of this belief's usefulness at this one plot
-#if defined(AUI_CONSTIFY)
-int CvReligionAI::ScoreBeliefAtPlot(const CvBeliefEntry* pEntry, const CvPlot* pPlot) const
-#else
 int CvReligionAI::ScoreBeliefAtPlot(CvBeliefEntry* pEntry, CvPlot* pPlot)
-#endif
 {
 	int iRtnValue = 0;
 
@@ -6314,12 +5470,8 @@ int CvReligionAI::ScoreBeliefAtPlot(CvBeliefEntry* pEntry, CvPlot* pPlot)
 			iRtnValue += pEntry->GetResourceYieldChange(eResource, iI);
 
 			// Improvement
-#ifdef AUI_WARNING_FIXES
-			for (uint jJ = 0; jJ < GC.getNumImprovementInfos(); jJ++)
-#else
 			int iNumImprovementInfos = GC.getNumImprovementInfos();
 			for(int jJ = 0; jJ < iNumImprovementInfos; jJ++)
-#endif
 			{
 				if(pPlot->canHaveImprovement((ImprovementTypes)jJ, m_pPlayer->getTeam()))
 				{
@@ -6333,11 +5485,7 @@ int CvReligionAI::ScoreBeliefAtPlot(CvBeliefEntry* pEntry, CvPlot* pPlot)
 }
 
 /// AI's evaluation of this belief's usefulness at this one plot
-#if defined(AUI_CONSTIFY)
-int CvReligionAI::ScoreBeliefAtCity(const CvBeliefEntry* pEntry, const CvCity* pCity) const
-#else
 int CvReligionAI::ScoreBeliefAtCity(CvBeliefEntry* pEntry, CvCity* pCity)
-#endif
 {
 	int iRtnValue = 0;
 	int iTempValue;
@@ -6410,11 +5558,7 @@ int CvReligionAI::ScoreBeliefAtCity(CvBeliefEntry* pEntry, CvCity* pCity)
 	iRtnValue += iTempValue;
 
 	// Building class happiness
-#ifdef AUI_WARNING_FIXES
-	for (uint jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#else
 	for(int jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#endif
 	{
 		iTempValue = pEntry->GetBuildingClassHappiness(jJ) * iHappinessMultiplier;
 		if(iMinFollowers > 0)
@@ -6464,11 +5608,7 @@ int CvReligionAI::ScoreBeliefAtCity(CvBeliefEntry* pEntry, CvCity* pCity)
 		iRtnValue += iTempValue;
 
 		// Building class yield change
-#ifdef AUI_WARNING_FIXES
-		for (uint jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#else
 		for(int jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#endif
 		{
 			CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo((BuildingClassTypes)jJ);
 			if(!pkBuildingClassInfo)
@@ -6518,11 +5658,7 @@ int CvReligionAI::ScoreBeliefAtCity(CvBeliefEntry* pEntry, CvCity* pCity)
 }
 
 /// AI's evaluation of this belief's usefulness to this player
-#if defined(AUI_CONSTIFY)
-int CvReligionAI::ScoreBeliefForPlayer(const CvBeliefEntry* pEntry) const
-#else
 int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
-#endif
 {
 	int iRtnValue = 0;
 	CvFlavorManager* pFlavorManager = m_pPlayer->GetFlavorManager();
@@ -6567,11 +5703,7 @@ int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
 	// FOLLOWER BELIEFS
 	//-----------------
 	// Unlocks a building
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		if (pEntry->IsBuildingClassEnabled(iI))
 		{
@@ -6596,11 +5728,7 @@ int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
 	}
 
 	// Unlocks units?	
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumEraInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumEraInfos(); i++)
-#endif
 	{
 		// Add in for each era enabled
 		if (pEntry->IsFaithUnitPurchaseEra(i))
@@ -6654,10 +5782,8 @@ int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
 		}
 	}
 
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	// extra value for expansionist civs
 	iRtnValue += pEntry->GetNumFreeSettlers() * iFlavorExpansion;
-#endif
 
 	//-----------------
 	// ENHANCER BELIEFS
@@ -6666,15 +5792,11 @@ int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
 	iRtnValue += iFlavorDiplomacy * pEntry->GetFriendlyCityStateSpreadModifier() / 20;
 	iRtnValue += iFlavorDefense * pEntry->GetCombatModifierFriendlyCities() / 4;
 	iRtnValue += iFlavorOffense * pEntry->GetCombatModifierEnemyCities() / 4;
-#ifdef NQ_DEUS_VULT
 	if (pEntry->DeusVult())
 	{
 		iRtnValue += (iFlavorOffense + iFlavorDefense) * 3;
 	}
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	iRtnValue += pEntry->GetGoldenAgeTurns() * (iFlavorGold + iFlavorCulture) / 5;
-#endif
 
 	// Chosen EARLY?
 	if (iReligionsEnhancedPercent < 33)
@@ -6789,11 +5911,7 @@ int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
 }
 
 /// AI's evaluation of this city as a target for a missionary
-#ifdef AUI_CONSTIFY
-int CvReligionAI::ScoreCityForMissionary(const CvCity* pCity, UnitHandle pUnit) const
-#else
 int CvReligionAI::ScoreCityForMissionary(CvCity* pCity, UnitHandle pUnit)
-#endif
 {
 	int iScore = 0;
 
@@ -6820,16 +5938,13 @@ int CvReligionAI::ScoreCityForMissionary(CvCity* pCity, UnitHandle pUnit)
 
 	if (!GET_PLAYER(pCity->getOwner()).isMinorCiv())
 	{
-#ifdef NQM_AI_GIMP_NO_RELIGION_SPREAD
 		if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD") && GET_PLAYER(pCity->getOwner()).isHuman())
 			return 0;
-#endif
 		if (m_pPlayer->GetDiplomacyAI()->IsPlayerAgreeNotToConvert(pCity->getOwner()))
 		{
 			return 0;
 		}
 	}
-#ifdef NQ_AI_GIMP_NO_MINOR_SPREAD // From Bing much love bro - AI cannot spread religion to City-States
 	else
 	{
 		if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD"))
@@ -6837,7 +5952,6 @@ int CvReligionAI::ScoreCityForMissionary(CvCity* pCity, UnitHandle pUnit)
 			return 0;
 		}
 	}
-#endif
 
 	CvPlayer& kCityPlayer = GET_PLAYER(pCity->getOwner());
 	// Much better score if our own city or if this city owner isn't starting a religion
@@ -6870,11 +5984,7 @@ int CvReligionAI::ScoreCityForMissionary(CvCity* pCity, UnitHandle pUnit)
 }
 
 /// AI's evaluation of this city as a target for an inquisitor
-#ifdef AUI_CONSTIFY
-int CvReligionAI::ScoreCityForInquisitor(const CvCity* pCity, UnitHandle pUnit) const
-#else
 int CvReligionAI::ScoreCityForInquisitor(CvCity* pCity, UnitHandle pUnit)
-#endif
 {
 	int iScore = 0;
 	ReligionTypes eMyReligion = GetReligionToSpread();
@@ -6895,11 +6005,7 @@ int CvReligionAI::ScoreCityForInquisitor(CvCity* pCity, UnitHandle pUnit)
 }
 
 /// Is this enough new pressure to establish this as the new religious majority?
-#ifdef AUI_CONSTIFY
-bool CvReligionAI::ShouldBecomeNewMajority(const CvCity* pCity, ReligionTypes eReligion, int iNewPressure) const
-#else
 bool CvReligionAI::ShouldBecomeNewMajority(CvCity* pCity, ReligionTypes eReligion, int iNewPressure) const
-#endif
 {
 	CvCityReligions* pCityReligions = pCity->GetCityReligions();
 	int iTotalPressure = pCityReligions->GetTotalPressure() + iNewPressure;
@@ -6934,21 +6040,6 @@ bool CvReligionAI::AreAllOurCitiesConverted(ReligionTypes eReligion, bool bInclu
 bool CvReligionAI::AreAllOurCitiesHaveFaithBuilding(ReligionTypes eReligion, bool bIncludePuppets) const
 {
 	bool bRtnValue = true;
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-	std::vector<BuildingClassTypes> eFaithBuildingClass = FaithBuildingAvailable(eReligion);
-	if (eFaithBuildingClass.size() == 0)
-	{
-		return true;
-	}
-	for (std::vector<BuildingClassTypes>::iterator it = eFaithBuildingClass.begin(); it != eFaithBuildingClass.end() && bRtnValue; ++it)
-	{
-		BuildingTypes eFaithBuilding = (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings((*it));
-
-		if (eFaithBuilding == NO_BUILDING)
-		{
-			continue;
-		}
-#else
 	BuildingClassTypes eFaithBuildingClass = FaithBuildingAvailable(eReligion);
 	BuildingTypes eFaithBuilding = (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings(eFaithBuildingClass);
 
@@ -6956,7 +6047,6 @@ bool CvReligionAI::AreAllOurCitiesHaveFaithBuilding(ReligionTypes eReligion, boo
 	{
 		return true;
 	}
-#endif
 
 	int iLoop;
 	CvCity* pLoopCity;
@@ -6974,9 +6064,6 @@ bool CvReligionAI::AreAllOurCitiesHaveFaithBuilding(ReligionTypes eReligion, boo
 			}
 		}
 	}
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-	}
-#endif
 
 	return bRtnValue;
 }
@@ -6988,16 +6075,7 @@ bool CvReligionAI::HaveNearbyConversionTarget(ReligionTypes eReligion, bool bCan
 	bool bStartedOwnReligion;
 	TeamTypes eTeam = m_pPlayer->getTeam();
 	UnitTypes eMissionary = (UnitTypes)GC.getInfoTypeForString("UNIT_MISSIONARY");
-#ifdef AUI_WARNING_FIXES
-	CvUnitEntry* pMissionaryInfo = GC.getUnitInfo(eMissionary);
-	if (!pMissionaryInfo)
-	{
-		return false;
-	}
-	int iMissionaryMoves = pMissionaryInfo->GetMoves();
-#else
 	int iMissionaryMoves = GC.getUnitInfo(eMissionary)->GetMoves();
-#endif
 
 	CvCity* pCapital = m_pPlayer->getCapitalCity();
 	if(pCapital == NULL)
@@ -7020,20 +6098,16 @@ bool CvReligionAI::HaveNearbyConversionTarget(ReligionTypes eReligion, bool bCan
 		{
 			if(kPlayer.isMinorCiv())
 			{
-#ifdef NQ_AI_GIMP_NO_MINOR_SPREAD // NQMP_Bing - AI cannot spread religion to City-States
 				if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD"))
 					continue;
-#endif
 				bStartedOwnReligion = false;
 			}
 			else
 			{
 				if (!kPlayer.isBarbarian())
 				{
-#ifdef NQM_AI_GIMP_NO_RELIGION_SPREAD
 					if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD") && kPlayer.isHuman())
 						continue;
-#endif
 					if (m_pPlayer->GetDiplomacyAI()->IsPlayerAgreeNotToConvert(ePlayer))
 					{
 						continue;
@@ -7103,25 +6177,14 @@ bool CvReligionAI::HaveEnoughInquisitors(ReligionTypes eReligion) const
 }
 
 /// Do we have a belief that allows a faith generating building to be constructed?
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-std::vector<BuildingClassTypes> CvReligionAI::FaithBuildingAvailable(ReligionTypes eReligion) const
-#else
 BuildingClassTypes CvReligionAI::FaithBuildingAvailable(ReligionTypes eReligion) const
-#endif
 {
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-	std::vector<BuildingClassTypes> aeFaithBuildings;
-#endif
 	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
 	const CvReligion* pMyReligion = pReligions->GetReligion(eReligion, m_pPlayer->GetID());
 
 	if (pMyReligion)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			if (pMyReligion->m_Beliefs.IsBuildingClassEnabled((BuildingClassTypes)iI))
 			{
@@ -7131,22 +6194,14 @@ BuildingClassTypes CvReligionAI::FaithBuildingAvailable(ReligionTypes eReligion)
 					CvBuildingEntry* pBuildingEntry = GC.getBuildingInfo(eBuilding);
 					if (pBuildingEntry && pBuildingEntry->GetYieldChange(YIELD_FAITH) > 0)
 					{
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-						aeFaithBuildings.push_back((BuildingClassTypes)iI);
-#else
 						return (BuildingClassTypes)iI;
-#endif
 					}
 				}
 			}
 		}
 	}
 
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-	return aeFaithBuildings;
-#else
 	return NO_BUILDINGCLASS;
-#endif
 }
 
 /// Can we buy a non-Faith generating building?
@@ -7158,11 +6213,7 @@ bool CvReligionAI::CanBuyNonFaithBuilding() const
 	CvCity* pLoopCity;
 	for(pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingTypes eBuilding = (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings(iI);
 			if(eBuilding != NO_BUILDING)
@@ -7192,11 +6243,7 @@ UnitTypes CvReligionAI::GetDesiredFaithGreatPerson() const
 	ReligionTypes eReligion = GetReligionToSpread();
 
 	// Loop through all Units and see if they're possible
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 	{
 		const UnitTypes eUnit = static_cast<UnitTypes>(iUnitLoop);
 		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -7295,9 +6342,7 @@ UnitTypes CvReligionAI::GetDesiredFaithGreatPerson() const
 					{
 						iScore = 400;
 					}
-#ifndef AUI_WARNING_FIXES
 					iScore = 1000;
-#endif
 					iScore /= (1+ m_pPlayer->getScientistsFromFaith());
 				}
 				else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))

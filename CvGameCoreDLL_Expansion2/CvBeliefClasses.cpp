@@ -48,28 +48,14 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_iProphetStrengthModifier(0),
 	m_iProphetCostModifier(0),
 	m_iMissionaryStrengthModifier(0),
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	m_iFlatFaithPerCitizenBorn(0),
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	m_iMissionaryExtraSpreads(0),
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	m_iSpreadModifierOwnedCities(0),
 	m_iSpreadModifierUnownedCities(0),
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	m_iExtraTradeRoutes(0),
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	m_iFaithPerCityStateThisReligion(0),
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	m_iFaithPerForeignTradeRoute(0),
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	m_iGoldenAgeTurns(0),
-#endif
 	m_iMissionaryCostModifier(0),
 	m_iFriendlyCityStateSpreadModifier(0),
 	m_iGreatPersonExpendedFaith(0),
@@ -79,9 +65,7 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_iSpyPressure(0),
 	m_iInquisitorPressureRetention(0),
 	m_iFaithBuildingTourism(0),
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	m_iNumFreeSettlers(0),
-#endif
 
 	m_bPantheon(false),
 	m_bFounder(false),
@@ -90,13 +74,9 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_bReformer(false),
 	m_bRequiresPeace(false),
 	m_bConvertsBarbarians(false),
-#ifdef NQ_DEUS_VULT
 	m_bDeusVult(false),
-#endif
 	m_bFaithPurchaseAllGreatPeople(false),
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	m_bAllowsFaithGiftsToMinors(false),
-#endif
 
 	m_eObsoleteEra(NO_ERA),
 	m_eResourceRevealed(NO_RESOURCE),
@@ -109,31 +89,14 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_paiYieldChangePerXFollowers(NULL),
 	m_paiYieldChangePerXPop(NULL),
 	m_piResourceQuantityModifiers(NULL),
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	m_ppiImprovementYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-	m_ppiBuildingClassYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	m_ppiBuildingClassFlavorChanges(std::pair<int**, size_t>(NULL, 0)),
-#endif
-#else
 	m_ppiImprovementYieldChanges(NULL),
 	m_ppiBuildingClassYieldChanges(NULL),
 	m_ppiFaithBuildingYieldChanges(NULL),
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	m_ppiBuildingClassFlavorChanges(NULL),
-#endif
-#endif
 	m_paiBuildingClassHappiness(NULL),
 	m_paiBuildingClassTourism(NULL),
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	m_ppaiFeatureYieldChange(std::pair<int**, size_t>(NULL, 0)),
-	m_ppaiResourceYieldChange(std::pair<int**, size_t>(NULL, 0)),
-	m_ppaiTerrainYieldChange(std::pair<int**, size_t>(NULL, 0)),
-#else
 	m_ppaiFeatureYieldChange(NULL),
 	m_ppaiResourceYieldChange(NULL),
 	m_ppaiTerrainYieldChange(NULL),
-#endif
 	m_piResourceHappiness(NULL),
 	m_piYieldChangeAnySpecialist(NULL),
 	m_piYieldChangeTradeRoute(NULL),
@@ -149,26 +112,12 @@ CvBeliefEntry::CvBeliefEntry() :
 /// Destructor
 CvBeliefEntry::~CvBeliefEntry()
 {
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges.first, m_ppiImprovementYieldChanges.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges.first, m_ppiBuildingClassYieldChanges.second);
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassFlavorChanges.first, m_ppiBuildingClassFlavorChanges.second);
-#endif
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange.first, m_ppaiFeatureYieldChange.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange.first, m_ppaiResourceYieldChange.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange.first, m_ppaiTerrainYieldChange.second);
-#else
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiFaithBuildingYieldChanges);
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassFlavorChanges);
-#endif
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange);
-#endif
 }
 
 /// Accessor:: Minimum population in this city for belief to be active (0 = no such requirement)
@@ -345,23 +294,18 @@ int CvBeliefEntry::GetMissionaryStrengthModifier() const
 	return m_iMissionaryStrengthModifier;
 }
 
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 /// Accessor:: flat faith gain in the empire when a citizen is born
 int CvBeliefEntry::GetFlatFaithPerCitizenBorn() const
 {
 	return m_iFlatFaithPerCitizenBorn;
 }
-#endif
 
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 /// Accessor:: missionary extra spreads
 int CvBeliefEntry::GetMissionaryExtraSpreads() const
 {
 	return m_iMissionaryExtraSpreads;
 }
-#endif
 
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 /// Accessor:: spread modifier to your cities
 int CvBeliefEntry::GetSpreadModifierOwnedCities() const
 {
@@ -373,39 +317,30 @@ int CvBeliefEntry::GetSpreadModifierUnownedCities() const
 {
 	return m_iSpreadModifierUnownedCities;
 }
-#endif
 
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 /// Accessor:: extra trade routes
 int CvBeliefEntry::GetExtraTradeRoutes() const
 {
 	return m_iExtraTradeRoutes;
 }
-#endif
 
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 /// Accessor:: faith per turn from city states that are this religion
 int CvBeliefEntry::GetFaithPerCityStateThisReligion() const
 {
 	return m_iFaithPerCityStateThisReligion;
 }
-#endif
 
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 /// Accessor:: extra trade routes
 int CvBeliefEntry::GetFaithPerForeignTradeRoute() const
 {
 	return m_iFaithPerForeignTradeRoute;
 }
-#endif
 
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 /// Accessor:: golden age turns
 int CvBeliefEntry::GetGoldenAgeTurns() const
 {
 	return m_iGoldenAgeTurns;
 }
-#endif
 
 /// Accessor:: missionary cost discount
 int CvBeliefEntry::GetMissionaryCostModifier() const
@@ -461,13 +396,11 @@ int CvBeliefEntry::GetFaithBuildingTourism() const
 	return m_iFaithBuildingTourism;
 }
 
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 /// Accessor: how many free settlers do I get from selecting this belief?
 int CvBeliefEntry::GetNumFreeSettlers() const
 {
 	return m_iNumFreeSettlers;
 }
-#endif
 
 /// Accessor: is this a belief a pantheon can adopt
 bool CvBeliefEntry::IsPantheonBelief() const
@@ -511,13 +444,11 @@ bool CvBeliefEntry::ConvertsBarbarians() const
 	return m_bConvertsBarbarians;
 }
 
-#ifdef NQ_DEUS_VULT
 /// Accessor: is this belief deus vult?
 bool CvBeliefEntry::DeusVult() const
 {
 	return m_bDeusVult;
 }
-#endif
 
 /// Accessor: is this a belief that allows you to purchase any type of Great Person with Faith?
 bool CvBeliefEntry::FaithPurchaseAllGreatPeople() const
@@ -525,13 +456,11 @@ bool CvBeliefEntry::FaithPurchaseAllGreatPeople() const
 	return m_bFaithPurchaseAllGreatPeople;
 }
 
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 /// Accessor: is this a belief that allows you to gift Faith to city states?
 bool CvBeliefEntry::AllowsFaithGiftsToMinors() const
 {
 	return m_bAllowsFaithGiftsToMinors;
 }
-#endif
 
 /// Accessor: era when wonder production modifier goes obsolete
 EraTypes CvBeliefEntry::GetObsoleteEra() const
@@ -614,11 +543,7 @@ int CvBeliefEntry::GetImprovementYieldChange(ImprovementTypes eIndex1, YieldType
 	CvAssertMsg(eIndex1 > -1, "Index out of bounds");
 	CvAssertMsg(eIndex2 < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(eIndex2 > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiImprovementYieldChanges.first ? m_ppiImprovementYieldChanges.first[eIndex1][eIndex2] : 0;
-#else
 	return m_ppiImprovementYieldChanges ? m_ppiImprovementYieldChanges[eIndex1][eIndex2] : 0;
-#endif
 }
 
 /// Yield change for a specific BuildingClass by yield type
@@ -628,11 +553,7 @@ int CvBeliefEntry::GetBuildingClassYieldChange(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiBuildingClassYieldChanges.first ? m_ppiBuildingClassYieldChanges.first[i][j] : 0;
-#else
 	return m_ppiBuildingClassYieldChanges[i][j];
-#endif
 }
 
 
@@ -643,21 +564,6 @@ int CvBeliefEntry::GetFaithBuildingYieldChange(int i, int j) const
 	return m_ppiFaithBuildingYieldChanges[i][j];
 }
 
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-/// Yield change for a specific BuildingClass by yield type
-int CvBeliefEntry::GetBuildingClassFlavorChange(int i, int j) const
-{
-	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
-	CvAssertMsg(i > -1, "Index out of bounds");
-	CvAssertMsg(j < GC.getNumFlavorTypes(), "Index out of bounds");
-	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiBuildingClassFlavorChanges.first ? m_ppiBuildingClassFlavorChanges.first[i][j] : 0;
-#else
-	return m_ppiBuildingClassFlavorChanges[i][j];
-#endif
-}
-#endif
 
 
 /// Amount of extra Happiness per turn a BuildingClass provides
@@ -683,11 +589,7 @@ int CvBeliefEntry::GetFeatureYieldChange(int i, int j) const // GJS - make a new
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiFeatureYieldChange.first ? m_ppaiFeatureYieldChange.first[i][j] : -1;
-#else
 	return m_ppaiFeatureYieldChange ? m_ppaiFeatureYieldChange[i][j] : -1;
-#endif
 }
 
 /// Change to Resource yield by type
@@ -697,11 +599,7 @@ int CvBeliefEntry::GetResourceYieldChange(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiResourceYieldChange.first ? m_ppaiResourceYieldChange.first[i][j] : -1;
-#else
 	return m_ppaiResourceYieldChange ? m_ppaiResourceYieldChange[i][j] : -1;
-#endif
 }
 
 /// Change to yield by terrain
@@ -711,11 +609,7 @@ int CvBeliefEntry::GetTerrainYieldChange(int i, int j) const // GJS - make a new
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiTerrainYieldChange.first ? m_ppaiTerrainYieldChange.first[i][j] : -1;
-#else
 	return m_ppaiTerrainYieldChange ? m_ppaiTerrainYieldChange[i][j] : -1;
-#endif
 }
 
 /// Happiness from a resource
@@ -828,28 +722,14 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iProphetStrengthModifier        = kResults.GetInt("ProphetStrengthModifier");
 	m_iProphetCostModifier            = kResults.GetInt("ProphetCostModifier");
 	m_iMissionaryStrengthModifier     = kResults.GetInt("MissionaryStrengthModifier");
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	m_iFlatFaithPerCitizenBorn        = kResults.GetInt("FlatFaithPerCitizenBorn");
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	m_iMissionaryExtraSpreads		  = kResults.GetInt("MissionaryExtraSpreads");
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	m_iSpreadModifierOwnedCities	  = kResults.GetInt("SpreadModifierOwnedCities");
 	m_iSpreadModifierUnownedCities	  = kResults.GetInt("SpreadModifierUnownedCities");
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	m_iExtraTradeRoutes				  = kResults.GetInt("ExtraTradeRoutes");
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	m_iFaithPerCityStateThisReligion  = kResults.GetInt("FaithPerCityStateThisReligion");
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	m_iFaithPerForeignTradeRoute	  = kResults.GetInt("FaithPerForeignTradeRoute");
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	m_iGoldenAgeTurns				  = kResults.GetInt("GoldenAgeTurns");
-#endif
 	m_iMissionaryCostModifier         = kResults.GetInt("MissionaryCostModifier");
 	m_iFriendlyCityStateSpreadModifier= kResults.GetInt("FriendlyCityStateSpreadModifier");
 	m_iGreatPersonExpendedFaith       = kResults.GetInt("GreatPersonExpendedFaith");
@@ -859,9 +739,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iSpyPressure					  = kResults.GetInt("SpyPressure");
 	m_iInquisitorPressureRetention    = kResults.GetInt("InquisitorPressureRetention");
 	m_iFaithBuildingTourism           = kResults.GetInt("FaithBuildingTourism");
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	m_iNumFreeSettlers				  = kResults.GetInt("NumFreeSettlers");
-#endif
 
 	m_bPantheon						  = kResults.GetBool("Pantheon");
 	m_bFounder						  = kResults.GetBool("Founder");
@@ -870,13 +748,9 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_bReformer						  = kResults.GetBool("Reformation");
 	m_bRequiresPeace				  = kResults.GetBool("RequiresPeace");
 	m_bConvertsBarbarians			  = kResults.GetBool("ConvertsBarbarians");
-#ifdef NQ_DEUS_VULT
 	m_bDeusVult						  = kResults.GetBool("DeusVult");
-#endif
 	m_bFaithPurchaseAllGreatPeople	  = kResults.GetBool("FaithPurchaseAllGreatPeople");
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	m_bAllowsFaithGiftsToMinors       = kResults.GetBool("AllowsFaithGiftsToMinors");
-#endif
 
 	//References
 	const char* szTextVal;
@@ -910,12 +784,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 	//ImprovementYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiImprovementYieldChanges.first, "Improvements", "Yields");
-		m_ppiImprovementYieldChanges.second = kUtility.MaxRows("Improvements");
-#else
 		kUtility.Initialize2DArray(m_ppiImprovementYieldChanges, "Improvements", "Yields");
-#endif
 
 		std::string strKey("Belief_ImprovementYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -932,22 +801,13 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiImprovementYieldChanges.first[ImprovementID][YieldID] = yield;
-#else
 			m_ppiImprovementYieldChanges[ImprovementID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//BuildingClassYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiBuildingClassYieldChanges.first, "BuildingClasses", "Yields");
-		m_ppiBuildingClassYieldChanges.second = kUtility.MaxRows("BuildingClasses");
-#else
 		kUtility.Initialize2DArray(m_ppiBuildingClassYieldChanges, "BuildingClasses", "Yields");
-#endif
 
 		std::string strKey("Belief_BuildingClassYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -964,11 +824,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiBuildingClassYieldChanges.first[BuildingClassID][iYieldID] = iYieldChange;
-#else
 			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
-#endif
 		}
 	}
 
@@ -992,48 +848,10 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			m_ppiFaithBuildingYieldChanges[iCount][iYieldID] = iYieldChange;
 		}
 	}
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	//BuildingClassFlavorChanges
-	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiBuildingClassFlavorChanges.first, "BuildingClasses", "Flavors");
-		m_ppiBuildingClassFlavorChanges.second = kUtility.MaxRows("BuildingClasses");
-#else
-		kUtility.Initialize2DArray(m_ppiBuildingClassFlavorChanges, "BuildingClasses", "Flavors");
-#endif
-
-		std::string strKey("Belief_BuildingClassFlavorChanges");
-		Database::Results* pResults = kUtility.GetResults(strKey);
-		if (pResults == NULL)
-		{
-			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID as BuildingClassID, Flavors.ID as FlavorID, FlavorChange from Belief_BuildingClassFlavorChanges inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner join Flavors on Flavors.Type = FlavorType where BeliefType = ?");
-		}
-
-		pResults->Bind(1, szBeliefType);
-
-		while (pResults->Step())
-		{
-			const int BuildingClassID = pResults->GetInt(0);
-			const int iFlavorID = pResults->GetInt(1);
-			const int iFlavorChange = pResults->GetInt(2);
-
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiBuildingClassFlavorChanges.first[BuildingClassID][iFlavorID] = iFlavorChange;
-#else
-			m_ppiBuildingClassFlavorChanges[BuildingClassID][iFlavorID] = iFlavorChange;
-#endif
-		}
-	}
-#endif
 
 	//FeatureYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiFeatureYieldChange.first, "Features", "Yields");
-		m_ppaiFeatureYieldChange.second = kUtility.MaxRows("Features");
-#else
 		kUtility.Initialize2DArray(m_ppaiFeatureYieldChange, "Features", "Yields");
-#endif
 
 		std::string strKey("Belief_FeatureYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1050,22 +868,13 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiFeatureYieldChange.first[FeatureID][YieldID] = yield;
-#else
 			m_ppaiFeatureYieldChange[FeatureID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//ResourceYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiResourceYieldChange.first, "Resources", "Yields");
-		m_ppaiResourceYieldChange.second = kUtility.MaxRows("Resources");
-#else
 		kUtility.Initialize2DArray(m_ppaiResourceYieldChange, "Resources", "Yields");
-#endif
 
 		std::string strKey("Belief_ResourceYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1082,22 +891,13 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiResourceYieldChange.first[ResourceID][YieldID] = yield;
-#else
 			m_ppaiResourceYieldChange[ResourceID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//TerrainYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiTerrainYieldChange.first, "Terrains", "Yields");
-		m_ppaiTerrainYieldChange.second = kUtility.MaxRows("Terrains");
-#else
 		kUtility.Initialize2DArray(m_ppaiTerrainYieldChange, "Terrains", "Yields");
-#endif
 
 		std::string strKey("Belief_TerrainYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1114,11 +914,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiTerrainYieldChange.first[TerrainID][YieldID] = yield;
-#else
 			m_ppaiTerrainYieldChange[TerrainID][YieldID] = yield;
-#endif
 		}
 	}
 
@@ -1175,9 +971,7 @@ CvBeliefEntry* CvBeliefXMLEntries::GetEntry(int index)
 /// Constructor
 CvReligionBeliefs::CvReligionBeliefs():
 	m_paiBuildingClassEnabled(NULL)
-#ifdef ALLOW_SAMETURN_BELIEFS
 	, m_paiBeliefAdoptionTurn(NULL)
-#endif
 {
 	Reset();
 }
@@ -1205,28 +999,14 @@ CvReligionBeliefs::CvReligionBeliefs(const CvReligionBeliefs& source)
 	m_iProphetStrengthModifier = source.m_iProphetStrengthModifier;
 	m_iProphetCostModifier = source.m_iProphetCostModifier;
 	m_iMissionaryStrengthModifier = source.m_iMissionaryStrengthModifier;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	m_iFlatFaithPerCitizenBorn = source.m_iFlatFaithPerCitizenBorn;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	m_iMissionaryExtraSpreads = source.m_iMissionaryExtraSpreads;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	m_iSpreadModifierOwnedCities = source.m_iSpreadModifierOwnedCities;
 	m_iSpreadModifierUnownedCities = source.m_iSpreadModifierUnownedCities;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	m_iExtraTradeRoutes	= source.m_iExtraTradeRoutes;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	m_iFaithPerCityStateThisReligion = source.m_iFaithPerCityStateThisReligion;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	m_iFaithPerForeignTradeRoute = source.m_iFaithPerForeignTradeRoute;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	m_iGoldenAgeTurns = source.m_iGoldenAgeTurns;
-#endif
 	m_iMissionaryCostModifier = source.m_iMissionaryCostModifier;
 	m_iFriendlyCityStateSpreadModifier = source.m_iFriendlyCityStateSpreadModifier;
 	m_iGreatPersonExpendedFaith = source.m_iGreatPersonExpendedFaith;
@@ -1244,10 +1024,6 @@ CvReligionBeliefs::CvReligionBeliefs(const CvReligionBeliefs& source)
 	m_ReligionBeliefs = source.m_ReligionBeliefs;
 
 	m_paiBuildingClassEnabled = FNEW(int[GC.getNumBuildingClassInfos()], c_eCiv5GameplayDLL, 0);
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-	{
-#else
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo((BuildingClassTypes)iI);
@@ -1255,11 +1031,9 @@ CvReligionBeliefs::CvReligionBeliefs(const CvReligionBeliefs& source)
 		{
 			continue;
 		}
-#endif
 
 		m_paiBuildingClassEnabled[iI] = source.m_paiBuildingClassEnabled[iI];
 	}
-#ifdef ALLOW_SAMETURN_BELIEFS
 	m_paiBeliefAdoptionTurn = FNEW(int[GC.getNumBeliefInfos()], c_eCiv5GameplayDLL, 0);
 	for(int iI = 0; iI < GC.getNumBeliefInfos(); iI++)
 	{
@@ -1270,16 +1044,13 @@ CvReligionBeliefs::CvReligionBeliefs(const CvReligionBeliefs& source)
 		}
 		m_paiBeliefAdoptionTurn[iI] = source.m_paiBeliefAdoptionTurn[iI];
 	}
-#endif
 }
 
 /// Deallocate memory created in initialize
 void CvReligionBeliefs::Uninit()
 {
 	SAFE_DELETE_ARRAY(m_paiBuildingClassEnabled);
-#ifdef ALLOW_SAMETURN_BELIEFS
 	SAFE_DELETE_ARRAY(m_paiBeliefAdoptionTurn);
-#endif
 }
 
 /// Reset data members
@@ -1299,28 +1070,14 @@ void CvReligionBeliefs::Reset()
 	m_iProphetStrengthModifier = 0;
 	m_iProphetCostModifier = 0;
 	m_iMissionaryStrengthModifier = 0;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	m_iFlatFaithPerCitizenBorn = 0;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	m_iMissionaryExtraSpreads = 0;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	m_iSpreadModifierOwnedCities = 0;
 	m_iSpreadModifierUnownedCities = 0;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	m_iExtraTradeRoutes	= 0;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	m_iFaithPerCityStateThisReligion = 0;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	m_iFaithPerForeignTradeRoute = 0;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	m_iGoldenAgeTurns = 0;
-#endif
 	m_iMissionaryCostModifier = 0;
 	m_iFriendlyCityStateSpreadModifier = 0;
 	m_iGreatPersonExpendedFaith = 0;
@@ -1337,14 +1094,7 @@ void CvReligionBeliefs::Reset()
 
 	m_ReligionBeliefs.clear();
 
-#ifdef AUI_WARNING_FIXES
-	SAFE_DELETE_ARRAY(m_paiBuildingClassEnabled);
-#endif
 	m_paiBuildingClassEnabled = FNEW(int[GC.getNumBuildingClassInfos()], c_eCiv5GameplayDLL, 0);
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-	{
-#else
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo((BuildingClassTypes)iI);
@@ -1352,11 +1102,9 @@ void CvReligionBeliefs::Reset()
 		{
 			continue;
 		}
-#endif
 
 		m_paiBuildingClassEnabled[iI] = 0;
 	}
-#ifdef ALLOW_SAMETURN_BELIEFS
 	m_paiBeliefAdoptionTurn = FNEW(int[GC.getNumBeliefInfos()], c_eCiv5GameplayDLL, 0);
 	for(int iI = 0; iI < GC.getNumBeliefInfos(); iI++)
 	{
@@ -1367,7 +1115,6 @@ void CvReligionBeliefs::Reset()
 		}
 		m_paiBeliefAdoptionTurn[iI] = -1;
 	}
-#endif
 }
 
 /// Store off data on bonuses from beliefs
@@ -1396,28 +1143,14 @@ void CvReligionBeliefs::AddBelief(BeliefTypes eBelief)
 	m_iProphetStrengthModifier += belief->GetProphetStrengthModifier();
 	m_iProphetCostModifier += belief->GetProphetCostModifier();
 	m_iMissionaryStrengthModifier += belief->GetMissionaryStrengthModifier();
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	m_iFlatFaithPerCitizenBorn += belief->GetFlatFaithPerCitizenBorn();
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	m_iMissionaryExtraSpreads += belief->GetMissionaryExtraSpreads();
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	m_iSpreadModifierOwnedCities += belief->GetSpreadModifierOwnedCities();
 	m_iSpreadModifierUnownedCities += belief->GetSpreadModifierUnownedCities();
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	m_iExtraTradeRoutes	+= belief->GetExtraTradeRoutes();
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	m_iFaithPerCityStateThisReligion += belief->GetFaithPerCityStateThisReligion();
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	m_iFaithPerForeignTradeRoute += belief->GetFaithPerForeignTradeRoute();
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	m_iGoldenAgeTurns += belief->GetGoldenAgeTurns();
-#endif
 	m_iMissionaryCostModifier += belief->GetMissionaryCostModifier();
 	m_iFriendlyCityStateSpreadModifier += belief->GetFriendlyCityStateSpreadModifier();
 	m_iGreatPersonExpendedFaith += belief->GetGreatPersonExpendedFaith();
@@ -1431,21 +1164,15 @@ void CvReligionBeliefs::AddBelief(BeliefTypes eBelief)
 	m_eObsoleteEra = belief->GetObsoleteEra();
 	m_eResourceRevealed = belief->GetResourceRevealed();
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		if (belief->IsBuildingClassEnabled(iI))
 		{
 			m_paiBuildingClassEnabled[iI]++;
 		}
 	}
-#ifdef ALLOW_SAMETURN_BELIEFS
 	if (m_paiBeliefAdoptionTurn[eBelief] < 0)
 		m_paiBeliefAdoptionTurn[eBelief] = GC.getGame().getGameTurn();
-#endif
 
 	if(belief->GetSpreadModifierDoublingTech() != NO_TECH)
 	{
@@ -1873,23 +1600,6 @@ int CvReligionBeliefs::GetFaithBuildingYieldChange(int iCount, YieldTypes eYield
 	return rtnValue;
 }
 
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-int CvReligionBeliefs::GetBuildingClassFlavorChange(BuildingClassTypes eBuildingClass, FlavorTypes eFlavorType) const
-{
-	CvBeliefXMLEntries* pBeliefs = GC.GetGameBeliefs();
-	int rtnValue = 0;
-
-	for (int i = 0; i < pBeliefs->GetNumBeliefs(); i++)
-	{
-		if (HasBelief((BeliefTypes)i))
-		{
-			rtnValue += pBeliefs->GetEntry(i)->GetBuildingClassFlavorChange(eBuildingClass, eFlavorType);
-		}
-	}
-
-	return rtnValue;
-}
-#endif
 
 /// Get Happiness from beliefs for a specific building class
 int CvReligionBeliefs::GetBuildingClassHappiness(BuildingClassTypes eBuildingClass, int iFollowers) const
@@ -2098,7 +1808,6 @@ int CvReligionBeliefs::GetMaxYieldModifierPerFollower(YieldTypes eYieldType) con
 	return rtnValue;
 }
 
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 /// Get number of free settlers from beliefs
 int CvReligionBeliefs::GetNumFreeSettlers() const
 {
@@ -2115,7 +1824,6 @@ int CvReligionBeliefs::GetNumFreeSettlers() const
 
 	return rtnValue;
 }
-#endif
 
 /// Does this belief allow a building to be constructed?
 bool CvReligionBeliefs::IsBuildingClassEnabled(BuildingClassTypes eType) const
@@ -2161,7 +1869,6 @@ bool CvReligionBeliefs::IsConvertsBarbarians() const
 	return false;
 }
 
-#ifdef NQ_DEUS_VULT
 /// Is there a belief that matches Deus Vult?
 bool CvReligionBeliefs::IsDeusVult() const
 {
@@ -2180,7 +1887,6 @@ bool CvReligionBeliefs::IsDeusVult() const
 
 	return false;
 }
-#endif
 
 /// Is there a belief that allows faith buying of all great people
 bool CvReligionBeliefs::IsFaithPurchaseAllGreatPeople() const
@@ -2201,7 +1907,6 @@ bool CvReligionBeliefs::IsFaithPurchaseAllGreatPeople() const
 	return false;
 }
 
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 /// Is there a belief that allows faith gifts to city states?
 bool CvReligionBeliefs::IsAllowsFaithGiftsToMinors() const
 {
@@ -2220,7 +1925,6 @@ bool CvReligionBeliefs::IsAllowsFaithGiftsToMinors() const
 
 	return false;
 }
-#endif
 
 /// Serialization read
 void CvReligionBeliefs::Read(FDataStream& kStream)
@@ -2243,28 +1947,14 @@ void CvReligionBeliefs::Read(FDataStream& kStream)
 	kStream >> m_iProphetStrengthModifier;
 	kStream >> m_iProphetCostModifier;
 	kStream >> m_iMissionaryStrengthModifier;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	kStream >> m_iFlatFaithPerCitizenBorn;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	kStream >> m_iMissionaryExtraSpreads;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	kStream >> m_iSpreadModifierOwnedCities;
 	kStream >> m_iSpreadModifierUnownedCities;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	kStream >> m_iExtraTradeRoutes;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	kStream >> m_iFaithPerCityStateThisReligion;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	kStream >> m_iFaithPerForeignTradeRoute;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	kStream >> m_iGoldenAgeTurns;
-#endif
 	kStream >> m_iMissionaryCostModifier;
 	kStream >> m_iFriendlyCityStateSpreadModifier;
 	kStream >> m_iGreatPersonExpendedFaith;
@@ -2296,7 +1986,6 @@ void CvReligionBeliefs::Read(FDataStream& kStream)
 	}
 
 	BuildingClassArrayHelpers::Read(kStream, m_paiBuildingClassEnabled);
-#ifdef ALLOW_SAMETURN_BELIEFS
 	int iNumEntries;
 	int iType;
 
@@ -2324,7 +2013,6 @@ void CvReligionBeliefs::Read(FDataStream& kStream)
 		}
 	}
 	// BuildingClassArrayHelpers::Read(kStream, m_paiBeliefAdoptionTurn);
-#endif
 }
 
 /// Serialization write
@@ -2348,28 +2036,14 @@ void CvReligionBeliefs::Write(FDataStream& kStream) const
 	kStream << m_iProphetStrengthModifier;
 	kStream << m_iProphetCostModifier;
 	kStream << m_iMissionaryStrengthModifier;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	kStream << m_iFlatFaithPerCitizenBorn;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	kStream << m_iMissionaryExtraSpreads;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	kStream << m_iSpreadModifierOwnedCities;
 	kStream << m_iSpreadModifierUnownedCities;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	kStream << m_iExtraTradeRoutes;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	kStream << m_iFaithPerCityStateThisReligion;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	kStream << m_iFaithPerForeignTradeRoute;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	kStream << m_iGoldenAgeTurns;
-#endif
 	kStream << m_iMissionaryCostModifier;
 	kStream << m_iFriendlyCityStateSpreadModifier;
 	kStream << m_iGreatPersonExpendedFaith;
@@ -2392,7 +2066,6 @@ void CvReligionBeliefs::Write(FDataStream& kStream) const
 	}
 
 	BuildingClassArrayHelpers::Write(kStream, m_paiBuildingClassEnabled, GC.getNumBuildingClassInfos());
-#ifdef ALLOW_SAMETURN_BELIEFS
 	kStream << GC.getNumBeliefInfos();
 
 	for(int iI = 0; iI < GC.getNumBeliefInfos(); iI++)
@@ -2410,7 +2083,6 @@ void CvReligionBeliefs::Write(FDataStream& kStream) const
 		}
 	}
 	// BuildingClassArrayHelpers::Write(kStream, m_paiBeliefAdoptionTurn, GC.getNumBeliefInfos());
-#endif
 }
 
 /// BELIEF HELPER CLASSES
@@ -2422,11 +2094,7 @@ bool CvBeliefHelpers::ConvertBarbarianUnit(CvPlayer *pPlayer, UnitHandle pUnit)
 	CvPlot *pPlot = pUnit->plot();
 
 	// Convert the barbarian into our unit
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	pNewUnit = pPlayer->initUnit(pUnit->getUnitType(), pUnit->getX(), pUnit->getY(), pUnit->AI_getUnitAIType(), NO_DIRECTION, true /*bNoMove*/, false, DEFAULT_UNIT_MAP_LAYER, 0, true);
-#else
 	pNewUnit = pPlayer->initUnit(pUnit->getUnitType(), pUnit->getX(), pUnit->getY(), pUnit->AI_getUnitAIType(), NO_DIRECTION, true /*bNoMove*/, false);
-#endif
 	CvAssertMsg(pNewUnit, "pNewUnit is not assigned a valid value");
 	pNewUnit->convert(pUnit.pointer(), false);
 	pNewUnit->setupGraphical();

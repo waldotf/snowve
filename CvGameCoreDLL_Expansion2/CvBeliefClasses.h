@@ -58,28 +58,14 @@ public:
 	int GetProphetStrengthModifier() const;
 	int GetProphetCostModifier() const;
 	int GetMissionaryStrengthModifier() const;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	int GetFlatFaithPerCitizenBorn() const;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	int GetMissionaryExtraSpreads() const;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	int GetSpreadModifierOwnedCities() const;
 	int GetSpreadModifierUnownedCities() const;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	int GetExtraTradeRoutes() const;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	int GetFaithPerCityStateThisReligion() const;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	int GetFaithPerForeignTradeRoute() const;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	int GetGoldenAgeTurns() const;
-#endif
 	int GetMissionaryCostModifier() const;
 	int GetFriendlyCityStateSpreadModifier() const;
 	int GetGreatPersonExpendedFaith() const;
@@ -89,9 +75,7 @@ public:
 	int GetSpyPressure() const;
 	int GetInquisitorPressureRetention() const;
 	int GetFaithBuildingTourism() const;
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	int GetNumFreeSettlers() const;
-#endif
 
 	bool IsPantheonBelief() const;
 	bool IsFounderBelief() const;
@@ -100,13 +84,9 @@ public:
 	bool IsReformationBelief() const;
 	bool RequiresPeace() const;
 	bool ConvertsBarbarians() const;
-#ifdef NQ_DEUS_VULT
 	bool DeusVult() const;
-#endif
 	bool FaithPurchaseAllGreatPeople() const;
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	bool AllowsFaithGiftsToMinors() const;
-#endif
 
 	EraTypes GetObsoleteEra() const;
 	ResourceTypes GetResourceRevealed() const;
@@ -126,9 +106,6 @@ public:
 	int GetImprovementYieldChange(ImprovementTypes eIndex1, YieldTypes eIndex2) const;
 	int GetBuildingClassYieldChange(int i, int j) const;
 	int GetFaithBuildingYieldChange(int i, int j) const;
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	int GetBuildingClassFlavorChange(int i, int j) const;
-#endif
 	int GetBuildingClassHappiness(int i) const;
 	int GetBuildingClassTourism(int i) const;
 	int GetFeatureYieldChange(int i, int j) const;
@@ -178,28 +155,14 @@ protected:
 	int m_iProphetStrengthModifier;
 	int m_iProphetCostModifier;
 	int m_iMissionaryStrengthModifier;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	int m_iFlatFaithPerCitizenBorn;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	int m_iMissionaryExtraSpreads;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	int m_iSpreadModifierOwnedCities;
 	int m_iSpreadModifierUnownedCities;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	int m_iExtraTradeRoutes;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	int m_iFaithPerCityStateThisReligion;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	int m_iFaithPerForeignTradeRoute;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	int m_iGoldenAgeTurns;
-#endif
 	int m_iMissionaryCostModifier;
 	int m_iFriendlyCityStateSpreadModifier;
 	int m_iGreatPersonExpendedFaith;
@@ -209,9 +172,7 @@ protected:
 	int m_iSpyPressure;
 	int m_iInquisitorPressureRetention;
 	int m_iFaithBuildingTourism;
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	int m_iNumFreeSettlers;
-#endif
 
 	bool m_bPantheon;
 	bool m_bFounder;
@@ -220,13 +181,9 @@ protected:
 	bool m_bReformer;
 	bool m_bRequiresPeace;
 	bool m_bConvertsBarbarians;
-#ifdef NQ_DEUS_VULT
 	bool m_bDeusVult;
-#endif
 	bool m_bFaithPurchaseAllGreatPeople;
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	bool m_bAllowsFaithGiftsToMinors;
-#endif
 
 	EraTypes m_eObsoleteEra;
 	ResourceTypes m_eResourceRevealed;
@@ -242,32 +199,14 @@ protected:
 	int* m_paiYieldChangePerXFollowers;
 	int* m_paiYieldChangePerXPop;
 	int* m_piResourceQuantityModifiers;
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	std::pair<int**, size_t> m_ppiImprovementYieldChanges;
-	std::pair<int**, size_t> m_ppiBuildingClassYieldChanges;
-	std::pair<int**, size_t> m_ppiFaithBuildingYieldChanges;
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	std::pair<int**, size_t> m_ppiBuildingClassFlavorChanges;
-#endif
-#else
 	int** m_ppiImprovementYieldChanges;
 	int** m_ppiBuildingClassYieldChanges;
 	int** m_ppiFaithBuildingYieldChanges;
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	int** m_ppiBuildingClassFlavorChanges;
-#endif
-#endif
 	int* m_paiBuildingClassHappiness;
 	int* m_paiBuildingClassTourism;
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	std::pair<int**, size_t> m_ppaiFeatureYieldChange;
-	std::pair<int**, size_t> m_ppaiResourceYieldChange;
-	std::pair<int**, size_t> m_ppaiTerrainYieldChange;
-#else
 	int** m_ppaiFeatureYieldChange;
 	int** m_ppaiResourceYieldChange;
 	int** m_ppaiTerrainYieldChange;
-#endif
 	int* m_piResourceHappiness;
 	int* m_piYieldChangeAnySpecialist;
 	int* m_piYieldChangeTradeRoute;
@@ -391,19 +330,14 @@ public:
 	{
 		return m_iMissionaryStrengthModifier;
 	};
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	int GetFlatFaithPerCitizenBorn() const
 	{
 		return m_iFlatFaithPerCitizenBorn;
 	};
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	int GetMissionaryExtraSpreads() const
 	{
 		return m_iMissionaryExtraSpreads;
 	};
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	int GetSpreadModifierOwnedCities() const
 	{
 		return m_iSpreadModifierOwnedCities;
@@ -412,31 +346,22 @@ public:
 	{
 		return m_iSpreadModifierUnownedCities;
 	};
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	int GetExtraTradeRoutes() const
 	{
 		return m_iExtraTradeRoutes;
 	};
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	int GetFaithPerCityStateThisReligion() const
 	{
 		return m_iFaithPerCityStateThisReligion;
 	};
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	int GetFaithPerForeignTradeRoute() const
 	{
 		return m_iFaithPerForeignTradeRoute;
 	};
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	int GetGoldenAgeTurns() const
 	{
 		return m_iGoldenAgeTurns;
 	};
-#endif
 	int GetMissionaryCostModifier() const
 	{
 		return m_iMissionaryCostModifier;
@@ -510,9 +435,6 @@ public:
 	int GetImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield) const;
 	int GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType, int iFollowers) const;
 	int GetFaithBuildingYieldChange(int iCount, YieldTypes eYieldType, int iFollowers) const;
-#ifdef AUI_BELIEF_BUILDING_CLASS_FLAVOR_MODIFIERS
-	int GetBuildingClassFlavorChange(BuildingClassTypes eBuildingClass, FlavorTypes eFlavorType) const;
-#endif
 	int GetBuildingClassHappiness(BuildingClassTypes eBuildingClass, int iFollowers) const;
 	int GetBuildingClassTourism(BuildingClassTypes eBuildingClass) const;
 	int GetFeatureYieldChange(FeatureTypes eFeature, YieldTypes eYieldType) const;
@@ -525,23 +447,15 @@ public:
 	int GetYieldChangeWorldWonder(YieldTypes eYieldType) const;
 	int GetYieldModifierNaturalWonder(YieldTypes eYieldType) const;
 	int GetMaxYieldModifierPerFollower(YieldTypes eYieldType) const;
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	int GetNumFreeSettlers() const;
-#endif
 
 	bool IsBuildingClassEnabled(BuildingClassTypes eType) const;
 	bool IsFaithBuyingEnabled(EraTypes eEra) const;
 	bool IsConvertsBarbarians() const;
-#ifdef NQ_DEUS_VULT
 	bool IsDeusVult() const;
-#endif
 	bool IsFaithPurchaseAllGreatPeople() const;
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	bool IsAllowsFaithGiftsToMinors() const;
-#endif
-#ifdef ALLOW_SAMETURN_BELIEFS
 	int* m_paiBeliefAdoptionTurn;
-#endif
 
 	// Serialization
 	void Read(FDataStream& kStream);
@@ -563,28 +477,14 @@ private:
 	int m_iProphetStrengthModifier;
 	int m_iProphetCostModifier;
 	int m_iMissionaryStrengthModifier;
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	int m_iFlatFaithPerCitizenBorn;
-#endif
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 	int m_iMissionaryExtraSpreads;
-#endif
-#ifdef NQ_SPREAD_MODIFIER_OWNED_CITIES
 	int m_iSpreadModifierOwnedCities;
 	int m_iSpreadModifierUnownedCities;
-#endif
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	int m_iExtraTradeRoutes;
-#endif
-#ifdef NQ_FAITH_PER_CITY_STATE_THIS_RELIGION
 	int m_iFaithPerCityStateThisReligion;
-#endif
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 	int m_iFaithPerForeignTradeRoute;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	int m_iGoldenAgeTurns;
-#endif
 	int m_iMissionaryCostModifier;
 	int m_iFriendlyCityStateSpreadModifier;
 	int m_iGreatPersonExpendedFaith;

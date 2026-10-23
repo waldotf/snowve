@@ -165,9 +165,7 @@ public:
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
-#ifndef NQM_PRUNING
 	void InitImprovementResourceList(CvImprovementResourceInfo** ppImprovementResource, int iListLen);
-#endif
 
 	int m_iGoldMaintenance;
 	bool m_bIsCultureBomb;
@@ -247,17 +245,10 @@ protected:
 	bool* m_pbFeatureMakesValid;
 	bool* m_pbImprovementMakesValid;
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	std::pair<int**, size_t> m_ppiTechYieldChanges;
-	std::pair<int**, size_t> m_ppiTechNoFreshWaterYieldChanges;
-	std::pair<int**, size_t> m_ppiTechFreshWaterYieldChanges;
-	std::pair<int**, size_t> m_ppiRouteYieldChanges;
-#else
 	int** m_ppiTechYieldChanges;
 	int** m_ppiTechNoFreshWaterYieldChanges;
 	int** m_ppiTechFreshWaterYieldChanges;
 	int** m_ppiRouteYieldChanges;
-#endif
 
 	CvImprovementResourceInfo* m_paImprovementResource;
 };
@@ -280,13 +271,8 @@ public:
 
 	// Accessor functions
 	std::vector<CvImprovementEntry*>& GetImprovementEntries();
-#ifdef AUI_WARNING_FIXES
-	uint GetNumImprovements() const;
-	_Ret_maybenull_ CvImprovementEntry* GetEntry(uint index);
-#else
 	int GetNumImprovements();
 	_Ret_maybenull_ CvImprovementEntry* GetEntry(int index);
-#endif
 	CvImprovementEntry* GetImprovementForResource(int eResource);
 
 	// Binary cache functions

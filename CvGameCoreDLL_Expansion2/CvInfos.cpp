@@ -526,7 +526,6 @@ bool CvHotKeyInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 	return true;
 }
-#ifdef INGAME_HOTKEY_MANAGER
 //------------------------------------------------------------------------------
 void CvHotKeyInfo::UpdateHotkey(const char* szHK, bool bAlt, bool bShift, bool bCtrl)
 {
@@ -537,7 +536,6 @@ void CvHotKeyInfo::UpdateHotkey(const char* szHK, bool bAlt, bool bShift, bool b
 	setCtrlDown(bCtrl);
 	setHotKeyDescription(GetTextKey(), NULL, CreateHotKeyFromDescription(getHotKey(), m_bShiftDown, m_bAltDown, m_bCtrlDown));
 }
-#endif
 //------------------------------------------------------------------------------
 int CvHotKeyInfo::getActionInfoIndex() const
 {
@@ -1023,7 +1021,6 @@ CvActionInfo::CvActionInfo() :
 	m_eSubType(NO_ACTIONSUBTYPE)
 {
 }
-#ifdef INGAME_HOTKEY_MANAGER
 //------------------------------------------------------------------------------
 void CvActionInfo::UpdateHotkey(const char* szHK, bool bAlt, bool bShift, bool bCtrl) const
 {
@@ -1032,7 +1029,6 @@ void CvActionInfo::UpdateHotkey(const char* szHK, bool bAlt, bool bShift, bool b
 		getHotkeyInfo()->UpdateHotkey(szHK, bAlt, bShift, bCtrl);
 	}
 }
-#endif
 //------------------------------------------------------------------------------
 int CvActionInfo::getMissionData() const
 {
@@ -1055,10 +1051,6 @@ int CvActionInfo::getCommandData() const
 	{
 		return m_iOriginalIndex;
 	}
-#ifdef AUI_WARNING_FIXES
-	else
-		return getAutomateType();
-#else
 	else if(ACTIONSUBTYPE_COMMAND == m_eSubType)
 	{
 		return GC.getCommandInfo((CommandTypes)m_iOriginalIndex)->getAutomate();
@@ -1069,7 +1061,6 @@ int CvActionInfo::getCommandData() const
 	}
 
 	return -1;
-#endif
 }
 //------------------------------------------------------------------------------
 int CvActionInfo::getAutomateType() const
@@ -2175,11 +2166,7 @@ void CvCivilizationInfo::setArtStylePrefix(const char* szVal)
 ReligionTypes CvCivilizationInfo::GetReligion() const
 {
 	// Only one per civ supported now
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumReligionInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumReligionInfos(); iI++)
-#endif
 	{
 		if(m_pbReligions[iI])
 		{
@@ -3282,9 +3269,6 @@ bool CvHandicapInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility
 
 		}
 
-#ifdef AUI_WARNING_FIXES
-		SAFE_DELETE_ARRAY(m_piGoodies);
-#endif
 		m_piGoodies = FNEW(int[m_iNumGoodies], c_eCiv5GameplayDLL, 0);
 		Database::Results kArrayResults;
 		char szSQL[512];
@@ -3338,12 +3322,6 @@ CvGameSpeedInfo::CvGameSpeedInfo() :
 	m_iMinorCivElectionFreqMod(0),
 	m_iLeaguePercent(0),
 	m_iNumTurnIncrements(0),
-#ifdef AUI_WARNING_FIXES
-	m_iSpyRatePercent(0),
-	m_iPeaceDealDuration(0),
-	m_iRelationshipDuration(0),
-	m_iOpinionDurationPercent(0),
-#endif
 	m_pGameTurnInfo(NULL)
 {
 }
@@ -3694,9 +3672,7 @@ CvBuildInfo::CvBuildInfo() :
 	m_paiFeatureTech(NULL),
 	m_paiFeatureTime(NULL),
 	m_paiFeatureProduction(NULL),
-#ifdef NQ_FOOD_FROM_CHOPS
 	m_paiFeatureFood(NULL),
-#endif
 	m_paiFeatureCost(NULL),
 	m_paiTechTimeChange(NULL),
 	m_pabFeatureRemove(NULL)
@@ -3708,9 +3684,7 @@ CvBuildInfo::~CvBuildInfo()
 	SAFE_DELETE_ARRAY(m_paiFeatureTech);
 	SAFE_DELETE_ARRAY(m_paiFeatureTime);
 	SAFE_DELETE_ARRAY(m_paiFeatureProduction);
-#ifdef NQ_FOOD_FROM_CHOPS
 	SAFE_DELETE_ARRAY(m_paiFeatureFood);
-#endif
 	SAFE_DELETE_ARRAY(m_paiFeatureCost);
 	SAFE_DELETE_ARRAY(m_paiTechTimeChange);
 	SAFE_DELETE_ARRAY(m_pabFeatureRemove);
@@ -3807,7 +3781,6 @@ int CvBuildInfo::getFeatureProduction(int i) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_paiFeatureProduction ? m_paiFeatureProduction[i] : -1;
 }
-#ifdef NQ_FOOD_FROM_CHOPS
 //------------------------------------------------------------------------------
 int CvBuildInfo::getFeatureFood(int i) const
 {
@@ -3815,7 +3788,6 @@ int CvBuildInfo::getFeatureFood(int i) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_paiFeatureFood ? m_paiFeatureFood[i] : -1;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvBuildInfo::getFeatureCost(int i) const
 {
@@ -3871,9 +3843,7 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 		kUtility.InitializeArray(m_paiFeatureTech, "Features");
 		kUtility.InitializeArray(m_paiFeatureTime, "Features");
 		kUtility.InitializeArray(m_paiFeatureProduction, "Features");
-#ifdef NQ_FOOD_FROM_CHOPS
 		kUtility.InitializeArray(m_paiFeatureFood, "Features");
-#endif
 		kUtility.InitializeArray(m_paiFeatureCost, "Features");
 		kUtility.InitializeArray(m_pabFeatureRemove, "Features");
 
@@ -3895,9 +3865,7 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 				m_paiFeatureTech[iFeatureIdx]		= GC.getInfoTypeForString(szFeatureTech, true);
 				m_paiFeatureTime[iFeatureIdx]		= kArrayResults.GetInt("Time");
 				m_paiFeatureProduction[iFeatureIdx] = kArrayResults.GetInt("Production");
-#ifdef NQ_FOOD_FROM_CHOPS
 				m_paiFeatureFood[iFeatureIdx]		= kArrayResults.GetInt("Food");
-#endif
 				m_paiFeatureCost[iFeatureIdx]		= kArrayResults.GetInt("Cost");
 				m_pabFeatureRemove[iFeatureIdx]		= kArrayResults.GetBool("Remove");
 			}
@@ -3911,11 +3879,7 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 }
 
 /// Helper function to read in an integer array of data sized according to number of build types
-#ifdef AUI_WARNING_FIXES
-void BuildArrayHelpers::Read(FDataStream& kStream, int* paiBuildArray)
-#else
 void BuildArrayHelpers::Read(FDataStream& kStream, short* paiBuildArray)
-#endif
 {
 	int iNumEntries;
 	int iType;
@@ -3947,11 +3911,7 @@ void BuildArrayHelpers::Read(FDataStream& kStream, short* paiBuildArray)
 }
 
 /// Helper function to write out an integer array of data sized according to number of building types
-#ifdef AUI_WARNING_FIXES
-void BuildArrayHelpers::Write(FDataStream& kStream, int* paiBuildArray, int iArraySize)
-#else
 void BuildArrayHelpers::Write(FDataStream& kStream, short* paiBuildArray, int iArraySize)
-#endif
 {
 	kStream << iArraySize;
 
@@ -4351,10 +4311,8 @@ CvResourceInfo::CvResourceInfo() :
 	m_bOnlyMinorCivs(false),
 	m_eRequiredCivilization(NO_CIVILIZATION),
 	m_piYieldChange(NULL),
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 	m_piiiUnitCombatProductionCostModifiersLocal(),
 	m_aiiiBuildingProductionCostModifiersLocal(),
-#endif
 	m_piResourceQuantityTypes(NULL),
 	m_piFlavor(NULL),
 	m_piImprovementChange(NULL),
@@ -4367,10 +4325,8 @@ CvResourceInfo::CvResourceInfo() :
 CvResourceInfo::~CvResourceInfo()
 {
 	SAFE_DELETE_ARRAY(m_piYieldChange);
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 	m_piiiUnitCombatProductionCostModifiersLocal.clear();
 	m_aiiiBuildingProductionCostModifiersLocal.clear();
-#endif
 	SAFE_DELETE_ARRAY(m_piResourceQuantityTypes);
 	SAFE_DELETE_ARRAY(m_piFlavor);
 	SAFE_DELETE_ARRAY(m_piImprovementChange);
@@ -4396,14 +4352,10 @@ void CvResourceInfo::setChar(int i)
 //------------------------------------------------------------------------------
 int CvResourceInfo::getTechReveal() const
 {
-#ifdef STRATEGICS_REVEAL
 	if ((m_iTechReveal == 2 || m_iTechReveal == 4) && GC.getGame().isOption("GAMEOPTION_STRAT_REVEAL"))
 		return 0;
 	else
 		return m_iTechReveal;
-#else
-	return m_iTechReveal;
-#endif
 }
 //------------------------------------------------------------------------------
 int CvResourceInfo::getPolicyReveal() const
@@ -4638,7 +4590,6 @@ int* CvResourceInfo::getYieldChangeArray()
 	return m_piYieldChange;
 }
 
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 //------------------------------------------------------------------------------
 bool CvResourceInfo::isHasUnitCombatProductionCostModifiersLocal() const
 {
@@ -4747,7 +4698,6 @@ std::vector<ProductionCostModifiers> CvResourceInfo::getBuildingProductionCostMo
 {
 	return m_aiiiBuildingProductionCostModifiersLocal;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvResourceInfo::getResourceQuantityType(int i) const
 {
@@ -4904,7 +4854,6 @@ bool CvResourceInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility
 
 	}
 
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS) // From Community Patch DLL - Resource additions for v28
 	//Resource_UnitCombatProductionCostModifiersLocal
 	{
 
@@ -4968,7 +4917,6 @@ bool CvResourceInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility
 
 			pResults->Reset();
 		}
-#endif
 
 	return true;
 }
@@ -5337,9 +5285,7 @@ CvYieldInfo::CvYieldInfo() :
 	m_iPopulationChangeOffset(0),
 	m_iPopulationChangeDivisor(0),
 	m_iMinCity(0),
-#ifdef NQM_YIELD_MIN_CITY_ON_HILLS_ADJUST
 	m_iMinCityOnHillsAdjust(0),
-#endif
 	m_iGoldenAgeYield(0),
 	m_iGoldenAgeYieldThreshold(0),
 	m_iGoldenAgeYieldMod(0),
@@ -5381,12 +5327,10 @@ int CvYieldInfo::getMinCity() const
 {
 	return m_iMinCity;
 }
-#ifdef NQM_YIELD_MIN_CITY_ON_HILLS_ADJUST
 int CvYieldInfo::getMinCityOnHillsAdjust() const
 {
 	return m_iMinCityOnHillsAdjust;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvYieldInfo::getGoldenAgeYield() const
 {
@@ -5420,9 +5364,7 @@ bool CvYieldInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	kResults.GetValue("PopulationChangeOffset", m_iPopulationChangeOffset);
 	kResults.GetValue("PopulationChangeDivisor", m_iPopulationChangeDivisor);
 	kResults.GetValue("MinCity", m_iMinCity);
-#ifdef NQM_YIELD_MIN_CITY_ON_HILLS_ADJUST
 	kResults.GetValue("MinCityOnHillsAdjust", m_iMinCityOnHillsAdjust);
-#endif
 	kResults.GetValue("GoldenAgeYield", m_iGoldenAgeYield);
 	kResults.GetValue("GoldenAgeYieldThreshold", m_iGoldenAgeYieldThreshold);
 	kResults.GetValue("GoldenAgeYieldMod", m_iGoldenAgeYieldMod);
@@ -5933,12 +5875,10 @@ int CvWorldInfo::getGridHeight() const
 //------------------------------------------------------------------------------
 int CvWorldInfo::getMaxActiveReligions() const
 {
-#ifdef NQ_ALLOW_EXTRA_RELIGIONS
 	if (GC.getGame().isOption("GAMEOPTION_ALLOW_EXTRA_RELIGIONS"))
 	{
 		return GC.getGame().countMajorCivsEverAlive();
 	}
-#endif
 
 	return m_iMaxActiveReligions;
 }

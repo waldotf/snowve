@@ -109,11 +109,7 @@ public:
 	int GetSpecialistExtraCulture() const;
 	int GetGreatPeopleRateChange() const;
 	GreatWorkSlotType GetGreatWorkSlotType() const;
-#ifdef AUI_WARNING_FIXES
-	uint GetGreatWorkCount() const;
-#else
 	int GetGreatWorkCount() const;
-#endif
 	GreatWorkType GetFreeGreatWork() const;
 	int GetFreeBuildingClass() const;
 	int GetFreeBuildingThisCity() const;
@@ -167,9 +163,7 @@ public:
 	int GetCityCountUnhappinessMod() const;
 	bool IsNoOccupiedUnhappiness() const;
 	int GetGlobalPopulationChange() const;
-#ifdef NQ_LOCAL_POPULATION_CHANGE_FROM_BUILDING
 	int GetLocalPopulationChange() const;
-#endif
 	int GetTechShare() const;
 	int GetFreeTechs() const;
 	int GetFreePolicies() const;
@@ -181,9 +175,7 @@ public:
 	bool IsNearbyMountainRequired() const;
 	bool IsAllowsRangeStrike() const;
 	int GetDefenseModifier() const;
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	int GetDefensePerCitizen() const;
-#endif
 	int GetGlobalDefenseModifier() const;
 	int GetExtraCityHitPoints() const;
 	int GetMinorFriendshipChange() const;
@@ -309,11 +301,7 @@ public:
 
 	int GetImprovementYieldChangeGlobal(int i, int j) const;
 	int* GetImprovementYieldChangeGlobalArray(int i) const;
-#ifdef AUI_WARNING_FIXES
-	int GetSpecialistYieldChange(uint i, int j) const;
-#else
 	int GetSpecialistYieldChange(int i, int j) const;
-#endif
 	int* GetSpecialistYieldChangeArray(int i) const;
 
 	// Ashwin: Local specialist yield changes
@@ -354,11 +342,7 @@ private:
 	int m_iSpecialistExtraCulture;
 	int m_iGreatPeopleRateChange;
 	GreatWorkSlotType m_eGreatWorkSlotType;
-#ifdef AUI_WARNING_FIXES
-	uint m_iGreatWorkCount;
-#else
 	int m_iGreatWorkCount;
-#endif
 	GreatWorkType m_eFreeGreatWork;
 	int m_iFreeBuildingClass;
 	int m_iFreeBuildingThisCity;
@@ -412,9 +396,7 @@ private:
 	int m_iCityCountUnhappinessMod;
 	bool m_bNoOccupiedUnhappiness;
 	int m_iGlobalPopulationChange;
-#ifdef NQ_LOCAL_POPULATION_CHANGE_FROM_BUILDING
 	int m_iLocalPopulationChange;
-#endif
 	int m_iTechShare;
 	int m_iFreeTechs;
 	int m_iFreePolicies;
@@ -426,9 +408,7 @@ private:
 	bool m_bNearbyMountainRequired;
 	bool m_bAllowsRangeStrike;
 	int m_iDefenseModifier;
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	int m_iDefensePerCitizen;
-#endif
 	int m_iGlobalDefenseModifier;
 	int m_iExtraCityHitPoints;
 	int m_iMissionType;
@@ -534,14 +514,6 @@ private:
 	bool* m_pbBuildingClassNeededInCity;
 	int* m_piNumFreeUnits;
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	std::pair<int**, size_t> m_ppaiResourceYieldChange;
-	std::pair<int**, size_t> m_ppaiFeatureYieldChange;
-	std::pair<int**, size_t> m_ppaiSpecialistYieldChange;
-	std::pair<int**, size_t> m_ppaiResourceYieldModifier;
-	std::pair<int**, size_t> m_ppaiTerrainYieldChange;
-	std::pair<int**, size_t> m_ppiBuildingClassYieldChanges;
-#else
 	int** m_ppaiResourceYieldChange;
 	int** m_ppaiFeatureYieldChange;
 	std::map<int, std::map<int, int>> m_ppiResourceYieldChangeGlobal;
@@ -551,7 +523,6 @@ private:
 	int** m_ppaiResourceYieldModifier;
 	int** m_ppaiTerrainYieldChange;
 	int** m_ppiBuildingClassYieldChanges;
-#endif
 	int* m_paiBuildingClassHappiness;
 
 	CvThemingBonusInfo* m_paThemingBonusInfo;
@@ -577,13 +548,8 @@ public:
 
 	// Accessor functions
 	std::vector<CvBuildingEntry*>& GetBuildingEntries();
-#ifdef AUI_WARNING_FIXES
-	uint GetNumBuildings() const;
-	_Ret_maybenull_ CvBuildingEntry* GetEntry(uint index);
-#else
 	int GetNumBuildings();
 	_Ret_maybenull_ CvBuildingEntry* GetEntry(int index);
-#endif
 
 	void DeleteArray();
 
@@ -603,11 +569,7 @@ private:
 class CvCityBuildings
 {
 public:
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-	CvCityBuildings(CvCity* pCity);
-#else
 	CvCityBuildings(void);
-#endif
 	~CvCityBuildings(void);
 	void Init(CvBuildingXMLEntries* pBuildings, CvCity* pCity);
 	void Uninit();
@@ -665,43 +627,22 @@ public:
 	void SetBuildingYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYield, int iChange);
 	void ChangeBuildingYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYield, int iChange);
 
-#ifdef AUI_WARNING_FIXES
-	int GetBuildingGreatWork(BuildingClassTypes eBuildingClass, uint iSlot) const;
-	void SetBuildingGreatWork(BuildingClassTypes eBuildingClass, uint iSlot, int iGreatWorkIndex);
-#else
 	int GetBuildingGreatWork(BuildingClassTypes eBuildingClass, int iSlot) const;
 	void SetBuildingGreatWork(BuildingClassTypes eBuildingClass, int iSlot, int iGreatWorkIndex);
-#endif
 	bool IsHoldingGreatWork(BuildingClassTypes eBuildingClass) const;
-#ifdef AUI_WARNING_FIXES
-	uint GetNumGreatWorksInBuilding(BuildingClassTypes eBuildingClass) const;
-#else
 	int GetNumGreatWorksInBuilding(BuildingClassTypes eBuildingClass) const;
-#endif
   
 	bool HasAnyAvailableGreatWorkSlot() const;
 	bool HasAvailableGreatWorkSlot(GreatWorkSlotType eGreatWorkSlot) const;
-#ifdef AUI_WARNING_FIXES
-	uint GetNumAvailableGreatWorkSlots() const;
-	uint GetNumAvailableGreatWorkSlots(GreatWorkSlotType eGreatWorkSlot) const;
-	bool GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildingClass, uint *iSlot) const;
-	bool GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWorkSlot, BuildingClassTypes *eBuildingClass, uint *iSlot) const;
-#else
 	int GetNumAvailableGreatWorkSlots() const;
 	int GetNumAvailableGreatWorkSlots(GreatWorkSlotType eGreatWorkSlot) const;
 	bool GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildingClass, int *iSlot) const;
 	bool GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWorkSlot, BuildingClassTypes *eBuildingClass, int *iSlot) const;
-#endif
 
 	int GetYieldFromGreatWorks(YieldTypes eIndex) const; // NQMP GJS - Artistic Genius fix to add science to Great Works
 	int GetCultureFromGreatWorks() const;
-#ifdef AUI_WARNING_FIXES
-	uint GetNumGreatWorks() const;
-	uint GetNumGreatWorks(GreatWorkSlotType eGreatWorkSlot) const;
-#else
 	int GetNumGreatWorks() const;
 	int GetNumGreatWorks(GreatWorkSlotType eGreatWorkSlot) const;
-#endif
 
 	int GetLandmarksTourismPercent() const;
 	void ChangeLandmarksTourismPercent(int iChange);
@@ -719,10 +660,8 @@ public:
 
 	int GetBuildingDefense() const;
 	void ChangeBuildingDefense(int iChange);
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	int GetBuildingDefensePerCitizen() const;
 	void ChangeBuildingDefensePerCitizen(int iChange);
-#endif
 	int GetBuildingDefenseMod() const;
 	void ChangeBuildingDefenseMod(int iChange);
 
@@ -743,9 +682,7 @@ private:
 	int m_iNumBuildings;
 	int m_iBuildingProductionModifier;
 	int m_iBuildingDefense;
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	int m_iBuildingDefensePerCitizen;
-#endif
 	int m_iBuildingDefenseMod;
 	int m_iMissionaryExtraSpreads;
 	int m_iLandmarksTourismPercent;
