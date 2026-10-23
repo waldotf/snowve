@@ -110,12 +110,15 @@ template<class T> inline T FastMin(const T& _Left, const T& _Right) { return (_D
 #include <Fireworks/Win32/FKBInputDevice.h>
 #include <Fireworks/FFastList.h>
 // Pull in the other SDK headers our files include directly, so their warnings fall inside the disabled block
+#include <set>
+#include <deque>
+#include <string>
+#include <FireWorks/FStlContainerSerialization.h>
 #include <FireWorks/FRemark.h>
 #include <FireWorks/FCallStack.h>
 #include <FireWorks/FObjectHandle.h>
 #include <FireWorks/FAutoVariable.h>
 #include <FireWorks/FAutoVector.h>
-#include <FireWorks/FStlContainerSerialization.h>
 #include <FireWorks/FTempHeap.h>
 #include <FireWorks/FBatchAllocate.h>
 #include <FireWorks/FMemoryStream.h>
