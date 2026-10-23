@@ -267793,7 +267793,7 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_RLYEH_ABSORPTION</PediaEntry>
-			<HPHealedIfDestroyEnemy>15</HPHealedIfDestroyEnemy>
+			<HPHealedIfDestroyEnemy>10</HPHealedIfDestroyEnemy>
 		</Row>
 		<Row>
 			<Type>PROMOTION_RLYEH_AMORPHOUS</Type>
