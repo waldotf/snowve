@@ -19,6 +19,9 @@
 
 #define MAX_NOTIFICATIONS 100
 
+// The NOTIFICATION_* hashes are signed enum values stored as uint (C4245)
+#pragma warning(push)
+#pragma warning(disable: 4245)
 #ifdef AUI_WARNING_FIXES
 static int V1_IndexToHash[] =
 #else
@@ -168,6 +171,7 @@ static uint V1_IndexToHash[] =
 	NOTIFICATION_CITY_REVOLT_POSSIBLE,
 	NOTIFICATION_CITY_REVOLT
 };
+#pragma warning(pop)
 
 /// Serialization read
 FDataStream& operator>>(FDataStream& loadFrom, CvNotifications::Notification& writeTo)

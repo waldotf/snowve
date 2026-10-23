@@ -10066,7 +10066,7 @@ void CvPlot::removeUnit(CvUnit* pUnit, bool bUpdate)
 #ifdef AUI_WARNING_FIXES
 	GC.getMap().plotManager().RemoveUnit(pUnit->GetIDInfo(), m_iX, m_iY, MAX_UNSIGNED_INT);
 #else
-	GC.getMap().plotManager().RemoveUnit(pUnit->GetIDInfo(), m_iX, m_iY, -1);
+	GC.getMap().plotManager().RemoveUnit(pUnit->GetIDInfo(), m_iX, m_iY, (uint)-1);
 #endif
 
 	if(bUpdate)

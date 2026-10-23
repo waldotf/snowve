@@ -277,7 +277,7 @@ void CvEconomicAI::Init(CvEconomicAIStrategyXMLEntries* pAIStrategies, CvPlayer*
 #ifdef AUI_WARNING_FIXES
 	m_auiYields.push_back_copy(0, uint(NUM_YIELD_TYPES));
 #else
-	m_auiYields.push_back_copy(-1, NUM_YIELD_TYPES);
+	m_auiYields.push_back_copy((uint)-1, NUM_YIELD_TYPES);
 #endif
 	m_RequestedSavings.clear();
 
