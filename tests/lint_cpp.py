@@ -20,11 +20,20 @@ It grew out of real incidents in this repo:
      after the master GAMEOPTION_GAME_VARIANTS toggle was switched off.
   3. Edits that changed brace/paren balance -- invisible in a 900KB file until
      the compiler complains about something 400 lines away.
+  4. `!bFromPlotIsWater` in a new live `#if defined(SNOWVE_...)` branch of
+     PathCost (7cd1e8d2). The local is only declared under an `#if defined(...)
+     || defined(AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK)` block, and
+     that flag's #define in _Defines.h sits inside a /* ... */ comment. The
+     declaration-anywhere check passed it; the build failed. Declarations now
+     only count where the code is live, and _Defines.h is read the way the
+     compiler reads it.
 
 Usage:
     python3 tests/lint_cpp.py                  # whole DLL
     python3 tests/lint_cpp.py a.cpp b.cpp      # specific files
     python3 tests/lint_cpp.py --changed        # files git reports as changed
+    python3 tests/lint_cpp.py --staged         # staged files, findings on staged lines only
+                                               # (what the pre-commit hook runs)
 
 Exit code 0 if there are no FAILs (WARNs are advisory). Non-zero on any FAIL.
 
@@ -43,8 +52,55 @@ from collections import namedtuple
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DLL_DIR = os.path.join(REPO_ROOT, "CvGameCoreDLL_Expansion2")
 
+# `const` is not here: `char* const kFoo = ...` declares kFoo after a const.
 _KEYWORDS = (r"return|if|while|for|switch|case|else|sizeof|delete|new|throw|do"
-             r"|and|or|not|const|static|inline|typedef|struct|class|union|namespace")
+             r"|and|or|not|typedef|struct|class|union|namespace")
+
+# Defines files, in the order CvGameCoreDLLPCH.h includes them.
+DEFINES_FILES = ("_Defines.h", "_FruityDefines.h")
+
+# This tree's own feature-flag prefixes (AUI_ from Delnar's AI mod, NQ_/NQM_
+# from NQMod, SNOWVE_/WEEVEE_ from this mod, ...). An #ifdef on one of these is
+# judged live or dead from the defines files. Any other name (_DEBUG, WIN32,
+# FINAL_RELEASE, include guards) is set by the compiler or another header, so
+# it is never judged -- its block is treated as live.
+PROJECT_FLAG_RE = re.compile(r"^(?:AUI|NQ|NQM|SNOWVE|WEEVEE|FRUITY|MOD|SKIRM|WLKTD)_\w+$")
+
+# Feature flags the source tests that no defines file mentions, so they are
+# always off. Listing a flag here says "off on purpose"; an unlisted one is
+# reported by check_unknown_feature_flags as a probable typo.
+KNOWN_OFF_FLAGS = set("""
+    AUI_BUILDING_PRODUCTION_AI_LUA_FLAVOR_WEIGHTS
+    AUI_CACHE_DOUBLE
+    AUI_CITIZENS_UNHARDCODE_SPECIALIST_VALUE_GREAT_PERSON_POINTS
+    AUI_DANGER_PLOTS_REMADE
+    AUI_DIPLOMACY_AI_LEADERHEAD_DEALS_IN_MULTIPLAYER
+    AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USE_REROLLS
+    AUI_FAST_COMP
+    AUI_GAME_FIX_SYNC_CHECKSUM_USE_UNSIGNED
+    AUI_GS_PRIORITY_RATIO
+    AUI_MINIDUMPS
+    AUI_PER_CITY_WONDER_PRODUCTION_AI
+    AUI_PLAYER_CACHE_UNIQUE_IMPROVEMENTS
+    AUI_PLOT_CALCULATE_NATURE_YIELD_USE_POTENTIAL_FUTURE_OWNER_IF_UNOWNED
+    AUI_PLOT_CALCULATE_STRATEGIC_VALUE
+    AUI_PROCESS_PRODUCTION_AI_LUA_FLAVOR_WEIGHTS
+    AUI_PROJECT_PRODUCTION_AI_LUA_FLAVOR_WEIGHTS
+    AUI_RELIGION_SCORE_BELIEF_AT_CITY_REMADE
+    AUI_RELIGION_SCORE_BELIEF_AT_PLOT_REMADE
+    AUI_RELIGION_USE_DOUBLES
+    AUI_SITE_EVALUATION_COMPUTE_YIELD_VALUE_RECOGNIZE_CITY_PLOT
+    AUI_SITE_EVALUATION_PLOT_FOUND_VALUE_CONSIDER_CULTURE
+    AUI_SITE_EVALUATION_YIELD_MULTIPLIER_DISTANCE_DECAY
+    AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS
+    AUI_UNIT_PRODUCTION_AI_LUA_FLAVOR_WEIGHTS
+    AUI_USE_OPENMP
+    AUI_USE_SFMT_RNG
+    AUI_WORKER_SCORE_PLOT_EFFECT_FROM_CITY_FOCUS
+    MOD_API_EXTENSIONS
+    MOD_BUGFIX_UNIT_POWER_CALC
+    NQ_CLEARING_CAMPS_GIVES_INFLUENCE_NEARBY
+""".split())
 
 Issue = namedtuple("Issue", ["level", "file", "line", "message"])  # FAIL | WARN
 
@@ -120,48 +176,138 @@ def line_of(text, pos):
     return text.count("\n", 0, pos) + 1
 
 
-def defined_macros(root):
-    """Macros actually #define'd in _Defines.h (commented-out ones excluded).
+_DEFINED_RE = re.compile(r"\bdefined\s*\(\s*(\w+)\s*\)|\bdefined\s+(\w+)")
+
+
+def eval_condition(expr, judge):
+    """Evaluate an #if/#elif expression built from defined(X), !, &&, ||,
+    parentheses and 0/1. Returns True, False, or None when it cannot be judged
+    -- a name `judge` returns None for, or anything else (`_MSC_VER >= 1400`).
+    Three-valued, so `defined(OFF) && defined(UNKNOWN)` is still False."""
+    sym = {True: " <T> ", False: " <F> ", None: " <U> "}
+    expr = _DEFINED_RE.sub(lambda m: sym[judge(m.group(1) or m.group(2))], expr)
+    toks = re.findall(r"<[TFU]>|&&|\|\||[!()]|\w+|\S", expr)
+    vals = {"<T>": True, "1": True, "<F>": False, "0": False, "<U>": None}
+    if not toks or any(t not in vals and t not in ("!", "&&", "||", "(", ")") for t in toks):
+        return None
+    pos = [0]
+
+    def atom():
+        t = toks[pos[0]]; pos[0] += 1
+        if t == "!":
+            v = atom()
+            return None if v is None else not v
+        if t == "(":
+            v = either()
+            if toks[pos[0]] != ")":
+                raise ValueError
+            pos[0] += 1
+            return v
+        if t in vals:
+            return vals[t]
+        raise ValueError
+
+    def both():
+        v = atom()
+        while pos[0] < len(toks) and toks[pos[0]] == "&&":
+            pos[0] += 1; w = atom()
+            v = False if False in (v, w) else (None if None in (v, w) else True)
+        return v
+
+    def either():
+        v = both()
+        while pos[0] < len(toks) and toks[pos[0]] == "||":
+            pos[0] += 1; w = both()
+            v = True if True in (v, w) else (None if None in (v, w) else False)
+        return v
+
+    try:
+        v = either()
+    except (ValueError, IndexError):
+        return None
+    return v if pos[0] == len(toks) else None
+
+
+def track_conditional(st, stack, judge):
+    """Advance the #if stack over one (comment-stripped, stripped) line.
+
+    Each level is [dead, taken]: dead -- this branch cannot be compiled;
+    taken -- whether an earlier branch at this level was compiled (True/False,
+    or None when unknown). A branch whose condition cannot be judged is live,
+    so we never call compiled code dead."""
+    m = re.match(r"#\s*(ifdef|ifndef|if|elif|else|endif)\b(.*)", st)
+    if not m:
+        return
+    kw, rest = m.group(1), m.group(2).strip()
+    if kw in ("ifdef", "ifndef"):
+        v = judge(rest.split()[0]) if rest else None
+        if kw == "ifndef" and v is not None:
+            v = not v
+        stack.append([v is False, v])
+    elif kw == "if":
+        v = eval_condition(rest, judge)
+        stack.append([v is False, v])
+    elif not stack:
+        return
+    elif kw == "elif":
+        taken, v = stack[-1][1], eval_condition(rest, judge)
+        stack[-1][0] = taken is True or v is False
+        stack[-1][1] = True if True in (taken, v) else (False if taken is False and v is False else None)
+    elif kw == "else":
+        stack[-1][0] = stack[-1][1] is True
+    else:
+        stack.pop()
+
+
+def parse_defines(texts):
+    """(live, known) for the defines files' source texts, in include order.
+
+    live  -- flags the compiler actually sees #define'd. Comments are stripped
+             first, so a #define inside a /* ... */ block is off, and the
+             files' own #if blocks are honoured (all of _FruityDefines.h sits
+             inside #ifdef FRUITY_DEFINES_LIST, which nothing defines).
+    known -- every name with a #define line in them, commented out or not.
 
     This tree switches large blocks of code on and off with AUI_*/NQM_* flags,
     most of which are commented out. Code inside a disabled block never reaches
     the compiler, so a broken identifier in there is latent, not fatal -- the
     difference between "the DLL will not build" and "do not enable this flag".
     """
-    out = set()
-    path = os.path.join(root, "CvGameCoreDLL_Expansion2", "_Defines.h")
-    if not os.path.exists(path):
-        return out
-    for line in open(path, "rb").read().decode("utf-8", errors="replace").split("\n"):
-        m = re.match(r"\s*#\s*define\s+(\w+)", line)
-        if m:
-            out.add(m.group(1))
-    return out
+    live, known = set(), set()
+    for text in texts:
+        known.update(re.findall(r"#\s*define\s+(\w+)", text))
+        stack = []
+        for line in strip_code(text).split("\n"):
+            st = line.strip()
+            track_conditional(st, stack, lambda n: n in live)
+            if any(level[0] for level in stack):
+                continue
+            m = re.match(r"#\s*(define|undef)\s+(\w+)", st)
+            if m and m.group(1) == "define":
+                live.add(m.group(2))
+            elif m:
+                live.discard(m.group(2))
+    return live, known
 
 
-def dead_regions(text, macros):
-    """Line numbers (1-based) that sit inside a preprocessor block that cannot
-    be compiled given `macros`. Only #ifdef/#ifndef on a bare name are judged;
-    anything more complex is treated as live so we never under-report."""
+def read_defines(root):
+    texts = []
+    for name in DEFINES_FILES:
+        path = os.path.join(root, "CvGameCoreDLL_Expansion2", name)
+        if os.path.exists(path):
+            texts.append(open(path, "rb").read().decode("utf-8", errors="replace"))
+    return parse_defines(texts)
+
+
+def dead_regions(text, judge):
+    """Line numbers (1-based) of comment-stripped `text` that sit inside a
+    preprocessor branch that cannot be compiled. `judge(name)` says whether a
+    flag is defined: True, False, or None for "cannot tell" (treated as live)."""
     dead = set()
-    stack = []          # list of bool: is this level dead?
+    stack = []
     for idx, line in enumerate(text.split("\n"), start=1):
-        st = line.strip()
-        m = re.match(r"#\s*ifdef\s+(\w+)\s*$", st)
-        n = re.match(r"#\s*ifndef\s+(\w+)\s*$", st)
-        if m:
-            stack.append(m.group(1) not in macros)
-        elif n:
-            stack.append(n.group(1) in macros)
-        elif re.match(r"#\s*if\b", st):
-            stack.append(False)          # complex condition: assume live
-        elif re.match(r"#\s*else\b", st) and stack:
-            stack[-1] = not stack[-1]
-        elif re.match(r"#\s*elif\b", st) and stack:
-            stack[-1] = False
-        elif re.match(r"#\s*endif\b", st) and stack:
-            stack.pop()
-        if any(stack):
+        track_conditional(line.strip(), stack, judge)
+        if any(level[0] for level in stack):
             dead.add(idx)
     return dead
 
@@ -171,21 +317,46 @@ def dead_regions(text, macros):
 # --------------------------------------------------------------------------
 
 class Context(object):
-    def __init__(self, all_sources, xml_variant_options=None, macros=None):
+    def __init__(self, all_sources, xml_variant_options=None, macros=None,
+                 known_flags=None):
         # all_sources: {path: raw text}
         self.sources = all_sources
         self.stripped = {p: strip_code(t) for p, t in all_sources.items()}
         # comments removed, string literals intact
         self.nocomments = {p: strip_comments_only(t) for p, t in all_sources.items()}
         self.xml_variant_options = xml_variant_options or set()
-        self.macros = macros if macros is not None else set()
+        self.macros = macros if macros is not None else set()          # live flags
+        self.known_flags = known_flags if known_flags is not None else set(self.macros)
         self._dead_cache = {}
 
-        # Every identifier that appears anywhere in a declaration-shaped
-        # position: "<word> [*&] <ident>" followed by ; , = ) [ or newline.
+        # Every identifier that appears in a declaration-shaped position:
+        # "<word> [*&] <ident>" followed by ; , = ) [ or newline.
         # Deliberately loose -- a false *declaration* only costs a missed
         # finding, whereas a false *use* would be a bogus FAIL.
-        self.declared = set()
+        #   declared     -- in live code; what a live use must match
+        #   declared_any -- anywhere, disabled #ifdefs included; what a use
+        #                   inside a disabled block is held to
+        self.declared = self._declarations(
+            {p: self._live_text(p) for p in self.stripped})
+        self.declared_any = self._declarations(self.stripped)
+
+    def judge_flag(self, name):
+        """True/False if `name` is a feature flag we can judge, else None."""
+        if name in self.macros:
+            return True
+        if (name in self.known_flags or name in KNOWN_OFF_FLAGS
+                or PROJECT_FLAG_RE.match(name)):
+            return False
+        return None
+
+    def _live_text(self, path):
+        dead = self.dead_lines(path)
+        lines = self.stripped[path].split("\n")
+        return "\n".join("" if i in dead else l for i, l in enumerate(lines, start=1))
+
+    @staticmethod
+    def _declarations(texts):
+        declared = set()
         # Kept deliberately simple: an optional template-args group here
         # backtracks catastrophically over 13MB of source (26s vs 0.4s).
         # The `>` alternative covers `std::vector<X> aFoo;`. Keywords are
@@ -199,32 +370,35 @@ class Context(object):
         # enum bodies (tag and members) and template parameters
         enum_re = re.compile(r"\benum\s+(?:class\s+)?(\w+)?[^{;]*\{([^}]*)\}", re.S)
         tmpl_re = re.compile(r"\btemplate\s*<([^>]*)>")
-        for t in self.stripped.values():
+        # function-like macro parameters: `#define SetAtGrow(kArray, iIdx, kValue)`
+        macro_re = re.compile(r"#\s*define\s+\w+\(([^)]*)\)")
+        for t in texts.values():
             for m in decl_re.finditer(t):
-                self.declared.add(m.group(1))
+                declared.add(m.group(1))
             for m in decl2_re.finditer(t):
-                self.declared.add(m.group(1))
+                declared.add(m.group(1))
             for m in enum_re.finditer(t):
                 if m.group(1):
-                    self.declared.add(m.group(1))
+                    declared.add(m.group(1))
                 for part in m.group(2).split(","):
                     w = re.match(r"\s*([A-Za-z_]\w*)", part)
                     if w:
-                        self.declared.add(w.group(1))
+                        declared.add(w.group(1))
             for m in tmpl_re.finditer(t):
                 for w in re.findall(r"([A-Za-z_]\w*)\s*(?:,|$)", m.group(1)):
-                    self.declared.add(w)
-        # for-loop and catch declarations, e.g. "for(int iI = 0; ...)"
-        for t in self.stripped.values():
+                    declared.add(w)
+            for m in macro_re.finditer(t):
+                declared.update(re.findall(r"[A-Za-z_]\w*", m.group(1)))
+            # for-loop and catch declarations, e.g. "for(int iI = 0; ...)"
             for m in re.finditer(r"\bfor\s*\(\s*[A-Za-z_][\w:<>,\s*&]*?\b(\w+)\s*[=:]", t):
-                self.declared.add(m.group(1))
-
+                declared.add(m.group(1))
+        return declared
 
     def dead_lines(self, path):
         """Line numbers in `path` that a disabled #ifdef makes unreachable."""
         if path not in self._dead_cache:
-            src = self.sources.get(path, "")
-            self._dead_cache[path] = dead_regions(src, self.macros)
+            src = self.stripped.get(path, "")
+            self._dead_cache[path] = dead_regions(src, self.judge_flag)
         return self._dead_cache[path]
 
 
@@ -244,7 +418,8 @@ def build_context(paths_for_xml=True):
         if os.path.exists(xml_path):
             data = open(xml_path, "rb").read().decode("utf-8", errors="replace")
             xml_opts = set(re.findall(r"GAMEOPTION_VARIANT_[A-Z0-9_]+", data))
-    return Context(sources, xml_opts, defined_macros(REPO_ROOT))
+    live, known = read_defines(REPO_ROOT)
+    return Context(sources, xml_opts, live, known)
 
 
 # --------------------------------------------------------------------------
@@ -266,7 +441,9 @@ def check_undeclared_identifiers(files, ctx):
     reading the diff did not catch, because the typo looks entirely plausible.
 
     Graded by whether the code can actually compile:
-      FAIL -- live code; the DLL will not build.
+      FAIL -- live code; the DLL will not build. This includes a live use of
+              a name that is only declared inside a disabled #ifdef (the
+              bFromPlotIsWater bug).
       WARN -- inside a disabled #ifdef; latent, breaks if that flag is enabled.
     """
     issues = []
@@ -290,16 +467,57 @@ def check_undeclared_identifiers(files, ctx):
             if before2 in ("::", "->") or before2[-1:] == ".":
                 continue
             ln = line_of(t, m.start())
+            if ln in dead and name in ctx.declared_any:
+                continue
             if ln in dead:
                 issues.append(Issue("WARN", p, ln,
                     "identifier `%s` is declared nowhere in the DLL source tree, "
                     "but sits inside a disabled #ifdef -- latent, would break if "
                     "that flag is ever enabled" % name))
+            elif name in ctx.declared_any:
+                issues.append(Issue("FAIL", p, ln,
+                    "identifier `%s` is used in live code but only declared "
+                    "inside a disabled #ifdef/#if block (compile error -- check "
+                    "which flags in _Defines.h are really on, including ones "
+                    "inside /* */ comments)" % name))
             else:
                 issues.append(Issue("FAIL", p, ln,
                     "identifier `%s` is used but declared nowhere in the DLL "
                     "source tree (compile error -- likely a typo for a nearby "
                     "local)" % name))
+    return issues
+
+
+def check_unknown_feature_flags(files, ctx):
+    """#ifdef / #if defined() on a project feature flag that is neither live,
+    nor #define'd (even commented out) in a defines file, nor in KNOWN_OFF_FLAGS.
+
+    The compiler treats an unknown name as undefined, so a typo such as
+    `#ifdef SNOWVE_HOVERING_UNIT_NEVER_EMBARK` silently compiles the feature
+    out (or compiles in the #else branch) with no error anywhere.
+    """
+    issues = []
+    for p in files:
+        t = ctx.stripped.get(p)
+        if t is None:
+            continue
+        for idx, line in enumerate(t.split("\n"), start=1):
+            m = re.match(r"\s*#\s*(ifdef|ifndef|if|elif)\b(.*)", line)
+            if not m:
+                continue
+            if m.group(1) in ("ifdef", "ifndef"):
+                names = m.group(2).split()[:1]
+            else:
+                names = [a or b for a, b in _DEFINED_RE.findall(m.group(2))]
+            for name in names:
+                if (PROJECT_FLAG_RE.match(name) and name not in ctx.macros
+                        and name not in ctx.known_flags
+                        and name not in KNOWN_OFF_FLAGS):
+                    issues.append(Issue("FAIL", p, idx,
+                        "feature flag `%s` is tested here but no defines file "
+                        "mentions it, so it is always off -- a typo? Add it to "
+                        "_Defines.h, or to KNOWN_OFF_FLAGS in tests/lint_cpp.py "
+                        "if it is meant to stay off" % name))
     return issues
 
 
@@ -509,6 +727,7 @@ def check_cpplint(files, ctx):
 
 CHECKS = [
     check_undeclared_identifiers,
+    check_unknown_feature_flags,
     check_serialization_symmetry,
     check_variant_master_toggle,
     check_variant_options_registered,
@@ -610,6 +829,82 @@ def self_test():
     print("   cpplint/missing-binary      %s" % ("ok" if graceful else "MISFIRE"))
     del os.environ["CPPLINT_CMD"]
 
+    # 7. _Defines.h is read the way the compiler reads it
+    defines = ("#ifndef DEFINES_LIST\n#define DEFINES_LIST\n"
+               "/*\n#define AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK\n*/\n"
+               "//#define AUI_ASTAR_MINOR_OPTIMIZATION\n"
+               "#define SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER\n#endif\n")
+    fruity = "#ifdef FRUITY_DEFINES_LIST\n#define FRUITY_DEFINES_LIST\n#define FRUITY_TRADITION_LANDED_ELITE\n#endif\n"
+    live, known = parse_defines([defines, fruity])
+    want_live = {"DEFINES_LIST", "SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER"}
+    good = live == want_live and {"AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK",
+                                  "AUI_ASTAR_MINOR_OPTIMIZATION",
+                                  "FRUITY_TRADITION_LANDED_ELITE"} <= known
+    if not good: ok = False
+    print("   defines/comment+ifdef-aware  live=%s  %s"
+          % (sorted(live), "ok" if good else "MISFIRE"))
+
+    # 8. #if expressions are evaluated, not assumed live
+    j = {"ON": True, "OFF": False}.get
+    cases = (("defined(ON) || defined(OFF)", True), ("defined(OFF) || defined (OFF)", False),
+             ("!defined(ON)", False), ("defined OFF && defined(UNKNOWN)", False),
+             ("defined(OFF) || defined(UNKNOWN)", None), ("_MSC_VER >= 1400", None),
+             ("(defined(ON) && !defined(OFF))", True), ("0", False))
+    bad_cases = [(e, w, eval_condition(e, j)) for e, w in cases if eval_condition(e, j) is not w]
+    if bad_cases: ok = False
+    print("   eval_condition/%d cases       %s" % (len(cases), "ok" if not bad_cases else "MISFIRE %s" % bad_cases))
+
+    # 9. the bFromPlotIsWater bug (7cd1e8d2): a live #if branch uses a local
+    #    that is only declared under flags that are all off
+    def heli(cond):
+        return ("int PathCost(CvPlot* pFromPlot, CvPlot* pToPlot)\n{\n"
+                "#if defined(AUI_ASTAR_MINOR_OPTIMIZATION) || defined(AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK)\n"
+                "\tbool bFromPlotIsWater = !pFromPlot->IsAllowsWalkWater();\n#endif\n"
+                "#if defined(SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER)\n"
+                "\tif(%s) { }\n"
+                "#elif defined(AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK)\n"
+                "\tif(!bFromPlotIsWater) { }\n"
+                "#else\n\tif(!pFromPlot->isWater()) { }\n#endif\n\treturn 0;\n}\n" % cond)
+    for label, cond, expect in (("good", "!pFromPlot->isWater()", 0), ("bad", "!bFromPlotIsWater", 1)):
+        ctx = Context({"CvAStar.cpp": heli(cond)}, macros=live, known_flags=known)
+        found = check_undeclared_identifiers(["CvAStar.cpp"], ctx)
+        n = len([i for i in found if i.level == "FAIL"])
+        got = "ok" if n == expect and len(found) == n else "MISFIRE"
+        if got == "MISFIRE": ok = False
+        print("   live_decls/bFromPlotIsWater-%-4s found=%d  %s" % (label, len(found), got))
+
+    # 10. declarations the regex used to miss: after `const`, macro parameters
+    src = ('static const char* const kSentryKey = "x";\nvoid f() { g(kSentryKey); }\n'
+           '#define SetAtGrow(kArray, iIdx, kValue)\\\n\tkArray[iIdx] = kValue;\n')
+    n = len(check_undeclared_identifiers(["d.cpp"], Context({"d.cpp": src})))
+    got = "ok" if n == 0 else "MISFIRE"
+    if got == "MISFIRE": ok = False
+    print("   decls/const+macro-params     found=%d  %s" % (n, got))
+
+    # 11. unknown feature flags
+    src = ("#ifdef SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER\n#endif\n"
+           "#if defined(AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK) || defined(AUI_USE_SFMT_RNG)\n#endif\n"
+           "#ifdef _DEBUG\n#endif\n#ifndef CVUNIT_H\n#endif\n")
+    for label, extra, expect in (("good", "", 0),
+                                 ("bad", "#ifdef SNOWVE_ALL_TERRAIN_UNIT_END_TURN_ON_WATER\n#endif\n", 1),
+                                 ("bad-if", "#elif defined (SNOWVE_HOVERING_UNIT_NEVER_EMBARK)\n", 1)):
+        ctx = Context({"f.cpp": src + extra}, macros=live, known_flags=known)
+        n = len(check_unknown_feature_flags(["f.cpp"], ctx))
+        got = "ok" if n == expect else "MISFIRE"
+        if got == "MISFIRE": ok = False
+        print("   unknown_feature_flags/%-6s found=%d  %s" % (label, n, got))
+
+    # 12. --staged keeps only findings on staged lines
+    diff = ("diff --git a/x.cpp b/x.cpp\n@@ -10,0 +11,2 @@ void f()\n+a\n+b\n"
+            "@@ -40 +42 @@\n-c\n+d\n@@ -50,3 +53,0 @@\n-e\n")
+    changed = {"x.cpp": parse_changed_lines(diff)}
+    kept = only_changed_lines([Issue("FAIL", "x.cpp", 11, ""), Issue("FAIL", "x.cpp", 13, ""),
+                               Issue("FAIL", "x.cpp", 42, ""), Issue("FAIL", "x.cpp", 0, ""),
+                               Issue("FAIL", "y.cpp", 11, "")], changed)
+    good = changed["x.cpp"] == {11, 12, 42} and [i.line for i in kept] == [11, 42, 0]
+    if not good: ok = False
+    print("   staged/changed-lines-only    %s" % ("ok" if good else "MISFIRE %s" % changed))
+
     print("self-test:", "PASSED" if ok else "FAILED")
     return 0 if ok else 1
 
@@ -623,14 +918,53 @@ def git_changed():
             stderr=subprocess.PIPE).decode()
     except (subprocess.CalledProcessError, OSError):
         return []
+    return _cpp_paths(out)
+
+
+def _cpp_paths(names):
+    # normpath: git prints forward slashes, os.walk keys use os.sep on Windows
     files = []
-    for rel in out.split("\n"):
+    for rel in names.split("\n"):
         rel = rel.strip()
         if rel.endswith((".cpp", ".h", ".hpp", ".inl")):
-            p = os.path.join(REPO_ROOT, rel)
+            p = os.path.normpath(os.path.join(REPO_ROOT, rel))
             if os.path.exists(p):
                 files.append(p)
     return files
+
+
+def parse_changed_lines(diff_text):
+    """New-side line numbers touched by a `git diff -U0` of one file."""
+    lines = set()
+    for m in re.finditer(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", diff_text, re.M):
+        start, count = int(m.group(1)), int(m.group(2) or 1)
+        lines.update(range(start, start + count))
+    return lines
+
+
+def git_staged():
+    """(staged C++ files, {file: staged line numbers})."""
+    try:
+        out = subprocess.check_output(
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"],
+            cwd=REPO_ROOT, stderr=subprocess.PIPE).decode()
+    except (subprocess.CalledProcessError, OSError):
+        return [], {}
+    files = _cpp_paths(out)
+    changed = {}
+    for p in files:
+        rel = os.path.relpath(p, REPO_ROOT).replace(os.sep, "/")
+        diff = subprocess.check_output(
+            ["git", "diff", "--cached", "-U0", "--", rel], cwd=REPO_ROOT,
+            stderr=subprocess.PIPE).decode("utf-8", errors="replace")
+        changed[p] = parse_changed_lines(diff)
+    return files, changed
+
+
+def only_changed_lines(issues, changed):
+    """Keep whole-file findings (line 0) and those on a changed line, so a
+    commit is only blocked by problems it introduces, not by old ones."""
+    return [i for i in issues if not i.line or i.line in changed.get(i.file, ())]
 
 
 def main(argv):
@@ -640,7 +974,13 @@ def main(argv):
     ctx = build_context()
     ctx.run_cpplint = "--cpplint" in argv
 
-    if "--changed" in argv:
+    changed_lines = None
+    if "--staged" in argv:
+        targets, changed_lines = git_staged()
+        if not targets:
+            print("no staged C++ files")
+            return 0
+    elif "--changed" in argv:
         targets = git_changed()
         if not targets:
             print("no changed C++ files")
@@ -658,6 +998,8 @@ def main(argv):
     issues = []
     for chk in CHECKS:
         issues.extend(chk(targets, ctx))
+    if changed_lines is not None:
+        issues = only_changed_lines(issues, changed_lines)
 
     fails = [i for i in issues if i.level == "FAIL"]
     warns = [i for i in issues if i.level == "WARN"]

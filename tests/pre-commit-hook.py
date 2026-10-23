@@ -17,6 +17,9 @@ files elsewhere in the working tree.
 If any staged file is Lua or DLL source, also runs tests/check_skipped_hooks.py,
 which fails if a script listens to a GameEvent the DLL no longer raises.
 
+If any staged file is DLL C++ source, also runs tests/lint_cpp.py --staged, which
+reports only findings on the staged lines, so old issues never block a commit.
+
 To skip this check for one commit: git commit --no-verify
 """
 import os
@@ -59,6 +62,15 @@ def main():
         print("pre-commit: checking Lua GameEvents listeners with check_skipped_hooks.py...")
         script = os.path.join(repo_root, "tests", "check_skipped_hooks.py")
         result = subprocess.run([sys.executable, script], cwd=repo_root)
+        if result.returncode != 0:
+            print("(To bypass this check for one commit: git commit --no-verify)")
+            rc = rc or result.returncode
+
+    if any(p.startswith("CvGameCoreDLL_Expansion2/") and p.endswith((".cpp", ".h", ".hpp", ".inl"))
+           for p in staged):
+        print("pre-commit: checking staged DLL source lines with lint_cpp.py...")
+        script = os.path.join(repo_root, "tests", "lint_cpp.py")
+        result = subprocess.run([sys.executable, script, "--staged"], cwd=repo_root)
         if result.returncode != 0:
             print("(To bypass this check for one commit: git commit --no-verify)")
             rc = rc or result.returncode
