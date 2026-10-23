@@ -610,12 +610,25 @@ def check_variant_options_registered(files, ctx):
     return issues
 
 
+def live_bracket_balance(text, judge):
+    """{} ( ) [ ] balance of the code the compiler sees: comments, strings and
+    disabled #ifdef branches are left out. Disabled branches have to go, or
+    deleting one that opens a brace its #else closes (tests/unifdef.py does
+    that) reads as a dropped bracket."""
+    s = strip_code(text)
+    dead = dead_regions(s, judge)
+    s = "\n".join("" if i in dead else l for i, l in enumerate(s.split("\n"), start=1))
+    return (s.count("{") - s.count("}"),
+            s.count("(") - s.count(")"),
+            s.count("[") - s.count("]"))
+
+
 def check_bracket_balance(files, ctx):
     """Brace/paren/bracket balance changed relative to git HEAD.
 
     Absolute balance is NOT zero in these files -- they contain #ifdef/#else
     blocks with intentionally unbalanced braces -- so only the delta against
-    HEAD is meaningful.
+    HEAD is meaningful. Only live code is counted (live_bracket_balance).
     """
     issues = []
     cand = [p for p in files if p.endswith((".cpp", ".h", ".hpp", ".inl"))]
@@ -633,13 +646,8 @@ def check_bracket_balance(files, ctx):
                 stderr=subprocess.PIPE, timeout=20)
         except (subprocess.CalledProcessError, OSError):
             continue  # new file, or no git -- nothing to compare against
-        def bal(txt):
-            s = strip_code(txt)
-            return (s.count("{") - s.count("}"),
-                    s.count("(") - s.count(")"),
-                    s.count("[") - s.count("]"))
-        a = bal(head.decode("utf-8", errors="replace"))
-        b = bal(ctx.sources[p])
+        a = live_bracket_balance(head.decode("utf-8", errors="replace"), ctx.judge_flag)
+        b = live_bracket_balance(ctx.sources[p], ctx.judge_flag)
         if a != b:
             issues.append(Issue("FAIL", p, 0,
                 "bracket balance changed vs HEAD: {} ( ) [ ] delta %s -- an "
@@ -904,6 +912,17 @@ def self_test():
     good = changed["x.cpp"] == {11, 12, 42} and [i.line for i in kept] == [11, 42, 0]
     if not good: ok = False
     print("   staged/changed-lines-only    %s" % ("ok" if good else "MISFIRE %s" % changed))
+
+    # 13. bracket balance ignores disabled branches, so resolving an #ifdef
+    #     whose branches each hold half of a brace pair is not a dropped bracket
+    j = {"AUI_OFF": False}.get
+    before = "#ifdef AUI_OFF\n\tif(a) {\n#else\n\tif(b) {\n#endif\n\t}\n"
+    after = "\tif(b) {\n\t}\n"
+    dropped = "\tif(b)\n\t}\n"
+    good = (live_bracket_balance(before, j) == live_bracket_balance(after, j)
+            and live_bracket_balance(dropped, j) != live_bracket_balance(after, j))
+    if not good: ok = False
+    print("   bracket_balance/live-only    %s" % ("ok" if good else "MISFIRE"))
 
     print("self-test:", "PASSED" if ok else "FAILED")
     return 0 if ok else 1
