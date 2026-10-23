@@ -117,11 +117,7 @@ void CvUnitCycler::Rebuild(CvUnit *pkStartUnit /* = NULL */)
 }
 
 //	---------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvUnitCycler::AddUnit(int)
-#else
 void CvUnitCycler::AddUnit(int /*iID*/)
-#endif
 {
 	Rebuild();
 }
@@ -205,13 +201,7 @@ CvUnit *CvUnitCycler::Cycle(CvUnit* pUnit, bool bForward, bool bWorkers, bool* p
 
 		while (true)
 		{
-#ifdef AUI_WARNING_FIXES
-			if (pUnitNode)
-			{
-				pLoopUnit = m_pkPlayer->getUnit(pUnitNode->m_data);
-#else
 			pLoopUnit = m_pkPlayer->getUnit(pUnitNode->m_data);
-#endif
 			CvAssertMsg(pLoopUnit, "LoopUnit is not assigned a valid value");
 
 			if (pLoopUnit && pLoopUnit->ReadyToSelect())
@@ -229,9 +219,6 @@ CvUnit *CvUnitCycler::Cycle(CvUnit* pUnit, bool bForward, bool bWorkers, bool* p
 					return pLoopUnit.pointer();
 				}
 			}
-#ifdef AUI_WARNING_FIXES
-			}
-#endif
 
 			if (bForward)
 			{

@@ -185,9 +185,7 @@ CvUnit::CvUnit() :
 	, m_iNearbyEnemyCombatRange(0)
 	, m_iSapperCount(0)
 	, m_iCanHeavyCharge(0)
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	, m_iHeavyChargeDownhill(0)
-#endif
 
 	, m_iNumExoticGoods(0)
 	, m_iAdjacentModifier("CvUnit::m_iAdjacentModifier", m_syncArchive)
@@ -255,12 +253,8 @@ CvUnit::CvUnit() :
 	, m_iFriendlyLandsModifier("CvUnit::m_iFriendlyLandsModifier", m_syncArchive)
 	, m_iFriendlyLandsAttackModifier("CvUnit::m_iFriendlyLandsAttackModifier", m_syncArchive)
 	, m_iOutsideFriendlyLandsModifier("CvUnit::m_iOutsideFriendlyLandsModifier", m_syncArchive)
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	, m_iGoldenAgeForeignAttackBonus("CvUnit::m_iGoldenAgeForeignAttackBonus", m_syncArchive)
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	, m_iCombatStrengthNearFriendlyMinor("CvUnit::m_iCombatStrengthNearFriendlyMinor", m_syncArchive)
-#endif
 	, m_iNumInterceptions("CvUnit::m_iNumInterceptions", m_syncArchive)
 	, m_iMadeInterceptionCount("CvUnit::m_iMadeInterceptionCount", m_syncArchive)
 	, m_iEverSelectedCount(0)
@@ -278,15 +272,6 @@ CvUnit::CvUnit() :
 	, m_eGreatWork(NO_GREAT_WORK)
 	, m_iTourismBlastStrength(0) // GJS - new research bulb amount value
 	, m_iResearchBulbAmount(0)
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
-	, m_bCanInstahealThisTurn(true)
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	, m_bIsInterceptBlockedUntilEndTurn("CvUnit::m_bIsInterceptBlockedUntilEndTurn", m_syncArchive)
-#endif
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	, m_bIsIgnoreExpended("CvUnit::m_bIsIgnoreExpended", m_syncArchive)
-#endif
 	, m_bPromotionReady("CvUnit::m_bPromotionReady", m_syncArchive)
 	, m_bDeathDelay("CvUnit::m_bDeathDelay", m_syncArchive)
 	, m_bCombatFocus("CvUnit::m_bCombatFocus", m_syncArchive)
@@ -365,16 +350,8 @@ CvUnit::~CvUnit()
 	FSerialization::unitsToCheck.erase(this);
 	if(!gDLL->GetDone() && GC.IsGraphicsInitialized())  // don't need to remove entity when the app is shutting down, or crash can occur
 	{
-#ifdef AUI_WARNING_FIXES
-		try
-		{
-#endif
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
 		gDLL->GameplayUnitDestroyed(pDllUnit.get());
-#ifdef AUI_WARNING_FIXES
-		}
-		catch (int) {}
-#endif
 	}
 
 	if (m_iMapLayer != DEFAULT_UNIT_MAP_LAYER)
@@ -387,34 +364,19 @@ CvUnit::~CvUnit()
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /*= DEFAULT_UNIT_MAP_LAYER*/, int iNumGoodyHutsPopped, bool bIsGifted)
-{
-	initWithNameOffset(iID, eUnit, -1, eUnitAI, eOwner, iX, iY, eFacingDirection, bNoMove, bSetupGraphical, iMapLayer, iNumGoodyHutsPopped, bIsGifted);
-#else
 void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /*= DEFAULT_UNIT_MAP_LAYER*/, int iNumGoodyHutsPopped)
 {
 	initWithNameOffset(iID, eUnit, -1, eUnitAI, eOwner, iX, iY, eFacingDirection, bNoMove, bSetupGraphical, iMapLayer, iNumGoodyHutsPopped);
-#endif
 }
 
 // ---------------------------------------------------------------------------------
 //	--------------------------------------------------------------------------------
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer, int iNumGoodyHutsPopped, bool bIsGifted)
-#else
 void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer, int iNumGoodyHutsPopped)
-#endif
 {
 	VALIDATE_OBJECT
 	CvString strBuffer;
 	int iUnitName;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-	int iJ;
-#else
 	int iI;
-#endif
 
 	CvAssert(NO_UNIT != eUnit);
 
@@ -432,7 +394,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 
 	// If this is a hovering unit, we must add that promotion before setting XY, or else it'll get the embark promotion (which we don't want)
 	PromotionTypes ePromotion;
-#ifndef AUI_UNIT_FIX_HOVERING_EMBARK
 	for(iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
 		if(getUnitInfo().GetFreePromotions(iI))
@@ -443,7 +404,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 				setHasPromotion(ePromotion, true);
 		}
 	}
-#endif
 
 	// Set the layer of the map the unit resides
 	m_iMapLayer = iMapLayer;
@@ -466,10 +426,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	plot()->updateCenterUnit();
 
 	SetGreatWork(NO_GREAT_WORK);
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	if (!bIsGifted)
-	{
-#endif
 	iUnitName = GC.getGame().getUnitCreatedCount(getUnitType());
 	int iNumNames = getUnitInfo().GetNumUnitNames();
 	if(iUnitName < iNumNames)
@@ -479,15 +435,9 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			iNameOffset = GC.getGame().getJonRandNum(iNumNames, "Unit name selection");
 		}
 	
-#ifdef AUI_WARNING_FIXES
-		for (iJ = 0; iJ < iNumNames; iJ++)
-		{
-			int iIndex = (iNameOffset + iJ) % iNumNames;
-#else
 		for(iI = 0; iI < iNumNames; iI++)
 		{
 			int iIndex = (iNameOffset + iI) % iNumNames;
-#endif
 			CvString strName = getUnitInfo().GetUnitNames(iIndex);
 			if(!GC.getGame().isGreatPersonBorn(strName))
 			{
@@ -498,9 +448,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			}
 		}
 	}
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	}
-#endif
 
 	setGameTurnCreated(GC.getGame().getGameTurn());
 
@@ -527,11 +474,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	kPlayer.changeExtraUnitCost(getUnitInfo().GetExtraMaintenanceCost());
 
 	// Add Resource Quantity to Used
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		if(getUnitInfo().GetResourceQuantityRequirement(iResourceLoop) > 0)
 		{
@@ -556,9 +499,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		{
 			ePromotion = (PromotionTypes) iI;
 
-#ifndef AUI_UNIT_FIX_HOVERING_EMBARK
 			if(!GC.getPromotionInfo(ePromotion)->IsHoveringUnit())	// Hovering units handled above
-#endif
 				setHasPromotion(ePromotion, true);
 		}
 	}
@@ -567,15 +508,9 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	if(unitCombatType != NO_UNITCOMBAT)
 	{
 		// Any free Promotions to apply?
-#ifdef AUI_WARNING_FIXES
-		for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-		{
-			const PromotionTypes promotionID = (PromotionTypes)iI;
-#else
 		for(int iJ = 0; iJ < GC.getNumPromotionInfos(); iJ++)
 		{
 			const PromotionTypes promotionID = (PromotionTypes)iJ;
-#endif
 			if(kPlayer.GetPlayerTraits()->HasFreePromotionUnitCombat(promotionID, unitCombatType))
 			{
 				setHasPromotion(promotionID, true);
@@ -694,7 +629,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			if (eReligion > RELIGION_PANTHEON)
 			{
 				GetReligionData()->SetReligion(eReligion);
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 				int iSpreadsLeft = getUnitInfo().GetReligionSpreads();
 				if (!getUnitInfo().IsFoundReligion())
 				{
@@ -710,9 +644,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 					
 				}
 				GetReligionData()->SetSpreadsLeft(iSpreadsLeft);
-#else
-				GetReligionData()->SetSpreadsLeft(getUnitInfo().GetReligionSpreads() + pPlotCity->GetCityBuildings()->GetMissionaryExtraSpreads());
-#endif
 				GetReligionData()->SetReligiousStrength(getUnitInfo().GetReligiousStrength());
 			}
 		}
@@ -731,30 +662,23 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	int iTourism = kPlayer.GetPlayerPolicies()->GetTourismFromUnitCreation((UnitClassTypes)(getUnitInfo().GetUnitClassType()));
 	if (iTourism > 0)
 	{
-#ifdef NQ_FIX_ADD_TOURISM_GAME_SPEED_MOD
 		iTourism = iTourism * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
-#endif
 		kPlayer.GetCulture()->AddTourismAllKnownCivs(iTourism);
 	}
 
-#if defined(NQ_SCIENCE_PER_GREAT_PERSON_BORN) || defined(NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES) || defined(NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES)
 	if (IsGreatPerson())
 	{
 		int iScienceBonus = 0;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 		int iScienceBonusPerEra = kPlayer.GetPlayerTraits()->GetSciencePerGreatPersonBorn();
 		if (iScienceBonusPerEra != 0)
 		{
 			iScienceBonus += iScienceBonusPerEra * (kPlayer.GetCurrentEra() + 1);
 		}
-#endif
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES
 		int iScienceBonusFromPolicies = kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_SCIENCE_PER_GREAT_PERSON_BORN);
 		if (iScienceBonusFromPolicies != 0)
 		{
 			iScienceBonus += iScienceBonusFromPolicies;
 		}
-#endif
 
 		if (iScienceBonus > 0)
 		{
@@ -785,7 +709,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			}
 		}
 
-#ifdef NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES
 		for (int iMinorCivLoop = MAX_MAJOR_CIVS; iMinorCivLoop < MAX_CIV_PLAYERS; iMinorCivLoop++)
 		{
 			PlayerTypes eMinorCivLoop = (PlayerTypes) iMinorCivLoop;
@@ -794,9 +717,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 				GET_PLAYER(eMinorCivLoop).GetMinorCivAI()->ChangeFriendshipWithMajor(kPlayer.GetID(), kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN));
 			}
 		}
-#endif
 	}
-#endif
 
 	// Recon unit? If so, he sees what's around him
 	if(IsRecon())
@@ -824,11 +745,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	}
 
 	// Message for World Unit being born
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	if (!bIsGifted && isWorldUnitClass((UnitClassTypes)(getUnitInfo().GetUnitClassType())))
-#else
 	if(isWorldUnitClass((UnitClassTypes)(getUnitInfo().GetUnitClassType())))
-#endif
 	{
 		for(iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -865,11 +782,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	kPlayer.UpdateUnitProductionMaintenanceMod();
 
 	// Minor Civ quest
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	if (!bIsGifted && !kPlayer.isMinorCiv() && !isBarbarian())
-#else
 	if(!kPlayer.isMinorCiv() && !isBarbarian())
-#endif
 	{
 		PlayerTypes eMinor;
 		for(int iMinorCivLoop = MAX_MAJOR_CIVS; iMinorCivLoop < MAX_CIV_PLAYERS; iMinorCivLoop++)
@@ -883,9 +796,6 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		}
 	}
 
-#ifdef NQM_UNIT_FIX_NO_INSTAHEAL_ON_CREATION_TURN
-	setCanInstahealThisTurn(false);
-#endif
 
 	if(bSetupGraphical)
 		setupGraphical();
@@ -1035,9 +945,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iFaithFromKills = 0;
 	m_iSapperCount = 0;
 	m_iCanHeavyCharge = 0;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	m_iHeavyChargeDownhill = 0;
-#endif
 	m_iNumExoticGoods = 0;
 	m_bIsPillageRangedAttack = false;
 	m_iTacticalAIPlotX = INVALID_PLOT_COORD;
@@ -1051,9 +959,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iGreatGeneralModifier = 0;
 	m_iGreatGeneralReceivesMovementCount = 0;
 	m_iEmbarkedUnitReceivesMovementCount = 0; // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	m_iGreatGeneralOnOrAdjacentConfersMovement = 0;
-#endif
 	m_iGreatGeneralCombatModifier = 0;
 	m_iIgnoreGreatGeneralBenefit = 0;
 	m_iIgnoreZOC = 0;
@@ -1087,15 +993,6 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bAITurnProcessed = false;
 	m_bWaitingForMove = false;
 	m_eTacticalMove = NO_TACTICAL_MOVE;
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
-	m_bCanInstahealThisTurn = true;
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	m_bIsInterceptBlockedUntilEndTurn = false;
-#endif
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	m_bIsIgnoreExpended = false;
-#endif
 
 	m_eOwner = eOwner;
 	m_eOriginalOwner = eOwner;
@@ -1159,11 +1056,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 		m_extraTerrainAttackPercent.resize(GC.getNumTerrainInfos());
 		m_extraTerrainDefensePercent.resize(GC.getNumTerrainInfos());
 
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumTerrainInfos(); i++)
-#else
 		for(int i = 0; i < GC.getNumTerrainInfos(); i++)
-#endif
 		{
 			m_terrainDoubleMoveCount.setAt(i,0);
 			m_terrainImpassableCount.setAt(i,0);
@@ -1182,11 +1075,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 		m_extraFeatureDefensePercent.resize(GC.getNumFeatureInfos());
 		m_extraFeatureAttackPercent.resize(GC.getNumFeatureInfos());
 
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumFeatureInfos(); i++)
-#else
 		for(int i = 0; i < GC.getNumFeatureInfos(); i++)
-#endif
 		{
 			m_featureDoubleMoveCount.setAt(i,0);
 			m_featureImpassableCount.setAt(i,0);
@@ -1197,22 +1086,14 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 		CvAssertMsg((0 < GC.getNumUnitCombatClassInfos()), "GC.getNumUnitCombatClassInfos() is not greater than zero but an array is being allocated in CvUnit::reset");
 		m_extraUnitCombatModifier.clear();
 		m_extraUnitCombatModifier.resize(GC.getNumUnitCombatClassInfos());
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumUnitCombatClassInfos(); i++)
-#else
 		for(int i = 0; i < GC.getNumUnitCombatClassInfos(); i++)
-#endif
 		{
 			m_extraUnitCombatModifier.setAt(i,0);
 		}
 
 		m_unitClassModifier.clear();
 		m_unitClassModifier.resize(GC.getNumUnitClassInfos());
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumUnitClassInfos(); i++)
-#else
 		for(int i = 0; i < GC.getNumUnitClassInfos(); i++)
-#endif
 		{
 			CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo((UnitClassTypes)i);
 			if(!pkUnitClassInfo)
@@ -1322,11 +1203,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 	pPlot = plot();
 
 	// Transfer Promotions over
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#endif
 	{
 		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
 		CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -1335,13 +1212,9 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 			bool bGivePromotion = false;
 
 			// Old unit has the promotion
-#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
 			// Embarkation only carries over if the new unit could have gotten it on its own (an Anti-Tank Gun upgrading into a Helicopter loses it)
 			if(pUnit->isHasPromotion(ePromotion) && !pkPromotionInfo->IsLostWithUpgrade() &&
 			        (!pkPromotionInfo->IsAllowsEmbarkation() || ::IsPromotionValidForUnitCombatType(ePromotion, getUnitType()) || ::IsPromotionValidForCivilianUnitType(ePromotion, getUnitType())))
-#else
-			if(pUnit->isHasPromotion(ePromotion) && !pkPromotionInfo->IsLostWithUpgrade())
-#endif
 			{
 				bGivePromotion = true;
 			}
@@ -1372,30 +1245,6 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 	SetBeenPromotedFromGoody(pUnit->IsHasBeenPromotedFromGoody());
 	SetTourismBlastStrength(pUnit->GetTourismBlastStrength());
 	m_iAttacksMade = pUnit->m_iAttacksMade;
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	SetResearchBulbAmount(pUnit->GetResearchBulbAmount());
-	SetGreatWork(pUnit->GetGreatWork());
-	m_iAttacksMade = pUnit->m_iAttacksMade;
-	m_iMadeInterceptionCount = pUnit->m_iMadeInterceptionCount;
-	setSetUpForRangedAttack(pUnit->isSetUpForRangedAttack());
-
-	if (pUnit->getOwner() != pUnit->GetOriginalOwner())
-	{
-		SetOriginalOwner(pUnit->GetOriginalOwner());
-	}
-
-	SetImmobile(pUnit->IsImmobile());
-
-	GetReligionData()->SetReligion(pUnit->GetReligionData()->GetReligion());
-	GetReligionData()->SetSpreadsLeft(pUnit->GetReligionData()->GetSpreadsLeft());
-	GetReligionData()->SetReligiousStrength(pUnit->GetReligionData()->GetReligiousStrength());
-#endif
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
-	setCanInstahealThisTurn(pUnit->canInstahealThisTurn());
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	setIsInterceptBlockedUntilEndTurn(pUnit->isInterceptBlockedUntilEndTurn());
-#endif
 
 	if (pUnit->getUnitInfo().GetNumExoticGoods() > 0)
 	{
@@ -1437,9 +1286,6 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 		}
 	}
 
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	SetIgnoreExpended(pUnit->IsIgnoreExpended());
-#endif
 
 	pUnit->kill(true);
 }
@@ -1475,13 +1321,11 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		}
 	}
 
-#ifdef ENHANCED_GRAPHS
 	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
 		GET_PLAYER(ePlayer).ChangeNumKilledUnits(1);
 		GET_PLAYER(getOwner()).ChangeNumLostUnits(1);
 	}
-#endif
 
 	auto_ptr<ICvUnit1> pDllThisUnit = GC.WrapUnitPointer(this);
 
@@ -1510,9 +1354,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 				*pkEntry++ = *pUnitNode;
 				pUnitNode = pPlot->nextUnitNode(pUnitNode);
 			}
-#ifndef AUI_WARNING_FIXES
 		}
-#endif
 
 		for(uint i = 0; i < uiOldUnitCount; i++)
 		{
@@ -1540,13 +1382,8 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 			}
 		}
 
-#ifndef AUI_WARNING_FIXES
 		if(pkOldUnits)
-#endif
 			_freea(pkOldUnits);
-#ifdef AUI_WARNING_FIXES
-		}
-#endif
 	}
 	// If a player killed this Unit...
 	if(ePlayer != NO_PLAYER)
@@ -1706,11 +1543,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		pPlot->removeUnit(this, false);
 
 	// Remove Resource Quantity from Used
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		if(getUnitInfo().GetResourceQuantityRequirement(iResourceLoop) > 0)
 		{
@@ -1843,24 +1676,10 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 						if (!pkCapturedUnit->jumpToNearestValidPlot())
 						{
 							pkCapturedUnit->kill(true);
-#ifdef AUI_PLAYER_FIX_ENSURE_NO_CS_SETTLER
-							return NULL;
-#else
 							pkCapturedUnit = NULL;
-#endif
 						}
 					}
 
-#ifdef AUI_PLAYER_FIX_ENSURE_NO_CS_SETTLER
-					{
-						pkCapturedUnit->finishMoves();
-
-						// Minor civs can't capture settlers, ever!
-						if (GET_PLAYER(pkCapturedUnit->getOwner()).isMinorCiv() && (pkCapturedUnit->isFound() || pkCapturedUnit->IsFoundAbroad()))
-						{
-							pkCapturedUnit->kill(false);
-							return NULL;
-#else
 					bool bDisbanded = false;
 					if (pkCapturedUnit != NULL)
 					{
@@ -1872,7 +1691,6 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 							bDisbanded = true;
 							pkCapturedUnit->kill(false);
 							pkCapturedUnit = NULL;
-#endif
 						}
 					}
 
@@ -1915,11 +1733,7 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 						}
 
 						// Take it automatically!
-#ifdef AUI_PLAYER_FIX_ENSURE_NO_CS_SETTLER
-						else if (!bShowingHumanPopup && !pkCapturedUnit->isBarbarian())	// Don't process if the AI decided to disband the unit, or the barbs captured something
-#else
 						else if(!bShowingHumanPopup && !bDisbanded && pkCapturedUnit != NULL && !pkCapturedUnit->isBarbarian())	// Don't process if the AI decided to disband the unit, or the barbs captured something
-#endif
 						{
 							// If the unit originally belonged to us, we've already done what we needed to do
 							if(kCaptureDef.eCapturingPlayer != kCaptureDef.eOriginalOwner)
@@ -1936,9 +1750,7 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 					else
 					{
 						// restore combat units at some percentage of their original health
-#ifndef AUI_PLAYER_FIX_ENSURE_NO_CS_SETTLER
 						if (pkCapturedUnit != NULL)
-#endif
 						{
 							int iCapturedHealth = (pkCapturedUnit->GetMaxHitPoints() * GC.getCOMBAT_CAPTURE_HEALTH()) / 100;
 							pkCapturedUnit->setDamage(iCapturedHealth);
@@ -1948,27 +1760,12 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 					if(kCaptureDef.eCapturingPlayer == GC.getGame().getActivePlayer())
 					{
 						CvString strBuffer;
-#ifdef AUI_WARNING_FIXES
-						CvUnitEntry* pUnitInfo = GC.getUnitInfo(kCaptureDef.eCaptureUnitType);
-						if (pUnitInfo)
-						{
-							if (kCaptureDef.eOriginalOwner == kCaptureDef.eCapturingPlayer)
-							{
-								//player recaptured a friendly unit
-								strBuffer = GetLocalizedText("TXT_KEY_MISC_YOU_RECAPTURED_UNIT", pUnitInfo->GetTextKey());
-							}
-							else
-							{
-								strBuffer = GetLocalizedText("TXT_KEY_MISC_YOU_CAPTURED_UNIT", pUnitInfo->GetTextKey());
-							}
-#else
 						if(kCaptureDef.eOriginalOwner == kCaptureDef.eCapturingPlayer){
 							//player recaptured a friendly unit
 							strBuffer = GetLocalizedText("TXT_KEY_MISC_YOU_RECAPTURED_UNIT", GC.getUnitInfo(kCaptureDef.eCaptureUnitType)->GetTextKey());
 						}
 						else{
 							strBuffer = GetLocalizedText("TXT_KEY_MISC_YOU_CAPTURED_UNIT", GC.getUnitInfo(kCaptureDef.eCaptureUnitType)->GetTextKey());
-#endif
 						}
 						DLLUI->AddUnitMessage(0, IDInfo(kCaptureDef.eCapturingPlayer, pkCapturedUnit->GetID()), kCaptureDef.eCapturingPlayer, true, GC.getEVENT_MESSAGE_TIME(), strBuffer/*, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, GC.getUnitInfo(eCaptureUnitType)->GetButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX(), pPlot->getY()*/);
 					}
@@ -2000,7 +1797,6 @@ void CvUnit::doTurn()
 
 	testPromotionReady();
 
-#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
 	// A Helicopter upgraded under an older version may still carry embark promotions or be embarked
 	if(IsHoveringUnit() && (GetEmbarkAbilityCount() > 0 || isEmbarked()))
 	{
@@ -2019,7 +1815,6 @@ void CvUnit::doTurn()
 			disembark(plot());
 		}
 	}
-#endif
 
 	FeatureTypes eFeature = plot()->getFeatureType();
 	if(NO_FEATURE != eFeature)
@@ -2030,13 +1825,11 @@ void CvUnit::doTurn()
 		}
 	}
 
-#ifndef NQM_UNIT_FIX_FORTIFY_BONUS_RECEIVED_END_OF_TURN_NOT_INSTANTLY // Moved to CvPlayer::setTurnActive()'s "false" section so that it happens when the player ends their turn
 	// Only increase our Fortification level if we've actually been told to Fortify
 	if(IsFortifiedThisTurn())
 	{
 		changeFortifyTurns(1);
 	}
-#endif
 
 	// Recon unit? If so, he sees what's around him
 	if(IsRecon())
@@ -2550,9 +2343,6 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 	}
 
 	bool bAllowsWalkWater = enterPlot.IsAllowsWalkWater();
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	bAllowsWalkWater = bAllowsWalkWater || (IsHoveringUnit() && enterPlot.isWater() && enterPlot.getTerrainType() != GC.getDEEP_WATER_TERRAIN());
-#endif
 	if (enterPlot.isWater() && (bMoveFlags & CvUnit::MOVEFLAG_STAY_ON_LAND) && !bAllowsWalkWater)
 	{
 		return false;
@@ -2647,7 +2437,6 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 						return false;
 					}
 				}
-#ifndef AUI_UNIT_FIX_HOVERING_EMBARK
 				// Does the unit hover above coast?
 				else if(IsHoveringUnit())
 				{
@@ -2656,7 +2445,6 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 						return false;
 					}
 				}
-#endif
 				else
 				{
 					return false;
@@ -2670,11 +2458,7 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, byte bMoveFlags) const
 
 			if(bEmbarked)
 			{
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-				if ((!IsHoveringUnit() && !enterPlot.isWater()) || (IsHoveringUnit() && enterPlot.getTerrainType() != GC.getDEEP_WATER_TERRAIN()))
-#else
 				if(!enterPlot.isWater())
-#endif
 				{
 					return false;
 				}
@@ -2834,23 +2618,11 @@ bool CvUnit::willRevealByMove(const CvPlot& plot) const
 	int iVisRange = visibilityRange();
 	TeamTypes eTeam = getTeam();
 	int iRange = iVisRange + 1;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(plot.getX(), plot.getY(), iDX, iDY);
-#else
 	for(int i = -iRange; i <= iRange; ++i)
 	{
 		for(int j = -iRange; j <= iRange; ++j)
 		{
 			CvPlot* pLoopPlot = ::plotXYWithRangeCheck(plot.getX(), plot.getY(), i, j, iRange);
-#endif
 			if(NULL != pLoopPlot)
 			{
 				if(!pLoopPlot->isRevealed(eTeam) && plot.canSeePlot(pLoopPlot, eTeam, iVisRange, NO_DIRECTION))
@@ -2865,25 +2637,11 @@ bool CvUnit::willRevealByMove(const CvPlot& plot) const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags, bool bCanEnterTerrain, bool bIsPrecalcCanEnterTerrain) const
-#else
 bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
-#endif
 {
 	VALIDATE_OBJECT
 	TeamTypes ePlotTeam;
 
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-	if (bIsPrecalcCanEnterTerrain && !bCanEnterTerrain)
-	{
-		return false;
-	}
-#endif
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-	// This check gets called so many times it's probably faster just to store the result into a bool
-	bool bMoveFlagAttack = (bMoveFlags & MOVEFLAG_ATTACK);
-#endif
 
 	if(atPlot(plot))
 	{
@@ -2906,25 +2664,10 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 	if(bMoveFlags & MOVEFLAG_DESTINATION)
 	{
 		// Don't let another player's unit inside someone's city
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_CITY_ATTACK_BLOCKER
-		if (plot.isCity() && plot.isRevealed(getTeam()))
-		{
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-			if ((bMoveFlagAttack || (bMoveFlags & MOVEFLAG_DECLARE_WAR)) == (plot.getPlotCity()->getOwner() == getOwner()))
-#else
-			if (((bMoveFlags & MOVEFLAG_ATTACK) || (bMoveFlags & MOVEFLAG_DECLARE_WAR)) == (plot.getPlotCity()->getOwner() == getOwner()))
-#endif
-				return false;
-#else
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-		if (!bMoveFlagAttack && !(bMoveFlags & MOVEFLAG_DECLARE_WAR))
-#else
 		if(!(bMoveFlags & MOVEFLAG_ATTACK) && !(bMoveFlags & MOVEFLAG_DECLARE_WAR))
-#endif
 		{
 			if(plot.isCity() && plot.getPlotCity()->getOwner() != getOwner())
 				return false;
-#endif
 		}
 
 		// Check to see if any units are present at this full-turn move plot (borrowed from CvGameCoreUtils::pathDestValid())
@@ -2938,9 +2681,6 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 		}
 	}
 
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-	if (bMoveFlagAttack)
-#else
 	if(isNoCapture())
 	{
 		if(!(bMoveFlags & MOVEFLAG_ATTACK))
@@ -2953,7 +2693,6 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 	}
 
 	if(bMoveFlags & MOVEFLAG_ATTACK)
-#endif
 	{
 		if(isOutOfAttacks())
 		{
@@ -2966,46 +2705,26 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 			return false;
 		}
 	}
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-	else if (isNoCapture() && plot.isEnemyCity(*this))
-	{
-		return false;
-	}
-#endif
 
 	// Can't enter an enemy city until it's "defeated"
 	if(plot.isEnemyCity(*this))
 	{
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-		if (bMoveFlagAttack)
-#else
 		if(plot.getPlotCity()->getDamage() < plot.getPlotCity()->GetMaxHitPoints() && !(bMoveFlags & MOVEFLAG_ATTACK))
 		{
 			return false;
 		}
 		if(bMoveFlags & MOVEFLAG_ATTACK)
-#endif
 		{
 			if(getDomainType() == DOMAIN_AIR)
 				return false;
 			if(isHasPromotion((PromotionTypes)GC.getPROMOTION_ONLY_DEFENSIVE()))
 				return false;	// Can't advance into an enemy city
 		}
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-		else if (plot.getPlotCity()->getDamage() < plot.getPlotCity()->GetMaxHitPoints())
-		{
-			return false;
-		}
-#endif
 	}
 
 	if(getDomainType() == DOMAIN_AIR)
 	{
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-		if (bMoveFlagAttack)
-#else
 		if(bMoveFlags & MOVEFLAG_ATTACK)
-#endif
 		{
 			if(!canRangeStrikeAt(plot.getX(), plot.getY()))
 			{
@@ -3015,22 +2734,14 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 	}
 	else
 	{
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-		if (bMoveFlagAttack)
-#else
 		if(bMoveFlags & MOVEFLAG_ATTACK)
-#endif
 		{
 			if(!IsCanAttack())  // trying to give an attack order to a unit that can't fight. That doesn't work!
 			{
 				return false;
 			}
 
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-			if (getDomainType() == DOMAIN_LAND && plot.isWater() && !canMoveAllTerrain() && (!IsHoveringUnit() || plot.getTerrainType() == GC.getDEEP_WATER_TERRAIN()) && !plot.IsAllowsWalkWater())
-#else
 			if(getDomainType() == DOMAIN_LAND && plot.isWater() && !canMoveAllTerrain() && !plot.IsAllowsWalkWater())
-#endif
 			{
 				return false;
 			}
@@ -3082,21 +2793,12 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 
 				if(!bCanAdvanceOnDeadUnit)
 				{
-#ifdef AUI_UNIT_FIX_CAN_MOVE_INTO_OPTIMIZED
-					if (!plot.isVisibleEnemyUnit(this))
-					{
-						// Prevent an attack from failing if a city is empty but still an "enemy" capable of being attacked (this wouldn't happen before in Civ 4)
-						if (!plot.isEnemyCity(*this))
-						{
-							if (plot.isVisibleOtherUnit(getOwner()) == (plot.getPlotCity() && !isNoCapture()))
-#else
 					if(plot.isVisibleEnemyUnit(this) != (bMoveFlags & MOVEFLAG_ATTACK))
 					{
 						// Prevent an attack from failing if a city is empty but still an "enemy" capable of being attacked (this wouldn't happen before in Civ 4)
 						if(!(bMoveFlags & MOVEFLAG_ATTACK) || !plot.isEnemyCity(*this))
 						{
 							if(!(bMoveFlags & MOVEFLAG_DECLARE_WAR) || (plot.isVisibleOtherUnit(getOwner()) != (bMoveFlags & MOVEFLAG_ATTACK) && !((bMoveFlags & MOVEFLAG_ATTACK) && plot.getPlotCity() && !isNoCapture())))
-#endif
 							{
 								return false;
 							}
@@ -3130,9 +2832,6 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 		else //if !(bMoveFlags & MOVEFLAG_ATTACK)
 		{
 			bool bEmbarkedAndAdjacent = false;
-#ifndef AUI_UNIT_FIX_RADAR
-			bool bEnemyUnitPresent = false;
-#endif
 
 			// Without this code, Embarked Units can move on top of enemies because they have no visibility
 			if(isEmbarked() || (bMoveFlags & MOVEFLAG_PRETEND_EMBARKED))
@@ -3143,63 +2842,20 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 				}
 			}
 
-#ifdef AUI_UNIT_FIX_RADAR
 			if (!isHuman() || plot.isVisible(getTeam()) || bEmbarkedAndAdjacent)
 			{
 				if (plot.isEnemyCity(*this))
 				{
 					return false;
 				}
-#else
-			bool bPlotContainsCombat = false;
-			if(plot.getNumUnits())
-			{
-#endif
-#ifdef AUI_WARNING_FIXES
-				for (uint iUnitLoop = 0; iUnitLoop < plot.getNumUnits(); iUnitLoop++)
-#else
 				for(int iUnitLoop = 0; iUnitLoop < plot.getNumUnits(); iUnitLoop++)
-#endif
 				{
 					CvUnit* loopUnit = plot.getUnitByIndex(iUnitLoop);
 
-#ifdef AUI_UNIT_FIX_RADAR
 					if (loopUnit && !loopUnit->IsDead() && (GET_TEAM(getTeam()).isAtWar(loopUnit->getTeam()) || loopUnit->isAlwaysHostile(plot)) && !loopUnit->canCoexistWithEnemyUnit(getTeam()))
 						return false;
-#else
-					if(loopUnit && GET_TEAM(getTeam()).isAtWar(plot.getUnitByIndex(iUnitLoop)->getTeam()))
-					{
-						bEnemyUnitPresent = true;
-						if(!loopUnit->IsDead() && loopUnit->isInCombat())
-						{
-							if(loopUnit->getCombatUnit() != this)
-								bPlotContainsCombat = true;
-						}
-						break;
-					}
-#endif
 				}
 			}
-#ifndef AUI_UNIT_FIX_RADAR
-
-			if(bPlotContainsCombat)
-			{
-				return false;		// Can't enter a plot that contains combat that doesn't involve us.
-			}
-
-			if(!isHuman() || plot.isVisible(getTeam()) || bEmbarkedAndAdjacent)
-			{
-				if(plot.isEnemyCity(*this))
-				{
-					return false;
-				}
-
-				if(plot.isVisibleEnemyUnit(this) || (bEmbarkedAndAdjacent && bEnemyUnitPresent))
-				{
-					return false;
-				}
-			}
-#endif
 		}
 
 		ePlotTeam = ((isHuman()) ? plot.getRevealedTeam(getTeam()) : plot.getTeam());
@@ -3228,11 +2884,7 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 	}
 
 	// Make sure we can enter the terrain.  Somewhat expensive call, so we do this last.
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-	if (!bIsPrecalcCanEnterTerrain && !canEnterTerrain(plot, bMoveFlags))
-#else
 	if(!canEnterTerrain(plot, bMoveFlags))
-#endif
 	{
 		return false;
 	}
@@ -3240,342 +2892,21 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 	return true;
 }
 
-#ifdef AUI_UNIT_FIX_CAN_MOVE_OR_ATTACK_INTO_NO_DUPLICATE_CALLS
-//	--------------------------------------------------------------------------------
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-bool CvUnit::canMoveOrAttackIntoCommon(const CvPlot& plot, byte bMoveFlags, bool bCanEnterTerrain, bool bIsPrecalcCanEnterTerrain) const
-#else
-bool CvUnit::canMoveOrAttackIntoCommon(const CvPlot& plot, byte bMoveFlags) const
-#endif
-{
-	VALIDATE_OBJECT
-	TeamTypes ePlotTeam;
-
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-	if (bIsPrecalcCanEnterTerrain && !bCanEnterTerrain)
-	{
-		return false;
-	}
-#endif
-
-	if (atPlot(plot))
-	{
-		return false;
-	}
-
-	// Cannot move around in unrevealed land freely
-	if (!(bMoveFlags & MOVEFLAG_PRETEND_UNEMBARKED) && isNoRevealMap() && willRevealByMove(plot))
-	{
-		return false;
-	}
-
-	// Barbarians have special restrictions early in the game
-	if (isBarbarian() && (GC.getGame().getGameTurn() < GC.getGame().GetBarbarianReleaseTurn()) && (plot.isOwned()))
-	{
-		return false;
-	}
-
-	// Added in Civ 5: Destination plots can't allow stacked Units of the same type
-	if (bMoveFlags & MOVEFLAG_DESTINATION)
-	{
-		// Check to see if any units are present at this full-turn move plot (borrowed from CvGameCoreUtils::pathDestValid())
-		if (!(bMoveFlags & MOVEFLAG_IGNORE_STACKING) && GC.getPLOT_UNIT_LIMIT() > 0)
-		{
-			// pSelectionGroup has no Team but the HeadUnit does... ???
-			if (plot.isVisible(getTeam()) && plot.getNumFriendlyUnitsOfType(this) >= GC.getPLOT_UNIT_LIMIT())
-			{
-				return FALSE;
-			}
-		}
-	}
-
-	if (getDomainType() != DOMAIN_AIR)
-	{
-		ePlotTeam = ((isHuman()) ? plot.getRevealedTeam(getTeam()) : plot.getTeam());
-
-		if (!canEnterTerritory(ePlotTeam, false /*bIgnoreRightOfPassage*/, plot.isCity(), bMoveFlags & MOVEFLAG_DECLARE_WAR))
-		{
-			CvAssert(ePlotTeam != NO_TEAM);
-
-			if (!(GET_TEAM(getTeam()).canDeclareWar(ePlotTeam)))
-			{
-				return false;
-			}
-
-			if (!isHuman() || !(bMoveFlags & MOVEFLAG_DECLARE_WAR))
-			{
-					return false;
-			}
-		}
-	}
-
-	// Make sure we can enter the terrain.  Somewhat expensive call, so we do this last.
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-	if (!bIsPrecalcCanEnterTerrain && !canEnterTerrain(plot, bMoveFlags))
-#else
-	if (!canEnterTerrain(plot, bMoveFlags))
-#endif
-	{
-		return false;
-	}
-
-	return true;
-}
-
-//	--------------------------------------------------------------------------------
-bool CvUnit::canMoveOrAttackIntoAttackOnly(const CvPlot& plot, byte bMoveFlags) const
-{
-	VALIDATE_OBJECT
-	TeamTypes ePlotTeam;
-	// This check gets called so many times it's probably faster just to store the result into a bool
-	bool bMoveFlagAttack = (bMoveFlags & MOVEFLAG_ATTACK);
-
-	// Added in Civ 5: Destination plots can't allow stacked Units of the same type
-	if (bMoveFlags & MOVEFLAG_DESTINATION)
-	{
-		// Don't let another player's unit inside someone's city
-		if (plot.isCity() && plot.isRevealed(getTeam()))
-		{
-			if ((bMoveFlagAttack || (bMoveFlags & MOVEFLAG_DECLARE_WAR)) == (plot.getPlotCity()->getTeam() == getTeam()))
-				return false;
-		}
-	}
-
-	if (bMoveFlagAttack)
-	{
-		if (isOutOfAttacks())
-		{
-			return false;
-		}
-
-		// Does unit only attack cities?
-		if (IsCityAttackOnly() && !plot.isEnemyCity(*this) && plot.getBestDefender(NO_PLAYER))
-		{
-			return false;
-		}
-	}
-
-	// Can't enter an enemy city until it's "defeated"
-	if (plot.isEnemyCity(*this))
-	{
-		if (bMoveFlagAttack)
-		{
-			if (getDomainType() == DOMAIN_AIR)
-				return false;
-			if (isHasPromotion((PromotionTypes)GC.getPROMOTION_ONLY_DEFENSIVE()))
-				return false;	// Can't advance into an enemy city
-		}
-		else if (isNoCapture())
-		{
-			return false;
-		}
-		else if (plot.getPlotCity()->getDamage() < plot.getPlotCity()->GetMaxHitPoints())
-		{
-			return false;
-		}
-	}
-
-	if (getDomainType() == DOMAIN_AIR)
-	{
-		if (bMoveFlagAttack)
-		{
-			if (!canRangeStrikeAt(plot.getX(), plot.getY()))
-			{
-				return false;
-			}
-		}
-	}
-	else
-	{
-		if (bMoveFlagAttack)
-		{
-			if (!IsCanAttack())  // trying to give an attack order to a unit that can't fight. That doesn't work!
-			{
-				return false;
-			}
-
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-			if (getDomainType() == DOMAIN_LAND && plot.isWater() && !canMoveAllTerrain() && (!IsHoveringUnit() || plot.getTerrainType() == GC.getDEEP_WATER_TERRAIN()) && !plot.IsAllowsWalkWater())
-#else
-			if (getDomainType() == DOMAIN_LAND && plot.isWater() && !canMoveAllTerrain() && !plot.IsAllowsWalkWater())
-#endif
-			{
-				return false;
-			}
-
-			if (!isHuman() || (plot.isVisible(getTeam())))
-			{
-				// This stuff to the next if statement is to get units to advance into a tile with an enemy if that enemy is dying...
-				bool bCanAdvanceOnDeadUnit = false;
-
-				const IDInfo* pUnitNode = plot.headUnitNode();
-				const CvUnit* pLoopUnit;
-
-				bool bPlotContainsCombat = false;
-				while (pUnitNode != NULL)
-				{
-					pLoopUnit = ::getUnit(*pUnitNode);
-					CvAssertMsg(pLoopUnit, "pUnitNode data should lead to a unit");
-
-					pUnitNode = plot.nextUnitNode(pUnitNode);
-
-					// NULL check is always a good thing to do.
-					if (pLoopUnit)
-					{
-						if (GET_TEAM(getTeam()).isAtWar(GET_PLAYER(pLoopUnit->getOwner()).getTeam()))
-						{
-							if (!pLoopUnit->IsDead() && pLoopUnit->isInCombat())
-							{
-								if (pLoopUnit->getCombatUnit() != this)
-									bPlotContainsCombat = true;
-							}
-
-							if (pLoopUnit->IsDead() || !pLoopUnit->IsCombatUnit())
-							{
-								bCanAdvanceOnDeadUnit = true;
-							}
-							else
-							{
-								bCanAdvanceOnDeadUnit = false;
-								break;
-							}
-						}
-					}
-				}
-
-				if (bPlotContainsCombat)
-				{
-					return false;		// Can't enter a plot that contains combat that doesn't involve us.
-				}
-
-				if (!bCanAdvanceOnDeadUnit)
-				{
-					if (!plot.isVisibleEnemyUnit(this))
-					{
-						// Prevent an attack from failing if a city is empty but still an "enemy" capable of being attacked (this wouldn't happen before in Civ 4)
-						if (!plot.isEnemyCity(*this))
-						{
-							if (plot.isVisibleOtherUnit(getOwner()) == (plot.getPlotCity() && !isNoCapture()))
-							{
-								return false;
-							}
-						}
-					}
-				}
-			}
-
-			if (plot.isVisible(getTeam()))
-			{
-				const UnitHandle pDefender = plot.getBestDefender(NO_PLAYER, getOwner(), this, true);
-				if (pDefender)
-				{
-					if (pDefender->getDamage() >= GetCombatLimit())
-					{
-						return false;
-					}
-
-					// EFB: Check below is not made when capturing civilians
-					else if (pDefender->GetBaseCombatStrength() > 0)	// Note: this value will be 0 for embarked Units
-					{
-						// EFB: Added so units can't come out of cities to attack (but so that units in city's pathing doesn't fail all the time)
-						if (!(bMoveFlags & MOVEFLAG_NOT_ATTACKING_THIS_TURN) && !IsCanAttackWithMoveNow())
-						{
-							return false;
-						}
-					}
-				}
-			}
-		}
-		else //if !bMoveFlagAttack
-		{
-			bool bEmbarkedAndAdjacent = false;
-
-			// Without this code, Embarked Units can move on top of enemies because they have no visibility
-			if (isEmbarked() || (bMoveFlags & MOVEFLAG_PRETEND_EMBARKED))
-			{
-				if (plotDistance(getX(), getY(), plot.getX(), plot.getY()) == 1)
-				{
-					bEmbarkedAndAdjacent = true;
-				}
-			}
-
-			if (!isHuman() || plot.isVisible(getTeam()) || bEmbarkedAndAdjacent)
-			{
-				if (plot.isEnemyCity(*this))
-				{
-					return false;
-				}
-
-#ifdef AUI_WARNING_FIXES
-				for (uint iUnitLoop = 0; iUnitLoop < plot.getNumUnits(); iUnitLoop++)
-#else
-				for (int iUnitLoop = 0; iUnitLoop < plot.getNumUnits(); iUnitLoop++)
-#endif
-				{
-					CvUnit* loopUnit = plot.getUnitByIndex(iUnitLoop);
-
-					if (loopUnit && !loopUnit->IsDead() && (GET_TEAM(getTeam()).isAtWar(loopUnit->getTeam()) || loopUnit->isAlwaysHostile(plot)) && !loopUnit->canCoexistWithEnemyUnit(getTeam()))
-						return false;
-				}
-			}
-		}
-
-		ePlotTeam = ((isHuman()) ? plot.getRevealedTeam(getTeam()) : plot.getTeam());
-
-		if (!canEnterTerritory(ePlotTeam, false /*bIgnoreRightOfPassage*/, plot.isCity(), bMoveFlags & MOVEFLAG_DECLARE_WAR))
-		{
-			CvAssert(ePlotTeam != NO_TEAM);
-
-			if (!(GET_TEAM(getTeam()).canDeclareWar(ePlotTeam)))
-			{
-				return false;
-			}
-
-			if (!isHuman() || !(bMoveFlags & MOVEFLAG_DECLARE_WAR))
-			{
-				return false;
-			}
-		}
-	}
-
-	return true;
-}
-#endif
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-bool CvUnit::canMoveOrAttackInto(const CvPlot& plot, byte bMoveFlags, bool bCanEnterTerrain, bool bIsPrecalcCanEnterTerrain) const
-#else
 bool CvUnit::canMoveOrAttackInto(const CvPlot& plot, byte bMoveFlags) const
-#endif
 {
 	VALIDATE_OBJECT
-#ifdef AUI_UNIT_FIX_CAN_MOVE_OR_ATTACK_INTO_NO_DUPLICATE_CALLS
-	return ((canMoveOrAttackIntoAttackOnly(plot, bMoveFlags & ~(MOVEFLAG_ATTACK)) || canMoveOrAttackIntoAttackOnly(plot, bMoveFlags | MOVEFLAG_ATTACK)) &&
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-		canMoveOrAttackIntoCommon(plot, bMoveFlags, bCanEnterTerrain, bIsPrecalcCanEnterTerrain));
-#else
-		canMoveOrAttackIntoCommon(plot, bMoveFlags));
-#endif
-#else
 	return (canMoveInto(plot, bMoveFlags & ~(MOVEFLAG_ATTACK)) || canMoveInto(plot, bMoveFlags | MOVEFLAG_ATTACK));
-#endif
 }
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-bool CvUnit::canMoveThrough(const CvPlot& plot, byte bMoveFlags, bool bCanEnterTerrain, bool bIsPrecalcCanEnterTerrain) const
-{
-	VALIDATE_OBJECT
-	return canMoveInto(plot, bMoveFlags, bCanEnterTerrain, bIsPrecalcCanEnterTerrain);
-#else
 bool CvUnit::canMoveThrough(const CvPlot& plot, byte bMoveFlags) const
 {
 	VALIDATE_OBJECT
 	return canMoveInto(plot, bMoveFlags);
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -3623,49 +2954,28 @@ int CvUnit::getCombatDamage(int iStrength, int iOpponentStrength, int iCurrentDa
 		iDamageRatio = GC.getMAX_HIT_POINTS() - (iCurrentDamage * iWoundedDamageMultiplier / 100);
 	}
 
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	int iDamage = /*400*/ GC.getATTACK_SAME_STRENGTH_MIN_DAMAGE();
-#else
 	int iDamage = 0;
 
 	iDamage = /*400*/ GC.getATTACK_SAME_STRENGTH_MIN_DAMAGE() * iDamageRatio / GC.getMAX_HIT_POINTS();
-#endif
 
 	// Don't use rand when calculating projected combat results
 	int iRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iDamage + (GC.getATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 2);
-			int iSigma = GC.getATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma * 4 + 1;
-			iRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "Unit Combat Damage") - (iMaxRoll / 2) - iDamage;
-		}
-		else
-#endif
 		iRoll = /*400*/ GC.getGame().getJonRandNum(GC.getATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE(), "Unit Combat Damage");
 
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iRoll *= iDamageRatio;
 		iRoll /= GC.getMAX_HIT_POINTS();
-#endif
 	}
 	else
 	{
 		iRoll = /*400*/ GC.getATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE();
 		iRoll -= 1;	// Subtract 1 here, because this is the amount normally "lost" when doing a rand roll
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iRoll *= iDamageRatio;
 		iRoll /= GC.getMAX_HIT_POINTS();
-#endif
 		iRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iDamage += iRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iDamage = MAX(1, MIN(iDamage, GC.getMAX_HIT_POINTS() * 100)) * iDamageRatio / GC.getMAX_HIT_POINTS();
-#endif
 
 	// Calculations performed to dampen amount of damage by units that are close in strength
 	// RATIO = (((((ME / OPP) + 3) / 4) ^ 4) + 1) / 2
@@ -3732,56 +3042,9 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 	CvPlot* pOldPlot = plot();
 	CvAssertMsg(pOldPlot, "pOldPlot needs to have a value");
 
-#ifdef NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END
-	setIsInterceptBlockedUntilEndTurn(true);
-#endif
 
 	bool bShouldDeductCost = true;
-#ifdef NQ_FIX_MOVES_THAT_CONSUME_ALL_MOVEMENT
 	int iMoveCost = targetPlot.movementCost(this, plot(), getMoves());
-#else
-	int iMoveCost = targetPlot.movementCost(this, plot());
-#endif
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	if (pOldPlot && CanEverEmbark())
-	{
-		bool bToPlotNeedEmbark = !targetPlot.IsAllowsWalkWater();
-		bool bFromPlotNeedEmbark = !pOldPlot->IsAllowsWalkWater();
-		if (IsHoveringUnit())
-		{
-			bToPlotNeedEmbark = bToPlotNeedEmbark && targetPlot.getTerrainType() == GC.getDEEP_WATER_TERRAIN();
-			bFromPlotNeedEmbark = bFromPlotNeedEmbark && pOldPlot->getTerrainType() == GC.getDEEP_WATER_TERRAIN();
-		}
-		else
-		{
-			bToPlotNeedEmbark = bToPlotNeedEmbark && targetPlot.isWater();
-			bFromPlotNeedEmbark = bFromPlotNeedEmbark && pOldPlot->isWater();
-		}
-
-		if (bToPlotNeedEmbark != bFromPlotNeedEmbark)
-		{
-			if (bFromPlotNeedEmbark)  // moving from water to the land
-			{
-				if (isEmbarked())
-				{
-					if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
-						PublishQueuedVisualizationMoves();
-
-					disembark(pOldPlot);
-				}
-			}
-			else if (!isEmbarked() && canEmbarkOnto(*pOldPlot, targetPlot))  // moving from land to the water
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-
-				embark(pOldPlot);
-				finishMoves();
-				bShouldDeductCost = false;
-			}
-		}
-	}
-#else
 
 	// we need to get our dis/embarking on
 	if (pOldPlot && CanEverEmbark() && (targetPlot.isWater() != pOldPlot->isWater() || targetPlot.IsAllowsWalkWater() && pOldPlot->isWater() ||
@@ -3810,14 +3073,11 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			}
 		}
 	}
-#endif
 
-#ifdef NQ_FIX_MOVES_THAT_CONSUME_ALL_MOVEMENT
 	if (iMoveCost > getMoves())
 	{
 		iMoveCost = getMoves();
 	}
-#endif
 
 	if(bShouldDeductCost)
 	{
@@ -3836,11 +3096,7 @@ bool CvUnit::jumpToNearestValidPlot()
 	CvPlot* pBestPlot;
 	int iValue;
 	int iBestValue;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	CvAssertMsg(!isAttacking(), "isAttacking did not return false as expected");
 	CvAssertMsg(!isFighting(), "isFighting did not return false as expected");
@@ -3966,22 +3222,11 @@ bool CvUnit::jumpToNearestValidPlotWithinRange(int iRange)
 	iBestValue = INT_MAX;
 	pBestPlot = NULL;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			pLoopPlot	= plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -4000,11 +3245,7 @@ bool CvUnit::jumpToNearestValidPlotWithinRange(int iRange)
 								{
 									if(pLoopPlot->isRevealed(getTeam()))
 									{
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-										iValue = (hexDistance(iDX, iDY) * 2);
-#else
 										iValue = (plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()) * 2);
-#endif
 
 										if(pLoopPlot->area() != area())
 										{
@@ -4285,16 +3526,6 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport) const
 			}
 		}
 	}
-#ifdef NQ_NO_GIFTING_GREAT_PEOPLE_TO_MAJORS
-	// no gifting great people to non-city states
-	else 
-	{
-		if (IsGreatPerson())
-		{
-			return false;
-		}
-	}
-#endif
 
 	// No for religious units
 	if (getUnitInfo().IsSpreadReligion() || getUnitInfo().IsRemoveHeresy())
@@ -4365,11 +3596,7 @@ void CvUnit::gift(bool bTestTransport)
 	}
 
 	CvAssertMsg(plot()->getOwner() != NO_PLAYER, "plot()->getOwner() is not expected to be equal with NO_PLAYER");
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	pGiftUnit = GET_PLAYER(plot()->getOwner()).initUnit(getUnitType(), getX(), getY(), AI_getUnitAIType(), NO_DIRECTION, false, false, DEFAULT_UNIT_MAP_LAYER, 0, true);
-#else
 	pGiftUnit = GET_PLAYER(plot()->getOwner()).initUnit(getUnitType(), getX(), getY(), AI_getUnitAIType(), NO_DIRECTION, false, false);
-#endif
 
 	CvAssertMsg(pGiftUnit != NULL, "GiftUnit is not assigned a valid value");
 
@@ -4380,11 +3607,9 @@ void CvUnit::gift(bool bTestTransport)
 		pGiftUnit->convert(this, false);
 		pGiftUnit->setupGraphical();
 
-#ifndef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
 		pGiftUnit->GetReligionData()->SetReligion(GetReligionData()->GetReligion());
 		pGiftUnit->GetReligionData()->SetReligiousStrength(GetReligionData()->GetReligiousStrength());
 		pGiftUnit->GetReligionData()->SetSpreadsLeft(GetReligionData()->GetSpreadsLeft());
-#endif
 
 		if(pGiftUnit->getOwner() == GC.getGame().getActivePlayer())
 		{
@@ -4834,40 +4059,19 @@ bool CvUnit::canAirPatrol(const CvPlot* pPlot) const
 		return false;
 	}
 
-#ifdef CAN_SET_INTERCEPT_HALF_TIMER
 	CvGame& kGame = GC.getGame();
 	if (kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && (kGame.isOption("GAMEOPTION_FAST_HAND")) && kGame.getElapsedGameTurns() > 0 && 
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
 		(kGame.getPitbossTurnTime() == 0 || kGame.isOption("GAMEOPTION_RELATIVE_TURN_TIMER")))
-#else
-		kGame.getPitbossTurnTime() == 0)
-#endif
 	{
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 		float fGameTurnEnd = kGame.getPreviousTurnLen();
-#else
-		float fGameTurnEnd = static_cast<float>(kGame.getMaxTurnLen());
-#endif
 
-#ifdef TURN_TIMER_PAUSE_BUTTON
 		float fTimeElapsed = kGame.getTimeElapsed();
-#else
-		//NOTE:  These times exclude the time used for AI processing.
-		//Time since the current player's turn started.  Used for measuring time for players in sequential turn mode.
-		float fTimeSinceCurrentTurnStart = kGame.m_curTurnTimer.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-
-		//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
-		float fTimeSinceGameTurnStart = kGame.m_timeSinceGameTurnStart.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-
-		float fTimeElapsed = (GET_PLAYER(kGame.getActivePlayer()).isSimultaneousTurns() ? fTimeSinceGameTurnStart : fTimeSinceCurrentTurnStart);
-#endif
 
 		if (fTimeElapsed * 4 > fGameTurnEnd)
 		{
 			return false;
 		}
 	}
-#endif
 
 	return true;
 }
@@ -5022,11 +4226,7 @@ bool CvUnit::canEmbark(const CvPlot* pPlot) const
 		return false;
 	}
 
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	if ((!IsHoveringUnit() && !pPlot->isCoastalLand()) || (IsHoveringUnit() && pPlot->getTerrainType() == GC.getDEEP_WATER_TERRAIN()))
-#else
 	if(!pPlot->isCoastalLand())
-#endif
 	{
 		return false;
 	}
@@ -5039,23 +4239,11 @@ bool CvUnit::canEmbark(const CvPlot* pPlot) const
 	// search the water plots around this plot to see if any are vacant
 	int iRange = 1;
 	bool bOpenPlot = false;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	CvPlot* pEvalPlot;
-	for (int iY = -iRange; iY <= iRange; iY++)
-	{
-		iMaxDX = iRange - MAX(0, iY);
-		for (iX = -iRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pEvalPlot = plotXY(pPlot->getX(), pPlot->getY(), iX, iY);
-#else
 	for(int iX = -iRange; iX <= iRange; iX++)
 	{
 		for(int iY = -iRange; iY <= iRange; iY++)
 		{
 			CvPlot* pEvalPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iX, iY, iRange);
-#endif
 			if(!pEvalPlot)
 			{
 				continue;
@@ -5072,19 +4260,12 @@ bool CvUnit::canEmbark(const CvPlot* pPlot) const
 				bOpenPlot = true;
 
 				// get out of the loop
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				goto LoopEnd;
-#else
 				iX = iRange + 1;
 				iY = iRange + 1;
-#endif
 			}
 		}
 	}
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	LoopEnd:
-#endif
 	return bOpenPlot;
 }
 
@@ -5112,11 +4293,7 @@ bool CvUnit::canDisembark(const CvPlot* pPlot) const
 		return false;
 	}
 
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	if ((!IsHoveringUnit() && !pPlot->isAdjacentToLand()) || (IsHoveringUnit() && pPlot->getTerrainType() != GC.getDEEP_WATER_TERRAIN()))
-#else
 	if(!pPlot->isAdjacentToLand())
-#endif
 	{
 		return false;
 	}
@@ -5124,23 +4301,11 @@ bool CvUnit::canDisembark(const CvPlot* pPlot) const
 	// search the land plots around this plot to see if any can be moved into
 	int iRange = 1;
 	bool bOpenPlot = false;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	CvPlot* pEvalPlot;
-	for (int iY = -iRange; iY <= iRange; iY++)
-	{
-		iMaxDX = iRange - MAX(0, iY);
-		for (iX = -iRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pEvalPlot = plotXY(pPlot->getX(), pPlot->getY(), iX, iY);
-#else
 	for(int iX = -iRange; iX <= iRange; iX++)
 	{
 		for(int iY = -iRange; iY <= iRange; iY++)
 		{
 			CvPlot* pEvalPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iX, iY, iRange);
-#endif
 			if(!pEvalPlot)
 			{
 				continue;
@@ -5156,19 +4321,12 @@ bool CvUnit::canDisembark(const CvPlot* pPlot) const
 				bOpenPlot = true;
 
 				// get out of the loop
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				goto LoopEnd;
-#else
 				iX = iRange + 1;
 				iY = iRange + 1;
-#endif
 			}
 		}
 	}
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	LoopEnd:
-#endif
 	return bOpenPlot;
 }
 
@@ -5191,11 +4349,7 @@ bool CvUnit::canEmbarkOnto(const CvPlot& originPlot, const CvPlot& targetPlot, b
 		return false;
 	}
 
-#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
 	if(!IsHasEmbarkAbility())
-#else
-	if(m_iEmbarkAbilityCount <= 0)
-#endif
 	{
 		return false;
 	}
@@ -5210,11 +4364,7 @@ bool CvUnit::canEmbarkOnto(const CvPlot& originPlot, const CvPlot& targetPlot, b
 		return false;
 	}
 
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	if ((!IsHoveringUnit() && !originPlot.isAdjacentToShallowWater()) || (IsHoveringUnit() && targetPlot.getTerrainType() != GC.getDEEP_WATER_TERRAIN()))
-#else
 	if(!originPlot.isAdjacentToShallowWater())
-#endif
 	{
 		return false;
 	}
@@ -5243,11 +4393,7 @@ bool CvUnit::canDisembarkOnto(const CvPlot& originPlot, const CvPlot& targetPlot
 		return false;
 	}
 
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	if ((!IsHoveringUnit() && !originPlot.isAdjacentToLand()) || (IsHoveringUnit() && originPlot.getTerrainType() != GC.getDEEP_WATER_TERRAIN()))
-#else
 	if(!originPlot.isAdjacentToLand())
-#endif
 	{
 		return false;
 	}
@@ -5279,11 +4425,7 @@ bool CvUnit::canDisembarkOnto(const CvPlot& targetPlot, bool bIsDestination /* =
 		return false;
 	}
 
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-	if ((!IsHoveringUnit() && !plot()->isAdjacentToLand()) || (IsHoveringUnit() && plot()->getTerrainType() != GC.getDEEP_WATER_TERRAIN()))
-#else
 	if(!plot()->isAdjacentToLand())
-#endif
 	{
 		return false;
 	}
@@ -5362,11 +4504,9 @@ void CvUnit::setEmbarked(bool bValue)
 /// Does this Unit have the ability to embark?
 bool CvUnit::IsHasEmbarkAbility() const
 {
-#ifdef SNOWVE_HOVERING_UNITS_NEVER_EMBARK
 	// Hovering units (Helicopters) never embark
 	if(IsHoveringUnit())
 		return false;
-#endif
 	return GetEmbarkAbilityCount() > 0;
 }
 
@@ -5712,16 +4852,6 @@ int CvUnit::GetPower() const
 
 
 	// the following code is from whoward's DLL mod
-#if defined(MOD_BUGFIX_UNIT_POWER_CALC)
-	if (getUnitInfo().GetCombat() > 0) {
-		iPower = iPower * GetBaseCombatStrength() / getUnitInfo().GetCombat();
-	}
-#endif
-#if defined(MOD_API_EXTENSIONS) && defined(MOD_BUGFIX_UNIT_POWER_CALC)
-	if (getUnitInfo().GetRangedCombat() > 0) {
-		iPower = iPower * GetBaseRangedCombatStrength() / getUnitInfo().GetRangedCombat();
-	}
-#endif
 
 
 
@@ -5770,11 +4900,7 @@ bool CvUnit::canHeal(const CvPlot* pPlot, bool bTestVisible) const
 			int iBestDefenderValue = 0;
 			int iBestDefenderID = 0;
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iUnitLoop = 0; iUnitLoop < plot()->getNumUnits(); iUnitLoop++)
-#else
 			for(int iUnitLoop = 0; iUnitLoop < plot()->getNumUnits(); iUnitLoop++)
-#endif
 			{
 				pUnit = plot()->getUnitByIndex(iUnitLoop);
 
@@ -5996,11 +5122,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	int iBaseHealMod = GET_PLAYER(getOwner()).getUnitBaseHealModifier();
 	if(iBaseHealMod != 0)
 	{
-#ifdef AUI_UNIT_FIX_BASE_HEAL_MOD
-		iBaseHeal = ((100 + iBaseHealMod) * iBaseHeal) / 100;
-#else
 		iBaseHeal = ((100 + iBaseHealMod) / 100) * iBaseHeal;
-#endif
 	}
 	CvAssertMsg(iBaseHeal >= 0, "Base healing rate not expected to be negative!");
 
@@ -6046,10 +5168,8 @@ int CvUnit::healTurns(const CvPlot* pPlot) const
 void CvUnit::doHeal()
 {
 	VALIDATE_OBJECT
-#ifdef ENHANCED_GRAPHS
 	int	iHealth = GetCurrHitPoints();
 	DEBUG_VARIABLE(iHealth);
-#endif
 	if(!isBarbarian())
 	{
 		changeDamage(-(healRate(plot())));
@@ -6060,20 +5180,11 @@ void CvUnit::doHeal()
 void CvUnit::DoAttrition()
 {
 	CvPlot* pPlot = plot();
-#ifdef AUI_WARNING_FIXES
-	if (!pPlot)
-		return;
-	TeamTypes eOwnerTeam = pPlot->getTeam();
-#endif
 	CvString strAppendText;
 
 	if(!IsInFriendlyTerritory())
 	{
-#ifdef AUI_WARNING_FIXES
-		if (isEnemy(eOwnerTeam, pPlot) && getEnemyDamageChance() > 0 && getEnemyDamage() > 0)
-#else
 		if(isEnemy(pPlot->getTeam(), pPlot) && getEnemyDamageChance() > 0 && getEnemyDamage() > 0)
-#endif
 		{
 			if(GC.getGame().getJonRandNum(100, "Enemy Territory Damage Chance") < getEnemyDamageChance())
 			{
@@ -6117,9 +5228,7 @@ void CvUnit::DoAttrition()
 		}
 	}
 
-#ifndef AUI_WARNING_FIXES
 	TeamTypes eOwnerTeam = pPlot->getTeam();
-#endif
 
 	if (eOwnerTeam != NO_TEAM)
 	{
@@ -6148,11 +5257,7 @@ void CvUnit::DoAttrition()
 				else
 				{
 					GetReligionData()->SetReligiousStrength(iStrength - iStrengthLoss);
-#ifdef AUI_WARNING_FIXES
-					if (pPlot->GetActiveFogOfWarMode() == FOGOFWARMODE_OFF)
-#else
 					if (pPlot && pPlot->GetActiveFogOfWarMode() == FOGOFWARMODE_OFF)
-#endif
 					{
 						Localization::String string = GetLocalizedText("TXT_KEY_MISC_YOU_UNIT_WAS_DAMAGED_ATTRITION");
 
@@ -6373,22 +5478,11 @@ bool CvUnit::isNukeVictim(const CvPlot* pPlot, TeamTypes eTeam, int iDamageLevel
 		}
 	}
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -iBlastRadius; iDY <= iBlastRadius; iDY++)
-	{
-		iMaxDX = iBlastRadius - MAX(0, iDY);
-		for (iDX = -iBlastRadius - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(pPlot->getX(), pPlot->getY(), iDX, iDY);
-#else
 	for(iDX = -(iBlastRadius); iDX <= iBlastRadius; iDX++)
 	{
 		for(iDY = -(iBlastRadius); iDY <= iBlastRadius; iDY++)
 		{
 			pLoopPlot	= plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iBlastRadius);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -6576,40 +5670,19 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-#ifdef CAN_PARADROP_HALF_TIMER
 	CvGame& kGame = GC.getGame();
 	if (kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && (kGame.isOption("GAMEOPTION_FAST_HAND")) && kGame.getElapsedGameTurns() > 0 && 
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
 		(kGame.getPitbossTurnTime() == 0 || kGame.isOption("GAMEOPTION_RELATIVE_TURN_TIMER")))
-#else
-		kGame.getPitbossTurnTime() == 0)
-#endif
 	{
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 		float fGameTurnEnd = kGame.getPreviousTurnLen();
-#else
-		float fGameTurnEnd = static_cast<float>(kGame.getMaxTurnLen());
-#endif
 
-#ifdef TURN_TIMER_PAUSE_BUTTON
 		float fTimeElapsed = kGame.getTimeElapsed();
-#else
-		//NOTE:  These times exclude the time used for AI processing.
-		//Time since the current player's turn started.  Used for measuring time for players in sequential turn mode.
-		float fTimeSinceCurrentTurnStart = kGame.m_curTurnTimer.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-
-		//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
-		float fTimeSinceGameTurnStart = kGame.m_timeSinceGameTurnStart.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-
-		float fTimeElapsed = (GET_PLAYER(kGame.getActivePlayer()).isSimultaneousTurns() ? fTimeSinceGameTurnStart : fTimeSinceCurrentTurnStart);
-#endif
 
 		if (fTimeElapsed * 2 > fGameTurnEnd && !pTargetPlot->IsFriendlyTerritory(getOwner()))
 		{
 			return false;
 		}
 	}
-#endif
 
 	return true;
 }
@@ -6632,14 +5705,10 @@ bool CvUnit::paradrop(int iX, int iY)
 
 	changeMoves(-(GC.getMOVE_DENOMINATOR() / 2));
 	setMadeAttack(true);
-#ifdef NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP
-	setCanInstahealThisTurn(false);
-#endif
 
 	CvPlot* fromPlot = plot();
 	//JON: CHECK FOR INTERCEPTION HERE
 
-#ifdef REMOVE_PARADROP_ANIMATION
 #ifdef MP_ALWAYS_QUICK_COMBAT_AND_MOVEMENT
 	if (CvPreGame::quickMovement() || GC.getGame().isNetworkMultiPlayer())
 #else
@@ -6658,16 +5727,6 @@ bool CvUnit::paradrop(int iX, int iY)
 		}
 		setXY(pPlot->getX(), pPlot->getY(), true, true, false);
 	}
-#else
-	//play paradrop animation
-	if(pPlot->isActiveVisible(false))
-	{
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitParadrop(pDllUnit.get());
-	}
-
-	setXY(pPlot->getX(), pPlot->getY(), true, true, false);
-#endif
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if (pkScriptSystem)
@@ -7002,7 +6061,6 @@ bool CvUnit::changeAdmiralPort(int iX, int iY)
 	return true;
 }
 
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 bool CvUnit::IsPlunderBlockedByOpposingTrait() const
 {
 	CvPlot* pPlot = plot();
@@ -7026,7 +6084,6 @@ bool CvUnit::IsPlunderBlockedByOpposingTrait() const
 
 	return false;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 bool CvUnit::canPlunderTradeRoute(const CvPlot* pPlot, bool bOnlyTestVisibility) const
@@ -7070,13 +6127,11 @@ bool CvUnit::canPlunderTradeRoute(const CvPlot* pPlot, bool bOnlyTestVisibility)
 				return false;
 			}
 
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 			DomainTypes eDomain = GC.getGame().GetGameTrade()->GetDomainFromID(aiTradeUnitsAtPlot[0]);
 			if (eDomain == DOMAIN_SEA && GET_PLAYER(eTradeUnitOwner).GetPlayerTraits()->IsSeaTradeRoutesArePlunderImmune())
 			{
 				return false;
 			}
-#endif
 
 		}
 
@@ -7190,11 +6245,7 @@ bool CvUnit::createGreatWork()
 	
 	CvPlayer &kPlayer = GET_PLAYER(m_eOwner);
 	BuildingClassTypes eBuildingClass = NO_BUILDINGCLASS; // Passed by reference below
-#ifdef AUI_WARNING_FIXES
-	uint iSlot = MAX_UNSIGNED_INT; // Passed by reference below
-#else
 	int iSlot = -1; // Passed by reference below
-#endif
 	GreatWorkType eGreatWorkType = GetGreatWork();
 	GreatWorkClass eClass = CultureHelpers::GetGreatWorkClass(eGreatWorkType);
 	GreatWorkSlotType eGreatWorkSlot = CultureHelpers::GetGreatWorkSlot(eGreatWorkType);
@@ -7207,17 +6258,10 @@ bool CvUnit::createGreatWork()
 
 		if(pPlot->isActiveVisible(false))
 		{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-			auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-			gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 		}
 
 		if(IsGreatPerson())
 		{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-			if (!IsIgnoreExpended())
-#endif
 			kPlayer.DoGreatPersonExpended(getUnitType());
 		}
 
@@ -7842,11 +6886,7 @@ bool CvUnit::pillage()
 bool CvUnit::canFound(const CvPlot* pPlot, bool bTestVisible) const
 {
 	VALIDATE_OBJECT
-#ifdef NQM_UNIT_LIMIT_VENICE_CONQUISTADOR_SETTLES
-	if (!m_pUnitInfo->IsFound() || (m_pUnitInfo->IsFoundAbroad() && m_pUnitInfo->IsFound() && GET_PLAYER(m_eOwner).GetPlayerTraits()->IsNoAnnexing()))
-#else
 	if(!m_pUnitInfo->IsFound())
-#endif
 	{
 		if(!m_pUnitInfo->IsFoundAbroad())
 		{
@@ -7898,10 +6938,6 @@ bool CvUnit::found()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 
 		//Achievement
 		if(eActivePlayer == getOwner() && kActivePlayer.getNumCities() >= 2 && kActivePlayer.isHuman() && !GC.getGame().isGameMultiPlayer())
@@ -8000,10 +7036,6 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 
 	if(plot()->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	kill(true);
@@ -8015,37 +7047,25 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 bool CvUnit::CanFoundReligion(const CvPlot* pPlot) const
 {
 	VALIDATE_OBJECT
-#ifdef AUI_WARNING_FIXES
-	if (!m_pUnitInfo->IsFoundReligion())
-	{
-		return false;
-	}
-#endif
 	CvCity* pCity;
-#ifndef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
 	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
-#endif
 
 	pCity = pPlot->getPlotCity();
 
-#ifndef AUI_WARNING_FIXES
 	if(!m_pUnitInfo->IsFoundReligion())
 	{
 		return false;
 	}
-#endif
 
 	if(pCity == NULL)
 	{
 		return false;
 	}
 
-#ifndef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
 	if(GET_PLAYER(getOwner()).GetReligions()->IsFoundingReligion())
 	{
 		return false;
 	}
-#endif
 
 	if(getTeam() != pCity->getTeam())
 	{
@@ -8062,16 +7082,12 @@ bool CvUnit::CanFoundReligion(const CvPlot* pPlot) const
 		return false;
 	}
 
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	if (GC.getGame().GetGameReligions()->CanFoundReligion(getOwner(), NO_RELIGION, NULL, NO_BELIEF, NO_BELIEF, NO_BELIEF, NO_BELIEF, pCity) != CvGameReligions::FOUNDING_OK)
-#else
 	if(pReligions->GetNumReligionsStillToFound() <= 0)
 	{
 		return false;
 	}
 
 	if(pReligions->HasCreatedReligion(getOwner()))
-#endif
 	{
 		return false;
 	}
@@ -8095,12 +7111,10 @@ bool CvUnit::CanFoundReligion(const CvPlot* pPlot) const
 		}
 	}
 
-#ifndef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
 	if (pReligions->GetAvailableFounderBeliefs().size() < 1 || pReligions->GetAvailableFollowerBeliefs().size() < 1)
 	{
 		return false;
 	}
-#endif
 
 	return true;
 }
@@ -8130,9 +7144,6 @@ bool CvUnit::DoFoundReligion()
 					pNotifications->Add(NOTIFICATION_FOUND_RELIGION, strBuffer, strSummary, pkPlot->getX(), pkPlot->getY(), -1, pkCity->GetID());
 				}
 				kOwner.GetReligions()->SetFoundingReligion(true);
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-				if (!IsIgnoreExpended())
-#endif
 				kOwner.DoGreatPersonExpended(getUnitType());
 				kill(true);
 			}
@@ -8162,9 +7173,6 @@ bool CvUnit::DoFoundReligion()
 					}
 
 					pReligions->FoundReligion(getOwner(), eReligion, NULL, eBeliefs[0], eBeliefs[1], eBeliefs[2], eBeliefs[3], pkCity);
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-					if (!IsIgnoreExpended())
-#endif
 					kOwner.DoGreatPersonExpended(getUnitType());
 					kill(true);
 				}
@@ -8207,12 +7215,6 @@ bool CvUnit::CanEnhanceReligion(const CvPlot* pPlot) const
 		return false;
 	}
 
-#if defined(AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE) && !defined(AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED)
-	if (GET_PLAYER(getOwner()).GetReligions()->SetFoundingReligion())
-	{
-		return false;
-	}
-#endif
 
 	if(getTeam() != pCity->getTeam())
 	{
@@ -8229,32 +7231,24 @@ bool CvUnit::CanEnhanceReligion(const CvPlot* pPlot) const
 		return false;
 	}
 
-#ifndef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
 	if(!pReligions->HasCreatedReligion(getOwner()))
 	{
 		return false;
 	}
-#endif
 
 	ReligionTypes eReligion = pReligions->GetReligionCreatedByPlayer(getOwner());
 	const CvReligion* pReligion = pReligions->GetReligion(eReligion, getOwner());
-#ifndef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
 	if(pReligion->m_bEnhanced)
 	{
 		return false;
 	}
-#endif
 
 	if(getX() != pReligion->m_iHolyCityX || getY() != pReligion->m_iHolyCityY)
 	{
 		return false;
 	}
 
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	if (pReligions->CanEnhanceReligion(getOwner(), eReligion, NO_BELIEF, NO_BELIEF) != CvGameReligions::FOUNDING_OK)
-#else
 	if (pReligions->GetAvailableEnhancerBeliefs().size() < 1 || pReligions->GetAvailableFollowerBeliefs().size() < 1)
-#endif
 	{
 		return false;
 	}
@@ -8286,12 +7280,6 @@ bool CvUnit::DoEnhanceReligion()
 					CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ENHANCE_RELIGION");
 					pNotifications->Add(NOTIFICATION_ENHANCE_RELIGION, strBuffer, strSummary, pkPlot->getX(), pkPlot->getY(), -1, pkCity->GetID());
 				}
-#ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
-				kOwner.GetReligions()->SetFoundingReligion(true);
-#endif
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-				if (!IsIgnoreExpended())
-#endif
 				kOwner.DoGreatPersonExpended(getUnitType());
 				kill(true);
 			}
@@ -8306,9 +7294,6 @@ bool CvUnit::DoEnhanceReligion()
 
 					pReligions->EnhanceReligion(getOwner(), eReligion, eBelief1, eBelief2);
 
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-					if (!IsIgnoreExpended())
-#endif
 					kOwner.DoGreatPersonExpended(getUnitType());
 					kill(true);
 				}
@@ -8449,10 +7434,6 @@ bool CvUnit::DoSpreadReligion()
 			bool bShow = plot()->isActiveVisible(false);
 			if(bShow)
 			{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-				auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-				gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 			}
 
 			if(GetReligionData()->GetSpreadsLeft() <= 0)
@@ -8460,9 +7441,6 @@ bool CvUnit::DoSpreadReligion()
 				if(IsGreatPerson())
 				{
 					CvPlayer& kPlayer = GET_PLAYER(getOwner());
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-					if (!IsIgnoreExpended())
-#endif
 					kPlayer.DoGreatPersonExpended(getUnitType());
 				}
 
@@ -8472,11 +7450,6 @@ bool CvUnit::DoSpreadReligion()
 			{
 				if(bShow)
 				{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-					// Because the "Activate" animation will possibly put the animation state into a end-state, we will force a reset, since the unit will still be alive
-					auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-					gDLL->GameplayUnitResetAnimationState(pDllUnit.get());
-#endif
 				}
 
 				finishMoves();
@@ -8549,10 +7522,6 @@ bool CvUnit::DoRemoveHeresy()
 			bool bShow = plot()->isActiveVisible(false);
 			if(bShow)
 			{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-				auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-				gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 			}
 
 			pCity->GetCityReligions()->RemoveOtherReligions(GetReligionData()->GetReligion(), getOwner());
@@ -8772,17 +7741,10 @@ bool CvUnit::discover()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		pPlayer->DoGreatPersonExpended(getUnitType());
 	}
 
@@ -8848,10 +7810,6 @@ bool CvUnit::DoRushBuilding()
 
 	if(plot()->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	kill(true);
@@ -8949,11 +7907,7 @@ bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 			{
 				UnitTypes eUnit = pCity->getProductionUnit();
 				CvUnitEntry *pkUnit = GC.GetGameUnits()->GetEntry(eUnit);
-#ifdef NQ_ALLOW_SS_PART_HURRY_BY_DEFAULT
-				if (pkUnit)
-#else
 				if (pkUnit && GET_PLAYER(pCity->getOwner()).IsEnablesSSPartHurry())
-#endif
 				{
 					if (pkUnit->GetSpaceshipProject() != NO_PROJECT)
 					{
@@ -9015,9 +7969,6 @@ bool CvUnit::hurry()
 	if(IsGreatPerson())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -9063,11 +8014,7 @@ int CvUnit::getTradeInfluence(const CvPlot* pPlot) const
 		if (eMinor != NO_PLAYER)
 		{
 			iInf = /*30*/ GC.getMINOR_FRIENDSHIP_FROM_TRADE_MISSION();
-#ifdef NQ_TRADE_MISSION_INFLUENCE_MODIFIER_FROM_POLICIES
 			int iInfTimes100 = iInf * (100 + GetTradeMissionInfluenceModifier() + GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_TRADE_MISSION_INFLUENCE_MODIFIER));
-#else
-			int iInfTimes100 = iInf * (100 + GetTradeMissionInfluenceModifier());
-#endif
 			iInf = iInfTimes100 / 100;
 		}
 	}
@@ -9135,29 +8082,20 @@ bool CvUnit::trade()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
-#ifdef NQ_TOURISM_FROM_TRADE_MISSIONS_FROM_POLICIES
 	int iTourismFromTradeMissions = GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_TOURISM_FROM_TRADE_MISSIONS);
 	if (iTourismFromTradeMissions > 0)
 	{
 		int iTourismBonus = iTradeGold * iTourismFromTradeMissions / 100;
 		GET_PLAYER(getOwner()).GetCulture()->AddTourismAllKnownCivs(iTourismBonus);
 	}
-#endif
 
 	kill(true);
 
@@ -9178,11 +8116,7 @@ bool CvUnit::canBuyCityState(const CvPlot* pPlot, bool bTestVisible) const
 		return false;
 	}
 
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((GET_PLAYER(getOwner()).isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!GET_PLAYER(getOwner()).isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if (GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && GET_PLAYER(getOwner()).isHuman())
-#endif
 	{
 		return false;
 	}
@@ -9253,18 +8187,11 @@ bool CvUnit::buyCityState()
 
 	if (pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if (IsGreatPerson())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -9301,11 +8228,7 @@ bool CvUnit::repairFleet()
 		return false;
 
 	// Do the repairing - first this hex
-#ifdef AUI_WARNING_FIXES
-	uint iUnitLoop;
-#else
 	int iUnitLoop;
-#endif
 	for (iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
 	{
 		CvUnit *pUnit = pPlot->getUnitByIndex(iUnitLoop);
@@ -9335,18 +8258,11 @@ bool CvUnit::repairFleet()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -9392,11 +8308,7 @@ bool CvUnit::generalHeal()
 		return false;
 
 	// Do the repairing - first this hex
-#ifdef AUI_WARNING_FIXES
-	uint iUnitLoop;
-#else
 	int iUnitLoop;
-#endif
 	for (iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
 	{
 		CvUnit *pUnit = pPlot->getUnitByIndex(iUnitLoop);
@@ -9426,18 +8338,11 @@ bool CvUnit::generalHeal()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -9585,17 +8490,10 @@ bool CvUnit::DoCultureBomb()
 
 		if(pThisPlot->isActiveVisible(false))
 		{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-			auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-			gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 		}
 
 		if(IsGreatPerson())
 		{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-			if (!IsIgnoreExpended())
-#endif
 			kPlayer.DoGreatPersonExpended(getUnitType());
 		}
 
@@ -9657,28 +8555,11 @@ void CvUnit::PerformCultureBomb(int iRadius)
 	// Change ownership of nearby plots
 	int iBombRange = iRadius;
 	CvPlot* pLoopPlot;
-#ifdef AUI_UNIT_CITADEL_RESISTANT_TO_CULTURE_BOMB
-	ImprovementTypes eLoopImprovement = NO_IMPROVEMENT;
-	const CvImprovementEntry* pImprovementInfo = NULL;
-	const CvPlot* pLoopPlot2 = NULL;
-	int iI;
-#endif
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iBombRange; iDY <= iBombRange; iDY++)
-	{
-		iMaxDX = iBombRange - MAX(0, iDY);
-		for (iDX = -iBombRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int i = -iBombRange; i <= iBombRange; ++i)
 	{
 		for(int j = -iBombRange; j <= iBombRange; ++j)
 		{
 			pLoopPlot = ::plotXYWithRangeCheck(getX(), getY(), i, j, iBombRange);
-#endif
 
 			if(pLoopPlot == NULL)
 				continue;
@@ -9691,39 +8572,6 @@ void CvUnit::PerformCultureBomb(int iRadius)
 			if(pLoopPlot->isCity())
 				continue;
 
-#ifdef AUI_UNIT_CITADEL_RESISTANT_TO_CULTURE_BOMB
-			eLoopImprovement = pLoopPlot->getRevealedImprovementType(getTeam());
-			if (eLoopImprovement != NO_IMPROVEMENT)
-			{
-				pImprovementInfo = GC.getImprovementInfo(eLoopImprovement);
-				if (pImprovementInfo && pImprovementInfo->GetCultureBombRadius() > 0)
-				{
-					bool bPlotHasResistingCitadel = false;
-
-					for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-					{
-						pLoopPlot2 = plotDirection(pLoopPlot->getX(), pLoopPlot->getY(), (DirectionTypes)iI);
-						if (pLoopPlot2 != NULL && pLoopPlot2->getOwner() == pLoopPlot->getOwner())
-						{
-							if (plotDistance(getX(), getY(), pLoopPlot2->getX(), pLoopPlot2->getY()) > iBombRange && !pLoopPlot->isCity())
-							{
-								eLoopImprovement = pLoopPlot->getRevealedImprovementType(getTeam());
-								// Citadels don't defend adjacent citadels on their own (so 2 neighboring citadels don't become invulnerable to culture bombs
-								if (eLoopImprovement == NO_IMPROVEMENT ||
-									(GC.getImprovementInfo(eLoopImprovement) && GC.getImprovementInfo(eLoopImprovement)->GetCultureBombRadius() <= 0))
-								{
-									bPlotHasResistingCitadel = true;
-									break;
-								}
-							}
-						}
-					}
-
-					if (bPlotHasResistingCitadel)
-						continue;
-				}
-			}
-#endif
 
 			if(pLoopPlot->getOwner() != NO_PLAYER){
 				// Notify plot owner
@@ -9833,28 +8681,11 @@ void CvUnit::PerformNeutralCultureBomb(int iRadius)
 	// Change ownership of nearby plots
 	int iBombRange = iRadius;
 	CvPlot* pLoopPlot;
-#ifdef AUI_UNIT_CITADEL_RESISTANT_TO_CULTURE_BOMB
-	ImprovementTypes eLoopImprovement = NO_IMPROVEMENT;
-	const CvImprovementEntry* pImprovementInfo = NULL;
-	const CvPlot* pLoopPlot2 = NULL;
-	int iI;
-#endif
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iBombRange; iDY <= iBombRange; iDY++)
-	{
-		iMaxDX = iBombRange - MAX(0, iDY);
-		for (iDX = -iBombRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int i = -iBombRange; i <= iBombRange; ++i)
 	{
 		for(int j = -iBombRange; j <= iBombRange; ++j)
 		{
 			pLoopPlot = ::plotXYWithRangeCheck(getX(), getY(), i, j, iBombRange);
-#endif
 
 			if(pLoopPlot == NULL)
 				continue;
@@ -9871,39 +8702,6 @@ void CvUnit::PerformNeutralCultureBomb(int iRadius)
 			if(pLoopPlot->isCity())
 				continue;
 
-#ifdef AUI_UNIT_CITADEL_RESISTANT_TO_CULTURE_BOMB
-			eLoopImprovement = pLoopPlot->getRevealedImprovementType(getTeam());
-			if (eLoopImprovement != NO_IMPROVEMENT)
-			{
-				pImprovementInfo = GC.getImprovementInfo(eLoopImprovement);
-				if (pImprovementInfo && pImprovementInfo->GetCultureBombRadius() > 0)
-				{
-					bool bPlotHasResistingCitadel = false;
-
-					for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-					{
-						pLoopPlot2 = plotDirection(pLoopPlot->getX(), pLoopPlot->getY(), (DirectionTypes)iI);
-						if (pLoopPlot2 != NULL && pLoopPlot2->getOwner() == pLoopPlot->getOwner())
-						{
-							if (plotDistance(getX(), getY(), pLoopPlot2->getX(), pLoopPlot2->getY()) > iBombRange && !pLoopPlot->isCity())
-							{
-								eLoopImprovement = pLoopPlot->getRevealedImprovementType(getTeam());
-								// Citadels don't defend adjacent citadels on their own (so 2 neighboring citadels don't become invulnerable to culture bombs
-								if (eLoopImprovement == NO_IMPROVEMENT ||
-									(GC.getImprovementInfo(eLoopImprovement) && GC.getImprovementInfo(eLoopImprovement)->GetCultureBombRadius() <= 0))
-								{
-									bPlotHasResistingCitadel = true;
-									break;
-								}
-							}
-						}
-					}
-
-					if (bPlotHasResistingCitadel)
-						continue;
-				}
-			}
-#endif
 
 			if(pLoopPlot->getOwner() != NO_PLAYER){
 				// Notify plot owner
@@ -10016,17 +8814,10 @@ bool CvUnit::goldenAge()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -10073,13 +8864,11 @@ int CvUnit::GetGoldenAgeTurns() const
 bool CvUnit::canGivePolicies(const CvPlot* /*pPlot*/, bool /*bTestVisible*/) const
 {
 	VALIDATE_OBJECT
-#ifdef NET_FIX_SINGLE_USE_ABILITY_DUPE
 	if (isDelayedDeath())
 	{
 		// SLOG("[%s:%d]: isDelayedDeath is true unit ID: %d", __FUNCTION__, __LINE__, GetID());
 		return false;
 	}
-#endif
 	if(!isGivesPolicies() && getUnitInfo().GetBaseCultureTurnsToCount() == 0)
 	{
 		return false;
@@ -10150,17 +8939,10 @@ bool CvUnit::givePolicies()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kPlayer.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -10173,13 +8955,11 @@ bool CvUnit::givePolicies()
 bool CvUnit::canBlastTourism(const CvPlot* pPlot, bool bTestVisible) const
 {
 	VALIDATE_OBJECT
-#ifdef NET_FIX_SINGLE_USE_ABILITY_DUPE
 	if (isDelayedDeath())
 	{
 		// SLOG("[%s:%d]: isDelayedDeath is true unit ID: %d", __FUNCTION__, __LINE__, GetID());
 		return false;
 	}
-#endif
 	if(!isBlastTourism())
 	{
 		return false;
@@ -10210,19 +8990,7 @@ bool CvUnit::canBlastTourism(const CvPlot* pPlot, bool bTestVisible) const
 //	--------------------------------------------------------------------------------
 int CvUnit::getBlastTourism()
 {
-#ifdef AUI_UNIT_FIX_NO_DOUBLE_SPEED_MODIFIER_FOR_TOURISM_BLAST
 	return GetTourismBlastStrength();
-#else
-	if (!canBlastTourism(plot()))
-	{
-		return 0;
-	}
-
-	int iTourismBlast = GetTourismBlastStrength();
-	iTourismBlast = iTourismBlast * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
-
-	return iTourismBlast;
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -10261,17 +9029,10 @@ bool CvUnit::blastTourism()
 
 	if(pPlot->isActiveVisible(false))
 	{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 	}
 
 	if(IsGreatPerson())
 	{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (!IsIgnoreExpended())
-#endif
 		kUnitOwner.DoGreatPersonExpended(getUnitType());
 	}
 
@@ -10366,11 +9127,9 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible,
  	{
 		if ((isEmbarked() && !pkBuildInfo->IsCanBeEmbarked())  && (strcmp("UNIT_JAPANESE_SAMURAI", getUnitInfo().GetType()) != 0))
 		{
-#ifdef SNOWVE_LAND_IMPROVEMENTS_ON_STRANDED_RESOURCES
 			// Embarked workers can still build the land improvement a stranded land resource needs. Kill builds (Great People) are left out
 			ImprovementTypes eBuildImprovement = (ImprovementTypes)pkBuildInfo->getImprovement();
 			if (eBuildImprovement == NO_IMPROVEMENT || pkBuildInfo->isKill() || !pPlot->IsStrandedLandResourceImprovement(eBuildImprovement, getTeam()))
-#endif
  			return false;
 		}
  	}
@@ -10455,11 +9214,9 @@ bool CvUnit::build(BuildTypes eBuild)
 			}
 		}
 
-#ifndef NQ_FIX_BUILD_TIMES_UI
 		// wipe out all build progress also
 
 		bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
-#endif
 
 	}
 
@@ -10506,11 +9263,7 @@ bool CvUnit::build(BuildTypes eBuild)
 			int iNumResource = 0;
 
 			// Update the amount of a Resource used up by popped Build
-#ifdef AUI_WARNING_FIXES
-			for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 			for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 			{
 				if(eImprovement != NO_IMPROVEMENT)
 				{
@@ -10539,17 +9292,10 @@ bool CvUnit::build(BuildTypes eBuild)
 			{
 				if (pPlot->isActiveVisible(false))
 				{
-#ifndef REMOVE_GAMEPLAY_UNIT_ACTIVATE_ANIMATION
-					auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-					gDLL->GameplayUnitActivate(pDllUnit.get());
-#endif
 				}
 
 				if(IsGreatPerson())
 				{
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-					if (!IsIgnoreExpended())
-#endif
 					kPlayer.DoGreatPersonExpended(getUnitType());
 				}
 
@@ -10709,9 +9455,6 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 	if(pkPromotionInfo->IsInstaHeal())
 	{
 		changeDamage(-GC.getINSTA_HEAL_RATE());
-#ifdef NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN
-		setCanInstahealThisTurn(false);
-#endif
 	}
 	// Set that we have this Promotion
 	//else
@@ -10869,9 +9612,7 @@ bool CvUnit::giveExperience()
 				if(pUnit && pUnit != this && pUnit->getOwner() == getOwner() && pUnit->canAcquirePromotionAny())
 				{
 					pUnit->changeExperience(i < iRemainder ? iMinExperiencePerUnit+1 : iMinExperiencePerUnit);
-#ifndef AUI_UNIT_TEST_PROMOTION_READY_MOVED
 					pUnit->testPromotionReady();
-#endif
 				}
 
 				i++;
@@ -10897,13 +9638,11 @@ bool CvUnit::isReadyForUpgrade() const
 {
 	VALIDATE_OBJECT
 
-#ifdef NET_FIX_SINGLE_USE_ABILITY_DUPE
 	if (isDelayedDeath())
 	{
 		// SLOG("[%s:%d]: isDelayedDeath is true unit ID: %d", __FUNCTION__, __LINE__, GetID());
 		return false;
 	}
-#endif
 	if(m_iMoves <= 0)
 	{
 		return false;
@@ -10961,11 +9700,7 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 		int iNumOfThisResourceAvailable;
 		ResourceTypes eResource;
 		int iNumResourceNeeded;
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			eResource = (ResourceTypes) iResourceLoop;
 			iNumResourceNeeded = pUpgradeUnitInfo->GetResourceQuantityRequirement(eResource);
@@ -11021,11 +9756,7 @@ UnitTypes CvUnit::GetUpgradeUnitType() const
 	CvCivilizationInfo& kCiv = GET_PLAYER(getOwner()).getCivilizationInfo();
 
 	// Determine what we're going to upgrade into
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#endif
 	{
 		const UnitClassTypes eUnitClass = static_cast<UnitClassTypes>(iI);
 		CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo(eUnitClass);
@@ -11042,11 +9773,7 @@ UnitTypes CvUnit::GetUpgradeUnitType() const
 					CvLuaArgsHandle args;
 					args->Push(((int)getOwner()));
 					args->Push(GetID());
-#ifdef AUI_WARNING_FIXES
-					args->Push(int(iI));
-#else
 					args->Push(iI);
-#endif
 					args->Push(eUpgradeUnitType);
 
 					bool bResult = false;
@@ -11155,9 +9882,7 @@ CvUnit* CvUnit::DoUpgrade()
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
 	thisPlayer.GetTreasury()->LogExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
 	thisPlayer.GetTreasury()->ChangeGold(-iUpgradeCost);
-#ifdef ENHANCED_GRAPHS
 	thisPlayer.ChangeGoldSpentUpgrades(iUpgradeCost);
-#endif
 
 	// Add newly upgraded Unit & kill the old one
 	CvUnit* pNewUnit = thisPlayer.initUnit(eUnitType, getX(), getY(), NO_UNITAI, NO_DIRECTION, false, false);
@@ -11251,17 +9976,6 @@ bool CvUnit::IsGreatPerson() const
 
 	return (getSpecialUnitType() == eSpecialUnitGreatPerson);
 }
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-bool CvUnit::IsIgnoreExpended() const
-{
-	return m_bIsIgnoreExpended;
-}
-void CvUnit::SetIgnoreExpended(bool bNewValue)
-{
-	if (m_bIsIgnoreExpended != bNewValue)
-		m_bIsIgnoreExpended = bNewValue;
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 UnitTypes CvUnit::getCaptureUnitType(CivilizationTypes eCivilization) const
@@ -11434,17 +10148,6 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 		return GC.getEMBARKED_UNIT_MOVEMENT() + getExtraNavalMoves() + thisTeam.getEmbarkedExtraMoves() + thisTeam.getExtraMoves(eDomain) + pTraits->GetExtraEmbarkMoves() + pPolicies->GetNumericModifier(POLICYMOD_EMBARKED_EXTRA_MOVES);
 	}
 
-#ifdef AUI_WARNING_FIXES
-	int iExtraNavalMoves = 0;
-	if (eDomain == DOMAIN_SEA)
-	{
-		iExtraNavalMoves += getExtraNavalMoves();
-
-		// Work boats also get extra moves, and they don't have a combat class to receive a promotion from
-		if (m_iBaseCombat == 0)
-		{
-			iExtraNavalMoves += pTraits->GetExtraEmbarkMoves();
-#else
 	int m_iExtraNavalMoves = 0;
 	if(eDomain == DOMAIN_SEA)
 	{
@@ -11454,7 +10157,6 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 		if(m_iBaseCombat == 0)
 		{
 			m_iExtraNavalMoves += pTraits->GetExtraEmbarkMoves();
-#endif
 		}
 	}
 
@@ -11466,7 +10168,6 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 
 	int iExtraUnitCombatTypeMoves = pTraits->GetMovesChangeUnitCombat((UnitCombatTypes)(m_pUnitInfo->GetUnitCombatType()));
 
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	if (plot() && eDomain == DOMAIN_LAND && !isEmbarked() && GetGreatGeneralOnOrAdjacentConfersMovement() > 0)
 	{
 		bool getsBonusMovementFromGeneral = false;
@@ -11499,13 +10200,8 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 			iExtraUnitCombatTypeMoves += GetGreatGeneralOnOrAdjacentConfersMovement();
 		}
 	}
-#endif
 
-#ifdef AUI_WARNING_FIXES
-	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves);
-#else
 	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves);
-#endif
 }
 
 
@@ -11576,12 +10272,8 @@ bool CvUnit::canBuildRoute() const
 
 	CvTeamTechs* pTeamTechs = thisTeam.GetTeamTechs();
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildInfos(); iI++)
-#else
 	int iNumBuildInfos = GC.getNumBuildInfos();
 	for(int iI = 0; iI < iNumBuildInfos; iI++)
-#endif
 	{
 		CvBuildInfo* thisBuildInfo = GC.getBuildInfo((BuildTypes)iI);
 		if(NULL != thisBuildInfo && thisBuildInfo->getRoute() != NO_ROUTE)
@@ -11611,11 +10303,7 @@ BuildTypes CvUnit::getBuildType() const
 			RouteTypes eBestRoute = GET_PLAYER(m_eOwner).getBestRoute(plot());
 			if(eBestRoute != NO_ROUTE)
 			{
-#ifdef AUI_WARNING_FIXES
-				for (uint iI = 0; iI < GC.getNumBuildInfos(); iI++)
-#else
 				for(int iI = 0; iI < GC.getNumBuildInfos(); iI++)
-#endif
 				{
 					BuildTypes eBuild = (BuildTypes)iI;
 					CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
@@ -11733,7 +10421,6 @@ bool CvUnit::isGoldenAge() const
 	return m_pUnitInfo->GetGoldenAgeTurns() > 0;
 }
 
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 //	--------------------------------------------------------------------------------
 bool CvUnit::IsNearFriendlyMinor() const
 {
@@ -11804,7 +10491,6 @@ bool CvUnit::IsNearFriendlyMinor() const
 
 	return bIsNearFriendlyMinor;
 }
-#endif
 
 
 //	--------------------------------------------------------------------------------
@@ -12227,14 +10913,12 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 			}
 		}
 
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 		// combat strength near city states that are friendly or have been conquered by another civ
 		iTempModifier = getCombatStrengthNearFriendlyMinor();
 		if (iTempModifier > 0 && IsNearFriendlyMinor())
 		{
 			iModifier += iTempModifier;
 		}
-#endif
 
 		// Trait (player level) bonus against higher tech units
 		iTempModifier = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCombatBonusVsHigherTech();
@@ -12252,7 +10936,6 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 			}
 		}
 
-#ifndef AUI_UNIT_FIX_BAD_BONUS_STACKS // Relies on pOtherUnit instead of pBattlePlot, so moved to (Other Unit Known) conditional
 		// Trait (player level) bonus against larger civs
 		iTempModifier = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCombatBonusVsLargerCiv();
 		if(iTempModifier > 0)
@@ -12262,7 +10945,6 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 				iModifier += iTempModifier;
 			}
 		}
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 		// Policy bonus against smaller civs
 		iTempModifier = GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_COMBAT_BONUS_VS_SMALLER_CIV);
 		if(iTempModifier > 0)
@@ -12272,8 +10954,6 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 				iModifier += iTempModifier;
 			}
 		}
-#endif
-#endif
 	}
 
 	////////////////////////
@@ -12350,17 +11030,6 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 				iModifier += 25;
 			}
 		}
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-		// Trait (player level) bonus against larger civs
-		iTempModifier = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCombatBonusVsLargerCiv();
-		if (iTempModifier > 0)
-		{
-			if (pOtherUnit->IsLargerCivThan(this))
-			{
-				iModifier += iTempModifier;
-			}
-		}
-#endif
 	}
 
 	return iModifier;
@@ -12373,7 +11042,6 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 	VALIDATE_OBJECT
 
 	bool bIsEmbarkedAttackingLand = isEmbarked() && (pToPlot && !pToPlot->isWater());
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	bool isAttackingFromHigherElevation = false;
 	if (pFromPlot && pToPlot)
 	{
@@ -12382,7 +11050,6 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 			isAttackingFromHigherElevation = true;
 		}
 	}
-#endif
 
 	if(isEmbarked() && !bIsEmbarkedAttackingLand)
 		return GetEmbarkedUnitDefense();
@@ -12419,16 +11086,13 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 
 	if(pToPlot != NULL)
 	{
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 		// Heavy Charge Downhill
 		if (GetHeavyChargeDownhill() > 0 && isAttackingFromHigherElevation)
 		{
 			iTempModifier = GetHeavyChargeDownhill();
 			iModifier += iTempModifier;
 		}
-#endif
 
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 		if (pToPlot->getOwner() != getOwner())
 		{
 			if (GET_PLAYER(getOwner()).isGoldenAge())
@@ -12437,7 +11101,6 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 				iModifier += iTempModifier;
 			}
 		}
-#endif
 
 		// Attacking a City
 		if(pToPlot->isCity())
@@ -12504,14 +11167,12 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 			}
 		}
 
-#ifndef AUI_UNIT_FIX_BAD_BONUS_STACKS // Already calculated in generic modifiers
 		// Bonus for attacking in one's lands
 		if(pToPlot->IsFriendlyTerritory(getOwner()))
 		{
 			iTempModifier = getFriendlyLandsAttackModifier();
 			iModifier += iTempModifier;
 		}
-#endif
 
 		////////////////////////
 		// KNOWN ORIGIN PLOT
@@ -12568,25 +11229,6 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 
 	iCombat = GetBaseCombatStrength(bIsEmbarkedAttackingLand) * (iModifier + 100);
 
-#ifdef AUI_UNIT_FIX_HEAVY_CHARGE_BONUS_INTEGRATED_INTO_STACKS
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
-	if (pDefender && pToPlot && pFromPlot)
-	{
-		bool isAttackingFromHigherElevation = 
-			(pFromPlot->isMountain() && !pToPlot->isMountain()) || // attacking from mountain to non-mountain
-			(pFromPlot->isHills() && pToPlot->isFlatlands()); // attacking from hills to flatlands
-		if ((IsCanHeavyCharge() || (GetHeavyChargeDownhill() > 0 && isAttackingFromHigherElevation)) && !pDefender->CanFallBackFromMelee(*this, pToPlot))
-		{
-			iCombat = (iCombat * 150) / 100;
-		}
-	}
-#else
-	if (IsCanHeavyCharge() && pDefender && pToPlot && !pDefender->CanFallBackFromMelee(*this, pToPlot))
-	{
-		iCombat = (iCombat * 150) / 100;
-	}
-#endif
-#endif
 
 	return std::max(1, iCombat);
 }
@@ -12771,9 +11413,6 @@ int CvUnit::GetBaseRangedCombatStrength() const
 int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack) const
 {
 	VALIDATE_OBJECT
-#if defined(AUI_UNIT_FIX_BAD_BONUS_STACKS)
-	const CvPlot* pMyPlot = plot();
-#endif
 	int iModifier;
 	int iCombat;
 
@@ -12897,9 +11536,6 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 			}
 		}
 
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-		const CvPlot* pTargetPlot = pMyPlot;
-#endif
 		// ATTACKING
 		if(bForRangedAttack)
 		{
@@ -12910,11 +11546,7 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 			// KNOWN BATTLE PLOT
 			////////////////////////
 
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-			pTargetPlot = pOtherUnit->plot();
-#else
 			CvPlot* pTargetPlot = pOtherUnit->plot();
-#endif
 
 			// Open Ground
 			if(pTargetPlot->isOpenGround())
@@ -12924,63 +11556,6 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 			if(pTargetPlot->isRoughGround())
 				iModifier += roughRangedAttackModifier();
 
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-		}
-		// Ranged DEFENSE
-		else
-		{
-			// Unit Class Defense Mod
-			iModifier += unitClassDefenseModifier(pOtherUnit->getUnitClassType());
-		}
-
-		// Bonus for fighting in one's lands
-		if (pMyPlot && pMyPlot->IsFriendlyTerritory(getOwner()))
-		{
-			iTempModifier = getFriendlyLandsModifier();
-			iModifier += iTempModifier;
-
-			// Founder Belief bonus
-			CvCity* pPlotCity = pTargetPlot->getWorkingCity();
-			if (pPlotCity)
-			{
-				ReligionTypes eReligion = pPlotCity->GetCityReligions()->GetReligiousMajority();
-				if (eReligion != NO_RELIGION && eReligion == eFoundedReligion)
-				{
-					const CvReligion* pCityReligion = pReligions->GetReligion(eReligion, pPlotCity->getOwner());
-					if (pCityReligion)
-					{
-						iTempModifier = pCityReligion->m_Beliefs.GetCombatModifierFriendlyCities();
-						iModifier += iTempModifier;
-					}
-				}
-			}
-		}
-
-		// Bonus for fighting outside one's lands
-		else
-		{
-			iTempModifier = getOutsideFriendlyLandsModifier();
-			iModifier += iTempModifier;
-
-			// Founder Belief bonus (this must be a city controlled by an enemy)
-			CvCity* pPlotCity = pTargetPlot->getWorkingCity();
-			if (pPlotCity)
-			{
-				if (atWar(getTeam(), pPlotCity->getTeam()))
-				{
-					ReligionTypes eReligion = pPlotCity->GetCityReligions()->GetReligiousMajority();
-					if (eReligion != NO_RELIGION && eReligion == eFoundedReligion)
-					{
-						const CvReligion* pCityReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, pPlotCity->getOwner());
-						if (pCityReligion)
-						{
-							iTempModifier = pCityReligion->m_Beliefs.GetCombatModifierEnemyCities();
-							iModifier += iTempModifier;
-						}
-					}
-				}
-			}
-#else
 			// Bonus for fighting in one's lands
 			if(pTargetPlot->IsFriendlyTerritory(getOwner()))
 			{
@@ -13034,14 +11609,11 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		// Ranged DEFENSE
 		else
 		{
-#ifndef AUI_UNIT_FIX_BAD_BONUS_STACKS // Moved out of Known Unit block because this doesn't rely on the other unit
 			// Ranged Defense Mod
 			iModifier += rangedDefenseModifier();
-#endif
 
 			// Unit Class Defense Mod
 			iModifier += unitClassDefenseModifier(pOtherUnit->getUnitClassType());
-#endif
 		}
 	}
 
@@ -13074,42 +11646,17 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 	{
 		iModifier += GetRangedAttackModifier();
 	}
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-	else
-	{
-		// Ranged Defense Mod (this was under the known unit bit, which is stupid)
-		iModifier += rangedDefenseModifier();
-		// Hills
-		if (pMyPlot && pMyPlot->isHills())
-			iModifier += hillsDefenseModifier();
-	}
-#endif
 
 	// This unit on offense
 	if(bAttacking)
 	{
 		iModifier += getAttackModifier();
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-		// Hills
-		if (pMyPlot && pMyPlot->isHills())
-			iModifier += hillsAttackModifier();
-#endif
 	}
 	// This Unit on defense
 	else
 	{
-#ifdef AUI_UNIT_FIX_BAD_BONUS_STACKS
-		// Hills
-		if (pMyPlot)
-		{
-			if (pMyPlot->isHills())
-				iModifier += hillsDefenseModifier();
-			iTempModifier = pMyPlot->defenseModifier(getTeam(), false);
-		}
-#else
 		// No TERRAIN bonuses for this Unit?
 		iTempModifier = plot()->defenseModifier(getTeam(), false);
-#endif
 
 		// If we receive normal defensive bonuses OR iTempModifier is actually a PENALTY, then add in the mod
 		if(!noDefensiveBonus() || iTempModifier < 0)
@@ -13196,44 +11743,25 @@ int CvUnit::GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bInc
 		iAttackerDamageRatio = 0;
 
 	int iAttackerDamage = /*250*/ GC.getRANGE_ATTACK_SAME_STRENGTH_MIN_DAMAGE();
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 	iAttackerDamage *= iAttackerDamageRatio;
 	iAttackerDamage /= GC.getMAX_HIT_POINTS();
-#endif
 
 	int iAttackerRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iAttackerDamage + (GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 2);
-			int iSigma = GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma * 4 + 1;
-			iAttackerRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "Unit Ranged Combat Damage") - (iMaxRoll / 2) - iAverageDamage;
-		}
-		else
-#endif
 		iAttackerRoll = /*300*/ GC.getGame().getJonRandNum(GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE(), "Unit Ranged Combat Damage");
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iAttackerRoll *= iAttackerDamageRatio;
 		iAttackerRoll /= GC.getMAX_HIT_POINTS();
-#endif
 	}
 	else
 	{
 		iAttackerRoll = /*300*/ GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE();
 		iAttackerRoll -= 1;	// Subtract 1 here, because this is the amount normally "lost" when doing a rand roll
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iAttackerRoll *= iAttackerDamageRatio;
 		iAttackerRoll /= GC.getMAX_HIT_POINTS();
-#endif
 		iAttackerRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iAttackerDamage += iAttackerRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iAttackerDamage = MAX(1, MIN(iAttackerDamage, GC.getMAX_HIT_POINTS() * 100)) * iAttackerDamageRatio / GetMaxHitPoints();
-#endif
 
 	double fStrengthRatio = ((iDefenderStrength > 0)?(double(iAttackerStrength) / iDefenderStrength):double(iAttackerStrength));
 
@@ -13322,44 +11850,25 @@ int CvUnit::GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bI
 		iAttackerDamageRatio = 0;
 
 	int iAttackerDamage = /*250*/ GC.getRANGE_ATTACK_SAME_STRENGTH_MIN_DAMAGE();
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 	iAttackerDamage *= iAttackerDamageRatio;
 	iAttackerDamage /= GC.getMAX_HIT_POINTS();
-#endif
 
 	int iAttackerRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iAttackerDamage + (GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 2);
-			int iSigma = GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma * 4 + 1;
-			iAttackerRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "Unit Ranged Combat Damage") - (iMaxRoll / 2) - iAverageDamage;
-		}
-		else
-#endif
 		iAttackerRoll = /*300*/ GC.getGame().getJonRandNum(GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE(), "Unit Ranged Combat Damage");
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iAttackerRoll *= iAttackerDamageRatio;
 		iAttackerRoll /= GC.getMAX_HIT_POINTS();
-#endif
 	}
 	else
 	{
 		iAttackerRoll = /*300*/ GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE();
 		iAttackerRoll -= 1;	// Subtract 1 here, because this is the amount normally "lost" when doing a rand roll
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iAttackerRoll *= iAttackerDamageRatio;
 		iAttackerRoll /= GC.getMAX_HIT_POINTS();
-#endif
 		iAttackerRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iAttackerDamage += iAttackerRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iAttackerDamage = MAX(1, MIN(iAttackerDamage, GC.getMAX_HIT_POINTS() * 100)) * iAttackerDamageRatio / GetMaxHitPoints();
-#endif
 
 	double fStrengthRatio = (iDefenderStrength > 0)?(double(iAttackerStrength) / iDefenderStrength):double(iAttackerStrength);
 
@@ -13409,45 +11918,24 @@ int CvUnit::GetAirStrikeDefenseDamage(const CvUnit* pAttacker, bool bIncludeRand
 		return 0;
 
 	int iDefenderDamageRatio = GC.getMAX_HIT_POINTS() - getDamage();
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	int iDefenderDamage = /*200*/ GC.getAIR_STRIKE_SAME_STRENGTH_MIN_DEFENSE_DAMAGE();
-#else
 	int iDefenderDamage = /*200*/ GC.getAIR_STRIKE_SAME_STRENGTH_MIN_DEFENSE_DAMAGE() * iDefenderDamageRatio / GC.getMAX_HIT_POINTS();
-#endif
 
 	int iDefenderRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iDefenderDamage + (GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE() / 2);
-			int iSigma = GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma * 4 + 1;
-			iDefenderRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "Unit Air Strike Combat Damage") - (iMaxRoll / 2) - iAverageDamage;
-		}
-		else
-#endif
 		iDefenderRoll = /*200*/ GC.getGame().getJonRandNum(GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE(), "Unit Air Strike Combat Damage");
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iDefenderRoll *= iDefenderDamageRatio;
 		iDefenderRoll /= GC.getMAX_HIT_POINTS();
-#endif
 	}
 	else
 	{
 		iDefenderRoll = /*200*/ GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE();
 		iDefenderRoll -= 1;	// Subtract 1 here, because this is the amount normally "lost" when doing a rand roll
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iDefenderRoll *= iDefenderDamageRatio;
 		iDefenderRoll /= GC.getMAX_HIT_POINTS();
-#endif
 		iDefenderRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iDefenderDamage += iDefenderRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iDefenderDamage = MAX(1, MIN(iDefenderDamage, GC.getMAX_HIT_POINTS() * 100)) * iDefenderDamageRatio / GetMaxHitPoints();
-#endif
 
 	double fStrengthRatio = (double(iDefenderStrength) / iAttackerStrength);
 
@@ -13630,45 +12118,24 @@ int CvUnit::GetInterceptionDamage(const CvUnit* pAttacker, bool bIncludeRand) co
 	// The roll will vary damage between 2 and 3 (out of 10) for two units of identical strength
 
 	int iInterceptorDamageRatio = GC.getMAX_HIT_POINTS() - getDamage();
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	int iInterceptorDamage = /*400*/ GC.getINTERCEPTION_SAME_STRENGTH_MIN_DAMAGE();
-#else
 	int iInterceptorDamage = /*400*/ GC.getINTERCEPTION_SAME_STRENGTH_MIN_DAMAGE() * iInterceptorDamageRatio / GC.getMAX_HIT_POINTS();
-#endif
 
 	int iInterceptorRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iInterceptorDamage + (GC.getINTERCEPTION_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 2);
-			int iSigma = GC.getINTERCEPTION_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma * 4 + 1;
-			iInterceptorRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "Interception Combat Damage") - (iMaxRoll / 2) - iInterceptorDamage;
-		}
-		else
-#endif
 		iInterceptorRoll = /*300*/ GC.getGame().getJonRandNum(GC.getINTERCEPTION_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE(), "Interception Combat Damage");
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iInterceptorRoll *= iInterceptorDamageRatio;
 		iInterceptorRoll /= GC.getMAX_HIT_POINTS();
-#endif
 	}
 	else
 	{
 		iInterceptorRoll = /*300*/ GC.getINTERCEPTION_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE();
 		iInterceptorRoll -= 1;	// Subtract 1 here, because this is the amount normally "lost" when doing a rand roll
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iInterceptorRoll *= iInterceptorDamageRatio;
 		iInterceptorRoll /= GC.getMAX_HIT_POINTS();
-#endif
 		iInterceptorRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iInterceptorDamage += iInterceptorRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iInterceptorDamage = MAX(1, MIN(iInterceptorDamage, GC.getMAX_HIT_POINTS() * 100)) * iInterceptorDamageRatio / GetMaxHitPoints();
-#endif
 
 	double fStrengthRatio = (double(iInterceptorStrength) / iAttackerStrength);
 
@@ -13690,16 +12157,8 @@ int CvUnit::GetInterceptionDamage(const CvUnit* pAttacker, bool bIncludeRand) co
 	iInterceptorDamage = int(iInterceptorDamage * fStrengthRatio);
 
 	// Mod to interception damage
-#ifdef AUI_WARNING_FIXES
-	if (pAttacker)
-	{
-		iInterceptorDamage *= (100 + pAttacker->GetInterceptionDefenseDamageModifier());
-		iInterceptorDamage /= 100;
-	}
-#else
 	iInterceptorDamage *= (100 + pAttacker->GetInterceptionDefenseDamageModifier());
 	iInterceptorDamage /= 100;
-#endif
 
 	// Bring it back out of hundreds
 	iInterceptorDamage /= 100;
@@ -14691,12 +13150,8 @@ bool CvUnit::IsFriendlyUnitAdjacent(bool bCombatUnit) const
 						// Combat Unit?
 						if(!bCombatUnit || pLoopUnit->IsCombatUnit())
 						{
-#ifdef NQ_ADJACENT_MOD_REQUIRES_SAME_COMBAT_TYPE
 							if (pLoopUnit->getUnitCombatType() == getUnitCombatType())
 								return true;
-#else
-							return true;
-#endif
 						}
 					}
 				}
@@ -14863,14 +13318,12 @@ int CvUnit::hillsAttackModifier() const
 	return (getExtraHillsAttackPercent());
 }
 
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 //	--------------------------------------------------------------------------------
 int CvUnit::heavyChargeDownhillModifier() const
 {
 	VALIDATE_OBJECT
 	return (GetHeavyChargeDownhill());
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvUnit::hillsDefenseModifier() const
@@ -15715,11 +14168,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					{
 						if(pAdjacentPlot->getNumUnits() > 0)
 						{
-#ifdef AUI_WARNING_FIXES
-							for (uint iNearbyUnitLoop = 0; iNearbyUnitLoop < pAdjacentPlot->getNumUnits(); iNearbyUnitLoop++)
-#else
 							for(int iNearbyUnitLoop = 0; iNearbyUnitLoop < pAdjacentPlot->getNumUnits(); iNearbyUnitLoop++)
-#endif
 							{
 								const CvUnit* const adjUnit = pAdjacentPlot->getUnitByIndex(iNearbyUnitLoop);
 								if (adjUnit && adjUnit->getUnitClassType() == eMissionary)
@@ -15749,11 +14198,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					{
 						// Is this a valid Promotion for the UnitCombatType?
 						if(m_pUnitInfo->GetUnitCombatType() != NO_UNITCOMBAT &&
-#ifdef AUI_WARNING_FIXES
-							::IsPromotionValidForUnitCombatType(ePromotion, getUnitType()))
-#else
 						        (::IsPromotionValidForUnitCombatType(ePromotion, getUnitType()) || ::IsPromotionValidForUnitCombatType(ePromotion, getUnitType())))
-#endif
 						{
 							setHasPromotion(ePromotion, true);
 						}
@@ -15854,8 +14299,6 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 						if(getOwner() < MAX_MAJOR_CIVS)
 						{
-#ifdef NQ_CLEARING_CAMPS_GIVES_INFLUENCE_NEARBY
-#endif
 							// Completes a quest for anyone?
 							PlayerTypes eMinor;
 							for(int iMinorLoop = MAX_MAJOR_CIVS; iMinorLoop < MAX_CIV_PLAYERS; iMinorLoop++)
@@ -15954,23 +14397,11 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 	// if there is an enemy city nearby, alert any scripts to this
 	int iAttackRange = GC.getCITY_ATTACK_RANGE();
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pTargetPlot;
-	for (int iDY = -iAttackRange; iDY <= iAttackRange; iDY++)
-	{
-		iMaxDX = iAttackRange - MAX(0, iDY);
-		for (iDX = -iAttackRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pTargetPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int iDX = -iAttackRange; iDX <= iAttackRange; iDX++)
 	{
 		for(int iDY = -iAttackRange; iDY <= iAttackRange; iDY++)
 		{
 			CvPlot* pTargetPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iAttackRange);
-#endif
 			if(pTargetPlot && pTargetPlot->isCity())
 			{
 				if(isEnemy(pTargetPlot->getTeam()))
@@ -15988,9 +14419,6 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	if((pNewPlot && pNewPlot->isCity()) || (pOldPlot && pOldPlot->isCity()))
 	{
 		GET_PLAYER(getOwner()).DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GET_PLAYER(getOwner()).doSelfConsistencyCheckAllCities();
-#endif
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -16034,12 +14462,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					pAdjacentPlot = plotDirection(pNewPlot->getX(), pNewPlot->getY(), ((DirectionTypes)iI));
 
 					if(pAdjacentPlot != NULL && pAdjacentPlot->getNumUnits() != NULL){
-#ifdef AUI_WARNING_FIXES
-						for (uint iJ = 0; iJ < pAdjacentPlot->getNumUnits(); iJ++)
-						{
-#else
 						for(int iJ = 0; iJ < pAdjacentPlot->getNumUnits(); iJ++){
-#endif
 							if(pAdjacentPlot->getUnitByIndex(iJ)->getUnitType() ==  eExplorer && strcmp(pAdjacentPlot->getUnitByIndex(iJ)->getNameNoDesc(), "TXT_KEY_EXPLORER_LIVINGSTON") == 0){
 								gDLL->UnlockAchievement(ACHIEVEMENT_XP2_52);
 							}
@@ -16306,11 +14729,7 @@ int CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, float fAdditionalTextD
 		}
 
 		auto_ptr<ICvPlot1> pDllSelectionPlot(DLLUI->getSelectionPlot());
-#ifdef AUI_WARNING_FIXES
-		const uint iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL) ? uint(pDllSelectionPlot->GetPlotIndex()) : MAX_UNSIGNED_INT;
-#else
 		const int iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL)? pDllSelectionPlot->GetPlotIndex() : -1;
-#endif
 
 		if(plot()->GetPlotIndex() == iSelectionPlotIndex)
 		{
@@ -16381,11 +14800,7 @@ int CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, float fAdditionalTextD
 int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalTextDelay, const CvString* pAppendText)
 {
 	VALIDATE_OBJECT;
-#ifdef DEL_RANGED_COUNTERATTACKS
-	if (iChange != 0)
-#endif
 	const int iActualChange = setDamage((getDamage() + iChange), ePlayer, fAdditionalTextDelay, pAppendText);
-#ifdef ENHANCED_GRAPHS
 	if (ePlayer != NO_PLAYER && IsCombatUnit() && iActualChange > 0)
 	{
 		GET_PLAYER(ePlayer).ChangeUnitsDamageDealt(iActualChange);
@@ -16395,12 +14810,7 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 	{
 		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(-iActualChange);
 	}
-#endif
 	return iActualChange;
-#ifdef DEL_RANGED_COUNTERATTACKS
-	else
-		return 0;
-#endif
 }
 
 
@@ -16432,11 +14842,7 @@ void CvUnit::setMoves(int iNewValue)
 		}
 
 		auto_ptr<ICvPlot1> pDllSelectionPlot(DLLUI->getSelectionPlot());
-#ifdef AUI_WARNING_FIXES
-		const uint iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL) ? uint(pDllSelectionPlot->GetPlotIndex()) : MAX_UNSIGNED_INT;
-#else
 		int iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL)? pDllSelectionPlot->GetPlotIndex() : -1;
-#endif
 
 		if(pPlot->GetPlotIndex() == iSelectionPlotIndex)
 		{
@@ -16466,29 +14872,7 @@ void CvUnit::finishMoves()
 	setHasMoved(true);
 }
 
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
-bool CvUnit::canInstahealThisTurn() const
-{
-	return m_bCanInstahealThisTurn;
-}
-void CvUnit::setCanInstahealThisTurn(bool bNewValue)
-{
-	m_bCanInstahealThisTurn = bNewValue;
-}
-#endif
 
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-bool CvUnit::isInterceptBlockedUntilEndTurn() const
-{
-	return m_bIsInterceptBlockedUntilEndTurn;
-}
-void CvUnit::setIsInterceptBlockedUntilEndTurn(bool bNewValue)
-{
-	// Since this a synced variable, we need to make sure we actually apply new values to it only when necessary
-	if (m_bIsInterceptBlockedUntilEndTurn != bNewValue) 
-		m_bIsInterceptBlockedUntilEndTurn = bNewValue;
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 /// Is this unit capable of moving on its own?
@@ -16538,11 +14922,7 @@ bool CvUnit::IsInFriendlyTerritory() const
 bool CvUnit::IsUnderEnemyRangedAttack() const
 {
 	PlayerTypes eLoopPlayer;
-#ifdef AUI_UNIT_FIX_UNDER_ENEMY_RANGED_ATTACK_HEALRATE
-	int iTotalDamage = AUI_UNIT_FIX_UNDER_ENEMY_RANGED_ATTACK_HEALRATE;
-#else
 	int iTotalDamage = 0;
-#endif
 
 	for(int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
 	{
@@ -16558,15 +14938,7 @@ bool CvUnit::IsUnderEnemyRangedAttack() const
 				{
 					if(pLoopCity->canRangeStrikeAt(getX(), getY()))
 					{
-#ifdef AUI_UNIT_FIX_UNDER_ENEMY_RANGED_ATTACK_HEALRATE
-						iTotalDamage += pLoopCity->rangeCombatDamage(this, NULL, false);
-						if (iTotalDamage >= healRate(plot()) || GetCurrHitPoints() - iTotalDamage <= 0)
-						{
-							return true;
-						}
-#else
 						return true;
-#endif
 					}
 				}
 
@@ -16591,11 +14963,7 @@ bool CvUnit::IsUnderEnemyRangedAttack() const
 									// Will we do any damage
 									int iExpectedDamage = pLoopUnit->GetRangeCombatDamage(this, NULL, false);
 									iTotalDamage += iExpectedDamage;
-#ifdef AUI_UNIT_FIX_UNDER_ENEMY_RANGED_ATTACK_HEALRATE
-									if (iTotalDamage >= healRate(plot()))
-#else
 									if (iTotalDamage > healRate(plot()))
-#endif
 									{
 										return true;
 									}
@@ -16630,17 +14998,10 @@ void CvUnit::setExperience(int iNewValue, int iMax)
 		m_iExperience = std::min(((iMax == -1) ? INT_MAX : iMax), iNewValue);
 		CvAssert(getExperience() >= 0);
 
-#ifdef AUI_UNIT_TEST_PROMOTION_READY_MOVED
-		if (!IsDead())
-		{
-			testPromotionReady();
-			if (getOwner() == GC.getGame().getActivePlayer())
-#else
 		if(getOwner() == GC.getGame().getActivePlayer())
 		{
 			// Don't show XP for unit that's about to bite the dust
 			if(!IsDead())
-#endif
 			{
 				Localization::String localizedText = Localization::Lookup("TXT_KEY_EXPERIENCE_POPUP");
 				localizedText << iExperienceChange;
@@ -16696,11 +15057,7 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 		CvPlayer& kPlayer = GET_PLAYER(getOwner());
 
 		// Promotion that changes after combat?
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#endif
 		{
 			const PromotionTypes eLoopPromotion = static_cast<PromotionTypes>(iI);
 			CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(eLoopPromotion);
@@ -17044,16 +15401,6 @@ void CvUnit::SetFortifiedThisTurn(bool bValue)
 		return;
 	}
 
-#ifdef NQM_UNIT_FIX_FORTIFY_BONUS_RECEIVED_END_OF_TURN_NOT_INSTANTLY
-	// This is all the graphical stuff (i.e. player sees unit icon turn into a shield and unit graphics change to fortified
-	if (m_bFortifiedThisTurn != bValue)
-	{
-		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
-		gDLL->GameplayUnitFortify(pDllUnit.get(), bValue);
-	}
-
-	m_bFortifiedThisTurn = bValue;
-#else
 	if(IsFortifiedThisTurn() != bValue)
 	{
 		m_bFortifiedThisTurn = bValue;
@@ -17076,7 +15423,6 @@ void CvUnit::SetFortifiedThisTurn(bool bValue)
 			}
 		}
 	}
-#endif
 }
 
 
@@ -17967,25 +16313,11 @@ bool CvUnit::IsNearEnemyCitadel(int& iCitadelDamage)
 	int iDamage;
 
 	// Look around this Unit to see if there's an adjacent Citadel
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	for (int iDY = -iCitadelRange; iDY <= iCitadelRange; iDY++)
-	{
-		int iMaxDX = iCitadelRange - MAX(0, iDY);
-		for (int iDX = -iCitadelRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-#ifdef AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS
-			pLoopPlot = plotXY(pInPlot->getX(), pInPlot->getY(), iDX, iDY);
-#else
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#endif
-#else
 	for(int iX = -iCitadelRange; iX <= iCitadelRange; iX++)
 	{
 		for(int iY = -iCitadelRange; iY <= iCitadelRange; iY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iX, iY, iCitadelRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -18027,26 +16359,11 @@ bool CvUnit::IsNearGreatGeneral() const
 	CvUnit* pLoopUnit;
 
 	// Look around this Unit to see if there's a Great General nearby
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iGreatGeneralRange; iDY <= iGreatGeneralRange; iDY++)
-	{
-		iMaxDX = iGreatGeneralRange - MAX(0, iDY);
-		for (iDX = -iGreatGeneralRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-#ifdef AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS
-			pLoopPlot = plotXY(pAtPlot->getX(), pAtPlot->getY(), iDX, iDY);
-#else
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#endif
-#else
 	for(int iX = -iGreatGeneralRange; iX <= iGreatGeneralRange; iX++)
 	{
 		for(int iY = -iGreatGeneralRange; iY <= iGreatGeneralRange; iY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iX, iY, iGreatGeneralRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -18105,11 +16422,7 @@ bool CvUnit::IsStackedGreatGeneral() const
 				if(pLoopUnit)
 				{
 					// Great General unit
-#ifdef AUI_UNIT_FIX_GET_STACKED_GREAT_GENERAL_WORKS_WITH_ADMIRAL
-					if (pLoopUnit->IsGreatGeneral() || pLoopUnit->IsGreatAdmiral())
-#else
 					if(pLoopUnit->IsGreatGeneral())
-#endif
 					{
 						// Same domain
 						if(pLoopUnit->getDomainType() == getDomainType())
@@ -18221,26 +16534,11 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 	CvUnit* pLoopUnit;
 
 	// Look around this Unit to see if there's a Great General nearby
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	for (int iY = -iGreatGeneralRange; iY <= iGreatGeneralRange; iY++)
-	{
-		iMaxDX = iGreatGeneralRange - MAX(0, iY);
-		for (iX = -iGreatGeneralRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-#ifdef AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS
-			pLoopPlot = plotXY(pAtPlot->getX(), pAtPlot->getY(), iX, iY);
-#else
-			pLoopPlot = plotXY(getX(), getY(), iX, iY);
-#endif
-#else
 	for(int iX = -iGreatGeneralRange; iX <= iGreatGeneralRange; iX++)
 	{
 		for(int iY = -iGreatGeneralRange; iY <= iGreatGeneralRange; iY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iX, iY, iGreatGeneralRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -18267,11 +16565,7 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 								{
 									// Within range?
 									int iRange = pLoopUnit->getNearbyEnemyCombatRange();
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-									if (hexDistance(iX, iY) <= iRange)
-#else
 									if(plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()) <= iRange)
-#endif
 									{
 										return iMod;
 									}
@@ -18301,25 +16595,11 @@ int CvUnit::GetNearbyImprovementModifier()const
 		CvPlot* pLoopPlot;
 
 		// Look around this Unit to see if there's an improvement nearby
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		for (int iY = -iImprovementRange; iY <= iImprovementRange; iY++)
-		{
-			int iMaxDX = iImprovementRange - MAX(0, iY);
-			for (int iX = -iImprovementRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-			{
-				// No need for range check because loops are set up properly
-#ifdef AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS
-				pLoopPlot = plotXY(pAtPlot->getX(), pAtPlot->getY(), iX, iY);
-#else
-				pLoopPlot = plotXY(getX(), getY(), iX, iY);
-#endif
-#else
 		for(int iX = -iImprovementRange; iX <= iImprovementRange; iX++)
 		{
 			for(int iY = -iImprovementRange; iY <= iImprovementRange; iY++)
 			{
 				pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iX, iY, iImprovementRange);
-#endif
 
 				if(pLoopPlot != NULL)
 				{
@@ -18421,7 +16701,6 @@ void CvUnit::ChangeEmbarkedUnitReceivesMovementCount(int iChange)
 }
 // NQMP GJS - Danish Longship END
 
-#ifdef NQ_ART_OF_WAR_PROMOTION
 //	--------------------------------------------------------------------------------
 int CvUnit::GetGreatGeneralOnOrAdjacentConfersMovement() const
 {
@@ -18432,7 +16711,6 @@ void CvUnit::ChangeGreatGeneralOnOrAdjacentConfersMovement(int iChange)
 {
 	m_iGreatGeneralOnOrAdjacentConfersMovement += iChange;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvUnit::GetGreatGeneralCombatModifier() const
@@ -18521,26 +16799,11 @@ bool CvUnit::IsNearSapper(const CvCity* pTargetCity) const
 	CvUnit* pLoopUnit;
 
 	// Look around this Unit to see if there's a Sapper nearby
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	for (int iY = -iSapperRange; iY <= iSapperRange; iY++)
-	{
-		iMaxDX = iSapperRange - MAX(0, iY);
-		for (iX = -iSapperRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-#ifdef AUI_UNIT_EXTRA_IN_OTHER_PLOT_HELPERS
-			pLoopPlot = plotXY(pAtPlot->getX(), pAtPlot->getY(), iX, iY);
-#else
-			pLoopPlot = plotXY(getX(), getY(), iX, iY);
-#endif
-#else
 	for(int iX = -iSapperRange; iX <= iSapperRange; iX++)
 	{
 		for(int iY = -iSapperRange; iY <= iSapperRange; iY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iX, iY, iSapperRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -18592,7 +16855,6 @@ void CvUnit::ChangeCanHeavyChargeCount(int iChange)
 	m_iCanHeavyCharge += iChange;
 }
 
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 //	--------------------------------------------------------------------------------
 int CvUnit::GetHeavyChargeDownhill() const
 {
@@ -18609,7 +16871,6 @@ void CvUnit::ChangeHeavyChargeDownhill(int iChange)
 		m_iHeavyChargeDownhill += iChange;
 	}
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvUnit::getFriendlyLandsModifier() const
@@ -18662,7 +16923,6 @@ void CvUnit::changeOutsideFriendlyLandsModifier(int iChange)
 	}
 }
 
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 //	--------------------------------------------------------------------------------
 int CvUnit::getGoldenAgeForeignAttackBonus() const
 {
@@ -18679,9 +16939,7 @@ void CvUnit::changeGoldenAgeForeignAttackBonus(int iChange)
 		m_iGoldenAgeForeignAttackBonus += iChange;
 	}
 }
-#endif
 
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 //	--------------------------------------------------------------------------------
 int CvUnit::getCombatStrengthNearFriendlyMinor() const
 {
@@ -18698,7 +16956,6 @@ void CvUnit::changeCombatStrengthNearFriendlyMinor(int iChange)
 		m_iCombatStrengthNearFriendlyMinor += iChange;
 	}
 }
-#endif
 
 
 
@@ -18852,11 +17109,7 @@ void CvUnit::setMadeAttack(bool bNewValue)
 	VALIDATE_OBJECT
 	if(bNewValue)
 	{
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		m_iAttacksMade += 1;
-#else
 		m_iAttacksMade++;
-#endif
 	}
 	else
 	{
@@ -18884,11 +17137,7 @@ void CvUnit::ChangeNumInterceptions(int iChange)
 bool CvUnit::isOutOfInterceptions() const
 {
 	VALIDATE_OBJECT
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	return isInterceptBlockedUntilEndTurn() || getMadeInterceptionCount() >= GetNumInterceptions();
-#else
 	return getMadeInterceptionCount() >= GetNumInterceptions();
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -18903,11 +17152,7 @@ void CvUnit::setMadeInterception(bool bNewValue)
 	VALIDATE_OBJECT
 	if(bNewValue)
 	{
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		m_iMadeInterceptionCount += 1;
-#else
 		m_iMadeInterceptionCount++;
-#endif
 	}
 	else
 	{
@@ -19244,12 +17489,7 @@ void CvUnit::setCombatUnit(CvUnit* pCombatUnit, bool bAttacking)
 	if(pCombatUnit != NULL)
 	{
 		CvAssertMsg(getCombatUnit() == NULL && getCombatCity() == NULL, "Combat Unit or City is not expected to be assigned");
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-		PlayerTypes eActivePlayer = GC.getGame().getActivePlayer();
-		m_bCombatFocus = bAttacking && !(DLLUI->isFocusedWidget()) && ((getOwner() == eActivePlayer) || ((pCombatUnit->getOwner() == eActivePlayer) && (!GET_PLAYER(eActivePlayer).isHuman() || !GC.getGame().isAnySimultaneousTurns() || GET_PLAYER(eActivePlayer).getTurnOrder() != GC.getGame().getCurrentTurnOrderActive())));
-#else
 		m_bCombatFocus = (bAttacking && !(DLLUI->isFocusedWidget()) && ((getOwner() == GC.getGame().getActivePlayer()) || ((pCombatUnit->getOwner() == GC.getGame().getActivePlayer()) && !(GET_PLAYER(GC.getGame().getActivePlayer()).isSimultaneousTurns()))));
-#endif
 		m_combatUnit = pCombatUnit->GetIDInfo();
 	}
 	else
@@ -19292,12 +17532,7 @@ void CvUnit::setCombatCity(CvCity* pCombatCity)
 	if(pCombatCity != NULL)
 	{
 		CvAssertMsg(getCombatUnit() == NULL && getCombatCity() == NULL, "Combat Unit or City is not expected to be assigned");
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-		PlayerTypes eActivePlayer = GC.getGame().getActivePlayer();
-		m_bCombatFocus = !(DLLUI->isFocusedWidget()) && ((getOwner() == eActivePlayer) || ((pCombatCity->getOwner() == eActivePlayer) && (!GET_PLAYER(eActivePlayer).isHuman() || !GC.getGame().isAnySimultaneousTurns() || GET_PLAYER(eActivePlayer).getTurnOrder() != GC.getGame().getCurrentTurnOrderActive())));
-#else
 		m_bCombatFocus = (!(DLLUI->isFocusedWidget()) && ((getOwner() == GC.getGame().getActivePlayer()) || ((pCombatCity->getOwner() == GC.getGame().getActivePlayer()) && !(GET_PLAYER(GC.getGame().getActivePlayer()).isSimultaneousTurns()))));
-#endif
 		m_combatCity = pCombatCity->GetIDInfo();
 	}
 	else
@@ -19337,11 +17572,7 @@ void CvUnit::clearCombat()
 		}
 
 		auto_ptr<ICvPlot1> pDllSelectionPlot(DLLUI->getSelectionPlot());
-#ifdef AUI_WARNING_FIXES
-		const uint iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL) ? uint(pDllSelectionPlot->GetPlotIndex()) : MAX_UNSIGNED_INT;
-#else
 		int iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL)? pDllSelectionPlot->GetPlotIndex() : -1;
-#endif
 		if(plot()->GetPlotIndex() == iSelectionPlotIndex)
 		{
 			DLLUI->setDirty(PlotListButtons_DIRTY_BIT, true);
@@ -19527,11 +17758,7 @@ std::string CvUnit::getScriptData() const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvUnit::setScriptData(const std::string& strNewValue)
-#else
 void CvUnit::setScriptData(std::string strNewValue)
-#endif
 {
 	VALIDATE_OBJECT
 	m_strScriptData = strNewValue;
@@ -20014,52 +18241,34 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 	// Can't acquire interception promotion if unit can't intercept!
 	if(promotionInfo->GetInterceptionCombatModifier() != 0)
 	{
-#ifdef AUI_UNIT_FIX_ALLOW_COMBO_AIR_COMBAT_PROMOTIONS
-		if (maxInterceptionProbability() + promotionInfo->GetInterceptChanceChange() <= 0)
-#else
 		if(!canAirDefend())
-#endif
 			return false;
 	}
 
 	// Can't acquire Air Sweep promotion if unit can't air sweep!
 	if(promotionInfo->GetAirSweepCombatModifier() != 0)
 	{
-#ifdef AUI_UNIT_FIX_ALLOW_COMBO_AIR_COMBAT_PROMOTIONS
-		if (!IsAirSweepCapable() && !promotionInfo->IsAirSweepCapable())
-#else
 		if(!IsAirSweepCapable())
-#endif
 			return false;
 	}
 
 	// Max Interception
 	if(promotionInfo->GetInterceptChanceChange() > 0)
 	{
-#ifdef AUI_UNIT_FIX_ALLOW_COMBO_AIR_COMBAT_PROMOTIONS
-		if (maxInterceptionProbability() >= GC.getMAX_INTERCEPTION_PROBABILITY())
-#else
 		if(promotionInfo->GetInterceptChanceChange() + maxInterceptionProbability() > GC.getMAX_INTERCEPTION_PROBABILITY())
-#endif
 			return false;
 	}
 
 	// Max evasion
 	if(promotionInfo->GetEvasionChange() > 0)
 	{
-#ifdef AUI_UNIT_FIX_ALLOW_COMBO_AIR_COMBAT_PROMOTIONS
-		if (evasionProbability() >= GC.getMAX_EVASION_PROBABILITY())
-#else
 		if(promotionInfo->GetEvasionChange() + evasionProbability() > GC.getMAX_EVASION_PROBABILITY())
-#endif
 			return false;
 	}
 
-#ifndef AUI_UNIT_FIX_HOVERING_EMBARK
 	// Hovering units (e.g. Helis) cannot embark
 	if(IsHoveringUnit() && promotionInfo->IsAllowsEmbarkation())
 		return false;
-#endif
 
 	return true;
 }
@@ -20074,11 +18283,7 @@ bool CvUnit::canAcquirePromotionAny() const
 	if(isOutOfAttacks())
 		return false;
 
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	for(iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
@@ -20104,11 +18309,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 {
 	VALIDATE_OBJECT
 	int iChange;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	if(isHasPromotion(eIndex) != bNewValue)
 	{
@@ -20162,9 +18363,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		ChangeCityAttackOnlyCount((thisPromotion.IsCityAttackOnly()) ? iChange: 0);
 		ChangeCaptureDefeatedEnemyCount((thisPromotion.IsCaptureDefeatedEnemy()) ? iChange: 0);
 		ChangeCanHeavyChargeCount((thisPromotion.IsCanHeavyCharge()) ? iChange : 0);
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 		ChangeHeavyChargeDownhill((thisPromotion.GetHeavyChargeDownhill()) * iChange);
-#endif
 
 		ChangeEmbarkExtraVisibility((thisPromotion.GetEmbarkExtraVisibility()) * iChange);
 		ChangeEmbarkDefensiveModifier((thisPromotion.GetEmbarkDefenseModifier()) * iChange);
@@ -20227,9 +18426,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeGreatGeneralModifier(thisPromotion.GetGreatGeneralModifier() * iChange);
 		ChangeGreatGeneralReceivesMovementCount(thisPromotion.IsGreatGeneralReceivesMovement() ? iChange: 0);
 		ChangeEmbarkedUnitReceivesMovementCount(thisPromotion.IsEmbarkedUnitReceivesMovement() ? iChange: 0); // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 		ChangeGreatGeneralOnOrAdjacentConfersMovement(thisPromotion.GetGreatGeneralOnOrAdjacentConfersMovement() * iChange);
-#endif
 		ChangeGreatGeneralCombatModifier(thisPromotion.GetGreatGeneralCombatModifier() * iChange);
 
 		ChangeIgnoreGreatGeneralBenefitCount(thisPromotion.IsIgnoreGreatGeneralBenefit() ? iChange: 0);
@@ -20240,12 +18437,8 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeFriendlyLandsModifier(thisPromotion.GetFriendlyLandsModifier() * iChange);
 		changeFriendlyLandsAttackModifier(thisPromotion.GetFriendlyLandsAttackModifier() * iChange);
 		changeOutsideFriendlyLandsModifier(thisPromotion.GetOutsideFriendlyLandsModifier() * iChange);
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 		changeGoldenAgeForeignAttackBonus(thisPromotion.GetGoldenAgeForeignAttackBonus() * iChange);
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 		changeCombatStrengthNearFriendlyMinor(thisPromotion.GetCombatStrengthNearFriendlyMinor() * iChange);
-#endif
 
 		changeUpgradeDiscount(thisPromotion.GetUpgradeDiscount() * iChange);
 		changeExperiencePercent(thisPromotion.GetExperiencePercent() * iChange);
@@ -20396,56 +18589,31 @@ bool CvUnit::AreUnitsOfSameType(const CvUnit& pUnit2, const bool bPretendEmbarke
 bool CvUnit::CanSwapWithUnitHere(CvPlot& swapPlot) const
 {
 	VALIDATE_OBJECT
-#ifndef AUI_ASTAR_MINOR_OPTIMIZATION
 	bool bSwapPossible = false;
-#endif
 
 	if(getDomainType() == DOMAIN_LAND || getDomainType() == DOMAIN_SEA)
 	{
-#ifndef AUI_ASTAR_MINOR_OPTIMIZATION
 		if(canEnterTerrain(swapPlot))
-#endif
 		{
 			// Can I get there this turn?
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-			CvIgnoreUnitsPathFinder& kPathfinder = GC.getIgnoreUnitsPathFinder();
-#ifdef AUI_ASTAR_TURN_LIMITER
-			if (kPathfinder.DoesPathExist(this, plot(), &swapPlot, 1))
-#else
-			if (kPathfinder.DoesPathExist(this, plot(), &swapPlot))
-#endif
-			{
-				CvPlot* pEndTurnPlot = kPathfinder.GetPathEndTurnPlot();
-#else
 			CvUnit* pUnit = (CvUnit*)this;
 			if(GC.getIgnoreUnitsPathFinder().DoesPathExist(*(pUnit), plot(), &swapPlot))
 			{
 				CvPlot* pEndTurnPlot = GC.getIgnoreUnitsPathFinder().GetPathEndTurnPlot();
-#endif
 				if(pEndTurnPlot == &swapPlot)
 				{
 					if(swapPlot.getNumFriendlyUnitsOfType(this) >= GC.getPLOT_UNIT_LIMIT())
 					{
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-						const IDInfo* pUnitNode = swapPlot.headUnitNode();
-#else
 						const IDInfo* pUnitNode;
-#endif
 						CvUnit* pLoopUnit;
-#ifndef AUI_ASTAR_MINOR_OPTIMIZATION
 						pUnitNode = swapPlot.headUnitNode();
-#endif
 						while(pUnitNode != NULL)
 						{
 							pLoopUnit = (CvUnit*)::getUnit(*pUnitNode);
 							pUnitNode = swapPlot.nextUnitNode(pUnitNode);
 
 							// A unit can't swap with itself (slewis)
-#ifdef AUI_WARNING_FIXES
-							if (!pLoopUnit || pLoopUnit == this)
-#else
 							if (pLoopUnit == this)
-#endif
 							{
 								continue;
 							}
@@ -20455,34 +18623,18 @@ bool CvUnit::CanSwapWithUnitHere(CvPlot& swapPlot) const
 							{
 								if(AreUnitsOfSameType(*pLoopUnit))
 								{
-#ifndef AUI_ASTAR_MINOR_OPTIMIZATION
 									CvPlot* here = plot();
 									if(here && pLoopUnit->canEnterTerrain(*here))
-#endif
 									{
 										// Can the unit I am swapping with get to me this turn?
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-#ifdef AUI_ASTAR_TURN_LIMITER
-										if (pLoopUnit->ReadyToMove() && kPathfinder.DoesPathExist(pLoopUnit, &swapPlot, plot(), 1))
-#else
-										if (pLoopUnit->ReadyToMove() && kPathfinder.DoesPathExist(pLoopUnit, &swapPlot, plot()))
-#endif
-										{
-											CvPlot* pPathEndTurnPlot = kPathfinder.GetPathEndTurnPlot();
-#else
 										if(pLoopUnit->ReadyToMove() && GC.getIgnoreUnitsPathFinder().DoesPathExist(*(pLoopUnit), &swapPlot, plot()))
 										{
 											CvPlot* pPathEndTurnPlot = GC.getIgnoreUnitsPathFinder().GetPathEndTurnPlot();
-#endif
 											if(pPathEndTurnPlot == plot())
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-												return true;
-#else
 											{
 												bSwapPossible = true;
 												break;
 											}
-#endif
 										}
 									}
 								}
@@ -20494,11 +18646,7 @@ bool CvUnit::CanSwapWithUnitHere(CvPlot& swapPlot) const
 		}
 	}
 
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-	return false;
-#else
 	return bSwapPossible;
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -20594,9 +18742,7 @@ void CvUnit::read(FDataStream& kStream)
 
 	kStream >> m_iGreatGeneralReceivesMovementCount;
 	kStream >> m_iEmbarkedUnitReceivesMovementCount; // NQMP GJS - Danish Lonship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	kStream >> m_iGreatGeneralOnOrAdjacentConfersMovement;
-#endif
 	kStream >> m_iGreatGeneralCombatModifier;
 	kStream >> m_iIgnoreGreatGeneralBenefit;
 
@@ -20619,9 +18765,7 @@ void CvUnit::read(FDataStream& kStream)
 	}
 
 	kStream >> m_iCanHeavyCharge;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	kStream >> m_iHeavyChargeDownhill;
-#endif
 
 	if (uiVersion >= 5)
 	{
@@ -20678,15 +18822,6 @@ void CvUnit::read(FDataStream& kStream)
 
 	kStream >> m_iResearchBulbAmount; // GJS
 
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
-	kStream >> m_bCanInstahealThisTurn;
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	kStream >> m_bIsInterceptBlockedUntilEndTurn;
-#endif
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	kStream >> m_bIsIgnoreExpended;
-#endif
 
 	//  Read mission queue
 	UINT uSize;
@@ -20767,17 +18902,13 @@ void CvUnit::write(FDataStream& kStream) const
 
 	kStream << m_iGreatGeneralReceivesMovementCount;
 	kStream << m_iEmbarkedUnitReceivesMovementCount; // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	kStream << m_iGreatGeneralOnOrAdjacentConfersMovement;
-#endif
 	kStream << m_iGreatGeneralCombatModifier;
 	kStream << m_iIgnoreGreatGeneralBenefit;
 	kStream << m_iIgnoreZOC;
 	kStream << m_iSapperCount;
 	kStream << m_iCanHeavyCharge;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	kStream << m_iHeavyChargeDownhill;
-#endif
 	kStream << m_iNumExoticGoods;
 	kStream << m_bIsPillageRangedAttack;
 	kStream << m_iCityAttackOnlyCount;
@@ -20810,25 +18941,12 @@ void CvUnit::write(FDataStream& kStream) const
 
 	kStream << m_iTourismBlastStrength;
 
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP)
-	kStream << m_bCanInstahealThisTurn;
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	kStream << m_bIsInterceptBlockedUntilEndTurn;
-#endif
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	kStream << m_bIsIgnoreExpended;
-#endif
 
 	kStream << m_iResearchBulbAmount; // GJS
 
 	//  Write mission list
 	kStream << m_missionQueue.getLength();
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-	for (UINT uIdx = 0; uIdx < m_missionQueue.getLength(); ++uIdx)
-#else
 	for(int uIdx = 0; uIdx < m_missionQueue.getLength(); ++uIdx)
-#endif
 	{
 		MissionQueueNode* pNode = m_missionQueue.getAt(uIdx);
 
@@ -21378,19 +19496,9 @@ void CvUnit::SetActivityType(ActivityTypes eNewValue)
 		{
 			setFortifyTurns(0);
 		}
-#ifdef NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END
-		if (eNewValue == ACTIVITY_INTERCEPT)
-		{
-			setIsInterceptBlockedUntilEndTurn(true);
-		}
-#endif
 
 		auto_ptr<ICvPlot1> pDllSelectionPlot(DLLUI->getSelectionPlot());
-#ifdef AUI_WARNING_FIXES
-		const uint iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL) ? uint(pDllSelectionPlot->GetPlotIndex()) : MAX_UNSIGNED_INT;
-#else
 		int iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL)? pDllSelectionPlot->GetPlotIndex() : -1;
-#endif
 		if(pPlot->GetPlotIndex() == iSelectionPlotIndex)
 		{
 			DLLUI->setDirty(PlotListButtons_DIRTY_BIT, true);
@@ -21536,23 +19644,11 @@ bool CvUnit::SentryAlert() const
 	{
 		CvUnit* pEnemyUnit;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		int iMaxDX, iX;
-		CvPlot* pPlot;
-		for (int iY = -iRange; iY <= iRange; iY++)
-		{
-			iMaxDX = iRange - MAX(0, iY);
-			for (iX = -iRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-			{
-				// No need for range check because loops are set up properly
-				pPlot = plotXY(getX(), getY(), iX, iY);
-#else
 		for(int iX = -iRange; iX <= iRange; ++iX)
 		{
 			for(int iY = -iRange; iY <= iRange; ++iY)
 			{
 				CvPlot* pPlot = ::plotXYWithRangeCheck(getX(), getY(), iX, iY, iRange);
-#endif
 				if(NULL != pPlot)
 				{
 					// because canSeePlot() adds one to the range internally
@@ -21693,11 +19789,7 @@ RouteTypes CvUnit::GetBestBuildRoute(CvPlot* pPlot, BuildTypes* peBestBuild) con
 	int iBestValue = 0;
 	RouteTypes eBestRoute = NO_ROUTE;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildInfos(); iI++)
-#endif
 	{
 		const BuildTypes eBuild = static_cast<BuildTypes>(iI);
 		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
@@ -22104,11 +20196,7 @@ int CvUnit::UnitPathTo(int iX, int iY, int iFlags, int iPrevETA, bool bBuildingR
 				pPathPlot = GC.getMap().plotCheckInvalid(pNode->m_iX, pNode->m_iY);
 			}
 
-#ifdef AUI_WARNING_FIXES
-			if (!pPathPlot || !canMoveInto(*pPathPlot, byte(iFlags) | MOVEFLAG_DESTINATION))
-#else
 			if(!pPathPlot || !canMoveInto(*pPathPlot, (byte)(iFlags | MOVEFLAG_DESTINATION)))
-#endif
 			{
 				// add route interrupted
 				CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
@@ -22576,18 +20664,10 @@ const MissionData* CvUnit::GetHeadMissionData()
 }
 
 //	---------------------------------------------------------------------------
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-const MissionData* CvUnit::GetMissionData(unsigned int iIndex)
-#else
 const MissionData* CvUnit::GetMissionData(int iIndex)
-#endif
 {
 	VALIDATE_OBJECT
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-	if (iIndex < m_missionQueue.getLength())
-#else
 	if(iIndex >= 0 && iIndex < m_missionQueue.getLength())
-#endif
 		return m_missionQueue.getAt(iIndex);
 
 	return NULL;
@@ -23065,11 +21145,7 @@ int CvUnit::SearchRange(int iRange) const
 }
 
 //	--------------------------------------------------------------------------------
-#if defined(AUI_CONSTIFY) || defined(DEL_RANGED_COUNTERATTACKS)
-bool CvUnit::PlotValid(const CvPlot* pPlot) const
-#else
 bool CvUnit::PlotValid(CvPlot* pPlot) const
-#endif
 {
 	VALIDATE_OBJECT
 	if(isNoRevealMap() && willRevealByMove(*pPlot))
@@ -23089,11 +21165,7 @@ bool CvUnit::PlotValid(CvPlot* pPlot) const
 		{
 			return true;
 		}
-#ifdef DEL_RANGED_COUNTERATTACKS
-		else if ((pPlot->isFriendlyCity(*this, true) || pPlot->isEnemyCity(*this)) && pPlot->isCoastalLand())
-#else
 		else if(pPlot->isFriendlyCity(*this, true) && pPlot->isCoastalLand())
-#endif
 		{
 			return true;
 		}
@@ -23104,11 +21176,7 @@ bool CvUnit::PlotValid(CvPlot* pPlot) const
 		break;
 
 	case DOMAIN_LAND:
-#ifdef AUI_UNIT_FIX_HOVERING_EMBARK
-		if (pPlot->getArea() == getArea() || canMoveAllTerrain() || pPlot->IsAllowsWalkWater() || (IsHoveringUnit() && pPlot->isWater() && pPlot->getTerrainType() != GC.getDEEP_WATER_TERRAIN()))
-#else
 		if(pPlot->getArea() == getArea() || canMoveAllTerrain() || pPlot->IsAllowsWalkWater())
-#endif
 		{
 			return true;
 		}
@@ -23172,21 +21240,9 @@ CvUnit* CvUnit::airStrikeTarget(CvPlot& targetPlot, bool bNoncombatAllowed) cons
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_UNIT_FIX_NO_RETREAT_ON_CIVILIAN_GUARD
-bool CvUnit::CanWithdrawFromMelee(const CvUnit& attacker, const CvCombatInfo* pCombatInfo) const
-#elif defined(AUI_CONSTIFY)
-bool CvUnit::CanWithdrawFromMelee(const CvUnit& attacker) const
-#else
 bool CvUnit::CanWithdrawFromMelee(CvUnit& attacker)
-#endif
 {
 	VALIDATE_OBJECT
-#ifdef AUI_UNIT_FIX_NO_RETREAT_ON_CIVILIAN_GUARD
-	int iNumDefendersInMyPlot = plot()->getNumDefenders(getOwner());
-	if (IsCanDefend() && iNumDefendersInMyPlot <= 1 && (uint)iNumDefendersInMyPlot > plot()->getNumUnits() && 
-		(!pCombatInfo || pCombatInfo->getDamageInflicted(BATTLE_UNIT_ATTACKER) < GetCurrHitPoints()))
-		return false;
-#endif
 	int iWithdrawChance = getExtraWithdrawal();
 
 	// Does attacker have a speed greater than 1?
@@ -23256,31 +21312,16 @@ bool CvUnit::DoWithdrawFromMelee(CvUnit& attacker)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_UNIT_FIX_HEAVY_CHARGE_BONUS_INTEGRATED_INTO_STACKS
-bool CvUnit::CanFallBackFromMelee(const CvUnit& attacker, const CvPlot* pFromPlot) const
-#elif defined(AUI_CONSTIFY)
-bool CvUnit::CanFallBackFromMelee(const CvUnit& attacker) const
-#else
 bool CvUnit::CanFallBackFromMelee(CvUnit& attacker)
-#endif
 {
 	VALIDATE_OBJECT
 	// Are some of the retreat hexes away from the attacker blocked?
 	int iBlockedHexes = 0;
 	CvPlot* pAttackerFromPlot = attacker.plot();
-#ifdef AUI_UNIT_FIX_HEAVY_CHARGE_BONUS_INTEGRATED_INTO_STACKS
-	if (!pFromPlot)
-		pFromPlot = plot();
-	DirectionTypes eAttackDirection = directionXY(pAttackerFromPlot, pFromPlot);
-	int iBiases[3] = { 0,-1,1 };
-	int x = pFromPlot->getX();
-	int y = pFromPlot->getY();
-#else
 	DirectionTypes eAttackDirection = directionXY(pAttackerFromPlot, plot());
 	int iBiases[3] = {0,-1,1};
 	int x = plot()->getX();
 	int y = plot()->getY();
-#endif
 
 	for(int i = 0; i < 3; i++)
 	{
@@ -23356,11 +21397,7 @@ void CvUnit::AI_promote()
 	PromotionTypes eBestPromotion;
 	int iValue;
 	int iBestValue;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	iBestValue = 0;
 	eBestPromotion = NO_PROMOTION;
@@ -23399,17 +21436,8 @@ void CvUnit::AI_promote()
 		if(GC.getLogging() && GC.getAILogging())
 		{
 			CvString szMsg;
-#ifdef AUI_WARNING_FIXES
-			CvString szTemp;
-			CvPromotionEntry* pBestPromotionInfo = GC.getPromotionInfo(eBestPromotion);
-			if (pBestPromotionInfo)
-				szTemp = pBestPromotionInfo->GetDescription();
-			szMsg.Format("Promotion, %s, Received by %s, X: %d, Y: %d, Damage: %d",
-						szTemp.GetCString(), getName().GetCString(), getX(), getY(), getDamage());
-#else
 			szMsg.Format("Promotion, %s, Received by %s, X: %d, Y: %d, Damage: %d",
 			             GC.getPromotionInfo(eBestPromotion)->GetDescription(), getName().GetCString(), getX(), getY(), getDamage());
-#endif
 			GET_PLAYER(m_eOwner).GetTacticalAI()->LogTacticalMessage(szMsg, true /*bSkipLogDominanceZone*/);
 		}
 	}
@@ -23432,11 +21460,7 @@ int CvUnit::AI_promotionValue(PromotionTypes ePromotion)
 	int iValue = 0;
 	int iTemp;
 	int iExtra;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	// Get flavor info we can use
 	CvFlavorManager* pFlavorMgr = GET_PLAYER(m_eOwner).GetFlavorManager();
@@ -24099,13 +22123,11 @@ bool CvUnit::IsHigherTechThan(UnitTypes otherUnit) const
 //	--------------------------------------------------------------------------------
 bool CvUnit::IsLargerCivThan(const CvUnit* pOtherUnit) const
 {
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 	// always disregard barbarians
 	if (isBarbarian() || pOtherUnit->isBarbarian())
 	{
 		return false;
 	}
-#endif
 	int iMyCities = 0;
 	int iOtherCities = 0;
 
