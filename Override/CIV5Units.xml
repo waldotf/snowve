@@ -222951,11 +222951,6 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_ATLANTIS</TraitType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
-		</Row>
 	</Trait_InternalTradeRouteYieldChanges> 
 	<!--End New Tables-->
 
@@ -222966,7 +222961,11 @@
 	</Table> 
 	<Trait_YieldChangesIncomingTradeRoute>
 		<Delete />
-		
+		<Row>
+			<TraitType>TRAIT_ATLANTIS</TraitType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
 	</Trait_YieldChangesIncomingTradeRoute> 
 
 	<Table name="Trait_YieldChangesLuxuryResources">
@@ -267638,7 +267637,19 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_DINOSAUR</PediaEntry>
-			<ExperiencePercent>33</ExperiencePercent>
+			<LostWithUpgrade>true</LostWithUpgrade>
+		</Row>
+		<Row>
+			<Type>PROMOTION_OLMEC_HOME_TERRITORY</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY</PediaEntry>
+			<MovesChange>1</MovesChange>
 			<LostWithUpgrade>true</LostWithUpgrade>
 		</Row>
 		<Row>
@@ -278333,7 +278344,7 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
-			<PromotionType>PROMOTION_OLMEC_TERROR</PromotionType>
+			<PromotionType>PROMOTION_COVER_1</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
@@ -278410,7 +278421,11 @@
 	</Table> 
 	<Unit_ProductionTraits>
 		<Delete />
-
+		<Row>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<TraitType>TRAIT_OREGON</TraitType>
+			<Trait>25</Trait>
+		</Row>
 	</Unit_ProductionTraits> 
 
 	<Table name="Unit_ResourceQuantityRequirements">
@@ -278831,6 +278846,12 @@
 		<!-- Paraguay -->
 		<Row>
 			<UnitType>UNIT_PARAGUAY_MBARETE</UnitType>
+			<ResourceType>RESOURCE_HORSE</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -289465,7 +289486,7 @@
 			<Strategy>TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT</Help>
 			<Combat>7</Combat>
-			<Cost>31</Cost>
+			<Cost>32</Cost>
 			<FaithCost>95</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>2</Moves>
@@ -289494,9 +289515,9 @@
 			<Civilopedia>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN</Help>
-			<Combat>18</Combat>
-			<Cost>120</Cost>
-			<FaithCost>300</FaithCost>
+			<Combat>16</Combat>
+			<Cost>110</Cost>
+			<FaithCost>275</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>2</Moves>
 			<Class>UNITCLASS_PIKEMAN</Class>
@@ -289526,7 +289547,7 @@
 			<Strategy>TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER</Help>
 			<Combat>26</Combat>
-			<Cost>180</Cost>
+			<Cost>200</Cost>
 			<FaithCost>435</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>4</Moves>
@@ -289556,7 +289577,7 @@
 			<Civilopedia>TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN</Help>
-			<Cost>64</Cost>
+			<Cost>80</Cost>
 			<Moves>1</Moves>
 			<Immobile>true</Immobile>
 			<Class>UNITCLASS_CARAVAN</Class>
