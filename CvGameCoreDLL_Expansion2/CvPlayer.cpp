@@ -1821,6 +1821,7 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 	CvPlot* pStartingPlot;
 	CvPlot* pBestPlot;
 	CvPlot* pLoopPlot;
+	DEBUG_VARIABLE(pLoopPlot);
 	CvPlot* pReturnValuePlot = NULL;
 
 	CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -12002,6 +12003,7 @@ void CvPlayer::DoReligionOneShots(ReligionTypes eReligion)
 		for(int iUnitClassLoop = 0; iUnitClassLoop < GC.getNumUnitClassInfos(); iUnitClassLoop++)
 		{
 			bool bValid = false;
+			DEBUG_VARIABLE(bValid);
 			CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo((UnitClassTypes)iUnitClassLoop);
 			if(pkUnitClassInfo == NULL)
 				continue;
@@ -25974,6 +25976,7 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		// Set active turn for actual players, not the AI!
 		bool bHuman = CvPreGame::isHuman((PlayerTypes)GetID());
+		DEBUG_VARIABLE(bHuman);
 		//m_bTurnActive = bHuman;
 		//m_bAutoMoves = !bHuman;
 		m_bEndTurn = false;
@@ -28489,6 +28492,7 @@ void CvPlayer::doArmySize()
 {
 	int numUnits = 0;
 	int32 nLargestArmy = 0;
+	DEBUG_VARIABLE(nLargestArmy);
 	int iI;
 
 	for(iI = 0; iI < NUM_UNITAI_TYPES; iI++)

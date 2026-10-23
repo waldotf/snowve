@@ -84,6 +84,7 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
 	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
+	DEBUG_VARIABLE(pszWho);
 	const int iTeam = (int)kPlayer.getTeam() + 1;	// 1-based, matching the lobby's "Team 1/2/3"
 
 	std::ostringstream ossExtra;
@@ -7178,6 +7179,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				{
 					// get the great work we're spawning		
 					GreatWorkSlotType eGreatWorkSlot = CvTypes::getGREAT_WORK_SLOT_LITERATURE();
+					DEBUG_VARIABLE(eGreatWorkSlot);
 					GreatWorkClass eGreatWorkClass = (GreatWorkClass)GC.getInfoTypeForString("GREAT_WORK_LITERATURE");
 					UnitTypes eUnitType = (UnitTypes)GC.getInfoTypeForString("UNIT_WRITER");
 					GreatWorkType eGreatWorkType = NO_GREAT_WORK;
@@ -12716,6 +12718,7 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 #ifndef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
 	aiPlotList.resize(20, -1);
 	int iResultListIndex = 0;
+	DEBUG_VARIABLE(iResultListIndex);
 #endif
 
 	int iLowestCost = INT_MAX;
@@ -17898,9 +17901,13 @@ bool CvCity::AreAllUnitsBuilt()
 #endif
 {
 	int iI;
+	DEBUG_VARIABLE(iI);
 	int iUnitStatStart = 1;   //As they're defined on the backend
+	DEBUG_VARIABLE(iUnitStatStart);
 	int iUnitStatEnd = 79;
+	DEBUG_VARIABLE(iUnitStatEnd);
 	int32 nStat = 0;
+	DEBUG_VARIABLE(nStat);
 #ifdef STEAM_REPORTING
 
 	for(iI = iUnitStatStart; iI < iUnitStatEnd; iI++)

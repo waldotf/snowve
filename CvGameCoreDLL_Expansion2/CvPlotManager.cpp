@@ -269,6 +269,7 @@ void CvPlotManager::RemoveUnit(const IDInfo& kInfo, int iX, int iY, uint uiLayer
 	{
 #ifndef AUI_WARNING_FIXES
 		int iIndex = 0;
+		DEBUG_VARIABLE(iIndex);
 #endif
 		for (CvSparseIDInfoGridVector::const_iterator itr = m_aLayers.begin(); itr != m_aLayers.end(); ++itr)
 		{

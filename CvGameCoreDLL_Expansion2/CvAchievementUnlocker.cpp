@@ -32,10 +32,14 @@ int CvAchievementUnlocker::ms_iNumImprovementsPillagedPerTurn = 0;
 bool CvAchievementUnlocker::Check_PSG()
 {
 	const int PSG_STAT_MATCH_VALUE = 100;
+	DEBUG_VARIABLE(PSG_STAT_MATCH_VALUE);
 
 	int32 iGeneralsStat = 0;
+	DEBUG_VARIABLE(iGeneralsStat);
 	int32 iWinsStat = 0;
+	DEBUG_VARIABLE(iWinsStat);
 	int32 iArmyStat = 0;
+	DEBUG_VARIABLE(iArmyStat);
 #ifdef STEAM_REPORTING
 	if(gDLL->GetSteamStat(ESTEAMSTAT_GREATGENERALS, &iGeneralsStat) &&
 	        gDLL->GetSteamStat(ESTEAMSTAT_TOTAL_WINS, &iWinsStat) &&

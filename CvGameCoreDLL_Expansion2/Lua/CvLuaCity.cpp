@@ -2797,10 +2797,14 @@ int CvLuaCity::lGetHappiness(lua_State* L)
 	CvPlayerAI& kPlayer = GET_PLAYER(pkCity->getOwner());
 
 	const int numPolicyInfos = GC.getNumPolicyInfos();
+	DEBUG_VARIABLE(numPolicyInfos);
 	const int numBuildingInfos = GC.getNumBuildingInfos();
+	DEBUG_VARIABLE(numBuildingInfos);
 
 	CvPlayerPolicies* pkPlayerPolicies = kPlayer.GetPlayerPolicies();
+	DEBUG_VARIABLE(pkPlayerPolicies);
 	CvCityBuildings* pkCityBuildings = pkCity->GetCityBuildings();
+	DEBUG_VARIABLE(pkCityBuildings);
 #endif
 
 	int iHappiness = pkCity->GetHappinessFromBuildings();
@@ -3380,6 +3384,7 @@ int CvLuaCity::lGetSpecialistCount(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 #ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
+	DEBUG_VARIABLE(iIndex);
 #endif
 	const int iResult = pkCity->GetCityCitizens()->GetSpecialistCount(toValue<SpecialistTypes>(L, 2));
 
@@ -3393,6 +3398,7 @@ int CvLuaCity::lGetSpecialistGreatPersonProgress(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 #ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
+	DEBUG_VARIABLE(iIndex);
 #endif
 	const int iResult = pkCity->GetCityCitizens()->GetSpecialistGreatPersonProgress(toValue<SpecialistTypes>(L, 2));
 
@@ -3407,6 +3413,7 @@ int CvLuaCity::lGetSpecialistGreatPersonProgressTimes100(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 #ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
+	DEBUG_VARIABLE(iIndex);
 #endif
 	const int iResult = pkCity->GetCityCitizens()->GetSpecialistGreatPersonProgressTimes100(toValue<SpecialistTypes>(L, 2));
 
@@ -3421,6 +3428,7 @@ int CvLuaCity::lChangeSpecialistGreatPersonProgressTimes100(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 #ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
+	DEBUG_VARIABLE(iIndex);
 #endif
 	const int iChange = lua_tointeger(L, 3);
 	pkCity->GetCityCitizens()->ChangeSpecialistGreatPersonProgressTimes100(toValue<SpecialistTypes>(L, 2), iChange);
@@ -3435,6 +3443,7 @@ int CvLuaCity::lGetNumSpecialistsInBuilding(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 #ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
+	DEBUG_VARIABLE(iIndex);
 #endif
 	const int iResult = pkCity->GetCityCitizens()->GetNumSpecialistsInBuilding(toValue<BuildingTypes>(L, 2));
 

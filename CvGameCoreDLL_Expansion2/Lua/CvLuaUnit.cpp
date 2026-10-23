@@ -4585,6 +4585,7 @@ int CvLuaUnit::lCanStartMission(lua_State* L)
 	const bool bTestVisible = luaL_optint(L, 6, 0);
 #ifndef AUI_WARNING_FIXES
 	const bool bUseCache = luaL_optint(L, 7, 0);
+	DEBUG_VARIABLE(bUseCache);
 #endif
 
 	const bool bResult = pkUnit->CanStartMission(iMission, iData1, iData2, pkPlot, bTestVisible);

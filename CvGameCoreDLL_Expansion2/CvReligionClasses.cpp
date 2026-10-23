@@ -73,6 +73,7 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
 	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
+	DEBUG_VARIABLE(pszWho);
 	const int iTeam = (int)kPlayer.getTeam() + 1;	// 1-based, matching the lobby's "Team 1/2/3"
 
 	std::ostringstream ossExtra;
@@ -1144,6 +1145,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 		return FOUNDING_PLAYER_ALREADY_CREATED_RELIGION;
 
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	DEBUG_VARIABLE(kPlayer);
 
 #ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
 	if (!IsAnyAvailableFounderBeliefs() || !IsAnyAvailableFollowerBeliefs())

@@ -4175,9 +4175,13 @@ void CvCityBuildings::IncrementWonderStats(BuildingClassTypes eIndex)
 bool CvCityBuildings::CheckForAllWondersBuilt()
 {
 	int iI;
+	DEBUG_VARIABLE(iI);
 	int iStartStatWonder = ESTEAMSTAT_ANGKORWAT;
+	DEBUG_VARIABLE(iStartStatWonder);
 	int iEndStatWonder = ESTEAMSTAT_PYRAMIDS;		//Don't include the united nations because it was removed in BNW.
+	DEBUG_VARIABLE(iEndStatWonder);
 	int32 nStat;
+	DEBUG_VARIABLE(nStat);
 #ifdef STEAM_REPORTING
 	for(iI = iStartStatWonder; iI < iEndStatWonder; iI++)
 	{

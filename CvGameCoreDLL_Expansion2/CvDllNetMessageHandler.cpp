@@ -100,6 +100,7 @@ void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eR
 #else
 	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
 	const TeamTypes eTeam = kPlayer.getTeam();
+	DEBUG_VARIABLE(eTeam);
 #endif
 
 	FAssert(eTeam != eRivalTeam);
@@ -123,6 +124,7 @@ void CvDllNetMessageHandler::ResponseIgnoreWarning(PlayerTypes ePlayer, TeamType
 #else
 	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
 	const TeamTypes eTeam = kPlayer.getTeam();
+	DEBUG_VARIABLE(eTeam);
 #endif
 	FAssert(eTeam != eRivalTeam);
 	
@@ -528,6 +530,7 @@ void CvDllNetMessageHandler::ResponseStageCoup(PlayerTypes eSpyPlayer, int iSpyI
 		pPlayerEspionage->AttemptCoup(iSpyIndex);
 #else
 		bool bCoupSuccess = pPlayerEspionage->AttemptCoup(iSpyIndex);
+		DEBUG_VARIABLE(bCoupSuccess);
 #endif
 	}
 }
@@ -904,6 +907,7 @@ void CvDllNetMessageHandler::ResponsePlayerDealFinalized(PlayerTypes eFromPlayer
 		CvPlayerAI& kFromPlayer = GET_PLAYER(eFromPlayer);
 #ifndef AUI_WARNING_FIXES
 		CvPlayerAI& kActivePlayer = GET_PLAYER(eActivePlayer);
+		DEBUG_VARIABLE(kActivePlayer);
 #endif
 
 		strMessage = Localization::Lookup("TXT_KEY_DEAL_EXPIRED_FROM_YOU");

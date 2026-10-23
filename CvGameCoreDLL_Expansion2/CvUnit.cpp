@@ -6012,6 +6012,7 @@ void CvUnit::doHeal()
 	VALIDATE_OBJECT
 #ifdef ENHANCED_GRAPHS
 	int	iHealth = GetCurrHitPoints();
+	DEBUG_VARIABLE(iHealth);
 #endif
 	if(!isBarbarian())
 	{
