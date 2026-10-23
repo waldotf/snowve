@@ -2422,16 +2422,6 @@ void CvUnitCombat::ResolveNuclearCombat(const CvCombatInfo& kCombatInfo, uint ui
 		{
 			pkAttacker->setCombatUnit(NULL);	// Must clear this if doing a delayed kill, should this be part of the kill method?
 			pkAttacker->setAttackPlot(NULL, false);
-/*#ifdef ENHANCED_GRAPHS
-			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
-			{
-				if (pkDefender->getOwner() != NO_PLAYER)
-				{
-					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
-				}
-				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
-			}
-#endif*/
 			pkAttacker->kill(true);
 		}
 		else

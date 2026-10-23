@@ -11,18 +11,6 @@
 #include "CvLuaFractal.h"
 #include "..\CvFractal.h"
 
-/*
-	The following exposes CvFractal to Lua using this API:
-
-	frac = Fractal.Create(int iNewXs, int iNewYs, int iGrain, flags, int iFracXExp, int iFracYExp)
-	frac = Fractal.CreateRidged(int iNewXs, int iNewYs, int iGrain, flags, CyFractal& pRifts, int iFracXExp, int iFracYExp)
-	frac = Fractal.CreateHinted()
-
-	frac:GetHeight(x, y)
-	frac:GetHeight(percentage)
-
-	frac:BuildRidges()
-*/
 
 //------------------------------------------------------------------------------
 // Utility Functions

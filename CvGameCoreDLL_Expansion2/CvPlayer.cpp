@@ -1749,49 +1749,6 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 	{
 		pBestPlot = NULL;
 
-		/* if(isHuman())
-		{
-			if(!(pkUnitInfo->IsFound()))
-			{
-				DirectionTypes eDirection;
-
-				bool bDirectionValid;
-
-				int iCount = 0;
-
-				// Find a random direction
-				do
-				{
-					bDirectionValid = true;
-
-					eDirection = (DirectionTypes) GC.getGame().getJonRandNum(NUM_DIRECTION_TYPES, "Placing Starting Units (Human)");
-
-					if(bDirectionValid)
-					{
-						pLoopPlot = plotDirection(pStartingPlot->getX(), pStartingPlot->getY(), eDirection);
-
-						if(pLoopPlot != NULL && pLoopPlot->getArea() == pStartingPlot->getArea())
-						{
-							if(!pLoopPlot->isImpassable() && !pLoopPlot->isMountain())
-							{
-								if(!(pLoopPlot->isUnit()))
-								{
-									if(!(pLoopPlot->isGoody()))
-									{
-										pBestPlot = pLoopPlot;
-										break;
-									}
-								}
-							}
-						}
-					}
-
-					// Emergency escape.  Should only really break on Debug Micro map or something really funky
-					iCount++;
-				}
-				while(iCount < 1000);
-			}
-		} */
 
 		if(pBestPlot == NULL)
 		{
@@ -5977,58 +5934,6 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 
 	// Reveal Nearby Barbs
 	// NQMP GJS - commenting out this entire block to merge barb camp & map reveal ruin into one previously it was not happening because there were never 2 barb camps within 5 tiles reveal
-	/*
-	if(kGoodyInfo.getRevealNearbyBarbariansRange() > 0)
-	{
-		int iDX, iDY;
-		int iBarbCampDistance = kGoodyInfo.getRevealNearbyBarbariansRange();
-		CvPlot* pNearbyPlot;
-
-		int iNumCampsFound = 0;
-
-		ImprovementTypes barbCampType = (ImprovementTypes) GC.getBARBARIAN_CAMP_IMPROVEMENT();
-
-		// Look at nearby Plots to make sure another camp isn't too close
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		int iMaxDX;
-		for (iDY = -iBarbCampDistance; iDY <= iBarbCampDistance; iDY++)
-		{
-			iMaxDX = iBarbCampDistance - MAX(0, iDY);
-			for (iDX = -iBarbCampDistance - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
-		for(iDX = -(iBarbCampDistance); iDX <= iBarbCampDistance; iDX++)
-		{
-			for(iDY = -(iBarbCampDistance); iDY <= iBarbCampDistance; iDY++)
-#endif
-			{
-				pNearbyPlot = plotXY(pPlot->getX(), pPlot->getY(), iDX, iDY);
-
-				if(pNearbyPlot != NULL)
-				{
-#ifndef AUI_HEXSPACE_DX_LOOPS
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-					if (hexDistance(iDX, iDY) <= iBarbCampDistance)
-#else
-					if(plotDistance(pNearbyPlot->getX(), pNearbyPlot->getY(), pPlot->getX(), pPlot->getY()) <= iBarbCampDistance)
-#endif
-#endif
-					{
-						if(pNearbyPlot->getImprovementType() == barbCampType)
-						{
-							iNumCampsFound++;
-						}
-					}
-				}
-			}
-		}
-
-		// Needs to be at least 2 nearby Camps
-		if(iNumCampsFound < 2)
-		{
-			return false;
-		}
-	}
-	*/
 
 	// Reveal Unknown Resource
 	if(kGoodyInfo.isRevealUnknownResource())
@@ -12489,15 +12394,6 @@ int CvPlayer::GetHappinessFromLuxury(ResourceTypes eResource) const
 			//return iBaseHappiness;
 		}
 		
-		/*
-		else if(GetPlayerTraits()->GetLuxuryHappinessRetention() > 0)
-		{
-			if(getResourceExport(eResource) > 0)
-			{
-				return ((iBaseHappiness * GetPlayerTraits()->GetLuxuryHappinessRetention()) / 100);
-			}
-		}
-		*/
 		// NQMP GJS - New Netherlands UA gives +1 Happiness per unique Luxury for the empire END
 	}
 
@@ -12859,12 +12755,6 @@ int CvPlayer::GetUnhappinessFromPuppetCityPopulation() const
 			// to the player what's going on with their happiness. So I removed the effect that specialists have on 
 			// puppeted cities and let the GetUnhappinessFromCitySpecialists correct that problem.
 
-			/*if(isHalfSpecialistUnhappiness())
-			{
-				int iSpecialistCount = pLoopCity->GetCityCitizens()->GetTotalSpecialistCount();
-				iSpecialistCount++; // Round up
-				iPopulation -= (iSpecialistCount / 2);
-			}*/
 			iPopulation -= pLoopCity->GetCityCitizens()->GetTotalSpecialistCount();
 
 			int iUnhappinessFromThisCity = iPopulation * iUnhappinessPerPop;
@@ -14710,77 +14600,6 @@ void CvPlayer::DoSpawnGreatPerson(PlayerTypes eMinor)
 				addFreeUnit((UnitTypes)GC.getInfoTypeForString("UNIT_ARTIST"));
 			}
 			// Bump up the count
-			/* NQMP GJS: Actually don't bump up the count lolz ... patronage finisher now gives free Great People :)
-			if(pNewGreatPeople->IsGreatGeneral())
-			{
-				incrementGreatGeneralsCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumGeneralsTotal(1);
-#endif
-			}
-			else if(pNewGreatPeople->IsGreatAdmiral())
-			{
-				incrementGreatAdmiralsCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumAdmiralsTotal(1);
-#endif
-			}
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_WRITER"))
-			{
-				incrementGreatWritersCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumWritersTotal(1);
-#endif
-			}							
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_ARTIST"))
-			{
-				incrementGreatArtistsCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumArtistsTotal(1);
-#endif
-			}							
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
-			{
-				incrementGreatMusiciansCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumMusiciansTotal(1);
-#endif
-			}
-			// GJS: begin separation of great people
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
-			{
-				incrementGreatScientistsCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumScientistsTotal(1);
-#endif
-			}							
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
-			{
-				incrementGreatEngineersCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumEngineersTotal(1);
-#endif
-			}							
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
-			{
-				incrementGreatMerchantsCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumMerchantsTotal(1);
-#endif
-			}
-			else if (pNewGreatPeople->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
-			{
-				incrementGreatProphetsCreated();
-#ifdef ENHANCED_GRAPHS
-				ChangeNumProphetsTotal(1);
-#endif
-			}
-			// GJS: end separation of great people
-			else
-			{
-				incrementGreatPeopleCreated();
-			}
-			*/
 
 			if (pNewGreatPeople->IsGreatAdmiral())
 			{
@@ -17223,13 +17042,6 @@ void CvPlayer::sendTurnReminder()
 	//Send a game invite to the player if they aren't currently connected to the game.
 	gDLL->sendTurnReminder(GetID());
 
-	/* email notifications not implimented.
-	if(!getPbemEmailAddress().empty() &&
-	        !gDLL->GetPitbossSmtpHost().empty())
-	{
-
-	}
-	*/
 }
 
 //	--------------------------------------------------------------------------------
@@ -17795,15 +17607,6 @@ void CvPlayer::setEndTurn(bool bNewValue)
 		//  If the game isn't MP and the player has queued popups force him to deal with them first
 		if(!GC.getGame().isGameMultiPlayer())
 		{
-			//if (GC.GetEngineUserInterface()->isPopupQueued())
-			//{
-			//	GC.GetEngineUserInterface()->setForcePopup(true);
-			//	return;
-			//}
-			//if (GC.GetEngineUserInterface()->isDiploOrPopupWaiting())
-			//{
-			//	return;
-			//}
 		}
 
 		CvAssertMsg(isTurnActive(), "isTurnActive is expected to be true");
@@ -27223,57 +27026,6 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNRESETS"), iGameTurn, GetTurnResetCount());
 
-		/*const char* szDataSetName;
-		for (int iI = 0; iI < GC.getNumPolicyInfos(); iI++)
-		{
-			szDataSetName = GC.getPolicyInfo((PolicyTypes)iI)->GetType();
-			setReplayDataValue(getReplayDataSetIndex(szDataSetName), iGameTurn, GetPlayerPolicies()->HasPolicy((PolicyTypes)iI));
-		}
-
-		for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
-		{
-			szDataSetName = GC.getTechInfo((TechTypes)iI)->GetType();
-			setReplayDataValue(getReplayDataSetIndex(szDataSetName), iGameTurn, GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)iI));
-		}
-
-		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-		{
-			if (GC.getBuildingClassInfo((BuildingClassTypes)iI))
-			{
-				szDataSetName = GC.getBuildingClassInfo((BuildingClassTypes)iI)->GetType();
-				BuildingTypes eBuilding = NO_BUILDING;
-				eBuilding = (BuildingTypes)getCivilizationInfo().getCivilizationBuildings((BuildingClassTypes)iI);
-				if (eBuilding == NO_BUILDING)
-				{
-					eBuilding = (BuildingTypes)GC.getBuildingClassInfo((BuildingClassTypes)iI)->getDefaultBuildingIndex();
-				}
-				if (eBuilding == NO_BUILDING)
-					continue;
-				setReplayDataValue(getReplayDataSetIndex(szDataSetName), iGameTurn, countNumBuildings(eBuilding));
-			}
-		}
-
-		CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-		const int iNumBeleifs = pkBeliefs->GetNumBeliefs();
-		for (int iI = 0; iI < iNumBeleifs; iI++)
-		{
-			int bHasBelief = 0;
-			const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-			CvBeliefEntry* pkBelief = GC.getBeliefInfo(eBelief);
-			if (!pkBelief)
-				continue;
-			szDataSetName = pkBelief->GetType();
-			if (pReligion && pReligion->m_Beliefs.HasBelief(eBelief))
-			{
-				bHasBelief = 1;
-			}
-			else if (eBelief == GC.getGame().GetGameReligions()->GetBeliefInPantheon(GetID()))
-			{
-				bHasBelief = 1;
-			}
-
-			setReplayDataValue(getReplayDataSetIndex(szDataSetName), iGameTurn, bHasBelief);
-		}*/
 	}
 }
 
@@ -27298,19 +27050,6 @@ bool CancelActivePlayerEndTurn()
 	return true;
 }
 
-/*
-bool CvPlayer::HasBuildingClass(BuildingClassTypes iBuildingClassType)
-{
-	int iLoopCity;
-	for (CvCity* pLoopCity = firstCity(&iLoopCity); pLoopCity != NULL; pLoopCity = nextCity(&iLoopCity)) {
-		if (pLoopCity->HasBuildingClass(iBuildingClassType)) {
-			return true;
-		}
-	}
-
-	return false;
-}
-*/
 
 int CvPlayer::GetNumBuildingClassesBeingBuilt(BuildingTypes eBuilding) const
 {

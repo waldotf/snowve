@@ -2412,11 +2412,6 @@ void CvGameDeals::DoTurn()
 					// check to see if we are negative on resource or gold
 					bool bHaveEnoughGold = true;
 					bool bHaveEnoughResource = true;
-					//if (itemIter->m_eItemType == TRADE_ITEM_GOLD_PER_TURN)
-					//{
-					//	int iGoldPerTurn = itemIter->m_iData1;
-					//	bHaveEnoughGold = GET_PLAYER(eFromPlayer).GetTreasury()->GetGold() > iGoldPerTurn;
-					//}
 					// Resource
 					/*else */
 					if(itemIter->m_eItemType == TRADE_ITEM_RESOURCES)

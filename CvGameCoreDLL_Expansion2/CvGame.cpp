@@ -12305,17 +12305,4 @@ void CvGame::SetLastTurnAICivsProcessed()
 	}
 }
 
-/*bool CvGame::AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const
-{
-	for (int i = 0; i < MAX_PLAYERS; ++i) {
-		CvPlayer& player = GET_PLAYER(static_cast<PlayerTypes>(i));
-
-		if(player.isAlive() && player.HasBuildingClass(iBuildingClassType)) {
-			return true;
-		}
-	}
-
-	return false;
-}
-*/
 

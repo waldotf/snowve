@@ -122,18 +122,6 @@ int CvLuaArea::lGetNumTiles(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-//------------------------------------------------------------------------------
-//bool isLake();
-//int CvLuaArea::lIsLake(lua_State* L)
-//{
-//	CvArea* pkArea = GetInstance(L);
-//
-//	const bool bResult = pkArea->isLake();
-//	lua_pushboolean(L, bResult);
-//	return 1;
-//}
-//------------------------------------------------------------------------------
-//int getNumOwnedTiles();
 int CvLuaArea::lGetNumOwnedTiles(lua_State* L)
 {
 	CvArea* pkArea = GetInstance(L);

@@ -160,17 +160,6 @@ void CvTreasury::SetGoldTimes100(int iNewValue)
 
 		if(m_pPlayer->GetID() == GC.getGame().getActivePlayer())
 		{
-			// Are we now able to buy a Plot when we weren't before?
-			//if (GetGold() >= m_pPlayer->GetBuyPlotCost() && iOldGold < m_pPlayer->GetBuyPlotCost() && m_pPlayer->getNumCities() > 0)
-			//{
-			//	CvString strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_ENOUGH_GOLD_TO_BUY_PLOT");
-			//	CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ENOUGH_GOLD_TO_BUY_PLOT");
-			//	CvNotifications* pNotifications = m_pPlayer->GetNotifications();
-			//	if (pNotifications)
-			//	{
-			//		pNotifications->Add(NOTIFICATION_BUY_TILE, strBuffer, strSummary, -1, -1, -1);
-			//	}
-			//}
 
 			GC.GetEngineUserInterface()->setDirty(MiscButtons_DIRTY_BIT, true);
 			GC.GetEngineUserInterface()->setDirty(SelectionButtons_DIRTY_BIT, true);

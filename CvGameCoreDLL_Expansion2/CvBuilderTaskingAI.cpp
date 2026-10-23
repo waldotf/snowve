@@ -232,17 +232,6 @@ void CvBuilderTaskingAI::Update(void)
 					strYield += " *";
 				}
 
-				//if (iYieldAdjusted < iYieldDeficientAdjacent)
-				//{
-				//if (GetDeficientYield(pLoopCity, false) != GetDeficientYield(pLoopCity, true))
-				//{
-				//	strYield += "  Problem, but happiness over is overriding it";
-				//}
-				//else
-				//{
-				//	strYield += "  PROBLEM!!";
-				//}
-				//}
 				LogInfo(strYield, m_pPlayer, bShowOutput);
 			}
 
@@ -1082,11 +1071,6 @@ void CvBuilderTaskingAI::AddImprovingPlotsDirectives(CvUnit* pUnit, CvPlot* pPlo
 
 		CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
 
-		// if this improvement has a defense modifier, ignore it for now
-		//if(pImprovement->GetDefenseModifier() > 0)
-		//{
-		//	continue;
-		//}
 
 		// for bonus resources, check to see if this is the improvement that connects it
 		if(eResource != NO_RESOURCE)
@@ -1227,12 +1211,6 @@ void CvBuilderTaskingAI::AddImprovingPlotsDirectives(CvUnit* pUnit, CvPlot* pPlo
 		else if(pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
 		{
 			iWeight = GC.getBUILDER_TASKING_BASELINE_ADDS_CULTURE() * GC.getImprovementInfo(eImprovement)->GetYieldChange(YIELD_CULTURE);
-			/* int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
-
-			if(iAdjacentCulture > 0)
-			{
-				iScore *= (1 + pPlot->ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement));
-			} */
 		}
 
 		iWeight = GetBuildCostWeight(iWeight, pPlot, eBuild);

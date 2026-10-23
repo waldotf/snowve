@@ -328,11 +328,6 @@ void CvCityConnections::UpdateRouteInfo(void)
 					continue;
 				}
 
-				// this path already has an existing route (usually water)
-				//if(pRouteInfo->m_cRouteState & (HAS_ANY_ROUTE | HAS_BEST_ROUTE | HAS_WATER_ROUTE))
-				//{
-				//	continue;
-				//}
 
 				pRouteInfo->m_cPassEval = (char)(iPass + 1);
 

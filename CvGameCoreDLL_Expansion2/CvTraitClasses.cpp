@@ -2039,13 +2039,6 @@ bool CvPlayerTraits::WillGetUniqueLuxury(CvArea *pArea) const
 		// If we have to be in a new area, check to see if this area is okay
 		if (m_bUniqueLuxuryRequiresNewArea)
 		{
-			/* NQMP GJS - Spice Islanders changed it so this ability will NEVER trigger in the capital, even if it's not requiring a new area
-			// Can't be the capital itself
-			if (m_pPlayer->GetNumCitiesFounded() == 0)
-			{
-				return false;
-			}
-			*/
 
 			CvPlot *pOriginalCapitalPlot = GC.getMap().plot(m_pPlayer->GetOriginalCapitalX(), m_pPlayer->GetOriginalCapitalY());
 			if (pOriginalCapitalPlot)
@@ -2256,13 +2249,6 @@ void CvPlayerTraits::AddUniqueLuxuries(CvCity *pCity)
 		// If we have to be in a new area, check to see if this area is okay
 		if (m_bUniqueLuxuryRequiresNewArea)
 		{
-			/* NQMP GJS - Spice Islanders changed it so this ability will NEVER trigger in the capital, even if it's not requiring a new area
-			// Can't be the capital itself of the area where the capital was founded
-			if (m_pPlayer->GetNumCitiesFounded() == 1)
-			{
-				return;
-			}
-			*/
 
 			CvPlot *pOriginalCapitalPlot = GC.getMap().plot(m_pPlayer->GetOriginalCapitalX(), m_pPlayer->GetOriginalCapitalY());
 			if (pOriginalCapitalPlot)

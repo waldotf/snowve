@@ -9248,11 +9248,6 @@ bool CvUnit::build(BuildTypes eBuild)
 					{
 						PerformNeutralCultureBomb(pkImprovementInfo->GetCultureBombRadiusNeutral());
 					}
-					/*if (pkImprovementInfo->GetCultureBombRadius() = 2) // 2 will actually act as 1, but will not attempt to claim enemy tiles ~EAP
-					{
-						PerformCultureBombTwo(pkImprovementInfo->GetCultureBombRadius());
-					}
-					*/
 				}
 			}
 			else if(pkBuildInfo->getRoute() != NO_ROUTE)
@@ -18227,16 +18222,6 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 	if(!::isPromotionValid(ePromotion, getUnitType(), true))
 		return false;
 
-	// Insta-heal - must be damaged
-//	if(promotionInfo->IsInstaHeal())
-//	{
-//#ifdef NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN
-//		if (!canInstahealThisTurn())
-//			return false;
-//#endif
-//		if(getDamage() == 0)
-//			return false;
-//	}
 
 	// Can't acquire interception promotion if unit can't intercept!
 	if(promotionInfo->GetInterceptionCombatModifier() != 0)

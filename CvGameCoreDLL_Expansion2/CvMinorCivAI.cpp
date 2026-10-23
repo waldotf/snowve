@@ -2321,14 +2321,6 @@ void CvMinorCivAI::DoTurnStatus()
 			// FAR: Elevated if they're an aggressor OR we're at war (note the ELSE IF)
 		case PLAYER_PROXIMITY_FAR:
 			break;
-// 			if (pTeam->IsMinorCivAggressor())
-// 			{
-// 				iWeight += 10;
-// 			}
-// 			else if (IsAtWarWithPlayersTeam(ePlayer))
-// 			{
-// 				iWeight += 10;
-// 			}
 
 			// CLOSE: Elevated if they're an aggressor, critical if we're at war
 		case PLAYER_PROXIMITY_CLOSE:
@@ -6274,16 +6266,6 @@ void CvMinorCivAI::DoIntrusion()
 					continue;
 
 				//// Don't look at Unit's this Minor wants for a Quest!
-				//if (!IsPeaceQuestCompletedByMajor((PlayerTypes) pLoopUnit->getOwner()))
-				//{
-				//	if (GetPeaceQuestWidget() == MINORCIVQUESTWIDGET_UNITCLASS || GetWarQuestWidget() == MINORCIVQUESTWIDGET_UNITCLASS)
-				//	{
-				//		if (GetPeaceQuestWidgetID() == pLoopUnit->getUnitClassType() || GetWarQuestWidgetID() == pLoopUnit->getUnitClassType())
-				//		{
-				//			continue;
-				//		}
-				//	}
-				//}
 
 				// Does this Unit belong to a Major?
 				if(pLoopUnit && pLoopUnit->getOwner() < MAX_MAJOR_CIVS)
@@ -6305,11 +6287,6 @@ void CvMinorCivAI::DoIntrusion()
 									SetMajorScratchPad(pLoopUnit->getOwner(), 1);
 								}
 
-								//if (!IsMajorIntruding((PlayerTypes) pLoopUnit->getOwner()))
-								//{
-								//	SetMajorIntruding((PlayerTypes) pLoopUnit->getOwner(), true);
-								//	ChangeNumTurnsMajorHasIntruded((PlayerTypes) pLoopUnit->getOwner(), 1);
-								//}
 							}
 						}
 					}

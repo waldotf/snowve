@@ -3924,12 +3924,6 @@ void CvCityBuildings::NotifyNewBuildingStarted(BuildingTypes /*eIndex*/)
 	// JON: Disabling this notification
 	return;
 
-	// is this city starting a wonder? If so, send a notification
-	//CvBuildingEntry* buildingEntry = GC.getBuildingInfo(eIndex);
-	//if (isLimitedWonderClass((BuildingClassTypes)(buildingEntry->GetBuildingClassType())) && GetBuildingProductionTimes100(eIndex) == 0)
-	//{
-	//	Localization::String locString;
-	//	Localization::String locSummaryString;
 
 	//	for (uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
 	//	{
@@ -3944,39 +3938,12 @@ void CvCityBuildings::NotifyNewBuildingStarted(BuildingTypes /*eIndex*/)
 	//		int iY = -1;
 	//		int iPlayerID = -1;
 
-	//		if (GET_TEAM(m_pCity->getTeam()).isHasMet(GET_PLAYER(ePlayer).getTeam()))
-	//		{
-	//			if (m_pCity->isRevealed(GET_PLAYER(ePlayer).getTeam(), false))
-	//			{
-	//				locString = Localization::Lookup("TXT_KEY_NOTIFICATION_WONDER_STARTED");
-	//				locString << GET_PLAYER(m_pCity->getOwner()).getNameKey() << buildingEntry->GetTextKey() << m_pCity->getNameKey();
-	//			}
-	//			else
-	//			{
-	//				locString = Localization::Lookup("TXT_KEY_NOTIFICATION_WONDER_STARTED_UNKNOWN_LOCATION");
-	//				locString << GET_PLAYER(m_pCity->getOwner()).getNameKey() << buildingEntry->GetTextKey();
-	//			}
 
 
 	//			locSummaryString = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_WONDER_STARTED");
 	//			locSummaryString << GET_PLAYER(m_pCity->getOwner()).getNameKey() << buildingEntry->GetTextKey();
 
-	//		}
-	//		else
-	//		{
-	//			locString = Localization::Lookup("TXT_KEY_NOTIFICATION_WONDER_STARTED_UNMET");
-	//			locString << buildingEntry->GetTextKey();
-	//			locSummaryString = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_WONDER_STARTED_UNKNOWN");
-	//			locSummaryString << buildingEntry->GetTextKey();
-	//		}
 
-	//		CvNotifications* pNotifications = GET_PLAYER(ePlayer).GetNotifications();
-	//		if (pNotifications)
-	//		{
-	//			pNotifications->Add(NOTIFICATION_WONDER_STARTED, locString.toUTF8(), locSummaryString.toUTF8(), iX, iY, eIndex);
-	//		}
-	//	}
-	//}
 }
 
 /// Helper function to read in an integer array of data sized according to number of building types

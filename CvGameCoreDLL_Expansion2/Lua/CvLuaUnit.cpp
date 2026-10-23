@@ -613,14 +613,6 @@ int CvLuaUnit::lGetPathEndTurnPlot(lua_State* L)
 int CvLuaUnit::lGeneratePath(lua_State* L)
 {
 	luaL_error(L, "NYI");
-	/*CvUnit* pkUnit = GetInstance(L);
-	CvPlot* pkPlot = CvLuaPlot::GetInstance(L, 2);
-	const int iFlags = 0;
-	const bool bReuse = luaL_optint(L, 4, 0);	//defeaults to false
-	const bool bResult = pkUnit->generatePath();
-
-	lua_pushboolean(L, bResult);
-	return 1;*/
 	return 0;
 }
 //------------------------------------------------------------------------------
@@ -1260,29 +1252,8 @@ int CvLuaUnit::lIsCityAttackOnly(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-//------------------------------------------------------------------------------
-//TechTypes getDiscoveryTech();
-//int CvLuaUnit::lGetDiscoveryTech(lua_State* L)
-//{
-//	CvUnit* pkUnit = GetInstance(L);
-//
-//	const TechTypes eResult = pkUnit->getDiscoveryTech();
-//	lua_pushinteger(L, eResult);
-//	return 1;
-//}
 ////------------------------------------------------------------------------------
 ////int getDiscoverResearch(int /*TechTypes*/ eTech);
-//int CvLuaUnit::lGetDiscoverResearch(lua_State* L)
-//{
-//	CvUnit* pkUnit = GetInstance(L);
-//	const TechTypes eTech = (TechTypes)lua_tointeger(L, 2);
-//
-//	const int iResult = pkUnit->getDiscoverResearch(eTech);
-//	lua_pushinteger(L, iResult);
-//	return 1;
-//}
-//------------------------------------------------------------------------------
-//bool canDiscover(CyPlot* pPlot);
 int CvLuaUnit::lCanDiscover(lua_State* L)
 {
 	CvUnit* pkUnit = GetInstance(L);

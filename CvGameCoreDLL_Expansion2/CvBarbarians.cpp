@@ -106,11 +106,6 @@ void CvBarbarians::DoCampActivationNotice(CvPlot* pPlot)
 	m_aiPlotBarbCampNumUnitsSpawned[pPlot->GetPlotIndex()]++;	// This starts at -1 so when a camp is first created it will bump up to 0, which is correct
 
 	//// If it's too early to spawn then add in a small amount to delay things a bit - between 3 and 6 extra turns
-	//if (CanBarbariansSpawn())
-	//{
-	//	iNumTurnsToSpawn += 3;
-	//	iNumTurnsToSpawn += auto_ptr<ICvGame1> pGame = GameCore::GetGame();\n.getJonRandNum(4, "Early game Barb Spawn Rand call");
-	//}
 
 	// Difficulty level can add time between spawns (e.g. Settler is +8 turns)
 	CvHandicapInfo* pHandicapInfo = GC.getHandicapInfo(kGame.getHandicapType());

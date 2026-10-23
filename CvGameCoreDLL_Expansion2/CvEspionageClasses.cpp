@@ -1711,12 +1711,6 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 	int iMyInfluence = pMinorCivAI->GetEffectiveFriendshipWithMajorTimes100(m_pPlayer->GetID());
 	int iDeltaInfluence = iAllyInfluence - iMyInfluence;
 
-	//float fNobodyBonus = 0.5;
-	//float fMultiplyConstant = 3.0f;
-	//float fSpyLevelDeltaZero = 0.0f;
-	//float fSpyLevelDeltaOne = 1.5f;
-	//float fSpyLevelDeltaTwo = 2.25;
-	//float fSpyLevelDeltaThree = 3.0f;
 
 	float fNobodyBonus = GC.getESPIONAGE_COUP_NOBODY_BONUS();
 	float fMultiplyConstant = GC.getESPIONAGE_COUP_MULTIPLY_CONSTANT();
@@ -1782,13 +1776,6 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 		iResultPercentage = 0;
 	}
 
-	//int iAdjustedAllyInfluenceTimes100 = iAllyInfluence * (100 + m_aSpyList[uiSpyIndex].m_eRank * 100);
-	//int iAdjustedAllyInfluence = iAdjustedAllyInfluenceTimes100 / 100;
-	//int iResultPercentage = 0;
-	//if (iAdjustedAllyInfluence != 0)
-	//{
-	//	iResultPercentage = 100 - ((iDeltaInfluence * 100) / iAdjustedAllyInfluence);
-	//}
 
 
 	return iResultPercentage;

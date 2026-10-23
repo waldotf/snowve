@@ -1696,35 +1696,6 @@ int CvDealAI::GetDefensivePactValue(bool bFromMe, PlayerTypes eOtherPlayer, bool
 	if(!bFromMe)
 	{
 		iItemValue = 100;
-		//	// How strong are they compared to us?
-		//	switch (GetPlayer()->GetDiplomacyAI()->GetPlayerMilitaryStrengthComparedToUs(eOtherPlayer))
-		//	{
-		//	case STRENGTH_PATHETIC:
-		//		iItemValue = 10;
-		//		break;
-		//	case STRENGTH_WEAK:
-		//		iItemValue = 40;
-		//		break;
-		//	case STRENGTH_POOR:
-		//		iItemValue = 70;
-		//		break;
-		//	case STRENGTH_AVERAGE:
-		//		iItemValue = 100;
-		//		break;
-		//	case STRENGTH_STRONG:
-		//		iItemValue = 130;
-		//		break;
-		//	case STRENGTH_POWERFUL:
-		//		iItemValue = 150;
-		//		break;
-		//	case STRENGTH_IMMENSE:
-		//		iItemValue = 200;
-		//		break;
-		//	default:
-		//		CvAssertMsg(false, "DEAL_AI: AI player has no valid MilitaryStrengthComparedToUs for Defensive Pact valuation.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
-		//		iItemValue = 100;
-		//		break;
-		//	}
 	}
 	// How much do we value giving away a Defensive Pact?
 	else
@@ -1759,30 +1730,6 @@ int CvDealAI::GetDefensivePactValue(bool bFromMe, PlayerTypes eOtherPlayer, bool
 			break;
 		}
 
-		// Approach is important
-		//switch (GetPlayer()->GetDiplomacyAI()->GetMajorCivApproach(eOtherPlayer, /*bHideTrueFeelings*/ true))
-		//{
-		//case MAJOR_CIV_APPROACH_HOSTILE:
-		//	iItemValue *= 200;	// Value should already be increased above by Opinion as well
-		//	break;
-		//case MAJOR_CIV_APPROACH_GUARDED:
-		//	iItemValue *= 100;	// If we're guarded against someone, getting a Defensive Pact is kinda nice
-		//	break;
-		//case MAJOR_CIV_APPROACH_AFRAID:
-		//	iItemValue *= 80;		// If we're afraid of eOtherPlayer, we couldn't be happier to sign a Defensive Pact with them!
-		//	break;
-		//case MAJOR_CIV_APPROACH_FRIENDLY:
-		//	iItemValue *= 100;
-		//	break;
-		//case MAJOR_CIV_APPROACH_NEUTRAL:
-		//	iItemValue *= 100;
-		//	break;
-		//default:
-		//	CvAssertMsg(false, "DEAL_AI: AI player has no valid Approach for Defensive Pact valuation.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
-		//	iItemValue *= 100;
-		//	break;
-		//}
-		//iItemValue /= 100;
 	}
 
 	// Are we trying to find the middle point between what we think this item is worth and what another player thinks it's worth?
@@ -1914,21 +1861,7 @@ int CvDealAI::GetPeaceTreatyValue(PlayerTypes)
 	//int iItemValue = 500;
 
 	//// What I think me giving up peace is worth to them (if we're winning "our peace" is more valuable)
-	//if (bFromMe)
-	//{
-	//	if (GetPlayer()->GetDiplomacyAI()->IsWantsPeaceWithPlayer(eOtherPlayer))
-	//	{
-	//		iItemValue = 200;
-	//	}
-	//}
 	//// What I think them agreeing to peace with me is worth (if they're winning "their peace" is more valuable)
-	//else
-	//{
-	//	if (GET_PLAYER(eOtherPlayer).GetDiplomacyAI()->IsWantsPeaceWithPlayer(GetPlayer()->GetID()))
-	//	{
-	//		iItemValue = 200;
-	//	}
-	//}
 
 	//// Are we trying to find the middle point between what we think this item is worth and what another player thinks it's worth?
 	//if (bUseEvenValue)
@@ -2828,12 +2761,6 @@ void CvDealAI::DoAddCitiesToUs(CvDeal* pDeal, PlayerTypes eThem, bool bDontChang
 			}
 		}
 
-		// City is worth less than what is left to be added to the deal, so add it
-		//if (iCityValue < iCityValueToSurrender)
-		//{
-		//	if (pDeal->IsPossibleToTradeItem(eLosingPlayer, eWinningPlayer, TRADE_ITEM_CITIES, pLoopCity->getX(), pLoopCity->getY()))
-		//	{
-		//		pDeal->AddCityTrade(eLosingPlayer, iSortedCityID);
 
 		//		// Remove GPT from this City so we don't give more than we can support
 		//		iGPTToGive -= pLoopCity->getYieldRate(YIELD_GOLD);

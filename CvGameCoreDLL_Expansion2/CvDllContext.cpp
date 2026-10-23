@@ -1099,17 +1099,6 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 		}
 
 
-		/* If this point has been reached, the OOS may be nearly unrecoverable
-		// attempt to recover
-		if(m_isHost)
-		{
-			CvRandom & rng = auto_ptr<ICvGame1> pGame = GameCore::GetGame();\n.getJonRand();
-			rng.reset(m_simRandomNumberGenerator.getSeed());
-		}
-		// brute force approach
-		// JAR : todo - this is the solution of last resort if
-		// loadDelta() doesn't work out
-		*/
 		return false;
 	}
 

@@ -1436,11 +1436,6 @@ void CvCityStrategyAI::UpdateBestYields()
 
 	for(int iPlotLoop = 0; iPlotLoop < NUM_CITY_PLOTS; iPlotLoop++)
 	{
-		// we want to evaluate the city plot
-		//if (iPlotLoop == CITY_HOME_PLOT)
-		//{
-		//	continue;
-		//}
 
 		pPlot = m_pCity->GetCityCitizens()->GetCityPlotFromIndex(iPlotLoop);
 		if(!pPlot)
@@ -1976,27 +1971,6 @@ int CityStrategyAIHelpers::ReweightByTurnsLeft(int iOriginalWeight, int iTurnsLe
 	double fTotalCostFactor = GC.getAI_PRODUCTION_WEIGHT_BASE_MOD() + fAdditionalTurnCostFactor;	// 0.15
 	double fWeightDivisor = pow((double) iTurnsLeft, fTotalCostFactor);
 
-	/* Commented out for now: useful debug code for tweaking the exact effect of this function
-
-	iTurnsLeft = 10;
-	fAdditionalTurnCostFactor = 0.004f * iTurnsLeft;
-	fTotalCostFactor = 0.15f + fAdditionalTurnCostFactor;
-	fWeightDivisor = pow((double) iTurnsLeft, fTotalCostFactor);
-
-	iTurnsLeft = 20;
-	fAdditionalTurnCostFactor = 0.004f * iTurnsLeft;
-	fTotalCostFactor = 0.15f + fAdditionalTurnCostFactor;
-	fWeightDivisor = pow((double) iTurnsLeft, fTotalCostFactor);
-
-	iTurnsLeft = 40;
-	fAdditionalTurnCostFactor = 0.004f * iTurnsLeft;
-	fTotalCostFactor = 0.15f + fAdditionalTurnCostFactor;
-	fWeightDivisor = pow((double) iTurnsLeft, fTotalCostFactor);
-
-	iTurnsLeft = 80;
-	fAdditionalTurnCostFactor = 0.004f * iTurnsLeft;
-	fTotalCostFactor = 0.15f + fAdditionalTurnCostFactor;
-	fWeightDivisor = pow((double) iTurnsLeft, fTotalCostFactor);*/
 
 	return int(double(iOriginalWeight) / fWeightDivisor);
 }
@@ -2172,16 +2146,6 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_WantTileImprovers(AICityStrategyT
 	if(iNumWorkers >= ((kPlayer.getNumCities() *  3) / 2) + 1)
 		return false;
 
-	// If we're under attack from Barbs and have 1 or fewer cities then training more Workers will only hurt us
-	//if (kPlayer.getNumCities() <= 1)
-	//{
-	//	MilitaryAIStrategyTypes eStrategyKillBarbs = (MilitaryAIStrategyTypes) GC.getInfoTypeForString("MILITARYAISTRATEGY_ERADICATE_BARBARIANS");
-	//	if (eStrategyKillBarbs != NO_MILITARYAISTRATEGY)
-	//	{
-	//		if (GET_PLAYER(pCity->getOwner()).GetMilitaryAI()->IsUsingStrategy(eStrategyKillBarbs))
-	//			return false;
-	//	}
-	//}
 
 	// Don't get desperate for training a Builder here unless the City is at least of a certain size
 	if(pCity->getPopulation() >= /*2*/ GC.getAI_CITYSTRATEGY_WANT_TILE_IMPROVERS_MINIMUM_SIZE())
@@ -2293,25 +2257,6 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_WantTileImprovers(AICityStrategyT
 			// slewis - todo: move -10 to a xml value
 			return (kPlayer.calculateGoldRate() > -10);
 
-			// Also want to check and see if we have enough happiness to support another builder
-			//int iBuilderUnhappiness = 0;
-			//int iBuildersInGame = kPlayer.GetNumUnitsWithUnitAI(UNITAI_WORKER, false, false);
-			//if (iBuildersInGame > 0)
-			//{
-			//	CvUnit *pLoopUnit;
-			//	int iLoop;
-			//	for (pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
-			//	{
-			//		if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER)
-			//		{
-			//			break;
-			//		}
-			//	}
-			//	if (pLoopUnit)
-			//	{
-			//		iBuilderUnhappiness = pLoopUnit->getUnitInfo().GetUnhappiness();
-			//	}
-			//}
 
 			//return (kPlayer.GetExcessHappiness()) >= (iNumBuilders - iBuildersInGame + 1) * iBuilderUnhappiness;
 		}

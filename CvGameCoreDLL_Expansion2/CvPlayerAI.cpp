@@ -1268,18 +1268,6 @@ CvPlot* CvPlayerAI::FindBestMerchantTargetPlot(CvUnit* pGreatMerchant, bool bOnl
 			continue;
 		}
 
-		// if I'm Venice, I don't want to send a Merchant of Venice to a buy a city that I have trade routes 
-		// with because it's probably more valuable as a trade partner than as an owned entity
-		//if (!bWantsCash)
-		//{
-		//	if (bIsVenice)
-		//	{
-		//		if (GetTrade()->IsConnectedToPlayer(kPlayer.GetID()))
-		//		{
-		//			continue;
-		//		}
-		//	}
-		//}
 
 		CvPlot* pCSPlot = kPlayer.getStartingPlot();
 		if (!pCSPlot)

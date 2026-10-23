@@ -2712,13 +2712,6 @@ int CvPlot::getFeatureFood(BuildTypes eBuild, PlayerTypes ePlayer, CvCity** ppCi
 		return 0;
 	}
 
-	// Base value
-	//if(GET_PLAYER(ePlayer).GetAllFeatureProduction() > 0)
-	//{
-	//	iProduction = GET_PLAYER(ePlayer).GetAllFeatureProduction();
-	//}
-	//else
-	//{
 	iFood = GC.getBuildInfo(eBuild)->getFeatureFood(getFeatureType());
 	//}
 
@@ -7579,15 +7572,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		iYield += iCultureBoost;
 		if(eYield == YIELD_CULTURE)
 		{
-			/* CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
-			if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
-			{
-				int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
-				if(iAdjacentCulture > 0)
-				{
-					iYield += ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
-				}
-			} */
 			if(getOwner() != NO_PLAYER)
 			{
 				iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_EXTRA_CULTURE_FROM_IMPROVEMENTS);
@@ -10420,15 +10404,6 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 
 		if (eYield == YIELD_CULTURE && getOwner() != NO_PLAYER)
 		{
-			/* CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
-			if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
-			{
-				int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
-				if(iAdjacentCulture > 0)
-				{
-					iYield += ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
-				}
-			} */
 
 			iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_EXTRA_CULTURE_FROM_IMPROVEMENTS);
 			iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetImprovementCultureChange(eImprovement);

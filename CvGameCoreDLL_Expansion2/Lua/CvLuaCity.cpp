@@ -1932,20 +1932,8 @@ int CvLuaCity::lSetHighestPopulation(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::setHighestPopulation);
 }
-//------------------------------------------------------------------------------
-//int getWorkingPopulation();
-//int CvLuaCity::lGetWorkingPopulation(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::getWorkingPopulation);
-//}
 ////------------------------------------------------------------------------------
 ////int getSpecialistPopulation();
-//int CvLuaCity::lGetSpecialistPopulation(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::getSpecialistPopulation);
-//}
-//------------------------------------------------------------------------------
-//int getNumGreatPeople();
 int CvLuaCity::lGetNumGreatPeople(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::getNumGreatPeople);
@@ -2664,16 +2652,6 @@ int CvLuaCity::lGetNukeModifier(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
-//int getFreeSpecialist();
-//int CvLuaCity::lGetFreeSpecialist(lua_State* L)
-//{
-//	CvCity* pkCity = GetInstance(L);
-//	const int iResult = pkCity->getFreeSpecialist();
-//
-//	lua_pushinteger(L, iResult);
-//	return 1;
-//}
-//------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 
@@ -2820,20 +2798,8 @@ int CvLuaCity::lGetNumThingsProduced(lua_State* L)
 	return BasicLuaMethod(L, &CvCity::GetNumThingsProduced);
 }
 
-//------------------------------------------------------------------------------
-//bool isCitizensAutomated();
-//int CvLuaCity::lIsCitizensAutomated(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::isCitizensAutomated);
-//}
 ////------------------------------------------------------------------------------
 ////void setCitizensAutomated(bool bNewValue);
-//int CvLuaCity::lSetCitizensAutomated(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::setCitizensAutomated);
-//}
-//------------------------------------------------------------------------------
-//bool isProductionAutomated();
 int CvLuaCity::lIsProductionAutomated(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::isProductionAutomated);

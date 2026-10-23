@@ -1368,26 +1368,6 @@ void CvActiveResolution::DoEffects(PlayerTypes ePlayer)
 	if (GetEffects()->iHolyCityTourism != 0)
 	{
 		CvAssertMsg(eTargetReligion != NO_RELIGION, "No target religion when one was expected. Please send Anton your save file and version.");
-		/*
-		if (eTargetReligion != NO_RELIGION)
-		{
-			const CvReligion* pTargetReligion = GC.getGame().GetGameReligions()->GetReligion(eTargetReligion, ePlayer);
-			if (pTargetReligion != NULL)
-			{
-				CvPlot* pHolyCityPlot = GC.getMap().plot(pTargetReligion->m_iHolyCityX, pTargetReligion->m_iHolyCityY);
-				if (pHolyCityPlot != NULL && pHolyCityPlot->isCity())
-				{
-					CvCity* pHolyCity = pHolyCityPlot->getPlotCity();
-					if (pHolyCity != NULL && pHolyCity->getOwner() == ePlayer)
-					{
-						//antonjs: temp:
-						GET_PLAYER(ePlayer).GetTreasury()->ChangeGoldPerTurnFromDiplomacy(GetEffects()->iHolyCityTourism);
-					}
-				}
-			}
-		}
-		//antonjs: todo: OnHolyCityCaptured()
-		*/
 	}
 	if (GetEffects()->iReligionSpreadStrengthMod != 0)
 	{
@@ -1401,17 +1381,6 @@ void CvActiveResolution::DoEffects(PlayerTypes ePlayer)
 	if (GetEffects()->iOtherIdeologyRebellionMod != 0)
 	{
 		CvAssertMsg(eTargetIdeology != NO_POLICY_BRANCH_TYPE, "No target ideology when one was expected. Please send Anton your save file and version.");
-		/*
-		if (eTargetIdeology != NO_POLICY_BRANCH_TYPE)
-		{
-			if (GET_PLAYER(ePlayer).GetPlayerPolicies()->GetLateGamePolicyTree() == eTargetIdeology)
-			{
-				//antonjs: temp:
-				GET_PLAYER(ePlayer).GetTreasury()->ChangeGoldPerTurnFromDiplomacy(GetEffects()->iOtherIdeologyRebellionMod);
-			}
-		}
-		//antonjs: todo: OnIdeologyChanged()
-		*/
 	}
 	if (GetEffects()->iArtsyGreatPersonRateMod != 0)
 	{
@@ -1545,26 +1514,6 @@ void CvActiveResolution::RemoveEffects(PlayerTypes ePlayer)
 	if (GetEffects()->iHolyCityTourism != 0)
 	{
 		CvAssertMsg(eTargetReligion != NO_RELIGION, "No target religion when one was expected. Please send Anton your save file and version.");
-		/*
-		if (eTargetReligion != NO_RELIGION)
-		{
-			const CvReligion* pTargetReligion = GC.getGame().GetGameReligions()->GetReligion(eTargetReligion, ePlayer);
-			if (pTargetReligion != NULL)
-			{
-				CvPlot* pHolyCityPlot = GC.getMap().plot(pTargetReligion->m_iHolyCityX, pTargetReligion->m_iHolyCityY);
-				if (pHolyCityPlot != NULL && pHolyCityPlot->isCity())
-				{
-					CvCity* pHolyCity = pHolyCityPlot->getPlotCity();
-					if (pHolyCity != NULL && pHolyCity->getOwner() == ePlayer)
-					{
-						//antonjs: temp:
-						GET_PLAYER(ePlayer).GetTreasury()->ChangeGoldPerTurnFromDiplomacy(-1 * 100);
-					}
-				}
-			}
-		}
-		//antonjs: todo: OnHolyCityCaptured()
-		*/
 	}
 	if (GetEffects()->iReligionSpreadStrengthMod != 0)
 	{
@@ -1577,17 +1526,6 @@ void CvActiveResolution::RemoveEffects(PlayerTypes ePlayer)
 	if (GetEffects()->iOtherIdeologyRebellionMod != 0)
 	{
 		CvAssertMsg(eTargetIdeology != NO_POLICY_BRANCH_TYPE, "No target ideology when one was expected. Please send Anton your save file and version.");
-		/*
-		if (eTargetIdeology != NO_POLICY_BRANCH_TYPE)
-		{
-			if (GET_PLAYER(ePlayer).GetPlayerPolicies()->GetLateGamePolicyTree() == eTargetIdeology)
-			{
-				//antonjs: temp:
-				GET_PLAYER(ePlayer).GetTreasury()->ChangeGoldPerTurnFromDiplomacy(-1 * 100);
-			}
-		}
-		//antonjs: todo: OnIdeologyChanged()
-		*/
 	}
 	if (GetEffects()->iArtsyGreatPersonRateMod != 0)
 	{

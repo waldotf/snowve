@@ -604,33 +604,6 @@ bool CvAirMissionDefinition::isDead(BattleUnitTypes unitType) const
 		return false;
 }
 
-//PBGameSetupData::PBGameSetupData() :
-//iSize(0)
-//, iClimate(0)
-//, iSeaLevel(0)
-//, iSpeed(0)
-//, iEra(0)
-//, iMaxTurns(0)
-//, iCityElimination(0)
-//, iAdvancedStartPoints(0)
-//, iTurnTime(0)
-//, iNumCustomMapOptions(0)
-//, aiCustomMapOptions(0)
-//, iNumVictories(0)
-//, abVictories(0)
-//, szMapName("")
-//, abOptions()
-//, abMPOptions()
-//{
-//	for (int i = 0; i < NUM_GAMEOPTION_TYPES; i++)
-//	{
-//		abOptions.push_back(false);
-//	}
-//	for (int i = 0; i < NUM_MPOPTION_TYPES; i++)
-//	{
-//		abMPOptions.push_back(false);
-//	}
-//}
 
 FDataStream& operator<<(FDataStream& saveTo, const OrderData& readFrom)
 {

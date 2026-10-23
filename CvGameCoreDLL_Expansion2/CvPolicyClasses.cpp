@@ -1945,12 +1945,6 @@ int CvPolicyEntry::GetTourismByUnitClassCreated(int i) const
 }
 
 /// Is this hurry type now enabled?
-//bool CvPolicyEntry::IsHurry(int i) const
-//{
-//	FAssertMsg(i < GC.getNumHurryInfos(), "Index out of bounds");
-//	FAssertMsg(i > -1, "Index out of bounds");
-//	return m_pabHurry ? m_pabHurry[i] : false;
-//}
 
 /// Modifier to Hurry cost
 int CvPolicyEntry::GetHurryModifier(int i) const
@@ -3150,11 +3144,6 @@ int CvPlayerPolicies::GetNextPolicyCost()
 	// Reduce count by however many free Policies we've had in this game
 	iNumPolicies -= (m_pPlayer->GetNumFreePoliciesEver() - m_pPlayer->GetNumFreePolicies() - m_pPlayer->GetNumFreeTenets());
 
-	// Each branch we unlock (after the first) costs us a buy, so add that in; JON: not any more
-	//if (GetNumPolicyBranchesUnlocked() > 0)
-	//{
-	//	iNumPolicies += (GetNumPolicyBranchesUnlocked() - 1);
-	//}
 
 	int iCost = 0;
 	iCost += (iNumPolicies* /*7*/ GC.getPOLICY_COST_INCREASE_TO_BE_EXPONENTED());

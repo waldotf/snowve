@@ -5011,12 +5011,6 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 
 				if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET", true /*bHideAssert*/)) //here
 				{
-					/* allowing late prophet purchases
-					if (eReligion == NO_RELIGION)
-					{
-						iCost = -1;
-					} 
-					else */
 					{
 						iCost = kPlayer.GetReligions()->GetCostNextProphet(true /*bIncludeBeliefDiscounts*/, false /*bAdjustForSpeedDifficulty*/);
 					}
@@ -16432,12 +16426,6 @@ bool CvCity::isFighting() const
 	return getCombatUnit() != NULL;
 }
 
-/* Error Hunting Attempt
-bool CvCity::HasBuildingClass() const
-{
-	return HasBuilding((BuildingTypes)getCivilizationInfo().getCivilizationBuildings(iBuildingClassType));
-}
-*/
 
 FDataStream& operator<<(FDataStream& saveTo, const SCityExtraYields& readFrom)
 {

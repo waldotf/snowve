@@ -832,11 +832,6 @@ bool CvDllPreGame::SetMapOption(const char* szOptionName, int iValue)
 	return CvPreGame::SetMapOption(szOptionName, iValue);
 }
 //------------------------------------------------------------------------------
-//bool CvDllPreGame::SetMapOptions(const std::vector<CustomOption>& mapOptions)
-//{
-//	CvPreGame::SetMapOptions();
-//}
-//------------------------------------------------------------------------------
 void CvDllPreGame::setMaxCityElimination(int m)
 {
 	CvPreGame::setMaxCityElimination(m);
