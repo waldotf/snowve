@@ -2726,7 +2726,7 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>true</Water>
 			<CanBeEmbarked>true</CanBeEmbarked>
-			<PrereqTech>TECH_OPTICS</PrereqTech>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
 			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>4</IconIndex>
@@ -3571,7 +3571,7 @@
 			<RemoveRoute>false</RemoveRoute>
 			<Water>false</Water>
 			<CanBeEmbarked>false</CanBeEmbarked>
-			<PrereqTech>TECH_OPTICS</PrereqTech>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
 			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>4</IconIndex>

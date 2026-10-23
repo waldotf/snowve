@@ -45272,11 +45272,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_BRUNE</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_TRADINGPOST</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
@@ -175926,30 +175921,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<TechType>TECH_FLIGHT</TechType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<TechType>TECH_ECONOMICS</TechType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<TechType>TECH_FLIGHT</TechType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<TechType>TECH_ECONOMICS</TechType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
 			<TechType>TECH_THEOLOGY</TechType>
 			<YieldType>YIELD_FAITH</YieldType>
@@ -175995,6 +175966,42 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_MC_MAORI_PA</ImprovementType>
 			<TechType>TECH_FERTILIZER</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
+			<TechType>TECH_THEOLOGY</TechType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
+			<TechType>TECH_ECONOMICS</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
+			<TechType>TECH_ECONOMICS</TechType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TechType>TECH_THEOLOGY</TechType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TechType>TECH_ECONOMICS</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<TechType>TECH_ECONOMICS</TechType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Improvement_TechYieldChanges>
@@ -176045,6 +176052,18 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
 			<FeatureType>FEATURE_FOREST</FeatureType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<FeatureType>FEATURE_LAKE</FeatureType>
 		</Row>
 	</Improvement_ValidFeatures>
 
@@ -176497,22 +176516,6 @@ Fruitstrike
 			<TerrainType>TERRAIN_COAST</TerrainType>
 		</Row>
 		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<TerrainType>TERRAIN_GRASS</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<TerrainType>TERRAIN_TUNDRA</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<TerrainType>TERRAIN_PLAINS</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<TerrainType>TERRAIN_DESERT</TerrainType>
-		</Row>
-		<Row>
 			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
 			<TerrainType>TERRAIN_HILL</TerrainType>
 		</Row>
@@ -176542,6 +176545,10 @@ Fruitstrike
 		</Row>
 		-->
 
+		<Row>
+			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
+			<TerrainType>TERRAIN_OCEAN</TerrainType>
+		</Row>
 	</Improvement_ValidTerrains>
 
 	<Table name="Improvement_YieldPerEra">
@@ -176722,36 +176729,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<ImprovementType>IMPROVEMENT_GOTH</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -176815,6 +176792,16 @@ Fruitstrike
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_AYER</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
 		</Row>
 	</Improvement_Yields>
 
@@ -178614,7 +178601,7 @@ Fruitstrike
 			<CreatedByGreatPerson>false</CreatedByGreatPerson>
 			<NoTwoAdjacent>false</NoTwoAdjacent>
 			<AdjacentLuxury>false</AdjacentLuxury>
-			<AllowsWalkWater>false</AllowsWalkWater>
+			<AllowsWalkWater>true</AllowsWalkWater>
 			<CultureAdjacentSameType>0</CultureAdjacentSameType>
 			<TilesPerGoody>0</TilesPerGoody>
 			<GoodyRange>0</GoodyRange>
@@ -178631,7 +178618,7 @@ Fruitstrike
 			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
 			<GoldMaintenance>0</GoldMaintenance>
 			<CultureBombRadius>0</CultureBombRadius>
-			<RequiresXAdjacentLand>1</RequiresXAdjacentLand>
+			<RequiresXAdjacentLand>3</RequiresXAdjacentLand>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>BRUNE_ATLAS</IconAtlas>
 		</Row>
@@ -179481,11 +179468,11 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
-			<RiverSideMakesValid>true</RiverSideMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
 			<NoFreshWater>false</NoFreshWater>
 			<RequiresFlatlands>false</RequiresFlatlands>
 			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
-			<RequiresFeature>false</RequiresFeature>
+			<RequiresFeature>true</RequiresFeature>
 			<RequiresImprovement>false</RequiresImprovement>
 			<RemovesResource>false</RemovesResource>
 			<PromptWhenComplete>false</PromptWhenComplete>
@@ -179505,7 +179492,7 @@ Fruitstrike
 			<CreatedByGreatPerson>false</CreatedByGreatPerson>
 			<NoTwoAdjacent>false</NoTwoAdjacent>
 			<AdjacentLuxury>false</AdjacentLuxury>
-			<AllowsWalkWater>false</AllowsWalkWater>
+			<AllowsWalkWater>true</AllowsWalkWater>
 			<CultureAdjacentSameType>0</CultureAdjacentSameType>
 			<TilesPerGoody>0</TilesPerGoody>
 			<GoodyRange>0</GoodyRange>
