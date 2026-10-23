@@ -276045,7 +276045,11 @@
 	</Table> 
 	<Unit_ProductionTraits>
 		<Delete />
-
+		<Row>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<TraitType>TRAIT_OREGON</TraitType>
+			<Trait>25</Trait>
+		</Row>
 	</Unit_ProductionTraits> 
 
 	<Table name="Unit_ResourceQuantityRequirements">
@@ -287099,7 +287103,7 @@
 			<Civilopedia>TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN</Help>
-			<Cost>64</Cost>
+			<Cost>80</Cost>
 			<Moves>1</Moves>
 			<Immobile>true</Immobile>
 			<Class>UNITCLASS_CARAVAN</Class>
