@@ -253,7 +253,7 @@ void CvBuilderTaskingAI::Update(void)
 				//strNumbers.Format("%d / %d", iYieldAdjusted, iYieldDeficientAdjacent);
 				strYield += strNumbers;
 
-				if(ui == pLoopCity->GetCityStrategyAI()->GetFocusYield())
+				if(ui == (uint)pLoopCity->GetCityStrategyAI()->GetFocusYield())
 				{
 					strYield += " *";
 				}

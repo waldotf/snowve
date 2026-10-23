@@ -737,7 +737,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		kPlayer.GetCulture()->AddTourismAllKnownCivs(iTourism);
 	}
 
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN || NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES || NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES
+#if defined(NQ_SCIENCE_PER_GREAT_PERSON_BORN) || defined(NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES) || defined(NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES)
 	if (IsGreatPerson())
 	{
 		int iScienceBonus = 0;
@@ -21753,7 +21753,7 @@ bool CvUnit::UpdatePathCache(CvPlot* pDestPlot, int iFlags)
 		else
 		{
 			// If we have already tried this, don't waste time and do it again.
-			if (m_uiLastPathCacheDest != pDestPlot->GetPlotIndex())	
+			if (m_uiLastPathCacheDest != (uint)pDestPlot->GetPlotIndex())	
 			{
 				bGenerated = GeneratePath(pDestPlot, iFlags);	// Need to regenerate
 			}

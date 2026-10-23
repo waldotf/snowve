@@ -1382,13 +1382,13 @@ bool CvPlayerCulture::ThemeBuilding(vector<CvGreatWorkBuildingInMyEmpire>::const
 
 			// Did we theme it properly?
 			bool bThemedProperly = false;
-			if (aWorksChosen.size() == iCountSlots && CultureHelpers::GetThemingBonusIndex(m_pPlayer->GetID(), pkEntry, aWorksChosen) == iI)
+			if ((int)aWorksChosen.size() == iCountSlots && CultureHelpers::GetThemingBonusIndex(m_pPlayer->GetID(), pkEntry, aWorksChosen) == iI)
 			{
 				bThemedProperly = true;
 			}
 
 			// If we are one work short, let's look to other players
-			else if (bConsiderOtherPlayers && aWorksChosen.size() == (iCountSlots - 1) && (pkEntry->GetGreatWorkSlotType() != CvTypes::getGREAT_WORK_SLOT_MUSIC()))
+			else if (bConsiderOtherPlayers && (int)aWorksChosen.size() == (iCountSlots - 1) && (pkEntry->GetGreatWorkSlotType() != CvTypes::getGREAT_WORK_SLOT_MUSIC()))
 			{
 				for (int iLoopPlayer = 0; iLoopPlayer < MAX_MAJOR_CIVS; iLoopPlayer++)
 				{
@@ -1617,7 +1617,7 @@ bool CvPlayerCulture::ThemeEqualArtArtifact(CvGreatWorkBuildingInMyEmpire kBldg,
 		}
 
 		// Do we have the right amount of art?
-		if (aArtifactsChosen.size() == iWorksInHalf)
+		if ((int)aArtifactsChosen.size() == iWorksInHalf)
 		{
 			vector<int> aWorksChosen;
 			vector<PlayerTypes> aPlayersSeen;
@@ -1679,13 +1679,13 @@ bool CvPlayerCulture::ThemeEqualArtArtifact(CvGreatWorkBuildingInMyEmpire kBldg,
 
 				// Did we theme it properly?
 				bool bThemedProperly = false;
-				if (aWorksChosen.size() == iNumSlots && CultureHelpers::GetThemingBonusIndex(m_pPlayer->GetID(), pkEntry, aWorksChosen) == iThemingBonusIndex)
+				if ((int)aWorksChosen.size() == iNumSlots && CultureHelpers::GetThemingBonusIndex(m_pPlayer->GetID(), pkEntry, aWorksChosen) == iThemingBonusIndex)
 				{
 					bThemedProperly = true;
 				}
 
 				// If we are one work short, let's look to other players for a last piece of art
-				else if (aWorksChosen.size() == (iNumSlots - 1))
+				else if ((int)aWorksChosen.size() == (iNumSlots - 1))
 				{
 					for (int iLoopPlayer = 0; iLoopPlayer < MAX_MAJOR_CIVS; iLoopPlayer++)
 					{
@@ -5729,7 +5729,7 @@ int CultureHelpers::GetThemingBonusIndex(PlayerTypes eOwner, CvBuildingEntry *pk
 #else
 		int iNumSlots = pkEntry->GetGreatWorkCount();
 #endif
-		if (aGreatWorkIndices.size() != iNumSlots)
+		if ((int)aGreatWorkIndices.size() != iNumSlots)
 		{
 			return -1;  // No theming bonus if some slots still empty or too many entries
 		}

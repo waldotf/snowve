@@ -20589,7 +20589,7 @@ bool CvPlayer::isOption(PlayerOptionTypes eID) const
 {
 	for (PlayerOptionsVector::const_iterator itr = m_aOptions.begin(); itr != m_aOptions.end(); ++itr )
 	{
-		if ((*itr).first == eID)
+		if ((*itr).first == (uint)eID)
 			return (*itr).second != 0;
 	}
 	return false;
@@ -20602,7 +20602,7 @@ void CvPlayer::setOption(PlayerOptionTypes eID, bool bNewValue)
 	int iIndex = 0;
 	for (PlayerOptionsVector::const_iterator itr = m_aOptions.begin(); itr != m_aOptions.end(); ++itr )
 	{
-		if ((*itr).first == eID)
+		if ((*itr).first == (uint)eID)
 		{
 			m_aOptions.setAt(iIndex, PlayerOptionEntry((uint)eID, bNewValue?1:0));
 			return;
@@ -26928,7 +26928,7 @@ void CvPlayer::InitPlots(void)
 	int iNumPlots = GC.getMap().getGridHeight() * GC.getMap().getGridHeight();
 #endif
 	// in case we're loading
-	if(iNumPlots != m_aiPlots.size())
+	if(iNumPlots != (uint)m_aiPlots.size())
 	{
 		m_aiPlots.clear();
 		m_aiPlots.push_back_copy(-1, iNumPlots);

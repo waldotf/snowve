@@ -1934,7 +1934,7 @@ bool CvPlayerEspionage::AttemptCoup(uint uiSpyIndex)
 		for(uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
 #endif
 		{
-			if(ui == m_pPlayer->GetID())
+			if((int)ui == (int)m_pPlayer->GetID())
 			{
 				continue;
 			}

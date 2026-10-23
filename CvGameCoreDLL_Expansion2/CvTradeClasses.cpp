@@ -4569,7 +4569,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotToolTips (CvPlot* pPlot)
 					// (if major to minor)
 					// Kyoto (Japan) ~~ Monaco (City-State)
 
-					if (uiPlotIndex == pConnection->m_iTradeUnitLocationIndex)
+					if (uiPlotIndex == (uint)pConnection->m_iTradeUnitLocationIndex)
 					{
 						if (pConnection->m_eDomain == DOMAIN_LAND)
 						{
@@ -4678,7 +4678,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
 				{
 					pOriginCity = GC.getMap().plot(pConnection->m_iOriginX, pConnection->m_iOriginY)->getPlotCity();
 					pDestCity = GC.getMap().plot(pConnection->m_iDestX, pConnection->m_iDestY)->getPlotCity();
-					if (uiPlotIndex == pConnection->m_iTradeUnitLocationIndex)
+					if (uiPlotIndex == (uint)pConnection->m_iTradeUnitLocationIndex)
 					{
 #ifdef AUI_WARNING_FIXES
 						CvUnitEntry* pTradeUnitInfo = GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain));

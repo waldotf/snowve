@@ -1280,7 +1280,7 @@ bool CvUnitMission::CanStartMission(UnitHandle hUnit, int iMission, int iData1, 
 			return true;
 		}
 	}
-	else if(iMission = CvTypes::getMISSION_GENERAL_HEAL())
+	else if(iMission == CvTypes::getMISSION_GENERAL_HEAL())
 	{
 		if(hUnit->canGeneralHeal(pPlot, bTestVisible))
 		{
