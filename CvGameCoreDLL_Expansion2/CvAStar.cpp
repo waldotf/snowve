@@ -1378,7 +1378,7 @@ int PathCost(CvAStarNode* parent, CvAStarNode* node, int data, const void* point
 		iCost = (PATH_MOVEMENT_WEIGHT * iCost);
 
 #if defined(SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER)
-		if (eUnitDomain == DOMAIN_LAND && !bFromPlotIsWater && bToPlotIsWater && !pUnit->canMoveAllTerrain() && !pUnit->canEmbarkOnto(*pFromPlot, *pToPlot, true))
+		if(eUnitDomain == DOMAIN_LAND && !pFromPlot->isWater() && bToPlotIsWater && !pUnit->canMoveAllTerrain() && !pUnit->canEmbarkOnto(*pFromPlot, *pToPlot, true))
 #elif defined(AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK)
 		if (eUnitDomain == DOMAIN_LAND && !bFromPlotIsWater && bToPlotIsWater && !pUnit->canEmbarkOnto(*pFromPlot, *pToPlot, true))
 #else
@@ -2540,7 +2540,7 @@ int IgnoreUnitsCost(CvAStarNode* parent, CvAStarNode* node, int data, const void
 		iCost = (PATH_MOVEMENT_WEIGHT * iCost);
 
 #if defined(SNOWVE_ALL_TERRAIN_UNITS_END_TURN_ON_WATER)
-		if (pUnit->getDomainType() == DOMAIN_LAND && !bFromPlotIsWater && bToPlotIsWater && !pUnit->canMoveAllTerrain() && !pUnit->canEmbarkOnto(*pFromPlot, *pToPlot, true))
+		if(!pFromPlot->isWater() && pToPlot->isWater() && !pUnit->canMoveAllTerrain() && !pUnit->canEmbarkOnto(*pFromPlot, *pToPlot, true))
 #elif defined(AUI_UNIT_MOVEMENT_FIX_BAD_ALLOWS_WATER_WALK_CHECK)
 		if (pUnit->getDomainType() == DOMAIN_LAND && !bFromPlotIsWater && bToPlotIsWater && !pUnit->canEmbarkOnto(*pFromPlot, *pToPlot, true))
 #else

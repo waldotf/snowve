@@ -2004,7 +2004,7 @@ void CvUnit::doTurn()
 	// A Helicopter upgraded under an older version may still carry embark promotions or be embarked
 	if(IsHoveringUnit() && (GetEmbarkAbilityCount() > 0 || isEmbarked()))
 	{
-		for(uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 		{
 			const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
 			CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
