@@ -1289,7 +1289,7 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 }
 #endif
 #ifdef SKIRM_OPTIMIZATIONS
-void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int /*iFlags*/, bool bShift)
+void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes /*eMission*/, int iData1, int iData2, int /*iFlags*/, bool bShift)
 {
 	CvUnit::dispatchingNetMessage(true);
 
