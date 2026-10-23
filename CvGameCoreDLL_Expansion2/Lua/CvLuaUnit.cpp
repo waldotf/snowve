@@ -126,10 +126,6 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 
 	Method(CanRangeStrike);
 	Method(CanRangeStrikeAt);
-#ifdef DEL_RANGED_COUNTERATTACKS
-	Method(CanEverRangeStrikeAt);
-	Method(PlotValid);
-#endif
 
 	Method(CanParadrop);
 	Method(CanParadropAt);
@@ -214,9 +210,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(IsFound);
 	Method(IsWork);
 	Method(IsGoldenAge);
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	Method(IsNearFriendlyMinor);
-#endif
 	Method(CanCoexistWithEnemyUnit);
 
 	Method(IsGreatPerson);
@@ -304,9 +298,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(CityAttackModifier);
 	Method(CityDefenseModifier);
 	Method(HillsAttackModifier);
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	Method(HeavyChargeDownhillModifier);
-#endif
 	Method(HillsDefenseModifier);
 	Method(RoughAttackModifier);
 	Method(OpenAttackModifier);
@@ -411,12 +403,8 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(GetFriendlyLandsModifier);
 	Method(GetFriendlyLandsAttackModifier);
 	Method(GetOutsideFriendlyLandsModifier);
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	Method(GetGoldenAgeForeignAttackBonus);
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	Method(GetCombatStrengthNearFriendlyMinor);
-#endif
 	Method(GetExtraCityAttackPercent);
 	Method(GetExtraCityDefensePercent);
 	Method(GetExtraHillsAttackPercent);
@@ -527,9 +515,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(IsLargerCivThan);
 
 	Method(IsRangedSupportFire);
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	Method(IsPlunderBlockedByOpposingTrait);
-#endif
 }
 //------------------------------------------------------------------------------
 const char* CvLuaUnit::GetTypeName()
@@ -543,13 +529,8 @@ const char* CvLuaUnit::GetTypeName()
 //bool isNone();
 int CvLuaUnit::lIsNone(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
-	lua_pushboolean(L, bDoesNotExist ? 1 : 0);
-#else
 	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
 	lua_pushboolean(L, bDoesNotExist);
-#endif
 
 	return 1;
 }
@@ -1128,34 +1109,6 @@ int CvLuaUnit::lCanRangeStrikeAt(lua_State* L)
 
 	//return BasicLuaMethod(L, &CvUnit::canRangeStrikeAt);
 }
-#ifdef DEL_RANGED_COUNTERATTACKS
-int CvLuaUnit::lCanEverRangeStrikeAt(lua_State* L)
-{
-	CvUnit* pkUnit = GetInstance(L);
-	const int x = lua_tointeger(L, 2);
-	const int y = lua_tointeger(L, 3);
-
-	const bool bResult = pkUnit->canRangeStrikeAt(x, y);
-
-	lua_pushboolean(L, bResult);
-	return 1;
-
-	//return BasicLuaMethod(L, &CvUnit::canEverRangeStrikeAt);
-}
-
-int CvLuaUnit::lPlotValid(lua_State* L)
-{
-	CvUnit* pkUnit = GetInstance(L);
-	CvPlot* pkPlot = CvLuaPlot::GetInstance(L, 2);
-
-	const bool bResult = pkUnit->PlotValid(pkPlot);
-
-	lua_pushboolean(L, bResult);
-	return 1;
-
-	//return BasicLuaMethod(L, &CvUnit::canEverRangeStrikeAt);
-}
-#endif
 //------------------------------------------------------------------------------
 //bool canParadrop(CyPlot* pPlot);
 int CvLuaUnit::lCanParadrop(lua_State* L)
@@ -1917,7 +1870,6 @@ int CvLuaUnit::lIsGoldenAge(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 //------------------------------------------------------------------------------
 //bool IsNearFriendlyMinor();
 int CvLuaUnit::lIsNearFriendlyMinor(lua_State* L)
@@ -1928,7 +1880,6 @@ int CvLuaUnit::lIsNearFriendlyMinor(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //bool canCoexistWithEnemyUnit(int /*TeamTypes*/ eTeam);
 int CvLuaUnit::lCanCoexistWithEnemyUnit(lua_State* L)
@@ -2731,7 +2682,6 @@ int CvLuaUnit::lHillsAttackModifier(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 //------------------------------------------------------------------------------
 //int heavyChargeDownhillModifier();
 int CvLuaUnit::lHeavyChargeDownhillModifier(lua_State* L)
@@ -2742,7 +2692,6 @@ int CvLuaUnit::lHeavyChargeDownhillModifier(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //int hillsDefenseModifier();
 int CvLuaUnit::lHillsDefenseModifier(lua_State* L)
@@ -3712,7 +3661,6 @@ int CvLuaUnit::lGetOutsideFriendlyLandsModifier(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 //------------------------------------------------------------------------------
 //int GetGoldenAgeForeignAttackBonus();
 int CvLuaUnit::lGetGoldenAgeForeignAttackBonus(lua_State* L)
@@ -3723,8 +3671,6 @@ int CvLuaUnit::lGetGoldenAgeForeignAttackBonus(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 //------------------------------------------------------------------------------
 //int GetCombatStrengthNearFriendlyMinor();
 int CvLuaUnit::lGetCombatStrengthNearFriendlyMinor(lua_State* L)
@@ -3735,7 +3681,6 @@ int CvLuaUnit::lGetCombatStrengthNearFriendlyMinor(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //int getExtraCityAttackPercent();
 int CvLuaUnit::lGetExtraCityAttackPercent(lua_State* L)
@@ -4583,10 +4528,8 @@ int CvLuaUnit::lCanStartMission(lua_State* L)
 	const int iData2 = lua_tointeger(L, 4);
 	CvPlot* pkPlot = CvLuaPlot::GetInstance(L, 5, false);
 	const bool bTestVisible = luaL_optint(L, 6, 0);
-#ifndef AUI_WARNING_FIXES
 	const bool bUseCache = luaL_optint(L, 7, 0);
 	DEBUG_VARIABLE(bUseCache);
-#endif
 
 	const bool bResult = pkUnit->CanStartMission(iMission, iData1, iData2, pkPlot, bTestVisible);
 	lua_pushboolean(L, bResult);
@@ -4647,7 +4590,6 @@ int CvLuaUnit::lIsRangedSupportFire(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 //------------------------------------------------------------------------------
 //bool IsPlunderBlockedByOpposingTrait();
 int CvLuaUnit::lIsPlunderBlockedByOpposingTrait(lua_State* L)
@@ -4658,4 +4600,3 @@ int CvLuaUnit::lIsPlunderBlockedByOpposingTrait(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#endif
