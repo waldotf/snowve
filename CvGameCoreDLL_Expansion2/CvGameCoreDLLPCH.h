@@ -39,6 +39,9 @@
 //Similar to UNUSED_VARIABLE, but implies that the variable IS used in debug builds.
 #define DEBUG_VARIABLE(x) (void)(sizeof(x))
 
+// Firaxis SDK headers (WEEVEE-main) have level-4 warnings we can't fix in place
+#pragma warning(push)
+#pragma warning(disable: 4100 4244 4245 4702)
 #include "CvGameCoreDLLUtil_Win32Headers.h"
 #include <MMSystem.h>
 
@@ -116,6 +119,7 @@ template<class T> inline T FastMin(const T& _Left, const T& _Right) { return (_D
 #include "ICvDLLUtility.h"
 #include "ICvDllUserInterface.h"
 #include "Lua/CvLuaSupport.h"
+#pragma warning(pop)
 
 #include "CvPlayerAI.h"
 #include "CvTreasury.h"

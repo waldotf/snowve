@@ -26931,7 +26931,11 @@ void CvPlayer::InitPlots(void)
 	int iNumPlots = GC.getMap().getGridHeight() * GC.getMap().getGridHeight();
 #endif
 	// in case we're loading
-	if(iNumPlots != (uint)m_aiPlots.size())
+#ifdef AUI_WARNING_FIXES
+	if(iNumPlots != m_aiPlots.size())
+#else
+	if(iNumPlots != (int)m_aiPlots.size())
+#endif
 	{
 		m_aiPlots.clear();
 		m_aiPlots.push_back_copy(-1, iNumPlots);
