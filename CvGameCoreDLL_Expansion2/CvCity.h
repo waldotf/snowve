@@ -62,19 +62,8 @@ public:
 	void PreKill();
 	void PostKill(bool bCapital, CvPlot* pPlot, PlayerTypes eOwner);
 
-#ifdef AUI_CONSTIFY
-	CvPlayer* GetPlayer() const;
-#else
 	CvPlayer* GetPlayer();
-#endif
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	void cacheYieldsForTurn();
-	void doResourceDemands();
-	int getCachedFoodT100ForThisTurn() const;
-	int getCachedProductionT100ForThisTurn() const;
-	int getCachedCultureT100ForThisTurn() const;
-#endif
 	void doTurn();
 
 	bool isCitySelected();
@@ -88,11 +77,7 @@ public:
 	void DoUpdateIndustrialRouteToCapital();
 
 	void SetRouteToCapitalConnected(bool bValue);
-#ifdef AUI_CONSTIFY
-	bool IsRouteToCapitalConnected() const;
-#else
 	bool IsRouteToCapitalConnected(void);
-#endif
 
 	bool IsFinishedOrderThisTurn() const;
 	void SetFinishedOrderThisTurn(bool bFinished);
@@ -114,11 +99,7 @@ public:
 	int findBaseYieldRateRank(YieldTypes eYield);
 	int findYieldRateRank(YieldTypes eYield);
 
-#ifdef AUI_WARNING_FIXES
-	UnitTypes allUpgradesAvailable(UnitTypes eUnit, uint iUpgradeCount = 0) const;
-#else
 	UnitTypes allUpgradesAvailable(UnitTypes eUnit, int iUpgradeCount = 0) const;
-#endif
 	bool isWorldWondersMaxed() const;
 	bool isTeamWondersMaxed() const;
 	bool isNationalWondersMaxed() const;
@@ -178,18 +159,8 @@ public:
 	bool isProductionSpecialist() const;
 	bool isProductionProcess() const;
 
-#ifdef AUI_WARNING_FIXES
-	bool canContinueProduction(const OrderData& order) const;
-#elif defined(AUI_CONSTIFY)
-	bool canContinueProduction(OrderData order) const;
-#else
 	bool canContinueProduction(OrderData order);
-#endif
-#ifdef AUI_CONSTIFY
-	int getProductionExperience(UnitTypes eUnit = NO_UNIT) const;
-#else
 	int getProductionExperience(UnitTypes eUnit = NO_UNIT);
-#endif
 	void addProductionExperience(CvUnit* pUnit, bool bConscript = false);
 
 	UnitTypes getProductionUnit() const;
@@ -222,21 +193,12 @@ public:
 	int getProductionTurnsLeft(BuildingTypes eBuilding, int iNum) const;
 	int getProductionTurnsLeft(ProjectTypes eProject, int iNum) const;
 	int getProductionTurnsLeft(SpecialistTypes eSpecialist, int iNum) const;
-#ifdef AUI_CONSTIFY
-	int GetPurchaseCost(UnitTypes eUnit) const;
-	int GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts) const;
-	int GetPurchaseCost(BuildingTypes eBuilding) const;
-	int GetFaithPurchaseCost(BuildingTypes eBuilding) const;
-	int GetPurchaseCost(ProjectTypes eProject) const;
-	int GetPurchaseCostFromProduction(int iProduction) const;
-#else
 	int GetPurchaseCost(UnitTypes eUnit);
 	int GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts);
 	int GetPurchaseCost(BuildingTypes eBuilding);
 	int GetFaithPurchaseCost(BuildingTypes eBuilding);
 	int GetPurchaseCost(ProjectTypes eProject);
 	int GetPurchaseCostFromProduction(int iProduction);
-#endif
 
 	int getProductionTurnsLeft(int iProductionNeeded, int iProduction, int iFirstProductionDifference, int iProductionDifference) const;
 	void setProduction(int iNewValue);
@@ -252,9 +214,7 @@ public:
 	int getProductionModifier(SpecialistTypes eSpecialist, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(ProcessTypes eProcess, _In_opt_ CvString* toolTipSink = NULL) const;
 
-#ifndef NQM_PRUNING
 	int getOverflowProductionDifference(int iProductionNeeded, int iProduction, int iProductionModifier, int iDiff, int iModifiedProduction) const;
-#endif
 	int getProductionDifference(int iProductionNeeded, int iProduction, int iProductionModifier, bool bFoodProduction, bool bOverflow) const;
 	int getCurrentProductionDifference(bool bIgnoreFood, bool bOverflow) const;
 	int getRawProductionDifference(bool bIgnoreFood, bool bOverflow) const;
@@ -310,13 +270,8 @@ public:
 	bool isCoastal(int iMinWaterSize = -1) const;
 
 	int foodConsumption(bool bNoAngry = false, int iExtra = 0) const;
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-	int foodDifference(bool bBottom = true, const int* iValueKnown = NULL, int iExtraHappiness = 0) const;
-	int foodDifferenceTimes100(bool bBottom = true, CvString* toolTipSink = NULL, const int* iValueKnown = NULL, int iExtraHappiness = 0) const;
-#else
 	int foodDifference(bool bBottom = true) const;
 	int foodDifferenceTimes100(bool bBottom = true, CvString* toolTipSink = NULL) const;
-#endif
 	int growthThreshold() const;
 
 	int productionLeft() const;
@@ -394,11 +349,9 @@ public:
 
 	// Culture stuff
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	int GetJONSCultureStoredTimes100() const;
 	void SetJONSCultureStoredTimes100(int iValue);
 	void ChangeJONSCultureStoredTimes100(int iChange);
-#endif
 	int GetJONSCultureStored() const;
 	void SetJONSCultureStored(int iValue);
 	void ChangeJONSCultureStored(int iChange);
@@ -410,9 +363,7 @@ public:
 	int GetJONSCultureThreshold() const;
 
 	int getJONSCulturePerTurn() const;
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	int getJONSCulturePerTurnTimes100() const;
-#endif
 
 	int GetBaseJONSCulturePerTurn() const;
 
@@ -451,9 +402,7 @@ public:
 	int GetFaithPerTurnFromReligion() const;
 	void ChangeFaithPerTurnFromReligion(int iChange);
 
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 	int GetFlatFaithOnCitizenBorn() const;
-#endif
 
 	int getNumWorldWonders() const;
 	void changeNumWorldWonders(int iChange);
@@ -553,13 +502,8 @@ public:
 
 	bool IsPuppet() const;
 	void SetPuppet(bool bValue);
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	void DoCreatePuppet(bool bRunSelfConsistency = true);
-	void DoAnnex(bool bRunSelfConsistency = true);
-#else
 	void DoCreatePuppet();
 	void DoAnnex();
-#endif
 
 	int GetLocalHappiness() const;
 	int GetHappinessFromBuildings() const;
@@ -626,9 +570,7 @@ public:
 	int getSeaPlotYield(YieldTypes eIndex) const;
 	void changeSeaPlotYield(YieldTypes eIndex, int iChange);
 
-#ifdef NQ_ALLOW_BUILDING_HILL_YIELD_CHANGES
 	int getHillYieldChangesFromBuildings(YieldTypes eYield) const;
-#endif
 
 	int getMountainScienceYield() const; // NQMP GJS - mountain science yield
 	void changeMountainScienceYield(int iChange); // NQMP GJS - mountain science yield
@@ -642,11 +584,7 @@ public:
 	int getSeaResourceYield(YieldTypes eIndex) const;
 	void changeSeaResourceYield(YieldTypes eIndex, int iChange);
 
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-	int getBaseYieldRateModifier(YieldTypes eIndex, int iExtra = 0, CvString* toolTipSink = NULL, int iExtraHappiness = 0) const;
-#else
 	int getBaseYieldRateModifier(YieldTypes eIndex, int iExtra = 0, CvString* toolTipSink = NULL) const;
-#endif
 	int getYieldRate(YieldTypes eIndex, bool bIgnoreTrade) const;
 	int getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const;
 
@@ -686,11 +624,7 @@ public:
 	int getResourceYieldRateModifier(YieldTypes eIndex) const;
 	void changeResourceYieldRateModifier(YieldTypes eIndex, int iChange);
 
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-	int getHappinessModifier(YieldTypes eIndex, int iExtraHappiness = 0) const;
-#else
 	int getHappinessModifier(YieldTypes eIndex) const;
-#endif
 
 	int getExtraSpecialistYield(YieldTypes eIndex) const;
 	int getExtraSpecialistYield(YieldTypes eIndex, SpecialistTypes eSpecialist) const;
@@ -727,11 +661,7 @@ public:
 	void setName(const char* szNewValue, bool bFound = false);
 	void doFoundMessage();
 
-#ifdef AUI_CONSTIFY
-	bool IsExtraLuxuryResources() const;
-#else
 	bool IsExtraLuxuryResources();
-#endif
 	void SetExtraLuxuryResources(int iNewValue);
 	void ChangeExtraLuxuryResources(int iChange);
 
@@ -790,11 +720,7 @@ public:
 	bool CanRangeStrikeNow() const;
 	bool IsHasBuildingThatAllowsRangeStrike() const;
 
-#ifdef DEL_RANGED_COUNTERATTACKS
-	bool canRangeStrikeAt(int iX, int iY, bool bOnlyCheckForEverPossible = false) const;
-#else
 	bool canRangeStrikeAt(int iX, int iY) const;
-#endif
 	CityTaskResult rangeStrike(int iX, int iY);
 	CvUnit* rangedStrikeTarget(CvPlot* pPlot);
 	bool canRangedStrikeTarget(const CvPlot& targetPlot) const;
@@ -808,31 +734,18 @@ public:
 
 	void IncrementUnitStatCount(CvUnit* pUnit);
 	void CheckForAchievementBuilding(BuildingTypes eBuilding);
-#ifdef AUI_CONSTIFY
-	bool AreAllUnitsBuilt() const;
-#else
 	bool AreAllUnitsBuilt();
-#endif
 
 	// Plot acquisition
 
-#ifdef AUI_CONSTIFY
-	bool CanBuyPlot(int iPlotX = -1, int iPlotY = -1, bool bIgnoreCost = false) const;
-	bool CanBuyAnyPlot() const;
-#else
 	bool CanBuyPlot(int iPlotX = -1, int iPlotY = -1, bool bIgnoreCost = false);
 	bool CanBuyAnyPlot(void);
-#endif
 	CvPlot* GetNextBuyablePlot();
 	void GetBuyablePlotList(std::vector<int>& aiPlotList);
 	int GetBuyPlotCost(int iPlotX, int iPlotY) const;
 	void BuyPlot(int iPlotX, int iPlotY);
 	void DoAcquirePlot(int iPlotX, int iPlotY);
-#ifdef AUI_CONSTIFY
-	int GetBuyPlotScore(int& iBestX, int& iBestY) const;
-#else
 	int GetBuyPlotScore(int& iBestX, int& iBestY);
-#endif
 	int GetIndividualPlotScore(const CvPlot* pPlot) const;
 
 	int GetCheapestPlotInfluence() const;
@@ -844,35 +757,16 @@ public:
 	bool isValidBuildingLocation(BuildingTypes eIndex) const;
 
 	void SetThreatValue(int iThreatValue);
-#ifdef AUI_CONSTIFY
-	int getThreatValue() const;
-#else
 	int getThreatValue(void);
-#endif
 
 	void clearOrderQueue();
 	void pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bool bPop, bool bAppend, bool bRush=false);
 	void popOrder(int iNum, bool bFinish = false, bool bChoose = false);
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-	void swapOrder(uint iNum);
-#else
 	void swapOrder(int iNum);
-#endif
 	void startHeadOrder();
 	void stopHeadOrder();
-#ifdef AUI_WARNING_FIXES
-	uint getOrderQueueLength();
-#else
 	int getOrderQueueLength();
-#endif
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-	OrderData* getOrderFromQueue(uint iIndex);
-#else
 	OrderData* getOrderFromQueue(int iIndex);
-#endif
-#ifdef AUI_CONSTIFY
-	const OrderData* getOrderFromQueue(uint iIndex) const;
-#endif
 	const OrderData* nextOrderQueueNode(const OrderData* pNode) const;
 	OrderData* nextOrderQueueNode(OrderData* pNode);
 	const OrderData* headOrderQueueNode() const;
@@ -884,13 +778,8 @@ public:
 	bool CreateBuilding(BuildingTypes eBuildType);
 	bool CreateProject(ProjectTypes eProjectType);
 
-#ifdef AUI_CONSTIFY
-	bool CanPlaceUnitHere(UnitTypes eUnitType) const;
-	bool IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield) const;
-#else
 	bool CanPlaceUnitHere(UnitTypes eUnitType);
 	bool IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield);
-#endif
 	void Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield);
 
 	PlayerTypes getLiberationPlayer() const;
@@ -974,11 +863,7 @@ protected:
 	FAutoVariable<int, CvCity> m_iBaseGreatPeopleRate;
 	FAutoVariable<int, CvCity> m_iGreatPeopleRateModifier;
 	FAutoVariable<int, CvCity> m_iNumFaithBuilding;
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	FAutoVariable<int, CvCity> m_iJONSCultureStoredT100;
-#else
-	FAutoVariable<int, CvCity> m_iJONSCultureStored;
-#endif
 	FAutoVariable<int, CvCity> m_iJONSCultureLevel;
 	FAutoVariable<int, CvCity> m_iJONSCulturePerTurnFromBuildings;
 	FAutoVariable<int, CvCity> m_iJONSCulturePerTurnFromPolicies;
@@ -1090,11 +975,6 @@ protected:
 	FAutoVariable<std::vector<int>, CvCity> m_paiUnitCombatFreeExperience;
 	FAutoVariable<std::vector<int>, CvCity> m_paiUnitCombatProductionModifier;
 	FAutoVariable<std::vector<int>, CvCity> m_paiFreePromotionCount;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	int m_iCachedFoodT100ForThisTurn;
-	int m_iCachedProductionT100ForThisTurn;
-	int m_iCachedCultureT100ForThisTurn;
-#endif
 
 	int m_iBaseHappinessFromBuildings;
 	int m_iUnmoddedHappinessFromBuildings;

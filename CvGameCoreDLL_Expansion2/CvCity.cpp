@@ -136,7 +136,6 @@ int        s_changeYieldFromTerreain;
 namespace FSerialization
 {
 std::set<CvCity*> citiesToCheck;
-#ifdef SKIRM_OPTIMIZATIONS
     CRITICAL_SECTION g_CitySyncLock;
 
     // Initialised once at static-init time, before any thread can reach SyncCities/SyncCity.
@@ -154,12 +153,9 @@ std::set<CvCity*> citiesToCheck;
         CitySyncLockInit() { InitializeCriticalSection(&g_CitySyncLock); }
     };
     static CitySyncLockInit s_kCitySyncLockInit;
-#endif
 void SyncCities()
 {
-#ifdef SKIRM_OPTIMIZATIONS
 	EnterCriticalSection(&g_CitySyncLock); // LOCK START
-#endif
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
 		PlayerTypes authoritativePlayer = GC.getGame().getActivePlayer();
@@ -186,9 +182,7 @@ void SyncCities()
 			}
 		}
 	}
-#ifdef SKIRM_OPTIMIZATIONS
 	LeaveCriticalSection(&g_CitySyncLock); 
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -278,11 +272,7 @@ CvCity::CvCity() :
 	, m_iBaseGreatPeopleRate("CvCity::m_iBaseGreatPeopleRate", m_syncArchive)
 	, m_iGreatPeopleRateModifier("CvCity::m_iGreatPeopleRateModifier", m_syncArchive)
 	, m_iNumFaithBuilding("CvCity::m_iNumFaithBuilding", m_syncArchive)
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	, m_iJONSCultureStoredT100("CvCity::m_iJONSCultureT100Stored", m_syncArchive, true)
-#else
-	, m_iJONSCultureStored("CvCity::m_iJONSCultureStored", m_syncArchive, true)
-#endif
 	, m_iJONSCultureLevel("CvCity::m_iJONSCultureLevel", m_syncArchive)
 	, m_iJONSCulturePerTurnFromBuildings("CvCity::m_iJONSCulturePerTurnFromBuildings", m_syncArchive)
 	, m_iJONSCulturePerTurnFromPolicies("CvCity::m_iJONSCulturePerTurnFromPolicies", m_syncArchive)
@@ -396,20 +386,6 @@ CvCity::CvCity() :
 	, m_ppaiResourceYieldChange(0)
 	, m_ppaiFeatureYieldChange(0)
 	, m_ppaiTerrainYieldChange(0)
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	, m_iCachedFoodT100ForThisTurn(0)
-	, m_iCachedProductionT100ForThisTurn(0)
-	, m_iCachedCultureT100ForThisTurn(0)
-#endif
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-	, m_pCityBuildings(FNEW(CvCityBuildings, c_eCiv5GameplayDLL, 0) (this))
-	, m_pCityStrategyAI(FNEW(CvCityStrategyAI, c_eCiv5GameplayDLL, 0) (this))
-	, m_pCityCitizens(FNEW(CvCityCitizens, c_eCiv5GameplayDLL, 0) (this))
-	, m_pCityReligions(FNEW(CvCityReligions, c_eCiv5GameplayDLL, 0) (this))
-	, m_pEmphases(FNEW(CvCityEmphases, c_eCiv5GameplayDLL, 0) (this))
-	, m_pCityEspionage(FNEW(CvCityEspionage, c_eCiv5GameplayDLL, 0) (this))
-	, m_pCityCulture(FNEW(CvCityCulture, c_eCiv5GameplayDLL, 0) (this))
-#else
 	, m_pCityBuildings(FNEW(CvCityBuildings, c_eCiv5GameplayDLL, 0))
 	, m_pCityStrategyAI(FNEW(CvCityStrategyAI, c_eCiv5GameplayDLL, 0))
 	, m_pCityCitizens(FNEW(CvCityCitizens, c_eCiv5GameplayDLL, 0))
@@ -417,7 +393,6 @@ CvCity::CvCity() :
 	, m_pEmphases(FNEW(CvCityEmphases, c_eCiv5GameplayDLL, 0))
 	, m_pCityEspionage(FNEW(CvCityEspionage, c_eCiv5GameplayDLL, 0))
 	, m_pCityCulture(FNEW(CvCityCulture, c_eCiv5GameplayDLL, 0))
-#endif
 	, m_bombardCheckTurn(0)
 	, m_iPopulationRank(0)
 	, m_bPopulationRankValid(false)
@@ -429,13 +404,9 @@ CvCity::CvCity() :
 {
 	OBJECT_ALLOCATED
 
-#ifdef SKIRM_OPTIMIZATIONS
 	EnterCriticalSection(&FSerialization::g_CitySyncLock);
-#endif
 	FSerialization::citiesToCheck.insert(this);
-#ifdef SKIRM_OPTIMIZATIONS
 	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
-#endif
 
 	reset(0, NO_PLAYER, 0, 0, true);
 }
@@ -467,11 +438,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	//CvPlot* pAdjacentPlot;
 	CvPlot* pPlot;
 	BuildingTypes eLoopBuilding;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	pPlot = GC.getMap().plot(iX, iY);
 
@@ -506,26 +473,12 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	pPlot->SetCityPurchaseID(m_iID);
 
 	int iRange = 1;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
-#endif
-#ifndef AUI_WARNING_FIXES
 			if(pLoopPlot != NULL)
-#endif
 			{
 				if(pLoopPlot != NULL)
 				{
@@ -575,12 +528,8 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	int iNumBuildingInfos = GC.getNumBuildingInfos();
 	for(iI = 0; iI < iNumBuildingInfos; iI++)
-#endif
 	{
 		if(owningPlayer.isBuildingFree((BuildingTypes)iI))
 		{
@@ -670,11 +619,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		owningPlayer.ChangeNumCitiesFounded(1);
 
 		// Free resources under city?
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumResourceInfos(); i++)
-#else
 		for(int i = 0; i < GC.getNumResourceInfos(); i++)
-#endif
 		{
 			ResourceTypes eResource = (ResourceTypes)i;
 			FreeResourceXCities freeResource = owningPlayer.GetPlayerTraits()->GetFreeResourceXCities(eResource);
@@ -705,65 +650,21 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 			GET_PLAYER(ePlayer).GetCityConnections()->Update();
 		}
 	}
-#ifdef FRUITY_TRADITION_ARISTOCRACY
-	// Add Resource Quantity to total (placed early to make sure policies can handle the resources located on the city tile)
-	if (plot()->getResourceType() != NO_RESOURCE)
-	{
-		if (GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)GC.getResourceInfo(plot()->getResourceType())->getTechCityTrade()))
-		{
-			owningPlayer.changeNumResourceTotal(plot()->getResourceType(), plot()->getNumResourceForPlayer(getOwner()));
-		}
-	}
-#endif
 	owningPlayer.DoUpdateHappiness();
 
 	// Policy changes
 	PolicyTypes ePolicy;
-#ifdef AUI_WARNING_FIXES
-	for (uint iPoliciesLoop = 0; iPoliciesLoop < GC.getNumPolicyInfos(); iPoliciesLoop++)
-#else
 	for(int iPoliciesLoop = 0; iPoliciesLoop < GC.getNumPolicyInfos(); iPoliciesLoop++)
-#endif
 	{
 		ePolicy = (PolicyTypes) iPoliciesLoop;
 
 		if(owningPlayer.GetPlayerPolicies()->HasPolicy(ePolicy) && !owningPlayer.GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
 		{
 			// Free Culture-per-turn in every City from Policies
-#ifdef FRUITY_TRADITION_ARISTOCRACY
-			CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
-			if (pkPolicyInfo)
-			{
-				int iExtraCulture = pkPolicyInfo->GetCulturePerCity();
-				if (pkPolicyInfo->GetCapitalCulturePerUniqueLuxury() != 0 && isCapital())
-				{
-					int iNumLuxuries = 0;
-					ResourceTypes eResource = NO_RESOURCE;
-					const CvResourceInfo* pkResourceInfo = NULL;
-#ifdef AUI_WARNING_FIXES
-					for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
-					for (int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
-					{
-						eResource = static_cast<ResourceTypes>(iResourceLoop);
-						pkResourceInfo = GC.getResourceInfo(eResource);
-						if (pkResourceInfo && pkResourceInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY && owningPlayer.getNumResourceAvailable(eResource) > 0)
-						{
-							iNumLuxuries++;
-						}
-					}
-					iExtraCulture += pkPolicyInfo->GetCapitalCulturePerUniqueLuxury() * iNumLuxuries;
-				}
-				ChangeJONSCulturePerTurnFromPolicies(iExtraCulture);
-			}
-#else
 			ChangeJONSCulturePerTurnFromPolicies(GC.getPolicyInfo(ePolicy)->GetCulturePerCity());
-#endif
 		}
 	}
 
-#ifndef FRUITY_TRADITION_ARISTOCRACY
 	// Add Resource Quantity to total
 	if(plot()->getResourceType() != NO_RESOURCE)
 	{
@@ -772,11 +673,8 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 			owningPlayer.changeNumResourceTotal(plot()->getResourceType(), plot()->getNumResourceForPlayer(getOwner()));
 		}
 	}
-#endif
 
-#ifndef AUI_HEXSPACE_DX_LOOPS
 	CvPlot* pLoopPlot;
-#endif
 
 	// We may need to link Resources to this City if it's constructed within previous borders and the Resources were too far away for another City to link to
 	for(int iJ = 0; iJ < NUM_CITY_PLOTS; iJ++)
@@ -836,11 +734,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 
 					if(eLoopBuilding != NO_BUILDING)
 					{
-#ifdef AUI_WARNING_FIXES
-						m_pCityBuildings->SetNumRealBuilding(eLoopBuilding, 1);
-#else
 						m_pCityBuildings->SetNumRealBuilding(eLoopBuilding, true);
-#endif
 					}
 				}
 			}
@@ -898,22 +792,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 
 	AI_init();
 
-#ifdef AUI_PLAYER_FIX_VENICE_ONLY_BANS_SETTLERS_NOT_SETTLING
-	if (GetPlayer()->GetPlayerTraits()->IsNoAnnexing() && !isCapital())
-		DoCreatePuppet();
-	else
-	{
-#endif
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 	if (GC.getGame().getGameTurn() == 0)
 	{
 		chooseProduction();
 	}
-#ifdef AUI_PLAYER_FIX_VENICE_ONLY_BANS_SETTLERS_NOT_SETTLING
-	}
-#endif
 
 }
 
@@ -924,11 +806,7 @@ void CvCity::uninit()
 
 	if(m_aaiBuildingSpecialistUpgradeProgresses)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumBuildingInfos(); i++)
-#else
 		for(int i=0; i < GC.getNumBuildingInfos(); i++)
-#endif
 		{
 			SAFE_DELETE_ARRAY(m_aaiBuildingSpecialistUpgradeProgresses[i]);
 		}
@@ -937,11 +815,7 @@ void CvCity::uninit()
 
 	if(m_ppaiResourceYieldChange)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumResourceInfos(); i++)
-#else
 		for(int i=0; i < GC.getNumResourceInfos(); i++)
-#endif
 		{
 			SAFE_DELETE_ARRAY(m_ppaiResourceYieldChange[i]);
 		}
@@ -950,11 +824,7 @@ void CvCity::uninit()
 
 	if(m_ppaiFeatureYieldChange)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumFeatureInfos(); i++)
-#else
 		for(int i=0; i < GC.getNumFeatureInfos(); i++)
-#endif
 		{
 			SAFE_DELETE_ARRAY(m_ppaiFeatureYieldChange[i]);
 		}
@@ -963,11 +833,7 @@ void CvCity::uninit()
 
 	if(m_ppaiTerrainYieldChange)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < GC.getNumTerrainInfos(); i++)
-#else
 		for(int i=0; i < GC.getNumTerrainInfos(); i++)
-#endif
 		{
 			SAFE_DELETE_ARRAY(m_ppaiTerrainYieldChange[i]);
 		}
@@ -994,11 +860,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	VALIDATE_OBJECT
 	m_syncArchive.reset();
 
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	//--------------------------------
 	// Uninit class
@@ -1018,11 +880,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iBaseGreatPeopleRate = 0;
 	m_iGreatPeopleRateModifier = 0;
 	m_iNumFaithBuilding = 0;
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	m_iJONSCultureStoredT100 = 0;
-#else
-	m_iJONSCultureStored = 0;
-#endif
 	m_iJONSCultureLevel = 0;
 	m_iJONSCulturePerTurnFromBuildings = 0;
 	m_iJONSCulturePerTurnFromPolicies = 0;
@@ -1153,19 +1011,11 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	{
 		m_abRevealed.setAt(iI, false);
 	}
-#ifdef AUI_CITY_OBSERVER_REVEALS_ALL_CITIES
-	m_abRevealed.setAt(OBSERVER_TEAM, true);
-#endif
 
 	m_strName = "";
 	m_strNameIAmNotSupposedToBeUsedAnyMoreBecauseThisShouldNotBeCheckedAndWeNeedToPreserveSaveGameCompatibility = "";
 	m_strScriptData = "";
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	m_iCachedFoodT100ForThisTurn = 0;
-	m_iCachedProductionT100ForThisTurn = 0;
-	m_iCachedCultureT100ForThisTurn = 0;
-#endif
 
 	m_bPopulationRankValid = false;
 	m_iPopulationRank = -1;
@@ -1184,11 +1034,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 
 	if(!bConstructorCall)
 	{
-#ifdef AUI_WARNING_FIXES
-		uint iNumResources = GC.getNumResourceInfos();
-#else
 		int iNumResources = GC.getNumResourceInfos();
-#endif
 		CvAssertMsg((0 < iNumResources),  "GC.getNumResourceInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiNoResource.clear();
 		m_paiNoResource.resize(iNumResources);
@@ -1203,11 +1049,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			m_paiNumResourcesLocal.setAt(iI, 0);
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumProjectInfos = GC.getNumProjectInfos();
-#else
 		int iNumProjectInfos = GC.getNumProjectInfos();
-#endif
 		m_paiProjectProduction.clear();
 		m_paiProjectProduction.resize(iNumProjectInfos);
 		for(iI = 0; iI < iNumProjectInfos; iI++)
@@ -1215,28 +1057,17 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			m_paiProjectProduction.setAt(iI, 0);
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumSpecialistInfos = GC.getNumSpecialistInfos();
-		m_paiSpecialistProduction.clear();
-		m_paiSpecialistProduction.resize(iNumSpecialistInfos);
-		for (iI = 0; iI < iNumSpecialistInfos; iI++)
-#else
 		int iNumSpecialistInfos = GC.getNumSpecialistInfos();
 		m_paiSpecialistProduction.clear();
 		m_paiSpecialistProduction.resize(iNumSpecialistInfos);
 		for(iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
-#endif
 		{
 			m_paiSpecialistProduction.setAt(iI, 0);
 		}
 
 		m_pCityBuildings->Init(GC.GetGameBuildings(), this);
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumUnitInfos = GC.getNumUnitInfos();
-#else
 		int iNumUnitInfos = GC.getNumUnitInfos();
-#endif
 		CvAssertMsg((0 < iNumUnitInfos),  "GC.getNumUnitInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiUnitProduction.clear();
 		m_paiUnitProduction.resize(iNumUnitInfos);
@@ -1266,11 +1097,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			m_paiFreeSpecialistCount.setAt(iI, 0);
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumImprovementInfos = GC.getNumImprovementInfos();
-#else
 		int iNumImprovementInfos = GC.getNumImprovementInfos();
-#endif
 		CvAssertMsg((0 < iNumImprovementInfos),  "GC.getNumImprovementInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiImprovementFreeSpecialists.clear();
 		m_paiImprovementFreeSpecialists.resize(iNumImprovementInfos);
@@ -1279,11 +1106,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			m_paiImprovementFreeSpecialists.setAt(iI, 0);
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumUnitCombatClassInfos = GC.getNumUnitCombatClassInfos();
-#else
 		int iNumUnitCombatClassInfos = GC.getNumUnitCombatClassInfos();
-#endif
 		CvAssertMsg((0 < iNumUnitCombatClassInfos),  "GC.getNumUnitCombatClassInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiUnitCombatFreeExperience.clear();
 		m_paiUnitCombatFreeExperience.resize(iNumUnitCombatClassInfos);
@@ -1295,11 +1118,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			m_paiUnitCombatProductionModifier.setAt(iI, 0);
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumPromotionInfos = GC.getNumPromotionInfos();
-#else
 		int iNumPromotionInfos = GC.getNumPromotionInfos();
-#endif
 		CvAssertMsg((0 < iNumPromotionInfos),  "GC.getNumPromotionInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiFreePromotionCount.clear();
 		m_paiFreePromotionCount.resize(iNumPromotionInfos);
@@ -1310,11 +1129,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 
 		int iJ;
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumBuildingInfos = GC.getNumBuildingInfos();
-#else
 		int iNumBuildingInfos = GC.getNumBuildingInfos();
-#endif
 		int iMAX_SPECIALISTS_FROM_BUILDING = GC.getMAX_SPECIALISTS_FROM_BUILDING();
 		CvAssertMsg(m_aaiBuildingSpecialistUpgradeProgresses==NULL, "about to leak memory, CvCity::m_aaiBuildingSpecialistUpgradeProgresses");
 		m_aaiBuildingSpecialistUpgradeProgresses = FNEW(int*[iNumBuildingInfos], c_eCiv5GameplayDLL, 0);
@@ -1327,11 +1142,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumResourceInfos = GC.getNumResourceInfos();
-#else
 		int iNumResourceInfos = GC.getNumResourceInfos();
-#endif
 		CvAssertMsg(m_ppaiResourceYieldChange==NULL, "about to leak memory, CvCity::m_ppaiResourceYieldChange");
 		m_ppaiResourceYieldChange = FNEW(int*[iNumResourceInfos], c_eCiv5GameplayDLL, 0);
 		for(iI = 0; iI < iNumResourceInfos; iI++)
@@ -1343,11 +1154,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumFeatureInfos = GC.getNumFeatureInfos();
-#else
 		int iNumFeatureInfos = GC.getNumFeatureInfos();
-#endif
 		CvAssertMsg(m_ppaiFeatureYieldChange==NULL, "about to leak memory, CvCity::m_ppaiFeatureYieldChange");
 		m_ppaiFeatureYieldChange = FNEW(int*[iNumFeatureInfos], c_eCiv5GameplayDLL, 0);
 		for(iI = 0; iI < iNumFeatureInfos; iI++)
@@ -1359,11 +1166,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumTerrainInfos = GC.getNumTerrainInfos();
-#else
 		int iNumTerrainInfos = GC.getNumTerrainInfos();
-#endif
 		CvAssertMsg(m_ppaiTerrainYieldChange==NULL, "about to leak memory, CvCity::m_ppaiTerrainYieldChange");
 		m_ppaiTerrainYieldChange = FNEW(int*[iNumTerrainInfos], c_eCiv5GameplayDLL, 0);
 		for(iI = 0; iI < iNumTerrainInfos; iI++)
@@ -1434,11 +1237,7 @@ void CvCity::setupWonderGraphics()
 {
 	VALIDATE_OBJECT
 	PlayerTypes ePlayerID = getOwner();
-#ifdef AUI_WARNING_FIXES
-	for (uint eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#else
 	for(int eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(eBuildingType);
 		CvBuildingEntry* buildingInfo = GC.getBuildingInfo(eBuilding);
@@ -1472,11 +1271,7 @@ void CvCity::setupWonderGraphics()
 					{
 						// Is it part of an international project?
 						LeagueProjectTypes eThisBuildingProject = NO_LEAGUE_PROJECT;
-#ifdef AUI_WARNING_FIXES
-						for (uint i = 0; i < GC.getNumLeagueProjectInfos(); i++)
-#else
 						for (int i = 0; i < GC.getNumLeagueProjectInfos(); i++)
-#endif
 						{
 							LeagueProjectTypes eProject = (LeagueProjectTypes)i;
 							CvLeagueProjectEntry* pProjectInfo = GC.getLeagueProjectInfo(eProject);
@@ -1493,9 +1288,7 @@ void CvCity::setupWonderGraphics()
 						if (eThisBuildingProject != NO_LEAGUE_PROJECT)
 						{
 							// Have we contributed anything to it?
-#ifndef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
 							if (GC.getGame().GetGameLeagues()->GetNumActiveLeagues() > 0)
-#endif
 							{
 								CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
 								if (pLeague != NULL)
@@ -1530,11 +1323,7 @@ void CvCity::setupWonderGraphics()
 void CvCity::setupBuildingGraphics()
 {
 	VALIDATE_OBJECT
-#ifdef AUI_WARNING_FIXES
-	for (uint eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#else
 	for(int eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(eBuildingType);
 		CvBuildingEntry* buildingInfo = GC.getBuildingInfo(eBuilding);
@@ -1681,11 +1470,7 @@ void CvCity::PreKill()
 		GET_PLAYER(getOwner()).GetMinorCivAI()->DoRemoveStartingResources(plot());
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iI);
 		if(pkBuilding)
@@ -1705,11 +1490,7 @@ void CvCity::PreKill()
 
 	// Could also be non-garrisoned units here that we need to show
 	CvUnit* pLoopUnit;
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
-#endif
 	{
 		pLoopUnit = pPlot->getUnitByIndex(iUnitLoop);
 
@@ -1721,11 +1502,7 @@ void CvCity::PreKill()
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#else
 	for(int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#endif
 	{
 		CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iPlotLoop);
 		if(NULL != pLoopPlot && pLoopPlot->GetCityPurchaseOwner() == getOwner() && pLoopPlot->GetCityPurchaseID() == GetID())
@@ -1810,9 +1587,6 @@ void CvCity::PostKill(bool bCapital, CvPlot* pPlot, PlayerTypes eOwner)
 		theMap.updateDeferredFog();
 	}
 
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -1882,67 +1656,17 @@ void CvCity::kill()
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-CvPlayer* CvCity::GetPlayer() const
-#else
 CvPlayer* CvCity::GetPlayer()
-#endif
 {
 	VALIDATE_OBJECT
 	return &GET_PLAYER(getOwner());
 }
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvCity::cacheYieldsForTurn()
-{
-	DoUpdateFeatureSurrounded();
-
-	DoUpdateIndustrialRouteToCapital();
-
-	// GPP
-	GetCityCitizens()->cacheGPChangesT100ForThisTurn();
-
-	// Food
-	m_iCachedFoodT100ForThisTurn = foodDifferenceTimes100();
-
-	// Production
-	m_iCachedProductionT100ForThisTurn = getCurrentProductionDifferenceTimes100(false, isProduction());
-
-	// Culture
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
-	m_iCachedCultureT100ForThisTurn = MAX(getJONSCulturePerTurnTimes100(), 0);
-#else
-	m_iCachedCultureT100ForThisTurn = MAX(getJONSCulturePerTurn(), 0);
-#endif
-}
-
-void CvCity::doResourceDemands()
-{
-	// Following function also looks at WLTKD stuff
-	DoTestResourceDemanded();
-
-	// Resource Demanded Counter
-	if (GetResourceDemandedCountdown() > 0)
-	{
-		ChangeResourceDemandedCountdown(-1);
-
-		if (GetResourceDemandedCountdown() == 0)
-		{
-			// Pick a Resource to demand
-			DoPickResourceDemanded();
-		}
-	}
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 void CvCity::doTurn()
 {
-#ifdef AUI_PERF_LOGGING_FORMATTING_TWEAKS
-	AI_PERF_FORMAT("City-AI-perf.csv", ("CvCity::doTurn, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()));
-#else
 	AI_PERF_FORMAT("City-AI-perf.csv", ("CvCity::doTurn, Turn %03d, %s, %s,", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()) );
-#endif
 
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot;
@@ -1958,10 +1682,8 @@ void CvCity::doTurn()
 			iHitsHealed++;
 		}
 		int iBuildingDefense = m_pCityBuildings->GetBuildingDefense();
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 		// add in defense per citizen here
 		iBuildingDefense += (m_pCityBuildings->GetBuildingDefensePerCitizen() * getPopulation());
-#endif
 		iBuildingDefense *= (100 + m_pCityBuildings->GetBuildingDefenseMod());
 		iBuildingDefense /= 100;
 		iHitsHealed += iBuildingDefense / 500;
@@ -1980,9 +1702,7 @@ void CvCity::doTurn()
 
 	GetCityStrategyAI()->DoTurn();
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	GetCityCitizens()->DoTurn();
-#endif
 
 	AI_doTurn();
 
@@ -1992,15 +1712,6 @@ void CvCity::doTurn()
 	{
 		DoResistanceTurn();
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		if(!isHuman() || isProductionAutomated())
-		{
-			if(!isProduction() || isProductionProcess() || AI_isChooseProductionDirty())
-			{
-				AI_chooseProduction(false /*bInterruptWonders*/);
-			}
-		}
-#endif
 		bool bAllowNoProduction = !doCheckProduction();
 
 		doGrowth();
@@ -2032,44 +1743,21 @@ void CvCity::doTurn()
 			}
 		}
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 		// Following function also looks at WLTKD stuff
 		DoTestResourceDemanded();
-#endif
 
 		// Culture accumulation
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		if (getCachedCultureT100ForThisTurn() > 0)
-		{
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
-			ChangeJONSCultureStoredTimes100(getCachedCultureT100ForThisTurn());
-#else
-			ChangeJONSCultureStored(getCachedCultureT100ForThisTurn());
-#endif
-#elif defined(AUI_PLAYER_FIX_JONS_CULTURE_IS_T100)
 		if (getJONSCulturePerTurnTimes100() > 0)
 		{
 			ChangeJONSCultureStoredTimes100(getJONSCulturePerTurnTimes100());
-#else
-		if(getJONSCulturePerTurn() > 0)
-		{
-			ChangeJONSCultureStored(getJONSCulturePerTurn());
-#endif
 		}
 
 		// Enough Culture to acquire a new Plot?
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 		if (GetJONSCultureStoredTimes100() >= GetJONSCultureThreshold() * 100)
-#else
-		if(GetJONSCultureStored() >= GetJONSCultureThreshold())
-#endif
 		{
 			DoJONSCultureLevelIncrease();
 		}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		GetCityCitizens()->DoTurn();
-#else
 
 		// Resource Demanded Counter
 		if(GetResourceDemandedCountdown() > 0)
@@ -2082,7 +1770,6 @@ void CvCity::doTurn()
 				DoPickResourceDemanded();
 			}
 		}
-#endif
 
 		updateStrengthValue();
 
@@ -2263,12 +1950,10 @@ void CvCity::DoUpdateIndustrialRouteToCapital()
 	// Capital - what do we want to do about this?
 	if(isCapital())
 	{
-#ifdef AUI_CITY_FIX_UPDATE_RAILROAD_CONNECTION_ALLOW_REMOVAL
 		if (plot() && plot()->getRouteType() == GC.getGame().GetIndustrialRoute())
 			SetIndustrialRouteToCapital(true);
 		else
 			SetIndustrialRouteToCapital(false);
-#endif
 	}
 	// Non-capital city
 	else
@@ -2277,10 +1962,8 @@ void CvCity::DoUpdateIndustrialRouteToCapital()
 		{
 			SetIndustrialRouteToCapital(true);
 		}
-#ifdef AUI_CITY_FIX_UPDATE_RAILROAD_CONNECTION_ALLOW_REMOVAL
 		else
 			SetIndustrialRouteToCapital(false);
-#endif
 	}
 }
 
@@ -2299,9 +1982,6 @@ void CvCity::SetRouteToCapitalConnected(bool bValue)
 	if(bUpdateReligion)
 	{
 		UpdateReligion(GetCityReligions()->GetReligiousMajority());
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 	}
 
 	if(GC.getGame().getGameTurn() == 0)
@@ -2311,11 +1991,7 @@ void CvCity::SetRouteToCapitalConnected(bool bValue)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvCity::IsRouteToCapitalConnected() const
-#else
 bool CvCity::IsRouteToCapitalConnected(void)
-#endif
 {
 	return m_bRouteToCapitalConnectedThisTurn;
 }
@@ -2386,17 +2062,11 @@ CityTaskResult CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOpt
 
 	case TASK_ADD_SPECIALIST:
 		GetCityCitizens()->DoAddSpecialistToBuilding(/*eBuilding*/ (BuildingTypes) iData2, true);
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 		break;
 
 	case TASK_REMOVE_SPECIALIST:
 		GetCityCitizens()->DoRemoveSpecialistFromBuilding(/*eBuilding*/ (BuildingTypes) iData2, true);
 		GetCityCitizens()->DoAddBestCitizenFromUnassigned();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 		break;
 
 	case TASK_CHANGE_WORKING_PLOT:
@@ -2462,10 +2132,6 @@ void CvCity::chooseProduction(UnitTypes eTrainUnit, BuildingTypes eConstructBuil
 	VALIDATE_OBJECT
 	CvString strTooltip = GetLocalizedText("TXT_KEY_NOTIFICATION_NEW_CONSTRUCTION", getNameKey());
 
-#ifdef AUI_CITY_FIX_PUPPET_CHOOSE_PRODUCTION_NOTIFICATION
-	if (isProductionAutomated() || IsPuppet())
-		return;
-#endif
 
 	CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 	if(pNotifications)
@@ -2719,11 +2385,7 @@ int CvCity::findYieldRateRank(YieldTypes eYield)
 
 //	--------------------------------------------------------------------------------
 // Returns one of the upgrades...
-#ifdef AUI_WARNING_FIXES
-UnitTypes CvCity::allUpgradesAvailable(UnitTypes eUnit, uint iUpgradeCount) const
-#else
 UnitTypes CvCity::allUpgradesAvailable(UnitTypes eUnit, int iUpgradeCount) const
-#endif
 {
 	VALIDATE_OBJECT
 	UnitTypes eUpgradeUnit;
@@ -2750,11 +2412,7 @@ UnitTypes CvCity::allUpgradesAvailable(UnitTypes eUnit, int iUpgradeCount) const
 
 	const CvCivilizationInfo& thisCiv = getCivilizationInfo();
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#endif
 	{
 		const UnitClassTypes eUnitClass = static_cast<UnitClassTypes>(iI);
 		CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo(eUnitClass);
@@ -2939,15 +2597,9 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		}
 
 		// See if there are any BuildingClass requirements
-#ifndef AUI_WARNING_FIXES
 		const int iNumBuildingClassInfos = GC.getNumBuildingClassInfos();
-#endif
 		CvCivilizationInfo& thisCivilization = getCivilizationInfo();
-#ifdef AUI_WARNING_FIXES
-		for (uint iBuildingClassLoop = 0; iBuildingClassLoop < GC.getNumBuildingClassInfos(); iBuildingClassLoop++)
-#else
 		for(int iBuildingClassLoop = 0; iBuildingClassLoop < iNumBuildingClassInfos; iBuildingClassLoop++)
-#endif
 		{
 			const BuildingClassTypes eBuildingClass = (BuildingClassTypes) iBuildingClassLoop;
 			CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
@@ -3020,11 +2672,7 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 bool CvCity::canTrain(UnitCombatTypes eUnitCombat) const
 {
 	VALIDATE_OBJECT
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumUnitInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumUnitInfos(); i++)
-#endif
 	{
 		const UnitTypes eUnit = static_cast<UnitTypes>(i);
 		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -3062,14 +2710,6 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 		return false;
 	}
 	
-#ifdef WEEVEE_AVAILABLE_TO_BUILD_BUILDINGS_ALLOWED_BY_BELIEFS
-	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
-	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
-	if(pkBuildingInfo->IsUnlockedByBelief() && (pReligion == NULL || !pReligion->m_Beliefs.IsBuildingClassEnabled((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType())))
-	{
-		return false;
-	}
-#endif
 
 	if(!(GET_PLAYER(getOwner()).canConstruct(eBuilding, bContinue, bTestVisible, bIgnoreCost, toolTipSink)))
 	{
@@ -3381,23 +3021,11 @@ void CvCity::DoUpdateFeatureSurrounded()
 	// Look two tiles around this city in every direction to see if at least half the plots are covered in a removable feature
 	const int iRange = 2;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
-#endif
 
 			// Increase total plot count
 			iTotalPlots++;
@@ -3612,7 +3240,6 @@ void CvCity::ChangeNumResourceLocal(ResourceTypes eResource, int iChange)
 					}
 				}
 
-#if defined (MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 				
 				// Notification letting player know his city gets a production cost modifier
 				//if (MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
@@ -3708,7 +3335,6 @@ void CvCity::ChangeNumResourceLocal(ResourceTypes eResource, int iChange)
 						}
 					}
 				//}
-#endif
 
 			}
 			else
@@ -3718,11 +3344,7 @@ void CvCity::ChangeNumResourceLocal(ResourceTypes eResource, int iChange)
 		}
 
 		// Building Culture change for a local resource
-#ifdef AUI_WARNING_FIXES
-		for (uint iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#else
 		for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#endif
 		{
 			const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
 			CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -3896,11 +3518,7 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 
 	// Build a deterministic pool from all luxury resources this player does not currently have.
 	FStaticVector<ResourceTypes, 64, true, c_eCiv5GameplayDLL, 0> veValidLuxuryResources;
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		eResource = (ResourceTypes) iResourceLoop;
 
@@ -3915,12 +3533,10 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 				if(!GC.getResourceInfo(eResource)->isOnlyMinorCivs())
 				{
 					// Do not request civ-unique luxuries when that option is enabled.
-#ifdef NQ_NO_UNIQUE_LUX_REQUESTS
 					if (pkResource->GetRequiredCivilization() != NULL && pkResource->GetRequiredCivilization() != NO_CIVILIZATION)
 					{
 						continue;
 					}
-#endif
 					// We must not have this already
 					if(GET_PLAYER(getOwner()).getNumResourceAvailable(eResource) == 0)
 						veValidLuxuryResources.push_back(eResource);
@@ -3932,7 +3548,6 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 	// Is there actually anything in our vector? - 0 can be valid if we already have everything, for example
 	if(veValidLuxuryResources.size() == 0)
 	{
-#ifdef WLKTD_STARTS_IF_NO_VALID_RESOURCES_TO_DEMAND
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
 		{
 			eResource = (ResourceTypes) iResourceLoop;
@@ -3953,20 +3568,15 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 				}
 			}
 		}
-#else
-		return;
-#endif
 	}
 
 	// Now pick a Luxury we can use
 	int iVectorIndex;
 
-#ifdef WLKTD_STARTS_IF_NO_VALID_RESOURCES_TO_DEMAND
 	if(veValidLuxuryResources.size() == 0)
 	{
 		return;
 	}
-#endif
 
 	const int iTurn = GC.getGame().getElapsedGameTurns();
 	const int iPlayerSlotOneBased = getOwner() + 1;
@@ -3986,13 +3596,11 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 	}
 
 	SetResourceDemanded(eResource);
-#ifdef NQ_WLTKD_RESOURCE_DEMAND_EXPIRES
 	// after doing so, reset the timer so that this demand expires and a new one
 	// will replace it if it isn't fulfilled. The duration is 2x the length of the WTLKD
 	int iNumTurns = GC.getCITY_RESOURCE_WLTKD_TURNS() * 2;
 	iNumTurns = iNumTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
 	ChangeResourceDemandedCountdown(iNumTurns);
-#endif
 
 	// Notification
 	CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
@@ -4017,9 +3625,7 @@ void CvCity::DoTestResourceDemanded()
 
 	if(GetWeLoveTheKingDayCounter() > 0)
 	{
-#ifdef NQ_WLTKD_RESOURCE_DEMAND_EXPIRES
 		SetResourceDemandedCountdown(0);
-#endif
 		ChangeWeLoveTheKingDayCounter(-1);
 
 		// WLTKD over!
@@ -4054,13 +3660,9 @@ void CvCity::DoTestResourceDemanded()
 			// Do we have the right Resource?
 			if(GET_PLAYER(getOwner()).getNumResourceTotal(eResource) > 0)
 			{
-#ifdef NQ_WLTKD_SCALES_BY_GAME_SPEED
 				int iNumTurns = GC.getCITY_RESOURCE_WLTKD_TURNS();
 				iNumTurns = iNumTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
 				SetWeLoveTheKingDayCounter(iNumTurns); // 12/18/27/54
-#else
-				SetWeLoveTheKingDayCounter(/*20*/ GC.getCITY_RESOURCE_WLTKD_TURNS());
-#endif
 
 				CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 				if(pNotifications)
@@ -4089,18 +3691,12 @@ void CvCity::DoSeedResourceDemandedCountdown()
 		iNumTurns += /*25*/ GC.getRESOURCE_DEMAND_COUNTDOWN_CAPITAL_ADD();
 	}
 
-#ifndef NQ_DISABLE_WLTKD_SEED_RANDOM_EXTRA_TURNS
-	int iRand = /*10*/ GC.getRESOURCE_DEMAND_COUNTDOWN_RAND();
-	iNumTurns += GC.getGame().getJonRandNum(iRand, "City Resource demanded rand.");
-#endif
 
-#ifdef NQ_WLTKD_SEED_SCALES_WITH_GAME_SPEED
 	// XML was changed to make the variables above = base 24 and capital 24
 	// this means capital will get first resource demanded at [(24 + 24) * 2/3] = turn 32
 	// every other city will get first resource demanded at [24 * 2/3] = 16 turns after it is settled
 	// previously it was turn 40-50 for capital, and 15-25 turns after other cities were settled
 	iNumTurns = iNumTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
-#endif
 
 	SetResourceDemandedCountdown(iNumTurns);
 }
@@ -4288,13 +3884,7 @@ bool CvCity::isProductionProcess() const
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-bool CvCity::canContinueProduction(const OrderData& order) const
-#elif defined(AUI_CONSTIFY)
-bool CvCity::canContinueProduction(OrderData order) const
-#else
 bool CvCity::canContinueProduction(OrderData order)
-#endif
 {
 	VALIDATE_OBJECT
 	switch(order.eOrderType)
@@ -4329,11 +3919,7 @@ bool CvCity::canContinueProduction(OrderData order)
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvCity::getProductionExperience(UnitTypes eUnit) const
-#else
 int CvCity::getProductionExperience(UnitTypes eUnit)
-#endif
 {
 	VALIDATE_OBJECT
 	int iExperience;
@@ -4393,11 +3979,7 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#endif
 	{
 		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
 		CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -4413,9 +3995,7 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 		}
 	}
 
-#ifndef AUI_UNIT_TEST_PROMOTION_READY_MOVED
 	pUnit->testPromotionReady();
-#endif
 }
 
 
@@ -4790,10 +4370,6 @@ bool CvCity::isFoodProduction() const
 	VALIDATE_OBJECT
 	const OrderData* pOrderNode = headOrderQueueNode();
 
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	if (pOrderNode && pOrderNode->eOrderType == ORDER_TRAIN)
-		return isFoodProduction((UnitTypes)(pOrderNode->iData1));
-#else
 	if(pOrderNode != NULL)
 	{
 		switch(pOrderNode->eOrderType)
@@ -4813,7 +4389,6 @@ bool CvCity::isFoodProduction() const
 			break;
 		}
 	}
-#endif
 
 	return false;
 }
@@ -5101,7 +4676,6 @@ int CvCity::getProductionNeeded(UnitTypes eUnit) const
 	{
 		CvUnitEntry* pGameUnit = GC.getUnitInfo(eUnit);
 
-#ifdef MOD_RESOURCES_PRODUCTION_COST_MODIFIERS
 		int iCostMod = 0;
 
 		UnitCombatTypes eUnitCombat = (UnitCombatTypes)pGameUnit->GetUnitCombatType();
@@ -5128,7 +4702,6 @@ int CvCity::getProductionNeeded(UnitTypes eUnit) const
 		// Cost modifiers must be applied before the investment code
 		iNumProductionNeeded *= (iCostMod + 100);
 		iNumProductionNeeded /= 100;
-#endif
 	}
 
 	return iNumProductionNeeded;
@@ -5147,7 +4720,6 @@ int CvCity::getProductionNeeded(BuildingTypes eBuilding) const
 		{
 			const BuildingClassTypes eBuildingClass = (BuildingClassTypes)(pGameBuilding->GetBuildingClassType());
 
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 			int iCostMod = 0;
 			EraTypes eBuildingEra = (EraTypes)pGameBuilding->GetEra();
 
@@ -5182,7 +4754,6 @@ int CvCity::getProductionNeeded(BuildingTypes eBuilding) const
 			// Cost modifiers must be applied before the investment code
 			iNumProductionNeeded *= (iCostMod + 100);
 			iNumProductionNeeded /= 100;
-#endif
 		}
 	}
 
@@ -5373,11 +4944,7 @@ int CvCity::getProductionTurnsLeft(int iProductionNeeded, int iProduction, int i
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvCity::GetPurchaseCost(UnitTypes eUnit) const
-#else
 int CvCity::GetPurchaseCost(UnitTypes eUnit)
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -5414,11 +4981,7 @@ int CvCity::GetPurchaseCost(UnitTypes eUnit)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts) const
-#else
 int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -5483,13 +5046,6 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && !kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
 						iNum = kPlayer.getMusiciansFromFaith();
 					}
-#ifndef NQ_NO_FAITH_PURCHASING_SCIENTISTS
-					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST", true /*bHideAssert*/))
-					{
-						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_RATIONALISM", true /*bHideAssert*/);
-						iNum = kPlayer.getScientistsFromFaith();
-					}
-#endif
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT", true /*bHideAssert*/))
 					{
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_COMMERCE", true /*bHideAssert*/);
@@ -5576,22 +5132,14 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 	}
 
 	// Modify by any beliefs
-#ifdef NQ_FIX_MISSIONARY_COST_MODIFIER_BELIEF
 	if(bIncludeBeliefDiscounts && pkUnitInfo->IsSpreadReligion() && !pkUnitInfo->IsFoundReligion())
-#else
-	if(bIncludeBeliefDiscounts && (pkUnitInfo->IsSpreadReligion() || pkUnitInfo->IsRemoveHeresy()) && !pkUnitInfo->IsFoundReligion())
-#endif
 	{
 		CvGameReligions* pReligions = GC.getGame().GetGameReligions();
 		ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
 		if(eMajority > RELIGION_PANTHEON)
 		{
 			const CvReligion* pReligion = pReligions->GetReligion(eMajority, getOwner());
-#ifdef NQ_FIX_MISSIONARY_COST_MODIFIER_BELIEF
 			if(pReligion && pReligion->m_eFounder == getOwner())
-#else
-			if(pReligion)
-#endif
 			{
 				int iReligionCostMod = pReligion->m_Beliefs.GetMissionaryCostModifier();
 
@@ -5605,24 +5153,14 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 	}
 
 	// Make the number not be funky
-#ifdef NQ_FAITH_COST_ROUNDS_TO_NEAREST_5
 	iCost /= 5; // TODO: This should be put into XML as FAITH_PURCHASE_VISIBLE_DIVISOR();
 	iCost *= 5;
-#else
-	int iDivisor = /*10*/ GC.getGOLD_PURCHASE_VISIBLE_DIVISOR();
-	iCost /= iDivisor;
-	iCost *= iDivisor;
-#endif
 
 	return iCost;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvCity::GetPurchaseCost(BuildingTypes eBuilding) const
-#else
 int CvCity::GetPurchaseCost(BuildingTypes eBuilding)
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -5652,11 +5190,7 @@ int CvCity::GetPurchaseCost(BuildingTypes eBuilding)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding) const
-#else
 int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding)
-#endif
 {
 	int iCost;
 
@@ -5695,11 +5229,7 @@ int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvCity::GetPurchaseCost(ProjectTypes eProject) const
-#else
 int CvCity::GetPurchaseCost(ProjectTypes eProject)
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -5715,11 +5245,7 @@ int CvCity::GetPurchaseCost(ProjectTypes eProject)
 
 //	--------------------------------------------------------------------------------
 /// Cost of Purchasing something based on the amount of Production it requires to construct
-#ifdef AUI_CONSTIFY
-int CvCity::GetPurchaseCostFromProduction(int iProduction) const
-#else
 int CvCity::GetPurchaseCostFromProduction(int iProduction)
-#endif
 {
 	VALIDATE_OBJECT
 	int iPurchaseCost;
@@ -5847,11 +5373,7 @@ void CvCity::changeProductionTimes100(int iChange)
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getProductionModifier(_In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getProductionModifier(CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	const OrderData* pOrderNode = headOrderQueueNode();
@@ -5892,11 +5414,7 @@ int CvCity::getProductionModifier(CvString* toolTipSink) const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getGeneralProductionModifiers(_In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getGeneralProductionModifiers(CvString* toolTipSink) const
-#endif
 {
 	int iMultiplier = 0;
 
@@ -5910,7 +5428,6 @@ int CvCity::getGeneralProductionModifiers(CvString* toolTipSink) const
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_RAILROAD_CONNECTION", iTempMod);
 		}
 
-#ifdef NQ_RAIL_CONNECTION_PRODUCTION_MODIFIER_FROM_POLICIES
 		int iPolicyMod = GET_PLAYER(this->getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_RAIL_CONNECTION_PRODUCTION_MODIFIER);
 		if (iPolicyMod != 0)
 		{
@@ -5920,18 +5437,13 @@ int CvCity::getGeneralProductionModifiers(CvString* toolTipSink) const
 				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_RAILROAD_CONNECTION_FROM_POLICIES", iPolicyMod);
 			}
 		}
-#endif
 	}
 
 	return iMultiplier;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getProductionModifier(UnitTypes eUnit, _In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -6017,11 +5529,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 	iTempMod = 0;
 	int iBuildingMod = 0;
 	BuildingTypes eBuilding;
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
 	{
 		eBuilding = (BuildingTypes) iI;
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -6052,11 +5560,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getProductionModifier(BuildingTypes eBuilding, _In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iMultiplier = getGeneralProductionModifiers(toolTipSink);
@@ -6172,11 +5676,7 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getProductionModifier(ProjectTypes eProject, _In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getProductionModifier(ProjectTypes eProject, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iMultiplier = getGeneralProductionModifiers(toolTipSink);
@@ -6197,11 +5697,7 @@ int CvCity::getProductionModifier(ProjectTypes eProject, CvString* toolTipSink) 
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getProductionModifier(SpecialistTypes eSpecialist, _In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getProductionModifier(SpecialistTypes eSpecialist, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iMultiplier = getGeneralProductionModifiers(toolTipSink);
@@ -6211,11 +5707,7 @@ int CvCity::getProductionModifier(SpecialistTypes eSpecialist, CvString* toolTip
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::getProductionModifier(ProcessTypes eProcess, _In_opt_ CvString* toolTipSink) const
-#else
 int CvCity::getProductionModifier(ProcessTypes eProcess, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iMultiplier = getGeneralProductionModifiers(toolTipSink);
@@ -6225,11 +5717,7 @@ int CvCity::getProductionModifier(ProcessTypes eProcess, CvString* toolTipSink) 
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_NO_OVERFLOW_EXPLOIT
-int CvCity::getProductionDifference(int iProductionNeeded, int iProductionT100, int iProductionModifier, bool bFoodProduction, bool bOverflow) const
-#else
 int CvCity::getProductionDifference(int /*iProductionNeeded*/, int /*iProduction*/, int iProductionModifier, bool bFoodProduction, bool bOverflow) const
-#endif
 {
 	VALIDATE_OBJECT
 	// If we're in anarchy, then no Production is done!
@@ -6249,26 +5737,9 @@ int CvCity::getProductionDifference(int /*iProductionNeeded*/, int /*iProduction
 
 	// Sum up difference
 	int iBaseProduction = getBaseYieldRate(YIELD_PRODUCTION) * 100;
-#ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
-	iBaseProduction += GET_PLAYER(getOwner()).GetCityYieldChange(YIELD_PRODUCTION);
-	if (isCapital())
-	{
-		iBaseProduction += GET_PLAYER(getOwner()).GetCapitalYieldChange(YIELD_PRODUCTION);
-	}
-#endif
 	iBaseProduction += (GetYieldPerPopTimes100(YIELD_PRODUCTION) * getPopulation());
 
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_NO_OVERFLOW_EXPLOIT
-	const int iProductionNeededT100 = iProductionNeeded * 10000;
-	iProductionT100 *= 100;
-	int iModifiedProduction = iBaseProduction * getBaseYieldRateModifier(YIELD_PRODUCTION, getGeneralProductionModifiers());
-	int iExtraProductionT100 = iBaseProduction * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier) - iModifiedProduction;
-	if (iProductionT100 + iExtraProductionT100 > iProductionNeededT100)
-		iExtraProductionT100 = iProductionNeededT100 - iProductionT100;
-	iModifiedProduction += iExtraProductionT100;
-#else
 	int iModifiedProduction = iBaseProduction * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier);
-#endif
 	iModifiedProduction /= 10000;
 
 	iModifiedProduction += iOverflow;
@@ -6283,11 +5754,7 @@ int CvCity::getProductionDifference(int /*iProductionNeeded*/, int /*iProduction
 int CvCity::getCurrentProductionDifference(bool bIgnoreFood, bool bOverflow) const
 {
 	VALIDATE_OBJECT
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_NO_OVERFLOW_EXPLOIT
-	return getProductionDifference(getProductionNeeded(), getProductionTimes100(), getProductionModifier(), (!bIgnoreFood && isFoodProduction()), bOverflow);
-#else
 	return getProductionDifference(getProductionNeeded(), getProduction(), getProductionModifier(), (!bIgnoreFood && isFoodProduction()), bOverflow);
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -6295,20 +5762,12 @@ int CvCity::getCurrentProductionDifference(bool bIgnoreFood, bool bOverflow) con
 int CvCity::getRawProductionDifference(bool bIgnoreFood, bool bOverflow) const
 {
 	VALIDATE_OBJECT
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_NO_OVERFLOW_EXPLOIT
-	return getProductionDifference(getProductionNeeded(), getProductionTimes100(), getGeneralProductionModifiers(), (!bIgnoreFood && isFoodProduction()), bOverflow);
-#else
 	return getProductionDifference(getProductionNeeded(), getProduction(), getGeneralProductionModifiers(), (!bIgnoreFood && isFoodProduction()), bOverflow);
-#endif
 }
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_NO_OVERFLOW_EXPLOIT
-int CvCity::getProductionDifferenceTimes100(int iProductionNeeded, int iProductionT100, int iProductionModifier, bool bFoodProduction, bool bOverflow) const
-#else
 int CvCity::getProductionDifferenceTimes100(int /*iProductionNeeded*/, int /*iProduction*/, int iProductionModifier, bool bFoodProduction, bool bOverflow) const
-#endif
 {
 	VALIDATE_OBJECT
 	// If we're in anarchy, then no Production is done!
@@ -6329,26 +5788,9 @@ int CvCity::getProductionDifferenceTimes100(int /*iProductionNeeded*/, int /*iPr
 
 	// Sum up difference
 	int iBaseProduction = getBaseYieldRate(YIELD_PRODUCTION) * 100;
-#ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
-	iBaseProduction += GET_PLAYER(getOwner()).GetCityYieldChange(YIELD_PRODUCTION);
-	if (isCapital())
-	{
-		iBaseProduction += GET_PLAYER(getOwner()).GetCapitalYieldChange(YIELD_PRODUCTION);
-	}
-#endif
 	iBaseProduction += (GetYieldPerPopTimes100(YIELD_PRODUCTION) * getPopulation());
 
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_NO_OVERFLOW_EXPLOIT
-	const int iProductionNeededT100 = iProductionNeeded * 10000;
-	iProductionT100 *= 100;
-	int iModifiedProduction = iBaseProduction * getBaseYieldRateModifier(YIELD_PRODUCTION, getGeneralProductionModifiers());
-	int iExtraProductionT100 = iBaseProduction * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier) - iModifiedProduction;
-	if (iProductionT100 + iExtraProductionT100 > iProductionNeededT100)
-		iExtraProductionT100 = iProductionNeededT100 - iProductionT100;
-	iModifiedProduction += iExtraProductionT100;
-#else
 	int iModifiedProduction = iBaseProduction * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier);
-#endif
 	iModifiedProduction /= 100;
 
 	iModifiedProduction += iOverflow;
@@ -6580,11 +6022,7 @@ UnitTypes CvCity::getConscriptUnit() const
 	UnitTypes eBestUnit = NO_UNIT;
 	int iBestValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#endif
 	{
 		const UnitClassTypes eUnitClass = static_cast<UnitClassTypes>(iI);
 		CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo(eUnitClass);
@@ -6745,11 +6183,7 @@ int CvCity::getResourceYieldRateModifier(YieldTypes eIndex, ResourceTypes eResou
 	VALIDATE_OBJECT
 	int iModifier = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -6802,14 +6236,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			if(pBuildingInfo->IsCapital())
 				owningPlayer.setCapitalCity(this);
 
-#ifdef NQ_LOCAL_POPULATION_CHANGE_FROM_BUILDING
 			// Local Pop change
 			int iLocalPopulationChange = (BuildingClassTypes)pBuildingInfo->GetLocalPopulationChange();
 			if (iLocalPopulationChange != 0)
 			{
 				setPopulation(std::max(1, (getPopulation() + iLocalPopulationChange)));
 			}
-#endif
 
 			if (pBuildingInfo->IsResourceSpawn())
 			{
@@ -6908,11 +6340,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 				if (bGetWriter || bGetArtist || bGetMusician)
 				{
-#ifdef AUI_WARNING_FIXES
-					for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 					for (int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 					{
 						const UnitTypes eUnit = static_cast<UnitTypes>(iUnitLoop);
 						CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -6934,11 +6362,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			// NQMP GJS - New France UA end
 
 			// regular free units
-#ifdef AUI_WARNING_FIXES
-			for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 			for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 			{
 				const UnitTypes eUnit = static_cast<UnitTypes>(iUnitLoop);
 				CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -6963,31 +6387,21 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							// Bump up the count
 							if(pFreeUnit->IsGreatGeneral())
 							{
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumGeneralsTotal(1);
-#else
-								owningPlayer.incrementGreatGeneralsCreated();
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
 								}
-#ifdef NQ_WAR_HERO
 								if (owningPlayer.IsWarHero())
 								{
 									owningPlayer.addFreeUnit((UnitTypes)GC.getInfoTypeForString("UNIT_ARTIST"));
 								}
-#endif
 							}
 							else if(pFreeUnit->IsGreatAdmiral())
 							{
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumAdmiralsTotal(1);
-#else
-								owningPlayer.incrementGreatAdmiralsCreated();
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7004,9 +6418,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Writer is now actually free
 								//owningPlayer.incrementGreatWritersCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumWritersTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7020,9 +6432,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Artist is now actually free
 								//owningPlayer.incrementGreatArtistsCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumArtistsTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7036,9 +6446,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Musician is now actually free
 								//owningPlayer.incrementGreatMusiciansCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumMusiciansTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7053,9 +6461,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Scientist is now actually free
 								//owningPlayer.incrementGreatScientistsCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumScientistsTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7069,9 +6475,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Engineer is now actually free
 								//owningPlayer.incrementGreatEngineersCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumEngineersTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7085,9 +6489,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great merchant is now actually free
 								//owningPlayer.incrementGreatMerchantsCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumMerchantsTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7113,9 +6515,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 							{
 								// GJS NQMP - Free Great Prophet is now actually free
 								//owningPlayer.incrementGreatProphetsCreated();
-#ifdef ENHANCED_GRAPHS
 								owningPlayer.ChangeNumProphetsTotal(1);
-#endif
 								// Gold gained
 								int iExpendGold = owningPlayer.GetGreatPersonExpendGold();
 								if(iExpendGold > 0)
@@ -7166,7 +6566,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				m_pCityBuildings->SetBuildingGreatWork(eBuildingClass, 0, iGWindex);
 			}
 
-#ifdef NQ_CHEAT_FIRST_ROYAL_LIBRARY_COMES_WITH_GREAT_WORK
 			// This is going to be really ugly. May Google forgive my eSoul. You should get a free great work with your first Royal Library.
 			if (eBuilding == (BuildingTypes)GC.getInfoTypeForString("BUILDING_ROYAL_LIBRARY") && !owningPlayer.GetHasEverBuiltRoyalLibrary())
 			{
@@ -7227,7 +6626,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					}
 				}
 			}
-#endif
 
 			// Tech boost for science buildings in capital
 			if(owningPlayer.GetPlayerTraits()->IsTechBoostFromCapitalScienceBuildings())
@@ -7346,11 +6744,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 		m_pCityReligions->ChangeReligiousPressureModifier(pBuildingInfo->GetReligiousPressureModifier() * iChange);
 
 		PolicyTypes ePolicy;
-#ifdef AUI_WARNING_FIXES
-		for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 		for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 		{
 			ePolicy = (PolicyTypes) iPolicyLoop;
 
@@ -7388,11 +6782,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 		// Resource loop
 		int iCulture, iFaith;
 		ResourceTypes eResource;
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			eResource = (ResourceTypes) iResourceLoop;
 
@@ -7501,11 +6891,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			ChangeBaseYieldRateFromBuildings(eYield, pPolicies->GetBuildingClassYieldChange(eBuildingClass, eYield) * iChange);
 			changeLocalSpecialistYieldChange(eYield, pBuildingInfo->GetLocalSpecialistExtraYield(eYield) * iChange);
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iJ = 0; iJ < GC.getNumResourceInfos(); iJ++)
-#else
 			for(int iJ = 0; iJ < GC.getNumResourceInfos(); iJ++)
-#endif
 			{
 				ChangeResourceExtraYield(((ResourceTypes)iJ), eYield, (GC.getBuildingInfo(eBuilding)->GetResourceYieldChange(iJ, eYield) * iChange));
 			}
@@ -7514,11 +6900,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			//	ChangeResourceExtraYield(((ResourceTypes)iJ), eYield, (GC.getBuildingInfo(eBuilding)->GetResourceYieldChangeGlobal(iJ, eYield) * iChange));
 			//}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iJ = 0; iJ < GC.getNumFeatureInfos(); iJ++)
-#else
 			for(int iJ = 0; iJ < GC.getNumFeatureInfos(); iJ++)
-#endif
 			{
 				ChangeFeatureExtraYield(((FeatureTypes)iJ), eYield, (GC.getBuildingInfo(eBuilding)->GetFeatureYieldChange(iJ, eYield) * iChange));
 			}
@@ -7536,11 +6918,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				}		
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iJ = 0; iJ < GC.getNumTerrainInfos(); iJ++)
-#else
 			for(int iJ = 0; iJ < GC.getNumTerrainInfos(); iJ++)
-#endif
 			{
 				ChangeTerrainExtraYield(((TerrainTypes)iJ), eYield, (GC.getBuildingInfo(eBuilding)->GetTerrainYieldChange(iJ, eYield) * iChange));
 			}
@@ -7582,22 +6960,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		if (pBuildingInfo->GetSpecialistType() != NO_SPECIALIST)
-		{
-			GetCityCitizens()->ChangeBuildingGreatPeopleRateChanges((SpecialistTypes)pBuildingInfo->GetSpecialistType(), pBuildingInfo->GetGreatPeopleRateChange() * iChange);
-#else
 		if(GC.getBuildingInfo(eBuilding)->GetSpecialistType() != NO_SPECIALIST)
 		{
 			GetCityCitizens()->ChangeBuildingGreatPeopleRateChanges((SpecialistTypes) GC.getBuildingInfo(eBuilding)->GetSpecialistType(), pBuildingInfo->GetGreatPeopleRateChange() * iChange);
-#endif
 		}
 
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumUnitCombatClassInfos(); iI++)
-#else
 		for(int iI = 0; iI < GC.getNumUnitCombatClassInfos(); iI++)
-#endif
 		{
 			const UnitCombatTypes eUnitCombatClass = static_cast<UnitCombatTypes>(iI);
 			CvBaseInfo* pkUnitCombatClassInfo = GC.getUnitCombatClassInfo(eUnitCombatClass);
@@ -7633,9 +7001,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 	if(!bObsolete)
 	{
 		m_pCityBuildings->ChangeBuildingDefense(pBuildingInfo->GetDefenseModifier() * iChange);
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 		m_pCityBuildings->ChangeBuildingDefensePerCitizen(pBuildingInfo->GetDefensePerCitizen() * iChange);
-#endif
 
 		owningTeam.changeBuildingClassCount(eBuildingClass, iChange);
 		owningPlayer.changeBuildingClassCount(eBuildingClass, iChange);
@@ -7645,9 +7011,6 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 	owningPlayer.DoUpdateHappiness();
 
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 	setLayoutDirty(true);
 }
 
@@ -7808,11 +7171,7 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 				}
 
 				// Buildings
-#ifdef AUI_WARNING_FIXES
-				for (uint jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#else
 				for(int jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#endif
 				{
 					BuildingClassTypes eBuildingClass = (BuildingClassTypes)jJ;
 
@@ -8038,39 +7397,19 @@ int CvCity::foodConsumption(bool /*bNoAngry*/, int iExtra) const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-int CvCity::foodDifference(bool bBottom, const int* iValueKnown, int iExtraHappiness) const
-#else
 int CvCity::foodDifference(bool bBottom) const
-#endif
 {
 	VALIDATE_OBJECT
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-	int iToPassValueKnown = 0;
-	if (iValueKnown)
-		iToPassValueKnown = *iValueKnown * 100;
-	return foodDifferenceTimes100(bBottom, NULL, (iValueKnown ? &iToPassValueKnown : NULL), iExtraHappiness) / 100;
-#else
 	return foodDifferenceTimes100(bBottom) / 100;
-#endif
 }
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink, const int* iValueKnown, int iExtraHappiness) const
-#else
 int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iDifference;
 
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-	if (iValueKnown)
-		iDifference = *iValueKnown;
-	else
-#endif
 	if(isFoodProduction())
 	{
 		iDifference = std::min(0, GetFoodProduction(getYieldRate(YIELD_FOOD, false) - foodConsumption()) * 100);
@@ -8133,22 +7472,14 @@ int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink) const
 		}
 
 		// Cities stop growing when empire is very unhappy
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-		if (!GC.getGame().isOption(GAMEOPTION_NO_HAPPINESS) && GET_PLAYER(getOwner()).GetExcessHappiness() + iExtraHappiness <= /*-10*/ GC.getVERY_UNHAPPY_THRESHOLD())
-#else
 		if(GET_PLAYER(getOwner()).IsEmpireVeryUnhappy())
-#endif
 		{
 			int iMod = /*-100*/ GC.getVERY_UNHAPPY_GROWTH_PENALTY();
 			iTotalMod += iMod;
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_UNHAPPY", iMod);
 		}
 		// Cities grow slower if the player is over his Happiness Limit
-#ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-		else if (!GC.getGame().isOption(GAMEOPTION_NO_HAPPINESS) && GET_PLAYER(getOwner()).GetExcessHappiness() + iExtraHappiness < 0)
-#else
 		else if(GET_PLAYER(getOwner()).IsEmpireUnhappy())
-#endif
 		{
 			int iMod = /*-75*/ GC.getUNHAPPY_GROWTH_PENALTY();
 			iTotalMod += iMod;
@@ -8404,11 +7735,7 @@ bool CvCity::hasActiveWorldWonder() const
 
 	CvTeam& kTeam = GET_TEAM(getTeam());
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
 
@@ -8683,9 +8010,6 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 				{
 					GetCityCitizens()->DoAddBestCitizenFromUnassigned();
 				}
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-				GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 			}
 		}
 
@@ -8712,9 +8036,6 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 		updateStrengthValue();
 
 		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -8861,7 +8182,6 @@ void CvCity::changeNumFaithBuilding(int iChange)
 }
 
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 int CvCity::GetJONSCultureStoredTimes100() const
 {
 	VALIDATE_OBJECT
@@ -8898,31 +8218,6 @@ void CvCity::ChangeJONSCultureStored(int iChange)
 	VALIDATE_OBJECT
 	ChangeJONSCultureStoredTimes100(iChange * 100);
 }
-#else
-//	--------------------------------------------------------------------------------
-/// Amount of Culture in this City
-int CvCity::GetJONSCultureStored() const
-{
-	VALIDATE_OBJECT
-	return m_iJONSCultureStored;
-}
-
-//	--------------------------------------------------------------------------------
-/// Sets the amount of Culture in this City
-void CvCity::SetJONSCultureStored(int iValue)
-{
-	VALIDATE_OBJECT
-	m_iJONSCultureStored = iValue;
-}
-
-//	--------------------------------------------------------------------------------
-/// Changes the amount of Culture in this City
-void CvCity::ChangeJONSCultureStored(int iChange)
-{
-	VALIDATE_OBJECT
-	SetJONSCultureStored(GetJONSCultureStored() + iChange);
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 /// Culture level of this City
@@ -8954,13 +8249,8 @@ void CvCity::DoJONSCultureLevelIncrease()
 {
 	VALIDATE_OBJECT
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	int iOverflow = GetJONSCultureStoredTimes100() - GetJONSCultureThreshold() * 100;
 	SetJONSCultureStoredTimes100(iOverflow);
-#else
-	int iOverflow = GetJONSCultureStored() - GetJONSCultureThreshold();
-	SetJONSCultureStored(iOverflow);
-#endif
 	ChangeJONSCultureLevel(1);
 
 	CvPlot* pPlotToAcquire = GetNextBuyablePlot();
@@ -9037,20 +8327,9 @@ int CvCity::GetJONSCultureThreshold() const
 	if(eMajority != NO_RELIGION)
 	{
 		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
-#ifdef NQ_PLOT_COST_FROM_BELIEF_IS_UNIQUE
 		if (pReligion && getOwner() == pReligion->m_eFounder)
-#else
-		if(pReligion)
-#endif
 		{
 			iReligionMod = pReligion->m_Beliefs.GetPlotCultureCostModifier();
-#ifndef NQ_PLOT_COST_FROM_BELIEF_IS_UNIQUE
-			BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
-			if (eSecondaryPantheon != NO_BELIEF)
-			{
-				iReligionMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetPlotCultureCostModifier();
-			}
-#endif
 		}
 	}
 
@@ -9081,13 +8360,11 @@ int CvCity::GetJONSCultureThreshold() const
 
 //	--------------------------------------------------------------------------------
 int CvCity::getJONSCulturePerTurn() const
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 {
 	return getJONSCulturePerTurnTimes100() / 100;
 }
 
 int CvCity::getJONSCulturePerTurnTimes100() const
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -9117,9 +8394,6 @@ int CvCity::getJONSCulturePerTurnTimes100() const
 	}
 
 	iCulture *= iModifier;
-#ifndef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
-	iCulture /= 100;
-#endif
 
 	return iCulture;
 }
@@ -9253,11 +8527,7 @@ int CvCity::GetFaithPerTurn() const
 
 	// Puppet?
 	int iModifier = 0;
-#ifdef AUI_CITY_FIX_VENICE_PUPPETS_GET_NO_YIELD_PENALTIES_BESIDES_CULTURE
-	if (IsPuppet() && !GetPlayer()->GetPlayerTraits()->IsNoAnnexing())
-#else
 	if(IsPuppet())
-#endif
 	{
 		iModifier = GC.getPUPPET_FAITH_MODIFIER();
 		iFaith *= (100 + iModifier);
@@ -9328,7 +8598,6 @@ void CvCity::ChangeFaithPerTurnFromReligion(int iChange)
 	}
 }
 
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 //	--------------------------------------------------------------------------------
 int CvCity::GetFlatFaithOnCitizenBorn() const
 {
@@ -9350,7 +8619,6 @@ int CvCity::GetFlatFaithOnCitizenBorn() const
 	}
 	return iValue;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvCity::getCultureRateModifier() const
@@ -9464,11 +8732,7 @@ int CvCity::GetLocalResourceWonderProductionMod(BuildingTypes eBuilding, CvStrin
 		}
 
 		// Resource wonder bonus
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			const ResourceTypes eResource = static_cast<ResourceTypes>(iResourceLoop);
 			CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
@@ -9836,11 +9100,7 @@ void CvCity::changeFreeExperience(int iChange)
 //	--------------------------------------------------------------------------------
 bool CvCity::CanAirlift() const
 {
-#ifdef AUI_WARNING_FIXES
-	uint iBuildingClassLoop;
-#else
 	int iBuildingClassLoop;
-#endif
 	BuildingClassTypes eBuildingClass;
 	CvPlayer &kPlayer = GET_PLAYER(getOwner());
 
@@ -9961,12 +9221,8 @@ void CvCity::DoResistanceTurn()
 	VALIDATE_OBJECT
 	if(IsResistance())
 	{
-#ifdef NQ_DIABLE_RESISTANCE_TIME_VIA_POLICIES
 		int turns = (GET_PLAYER(getOwner()).IsDisablesResistanceTime()) ? -GetResistanceTurns() : -1;
 		ChangeResistanceTurns(turns);
-#else
-		ChangeResistanceTurns(-1);
-#endif
 	}
 }
 
@@ -10074,60 +9330,27 @@ void CvCity::SetPuppet(bool bValue)
 	if(IsPuppet() != bValue)
 	{
 		m_bPuppet = bValue;
-#ifdef AUI_CITIZENS_PUPPET_AND_ANNEX_REALLOCATES_CITIZENS
-		if (GetCityCitizens())
-		{
-			if (bValue)
-			{
-				GetCityCitizens()->SetFocusType(CITY_AI_FOCUS_TYPE_GOLD);
-				GetCityCitizens()->SetNoAutoAssignSpecialists(false);
-				GetCityCitizens()->SetForcedAvoidGrowth(false);
-			}
-			else
-			{
-				GetCityCitizens()->SetFocusType(NO_CITY_AI_FOCUS_TYPE);
-			}
-		}
-#endif
 	}
 }
 
 //	--------------------------------------------------------------------------------
 /// Turn this City into a puppet
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-void CvCity::DoCreatePuppet(bool bRunSelfConsistency)
-#else
 void CvCity::DoCreatePuppet()
-#endif
 {
 	VALIDATE_OBJECT
 
 	// Turn this off - used to display info for annex/puppet/raze popup
 	SetIgnoreCityForHappiness(false);
 
-#ifndef AUI_CITIZENS_PUPPET_AND_ANNEX_REALLOCATES_CITIZENS
 	SetPuppet(true);
 
 	setProductionAutomated(true, true);
-#endif
 
 	int iForceWorkingPuppetRange = 2;
 
 	CvPlot* pLoopPlot;
 
 	// Loop through all plots near this City
-#ifdef AUI_CITY_FIX_PUPPET_WORKED_PLOT_OVERRIDE
-	int iMaxDX;
-	for (int iDY = -iForceWorkingPuppetRange; iDY <= iForceWorkingPuppetRange; iDY++)
-	{
-		iMaxDX = iForceWorkingPuppetRange - MAX(0, iDY);
-		for (int iDX = -iForceWorkingPuppetRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			if (iDX == 0 && iDY == 0)
-				continue;
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-			if (pLoopPlot != NULL && pLoopPlot->getOwner() == m_eOwner)
-#else
 	for(int iPlotLoop = 0; iPlotLoop < NUM_CITY_PLOTS; iPlotLoop++)
 	{
 		pLoopPlot = plotCity(getX(), getY(), iPlotLoop);
@@ -10138,45 +9361,16 @@ void CvCity::DoCreatePuppet()
 			pLoopPlot = plotXYWithRangeCheck(pLoopPlot->getX(), pLoopPlot->getY(), getX(), getY(), iForceWorkingPuppetRange);
 
 			if(pLoopPlot != NULL)
-#endif
 			{
 				pLoopPlot->setWorkingCityOverride(this);
 			}
 		}
 	}
 
-#ifndef AUI_CITY_FIX_DO_CREATE_PUPPET_FREE_COURTHOUSES_KEPT
-	// Remove any buildings that are not applicable to puppets (but might have been earned through traits/policies)
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
-	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
-	{
-		BuildingTypes eBuilding = (BuildingTypes) iI;
-		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
-		if(pkBuildingInfo)
-		{
-			if (pkBuildingInfo->IsNoOccupiedUnhappiness())
-			{
-				GetCityBuildings()->SetNumFreeBuilding(eBuilding, 0);
-			}
-		}
-	}
-#endif
 
-#ifdef AUI_CITIZENS_PUPPET_AND_ANNEX_REALLOCATES_CITIZENS
-	SetPuppet(true);
-
-	setProductionAutomated(true, true);
-#endif
 
 	GET_PLAYER(getOwner()).DoUpdateHappiness();
 	GET_PLAYER(getOwner()).DoUpdateNextPolicyCost();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	if (bRunSelfConsistency)
-		GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 
 	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
 	DLLUI->setDirty(GameData_DIRTY_BIT, true);
@@ -10184,11 +9378,7 @@ void CvCity::DoCreatePuppet()
 
 //	--------------------------------------------------------------------------------
 /// Un-puppet a City and force it into the empire
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-void CvCity::DoAnnex(bool bRunSelfConsistency)
-#else
 void CvCity::DoAnnex()
-#endif
 {
 	VALIDATE_OBJECT
 
@@ -10217,10 +9407,6 @@ void CvCity::DoAnnex()
 	}
 
 	GET_PLAYER(getOwner()).DoUpdateNextPolicyCost();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	if (bRunSelfConsistency)
-		GetPlayer()->doSelfConsistencyCheckAllCities();
-#endif
 
 	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
 	DLLUI->setDirty(GameData_DIRTY_BIT, true);
@@ -10274,11 +9460,7 @@ int CvCity::GetLocalHappiness() const
 			}
 
 			// Buildings
-#ifdef AUI_WARNING_FIXES
-			for (uint jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#else
 			for(int jJ = 0; jJ < GC.getNumBuildingClassInfos(); jJ++)
-#endif
 			{
 				BuildingClassTypes eBuildingClass = (BuildingClassTypes)jJ;
 
@@ -10305,17 +9487,9 @@ int CvCity::GetLocalHappiness() const
 
 	// Policy Building Mods
 	int iSpecialPolicyBuildingHappiness = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iBuildingClassLoop;
-#else
 	int iBuildingClassLoop;
-#endif
 	BuildingClassTypes eBuildingClass;
-#ifdef AUI_WARNING_FIXES
-	for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 	{
 		PolicyTypes ePolicy = (PolicyTypes)iPolicyLoop;
 		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
@@ -10417,11 +9591,7 @@ void CvCity::SetIgnoreCityForHappiness(bool bValue)
 BuildingTypes CvCity::ChooseFreeGardenBuilding() const
 {
 	CvString strGardenBuildingClass = "BUILDINGCLASS_GARDEN";
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
 		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
@@ -10440,11 +9610,7 @@ BuildingTypes CvCity::ChooseFreeGardenBuilding() const
 BuildingTypes CvCity::ChooseFreeWallsBuilding() const
 {
 	CvString strWallBuildingClass = "BUILDINGCLASS_WALLS";
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
 		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
@@ -10464,16 +9630,10 @@ BuildingTypes CvCity::ChooseFreeWallsBuilding() const
 BuildingTypes CvCity::ChooseFreeCultureBuilding() const
 {
 	BuildingTypes eRtnValue = NO_BUILDING;
-#ifndef AUI_WARNING_FIXES
 	int iNumBuildingInfos = GC.getNumBuildingInfos();
-#endif
 	CvWeightedVector<int, SAFE_ESTIMATE_NUM_BUILDINGS, true> buildingChoices;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	for(int iI = 0; iI < iNumBuildingInfos; iI++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -10514,16 +9674,10 @@ BuildingTypes CvCity::ChooseFreeCultureBuilding() const
 BuildingTypes CvCity::ChooseFreeFoodBuilding() const
 {
 	BuildingTypes eRtnValue = NO_BUILDING;
-#ifndef AUI_WARNING_FIXES
 	int iNumBuildingInfos = GC.getNumBuildingInfos();
-#endif
 	CvWeightedVector<int, SAFE_ESTIMATE_NUM_BUILDINGS, true> buildingChoices;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 	for(int iI = 0; iI < iNumBuildingInfos; iI++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -10629,11 +9783,7 @@ bool CvCity::IsBlockaded() const
 	CvBuildingXMLEntries* pkGameBuildings = GC.GetGameBuildings();
 
 	// Loop through adding the available buildings
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.GetGameBuildings()->GetNumBuildings(); i++)
-#else
 	for(int i = 0; i < GC.GetGameBuildings()->GetNumBuildings(); i++)
-#endif
 	{
 		BuildingTypes eBuilding = (BuildingTypes)i;
 		CvBuildingEntry* pkBuildingInfo = pkGameBuildings->GetEntry(i);
@@ -10657,17 +9807,6 @@ bool CvCity::IsBlockaded() const
 	}
 
 	int iRange = 2;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	CvPlot* pLoopPlot = NULL;
 
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
@@ -10675,7 +9814,6 @@ bool CvCity::IsBlockaded() const
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
-#endif
 			if(!pLoopPlot)
 			{
 				continue;
@@ -10834,20 +9972,6 @@ void CvCity::SetPlayersReligion(PlayerTypes eNewValue)
 	m_ePlayersReligion = eNewValue;
 }
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-int CvCity::getCachedFoodT100ForThisTurn() const
-{
-	return m_iCachedFoodT100ForThisTurn;
-}
-int CvCity::getCachedProductionT100ForThisTurn() const
-{
-	return m_iCachedProductionT100ForThisTurn;
-}
-int CvCity::getCachedCultureT100ForThisTurn() const
-{
-	return m_iCachedCultureT100ForThisTurn;
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 TeamTypes CvCity::getTeam() const
@@ -10883,7 +10007,6 @@ void CvCity::changeSeaPlotYield(YieldTypes eIndex, int iChange)
 	}
 }
 
-#ifdef NQ_ALLOW_BUILDING_HILL_YIELD_CHANGES
 /// Change to Hills yield from buildings
 int CvCity::getHillYieldChangesFromBuildings(YieldTypes eYield) const
 {
@@ -10892,7 +10015,6 @@ int CvCity::getHillYieldChangesFromBuildings(YieldTypes eYield) const
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 	return m_ppaiTerrainYieldChange[TERRAIN_HILL][eYield];
 }
-#endif
 
 // NQMP GJS - mountain science yield begin
 int CvCity::getMountainScienceYield() const
@@ -10991,11 +10113,7 @@ void CvCity::changeSeaResourceYield(YieldTypes eIndex, int iChange)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* toolTipSink, int iExtraHappiness) const
-#else
 int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* toolTipSink) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iModifier = 0;
@@ -11014,11 +10132,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_RESOURCES", iTempMod);
 
 	// Happiness Yield Rate Modifier
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-	iTempMod = getHappinessModifier(eIndex, iExtraHappiness);
-#else
 	iTempMod = getHappinessModifier(eIndex);
-#endif
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_HAPPINESS", iTempMod);
@@ -11099,11 +10213,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	// NQMP GJS - new Economic Union END
 
 	// Puppet
-#ifdef AUI_CITY_FIX_VENICE_PUPPETS_GET_NO_YIELD_PENALTIES_BESIDES_CULTURE
-	if (IsPuppet() && !GetPlayer()->GetPlayerTraits()->IsNoAnnexing())
-#else
 	if(IsPuppet())
-#endif
 	{
 		switch(eIndex)
 		{
@@ -11129,11 +10239,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-int CvCity::getHappinessModifier(YieldTypes eIndex, int iExtraHappiness) const
-#else
 int CvCity::getHappinessModifier(YieldTypes eIndex) const
-#endif
 {
 	VALIDATE_OBJECT
 	int iModifier = 0;
@@ -11142,9 +10248,6 @@ int CvCity::getHappinessModifier(YieldTypes eIndex) const
 	if (kPlayer.IsEmpireUnhappy())
 	{
 		int iUnhappy = -1 * kPlayer.GetExcessHappiness();
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-		iUnhappy -= iExtraHappiness;
-#endif
 
 		// Production and Gold slow down when Empire is Unhappy
 		if(eIndex == YIELD_PRODUCTION)
@@ -11194,13 +10297,6 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 
 	// Sum up yield rate
 	int iBaseYield = getBaseYieldRate(eIndex) * 100;
-#ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
-	iBaseYield += GET_PLAYER(getOwner()).GetCityYieldChange(eIndex);
-	if (isCapital())
-	{
-		iBaseYield += GET_PLAYER(getOwner()).GetCapitalYieldChange(eIndex);
-	}
-#endif
 	iBaseYield += (GetYieldPerPopTimes100(eIndex) * getPopulation());
 	iBaseYield += (GetYieldPerReligionTimes100(eIndex) * GetCityReligions()->GetNumReligionsWithFollowers());
 
@@ -11234,13 +10330,6 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	iValue += GetBaseYieldRateFromReligion(eIndex);
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
-#ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
-	// Coastal City Mod
-	if (isCoastal())
-	{
-		iValue += GET_PLAYER(getOwner()).GetCoastalCityYieldChange(eIndex);
-	}
-#endif
 
 	return iValue;
 }
@@ -11436,16 +10525,7 @@ int CvCity::GetYieldPerPopTimes100(YieldTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 
-#ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
-	int iRet = m_aiYieldPerPop[eIndex];
-	if (isCapital())
-	{
-		iRet += GET_PLAYER(getOwner()).GetCapitalYieldPerPopChange(eIndex);
-	}
-	return iRet;
-#else
 	return m_aiYieldPerPop[eIndex];
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -11579,11 +10659,7 @@ void CvCity::updateExtraSpecialistYield(YieldTypes eYield)
 	VALIDATE_OBJECT
 	int iOldYield;
 	int iNewYield;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	CvAssertMsg(eYield >= 0, "eYield expected to be >= 0");
 	CvAssertMsg(eYield < NUM_YIELD_TYPES, "eYield expected to be < NUM_YIELD_TYPES");
@@ -11748,11 +10824,7 @@ int CvCity::getDomainFreeExperienceFromGreatWorks(DomainTypes eIndex) const
 	int iXP = 0;
 
 	CvBuildingXMLEntries* pkBuildings = GetCityBuildings()->GetBuildings();
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuilding = 0; iBuilding < GetCityBuildings()->GetBuildings()->GetNumBuildings(); iBuilding++)
-#else
 	for(int iBuilding = 0; iBuilding < GetCityBuildings()->GetBuildings()->GetNumBuildings(); iBuilding++)
-#endif
 	{
 		CvBuildingEntry* pInfo = pkBuildings->GetEntry(iBuilding);
 		if(pInfo)
@@ -11906,11 +10978,7 @@ void CvCity::doFoundMessage()
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvCity::IsExtraLuxuryResources() const
-#else
 bool CvCity::IsExtraLuxuryResources()
-#endif
 {
 	return (m_iCountExtraLuxuries > 0);
 }
@@ -12266,10 +11334,8 @@ void CvCity::updateStrengthValue()
 
 	// Building Defense
 	int iBuildingDefense = m_pCityBuildings->GetBuildingDefense();
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	// add in defense per citizen here
 	iBuildingDefense += (m_pCityBuildings->GetBuildingDefensePerCitizen() * getPopulation());
-#endif
 
 	iBuildingDefense *= (100 + m_pCityBuildings->GetBuildingDefenseMod());
 	iBuildingDefense /= 100;
@@ -12337,10 +11403,8 @@ int CvCity::getStrengthValue(bool bForRangeStrike) const
 		int iValue = m_iStrengthValue;
 
 		iValue -= m_pCityBuildings->GetBuildingDefense();
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 		// subtract defense per citizen here as well (city strikes don't use defense values)
 		iValue -= (m_pCityBuildings->GetBuildingDefensePerCitizen() * getPopulation());
-#endif
 
 		CvAssertMsg(iValue > 0, "City strength should always be greater than zero. Please show Jon this and send your last 5 autosaves.");
 
@@ -12449,11 +11513,7 @@ void CvCity::changeDamage(int iChange)
 
 //	--------------------------------------------------------------------------------
 /// Can a specific plot be bought for the city
-#ifdef AUI_CONSTIFY
-bool CvCity::CanBuyPlot(int iPlotX, int iPlotY, bool bIgnoreCost) const
-#else
 bool CvCity::CanBuyPlot(int iPlotX, int iPlotY, bool bIgnoreCost)
-#endif
 {
 	VALIDATE_OBJECT
 	CvPlot* pTargetPlot = NULL;
@@ -12542,11 +11602,7 @@ bool CvCity::CanBuyPlot(int iPlotX, int iPlotY, bool bIgnoreCost)
 
 //	--------------------------------------------------------------------------------
 /// Can this city buy a plot, any plot?
-#ifdef AUI_CONSTIFY
-bool CvCity::CanBuyAnyPlot() const
-#else
 bool CvCity::CanBuyAnyPlot(void)
-#endif
 {
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot = NULL;
@@ -12574,22 +11630,11 @@ bool CvCity::CanBuyAnyPlot(void)
 		}
 	}
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
-	{
-		iMaxDX = iMaxRange - MAX(0, iDY);
-		for (iDX = -iMaxRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
 	{
 		for(int iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iMaxRange);
-#endif
 			if(pLoopPlot != NULL)
 			{
 				if(pLoopPlot->getOwner() != NO_PLAYER)
@@ -12618,14 +11663,9 @@ CvPlot* CvCity::GetNextBuyablePlot(void)
 {
 	VALIDATE_OBJECT
 	std::vector<int> aiPlotList;
-#ifdef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-	aiPlotList.reserve(NUM_DIRECTION_TYPES * GC.getMAXIMUM_ACQUIRE_PLOT_DISTANCE());
-#else
 	aiPlotList.resize(20, -1);
-#endif
 	GetBuyablePlotList(aiPlotList);
 
-#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
 	// GetBuyablePlotList has already settled every tie, so it holds at most one plot. No dice roll here:
 	// the tile the city screen highlights is the tile the city takes.
 	if (aiPlotList.empty())
@@ -12633,67 +11673,8 @@ CvPlot* CvCity::GetNextBuyablePlot(void)
 		return NULL;
 	}
 	return GC.getMap().plotByIndex(aiPlotList[0]);
-#else
-#ifndef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
-	// NQMP GJS - Shoshone + Colonialism better extra territory fix begin
-	// get the cheapest tile to currently buy, since that's usually the best one
-	// TODO: better fix?
-	CvPlot* pPickedPlot = NULL;
-	CvPlot* pNextPlotInList = NULL;
-	for(uint ui = 0; ui < aiPlotList.size(); ui++)
-	{
-		if (aiPlotList[ui] >= 0)
-		{
-			pNextPlotInList = GC.getMap().plotByIndex(aiPlotList[ui]);
-			if (pPickedPlot == NULL)
-			{
-				pPickedPlot = pNextPlotInList;
-			}
-			else
-			{
-				int iPickedPlotCost = GetBuyPlotCost(pPickedPlot->getX(), pPickedPlot->getY());
-				int iNextPlotInListCost = GetBuyPlotCost(pNextPlotInList->getX(), pNextPlotInList->getY());
-				if (iNextPlotInListCost < iPickedPlotCost)
-				{
-					pPickedPlot = pNextPlotInList;
-				}
-			}
-		}
-	}
-	// NQMP GJS - Shoshone + Colonialism better extra territory fix end
-#endif
-
-#ifdef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-	int iListLength = aiPlotList.size();
-#else
-	int iListLength = 0;
-	for(uint ui = 0; ui < aiPlotList.size(); ui++)
-	{
-		if(aiPlotList[ui] >= 0)
-		{
-			iListLength++;
-		}
-		else
-		{
-			break;
-		}
-	}
-#endif
-
-#ifdef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
-	CvPlot* pPickedPlot = NULL;
-#endif
-	if(iListLength > 0)
-	{
-		int iPickedIndex = GC.getGame().getJonRandNum(iListLength, "GetNextBuyablePlot picker");
-		pPickedPlot = GC.getMap().plotByIndex(aiPlotList[iPickedIndex]);
-	}
-
-	return pPickedPlot;
-#endif
 }
 
-#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
 //	--------------------------------------------------------------------------------
 /// Fixed tiebreak between equally good border-growth plots. Scrambles the plot index (salted with the city's own plot)
 /// so ties do not always resolve toward one corner of the map, but it is a pure function of the two plots: identical on
@@ -12709,17 +11690,14 @@ static unsigned int BorderGrowthTiebreak(const CvPlot* pCityPlot, const CvPlot* 
 	uiHash ^= uiHash >> 16;
 	return uiHash;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 {
 	VALIDATE_OBJECT
-#ifndef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
 	aiPlotList.resize(20, -1);
 	int iResultListIndex = 0;
 	DEBUG_VARIABLE(iResultListIndex);
-#endif
 
 	int iLowestCost = INT_MAX;
 	CvPlot* pLoopPlot = NULL;
@@ -12737,19 +11715,8 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 	int iPLOT_INFLUENCE_NW_COST =				/*-105*/ GC.getPLOT_INFLUENCE_NW_COST();
 	int iPLOT_INFLUENCE_YIELD_POINT_COST =		/*-1*/	GC.getPLOT_INFLUENCE_YIELD_POINT_COST();
 
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_WEIGHTED_YIELDS
-	iPLOT_INFLUENCE_DISTANCE_MULTIPLIER *= 10;
-	iPLOT_INFLUENCE_RING_COST *= 10;
-	iPLOT_INFLUENCE_WATER_COST *= 10;
-	iPLOT_INFLUENCE_IMPROVEMENT_COST *= 10;
-	iPLOT_INFLUENCE_ROUTE_COST *= 10;
-	iPLOT_INFLUENCE_RESOURCE_COST *= 10;
-	iPLOT_INFLUENCE_NW_COST *= 10;
-#endif
 
-#ifndef AUI_CITY_GET_BUYABLE_PLOT_LIST_ACTUALLY_IMPOSSIBLE_IF_NOT_ADJACENT_OWNED
 	int iPLOT_INFLUENCE_NO_ADJACENT_OWNED_COST = /*1000*/ GC.getPLOT_INFLUENCE_NO_ADJACENT_OWNED_COST();
-#endif
 
 	int iYieldLoop;
 
@@ -12760,38 +11727,15 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 
 	ImprovementTypes eBarbCamptype = (ImprovementTypes)GC.getBARBARIAN_CAMP_IMPROVEMENT();
 
-#if defined(AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS) || defined(AUI_CITY_GET_BUYABLE_PLOT_LIST_WEIGHTED_YIELDS)
-	int iYieldValueSum = GC.getAI_CITIZEN_VALUE_FOOD() + GC.getAI_CITIZEN_VALUE_PRODUCTION() + GC.getAI_CITIZEN_VALUE_GOLD() + GC.getAI_CITIZEN_VALUE_SCIENCE() + GC.getAI_CITIZEN_VALUE_CULTURE() + GC.getAI_CITIZEN_VALUE_FAITH();
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_CONSIDER_CITY_FOCUS
-	CityAIFocusTypes eFocus = GetCityCitizens()->GetFocusType();
-#else
-	CityAIFocusTypes eFocus = NO_CITY_AI_FOCUS_TYPE;
-#endif
-#endif
-#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
 	aiPlotList.clear();
 	int iBestBuyCost = MAX_INT;
 	unsigned int uiBestTiebreak = 0;
-#elif defined(NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST)
-	int iLowestBuyCost = MAX_INT;
-#endif
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
-	{
-		iMaxDX = iMaxRange - MAX(0, iDY);
-		for (iDX = -iMaxRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for (iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
 	{
 		for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iMaxRange);
-#endif
 			if (pLoopPlot != NULL)
 			{
 				if (pLoopPlot->getOwner() != NO_PLAYER)
@@ -12799,28 +11743,6 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 					continue;
 				}
 
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_ACTUALLY_IMPOSSIBLE_IF_NOT_ADJACENT_OWNED
-				// Plots not adjacent to another Plot acquired by this City are pretty much impossible to get
-				bFoundAdjacentOwnedByCity = false;
-				for (iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
-				{
-					CvPlot* pAdjacentPlot = plotDirection(pLoopPlot->getX(), pLoopPlot->getY(), (DirectionTypes)iDirectionLoop);
-
-					if (pAdjacentPlot != NULL)
-					{
-						// Have to check plot ownership first because the City IDs match between different players!!!
-						if (pAdjacentPlot->getOwner() == getOwner() && pAdjacentPlot->GetCityPurchaseID() == GetID())
-						{
-							bFoundAdjacentOwnedByCity = true;
-							break;
-						}
-					}
-				}
-				if (!bFoundAdjacentOwnedByCity)
-				{
-					continue;
-				}
-#endif
 
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 				if (pkScriptSystem) 
@@ -12851,49 +11773,6 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 					ResourceTypes eResource = pLoopPlot->getResourceType(thisTeam);
 					if (eResource != NO_RESOURCE)
 					{
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
-						if (GC.getResourceInfo(eResource)->getResourceUsage() == RESOURCEUSAGE_BONUS)
-						{
-							if (hexDistance(iDX, iDY) <= NUM_CITY_RINGS)
-							{
-								int* aiYields = GC.getResourceInfo(eResource)->getYieldChangeArray();
-								int iTotal = GC.getAI_CITIZEN_VALUE_FOOD() * aiYields[YIELD_FOOD];
-								if (eFocus == CITY_AI_FOCUS_TYPE_FOOD)
-									iTotal *= 3;
-								else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH || eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-									iTotal *= 2;
-								int iTemp = GC.getAI_CITIZEN_VALUE_PRODUCTION() * aiYields[YIELD_PRODUCTION];
-								if (eFocus == CITY_AI_FOCUS_TYPE_PRODUCTION)
-									iTemp *= 3;
-								else if (eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-									iTemp *= 2;
-								iTotal += iTemp;
-								iTemp = GC.getAI_CITIZEN_VALUE_GOLD() * aiYields[YIELD_GOLD];
-								if (eFocus == CITY_AI_FOCUS_TYPE_GOLD)
-									iTemp *= 3;
-								else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH)
-									iTemp *= 2;
-								iTotal += iTemp;
-								iTemp = GC.getAI_CITIZEN_VALUE_SCIENCE() * aiYields[YIELD_SCIENCE];
-								if (eFocus == CITY_AI_FOCUS_TYPE_SCIENCE)
-									iTemp *= 3;
-								iTotal += iTemp;
-								iTemp = GC.getAI_CITIZEN_VALUE_CULTURE() * aiYields[YIELD_CULTURE];
-								if (eFocus == CITY_AI_FOCUS_TYPE_CULTURE)
-									iTemp *= 3;
-								iTotal += iTemp;
-								iTemp = GC.getAI_CITIZEN_VALUE_FAITH() * aiYields[YIELD_FAITH];
-								if (eFocus == CITY_AI_FOCUS_TYPE_FAITH)
-									iTemp *= 3;
-								iInfluenceCost += iPLOT_INFLUENCE_YIELD_POINT_COST * iTotal * NUM_YIELD_TYPES / iYieldValueSum;
-								iInfluenceCost += iPLOT_INFLUENCE_RESOURCE_COST / 100;
-							}
-						}
-						else if (GetPlayer()->getNumResourceTotal(eResource, false) > 0)
-							iInfluenceCost += iPLOT_INFLUENCE_RESOURCE_COST / 2;
-						else
-							iInfluenceCost += iPLOT_INFLUENCE_RESOURCE_COST;
-#else
 						iInfluenceCost += iPLOT_INFLUENCE_RESOURCE_COST;
 						bool bBonusResource = GC.getResourceInfo(eResource)->getResourceUsage() == RESOURCEUSAGE_BONUS;
 						if (bBonusResource)
@@ -12909,7 +11788,6 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 								++iInfluenceCost;
 							}
 						}
-#endif
 					}
 					else 
 					{
@@ -12921,11 +11799,7 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 						}
 
 						// if we can't work this tile in this city make it much less likely to be picked
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-						if (hexDistance(iDX, iDY) > NUM_CITY_RINGS)
-#else
 						if (plotDistance(pLoopPlot->getX(),pLoopPlot->getY(),getX(),getY()) > NUM_CITY_RINGS)
-#endif
 						{
 							iInfluenceCost += iPLOT_INFLUENCE_RING_COST;
 						}
@@ -12959,255 +11833,46 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 					}
 
 					// More Yield == more desirable
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_WEIGHTED_YIELDS
-					int iLoopYield = 0;
-					int iYieldTotal = 0;
-					for (iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
-					{
-#ifdef AUI_PLOT_CALCULATE_NATURE_YIELD_USE_POTENTIAL_FUTURE_OWNER_IF_UNOWNED
-						iLoopYield = iPLOT_INFLUENCE_YIELD_POINT_COST * pLoopPlot->calculateNatureYield((YieldTypes)iYieldLoop, getTeam(), false, getOwner());
-#else
-						iLoopYield = (iPLOT_INFLUENCE_YIELD_POINT_COST * pLoopPlot->getYield((YieldTypes)iYieldLoop));
-#endif
-						switch ((YieldTypes)iYieldLoop)
-						{
-						case YIELD_FOOD:
-						{
-							iLoopYield *= GC.getAI_CITIZEN_VALUE_FOOD();
-							if (eFocus == CITY_AI_FOCUS_TYPE_FOOD)
-								iLoopYield *= 3;
-							else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH || eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-								iLoopYield *= 2;
-						}
-						break;
-						case YIELD_PRODUCTION:
-						{
-							iLoopYield *= GC.getAI_CITIZEN_VALUE_PRODUCTION();
-							if (eFocus == CITY_AI_FOCUS_TYPE_PRODUCTION)
-								iLoopYield *= 3;
-							else if (eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-								iLoopYield *= 2;
-						}
-						break;
-						case YIELD_GOLD:
-						{
-							iLoopYield *= GC.getAI_CITIZEN_VALUE_GOLD();
-							if (eFocus == CITY_AI_FOCUS_TYPE_GOLD)
-								iLoopYield *= 3;
-							else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH)
-								iLoopYield *= 2;
-						}
-						break;
-						case YIELD_SCIENCE:
-						{
-							iLoopYield *= GC.getAI_CITIZEN_VALUE_SCIENCE();
-							if (eFocus == CITY_AI_FOCUS_TYPE_SCIENCE)
-								iLoopYield *= 3;
-						}
-						break;
-						case YIELD_CULTURE:
-						{
-							iLoopYield *= GC.getAI_CITIZEN_VALUE_CULTURE();
-							if (eFocus == CITY_AI_FOCUS_TYPE_CULTURE)
-								iLoopYield *= 3;
-						}
-						break;
-						case YIELD_FAITH:
-						{
-							iLoopYield *= GC.getAI_CITIZEN_VALUE_FAITH();
-							if (eFocus == CITY_AI_FOCUS_TYPE_FAITH)
-								iLoopYield *= 3;
-						}
-						break;
-						}
-						iYieldTotal += iLoopYield;
-					}
-					iInfluenceCost += iYieldTotal * NUM_YIELD_TYPES / iYieldValueSum;
-#else
 					for (iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
 					{
 						iInfluenceCost += (iPLOT_INFLUENCE_YIELD_POINT_COST * pLoopPlot->getYield((YieldTypes) iYieldLoop));
 					}
-#endif
 
 					// all other things being equal move towards unclaimed resources
-#ifndef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
 					bool bUnownedNaturalWonderAdjacentCount = false;
-#endif
 					for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
 					{
 						CvPlot* pAdjacentPlot = plotDirection(pLoopPlot->getX(), pLoopPlot->getY(), ((DirectionTypes)iI));
 
 						if (pAdjacentPlot != NULL)
 						{
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
-							if (pAdjacentPlot->getOwner() == NO_PLAYER && pAdjacentPlot->isRevealed(getTeam()))
-#else
 							if (pAdjacentPlot->getOwner() == NO_PLAYER)
-#endif
 							{
 								int iPlotDistance = plotDistance(getX(), getY(), pAdjacentPlot->getX(), pAdjacentPlot->getY());
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
-								bool bNoExistingAdjacentOwnedPlot = true;
-								for (int iJ = 0; iJ < NUM_DIRECTION_TYPES; ++iJ)
-								{
-									CvPlot* pAdjacentPlot2 = plotDirection(pAdjacentPlot->getX(), pAdjacentPlot->getY(), ((DirectionTypes)iJ));
-									if (pAdjacentPlot2 != NULL && pAdjacentPlot2->getOwner() == getOwner() && pAdjacentPlot2->GetCityPurchaseID() == GetID())
-									{
-										bNoExistingAdjacentOwnedPlot = false;
-										break;
-									}
-								}
-								if (bNoExistingAdjacentOwnedPlot)
-								{
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_WEIGHTED_YIELDS
-									iLoopYield = 0;
-									iYieldTotal = 0;
-									for (iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
-									{
-#ifdef AUI_PLOT_CALCULATE_NATURE_YIELD_USE_POTENTIAL_FUTURE_OWNER_IF_UNOWNED
-										iLoopYield = iPLOT_INFLUENCE_YIELD_POINT_COST * pAdjacentPlot->calculateNatureYield((YieldTypes)iYieldLoop, getTeam(), false, getOwner());
-#else
-										iLoopYield = (iPLOT_INFLUENCE_YIELD_POINT_COST * pAdjacentPlot->getYield((YieldTypes)iYieldLoop));
-#endif
-										switch ((YieldTypes)iYieldLoop)
-										{
-										case YIELD_FOOD:
-										{
-											iLoopYield *= GC.getAI_CITIZEN_VALUE_FOOD();
-											if (eFocus == CITY_AI_FOCUS_TYPE_FOOD)
-												iLoopYield *= 3;
-											else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH || eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-												iLoopYield *= 2;
-										}
-										break;
-										case YIELD_PRODUCTION:
-										{
-											iLoopYield *= GC.getAI_CITIZEN_VALUE_PRODUCTION();
-											if (eFocus == CITY_AI_FOCUS_TYPE_PRODUCTION)
-												iLoopYield *= 3;
-											else if (eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-												iLoopYield *= 2;
-										}
-										break;
-										case YIELD_GOLD:
-										{
-											iLoopYield *= GC.getAI_CITIZEN_VALUE_GOLD();
-											if (eFocus == CITY_AI_FOCUS_TYPE_GOLD)
-												iLoopYield *= 3;
-											else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH)
-												iLoopYield *= 2;
-										}
-										break;
-										case YIELD_SCIENCE:
-										{
-											iLoopYield *= GC.getAI_CITIZEN_VALUE_SCIENCE();
-											if (eFocus == CITY_AI_FOCUS_TYPE_SCIENCE)
-												iLoopYield *= 3;
-										}
-										break;
-										case YIELD_CULTURE:
-										{
-											iLoopYield *= GC.getAI_CITIZEN_VALUE_CULTURE();
-											if (eFocus == CITY_AI_FOCUS_TYPE_CULTURE)
-												iLoopYield *= 3;
-										}
-										break;
-										case YIELD_FAITH:
-										{
-											iLoopYield *= GC.getAI_CITIZEN_VALUE_FAITH();
-											if (eFocus == CITY_AI_FOCUS_TYPE_FAITH)
-												iLoopYield *= 3;
-										}
-										break;
-										}
-										iYieldTotal += iLoopYield;
-									}
-									iInfluenceCost += iYieldTotal * NUM_YIELD_TYPES / (iYieldValueSum * NUM_DIRECTION_TYPES);
-#else
-									for (iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
-									{
-										iInfluenceCost += (iPLOT_INFLUENCE_YIELD_POINT_COST * pAdjacentPlot->getYield((YieldTypes)iYieldLoop)) / NUM_DIRECTION_TYPES;
-									}
-#endif
-#endif
 								ResourceTypes eAdjacentResource = pAdjacentPlot->getResourceType(thisTeam);
 								if (eAdjacentResource != NO_RESOURCE)
 								{
 									// if we are close enough to work, or this is not a bonus resource
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
-									if (GC.getResourceInfo(eAdjacentResource)->getResourceUsage() != RESOURCEUSAGE_BONUS && !GetPlayer()->isMinorCiv())
-										iInfluenceCost += (iPLOT_INFLUENCE_RESOURCE_COST - NUM_DIRECTION_TYPES / 2) / (NUM_DIRECTION_TYPES);
-									else if (iPlotDistance <= NUM_CITY_RINGS)
-									{
-										iInfluenceCost *= NUM_DIRECTION_TYPES;
-										int* aiYields = GC.getResourceInfo(eAdjacentResource)->getYieldChangeArray();
-										int iTotal = GC.getAI_CITIZEN_VALUE_FOOD() * aiYields[YIELD_FOOD];
-										if (eFocus == CITY_AI_FOCUS_TYPE_FOOD)
-											iTotal *= 3;
-										else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH || eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-											iTotal *= 2;
-										int iTemp = GC.getAI_CITIZEN_VALUE_PRODUCTION() * aiYields[YIELD_PRODUCTION];
-										if (eFocus == CITY_AI_FOCUS_TYPE_PRODUCTION)
-											iTemp *= 3;
-										else if (eFocus == CITY_AI_FOCUS_TYPE_PROD_GROWTH)
-											iTemp *= 2;
-										iTotal += iTemp;
-										iTemp = GC.getAI_CITIZEN_VALUE_GOLD() * aiYields[YIELD_GOLD];
-										if (eFocus == CITY_AI_FOCUS_TYPE_GOLD)
-											iTemp *= 3;
-										else if (eFocus == CITY_AI_FOCUS_TYPE_GOLD_GROWTH)
-											iTemp *= 2;
-										iTotal += iTemp;
-										iTemp = GC.getAI_CITIZEN_VALUE_SCIENCE() * aiYields[YIELD_SCIENCE];
-										if (eFocus == CITY_AI_FOCUS_TYPE_SCIENCE)
-											iTemp *= 3;
-										iTotal += iTemp;
-										iTemp = GC.getAI_CITIZEN_VALUE_CULTURE() * aiYields[YIELD_CULTURE];
-										if (eFocus == CITY_AI_FOCUS_TYPE_CULTURE)
-											iTemp *= 3;
-										iTotal += iTemp;
-										iTemp = GC.getAI_CITIZEN_VALUE_FAITH() * aiYields[YIELD_FAITH];
-										if (eFocus == CITY_AI_FOCUS_TYPE_FAITH)
-											iTemp *= 3;
-										iInfluenceCost += iPLOT_INFLUENCE_YIELD_POINT_COST * iTotal * NUM_YIELD_TYPES / iYieldValueSum;
-										iInfluenceCost += iPLOT_INFLUENCE_RESOURCE_COST / 100;
-										iInfluenceCost /= NUM_DIRECTION_TYPES;
-									}
-#else
 									if (iPlotDistance <= NUM_CITY_RINGS || GC.getResourceInfo(eAdjacentResource)->getResourceUsage() != RESOURCEUSAGE_BONUS)
 									{
 										--iInfluenceCost;
 									}
-#endif
 								}
 								if (pAdjacentPlot->IsNaturalWonder())
 								{
 									if (iPlotDistance <= NUM_CITY_RINGS) // grab for this city
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
-										iInfluenceCost += (iPLOT_INFLUENCE_NW_COST - NUM_DIRECTION_TYPES / 2) / (NUM_DIRECTION_TYPES);
-									else
-										--iInfluenceCost;
-#else
 									{
 										bUnownedNaturalWonderAdjacentCount = true;
 									}
 									--iInfluenceCost; // but we will slightly grow towards it for style in any case
-#endif
 								}
-#ifdef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
-								}
-#endif
 							}
 						}
 					}
 
-#ifndef AUI_CITY_GET_BUYABLE_PLOT_LIST_RESOURCE_NW_OSMOSIS
 					// move towards unclaimed NW
 					iInfluenceCost += bUnownedNaturalWonderAdjacentCount ? -1 : 0;
-#endif
 
-#ifndef AUI_CITY_GET_BUYABLE_PLOT_LIST_ACTUALLY_IMPOSSIBLE_IF_NOT_ADJACENT_OWNED
 					// Plots not adjacent to another Plot acquired by this City are pretty much impossible to get
 					bFoundAdjacentOwnedByCity = false;
 					for (iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
@@ -13228,9 +11893,7 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 					{
 						iInfluenceCost += iPLOT_INFLUENCE_NO_ADJACENT_OWNED_COST;
 					}
-#endif
 
-#ifdef SNOWVE_DETERMINISTIC_BORDER_GROWTH
 					// Keep a single winner: lowest influence cost, then lowest gold cost, then the fixed tiebreak.
 					// Gold cost is only looked up for plots that can still win.
 					if (iInfluenceCost <= iLowestCost)
@@ -13251,46 +11914,6 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 							uiBestTiebreak = uiCurTiebreak;
 						}
 					}
-#else
-					// Are we cheap enough to get picked next?
-					if (iInfluenceCost < iLowestCost)
-					{
-#ifdef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-						aiPlotList.clear();
-#else
-						// clear reset list
-						for(uint ui = 0; ui < aiPlotList.size(); ui++)
-						{
-							aiPlotList[ui] = -1;
-						}
-						iResultListIndex = 0;
-#endif
-						iLowestCost = iInfluenceCost;
-						// this will "fall through" to the next conditional
-#ifdef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
-						iLowestBuyCost = MAX_INT;
-#endif
-					}
-
-					if (iInfluenceCost == iLowestCost)
-					{
-#ifdef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
-						int iCurBuyCost = GetBuyPlotCost(pLoopPlot->getX(), pLoopPlot->getY());
-						if (iCurBuyCost <= iLowestBuyCost)
-						{
-							iLowestBuyCost = iCurBuyCost;
-#endif
-#ifdef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-						aiPlotList.push_back(pLoopPlot->GetPlotIndex());
-#else
-						aiPlotList[iResultListIndex] = pLoopPlot->GetPlotIndex();
-						iResultListIndex++;
-#endif
-#ifdef NQM_CITY_GET_NEXT_BUYABLE_PLOT_MOVE_GOLD_PURCHASE_COST_PRIORITY_TO_GET_BUYABLE_PLOT_LIST
-						}
-#endif
-					}
-#endif // SNOWVE_DETERMINISTIC_BORDER_GROWTH
 				}
 			}
 		}
@@ -13371,9 +11994,7 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
 	thisPlayer.GetTreasury()->LogExpenditure("", iCost, 1);
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
-#ifdef ENHANCED_GRAPHS
 	thisPlayer.ChangeGoldSpentBuys(iCost);
-#endif
 	thisPlayer.ChangeNumPlotsBought(1);
 
 	// See if there's anyone else nearby that could get upset by this action
@@ -13456,11 +12077,7 @@ void CvCity::DoAcquirePlot(int iPlotX, int iPlotY)
 
 //	--------------------------------------------------------------------------------
 /// Compute how valuable buying a plot is to this city
-#ifdef AUI_CONSTIFY
-int CvCity::GetBuyPlotScore(int& iBestX, int& iBestY) const
-#else
 int CvCity::GetBuyPlotScore(int& iBestX, int& iBestY)
-#endif
 {
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot = NULL;
@@ -13471,22 +12088,11 @@ int CvCity::GetBuyPlotScore(int& iBestX, int& iBestY)
 
 	int iDX, iDY;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
-	{
-		iMaxDX = iMaxRange - MAX(0, iDY);
-		for (iDX = -iMaxRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
 	{
 		for(iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iMaxRange);
-#endif
 			if(pLoopPlot != NULL)
 			{
 				// Can we actually buy this plot?
@@ -13678,22 +12284,11 @@ void CvCity::DoUpdateCheapestPlotInfluence()
 
 	int iDX, iDY;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
-	{
-		iMaxDX = iMaxRange - MAX(0, iDY);
-		for (iDX = -iMaxRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
 	{
 		for(iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iMaxRange);
-#endif
 			if(pLoopPlot != NULL)
 			{
 				// If the plot's not owned by us, it doesn't matter
@@ -13726,11 +12321,7 @@ void CvCity::SetThreatValue(int iThreatValue)
 
 //	--------------------------------------------------------------------------------
 /// Getting the danger value threat amount
-#ifdef AUI_CONSTIFY
-int CvCity::getThreatValue() const
-#else
 int CvCity::getThreatValue(void)
-#endif
 {
 	VALIDATE_OBJECT
 	return m_iThreatValue;
@@ -13834,9 +12425,6 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 	order.bSave = bSave;
 	order.bRush = bRush;
 
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	bool bOldIsFoodProduction = isFoodProduction();
-#endif
 	if(bAppend)
 	{
 		m_orderQueue.insertAtEnd(&order);
@@ -13866,16 +12454,6 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 
 	auto_ptr<ICvCity1> pCity = GC.WrapCityPointer(this);
 	DLLUI->SetSpecificCityInfoDirty(pCity.get(), CITY_UPDATE_TYPE_PRODUCTION);
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	if (bOldIsFoodProduction != isFoodProduction())
-	{
-#ifdef AUI_CITIZENS_SELF_CONSISTENCY_CHECK
-		GetCityCitizens()->DoSelfConsistencyCheck();
-#else
-		GetCityCitizens()->DoReallocateCitizens();
-#endif
-	}
-#endif
 }
 
 
@@ -13928,11 +12506,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 	if(bFinish)
 	{
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		m_iThingsProduced += 1;
-#else
 		m_iThingsProduced++;
-#endif
 	}
 
 	if(bFinish && pOrderNode->bSave)
@@ -13960,7 +12534,6 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			int iResult = CreateUnit(eTrainUnit, eTrainAIUnit);
 			if(iResult != FFreeList::INVALID_INDEX)
 			{
-#ifdef NQ_PATRIOTIC_WAR
 				if (GET_PLAYER(getOwner()).IsDoubleTrainedMilitaryLandUnit())
 				{
 					CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eTrainUnit);
@@ -13969,7 +12542,6 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 						CreateUnit(eTrainUnit, eTrainAIUnit);
 					}
 				}
-#endif
 
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 				if (pkScriptSystem) 
@@ -14003,9 +12575,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
 				}
-#ifdef ENHANCED_GRAPHS
 				kOwner.ChangeUnitHammersSpent(iProductionNeeded / 100);
-#endif
 			}
 			else
 			{
@@ -14080,9 +12650,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
 				}
-#ifdef ENHANCED_GRAPHS
 				kOwner.ChangeBuildingHammersSpent(iProductionNeeded / 100);
-#endif
 
 				if(GC.getLogging() && GC.getAILogging())
 				{
@@ -14207,9 +12775,6 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 		bStart = false;
 	}
 
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	bool bOldIsFoodProduction = isFoodProduction();
-#endif
 	m_orderQueue.deleteNode(pOrderNode);
 	pOrderNode = NULL;
 	if(bFinish)
@@ -14297,20 +12862,10 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 		}
 		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
 	}
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	if (bOldIsFoodProduction != isFoodProduction())
-	{
-		GetCityCitizens()->DoReallocateCitizens();
-	}
-#endif
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-void CvCity::swapOrder(uint iNum)
-#else
 void CvCity::swapOrder(int iNum)
-#endif
 {
 	// okay, this only swaps the order with the next one up in the queue
 	VALIDATE_OBJECT
@@ -14320,9 +12875,6 @@ void CvCity::swapOrder(int iNum)
 		stopHeadOrder();
 	}
 
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	bool bOldIsFoodProduction = isFoodProduction();
-#endif
 	m_orderQueue.swapUp(iNum);
 
 	if(iNum == 0)
@@ -14341,12 +12893,6 @@ void CvCity::swapOrder(int iNum)
 		}
 		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
 	}
-#ifdef AUI_CITIZENS_REALLOCATE_ON_FOOD_PRODUCTION_CHANGE
-	if (bOldIsFoodProduction != isFoodProduction())
-	{
-		GetCityCitizens()->DoReallocateCitizens();
-	}
-#endif
 }
 
 
@@ -14383,11 +12929,7 @@ void CvCity::stopHeadOrder()
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-uint CvCity::getOrderQueueLength()
-#else
 int CvCity::getOrderQueueLength()
-#endif
 {
 	VALIDATE_OBJECT
 	return m_orderQueue.getLength();
@@ -14395,16 +12937,9 @@ int CvCity::getOrderQueueLength()
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-OrderData* CvCity::getOrderFromQueue(uint iIndex)
-#else
 OrderData* CvCity::getOrderFromQueue(int iIndex)
-#endif
 {
 	VALIDATE_OBJECT
-#ifdef AUI_WARNING_FIXES
-	return m_orderQueue.nodeNum(iIndex);
-#else
 	OrderData* pOrderNode;
 
 	pOrderNode = m_orderQueue.nodeNum(iIndex);
@@ -14417,16 +12952,8 @@ OrderData* CvCity::getOrderFromQueue(int iIndex)
 	{
 		return NULL;
 	}
-#endif
 }
 
-#ifdef AUI_CONSTIFY
-const OrderData* CvCity::getOrderFromQueue(uint iIndex) const
-{
-	VALIDATE_OBJECT
-		return m_orderQueue.nodeNum(iIndex);
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 OrderData* CvCity::nextOrderQueueNode(OrderData* pNode)
@@ -14579,12 +13106,10 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		IncrementUnitStatCount(pUnit);
 	}
 #endif
-#ifdef ENHANCED_GRAPHS
 	if (pUnit->IsCombatUnit())
 	{
 		thisPlayer.ChangeNumTrainedUnits(1);
 	}
-#endif
 	return pUnit->GetID();
 }
 //	--------------------------------------------------------------------------------
@@ -14739,11 +13264,7 @@ bool CvCity::CreateProject(ProjectTypes eProjectType)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvCity::CanPlaceUnitHere(UnitTypes eUnitType) const
-#else
 bool CvCity::CanPlaceUnitHere(UnitTypes eUnitType)
-#endif
 {
 	VALIDATE_OBJECT
 	bool bCombat = false;
@@ -14795,18 +13316,13 @@ bool CvCity::CanPlaceUnitHere(UnitTypes eUnitType)
 
 //	--------------------------------------------------------------------------------
 // Is this city allowed to purchase something right now?
-#ifdef AUI_CONSTIFY
-bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield) const
-#else
 bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield)
-#endif
 {
 	CvAssertMsg(eUnitType >= 0 || eBuildingType >= 0 || eProjectType >= 0, "No valid passed in");
 	CvAssertMsg(!(eUnitType >= 0 && eBuildingType >= 0) && !(eUnitType >= 0 && eProjectType >= 0) && !(eBuildingType >= 0 && eProjectType >= 0), "Only one being passed");
 
 	// Can't purchase anything in a puppeted city
 	// slewis - The Venetian Exception
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 	if (IsPuppet())
 	{
 		if (!GetPlayer()->GetPlayerTraits()->IsNoAnnexing() && !GetPlayer()->IsAllowPuppetPurchasing())
@@ -14814,19 +13330,6 @@ bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitType
 			return false;
 		}
 	}
-#else
-	bool bIsPuppet = IsPuppet();
-	bool bVenetianException = false;
-	if (GET_PLAYER(m_eOwner).GetPlayerTraits()->IsNoAnnexing() && bIsPuppet)
-	{
-		bVenetianException = true;
-	}
-
-	if (bIsPuppet && !bVenetianException)
-	{
-		return false;
-	}
-#endif
 
 	// Check situational reasons we can't purchase now (similar to not having enough gold or faith)
 	if(bTestPurchaseCost)
@@ -15099,9 +13602,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 		}
 
 		GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-iGoldCost);
-#ifdef ENHANCED_GRAPHS
 		GET_PLAYER(getOwner()).ChangeGoldSpentBuys(iGoldCost);
-#endif
 
 		bool bResult = false;
 		if(eUnitType >= 0)
@@ -15131,12 +13632,10 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 					LuaSupport::CallHook(pkScriptSystem, "CityTrained", args.get(), bScriptResult);
 				}
 
-#ifdef ENHANCED_GRAPHS
 				if (pUnit->IsCombatUnit())
 				{
 					kPlayer.ChangeNumTrainedUnits(1);
 				}
-#endif
 			}
 		}
 		else if(eBuildingType >= 0)
@@ -15238,7 +13737,6 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			// Missionary strength
 			if(iReligionSpreads > 0 && eReligion > RELIGION_PANTHEON)
 			{
-#ifdef NQ_BELIEF_EXTRA_MISSIONARY_SPREADS
 				if (!pUnit->getUnitInfo().IsFoundReligion())
 				{
 					iReligionSpreads += GetCityBuildings()->GetMissionaryExtraSpreads();
@@ -15253,9 +13751,6 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 					
 				}
 				pUnit->GetReligionData()->SetSpreadsLeft(iReligionSpreads);
-#else
-				pUnit->GetReligionData()->SetSpreadsLeft(iReligionSpreads + GetCityBuildings()->GetMissionaryExtraSpreads());
-#endif
 				pUnit->GetReligionData()->SetReligiousStrength(iReligiousStrength);
 			}
 
@@ -15280,65 +13775,47 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER"))
 			{
 				kPlayer.incrementWritersFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumWritersTotal(1);
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ARTIST"))
 			{
 				kPlayer.incrementArtistsFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumArtistsTotal(1);
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
 			{
 				kPlayer.incrementMusiciansFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumMusiciansTotal(1);
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
 			{
 				pUnit->SetResearchBulbAmount(kPlayer.GetScienceYieldFromPreviousTurns(GC.getGame().getGameTurn(), pUnit->getUnitInfo().GetBaseBeakersTurnsToCount()));
 				kPlayer.incrementScientistsFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumScientistsTotal(1);
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
 			{
 				kPlayer.incrementMerchantsFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumMerchantsTotal(1);
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
 			{
 				kPlayer.incrementEngineersFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumEngineersTotal(1);
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL"))
 			{
 				kPlayer.incrementGeneralsFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumGeneralsTotal(1);
-#endif
-#ifdef NQ_WAR_HERO
 				if (kPlayer.IsWarHero())
 				{
 					kPlayer.addFreeUnit((UnitTypes)GC.getInfoTypeForString("UNIT_ARTIST"));
 				}
-#endif
 			}
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_ADMIRAL"))
 			{
 				kPlayer.incrementAdmiralsFromFaith();
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumAdmiralsTotal(1);
-#endif
 				CvPlot *pSpawnPlot = kPlayer.GetGreatAdmiralSpawnPlot(pUnit);
 				if (pUnit->plot() != pSpawnPlot)
 				{
@@ -15348,9 +13825,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET"))
 			{
 				kPlayer.GetReligions()->ChangeNumProphetsSpawned(1);
-#ifdef ENHANCED_GRAPHS
 				kPlayer.ChangeNumProphetsTotal(1);
-#endif
 			}
 
 			if(GC.getLogging())
@@ -15371,12 +13846,10 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 				GC.getGame().GetGameReligions()->LogReligionMessage(strLogMsg);
 			}
 
-#ifdef ENHANCED_GRAPHS
 			if (pUnit->IsCombatUnit())
 			{
 				kPlayer.ChangeNumTrainedUnits(1);
 			}
-#endif
 		}
 
 		else if(eBuildingType >= 0)
@@ -15450,11 +13923,7 @@ void CvCity::doGrowth()
 		return;
 	}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	int iDiff = getCachedFoodT100ForThisTurn();
-#else
 	int iDiff = foodDifferenceTimes100();
-#endif
 
 	if(iDiff < 0)
 	{
@@ -15471,12 +13940,10 @@ void CvCity::doGrowth()
 	}
 
 	changeFoodTimes100(iDiff);
-#ifdef ENHANCED_GRAPHS
 	if (GetWeLoveTheKingDayCounter() > 0)
 	{
 		GetPlayer()->ChangeKingsdayCount(1);
 	}
-#endif
 	changeFoodKept(iDiff/100);
 
 	setFoodKept(range(getFoodKept(), 0, ((growthThreshold() * getMaxFoodKeptPercent()) / 100)));
@@ -15486,13 +13953,10 @@ void CvCity::doGrowth()
 		if(GetCityCitizens()->IsForcedAvoidGrowth())  // don't grow a city if we are at avoid growth
 		{
 			setFood(growthThreshold());
-#ifdef ENHANCED_GRAPHS
 			GetPlayer()->ChangeTurnsStagnated(1);
-#endif
 		}
 		else
 		{
-#ifdef NQ_FLAT_FAITH_PER_CITIZEN_BORN_FROM_BELIEFS
 			// first calculate any bonuses the player gets from growing a pop, then actually grow since religion may change at that point
 			int iFaith = this->GetFlatFaithOnCitizenBorn();
 			if (iFaith > 0)
@@ -15509,20 +13973,11 @@ void CvCity::doGrowth()
 				}
 
 			}
-#endif
 
-#ifdef NQM_FAST_COMP
-			changeFood(-MAX(0, growthThreshold() - getFoodKept()));
-#else
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
-#endif
 			changePopulation(1);
 
 			// Only show notification if the city is small
-#ifndef NQ_ALWAYS_SHOW_POP_GROWTH_NOTIFICATION
-			if(getPopulation() <= 5)
-			{
-#endif
 				CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 				if(pNotifications)
 				{
@@ -15532,14 +13987,6 @@ void CvCity::doGrowth()
 					localizedSummary << getNameKey();
 					pNotifications->Add(NOTIFICATION_CITY_GROWTH, localizedText.toUTF8(), localizedSummary.toUTF8(), getX(), getY(), GetID());
 				}
-#ifndef NQ_ALWAYS_SHOW_POP_GROWTH_NOTIFICATION
-			}
-#endif
-#ifdef AUI_CITY_FIX_DO_GROWTH_USE_FOOD_AFTER_POP_CHANGE
-			int iNewDiff = foodDifferenceTimes100() - iDiff;
-			changeFoodTimes100(iNewDiff);
-			changeFoodKept(iNewDiff / 100);
-#endif
 		}
 	}
 	else if(getFood() < 0)
@@ -15549,11 +13996,6 @@ void CvCity::doGrowth()
 		if(getPopulation() > 1)
 		{
 			changePopulation(-1);
-#ifdef AUI_CITY_FIX_DO_GROWTH_USE_FOOD_AFTER_POP_CHANGE
-			int iNewDiff = foodDifferenceTimes100() - iDiff;
-			changeFoodTimes100(iNewDiff);
-			changeFoodKept(iNewDiff / 100);
-#endif
 		}
 	}
 }
@@ -15567,11 +14009,7 @@ bool CvCity::doCheckProduction()
 	UnitTypes eUpgradeUnit;
 	int iUpgradeProduction;
 	int iProductionGold;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 	bool bOK = true;
 
 	int iMaxedUnitGoldPercent = GC.getMAXED_UNIT_GOLD_PERCENT();
@@ -15580,11 +14018,7 @@ bool CvCity::doCheckProduction()
 
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
 
-#ifdef AUI_WARNING_FIXES
-	uint iNumUnitInfos = GC.getNumUnitInfos();
-#else
 	int iNumUnitInfos = GC.getNumUnitInfos();
-#endif
 	{
 		AI_PERF_FORMAT_NESTED("City-AI-perf.csv", ("CvCity::doCheckProduction_Unit, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()) );
 		for(iI = 0; iI < iNumUnitInfos; iI++)
@@ -15603,9 +14037,7 @@ bool CvCity::doCheckProduction()
 						if(iProductionGold > 0)
 						{
 							thisPlayer.GetTreasury()->ChangeGold(iProductionGold);
-#ifdef ENHANCED_GRAPHS
 							thisPlayer.ChangeProductionGoldFromWonders(iProductionGold);
-#endif
 
 							if(getOwner() == GC.getGame().getActivePlayer())
 							{
@@ -15622,11 +14054,7 @@ bool CvCity::doCheckProduction()
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	uint iNumBuildingInfos = GC.getNumBuildingInfos();
-#else
 	int iNumBuildingInfos = GC.getNumBuildingInfos();
-#endif
 	{
 		AI_PERF_FORMAT_NESTED("City-AI-perf.csv", ("CvCity::doCheckProduction_Building, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()) );
 
@@ -15677,9 +14105,7 @@ bool CvCity::doCheckProduction()
 					if(iProductionGold > 0)
 					{
 						thisPlayer.GetTreasury()->ChangeGold(iProductionGold);
-#ifdef ENHANCED_GRAPHS
 						thisPlayer.ChangeProductionGoldFromWonders(iProductionGold);
-#endif
 
 						if(getOwner() == GC.getGame().getActivePlayer())
 						{
@@ -15697,12 +14123,8 @@ bool CvCity::doCheckProduction()
 
 	{
 		AI_PERF_FORMAT_NESTED("City-AI-perf.csv", ("CvCity::doCheckProduction_Project, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()) );
-#ifdef AUI_WARNING_FIXES
-		for (iI = 0; iI < GC.getNumProjectInfos(); iI++)
-#else
 		int iNumProjectInfos = GC.getNumProjectInfos();
 		for(iI = 0; iI < iNumProjectInfos; iI++)
-#endif
 		{
 			int iProjectProduction = getProjectProduction((ProjectTypes)iI);
 			if(iProjectProduction > 0)
@@ -15714,9 +14136,7 @@ bool CvCity::doCheckProduction()
 					if(iProductionGold > 0)
 					{
 						thisPlayer.GetTreasury()->ChangeGold(iProductionGold);
-#ifdef ENHANCED_GRAPHS
 						thisPlayer.ChangeProductionGoldFromWonders(iProductionGold);
-#endif
 
 						if(getOwner() == GC.getGame().getActivePlayer())
 						{
@@ -15766,11 +14186,7 @@ bool CvCity::doCheckProduction()
 					{
 						if(pOrderNode->eOrderType == ORDER_TRAIN)
 						{
-#ifdef AUI_WARNING_FIXES
-							if ((uint)pOrderNode->iData1 == iI)
-#else
 							if(pOrderNode->iData1 == iI)
-#endif
 							{
 								thisPlayer.changeUnitClassMaking(((UnitClassTypes)(GC.getUnitInfo((UnitTypes)(pOrderNode->iData1))->GetUnitClassType())), -1);
 								pOrderNode->iData1 = eUpgradeUnit;
@@ -15815,11 +14231,7 @@ bool CvCity::doCheckProduction()
 							{
 								if(pOrderNode->eOrderType == ORDER_CONSTRUCT)
 								{
-#ifdef AUI_WARNING_FIXES
-									if ((uint)pOrderNode->iData1 == iI)
-#else
 									if(pOrderNode->iData1 == iI)
-#endif
 									{
 										CvBuildingEntry* pkOrderBuildingInfo = GC.getBuildingInfo((BuildingTypes)pOrderNode->iData1);
 										CvBuildingEntry* pkUpgradeBuildingInfo = GC.getBuildingInfo(eUpgradeBuilding);
@@ -15861,7 +14273,6 @@ void CvCity::doProduction(bool bAllowNoProduction)
 	VALIDATE_OBJECT
 	AI_PERF_FORMAT("City-AI-perf.csv", ("CvCity::doProduction, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()) );
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	if(!isHuman() || isProductionAutomated())
 	{
 		if(!isProduction() || isProductionProcess() || AI_isChooseProductionDirty())
@@ -15869,7 +14280,6 @@ void CvCity::doProduction(bool bAllowNoProduction)
 			AI_chooseProduction(false /*bInterruptWonders*/);
 		}
 	}
-#endif
 	SetFinishedOrderThisTurn(false);
 	if(!bAllowNoProduction && !isProduction())
 	{
@@ -15903,44 +14313,20 @@ void CvCity::doProduction(bool bAllowNoProduction)
 			}
 		}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		changeProductionTimes100(getCachedProductionT100ForThisTurn());
-#else
 		changeProductionTimes100(getCurrentProductionDifferenceTimes100(false, true));
-#endif
 
 		setOverflowProduction(0);
 		setFeatureProduction(0);
 
 		if(getProduction() >= getProductionNeeded() && !isProductionProcess())
 		{
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_CONSIDER_FOOD_HAMMERS_FROM_NEW_BUILDING
-			bool bIsFoodProd = isFoodProduction();
-			int iOldFoodDiff = foodDifferenceTimes100();
-			int iOldProdDiff = getRawProductionDifferenceTimes100(bIsFoodProd, false);
-#endif
 			popOrder(0, true, true);
 			SetFinishedOrderThisTurn(true);
-#ifdef AUI_CITY_FIX_DO_PRODUCTION_CONSIDER_FOOD_HAMMERS_FROM_NEW_BUILDING
-			if (!bIsFoodProd && !isFoodProduction())
-			{
-				int iNewFood = foodDifferenceTimes100() - iOldFoodDiff;
-				changeFoodTimes100(iNewFood);
-				changeFoodKept(iNewFood / 100);
-			}
-
-			int iNewProd = getRawProductionDifferenceTimes100(bIsFoodProd, false) - iOldProdDiff;
-			changeProductionTimes100(iNewProd);
-#endif
 		}
 	}
 	else
 	{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		changeOverflowProductionTimes100(getCachedProductionT100ForThisTurn());
-#else
 		changeOverflowProductionTimes100(getCurrentProductionDifferenceTimes100(false, false));
-#endif
 	}
 }
 
@@ -15953,11 +14339,7 @@ void CvCity::doProcess()
 	if (eProcess == NO_PROCESS) return;
 
 	// Contribute production to a League project
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumLeagueProjectInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumLeagueProjectInfos(); iI++)
-#endif
 	{
 		LeagueProjectTypes eLeagueProject = (LeagueProjectTypes) iI;
 		CvLeagueProjectEntry* pInfo = GC.getLeagueProjectInfo(eLeagueProject);
@@ -15965,11 +14347,7 @@ void CvCity::doProcess()
 		{
 			if (pInfo->GetProcess() == eProcess)
 			{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				GC.getGame().GetGameLeagues()->DoLeagueProjectContribution(getOwner(), eLeagueProject, getCachedProductionT100ForThisTurn());
-#else
 				GC.getGame().GetGameLeagues()->DoLeagueProjectContribution(getOwner(), eLeagueProject, getCurrentProductionDifferenceTimes100(false, true));
-#endif
 			}
 		}
 	}
@@ -16150,11 +14528,7 @@ void CvCity::read(FDataStream& kStream)
 	kStream >> m_iBaseGreatPeopleRate;
 	kStream >> m_iGreatPeopleRateModifier;
 	kStream >> m_iNumFaithBuilding;
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	kStream >> m_iJONSCultureStoredT100;
-#else
-	kStream >> m_iJONSCultureStored;
-#endif
 	kStream >> m_iJONSCultureLevel;
 	kStream >> m_iJONSCulturePerTurnFromBuildings;
 	kStream >> m_iJONSCulturePerTurnFromPolicies;
@@ -16300,11 +14674,7 @@ void CvCity::read(FDataStream& kStream)
 	if (uiVersion < 6)
 	{
 		CvCivilizationInfo& thisCivInfo = *GC.getCivilizationInfo(getCivilizationType());
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingClassTypes eBuildingClass = (BuildingClassTypes)iI;
 			BuildingTypes eBuilding = (BuildingTypes)(thisCivInfo.getCivilizationBuildings(eBuildingClass));
@@ -16467,11 +14837,7 @@ void CvCity::read(FDataStream& kStream)
 	{
 		// Recalculate
 		int iTotalExtraHitPoints = 0;
-#ifdef AUI_WARNING_FIXES
-		for (uint eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#else
 		for(int eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#endif
 		{
 			const BuildingTypes eBuilding = static_cast<BuildingTypes>(eBuildingType);
 			CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -16517,11 +14883,7 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_iBaseGreatPeopleRate;
 	kStream << m_iGreatPeopleRateModifier;
 	kStream << m_iNumFaithBuilding;
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	kStream << m_iJONSCultureStoredT100;
-#else
-	kStream << m_iJONSCultureStored;
-#endif
 	kStream << m_iJONSCultureLevel;
 	kStream << m_iJONSCulturePerTurnFromBuildings;
 	kStream << m_iJONSCulturePerTurnFromPolicies;
@@ -16785,22 +15147,11 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 		const int iMountainRange = 2;
 		CvPlot* pLoopPlot;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		int iMaxDX, iDX;
-		for (int iDY = -iMountainRange; iDY <= iMountainRange; iDY++)
-		{
-			iMaxDX = iMountainRange - MAX(0, iDY);
-			for (iDX = -iMountainRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-			{
-				// No need for range check because loops are set up properly
-				pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 		for(int iDX = -iMountainRange; iDX <= iMountainRange; iDX++)
 		{
 			for(int iDY = -iMountainRange; iDY <= iMountainRange; iDY++)
 			{
 				pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iMountainRange);
-#endif
 				if(pLoopPlot)
 				{
 					if(pLoopPlot->isMountain() && !pLoopPlot->IsNaturalWonder() && pLoopPlot->getOwner() == getOwner())
@@ -16968,17 +15319,9 @@ bool CvCity::CanRangeStrikeNow() const
 	PlayerTypes eActivePlayer = GC.getGame().getActivePlayer();
 	int iGameTurn = GC.getGame().getGameTurn();
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
-#endif
 		{
 			CvPlot* pTargetPlot = plotXY(iX, iY, iDX, iDY);
 			bool bCanRangeStrike = true;
@@ -17034,11 +15377,7 @@ bool CvCity::IsHasBuildingThatAllowsRangeStrike() const
 	VALIDATE_OBJECT
 	bool bHasBuildingThatAllowsRangeStrike = false;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#else
 	for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -17062,17 +15401,10 @@ bool CvCity::IsHasBuildingThatAllowsRangeStrike() const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef DEL_RANGED_COUNTERATTACKS
-bool CvCity::canRangeStrikeAt(int iX, int iY, bool bOnlyCheckForEverPossible) const
-{
-	VALIDATE_OBJECT
-	if ((!bOnlyCheckForEverPossible || IsResistance() || IsRazing() || getDamage() == GetMaxHitPoints()) && !canRangeStrike())
-#else
 bool CvCity::canRangeStrikeAt(int iX, int iY) const
 {
 	VALIDATE_OBJECT
 	if(!canRangeStrike())
-#endif
 	{
 		return false;
 	}
@@ -17209,11 +15541,7 @@ CvUnit* CvCity::rangedStrikeTarget(CvPlot* pPlot)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvCity::rangeCombatUnitDefense(_In_ const CvUnit* pDefender) const
-#else
 int CvCity::rangeCombatUnitDefense(const CvUnit* pDefender) const
-#endif
 {
 	int iDefenderStrength = 0;
 
@@ -17274,16 +15602,6 @@ int CvCity::rangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncl
 	int iAttackerRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iAttackerDamage + (GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 2);
-			int iSigma = GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma*4 + 1;
-			iAttackerRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "City Ranged Attack Damage") - (iMaxRoll / 2) - iAttackerDamage;
-		}
-		else
-#endif
 		iAttackerRoll = GC.getGame().getJonRandNum(/*300*/ GC.getRANGE_ATTACK_SAME_STRENGTH_POSSIBLE_EXTRA_DAMAGE(), "City Ranged Attack Damage");
 	}
 	else
@@ -17293,9 +15611,6 @@ int CvCity::rangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncl
 		iAttackerRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iAttackerDamage += iAttackerRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iAttackerDamage = MAX(1, MIN(iAttackerDamage, GC.getMAX_HIT_POINTS()*100));
-#endif
 
 
 	double fStrengthRatio = (double(iAttackerStrength) / iDefenderStrength);
@@ -17337,45 +15652,24 @@ int CvCity::GetAirStrikeDefenseDamage(const CvUnit* pAttacker, bool bIncludeRand
 	// The roll will vary damage between 2 and 3 (out of 10) for two units of identical strength
 
 	int iDefenderDamageRatio = GetMaxHitPoints() - getDamage();
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	int iDefenderDamage = /*200*/ GC.getAIR_STRIKE_SAME_STRENGTH_MIN_DEFENSE_DAMAGE();
-#else
 	int iDefenderDamage = /*200*/ GC.getAIR_STRIKE_SAME_STRENGTH_MIN_DEFENSE_DAMAGE() * iDefenderDamageRatio / GetMaxHitPoints();
-#endif
 
 	int iDefenderRoll = 0;
 	if(bIncludeRand)
 	{
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-		if (GC.getGame().isOption("GAMEOPTION_USE_BINOM_RNG_FOR_COMBAT_ROLLS"))
-		{
-			int iAverageDamage = iDefenderDamage + (GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE() / 2);
-			int iSigma = GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE() / 6;
-			int iMaxRoll = iSigma*iSigma * 4 + 1;
-			iDefenderRoll = iAverageDamage + GC.getGame().getJonRandNumBinom(iMaxRoll, "Unit Air Strike Combat Damage") - (iMaxRoll / 2) - iDefenderDamage;
-		}
-		else
-#endif
 		iDefenderRoll = /*200*/ GC.getGame().getJonRandNum(GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE(), "Unit Air Strike Combat Damage");
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iDefenderRoll *= iDefenderDamageRatio;
 		iDefenderRoll /= GetMaxHitPoints();
-#endif
 	}
 	else
 	{
 		iDefenderRoll = /*200*/ GC.getAIR_STRIKE_SAME_STRENGTH_POSSIBLE_EXTRA_DEFENSE_DAMAGE();
 		iDefenderRoll -= 1;	// Subtract 1 here, because this is the amount normally "lost" when doing a rand roll
-#ifndef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
 		iDefenderRoll *= iDefenderDamageRatio;
 		iDefenderRoll /= GetMaxHitPoints();
-#endif
 		iDefenderRoll /= 2;	// The divide by 2 is to provide the average damage
 	}
 	iDefenderDamage += iDefenderRoll;
-#ifdef NQM_COMBAT_RNG_USE_BINOM_RNG_OPTION
-	iDefenderDamage = MAX(1, MIN(iDefenderDamage, GC.getMAX_HIT_POINTS() * 100)) * iDefenderDamageRatio / GetMaxHitPoints();
-#endif
 
 	double fStrengthRatio = (double(iDefenderStrength) / iAttackerStrength);
 
@@ -17416,29 +15710,15 @@ void CvCity::DoNearbyEnemy()
 		return;
 
 	int iSearchRange = GC.getCITY_ATTACK_RANGE();
-#ifndef AUI_HEXSPACE_DX_LOOPS
 	CvPlot* pBestPlot = NULL;
-#endif
 
 	bool bFoundEnemy = false;
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iSearchRange; iDY <= iSearchRange; iDY++)
-	{
-		iMaxDX = iSearchRange - MAX(0, iDY);
-		for (iDX = -iSearchRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int iDX = -(iSearchRange); iDX <= iSearchRange && !pBestPlot; iDX++)
 	{
 		for(int iDY = -(iSearchRange); iDY <= iSearchRange && !pBestPlot; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iSearchRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -17895,11 +16175,7 @@ void CvCity::IncrementUnitStatCount(CvUnit* pUnit)
 
 //	--------------------------------------------------------------------------------
 // Check to see if all the units have been built
-#ifdef AUI_CONSTIFY
-bool CvCity::AreAllUnitsBuilt() const
-#else
 bool CvCity::AreAllUnitsBuilt()
-#endif
 {
 	int iI;
 	DEBUG_VARIABLE(iI);

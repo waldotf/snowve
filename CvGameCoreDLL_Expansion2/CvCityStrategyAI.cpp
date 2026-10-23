@@ -227,19 +227,10 @@ CvAICityStrategyEntry* CvAICityStrategies::GetEntry(int index)
 //=====================================
 
 /// defining static
-#ifdef AUI_WARNING_FIXES
-unsigned int CvCityStrategyAI::m_acBestYields[NUM_YIELD_TYPES][NUM_CITY_PLOTS] = {};
-#else
 unsigned char  CvCityStrategyAI::m_acBestYields[NUM_YIELD_TYPES][NUM_CITY_PLOTS];
-#endif
 
 /// Constructor
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-CvCityStrategyAI::CvCityStrategyAI(CvCity* pCity):
-	m_pCity(pCity),
-#else
 CvCityStrategyAI::CvCityStrategyAI():
-#endif
 	m_pabUsingCityStrategy(NULL),
 	m_paiTurnCityStrategyAdopted(NULL),
 	m_aiTempFlavors(NULL),
@@ -247,13 +238,6 @@ CvCityStrategyAI::CvCityStrategyAI():
 	m_pUnitProductionAI(NULL),
 	m_pProjectProductionAI(NULL),
 	m_pProcessProductionAI(NULL),
-#ifdef AUI_WARNING_FIXES
-	m_pAICityStrategies(NULL),
-	m_eSpecialization(NO_CITY_SPECIALIZATION),
-	m_eDefaultSpecialization(NO_CITY_SPECIALIZATION),
-	m_asBestYieldAverageTimes100(),
-	m_asYieldDeltaTimes100(),
-#endif
 	m_eFocusYield((YieldTypes)NO_YIELD)
 {
 }
@@ -398,19 +382,10 @@ void CvCityStrategyAI::FlavorUpdate()
 	// Broadcast to our sub AI objects
 	for(int iFlavor = 0; iFlavor < GC.getNumFlavorTypes(); iFlavor++)
 	{
-#ifdef AUI_CITYSTRATEGY_FIX_CHOOSE_PRODUCTION_PUPPETS_NULLIFY_BARRACKS
-		if (GetCity()->IsPuppet() && (FlavorTypes)iFlavor == (FlavorTypes)GC.getInfoTypeForString("FLAVOR_MILITARY_TRAINING"))
-			continue;
-#endif
 		int iFlavorValue = GetLatestFlavorValue((FlavorTypes)iFlavor);// m_piLatestFlavorValues[iFlavor];
 
-#ifdef AUI_BUILDING_PRODUCTION_AI_CONSIDER_FREE_STUFF
-		m_pUnitProductionAI->AddFlavorWeights((FlavorTypes)iFlavor, iFlavorValue);
-#endif
 		m_pBuildingProductionAI->AddFlavorWeights((FlavorTypes)iFlavor, iFlavorValue);
-#ifndef AUI_BUILDING_PRODUCTION_AI_CONSIDER_FREE_STUFF
 		m_pUnitProductionAI->AddFlavorWeights((FlavorTypes)iFlavor, iFlavorValue);
-#endif
 		m_pProjectProductionAI->AddFlavorWeights((FlavorTypes)iFlavor, iFlavorValue);
 		m_pProcessProductionAI->AddFlavorWeights((FlavorTypes)iFlavor, iFlavorValue);
 	}
@@ -428,11 +403,7 @@ void CvCityStrategyAI::UpdateFlavorsForNewCity()
 	}
 
 	// Go through all Player strategies and for the active ones apply the Flavors
-#ifdef AUI_WARNING_FIXES
-	for (uint iStrategyLoop = 0; iStrategyLoop < GC.getNumEconomicAIStrategyInfos(); iStrategyLoop++)
-#else
 	for(int iStrategyLoop = 0; iStrategyLoop < GC.getNumEconomicAIStrategyInfos(); iStrategyLoop++)
-#endif
 	{
 		EconomicAIStrategyTypes eStrategy = (EconomicAIStrategyTypes) iStrategyLoop;
 		CvEconomicAIStrategyXMLEntry* pStrategy = GC.getEconomicAIStrategyInfo(eStrategy);
@@ -449,11 +420,7 @@ void CvCityStrategyAI::UpdateFlavorsForNewCity()
 			}
 		}
 	}
-#ifdef AUI_WARNING_FIXES
-	for (uint iStrategyLoop = 0; iStrategyLoop < GC.getNumMilitaryAIStrategyInfos(); iStrategyLoop++)
-#else
 	for(int iStrategyLoop = 0; iStrategyLoop < GC.getNumMilitaryAIStrategyInfos(); iStrategyLoop++)
-#endif
 	{
 		MilitaryAIStrategyTypes eStrategy = (MilitaryAIStrategyTypes) iStrategyLoop;
 		CvMilitaryAIStrategyXMLEntry* pStrategy = GC.getMilitaryAIStrategyInfo(eStrategy);
@@ -762,12 +729,7 @@ double CvCityStrategyAI::GetDeficientYieldValue(YieldTypes eYieldType)
 void CvCityStrategyAI::ChooseProduction(bool bUseAsyncRandom, BuildingTypes eIgnoreBldg /* = NO_BUILDING */, UnitTypes eIgnoreUnit/*  = NO_UNIT */)
 {
 	RandomNumberDelegate fcn;
-#ifdef AUI_WARNING_FIXES
-	uint iBldgLoop, iUnitLoop, iProjectLoop, iProcessLoop;
-	int iTempWeight;
-#else
 	int iBldgLoop, iUnitLoop, iProjectLoop, iProcessLoop, iTempWeight;
-#endif
 	CvCityBuildable buildable;
 	CvCityBuildable selection;
 	UnitTypes eUnitForOperation;
@@ -859,32 +821,6 @@ void CvCityStrategyAI::ChooseProduction(bool bUseAsyncRandom, BuildingTypes eIgn
 		}
 	}
 
-#ifdef AUI_CITYSTRATEGY_FIX_CHOOSE_PRODUCTION_SLIDING_LOGISTIC_MAINTENANCE_SCALE
-	bool bCapitolConnectedHasHarbor = false;
-	if (GetCity()->IsPuppet() && !GetCity()->IsRouteToCapitalConnected())
-	{
-		int iLoop;
-		const CvPlayer* pPlayer = GetCity()->GetPlayer();
-		const CvCity* pLoopCity;
-		for (uint uiBuildingTypes = 0; uiBuildingTypes < GC.GetGameBuildings()->GetNumBuildings(); uiBuildingTypes++)
-		{
-			const BuildingTypes eHarborBuilding = static_cast<BuildingTypes>(uiBuildingTypes);
-			CvBuildingEntry* pkHarborBuildingInfo = GC.getBuildingInfo(eHarborBuilding);
-			if (pkHarborBuildingInfo && pkHarborBuildingInfo->AllowsWaterRoutes())
-			{
-				for (pLoopCity = pPlayer->firstCity(&iLoop); pLoopCity != NULL; pLoopCity = pPlayer->nextCity(&iLoop))
-				{
-					if (pLoopCity->IsRouteToCapitalConnected() && pLoopCity->GetCityBuildings()->GetNumActiveBuilding(eHarborBuilding) > 0)
-					{
-						bCapitolConnectedHasHarbor = true;
-						goto EndHarborLoop;
-					}
-				}
-			}
-		}
-	}
-EndHarborLoop:;
-#endif
 
 	// Loop through adding the available buildings
 	for(iBldgLoop = 0; iBldgLoop < GC.GetGameBuildings()->GetNumBuildings(); iBldgLoop++)
@@ -897,11 +833,7 @@ EndHarborLoop:;
 			continue;
 
 		// Make sure this building can be built now
-#ifdef AUI_WARNING_FIXES
-		if (iBldgLoop != uint(eIgnoreBldg) && m_pCity->canConstruct(eLoopBuilding))
-#else
 		if(iBldgLoop != eIgnoreBldg && m_pCity->canConstruct(eLoopBuilding))
-#endif
 		{
 			buildable.m_eBuildableType = CITY_BUILDABLE_BUILDING;
 			buildable.m_iIndex = iBldgLoop;
@@ -951,19 +883,14 @@ EndHarborLoop:;
 				if(!pDiploAI  || !pDiploAI->IsGoingForDiploVictory() || kPlayer.GetTreasury()->GetGold() < iNumberOfPlayersWeNeedToBuyOff * 500)
 				{
 					iTempWeight = 0;
-#ifdef AUI_CITYSTRATEGY_PUPPETS_ALLOW_BAD_BUILDS_IF_NO_OTHER_CHOICE
-					continue;
-#endif
 				}
 			}
 
-#ifdef NQM_AI_GIMP_NO_WORLD_WONDERS
 			if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_WORLD_WONDER") && isWorldWonderClass(pkBuildingInfo->GetBuildingClassInfo()))
 			{
 				iTempWeight = 0;
 				continue;
 			}
-#endif
 
 			// If the City is a puppet, it avoids Wonders (because the human can't change it if he wants to build it somewhere else!)
 			if(GetCity()->IsPuppet())
@@ -973,43 +900,17 @@ EndHarborLoop:;
 				if(isWorldWonderClass(kBuildingClassInfo) || isTeamWonderClass(kBuildingClassInfo) || isNationalWonderClass(kBuildingClassInfo) || isLimitedWonderClass(kBuildingClassInfo))
 				{
 					iTempWeight = 0;
-#ifdef AUI_CITYSTRATEGY_PUPPETS_ALLOW_BAD_BUILDS_IF_NO_OTHER_CHOICE
-					continue;
-#endif
 				}
-#ifndef AUI_CITYSTRATEGY_FIX_CHOOSE_PRODUCTION_PUPPETS_NULLIFY_BARRACKS
 				// it also avoids military training buildings - since it can't build units
 				if(pkBuildingInfo->GetDomainFreeExperience(DOMAIN_LAND))
 				{
 					iTempWeight = 0;
 				}
-#endif
-#ifdef AUI_CITYSTRATEGY_FIX_CHOOSE_PRODUCTION_SLIDING_LOGISTIC_MAINTENANCE_SCALE
-				int iEffectiveMaintenanceT100 = pkBuildingInfo->GetGoldMaintenance() * (100 + GetCity()->GetPlayer()->GetBuildingGoldMaintenanceMod());
-				int iBonusGoldFromYield = pkBuildingInfo->GetYieldChange(YIELD_GOLD) + GetCity()->getPopulation() * pkBuildingInfo->GetYieldChangePerPop(YIELD_GOLD);
-				iBonusGoldFromYield += GetCity()->GetCityBuildings()->GetBuildingYieldChange((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType(), YIELD_GOLD);
-				iBonusGoldFromYield *= GetCity()->getYieldRateModifier(YIELD_GOLD) + pkBuildingInfo->GetYieldModifier(YIELD_GOLD);
-				iEffectiveMaintenanceT100 -= iBonusGoldFromYield;
-
-				int iBonusGoldFromModifier = GetCity()->getBaseYieldRate(YIELD_GOLD) * 100;
-				iBonusGoldFromModifier += GetCity()->GetYieldPerPopTimes100(YIELD_GOLD) * GetCity()->getPopulation();
-				iBonusGoldFromModifier += GetCity()->GetYieldPerReligionTimes100(YIELD_GOLD) * GetCity()->GetCityReligions()->GetNumReligionsWithFollowers();
-				iBonusGoldFromModifier *= pkBuildingInfo->GetYieldModifier(YIELD_GOLD);
-				iEffectiveMaintenanceT100 -= iBonusGoldFromModifier;
-
-				if (bCapitolConnectedHasHarbor && pkBuildingInfo->AllowsWaterRoutes())
-				{
-					iEffectiveMaintenanceT100 -= GetCity()->GetPlayer()->GetTreasury()->GetCityConnectionRouteGoldTimes100(GetCity());
-				}
-				
-				iTempWeight *= int(2.0 / (1.0 + exp(double(iEffectiveMaintenanceT100) / 200.0)) + 0.5);
-#else
 				// they also like stuff that won't burden the empire with maintenance costs
 				if(pkBuildingInfo->GetGoldMaintenance() == 0)
 				{
 					iTempWeight *= 2;
 				}
-#endif
 				// and they avoid any buildings that require resources
 				int iNumResources = GC.getNumResourceInfos();
 				for(int iResourceLoop = 0; iResourceLoop < iNumResources; iResourceLoop++)
@@ -1017,14 +918,8 @@ EndHarborLoop:;
 					if(pkBuildingInfo->GetResourceQuantityRequirement(iResourceLoop) > 0)
 					{
 						iTempWeight = 0;
-#ifdef AUI_CITYSTRATEGY_PUPPETS_ALLOW_BAD_BUILDS_IF_NO_OTHER_CHOICE
-						break;
-#endif
 					}
 				}
-#ifdef AUI_CITYSTRATEGY_PUPPETS_ALLOW_BAD_BUILDS_IF_NO_OTHER_CHOICE
-				iTempWeight += 1;
-#endif
 			}
 			if(iTempWeight > 0)
 				m_Buildables.push_back(buildable, iTempWeight);
@@ -1038,11 +933,7 @@ EndHarborLoop:;
 		for(iUnitLoop = 0; iUnitLoop < GC.GetGameUnits()->GetNumUnits(); iUnitLoop++)
 		{
 			// Make sure this unit can be built now
-#ifdef AUI_WARNING_FIXES
-			if (iUnitLoop != uint(eIgnoreUnit) &&
-#else
 			if(iUnitLoop != eIgnoreUnit &&
-#endif
 			        //GC.GetGameBuildings()->GetEntry(iUnitLoop)->GetAdvisorType() != eIgnoreAdvisor &&
 			        m_pCity->canTrain((UnitTypes)iUnitLoop))
 			{
@@ -1102,10 +993,8 @@ EndHarborLoop:;
 		// Loop through adding the available projects
 		for(iProjectLoop = 0; iProjectLoop < GC.GetGameProjects()->GetNumProjects(); iProjectLoop++)
 		{
-#ifdef NQM_AI_GIMP_NO_WORLD_WONDERS
 			if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_WORLD_WONDER") && isWorldProject((ProjectTypes)iProjectLoop))
 				continue;
-#endif
 			if(m_pCity->canCreate((ProjectTypes)iProjectLoop))
 			{
 				buildable.m_eBuildableType = CITY_BUILDABLE_PROJECT;
@@ -1608,11 +1497,7 @@ void CvCityStrategyAI::UpdateBestYields()
 
 			CvCityBuildings* pCityBuildings = m_pCity->GetCityBuildings();
 			BuildingTypes eBuilding;
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#else
 			for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-#endif
 			{
 				eBuilding = (BuildingTypes) iI;
 				CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -1702,20 +1587,12 @@ void CvCityStrategyAI::UpdateBestYields()
 	m_eFocusYield = pEntry->GetYieldType();
 }
 
-#ifdef AUI_WARNING_FIXES
-unsigned int CvCityStrategyAI::GetBestYieldAverageTimes100(YieldTypes eYield)
-#else
 unsigned short CvCityStrategyAI::GetBestYieldAverageTimes100(YieldTypes eYield)
-#endif
 {
 	return m_asBestYieldAverageTimes100[eYield];
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvCityStrategyAI::GetYieldDeltaTimes100(YieldTypes eYield)
-#else
 short CvCityStrategyAI::GetYieldDeltaTimes100(YieldTypes eYield)
-#endif
 {
 	return m_asYieldDeltaTimes100[eYield];
 }
@@ -1960,11 +1837,7 @@ void CvCityStrategyAI::LogPossibleBuilds()
 }
 
 /// Log the chosen item to build
-#ifdef AUI_WARNING_FIXES
-void CvCityStrategyAI::LogCityProduction(const CvCityBuildable& buildable, bool bRush)
-#else
 void CvCityStrategyAI::LogCityProduction(CvCityBuildable buildable, bool bRush)
-#endif
 {
 	if(GC.getLogging() && GC.getAILogging())
 	{
@@ -2218,20 +2091,10 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_Landlocked(CvCity* pCity)
 bool CityStrategyAIHelpers::IsTestCityStrategy_NeedTileImprovers(AICityStrategyTypes eStrategy, CvCity* pCity)
 {
 	CvPlayer& kPlayer = GET_PLAYER(pCity->getOwner());
-#ifdef AUI_CITYSTRATEGY_DONT_EMPHASIZE_WORKERS_IF_NO_MILITARY
-	if (kPlayer.getNumMilitaryUnits() - kPlayer.GetNumUnitsWithUnitAI(UNITAI_EXPLORE) <= 0)
-	{
-		return false;
-	}
-#endif
 	int iCurrentNumCities = kPlayer.getNumCities();
 
 	int iLastTurnWorkerDisbanded = kPlayer.GetEconomicAI()->GetLastTurnWorkerDisbanded();
-#ifdef AUI_CITYSTRATEGY_FIX_TILE_IMPROVERS_LAST_DISBAND_WORKER_TURN_SCALE
-	if (iLastTurnWorkerDisbanded >= 0 && GC.getGame().getGameTurn() - iLastTurnWorkerDisbanded <= 25 * GC.getGame().getEstimateEndTurn() / 500)
-#else
 	if(iLastTurnWorkerDisbanded >= 0 && GC.getGame().getGameTurn() - iLastTurnWorkerDisbanded <= 25)
-#endif
 	{
 		return false;
 	}
@@ -2292,18 +2155,8 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_NeedTileImprovers(AICityStrategyT
 bool CityStrategyAIHelpers::IsTestCityStrategy_WantTileImprovers(AICityStrategyTypes eStrategy, CvCity* pCity)
 {
 	CvPlayer& kPlayer = GET_PLAYER(pCity->getOwner());
-#ifdef AUI_CITYSTRATEGY_DONT_EMPHASIZE_WORKERS_IF_NO_MILITARY
-	if (kPlayer.getNumMilitaryUnits() - kPlayer.GetNumUnitsWithUnitAI(UNITAI_EXPLORE) <= 0)
-	{
-		return false;
-	}
-#endif
 	int iLastTurnWorkerDisbanded = kPlayer.GetEconomicAI()->GetLastTurnWorkerDisbanded();
-#ifdef AUI_CITYSTRATEGY_FIX_TILE_IMPROVERS_LAST_DISBAND_WORKER_TURN_SCALE
-	if (iLastTurnWorkerDisbanded >= 0 && GC.getGame().getGameTurn() - iLastTurnWorkerDisbanded <= 10 * GC.getGame().getEstimateEndTurn() / 500)
-#else
 	if(iLastTurnWorkerDisbanded >= 0 && GC.getGame().getGameTurn() - iLastTurnWorkerDisbanded <= 10)
-#endif
 	{
 		return false;
 	}
@@ -2370,12 +2223,8 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_WantTileImprovers(AICityStrategyT
 						// loop through the build types to find one that we can use
 						ImprovementTypes eCorrectImprovement = NO_IMPROVEMENT;
 						BuildTypes eCorrectBuild = NO_BUILD;
-#ifdef AUI_WARNING_FIXES
-						for (uint iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#else
 						int iBuildIndex;
 						for(iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#endif
 						{
 							const BuildTypes eBuild = static_cast<BuildTypes>(iBuildIndex);
 							CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
@@ -2475,29 +2324,15 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_WantTileImprovers(AICityStrategyT
 bool CityStrategyAIHelpers::IsTestCityStrategy_EnoughTileImprovers(AICityStrategyTypes eStrategy, CvCity* pCity)
 {
 	CvPlayer& kPlayer = GET_PLAYER(pCity->getOwner());
-#ifdef AUI_CITYSTRATEGY_DONT_EMPHASIZE_WORKERS_IF_NO_MILITARY
-	if (kPlayer.getNumMilitaryUnits() - kPlayer.GetNumUnitsWithUnitAI(UNITAI_EXPLORE) <= 0)
-	{
-		return true;
-	}
-#endif
 	int iLastTurnWorkerDisbanded = kPlayer.GetEconomicAI()->GetLastTurnWorkerDisbanded();
-#ifdef AUI_CITYSTRATEGY_FIX_TILE_IMPROVERS_LAST_DISBAND_WORKER_TURN_SCALE
-	if (iLastTurnWorkerDisbanded >= 0 && GC.getGame().getGameTurn() - iLastTurnWorkerDisbanded <= 10 * GC.getGame().getEstimateEndTurn() / 500)
-#else
 	if(iLastTurnWorkerDisbanded >= 0 && GC.getGame().getGameTurn() - iLastTurnWorkerDisbanded <= 10)
-#endif
 	{
 		return true;
 	}
 
 	AICityStrategyTypes eNeedImproversStrategy = (AICityStrategyTypes) GC.getInfoTypeForString("AICITYSTRATEGY_NEED_TILE_IMPROVERS");
 
-#ifdef AUI_WARNING_FIXES
-	if (eNeedImproversStrategy != NO_AICITYSTRATEGY)
-#else
 	if(eNeedImproversStrategy != NO_ECONOMICAISTRATEGY)
-#endif
 	{
 		if(pCity->GetCityStrategyAI()->IsUsingCityStrategy(eNeedImproversStrategy))
 			return false;
@@ -2624,11 +2459,7 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_EnoughNavalTileImprovement(CvCity
 {
 	AICityStrategyTypes eStrategyNeedNavalTileImprovement = (AICityStrategyTypes) GC.getInfoTypeForString("AICITYSTRATEGY_NEED_NAVAL_TILE_IMPROVEMENT");
 
-#ifdef AUI_WARNING_FIXES
-	if (eStrategyNeedNavalTileImprovement != NO_AICITYSTRATEGY)
-#else
 	if(eStrategyNeedNavalTileImprovement != NO_ECONOMICAISTRATEGY)
-#endif
 	{
 		if(!pCity->GetCityStrategyAI()->IsUsingCityStrategy(eStrategyNeedNavalTileImprovement))
 		{
@@ -2885,23 +2716,11 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_HillCity(CvCity* pCity)
 	int iNumHills = 0;
 	CvPlot* pPlot = pCity->plot();
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(pPlot->getX(), pPlot->getY(), iDX, iDY);
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iRange);
-#endif
 			if(pLoopPlot)
 			{
 				if(pLoopPlot->isHills() && pLoopPlot->getOwner() == pPlot->getOwner())
@@ -2948,23 +2767,11 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_ForestCity(CvCity* pCity)
 	int iNumForests = 0;
 	CvPlot* pPlot = pCity->plot();
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(pPlot->getX(), pPlot->getY(), iDX, iDY);
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iRange);
-#endif
 			if(pLoopPlot)
 			{
 				// FEATURE_FOREST seems dubious to me...
@@ -2991,23 +2798,11 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_JungleCity(CvCity* pCity)
 	int iNumJungles = 0;
 	CvPlot* pPlot = pCity->plot();
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pLoopPlot;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(pPlot->getX(), pPlot->getY(), iDX, iDY);
-#else
 	for(int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iRange);
-#endif
 			if(pLoopPlot)
 			{
 				// FEATURE_JUNGLE seems dubious to me...
@@ -3138,11 +2933,7 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_GoodGPCity(CvCity* pCity)
 
 	int iTotalGPPChange = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iSpecialistLoop = 0; iSpecialistLoop < GC.getNumSpecialistInfos(); iSpecialistLoop++)
-#else
 	for (int iSpecialistLoop = 0; iSpecialistLoop < GC.getNumSpecialistInfos(); iSpecialistLoop++)
-#endif
 	{
 		const SpecialistTypes eSpecialist = static_cast<SpecialistTypes>(iSpecialistLoop);
 		CvSpecialistInfo* pkSpecialistInfo = GC.getSpecialistInfo(eSpecialist);
@@ -3186,13 +2977,11 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_GoodGPCity(CvCity* pCity)
 					else if((UnitClassTypes)pkSpecialistInfo->getGreatPeopleUnitClass() == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
 					{
 						iMod += pCity->GetPlayer()->getGreatMusicianRateModifier();
-#ifdef NQ_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER_FROM_POLICIES
 						int iProductionToGreatMusiciansModifier = pCity->GetPlayer()->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER);
 						if (iProductionToGreatMusiciansModifier > 0)
 						{
 							iMod += pCity->GetPlayer()->calculateTotalYield(YIELD_PRODUCTION) * iProductionToGreatMusiciansModifier / 100;
 						}
-#endif
 					}
 					else if((UnitClassTypes)pkSpecialistInfo->getGreatPeopleUnitClass() == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
 					{
@@ -3304,18 +3093,10 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_NeedCultureBuilding(CvCity *pCity
 bool CityStrategyAIHelpers::IsTestCityStrategy_NeedTourismBuilding(CvCity *pCity)
 {
 	int iTourismValue = 0;
-#ifdef AUI_WARNING_FIXES
-	const CvCityCulture* pCityCulture = pCity->GetCityCulture();
-	iTourismValue += pCityCulture->GetCultureFromWonders();
-	iTourismValue += pCityCulture->GetCultureFromNaturalWonders();
-	iTourismValue += pCityCulture->GetCultureFromImprovements();
-	iTourismValue += pCityCulture->GetBaseTourism();
-#else
 	iTourismValue += pCity->GetCityCulture()->GetCultureFromWonders();
 	iTourismValue += pCity->GetCityCulture()->GetCultureFromNaturalWonders();
 	iTourismValue += pCity->GetCityCulture()->GetCultureFromImprovements();
 	iTourismValue += pCity->GetCityCulture()->GetBaseTourism();
-#endif
 
 	if (iTourismValue > 10)
 	{
@@ -3327,10 +3108,6 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_NeedTourismBuilding(CvCity *pCity
 
 bool CityStrategyAIHelpers::IsTestCityStrategy_GoodAirliftCity(CvCity *pCity)
 {
-#ifdef AUI_WARNING_FIXES
-	if (!pCity)
-		return false;
-#endif
 	if (pCity->isCapital())
 	{
 		return true;
@@ -3338,13 +3115,7 @@ bool CityStrategyAIHelpers::IsTestCityStrategy_GoodAirliftCity(CvCity *pCity)
 
 	CvPlayer &kPlayer = GET_PLAYER(pCity->getOwner());
 	CvCity *pCapital = kPlayer.getCapitalCity();
-#ifdef AUI_WARNING_FIXES
-	if (!pCapital)
-		return false;
-	if (pCity->getArea() != pCapital->getArea())
-#else
 	if (pCity && pCity->getArea() != pCapital->getArea())
-#endif
 	{
 		return true;
 	}
