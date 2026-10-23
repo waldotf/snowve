@@ -454,7 +454,7 @@ void CvBuilderTaskingAI::ConnectCitiesToCapital(CvCity* pPlayerCapital, CvCity* 
 		}
 		else if(m_pPlayer->calculateGoldRate() + iProfit >= 0)
 		{
-			sValue = pTargetCity->getYieldRate(YIELD_PRODUCTION, false) * GC.getINDUSTRIAL_ROUTE_PRODUCTION_MOD();
+			sValue = (short)(pTargetCity->getYieldRate(YIELD_PRODUCTION, false) * GC.getINDUSTRIAL_ROUTE_PRODUCTION_MOD());
 		}
 		else
 		{
@@ -466,7 +466,7 @@ void CvBuilderTaskingAI::ConnectCitiesToCapital(CvCity* pPlayerCapital, CvCity* 
 #ifdef AUI_WARNING_FIXES
 		sValue = MIN(GC.getMINOR_CIV_ROUTE_QUEST_WEIGHT() / iPlotsNeeded, MAX_INT);
 #else
-		sValue = min(GC.getMINOR_CIV_ROUTE_QUEST_WEIGHT() / iPlotsNeeded, MAX_SHORT);
+		sValue = (short)(min(GC.getMINOR_CIV_ROUTE_QUEST_WEIGHT() / iPlotsNeeded, MAX_SHORT));
 #endif
 	}
 	else // normal route
@@ -493,7 +493,7 @@ void CvBuilderTaskingAI::ConnectCitiesToCapital(CvCity* pPlayerCapital, CvCity* 
 #ifdef AUI_WARNING_FIXES
 		sValue = MIN(iValue, MAX_INT);
 #else
-		sValue = min(iValue, MAX_SHORT);
+		sValue = (short)min(iValue, MAX_SHORT);
 #endif
 	}
 
@@ -772,8 +772,8 @@ bool CvBuilderTaskingAI::EvaluateBuilder(CvUnit* pUnit, BuilderDirective* paDire
 	{
 		paDirectives[0].m_eDirective = BuilderDirective::BUILD_IMPROVEMENT;
 		paDirectives[0].m_eBuild = pUnit->getBuildType();
-		paDirectives[0].m_sX = pUnit->getX();
-		paDirectives[0].m_sY = pUnit->getY();
+		paDirectives[0].m_sX = (short)pUnit->getX();
+		paDirectives[0].m_sY = (short)pUnit->getY();
 		//inDirective.m_sGoldCost = 0;
 		paDirectives[0].m_sMoveTurnsAway = 0;
 		return true;
@@ -1213,10 +1213,10 @@ void CvBuilderTaskingAI::AddImprovingResourcesDirectives(CvUnit* pUnit, CvPlot* 
 		directive.m_eDirective = eDirectiveType;
 		directive.m_eBuild = eBuild;
 		directive.m_eResource = eResource;
-		directive.m_sX = pPlot->getX();
-		directive.m_sY = pPlot->getY();
+		directive.m_sX = (short)pPlot->getX();
+		directive.m_sY = (short)pPlot->getY();
 		//directive.m_iGoldCost = m_pPlayer->getBuildCost(pPlot, eBuild);
-		directive.m_sMoveTurnsAway = iMoveTurnsAway;
+		directive.m_sMoveTurnsAway = (short)iMoveTurnsAway;
 
 		if(m_bLogging)
 		{
@@ -1618,9 +1618,9 @@ void CvBuilderTaskingAI::AddImprovingPlotsDirectives(CvUnit* pUnit, CvPlot* pPlo
 		directive.m_eDirective = eDirectiveType;
 		directive.m_eBuild = eBuild;
 		directive.m_eResource = NO_RESOURCE;
-		directive.m_sX = pPlot->getX();
-		directive.m_sY = pPlot->getY();
-		directive.m_sMoveTurnsAway = iMoveTurnsAway;
+		directive.m_sX = (short)pPlot->getX();
+		directive.m_sY = (short)pPlot->getY();
+		directive.m_sMoveTurnsAway = (short)iMoveTurnsAway;
 
 		if(m_bLogging)
 		{
@@ -2016,9 +2016,9 @@ void CvBuilderTaskingAI::AddRouteDirectives(CvUnit* pUnit, CvPlot* pPlot, int iM
 	directive.m_eDirective = eDirectiveType;
 	directive.m_eBuild = eRouteBuild;
 	directive.m_eResource = NO_RESOURCE;
-	directive.m_sX = pPlot->getX();
-	directive.m_sY = pPlot->getY();
-	directive.m_sMoveTurnsAway = iMoveTurnsAway;
+	directive.m_sX = (short)pPlot->getX();
+	directive.m_sY = (short)pPlot->getY();
+	directive.m_sMoveTurnsAway = (short)iMoveTurnsAway;
 
 	if(m_bLogging)
 	{
@@ -2269,10 +2269,10 @@ void CvBuilderTaskingAI::AddChopDirectives(CvUnit* pUnit, CvPlot* pPlot, int iMo
 		directive.m_eDirective = BuilderDirective::CHOP;
 		directive.m_eBuild = eChopBuild;
 		directive.m_eResource = NO_RESOURCE;
-		directive.m_sX = pPlot->getX();
-		directive.m_sY = pPlot->getY();
+		directive.m_sX = (short)pPlot->getX();
+		directive.m_sY = (short)pPlot->getY();
 		//directive.m_iGoldCost = m_pPlayer->getBuildCost(pPlot, eChopBuild);
-		directive.m_sMoveTurnsAway = iMoveTurnsAway;
+		directive.m_sMoveTurnsAway = (short)iMoveTurnsAway;
 
 		if(m_bLogging)
 		{
@@ -2358,9 +2358,9 @@ void CvBuilderTaskingAI::AddRemoveUselessRoadDirectives(CvUnit* pUnit, CvPlot* p
 		directive.m_eDirective = BuilderDirective::REMOVE_ROAD;
 		directive.m_eBuild = eRemoveRouteBuild;
 		directive.m_eResource = NO_RESOURCE;
-		directive.m_sX = pPlot->getX();
-		directive.m_sY = pPlot->getY();
-		directive.m_sMoveTurnsAway = iMoveTurnsAway;
+		directive.m_sX = (short)pPlot->getX();
+		directive.m_sY = (short)pPlot->getY();
+		directive.m_sMoveTurnsAway = (short)iMoveTurnsAway;
 
 		m_aDirectives.push_back(directive, iWeight);
 	}
@@ -2401,9 +2401,9 @@ void CvBuilderTaskingAI::AddScrubFalloutDirectives(CvUnit* pUnit, CvPlot* pPlot,
 		directive.m_eDirective = BuilderDirective::CHOP;
 		directive.m_eBuild = m_eFalloutRemove;
 		directive.m_eResource = NO_RESOURCE;
-		directive.m_sX = pPlot->getX();
-		directive.m_sY = pPlot->getY();
-		directive.m_sMoveTurnsAway = iMoveTurnsAway;
+		directive.m_sX = (short)pPlot->getX();
+		directive.m_sY = (short)pPlot->getY();
+		directive.m_sMoveTurnsAway = (short)iMoveTurnsAway;
 		m_aDirectives.push_back(directive, iWeight);
 	}
 }

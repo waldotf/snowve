@@ -301,7 +301,7 @@ void CvGame::init(HandicapTypes eHandicap)
 #ifdef AUI_WARNING_FIXES
 				szRandomPassword[i] = char(getJonRandNum(128, "Random Keyword"));
 #else
-				szRandomPassword[i] = getJonRandNum(128, "Random Keyword");
+				szRandomPassword[i] = (char)getJonRandNum(128, "Random Keyword");
 #endif
 			}
 			szRandomPassword[iPasswordSize-1] = 0;

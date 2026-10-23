@@ -1481,7 +1481,7 @@ bool GetGUIDSegment(const char* pszGUID, uint* puiIndex, T& kDest)
 #ifdef AUI_WARNING_FIXES
 				kDest = T((kDest * 16) + uiValue);
 #else
-				kDest = (kDest * 16) + uiValue;
+				kDest = (unsigned char)((kDest * 16) + uiValue);
 #endif
 			else
 				return false;

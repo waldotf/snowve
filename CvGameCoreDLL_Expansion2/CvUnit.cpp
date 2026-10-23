@@ -16092,7 +16092,7 @@ int CvUnit::GetCycleOrder() const
 void CvUnit::SetCycleOrder(int iNewValue)
 {
 	VALIDATE_OBJECT
-	m_iCycleOrder = iNewValue;
+	m_iCycleOrder = (short)iNewValue;
 }
 
 

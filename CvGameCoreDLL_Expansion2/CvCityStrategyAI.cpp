@@ -1570,7 +1570,7 @@ void CvCityStrategyAI::UpdateBestYields()
 			YieldTypes eYield = (YieldTypes)iYield;
 			int iYieldAmount = pPlot->getYield(eYield);
 
-			m_acBestYields[iYield][uiPlotsEvaluated] = iYieldAmount;
+			m_acBestYields[iYield][uiPlotsEvaluated] = (unsigned char)iYieldAmount;
 		}
 		uiPlotsEvaluated++;
 	}
@@ -1628,7 +1628,7 @@ void CvCityStrategyAI::UpdateBestYields()
 			iYieldSum += iCityYieldSum * 100;
 		}
 
-		m_asBestYieldAverageTimes100[iYield] = iYieldSum / iSlotsToEvaluate;
+		m_asBestYieldAverageTimes100[iYield] = (unsigned short)(iYieldSum / iSlotsToEvaluate);
 
 		CvAssertMsg(m_asBestYieldAverageTimes100[iYield] < 750, "Crazy high yield");
 	}
@@ -1696,7 +1696,7 @@ void CvCityStrategyAI::UpdateBestYields()
 
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
-		m_asYieldDeltaTimes100[iYield] = m_asBestYieldAverageTimes100[iYield] - pEntry->GetYieldTargetTimes100((YieldTypes)iYield);
+		m_asYieldDeltaTimes100[iYield] = (short)(m_asBestYieldAverageTimes100[iYield] - pEntry->GetYieldTargetTimes100((YieldTypes)iYield));
 	}
 
 	m_eFocusYield = pEntry->GetYieldType();

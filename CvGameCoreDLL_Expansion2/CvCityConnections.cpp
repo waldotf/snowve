@@ -345,7 +345,7 @@ void CvCityConnections::UpdateRouteInfo(void)
 				//	continue;
 				//}
 
-				pRouteInfo->m_cPassEval = iPass + 1;
+				pRouteInfo->m_cPassEval = (char)(iPass + 1);
 
 				if(iPass == 0)  // check water route
 				{

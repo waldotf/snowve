@@ -142,7 +142,7 @@ void CvBarbarians::DoCampActivationNotice(CvPlot* pPlot)
 		iNumTurnsToSpawn /= 100;
 	}
 
-	m_aiPlotBarbCampSpawnCounter[pPlot->GetPlotIndex()] = iNumTurnsToSpawn;
+	m_aiPlotBarbCampSpawnCounter[pPlot->GetPlotIndex()] = (short)iNumTurnsToSpawn;
 }
 
 //	--------------------------------------------------------------------------------
@@ -154,7 +154,7 @@ void CvBarbarians::DoCampAttacked(CvPlot* pPlot)
 	// Halve the amount of time to spawn
 	int iNewValue = iCounter / 2;
 
-	m_aiPlotBarbCampSpawnCounter[pPlot->GetPlotIndex()] = iNewValue;
+	m_aiPlotBarbCampSpawnCounter[pPlot->GetPlotIndex()] = (short)iNewValue;
 }
 
 //	---------------------------------------------------------------------------

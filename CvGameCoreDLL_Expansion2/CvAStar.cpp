@@ -223,8 +223,8 @@ void CvAStar::Initialize(int iColumns, int iRows, bool bWrapX, bool bWrapY, CvAP
 #ifndef AUI_ASTAR_REMOVE_MALLOC
 			new(&m_ppaaNodes[iI][iJ]) CvAStarNode();
 #endif
-			m_ppaaNodes[iI][iJ].m_iX = iI;
-			m_ppaaNodes[iI][iJ].m_iY = iJ;
+			m_ppaaNodes[iI][iJ].m_iX = (short)iI;
+			m_ppaaNodes[iI][iJ].m_iY = (short)iJ;
 #ifdef AUI_ASTAR_CACHE_PLOTS_AT_NODES
 			m_ppaaNodes[iI][iJ].m_pPlot = GC.getMap().plot(iI, iJ);
 #endif
@@ -4020,8 +4020,8 @@ void CvTwoLayerPathFinder::Initialize(int iColumns, int iRows, bool bWrapX, bool
 		m_ppaaPartialMoveNodes[iI] = FNEW(CvAStarNode[m_iRows], c_eCiv5GameplayDLL, 0);
 		for(iJ = 0; iJ < m_iRows; iJ++)
 		{
-			m_ppaaPartialMoveNodes[iI][iJ].m_iX = iI;
-			m_ppaaPartialMoveNodes[iI][iJ].m_iY = iJ;
+			m_ppaaPartialMoveNodes[iI][iJ].m_iX = (short)iI;
+			m_ppaaPartialMoveNodes[iI][iJ].m_iY = (short)iJ;
 #ifdef AUI_ASTAR_CACHE_PLOTS_AT_NODES
 			m_ppaaPartialMoveNodes[iI][iJ].m_pPlot = GC.getMap().plot(iI, iJ);
 #endif

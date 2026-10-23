@@ -206,8 +206,8 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	// Uninit class
 	uninit();
 
-	m_iX = iX;
-	m_iY = iY;
+	m_iX = (short)iX;
+	m_iY = (short)iY;
 	m_iArea = FFreeList::INVALID_INDEX;
 	m_iLandmass = FFreeList::INVALID_INDEX;
 	m_iFeatureVariety = 0;
@@ -4799,7 +4799,7 @@ void CvPlot::setOwnershipDuration(int iNewValue)
 	{
 		bOldOwnershipScore = isOwnershipScore();
 
-		m_iOwnershipDuration = iNewValue;
+		m_iOwnershipDuration = (short)iNewValue;
 		CvAssert(getOwnershipDuration() >= 0);
 
 		if(bOldOwnershipScore != isOwnershipScore())
@@ -4833,7 +4833,7 @@ int CvPlot::getImprovementDuration() const
 //	--------------------------------------------------------------------------------
 void CvPlot::setImprovementDuration(int iNewValue)
 {
-	m_iImprovementDuration = iNewValue;
+	m_iImprovementDuration = (short)iNewValue;
 	CvAssert(getImprovementDuration() >= 0);
 }
 
@@ -4889,7 +4889,7 @@ int CvPlot::getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlaye
 //	--------------------------------------------------------------------------------
 void CvPlot::setUpgradeProgress(int iNewValue)
 {
-	m_iUpgradeProgress = iNewValue;
+	m_iUpgradeProgress = (short)iNewValue;
 	CvAssert(getUpgradeProgress() >= 0);
 }
 
@@ -4930,7 +4930,7 @@ int CvPlot::getNumMajorCivsRevealed() const
 //	--------------------------------------------------------------------------------
 void CvPlot::setNumMajorCivsRevealed(int iNewValue)
 {
-	m_iNumMajorCivsRevealed = iNewValue;
+	m_iNumMajorCivsRevealed = (char)iNewValue;
 	CvAssert(getNumMajorCivsRevealed() >= 0);
 }
 
@@ -4959,7 +4959,7 @@ int CvPlot::isCityRadius() const
 //	--------------------------------------------------------------------------------
 void CvPlot::changeCityRadiusCount(int iChange)
 {
-	m_iCityRadiusCount = (m_iCityRadiusCount + iChange);
+	m_iCityRadiusCount = (char)((m_iCityRadiusCount + iChange));
 	CvAssert(getCityRadiusCount() >= 0);
 }
 
@@ -5019,7 +5019,7 @@ void CvPlot::setNEOfRiver(bool bNewValue, FlowDirectionTypes eRiverDir)
 		}
 
 		CvAssertMsg(eRiverDir == FLOWDIRECTION_NORTHWEST || eRiverDir == FLOWDIRECTION_SOUTHEAST || eRiverDir == NO_FLOWDIRECTION, "invalid parameter");
-		m_eRiverSWFlowDirection = eRiverDir;
+		m_eRiverSWFlowDirection = (char)eRiverDir;
 	}
 }
 
@@ -5065,7 +5065,7 @@ void CvPlot::setWOfRiver(bool bNewValue, FlowDirectionTypes eRiverDir)
 		}
 
 		CvAssertMsg(eRiverDir == FLOWDIRECTION_NORTH || eRiverDir == FLOWDIRECTION_SOUTH || eRiverDir == NO_FLOWDIRECTION, "invalid parameter");
-		m_eRiverEFlowDirection= eRiverDir;
+		m_eRiverEFlowDirection= (char)eRiverDir;
 	}
 }
 
@@ -5111,7 +5111,7 @@ void CvPlot::setNWOfRiver(bool bNewValue, FlowDirectionTypes eRiverDir)
 		}
 
 		CvAssertMsg(eRiverDir == FLOWDIRECTION_NORTHEAST || eRiverDir == FLOWDIRECTION_SOUTHWEST || eRiverDir == NO_FLOWDIRECTION, "invalid parameter");
-		m_eRiverSEFlowDirection = eRiverDir;
+		m_eRiverSEFlowDirection = (char)eRiverDir;
 	}
 }
 
@@ -5446,7 +5446,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 			pUnitNode = headUnitNode();
 
 			// ACTUALLY CHANGE OWNERSHIP HERE
-			m_eOwner = eNewValue;
+			m_eOwner = (char)eNewValue;
 
 			setWorkingCityOverride(NULL);
 			updateWorkingCity();
@@ -5811,7 +5811,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 
 		updateSeeFromSight(false);
 
-		m_ePlotType = eNewValue;
+		m_ePlotType = (char)eNewValue;
 
 		updateYield();
 
@@ -6050,7 +6050,7 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 			updateSeeFromSight(false);
 		}
 
-		m_eTerrainType = eNewValue;
+		m_eTerrainType = (char)eNewValue;
 
 		updateYield();
 		updateImpassable();
@@ -6110,7 +6110,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		{
 			updateSeeFromSight(true);
 		}
-		m_iFeatureVariety = iVariety;
+		m_iFeatureVariety = (char)iVariety;
 
 		// Rough feature?
 		bool bRough = false;
@@ -6256,7 +6256,7 @@ void CvPlot::setResourceType(ResourceTypes eNewValue, int iResourceNum, bool bFo
 
 		}
 
-		m_eResourceType = eNewValue; // !!! Here is where we actually change the value
+		m_eResourceType = (char)eNewValue; // !!! Here is where we actually change the value
 
 		setNumResource(iResourceNum);
 
@@ -6293,7 +6293,7 @@ int CvPlot::getNumResource() const
 //	--------------------------------------------------------------------------------
 void CvPlot::setNumResource(int iNum)
 {
-	m_iResourceNum = iNum;
+	m_iResourceNum = (char)iNum;
 	CvAssert(getNumResource() >= 0);
 	FAssertMsg(getResourceType() == NO_RESOURCE || m_iResourceNum > 0, "If a plot contains a Resource it should always have a quantity of at least 1.");
 }
@@ -6526,7 +6526,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 			}
 		}
 
-		m_eImprovementType = eNewValue;
+		m_eImprovementType = (char)eNewValue;
 
 		if(getImprovementType() == NO_IMPROVEMENT)
 		{
@@ -6867,8 +6867,8 @@ void CvPlot::SetWorldAnchor(GenericWorldAnchorTypes eAnchor, int iData1)
 	GenericWorldAnchorTypes eOldAnchor = (GenericWorldAnchorTypes) m_eWorldAnchor;
 
 	// Set the new anchor
-	m_eWorldAnchor = eAnchor;
-	m_cWorldAnchorData = iData1;
+	m_eWorldAnchor = (char)eAnchor;
+	m_cWorldAnchorData = (char)iData1;
 
 	// Remove old
 	if(eOldAnchor != NO_WORLD_ANCHOR)
@@ -6947,7 +6947,7 @@ void CvPlot::setRouteType(RouteTypes eNewValue)
 		}
 
 		// Route switch here!
-		m_eRouteType = eNewValue;
+		m_eRouteType = (char)eNewValue;
 
 		// Apply new effects
 		if(isOwned() && eNewValue != NO_ROUTE && !isCity())
@@ -7074,7 +7074,7 @@ PlayerTypes CvPlot::GetPlayerThatBuiltImprovement() const
 /// Who built this Improvement?  Could be NO_PLAYER
 void CvPlot::SetPlayerThatBuiltImprovement(PlayerTypes eBuilder)
 {
-	m_ePlayerBuiltImprovement = eBuilder;
+	m_ePlayerBuiltImprovement = (char)eBuilder;
 }
 
 //	--------------------------------------------------------------------------------
@@ -7090,7 +7090,7 @@ void CvPlot::SetPlayerResponsibleForImprovement(PlayerTypes eNewValue)
 {
 	if(GetPlayerResponsibleForImprovement() != eNewValue)
 	{
-		m_ePlayerResponsibleForImprovement = eNewValue;
+		m_ePlayerResponsibleForImprovement = (char)eNewValue;
 	}
 }
 
@@ -7107,7 +7107,7 @@ void CvPlot::SetPlayerResponsibleForRoute(PlayerTypes eNewValue)
 {
 	if(GetPlayerResponsibleForRoute() != eNewValue)
 	{
-		m_ePlayerResponsibleForRoute = eNewValue;
+		m_ePlayerResponsibleForRoute = (char)eNewValue;
 	}
 }
 
@@ -7120,7 +7120,7 @@ PlayerTypes CvPlot::GetPlayerThatClearedBarbCampHere() const
 //	--------------------------------------------------------------------------------
 void CvPlot::SetPlayerThatClearedBarbCampHere(PlayerTypes eNewValue)
 {
-	m_ePlayerThatClearedBarbCampHere = eNewValue;
+	m_ePlayerThatClearedBarbCampHere = (char)eNewValue;
 }
 
 
@@ -7453,7 +7453,7 @@ int CvPlot::getReconCount() const
 //	--------------------------------------------------------------------------------
 void CvPlot::changeReconCount(int iChange)
 {
-	m_iReconCount = (m_iReconCount + iChange);
+	m_iReconCount = (char)((m_iReconCount + iChange));
 	CvAssert(getReconCount() >= 0);
 }
 
@@ -7468,7 +7468,7 @@ int CvPlot::getRiverCrossingCount() const
 //	--------------------------------------------------------------------------------
 void CvPlot::changeRiverCrossingCount(int iChange)
 {
-	m_iRiverCrossingCount = (m_iRiverCrossingCount + iChange);
+	m_iRiverCrossingCount = (char)((m_iRiverCrossingCount + iChange));
 	CvAssert(getRiverCrossingCount() >= 0);
 }
 
@@ -8461,7 +8461,7 @@ void CvPlot::changePlayerCityRadiusCount(PlayerTypes eIndex, int iChange)
 
 	if(0 != iChange)
 	{
-		m_aiPlayerCityRadiusCount[eIndex] += iChange;
+		m_aiPlayerCityRadiusCount[eIndex] = (char)(m_aiPlayerCityRadiusCount[eIndex] + iChange);
 		CvAssert(getPlayerCityRadiusCount(eIndex) >= 0);
 	}
 }
@@ -8481,7 +8481,7 @@ PlotVisibilityChangeResult CvPlot::changeVisibilityCount(TeamTypes eTeam, int iC
 	{
 		bOldVisible = isVisible(eTeam);
 
-		m_aiVisibilityCount[eTeam] += iChange;
+		m_aiVisibilityCount[eTeam] = (short)(m_aiVisibilityCount[eTeam] + iChange);
 		CvAssertFmt(m_aiVisibilityCount[eTeam]>=0, "Changing plot X:%d, Y:%d to a negative visibility", getX(), getY());
 		if (m_aiVisibilityCount[eTeam] < 0)
 			m_aiVisibilityCount[eTeam] = 0;
@@ -8671,7 +8671,7 @@ bool CvPlot::setRevealedOwner(TeamTypes eTeam, PlayerTypes eNewValue)
 
 	if(getRevealedOwner(eTeam, false) != eNewValue)
 	{
-		m_aiRevealedOwner[eTeam] = eNewValue;
+		m_aiRevealedOwner[eTeam] = (char)eNewValue;
 
 		// Let the team know we've found someone (if eNewValue IS someone)
 		if(eNewValue != NO_PLAYER)
@@ -9364,7 +9364,7 @@ bool CvPlot::setRevealedImprovementType(TeamTypes eTeam, ImprovementTypes eNewVa
 	ImprovementTypes eOldImprovementType = getRevealedImprovementType(eTeam);
 	if(eOldImprovementType != eNewValue)
 	{
-		m_aeRevealedImprovementType[eTeam] = eNewValue;
+		m_aeRevealedImprovementType[eTeam] = (short)eNewValue;
 		if(eTeam == GC.getGame().getActiveTeam())
 		{
 			updateSymbols();
@@ -9422,7 +9422,7 @@ bool CvPlot::setRevealedRouteType(TeamTypes eTeam, RouteTypes eNewValue)
 		{
 			setLayoutDirty(true);
 		}
-		m_aeRevealedRouteType[eTeam] = eNewValue;
+		m_aeRevealedRouteType[eTeam] = (short)eNewValue;
 		return true;
 	}
 	return false;
@@ -9510,11 +9510,11 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 			if (eImprovement != m_eImprovementTypeUnderConstruction)
 			{
 				SilentlyResetAllBuildProgress();
-				m_eImprovementTypeUnderConstruction = eImprovement;
+				m_eImprovementTypeUnderConstruction = (char)eImprovement;
 			}
 		}
 
-		m_paiBuildProgress[eBuild] += iChange;
+		m_paiBuildProgress[eBuild] = (short)(m_paiBuildProgress[eBuild] + iChange);
 		CvAssert(getBuildProgress(eBuild) >= 0);
 
 		if(getBuildProgress(eBuild) >= getBuildTime(eBuild, ePlayer))
@@ -9803,7 +9803,7 @@ void CvPlot::changeInvisibleVisibilityCount(TeamTypes eTeam, InvisibleTypes eInv
 	{
 		bOldInvisibleVisible = isInvisibleVisible(eTeam, eInvisible);
 
-		m_apaiInvisibleVisibilityCount[eTeam][eInvisible] = (m_apaiInvisibleVisibilityCount[eTeam][eInvisible] + iChange);
+		m_apaiInvisibleVisibilityCount[eTeam][eInvisible] = (short)((m_apaiInvisibleVisibilityCount[eTeam][eInvisible] + iChange));
 
 		CvAssertFmt(m_apaiInvisibleVisibilityCount[eTeam][eInvisible] >= 0, "Invisible Visibility going negative for %d, %d", m_iX, m_iY);
 
@@ -10333,11 +10333,11 @@ void CvPlot::read(FDataStream& kStream)
 #endif
 			m_eFeatureType = NO_FEATURE;
 	}
-	m_eResourceType = (ResourceTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+	m_eResourceType = (char)((ResourceTypes) CvInfosSerializationHelper::ReadHashed(kStream));
 
 	if(uiVersion >= 5)
 	{
-		m_eImprovementType = (ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eImprovementType = (char)((ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream));
 	}
 	else
 	{
@@ -10350,7 +10350,7 @@ void CvPlot::read(FDataStream& kStream)
 
 	if (uiVersion >= 7)
 	{
-		m_eImprovementTypeUnderConstruction = (ImprovementTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eImprovementTypeUnderConstruction = (char)((ImprovementTypes)CvInfosSerializationHelper::ReadHashed(kStream));
 	}
 	else
 	{
@@ -10419,7 +10419,7 @@ void CvPlot::read(FDataStream& kStream)
 	if (uiVersion >= 6)
 	{
 		for(uint i = 0; i < REALLY_MAX_TEAMS; i++)
-			m_aeRevealedImprovementType[i] = (ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+			m_aeRevealedImprovementType[i] = (short)((ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream));
 	}
 	else
 	{
@@ -11352,7 +11352,7 @@ PlayerTypes CvPlot::GetBuilderAIScratchPadPlayer() const
 //	--------------------------------------------------------------------------------
 void CvPlot::SetBuilderAIScratchPadPlayer(PlayerTypes ePlayer)
 {
-	m_cBuilderAIScratchPadPlayer = ePlayer;
+	m_cBuilderAIScratchPadPlayer = (char)ePlayer;
 }
 
 //	--------------------------------------------------------------------------------
@@ -11630,5 +11630,5 @@ int CvPlot::getFalloutTurns() const
 
 void CvPlot::changeFalloutTurns(int iChange)
 {
-	m_iFalloutTurns += iChange;
+	m_iFalloutTurns = (char)(m_iFalloutTurns + iChange);
 }
