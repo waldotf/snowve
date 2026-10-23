@@ -10,9 +10,30 @@
 -- its owner.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
+local iHomeTerritory = GameInfoTypes.PROMOTION_OLMEC_HOME_TERRITORY;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;
 local iPackBonus = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER_BONUS;
+local iThickHide = GameInfoTypes.PROMOTION_OLMEC_THICK_HIDE;
+local iApexPredator = GameInfoTypes.PROMOTION_OLMEC_APEX_PREDATOR;
 local iAltar = GameInfoTypes.BUILDING_OLMEC_OBSIDIAN_ALTAR;
+local iOlmec = GameInfoTypes.CIVILIZATION_OLMEC;
+
+local function UpdateHomeTerritoryPromotion( pUnit, pPlayer )
+	if not pUnit:IsHasPromotion( iDinosaur ) then
+		return;
+	end
+	local pPlot = pUnit:GetPlot();
+	local bWanted = pPlayer:GetCivilizationType() == iOlmec and pPlot ~= nil
+		and pPlot:GetOwner() == pPlayer:GetID() or false;
+	if pUnit:IsHasPromotion( iHomeTerritory ) ~= bWanted then
+		local iOldMoves = pUnit:MaxMoves();
+		local bFullMoves = pUnit:GetMoves() >= iOldMoves;
+		pUnit:SetHasPromotion( iHomeTerritory, bWanted );
+		if bFullMoves then
+			pUnit:SetMoves( pUnit:MaxMoves() );
+		end
+	end
+end
 
 local function HasDinosaurNeighbor( pUnit, iOwner, iExcluded )
 	local iX, iY = pUnit:GetX(), pUnit:GetY();
@@ -37,6 +58,7 @@ local function UpdatePlayer( iPlayer, iExcluded )
 		return;
 	end
 	for pUnit in pPlayer:Units() do
+		UpdateHomeTerritoryPromotion( pUnit, pPlayer );
 		if pUnit:IsHasPromotion( iPackHunter ) then
 			local bWanted = pUnit:GetID() ~= iExcluded and pUnit:GetPlot() ~= nil
 				and HasDinosaurNeighbor( pUnit, iPlayer, iExcluded );
@@ -76,6 +98,9 @@ function SkirmOlmecCityTrained( iPlayer, iCity, iUnit )
 	local pPlayer = Players[ iPlayer ];
 	local pCity = pPlayer and pPlayer:GetCityByID( iCity );
 	local pUnit = pPlayer and pPlayer:GetUnitByID( iUnit );
+	if pUnit ~= nil then
+		UpdateHomeTerritoryPromotion( pUnit, pPlayer );
+	end
 	if pCity == nil or pUnit == nil or not pUnit:IsHasPromotion( iDinosaur ) or not pCity:IsHasBuilding( iAltar ) then
 		return;
 	end
@@ -87,11 +112,20 @@ end
 GameEvents.CityTrained.Add( SkirmOlmecCityTrained );
 
 function SkirmOlmecCanHavePromotion( iPlayer, iUnit, iPromotion )
-	if iPromotion ~= iPackHunter then
+	if iPromotion ~= iPackHunter and iPromotion ~= iThickHide and iPromotion ~= iApexPredator then
 		return true;
 	end
 	local pPlayer = Players[ iPlayer ];
 	local pUnit = pPlayer and pPlayer:GetUnitByID( iUnit );
-	return pUnit ~= nil and pUnit:IsHasPromotion( iDinosaur );
+	if pUnit == nil or not pUnit:IsHasPromotion( iDinosaur ) then
+		return false;
+	end
+	if iPromotion == iPackHunter then
+		return true;
+	elseif iPromotion == iThickHide then
+		return pUnit:IsHasPromotion( iPackHunter );
+	else
+		return pUnit:IsHasPromotion( iPackHunter ) and pUnit:IsHasPromotion( iThickHide );
+	end
 end
 GameEvents.CanHavePromotion.Add( SkirmOlmecCanHavePromotion );

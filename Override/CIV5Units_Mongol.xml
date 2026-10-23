@@ -145965,13 +145965,19 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Jaguar Sun</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_OLMEC">
-			<Text>Dinosaur units (Raptor Scout, Triceratops Pikeman, Rex Rider) earn 33% more experience and can earn unique promotions. The Raptor Scout cannot be upgraded.</Text>
+			<Text>Dinosaur units (Raptor Scout, Triceratops Pikeman, Rex Rider) can earn unique promotions and have +1 [ICON_MOVES] Movement in Olmec territory. The Raptor Scout cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY">
+			<Text>Home Territory</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY_HELP">
+			<Text>+1 [ICON_MOVES] Movement in Olmec territory.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR">
 			<Text>Dinosaur</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR_HELP">
-			<Text>+33% experience.</Text>
+			<Text>Marks this unit as a Dinosaur for Olmec abilities and promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_TERROR">
 			<Text>Terror</Text>
@@ -146007,10 +146013,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Raptor Scout</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT">
-			<Text>Early exploration Unit. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Scout, which it replaces, earns more experience and can earn unique promotions. Cannot be upgraded.</Text>
+			<Text>Early exploration Unit. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Scout, which it replaces, and can earn unique promotions. Cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY">
-			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and earns 33% more experience. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
+			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT">
 			<Text>Velociraptor was a small, feathered hunter of the Late Cretaceous, about the size of a turkey, with a sickle-shaped claw on each foot. It lived some 75 million years ago, in what is now Mongolia, long before any human.</Text>
@@ -146019,10 +146025,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Triceratops Pikeman</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN">
-			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Pikeman, which it replaces, weakens adjacent enemy Units and earns more experience.</Text>
+			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. It starts with Cover I, which improves its Defense against Ranged Attacks, and can earn unique promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
-			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has a higher [ICON_STRENGTH] Combat Strength than the Pikeman and, like it, gets a bonus against mounted Units. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It earns 33% more experience. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses the extra experience and Terror and keeps the Dinosaur promotions.</Text>
+			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and mounted-unit bonus as the Pikeman and starts with Cover I for +25% Defense against Ranged Attacks. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. Cover I and the Dinosaur promotions are kept when it upgrades.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
 			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
@@ -146031,10 +146037,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Rex Rider</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER">
-			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, needs no Horses, weakens adjacent enemy Units and earns more experience.</Text>
+			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, and weakens adjacent enemy Units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
-			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and needs no Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It earns 33% more experience. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses the extra experience and Terror and keeps the Dinosaur promotions.</Text>
+			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
 			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
@@ -146043,10 +146049,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Obsidian Altar</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_HELP">
-			<Text>Unique Olmec Shrine replacement. +1 [ICON_CULTURE] Culture and no [ICON_GOLD] Gold maintenance. Dinosaur units created in the city start with the Pack Hunter promotion.</Text>
+			<Text>Unique Olmec Shrine replacement. +1 [ICON_CULTURE] Culture and no [ICON_GOLD] Gold maintenance. Dinosaur units trained or purchased in this city receive the Pack Hunter promotion for free.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_STRATEGY">
-			<Text>In addition to the regular abilities of the Shrine which it replaces, the Obsidian Altar provides +1 [ICON_CULTURE] Culture and costs no [ICON_GOLD] Gold maintenance. Dinosaur units created within the city start with the Pack Hunter promotion. Only the Olmec may build it.</Text>
+			<Text>In addition to the regular abilities of the Shrine which it replaces, the Obsidian Altar provides +1 [ICON_CULTURE] Culture and costs no [ICON_GOLD] Gold maintenance. Dinosaur units trained or purchased in the city receive their first unique promotion, Pack Hunter, for free. Only the Olmec may build it.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_TEXT">
 			<Text>The Olmec carved great altars from single blocks of basalt. On Altar 4 of La Venta a ruler sits in a niche at the front, as if coming out of a cave into the world, holding a rope that leads around the stone; above him a jaguar mask spreads its fangs. Such altars were probably thrones where the ruler sat between the people and the underworld. Obsidian, a black volcanic glass, was traded over long distances and worked into blades for tools and for bloodletting.</Text>
