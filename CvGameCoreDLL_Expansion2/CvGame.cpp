@@ -103,13 +103,9 @@ CvGame::CvGame() :
 	, m_endTurnTimer()
 	, m_endTurnTimerSemaphore(0)
 	, m_curTurnTimer()
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	, m_timeSinceGameTurnStart()
-#endif
 	, m_fCurrentTurnTimerPauseDelta(0.f)
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	, m_bIsPaused(false)
-#endif
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_pDiploResponseQuery(NULL)
@@ -128,9 +124,7 @@ CvGame::CvGame() :
 	m_paiUnitCreatedCount = NULL;
 	m_paiUnitClassCreatedCount = NULL;
 	m_paiBuildingClassCreatedCount = NULL;
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	m_paiBuildingClassCreationTurn = NULL;
-#endif
 	m_paiProjectCreatedCount = NULL;
 	m_paiVoteOutcome = NULL;
 	m_aiSecretaryGeneralTimer = NULL;
@@ -184,11 +178,7 @@ void CvGame::init(HandicapTypes eHandicap)
 	bool bValid;
 	int iStartTurn;
 	int iEstimateEndTurn;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	//--------------------------------
 	// Init saved data
@@ -298,11 +288,7 @@ void CvGame::init(HandicapTypes eHandicap)
 			char szRandomPassword[iPasswordSize];
 			for(int i = 0; i < iPasswordSize-1; i++)
 			{
-#ifdef AUI_WARNING_FIXES
-				szRandomPassword[i] = char(getJonRandNum(128, "Random Keyword"));
-#else
 				szRandomPassword[i] = (char)getJonRandNum(128, "Random Keyword");
-#endif
 			}
 			szRandomPassword[iPasswordSize-1] = 0;
 
@@ -316,15 +302,9 @@ void CvGame::init(HandicapTypes eHandicap)
 	{
 		iStartTurn = 0;
 
-#ifdef AUI_WARNING_FIXES
-		for (int iJ = 0; iJ < kGameSpeedInfo.getNumTurnIncrements(); iJ++)
-		{
-			iStartTurn += kGameSpeedInfo.getGameTurnInfo(iJ).iNumGameTurnsPerIncrement;
-#else
 		for(iI = 0; iI < kGameSpeedInfo.getNumTurnIncrements(); iI++)
 		{
 			iStartTurn += kGameSpeedInfo.getGameTurnInfo(iI).iNumGameTurnsPerIncrement;
-#endif
 		}
 
 		CvEraInfo& kEraInfo = getStartEraInfo();
@@ -336,11 +316,7 @@ void CvGame::init(HandicapTypes eHandicap)
 
 		if (kEraInfo.isNoReligion())
 		{
-#ifdef AUI_WARNING_FIXES
-			CvPreGame::SetGameOption(GAMEOPTION_NO_RELIGION, 1);
-#else
 			CvPreGame::SetGameOption(GAMEOPTION_NO_RELIGION, true);
-#endif
 		}
 	}
 
@@ -348,15 +324,9 @@ void CvGame::init(HandicapTypes eHandicap)
 
 	iEstimateEndTurn = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (int iJ = 0; iJ < kGameSpeedInfo.getNumTurnIncrements(); iJ++)
-	{
-		iEstimateEndTurn += kGameSpeedInfo.getGameTurnInfo(iJ).iNumGameTurnsPerIncrement;
-#else
 	for(iI = 0; iI < kGameSpeedInfo.getNumTurnIncrements(); iI++)
 	{
 		iEstimateEndTurn += kGameSpeedInfo.getGameTurnInfo(iI).iNumGameTurnsPerIncrement;
-#endif
 	}
 
 	setDefaultEstimateEndTurn(iEstimateEndTurn);
@@ -419,20 +389,10 @@ void CvGame::init(HandicapTypes eHandicap)
 		CvPreGame::setQuickCombat(true);
 	}
 
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	setMPOrderedMoveOnTurnLoading(false);
-#endif
 	m_bArchaeologyTriggered = false;
 	CvGoodyHuts::Reset();
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	m_iCurrentTurnOrderActive = 0;
-	m_iLastTurnOrderID = 0;
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-	m_aiMaxTurnLengths.clear();
-	m_aiMaxTurnLengths.reserve(MAX_TEAMS);
-#endif
-#endif
 
 	doUpdateCacheOnTurn();
 }
@@ -558,24 +518,15 @@ bool CvGame::InitMap(CvGameInitialItemsOverrides& kGameInitialItemsOverrides)
 		delete pGenerator;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	CvBarbarians::MapInit(kMap.numPlots());
-#else
 	CvBarbarians::MapInit(GC.getMap().numPlots());
-#endif
 
 	// Run this for all maps because a map should never crash the game on
 	// load regardless of where that map came from.  (The map scripts are mod-able after all!!!)
 	CvWorldBuilderMapLoader::ValidateCoast();
 
 	// Update some cached values
-#ifdef AUI_WARNING_FIXES
-	kMap.updateAdjacency();
-#else
 	GC.getMap().updateAdjacency();
-#endif
 
-#ifndef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
 	// Set all the observer teams to be able to see all the plots
 	for(int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -587,21 +538,10 @@ bool CvGame::InitMap(CvGameInitialItemsOverrides& kGameInitialItemsOverrides)
 			if (eTeam != NO_TEAM)
 			{
 				const int iNumInvisibleInfos = NUM_INVISIBLE_TYPES;
-#endif
-#ifdef AUI_WARNING_FIXES
-				for (uint plotID = 0; plotID < kMap.numPlots(); plotID++)
-				{
-					CvPlot* pLoopPlot = kMap.plotByIndexUnchecked(plotID);
-#else
 				for(int plotID = 0; plotID < GC.getMap().numPlots(); plotID++)
 				{
 					CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(plotID);
-#endif
 
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
-					pLoopPlot->setRevealed(OBSERVER_TEAM, true, false);
-					pLoopPlot->changeVisibilityCount(OBSERVER_TEAM, pLoopPlot->getVisibilityCount(OBSERVER_TEAM) + 1, NO_INVISIBLE, true, true);
-#else
 					pLoopPlot->changeVisibilityCount(eTeam, pLoopPlot->getVisibilityCount(eTeam) + 1, NO_INVISIBLE, true, false);
 
 					for(int iJ = 0; iJ < iNumInvisibleInfos; iJ++)
@@ -610,19 +550,10 @@ bool CvGame::InitMap(CvGameInitialItemsOverrides& kGameInitialItemsOverrides)
 					}
 
 					pLoopPlot->setRevealed(eTeam, true, false);
-#endif
 				}
-#ifdef AUI_GAME_OBSERVER_MEET_ALL_TEAMS
-				for (int iJ = 0; iJ < MAX_TEAMS; iJ++)
-				{
-					GET_TEAM(OBSERVER_TEAM).makeHasMet(static_cast<TeamTypes>(iJ), true, true);
-				}
-#endif
-#ifndef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
 			}
 		}
 	}
-#endif
 
 	return true;
 }
@@ -665,11 +596,7 @@ void CvGame::InitPlayers()
 	CivilizationTypes eMinorCiv = (CivilizationTypes)GC.getMINOR_CIVILIZATION();
 
 	CvCivilizationInfo* pBarbarianCivilizationInfo = GC.getCivilizationInfo(eBarbCiv);
-#ifdef AUI_WARNING_FIXES
-	int barbarianPlayerColor = (pBarbarianCivilizationInfo ? pBarbarianCivilizationInfo->getDefaultPlayerColor() : 0);
-#else
 	int barbarianPlayerColor = pBarbarianCivilizationInfo->getDefaultPlayerColor();
-#endif
 
 	const int iNumPlayerColorInfos = GC.GetNumPlayerColorInfos();
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
@@ -847,11 +774,7 @@ void CvGame::setInitialItems(CvGameInitialItemsOverrides& kInitialItemOverrides)
 	}
 
 	// Which Tech unlocks the Religion Race? (based on a CvBuildingEntry)
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#else
 	for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -887,11 +810,7 @@ void CvGame::CheckGenerateArchaeology()
 
 		if (kTeam1.isAlive() && !kTeam1.isMinorCiv())
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iTech = 0; iTech < GC.getNumTechInfos() && !bTriggered; iTech++)
-#else
 			for (int iTech = 0; iTech < GC.getNumTechInfos() && !bTriggered; iTech++)
-#endif
 			{
 				CvTechEntry *pkTech = GC.getTechInfo((TechTypes)iTech);
 				if (pkTech)
@@ -971,20 +890,12 @@ void CvGame::DoGameStarted()
 {
 	// Are features clearable?
 	BuildTypes eBuild;
-#ifdef AUI_WARNING_FIXES
-	uint iBuildLoop;
-#else
 	int iBuildLoop;
-#endif
 
 	bool bTempClearable;
 
 	FeatureTypes eFeature;
-#ifdef AUI_WARNING_FIXES
-	for (uint iFeatureLoop = 0; iFeatureLoop < GC.getNumFeatureInfos(); iFeatureLoop++)
-#else
 	for(int iFeatureLoop = 0; iFeatureLoop < GC.getNumFeatureInfos(); iFeatureLoop++)
-#endif
 	{
 		eFeature = (FeatureTypes) iFeatureLoop;
 
@@ -1114,9 +1025,7 @@ void CvGame::uninit()
 	SAFE_DELETE_ARRAY(m_paiUnitCreatedCount);
 	SAFE_DELETE_ARRAY(m_paiUnitClassCreatedCount);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassCreatedCount);
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	SAFE_DELETE_ARRAY(m_paiBuildingClassCreationTurn);
-#endif
 	SAFE_DELETE_ARRAY(m_paiProjectCreatedCount);
 	SAFE_DELETE_ARRAY(m_paiVoteOutcome);
 	SAFE_DELETE_ARRAY(m_aiSecretaryGeneralTimer);
@@ -1131,11 +1040,7 @@ void CvGame::uninit()
 
 	if(m_ppaaiTeamVictoryRank != NULL)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumVictoryInfos(); iI++)
-#else
 		for(int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
-#endif
 		{
 			SAFE_DELETE_ARRAY(m_ppaaiTeamVictoryRank[iI]);
 		}
@@ -1204,12 +1109,8 @@ void CvGame::uninit()
 	m_iMapScoreMod = 0;
 
 	m_uiInitialTime = 0;
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 	m_fPreviousTurnLen = 0.0f;
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	m_fTimeElapsed = 0.0f;
-#endif
 
 	m_bScoreDirty = false;
 	m_bCircumnavigated = false;
@@ -1263,14 +1164,6 @@ void CvGame::uninit()
 
 	m_iLastMouseoverUnitID = 0;
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	m_iCurrentTurnOrderActive = 0;
-	m_iLastTurnOrderID = 0;
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-	m_aiMaxTurnLengths.clear();
-	m_aiMaxTurnLengths.reserve(MAX_TEAMS);
-#endif
-#endif
 
 	CvCityManager::Shutdown();
 }
@@ -1280,11 +1173,7 @@ void CvGame::uninit()
 // Initializes data members that are serialized.
 void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	//--------------------------------
 	// Uninit class
@@ -1357,7 +1246,6 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 			m_paiBuildingClassCreatedCount[iI] = 0;
 		}
 
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 		CvAssertMsg(m_paiBuildingClassCreationTurn==NULL, "about to leak memory, CvGame::m_paiBuildingClassCreationTurn");
 		m_paiBuildingClassCreationTurn = FNEW(int[GC.getNumBuildingClassInfos()], c_eCiv5GameplayDLL, 0);
 		for(iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
@@ -1370,7 +1258,6 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 
 			m_paiBuildingClassCreationTurn[iI] = -1;
 		}
-#endif
 
 		CvAssertMsg(m_paiProjectCreatedCount==NULL, "about to leak memory, CvGame::m_paiProjectCreatedCount");
 		m_paiProjectCreatedCount = FNEW(int[GC.getNumProjectInfos()], c_eCiv5GameplayDLL, 0);
@@ -1536,11 +1423,7 @@ void CvGame::initDiplomacy()
 //	--------------------------------------------------------------------------------
 void CvGame::initFreeState(CvGameInitialItemsOverrides& kOverrides)
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumTechInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumTechInfos(); iI++)
-#endif
 	{
 		const TechTypes eTech = static_cast<TechTypes>(iI);
 		CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
@@ -1564,7 +1447,6 @@ void CvGame::initFreeState(CvGameInitialItemsOverrides& kOverrides)
 
 						bool bValid = false;
 
-					#ifdef NQ_AI_HANDICAP_START // From bing - Higher level AIs don't start with tech's and units which the player doesn't get.
 						if(!GC.getGame().isOption("GAMEOPTION_AI_HANDICAP_START"))
 						{
 							if(!bValid)
@@ -1588,17 +1470,6 @@ void CvGame::initFreeState(CvGameInitialItemsOverrides& kOverrides)
 								}
 							}
 						}
-#else
-						if(!bValid)
-						{
-							if((getHandicapInfo().isFreeTechs(iI)) ||
-									(!(kTeam.isHuman())&& getHandicapInfo().isAIFreeTechs(iI)) ||
-									(pkTechInfo->GetEra() < getStartEra()))
-							{
-								bValid = true;
-							}
-						}
-#endif
 
 
 
@@ -1737,45 +1608,10 @@ void CvGame::update()
 			}
 
 			// If there are no active players, move on to the AI
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-			if (isNoPlayerActive())
-			{
-				bool bDoAI = true;
-				if (isAnySimultaneousTurns())
-				{
-					while (m_iCurrentTurnOrderActive < m_iLastTurnOrderID)
-					{
-						m_iCurrentTurnOrderActive++;
-						// If there's a human player who still needs to go, breaking out of the loop and reseting the turn timer is enough
-						// The code in updateMoves() that activates simultaneous mode players will catch the occurence and activate the human(s)
-						for (int iI = 0; iI < MAX_PLAYERS; iI++)
-						{
-							CvPlayer& player = GET_PLAYER((PlayerTypes)iI);
-							if (!player.isTurnActive() && player.isHuman() && player.isAlive() && (player.getTurnOrder() == m_iCurrentTurnOrderActive))
-							{
-								bDoAI = false;
-								goto TurnAdvanceCheck;
-							}
-						}
-					}
-				}
-
-			TurnAdvanceCheck:;
-				if (bDoAI)
-				{
-					if (gDLL->CanAdvanceTurn())
-					{
-						doTurn();
-					}
-				}
-				else
-					resetTurnTimer(false);
-#else
 			if(getNumGameTurnActive() == 0)
 			{
 				if(gDLL->CanAdvanceTurn())
 					doTurn();
-#endif
 			}
 
 			if(!isPaused())	// Check for paused again, the doTurn call might have called something that paused the game and we don't want an update to sneak through
@@ -1861,7 +1697,6 @@ void CvGame::CheckPlayerTurnDeactivate()
 
 					if(bAutoMovesComplete)
 					{
-#ifdef AUTOSAVE_END_OF_TURN
 						int iFirstAlivePlayer = -1;
 						for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)  // find first alive player index (assume there is atleast one)
 						{
@@ -1876,7 +1711,6 @@ void CvGame::CheckPlayerTurnDeactivate()
 						{
 							gDLL->AutoSave(false, true);
 						}
-#endif
 						kPlayer.setTurnActive(false);
 
 						// Activate the next player
@@ -1884,18 +1718,13 @@ void CvGame::CheckPlayerTurnDeactivate()
 						// In that case, the local human is (should be) the player we just deactivated the turn for
 						// and the AI players will be activated all at once in CvGame::doTurn, once we have received
 						// all the moves from the other human players
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-						if (!isAnySimultaneousTurns() || !kPlayer.isHuman())
-#else
 						if(!kPlayer.isSimultaneousTurns())
-#endif
 						{
 							if((isPbem() || isHotSeat()) && kPlayer.isHuman() && countHumanPlayersAlive() > 1)
 							{
 								setHotPbemBetweenTurns(true);
 							}
 
-#ifndef AUI_GAME_BETTER_HYBRID_MODE
 							if(isSimultaneousTeamTurns())
 							{
 								if(!GET_TEAM(kPlayer.getTeam()).isTurnActive())
@@ -1919,7 +1748,6 @@ void CvGame::CheckPlayerTurnDeactivate()
 								}
 							}
 							else
-#endif
 							{
 								if(!GC.GetEngineUserInterface()->isDiploActive())
 								{
@@ -1928,11 +1756,7 @@ void CvGame::CheckPlayerTurnDeactivate()
 										for(int iJ = (kPlayer.GetID() + 1); iJ < MAX_PLAYERS; iJ++)
 										{
 											CvPlayer& kNextPlayer = GET_PLAYER((PlayerTypes)iJ);
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-											if (kNextPlayer.isAlive() && (!isAnySimultaneousTurns() || !kNextPlayer.isHuman()))
-#else
 											if(kNextPlayer.isAlive() && !kNextPlayer.isSimultaneousTurns())
-#endif
 											{//the player is alive and also running sequential turns.  they're up!
 												if(isPbem() && kNextPlayer.isHuman())
 												{
@@ -2119,21 +1943,12 @@ void CvGame::updateCitySight(bool bIncrement)
 //	--------------------------------------------------------------------------------
 void CvGame::updateSelectionList()
 {
-#ifdef AUI_WARNING_FIXES
-	ICvUserInterface2& kEngineUserInterface = *GC.GetEngineUserInterface();
-	if (!kEngineUserInterface.DoAutoUnitCycle())
-#else
 	if(!GC.GetEngineUserInterface()->DoAutoUnitCycle())
-#endif
 	{
 		return;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	auto_ptr<ICvUnit1> pDllHeadSelectedUnit(kEngineUserInterface.GetHeadSelectedUnit());
-#else
 	auto_ptr<ICvUnit1> pDllHeadSelectedUnit(GC.GetEngineUserInterface()->GetHeadSelectedUnit());
-#endif
 	CvUnit* pkHeadSelectedUnit = GC.UnwrapUnitPointer(pDllHeadSelectedUnit.get());
 
 	if((pkHeadSelectedUnit == NULL) || !(pkHeadSelectedUnit->ReadyToSelect()))
@@ -2144,30 +1959,17 @@ void CvGame::updateSelectionList()
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	pDllHeadSelectedUnit.reset(kEngineUserInterface.GetHeadSelectedUnit());
-#else
 	pDllHeadSelectedUnit.reset(GC.GetEngineUserInterface()->GetHeadSelectedUnit());
-#endif
 	pkHeadSelectedUnit = GC.UnwrapUnitPointer(pDllHeadSelectedUnit.get());
 
 	if((pkHeadSelectedUnit == NULL) || !(pkHeadSelectedUnit->ReadyToSelect()))
 	{
-#ifdef AUI_WARNING_FIXES
-		int iOriginalPlotIndex = kEngineUserInterface.getOriginalPlotIndex();
-		CvPlot* pkOriginalPlot = (iOriginalPlotIndex != -1) ? GC.getMap().plotByIndex(iOriginalPlotIndex) : NULL;
-
-		if ((pkOriginalPlot == NULL) || !(cyclePlotUnits(pkOriginalPlot, true, true, kEngineUserInterface.getOriginalPlotCount())))
-		{
-			auto_ptr<ICvPlot1> pSelectionPlot(kEngineUserInterface.getSelectionPlot());
-#else
 		int iOriginalPlotIndex = GC.GetEngineUserInterface()->getOriginalPlotIndex();
 		CvPlot* pkOriginalPlot = (iOriginalPlotIndex != -1)? GC.getMap().plotByIndex(iOriginalPlotIndex) : NULL;
 
 		if((pkOriginalPlot == NULL) || !(cyclePlotUnits(pkOriginalPlot, true, true, GC.GetEngineUserInterface()->getOriginalPlotCount())))
 		{
 			auto_ptr<ICvPlot1> pSelectionPlot(GC.GetEngineUserInterface()->getSelectionPlot());
-#endif
 			CvPlot* pkSelectionPlot = GC.UnwrapPlotPointer(pSelectionPlot.get());
 			if((pkSelectionPlot == NULL) || !(cyclePlotUnits(pkSelectionPlot, true, true)))
 			{
@@ -2175,22 +1977,14 @@ void CvGame::updateSelectionList()
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		pDllHeadSelectedUnit.reset(kEngineUserInterface.GetHeadSelectedUnit());
-#else
 		pDllHeadSelectedUnit.reset(GC.GetEngineUserInterface()->GetHeadSelectedUnit());
-#endif
 		pkHeadSelectedUnit = GC.UnwrapUnitPointer(pDllHeadSelectedUnit.get());
 
 		if(pkHeadSelectedUnit != NULL)
 		{
 			if(!(pkHeadSelectedUnit->ReadyToSelect()))
 			{
-#ifdef AUI_WARNING_FIXES
-				kEngineUserInterface.ClearSelectionList();
-#else
 				GC.GetEngineUserInterface()->ClearSelectionList();
-#endif
 			}
 		}
 	}
@@ -2209,17 +2003,9 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 	if(isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !isPaused() && GC.getGame().getGameState() == GAMESTATE_ON)
 	{
 		ICvUserInterface2* iface = GC.GetEngineUserInterface();
-#ifdef TURN_TIMER_PAUSE_BUTTON
 		if(getElapsedGameTurns() > 0 && !GC.getGame().m_bIsPaused)
-#else
-		if(getElapsedGameTurns() > 0)
-#endif
 		{
-#ifdef NQM_GAME_FIX_TURN_TIMER_RESET_ON_AUTOMATION
-			if (isLocalPlayer && ((!gDLL->allAICivsProcessedThisTurn() && allUnitAIProcessed()) || (isOption("GAMEOPTION_AUTOMATION_RESETS_TIMER") && !allUnitAIProcessed())))
-#else
 			if(isLocalPlayer && (!gDLL->allAICivsProcessedThisTurn() || !allUnitAIProcessed()))
-#endif
 			{//the turn timer doesn't doesn't start until all ai processing has been completed for this game turn.
 				resetTurnTimer(true);
 
@@ -2236,61 +2022,31 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				CvPlayer& curPlayer = GET_PLAYER(playerID);
 
 				// Has the turn expired?
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-				FFastVector<int, true, c_eCiv5GameplayDLL>::const_iterator piCurMaxTurnLength = m_aiMaxTurnLengths.begin();
-				piCurMaxTurnLength += curPlayer.getTurnOrder();
-
-				float fGameTurnEnd = static_cast<float>(*piCurMaxTurnLength);
-#else
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 				float gameTurnEnd = getPreviousTurnLen();
-#else
-				float gameTurnEnd = static_cast<float>(getMaxTurnLen());
-#endif
 
 				//NOTE:  These times exclude the time used for AI processing.
 				//Time since the current player's turn started.  Used for measuring time for players in sequential turn mode.
 				float timeSinceCurrentTurnStart = m_curTurnTimer.Peek() + m_fCurrentTurnTimerPauseDelta; 
 				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
 				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta; 
-#endif
 				
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-				float fTimeElapsed = m_curTurnTimer.Peek() + m_fCurrentTurnTimerPauseDelta;
-#elif defined(AUI_GAME_BETTER_HYBRID_MODE)
-				float timeElapsed = timeSinceCurrentTurnStart;
-#else
-#ifdef TURN_TIMER_PAUSE_BUTTON
 				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart));
 				float timeElapsed = getTimeElapsed();
-#else
-				float timeElapsed = (curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart);
-#endif
-#endif
 				if(curPlayer.isTurnActive())
 				{//The timer is ticking for our turn
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-					if (fTimeElapsed > fGameTurnEnd)
-#else
 					if(timeElapsed > gameTurnEnd)
-#endif
 					{
 						if(s_unitMoveTurnSlice == 0)
 						{
 							gameTurnTimerExpired = true;
 						}
-#ifdef NQM_GAME_MORE_RELAXED_TURN_SLICE_LIMIT_FOR_NETWORK_MULTIPLAYER
-						else if (s_unitMoveTurnSlice + (CvPreGame::isNetworkMultiplayerGame() ? 100 : 10) < getTurnSlice())
-#else
 						else if(s_unitMoveTurnSlice + 10 < getTurnSlice())
-#endif
 						{
 							gameTurnTimerExpired = true;
 						}
 					}
 				}
 
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH // This section is superfluous, so it was cut
 				if((!curPlayer.isTurnActive() || gDLL->HasReceivedTurnComplete(playerID)) //Active player has finished their turn.
 					&& getNumSequentialHumans() > 1)	//or sequential turn mode
 				{//It's not our turn and there are sequential turn human players in the game.
@@ -2323,32 +2079,21 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 						timeElapsed = timeSinceGameTurnStart + (humanTurnsCompleted-1)*timePerPlayer;
 					}
 				}
-#endif
 
 				if(isLocalPlayer)
 				{//update the local end turn timer.
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-					CvPreGame::setEndTurnTimerLength(fGameTurnEnd);
-					iface->updateEndTurnTimer(fTimeElapsed / fGameTurnEnd);
-#else
 					CvPreGame::setEndTurnTimerLength(gameTurnEnd);
 					iface->updateEndTurnTimer(timeElapsed / gameTurnEnd);
-#endif
 				}
 			}
 		}
-#ifdef TURN_TIMER_PAUSE_BUTTON
 		else if(getElapsedGameTurns() > 0 && GC.getGame().m_bIsPaused)
 		{
 			if(!(isLocalPlayer && (!gDLL->allAICivsProcessedThisTurn() || !allUnitAIProcessed())))
 			{
 				
 				// Has the turn expired?
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 				float gameTurnEnd = getPreviousTurnLen();
-#else
-				float gameTurnEnd = static_cast<float>(getMaxTurnLen());
-#endif
 				
 				float timeElapsed = getTimeElapsed();
 
@@ -2359,7 +2104,6 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				}
 			}
 		}
-#endif
 		else if(isLocalPlayer){
 			//hold the turn timer at 0 seconds with 0% completion
 			CvPreGame::setEndTurnTimerLength(0.0f);
@@ -2371,29 +2115,17 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 }
 
 //	-----------------------------------------------------------------------------------------------
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-void CvGame::TurnTimerSync(float fCurTurnTime, float /*fTurnStartTime*/)
-#else
 void CvGame::TurnTimerSync(float fCurTurnTime, float fTurnStartTime)
-#endif
 {
 	m_curTurnTimer.StartWithOffset(fCurTurnTime);
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	m_timeSinceGameTurnStart.StartWithOffset(fTurnStartTime);
-#endif
 }
 
 //	-----------------------------------------------------------------------------------------------
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-void CvGame::GetTurnTimerData(float& fCurTurnTime, float& /*fTurnStartTime*/)
-#else
 void CvGame::GetTurnTimerData(float& fCurTurnTime, float& fTurnStartTime)
-#endif
 {
 	fCurTurnTime = m_curTurnTimer.Peek();
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	fTurnStartTime = m_timeSinceGameTurnStart.Peek();
-#endif
 }
 
 //	-----------------------------------------------------------------------------------------------
@@ -2407,11 +2139,7 @@ void CvGame::updateTestEndTurn()
 	{
 		bool automaticallyEndTurns = (isGameMultiPlayer())? pkIface->IsMPAutoEndTurnEnabled() : pkIface->IsSPAutoEndTurnEnabled();
 		if(automaticallyEndTurns && s_unitMoveTurnSlice != 0)
-#ifdef NQM_GAME_MORE_RELAXED_TURN_SLICE_LIMIT_FOR_NETWORK_MULTIPLAYER
-			automaticallyEndTurns = s_unitMoveTurnSlice + (CvPreGame::isNetworkMultiplayerGame() ? 100 : 10) < getTurnSlice();
-#else
 			automaticallyEndTurns = s_unitMoveTurnSlice + 10 < getTurnSlice();
-#endif
 
 		if(automaticallyEndTurns)
 		{
@@ -2750,9 +2478,7 @@ void CvGame::cycleCities(bool bForward, bool bAdd)
 void CvGame::cycleUnits(bool bClear, bool bForward, bool bWorkers)
 {
 	CvUnit* pNextUnit;
-#ifndef AUI_WARNING_FIXES
 	CvCity* pCycleCity = NULL;
-#endif
 	bool bWrap = false;
 	bool bProcessed = false;
 	PlayerTypes eActivePlayer = getActivePlayer();
@@ -2791,11 +2517,7 @@ void CvGame::cycleUnits(bool bClear, bool bForward, bool bWorkers)
 		bProcessed = true;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	if (pNextUnit != NULL /*&& bWrap && !pCycleCity */ && !bProcessed)
-#else
 	if(pNextUnit != NULL /*&& bWrap */&& !pCycleCity && !bProcessed)
-#endif
 	{
 		CvAssert(pNextUnit->getOwner() == eActivePlayer);
 		selectUnit(pNextUnit, bClear);
@@ -2809,11 +2531,7 @@ void CvGame::cycleUnits(bool bClear, bool bForward, bool bWorkers)
 
 	pDllSelectedUnit.reset(pUI->GetHeadSelectedUnit());
 	CvUnit* pCurrentSelectedUnit = GC.UnwrapUnitPointer(pDllSelectedUnit.get());
-#ifdef AUI_WARNING_FIXES
-	if ((pCycleUnit != pCurrentSelectedUnit) || ((pCycleUnit != NULL) && pCycleUnit->ReadyToSelect()) /*|| pCycleCity*/)
-#else
 	if((pCycleUnit != pCurrentSelectedUnit) || ((pCycleUnit != NULL) && pCycleUnit->ReadyToSelect()) || pCycleCity)
-#endif
 	{
 		pUI->lookAtSelectionPlot();
 	}
@@ -2979,7 +2697,6 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 	{
 		if(pkSelectedUnit->getOwner() == getActivePlayer() && !pSelectedUnit->IsBusy())
 		{
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 			if (isGameMultiPlayer())
 			{
 				float t1;
@@ -3014,7 +2731,6 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 				//SLOG("HasReceivedTurnAllComplete: %d bAllComplete: %d", gDLL->HasReceivedTurnAllComplete(getActivePlayer()) ? 1 : 0, bAllComplete ? 1 : 0);
 			}
 
-#endif
 			if(eMessage == GAMEMESSAGE_DO_COMMAND)
 			{
 				gDLL->sendDoCommand(pkSelectedUnit->GetID(), ((CommandTypes)iData2), iData3, iData4, bAlt);
@@ -3255,11 +2971,7 @@ void CvGame::selectGroup(CvUnit* pUnit, bool bShift, bool bCtrl, bool bAlt)
 				if(pLoopUnit->canMove())
 				{
 					CvPlayerAI* pOwnerPlayer = &(GET_PLAYER(pLoopUnit->getOwner()));
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-					if (!pOwnerPlayer->isHuman() || !isAnySimultaneousTurns() || !pOwnerPlayer->isTurnActive() || getTurnSlice() - pLoopUnit->getLastMoveTurn() > GC.getMIN_TIMER_UNIT_DOUBLE_MOVES())
-#else
 					if( !pOwnerPlayer->isSimultaneousTurns() || getTurnSlice() - pLoopUnit->getLastMoveTurn() > GC.getMIN_TIMER_UNIT_DOUBLE_MOVES())
-#endif
 					{
 						if(bAlt || (pLoopUnit->getUnitType() == pUnit->getUnitType()))
 						{
@@ -3393,11 +3105,7 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible)
 	{
 		if(pkHeadSelectedUnit->getOwner() == getActivePlayer())
 		{
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-			if (GET_PLAYER(pkHeadSelectedUnit->getOwner()).isTurnActive())
-#else
 			if(GET_PLAYER(pkHeadSelectedUnit->getOwner()).isSimultaneousTurns() || GET_PLAYER(pkHeadSelectedUnit->getOwner()).isTurnActive())
-#endif
 			{
 				if(GC.getActionInfo(iAction)->getMissionType() != NO_MISSION)
 				{
@@ -3646,9 +3354,7 @@ bool CvGame::canDoControl(ControlTypes eControl)
 	case CONTROL_CYCLEUNIT_ALT:
 	case CONTROL_CYCLEWORKER:
 	case CONTROL_LASTUNIT:
-#ifndef AUI_GAME_FIX_CONTROL_FORCE_END_TURN_CHECKS_FOR_BLOCKING
 	case CONTROL_FORCEENDTURN:
-#endif
 	case CONTROL_AUTOMOVES:
 	case CONTROL_SAVE_GROUP:
 	case CONTROL_QUICK_SAVE:
@@ -3735,17 +3441,6 @@ bool CvGame::canDoControl(ControlTypes eControl)
 		}
 		break;
 
-#ifdef AUI_GAME_FIX_CONTROL_FORCE_END_TURN_CHECKS_FOR_BLOCKING
-	case CONTROL_FORCEENDTURN:
-		{
-			EndTurnBlockingTypes eBlock = GET_PLAYER(getActivePlayer()).GetEndTurnBlockingType();
-			if ((eBlock == NO_ENDTURN_BLOCKING_TYPE || eBlock == ENDTURN_BLOCKING_UNITS) && !GC.GetEngineUserInterface()->isFocused())
-			{
-				return true;
-			}
-		}
-		break;
-#endif
 
 	case CONTROL_TOGGLE_STRATEGIC_VIEW:
 		GC.GetEngineUserInterface()->ToggleStrategicView();
@@ -3819,12 +3514,7 @@ void CvGame::doControl(ControlTypes eControl)
 
 				if(pUnit->getOwner() == getActivePlayer())
 				{
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-					CvPlayer& kUnitOwner = GET_PLAYER(pUnit->getOwner());
-					if (!kUnitOwner.isHuman() || !isAnySimultaneousTurns() || !kUnitOwner.isTurnActive() || getTurnSlice() - pUnit->getLastMoveTurn() > GC.getMIN_TIMER_UNIT_DOUBLE_MOVES())
-#else
 					if(!GET_PLAYER(pUnit->getOwner()).isSimultaneousTurns() || getTurnSlice() - pUnit->getLastMoveTurn() > GC.getMIN_TIMER_UNIT_DOUBLE_MOVES())
-#endif
 					{
 						if(pUnit->IsHurt())
 						{
@@ -3984,7 +3674,6 @@ void CvGame::doControl(ControlTypes eControl)
 		break;
 
 	case CONTROL_UNIT_ICONS: 
-#ifdef TURN_TIMER_RESET_BUTTON
 	{
 		if(isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !isPaused() && GC.getGame().getGameState() == GAMESTATE_ON)
 		{
@@ -3997,11 +3686,9 @@ void CvGame::doControl(ControlTypes eControl)
 			}
 		}
 	}
-#endif
 		break;
 
 	case CONTROL_SCORES:
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	{
 		if(isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !isPaused() && GC.getGame().getGameState() == GAMESTATE_ON)
 		{
@@ -4014,7 +3701,6 @@ void CvGame::doControl(ControlTypes eControl)
 			}
 		}
 	}
-#endif
 		break;
 
 	case CONTROL_LOAD_GAME:
@@ -4389,24 +4075,10 @@ int CvGame::countHumanPlayersEverAlive() const
 	return iCount;
 }
 
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 //	--------------------------------------------------------------------------------
 int CvGame::countSeqHumanTurnsUntilPlayerTurn( PlayerTypes playerID ) const
 {//This function counts the number of sequential human player turns that remain before this player's turn.
 	int humanTurnsUntilMe = 0;
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	const CvPlayer& kTargetPlayer = GET_PLAYER(playerID);
-	int iTargetPlayerTurnOrder = kTargetPlayer.getTurnOrder();
-	for (int i = 0; i < MAX_PLAYERS; ++i)
-	{
-		const CvPlayer& kCurrentPlayer = GET_PLAYER((PlayerTypes)i);
-		if (kCurrentPlayer.isHuman() && kCurrentPlayer.isAlive() &&
-			kCurrentPlayer.getTurnOrder() >= m_iCurrentTurnOrderActive && kCurrentPlayer.getTurnOrder() < iTargetPlayerTurnOrder)
-		{
-			++humanTurnsUntilMe;
-		}
-	}
-#else
 	bool startCountingPlayers = false;
 	CvPlayer& targetPlayer = GET_PLAYER(playerID);
 	if(targetPlayer.isSimultaneousTurns())
@@ -4462,11 +4134,9 @@ int CvGame::countSeqHumanTurnsUntilPlayerTurn( PlayerTypes playerID ) const
 			}
 		}	
 	}
-#endif
 
 	return humanTurnsUntilMe;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvGame::countMajorCivsAlive() const
@@ -4679,11 +4349,7 @@ bool CvGame::canTrainNukes() const
 		const PlayerTypes ePlayer = static_cast<PlayerTypes>(iI);
 		if(GET_PLAYER(ePlayer).isAlive())
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iJ = 0; iJ < GC.getNumUnitInfos(); iJ++)
-#else
 			for(int iJ = 0; iJ < GC.getNumUnitInfos(); iJ++)
-#endif
 			{
 				const UnitTypes eUnit = static_cast<UnitTypes>(iJ);
 				CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -4885,12 +4551,6 @@ int CvGame::GetNumMinorCivsEver()
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-int CvGame::getCurrentTurnOrderActive() const
-{
-	return m_iCurrentTurnOrderActive;
-}
-#else
 int CvGame::getNumHumansInHumanWars(PlayerTypes ignorePlayer)
 {//returns the number of human players who are currently at war with other human players.
 	int humansWarringHumans = 0;
@@ -4907,36 +4567,11 @@ int CvGame::getNumHumansInHumanWars(PlayerTypes ignorePlayer)
 	}
 	return humansWarringHumans;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvGame::getNumSequentialHumans(PlayerTypes ignorePlayer)
 {//returns the number of human players who are playing sequential turns.
 	int seqHumans = 0;
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	if (isAnySimultaneousTurns())
-	{
-		bool bHasHuman;
-		for (int iJ = 0; iJ <= m_iLastTurnOrderID; iJ++)
-		{
-			bHasHuman = false;
-			for (int i = 0; i < MAX_CIV_PLAYERS; ++i)
-			{
-				const CvPlayer& curPlayer = GET_PLAYER((PlayerTypes)i);
-				if (curPlayer.isAlive() && curPlayer.isHuman() && (ignorePlayer == NO_PLAYER || curPlayer.GetID() != ignorePlayer) //ignore the ignore player
-					&& curPlayer.getTurnOrder() == iJ)
-				{
-					bHasHuman = true;
-					break;
-				}
-			}
-			if (bHasHuman)
-				seqHumans++;
-		}
-	}
-	else
-		seqHumans = getNumHumanPlayers();
-#else
 	for(int i = 0; i < MAX_CIV_PLAYERS; ++i)
 	{
 		const CvPlayer& curPlayer = GET_PLAYER((PlayerTypes)i);
@@ -4948,16 +4583,11 @@ int CvGame::getNumSequentialHumans(PlayerTypes ignorePlayer)
 			++seqHumans;
 		}
 	}
-#endif
 	return seqHumans;
 }
 
 //	------------------------------------------------------------------------------------------------
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-int CvGame::getGameTurn() const
-#else
 int CvGame::getGameTurn()
-#endif
 {
 	return CvPreGame::gameTurn();
 }
@@ -5163,34 +4793,21 @@ void CvGame::changeTurnSlice(int iChange)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-void CvGame::resetTurnTimer(bool /*resetGameTurnStart*/)
-#else
 void CvGame::resetTurnTimer(bool resetGameTurnStart)
-#endif
 {
 	m_curTurnTimer.Start();
 	m_fCurrentTurnTimerPauseDelta = 0;
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	if(resetGameTurnStart)
 	{
 		m_timeSinceGameTurnStart.Start();
 	}
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	m_bIsPaused = false;
-#endif
 }
 
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 //	--------------------------------------------------------------------------------
 int CvGame::getMaxTurnLen()
 {//returns the amount of time players are being given for this turn.
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
 	if (getPitbossTurnTime() != 0 && !isOption("GAMEOPTION_RELATIVE_TURN_TIMER"))
-#else
-	if(getPitbossTurnTime() != 0)
-#endif
 	{//manually set turn time.
 		if(isPitboss())
 		{// Turn time is in hours
@@ -5225,7 +4842,6 @@ int CvGame::getMaxTurnLen()
 
 		// Now return turn len based on base len and unit and city resources
 		const CvTurnTimerInfo& kTurnTimer = CvPreGame::turnTimerInfo();
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
 		int baseTurnTime = kTurnTimer.getBaseTime();
 		int iExtraTurnTime = (kTurnTimer.getCityResource() * iMaxCities) + (kTurnTimer.getUnitResource() * iMaxUnits);
 		if (getPitbossTurnTime() != 0 && isOption("GAMEOPTION_RELATIVE_TURN_TIMER"))
@@ -5234,16 +4850,10 @@ int CvGame::getMaxTurnLen()
 			iExtraTurnTime /= 100;
 		}
 		baseTurnTime += iExtraTurnTime;
-#else
-		int baseTurnTime = (kTurnTimer.getBaseTime() +
-		        (kTurnTimer.getCityResource() * iMaxCities) +
-		        (kTurnTimer.getUnitResource() * iMaxUnits));
-#endif
 
 		return baseTurnTime;
 	}
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 bool CvGame::IsStaticTutorialActive() const
@@ -5258,11 +4868,7 @@ void CvGame::SetStaticTutorialActive(bool bStaticTutorialActive)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-bool CvGame::HasAdvisorMessageBeenSeen(_In_z_ const char* szAdvisorMessageName)
-#else
 bool CvGame::HasAdvisorMessageBeenSeen(const char* szAdvisorMessageName)
-#endif
 {
 	std::string strAdvisorMessageName = szAdvisorMessageName;
 	std::tr1::unordered_set<std::string>::iterator it = m_AdvisorMessagesViewed.find(strAdvisorMessageName);
@@ -5270,11 +4876,7 @@ bool CvGame::HasAdvisorMessageBeenSeen(const char* szAdvisorMessageName)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvGame::SetAdvisorMessageHasBeenSeen(_In_z_ const char* szAdvisorMessageName, bool bSeen)
-#else
 void CvGame::SetAdvisorMessageHasBeenSeen(const char* szAdvisorMessageName, bool bSeen)
-#endif
 {
 	std::string strAdvisorMessageName = szAdvisorMessageName;
 	if(bSeen)
@@ -5300,12 +4902,6 @@ bool CvGame::CanOpenCityScreen(PlayerTypes eOpener, CvCity* pCity)
 	{
 		return true;
 	}
-#ifdef AUI_GAME_OBSERVER_CAN_OPEN_CITIES
-	else if (GET_PLAYER(eOpener).isObserver())
-	{
-		return true;
-	}
-#endif
 	else if (!GET_PLAYER(pCity->getOwner()).isMinorCiv() && (GET_PLAYER(eOpener).GetEspionage()->HasEstablishedSurveillanceInCity(pCity) || GET_PLAYER(eOpener).GetEspionage()->IsAnySchmoozing(pCity)))
 	{
 		return true;
@@ -5330,11 +4926,7 @@ void CvGame::setTargetScore(int iNewValue)
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGame::getNumGameTurnActive() const
-#else
 int CvGame::getNumGameTurnActive()
-#endif
 {
 	int numActive = 0;
 	for(int i = 0; i < MAX_PLAYERS; i++)
@@ -5349,11 +4941,7 @@ int CvGame::getNumGameTurnActive()
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGame::countNumHumanGameTurnActive() const
-#else
 int CvGame::countNumHumanGameTurnActive()
-#endif
 {
 	int iCount;
 	int iI;
@@ -5374,19 +4962,6 @@ int CvGame::countNumHumanGameTurnActive()
 	return iCount;
 }
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-bool CvGame::isNoPlayerActive() const
-{
-	for (int i = 0; i < MAX_PLAYERS; i++)
-	{
-		if (GET_PLAYER((PlayerTypes)i).isAlive() && GET_PLAYER((PlayerTypes)i).isTurnActive())
-		{
-			return false;
-		}
-	}
-	return true;
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 void CvGame::changeNumGameTurnActive(int iChange, const std::string& why)
@@ -5516,11 +5091,7 @@ void CvGame::initScoreCalculation()
 {
 	// initialize score calculation
 	int iMaxFood = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getMap().numPlots(); i++)
-#else
 	for(int i = 0; i < GC.getMap().numPlots(); i++)
-#endif
 	{
 		CvPlot* pPlot = GC.getMap().plotByIndexUnchecked(i);
 		if(!pPlot->isWater() || pPlot->isAdjacentToLand())
@@ -5543,11 +5114,7 @@ void CvGame::initScoreCalculation()
 	}
 
 	m_iInitTech = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumTechInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumTechInfos(); i++)
-#endif
 	{
 		const TechTypes eTech = static_cast<TechTypes>(i);
 		CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
@@ -5560,11 +5127,7 @@ void CvGame::initScoreCalculation()
 			else
 			{
 				// count all possible free techs as initial to lower the score from immediate retirement
-#ifdef AUI_WARNING_FIXES
-				for (uint iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
-#else
 				for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
-#endif
 				{
 					const CivilizationTypes eCivilization = static_cast<CivilizationTypes>(iCiv);
 					CvCivilizationInfo* pkCivilizationInfo = GC.getCivilizationInfo(eCivilization);
@@ -5645,7 +5208,6 @@ void CvGame::setInitialTime(unsigned int uiNewValue)
 }
 
 
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 //	--------------------------------------------------------------------------------
 float CvGame::getPreviousTurnLen()
 {
@@ -5660,8 +5222,6 @@ void CvGame::setPreviousTurnLen(float fNewValue)
 }
 
 
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 //	--------------------------------------------------------------------------------
 float CvGame::getTimeElapsed()
 {
@@ -5676,8 +5236,6 @@ void CvGame::setTimeElapsed(float fNewValue)
 }
 
 
-#endif
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 //	--------------------------------------------------------------------------------
 bool CvGame::isMPOrderedMoveOnTurnLoading() const
 {
@@ -5706,7 +5264,6 @@ void CvGame::setHasReceivedFirstMission(bool bNewValue)
 }
 
 
-#endif
 //	--------------------------------------------------------------------------------
 bool CvGame::isScoreDirty() const
 {
@@ -5792,11 +5349,7 @@ void CvGame::DoUpdateDiploVictory()
 	int iVotesForHost = 1;
 	int iVotesPerCiv = 1;
 	int iVotesPerCityState = 1;
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumLeagueSpecialSessionInfos(); i++)
-#else
 	for (int i = 0; i < GC.getNumLeagueSpecialSessionInfos(); i++)
-#endif
 	{
 		LeagueSpecialSessionTypes e = (LeagueSpecialSessionTypes)i;
 		CvLeagueSpecialSessionEntry* pInfo = GC.getLeagueSpecialSessionInfo(e);
@@ -5896,9 +5449,7 @@ bool CvGame::IsUnitedNationsActive()
 {
 	if (!GC.getGame().isOption(GAMEOPTION_NO_LEAGUES))
 	{
-#ifndef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
 		if (GetGameLeagues()->GetNumActiveLeagues() > 0)
-#endif
 		{
 			CvLeague* pLeague = GetGameLeagues()->GetActiveLeague();
 			if (pLeague != NULL)
@@ -6165,29 +5716,16 @@ void CvGame::setDebugMode(bool bDebugMode)
 //	--------------------------------------------------------------------------------
 void CvGame::toggleDebugMode()
 {
-#ifdef AUI_WARNING_FIXES
-	m_bDebugMode = !m_bDebugMode;
-#else
 	m_bDebugMode = ((m_bDebugMode) ? false : true);
-#endif
 	updateDebugModeCache();
 
 	GC.getMap().updateVisibility();
 
-#ifdef AUI_WARNING_FIXES
-	ICvUserInterface2& kEngineUserInterface = *GC.GetEngineUserInterface();
-	kEngineUserInterface.setDirty(GameData_DIRTY_BIT, true);
-	kEngineUserInterface.setDirty(Score_DIRTY_BIT, true);
-	kEngineUserInterface.setDirty(MinimapSection_DIRTY_BIT, true);
-	kEngineUserInterface.setDirty(UnitInfo_DIRTY_BIT, true);
-	kEngineUserInterface.setDirty(CityInfo_DIRTY_BIT, true);
-#else
 	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 	GC.GetEngineUserInterface()->setDirty(Score_DIRTY_BIT, true);
 	GC.GetEngineUserInterface()->setDirty(MinimapSection_DIRTY_BIT, true);
 	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
 	GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
-#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -6228,29 +5766,6 @@ bool CvGame::isPitboss() const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-bool CvGame::isAnySimultaneousTurns() const
-{
-	return isNetworkMultiPlayer() && (isOption(GAMEOPTION_DYNAMIC_TURNS) || isOption(GAMEOPTION_SIMULTANEOUS_TURNS));
-}
-
-bool CvGame::isAllActivePlayersTurnAllComplete() const
-{
-	for (int iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		CvPlayer& kCurPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kCurPlayer.isHuman() && kCurPlayer.isAlive() && (kCurPlayer.getTurnOrder() == m_iCurrentTurnOrderActive || !isAnySimultaneousTurns()))
-		{
-			if (!gDLL->HasReceivedTurnAllComplete((PlayerTypes)iI))
-			{
-				return false;
-			}
-		}
-	}
-
-	return true;
-}
-#else
 bool CvGame::isSimultaneousTeamTurns() const
 {//When players are taking sequential turns, do they take them simultaneous with every member of their team?
  //WARNING:  This function doesn't indicate if a player is taking sequential turns or not.
@@ -6267,7 +5782,6 @@ bool CvGame::isSimultaneousTeamTurns() const
 
 	return true;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 bool CvGame::isFinalInitialized() const
@@ -6472,23 +5986,7 @@ bool CvGame::isPaused()
 //	-----------------------------------------------------------------------------------------------
 void CvGame::setPausePlayer(PlayerTypes eNewValue)
 {
-#ifdef AUI_GAME_AUTOPAUSE_ON_ACTIVE_DISCONNECT_IF_NOT_SEQUENTIAL
-	if (isOption("GAMEOPTION_AUTOPAUSE_ON_ACTIVE_DISCONNECT") && eNewValue == NO_PLAYER)
-	{
-		for (int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
-		{
-			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
-			if (kPlayer.isAlive() && kPlayer.isHuman() && kPlayer.isDisconnected())
-			{
-				eNewValue = kPlayer.GetID();
-				break;
-			}
-		}
-	}
-#endif
-#ifndef AUI_GAME_SET_PAUSED_TURN_TIMERS_PAUSE_ON_RECONNECT
 	if(!isNetworkMultiPlayer())
-#endif
 	{
 		// If we're not in Network MP, if the game is paused the turn timer is too.
 		if(isOption(GAMEOPTION_END_TURN_TIMER_ENABLED))
@@ -6496,15 +5994,11 @@ void CvGame::setPausePlayer(PlayerTypes eNewValue)
 			if(eNewValue != NO_PLAYER && m_ePausePlayer == NO_PLAYER)
 			{
 				m_fCurrentTurnTimerPauseDelta += m_curTurnTimer.Stop();
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 				m_timeSinceGameTurnStart.Stop();
-#endif
 			}
 			else if(eNewValue == NO_PLAYER && m_ePausePlayer != NO_PLAYER)
 			{
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 				m_timeSinceGameTurnStart.Start();
-#endif
 				m_curTurnTimer.Start();
 			}
 		}
@@ -6703,11 +6197,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 					HandicapTypes winnerHandicapType = getHandicapType();
 					if(!bUsingXP2Scenario1 && !bUsingXP2Scenario2) 
 					{
-#ifdef AUI_WARNING_FIXES
-						switch (static_cast<int>(winnerHandicapType))
-#else
 						switch((int)winnerHandicapType)
-#endif
 						{
 						case 0:
 							gDLL->UnlockAchievement(ACHIEVEMENT_DIFLEVEL_SETTLER);
@@ -6741,11 +6231,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 					//Different Victory Win Types
 					if(!bUsingXP2Scenario1 && !bUsingXP2Scenario2)
 					{
-#ifdef AUI_WARNING_FIXES
-						switch (static_cast<int>(eNewVictory))
-#else
 						switch((int)eNewVictory)
-#endif
 						{
 						case 0:
 							OutputDebugString("No current Achievement for a time victory");
@@ -6976,9 +6462,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 					}
 
 					// World Congress related Achievements
-#ifndef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
 					if (GetGameLeagues()->GetNumActiveLeagues() > 0)
-#endif
 					{
 						CvLeague* pLeague = GetGameLeagues()->GetActiveLeague();
 						if (pLeague)
@@ -7081,11 +6565,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 						else if(strCivType == "CIVILIZATION_FRANCE")
 							gDLL->UnlockAchievement(ACHIEVEMENT_SCENARIO_04_NORMANDY);
 
-#ifdef AUI_WARNING_FIXES
-						switch (static_cast<int>(winnerHandicapType))
-#else
 						switch((int)winnerHandicapType)
-#endif
 						{
 						case 5:	//	Win scenario on Emperor (any civ)  YOU! The Conqueror
 							gDLL->UnlockAchievement(ACHIEVEMENT_SCENARIO_04_WIN_EMPEROR);
@@ -7114,11 +6594,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 							gDLL->UnlockAchievement(ACHIEVEMENT_SCENARIO_05_WIN_MANCHU);
 
 						// Difficulty
-#ifdef AUI_WARNING_FIXES
-						switch (static_cast<int>(winnerHandicapType))
-#else
 						switch((int)winnerHandicapType)
-#endif
 						{
 						case 5: // Emperor
 							gDLL->UnlockAchievement(ACHIEVEMENT_SCENARIO_05_WIN_EMPEROR);
@@ -7156,11 +6632,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 							gDLL->UnlockAchievement(ACHIEVEMENT_SCENARIO_06_WIN_PERSIA);
 
 						// Difficulty
-#ifdef AUI_WARNING_FIXES
-						switch (static_cast<int>(winnerHandicapType))
-#else
 						switch((int)winnerHandicapType)
-#endif
 						{
 						case 3: // Prince
 							gDLL->UnlockAchievement(ACHIEVEMENT_SCENARIO_06_WIN_PRINCE);
@@ -7706,9 +7178,7 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 		{
 			if (!isGameMultiPlayer())
 			{
-#ifndef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
 				if (GetGameLeagues()->GetNumActiveLeagues() > 0)
-#endif
 				{
 					CvLeague* pLeague = GetGameLeagues()->GetActiveLeague();
 					if (pLeague)
@@ -8328,12 +7798,10 @@ bool CvGame::isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra)
 		return false;
 	}
 
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	if(isWorldWonderClass(*pkBuildingClassInfo) && getBuildingClassCreationTurn(eIndex) > 0 && getBuildingClassCreationTurn(eIndex) == getGameTurn())
 	{
 		return false;
 	}
-#endif
 
 	CvAssertMsg(getBuildingClassCreatedCount(eIndex) <= pkBuildingClassInfo->getMaxGlobalInstances(), "Index is expected to be within maximum bounds (invalid Index)");
 
@@ -8349,7 +7817,6 @@ void CvGame::incrementBuildingClassCreatedCount(BuildingClassTypes eIndex)
 	m_paiBuildingClassCreatedCount[eIndex]++;
 }
 
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 //	--------------------------------------------------------------------------------
 int CvGame::getBuildingClassCreationTurn(BuildingClassTypes eIndex)
 {
@@ -8368,7 +7835,6 @@ void CvGame::setBuildingClassCreationTurn(BuildingClassTypes eIndex, int iValue)
 }
 
 
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvGame::getProjectCreatedCount(ProjectTypes eIndex)
@@ -8425,11 +7891,7 @@ bool CvGame::areNoVictoriesValid() const
 {
 	bool bRtnValue = true;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumVictoryInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
-#endif
 	{
 		VictoryTypes eVictory = static_cast<VictoryTypes>(iI);
 		CvVictoryInfo* pkVictoryInfo = GC.getVictoryInfo(eVictory);
@@ -8569,23 +8031,14 @@ void CvGame::doTurn()
 
 	// END OF TURN
 
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 	setPreviousTurnLen(static_cast<float>(getMaxTurnLen()));
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	GC.getGame().m_bIsPaused = false;
-#endif
 	//We reset the turn timer now so that we know that the turn timer has been reset at least once for
 	//this turn.  CvGameController::Update() will continue to reset the timer if there is prolonged ai processing.
 	resetTurnTimer(true);
 
 	// If player unit cycling has been canceled for this turn, set it back to normal for the next
-#ifdef AUI_WARNING_FIXES
-	ICvUserInterface2& kEngineUserInterface = *GC.GetEngineUserInterface();
-	kEngineUserInterface.setNoSelectionListCycle(false);
-#else
 	GC.GetEngineUserInterface()->setNoSelectionListCycle(false);
-#endif
 
 	gDLL->DoTurn();
 
@@ -8597,9 +8050,7 @@ void CvGame::doTurn()
 
 	updateScore();
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	m_kGameDeals.DoTurn();
-#endif
 
 	for(iI = 0; iI < MAX_TEAMS; iI++)
 	{
@@ -8611,44 +8062,23 @@ void CvGame::doTurn()
 
 	GC.getMap().doTurn();
 
-#ifdef AUI_WARNING_FIXES
-	kEngineUserInterface.doTurn();
-#else
 	GC.GetEngineUserInterface()->doTurn();
-#endif
 
-#ifdef AUI_GAME_FIX_MULTIPLAYER_BARBARIANS_SPAWN_AFTER_MOVING
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	if (!isAnySimultaneousTurns())
-#else
 	if (!isOption(GAMEOPTION_DYNAMIC_TURNS) && !isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
-#endif
 	{
-#endif
 	CvBarbarians::DoCamps();
 
 	CvBarbarians::DoUnits();
-#ifdef AUI_GAME_FIX_MULTIPLAYER_BARBARIANS_SPAWN_AFTER_MOVING
 	}
-#endif
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	GetGameReligions()->DoTurn();
 	GetGameTrade()->DoTurn();
-#endif
 	GetGameLeagues()->DoTurn();
 	RevealCapitals();
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	GetGameCulture()->DoTurn();
-#endif
 
-#ifdef AUI_WARNING_FIXES
-	kEngineUserInterface.setCanEndTurn(false);
-	kEngineUserInterface.setHasMovedUnit(false);
-#else
 	GC.GetEngineUserInterface()->setCanEndTurn(false);
 	GC.GetEngineUserInterface()->setHasMovedUnit(false);
-#endif
 
 	if(getAIAutoPlay() > 0)
 	{
@@ -8660,21 +8090,12 @@ void CvGame::doTurn()
 		}
 	}
 
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	setHasReceivedFirstMission(false);
-#endif
 
 	incrementGameTurn();
 	incrementElapsedGameTurns();
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	// Victory stuff
-	testVictory();
-#endif
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	constructTurnOrders();
-#else
 	if(isOption(GAMEOPTION_DYNAMIC_TURNS))
 	{// update turn mode for dynamic turn mode.
 		for(int teamIdx = 0; teamIdx < MAX_TEAMS; ++teamIdx)
@@ -8683,14 +8104,9 @@ void CvGame::doTurn()
 			curTeam.setDynamicTurnsSimultMode(!curTeam.isHuman() || !curTeam.isAtWarWithHumans());
 		}
 	}
-#endif
 
 	// Configure turn active status for the beginning of the new turn.
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	if (isAnySimultaneousTurns())
-#else
 	if(isOption(GAMEOPTION_DYNAMIC_TURNS) || isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
-#endif
 	{// In multi-player with simultaneous turns, we activate all of the AI players
 	 // at the same time.  The human players who are playing simultaneous turns will be activated in updateMoves after all
 	 // the AI players are processed.
@@ -8709,9 +8125,6 @@ void CvGame::doTurn()
 		}
 	}
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	else
-#else
 	if(isSimultaneousTeamTurns())
 	{//We're doing simultaneous team turns, activate the first team in sequence.
 		for(iI = 0; iI < MAX_TEAMS; iI++)
@@ -8725,17 +8138,12 @@ void CvGame::doTurn()
 		}
 	}
 	else if(!isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
-#endif
 	{// player sequential turns.
 		// Sequential turns.  Activate the first player we find from the start, human or AI, who wants a sequential turn.
 		for(iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if(GET_PLAYER((PlayerTypes)iI).isAlive() 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-				)
-#else
 				&& !GET_PLAYER((PlayerTypes)iI).isSimultaneousTurns()) //we don't want to be a person who's doing a simultaneous turn for dynamic turn mode.
-#endif
 			{
 				if(isPbem() && GET_PLAYER((PlayerTypes)iI).isHuman())
 				{
@@ -8761,10 +8169,8 @@ void CvGame::doTurn()
 		}
 	}
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	// Victory stuff
 	testVictory();
-#endif
 
 	// Who's Winning
 	if(GET_PLAYER(getActivePlayer()).isAlive() && !IsStaticTutorialActive())
@@ -8782,166 +8188,17 @@ void CvGame::doTurn()
 			{
 				// This popup his the sync rand, so beware
 				CvPopupInfo kPopupInfo(BUTTONPOPUP_WHOS_WINNING);
-#ifdef AUI_WARNING_FIXES
-				kEngineUserInterface.AddPopup(kPopupInfo);
-#else
 				GC.GetEngineUserInterface()->AddPopup(kPopupInfo);
-#endif
 			}
 		}
 	}
 
 	LogGameState();
 
-#ifndef AUTOSAVE_END_OF_TURN
-	if(isNetworkMultiPlayer())
-	{//autosave after doing a turn
-		gDLL->AutoSave(false);
-	}
-#endif
 
 	gDLL->PublishNewGameTurn(getGameTurn());
 }
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-void CvGame::constructTurnOrders()
-{
-	m_iCurrentTurnOrderActive = 0;
-	m_iLastTurnOrderID = 0;
-	int iTeamIdx;
-
-	if (isOption(GAMEOPTION_DYNAMIC_TURNS) || isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
-	{
-		// Simultaneous mode, every team set to turn order 0
-		for (iTeamIdx = 0; iTeamIdx < MAX_TEAMS; ++iTeamIdx)
-		{
-			CvTeam& kCurTeam = GET_TEAM((TeamTypes)iTeamIdx);
-			if (kCurTeam.isAlive())
-				kCurTeam.setTurnOrder(0);
-		}
-		// Hybrid mode, all teams that are at war are set to different turn orders
-		if (isOption(GAMEOPTION_DYNAMIC_TURNS))
-		{
-			bool abIsAliveHumanTeam[MAX_TEAMS] = {};
-			for (iTeamIdx = 0; iTeamIdx < MAX_TEAMS; ++iTeamIdx)
-			{
-				CvTeam& kCurTeam = GET_TEAM((TeamTypes)iTeamIdx);
-				if (kCurTeam.isAlive() && kCurTeam.isHuman())
-				{
-					abIsAliveHumanTeam[iTeamIdx] = true;
-				}
-			}
-
-			for (iTeamIdx = 0; iTeamIdx < MAX_TEAMS - 1; ++iTeamIdx)
-			{
-				if (abIsAliveHumanTeam[iTeamIdx])
-				{
-					CvTeam& kCurTeam = GET_TEAM((TeamTypes)iTeamIdx);
-					int iCurTeamOrder = kCurTeam.getTurnOrder();
-					for (int iTargetTeamIdx = iTeamIdx + 1; iTargetTeamIdx < MAX_TEAMS; ++iTargetTeamIdx)
-					{
-						if (abIsAliveHumanTeam[iTargetTeamIdx])
-						{
-							CvTeam& kTargetTeam = GET_TEAM((TeamTypes)iTargetTeamIdx);
-							int iTargetTeamOrder = kCurTeam.getTurnOrder();
-							if (iTargetTeamOrder == iCurTeamOrder && kCurTeam.isAtWar((TeamTypes)iTeamIdx))
-							{
-								m_iLastTurnOrderID = iTargetTeamOrder + 1;
-								kTargetTeam.setTurnOrder(m_iLastTurnOrderID);
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	// Sequential mode, all teams are set to different turn orders
-	else
-	{
-		m_iLastTurnOrderID = MAX_TEAMS - 1;
-		for (iTeamIdx = 0; iTeamIdx < MAX_TEAMS; ++iTeamIdx)
-		{
-			CvTeam& kCurTeam = GET_TEAM((TeamTypes)iTeamIdx);
-			kCurTeam.setTurnOrder(iTeamIdx);
-		}
-	}
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-	calculateMaxTurnLengths();
-#endif
-}
-
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-void CvGame::calculateMaxTurnLengths()
-{
-	m_aiMaxTurnLengths.clear();
-
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
-	if (getPitbossTurnTime() != 0 && !isOption("GAMEOPTION_RELATIVE_TURN_TIMER"))
-#else
-	if (getPitbossTurnTime() != 0)
-#endif
-	{//manually set turn time.
-		if (isPitboss())
-		{// Turn time is in hours
-			for (int iI = 0; iI <= m_iLastTurnOrderID; ++iI)
-			{
-				m_aiMaxTurnLengths.push_back(getPitbossTurnTime() * 3600);
-			}
-		}
-		else
-		{
-			for (int iI = 0; iI <= m_iLastTurnOrderID; ++iI)
-			{
-				m_aiMaxTurnLengths.push_back(getPitbossTurnTime());
-			}
-		}
-	}
-	else
-	{
-		const CvTurnTimerInfo& kTurnTimer = CvPreGame::turnTimerInfo();
-		for (int iTurnOrder = 0; iTurnOrder <= m_iLastTurnOrderID; ++iTurnOrder)
-		{
-			int iMaxUnits = 0;
-			int iMaxCities = 0;
-
-			// Find out who has the most units and who has the most cities
-			// Calculate the max turn time based on the max number of units and cities
-			for (int iI = 0; iI < MAX_CIV_PLAYERS; ++iI)
-			{
-				const CvPlayer& kCurPlayer = GET_PLAYER((PlayerTypes)iI);
-				if (kCurPlayer.isAlive() && kCurPlayer.isHuman() && kCurPlayer.getTurnOrder() == iTurnOrder)
-				{
-					if (kCurPlayer.getNumUnits() > iMaxUnits)
-					{
-						iMaxUnits = kCurPlayer.getNumUnits();
-					}
-					if (kCurPlayer.getNumCities() > iMaxCities)
-					{
-						iMaxCities = kCurPlayer.getNumCities();
-					}
-				}
-			}
-
-			// Now set turn length based on base length and unit and city resources
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
-			int iBaseTurnTime = kTurnTimer.getBaseTime();
-			int iExtraTurnTime = (kTurnTimer.getCityResource() * iMaxCities) + (kTurnTimer.getUnitResource() * iMaxUnits);
-			if (getPitbossTurnTime() != 0 && isOption("GAMEOPTION_RELATIVE_TURN_TIMER"))
-			{
-				iExtraTurnTime *= getPitbossTurnTime();
-				iExtraTurnTime /= 100;
-			}
-			iBaseTurnTime += iExtraTurnTime;
-#else
-			int iBaseTurnTime = kTurnTimer.getBaseTime() + (kTurnTimer.getCityResource() * iMaxCities) + (kTurnTimer.getUnitResource() * iMaxUnits);
-#endif
-
-			m_aiMaxTurnLengths.push_back(iBaseTurnTime);
-		}
-	}
-}
-#endif
-#endif
 
 //	--------------------------------------------------------------------------------
 ImprovementTypes CvGame::GetBarbarianCampImprovementType()
@@ -8967,11 +8224,7 @@ UnitTypes CvGame::GetRandomSpawnUnitType(PlayerTypes ePlayer, bool bIncludeUUs, 
 	int iBonusValue;
 
 	// Loop through all Unit Classes
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 	{
 		bool bValid = false;
 		const UnitTypes eLoopUnit = static_cast<UnitTypes>(iUnitLoop);
@@ -8997,11 +8250,7 @@ UnitTypes CvGame::GetRandomSpawnUnitType(PlayerTypes ePlayer, bool bIncludeUUs, 
 				// Unit has combat strength, make sure it isn't only defensive (and with no ranged combat ability)
 				if(pkUnitInfo->GetRange() == 0)
 				{
-#ifdef AUI_WARNING_FIXES
-					for (uint iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#else
 					for(int iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#endif
 					{
 						const PromotionTypes ePromotion = static_cast<PromotionTypes>(iLoop);
 						CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -9064,11 +8313,7 @@ UnitTypes CvGame::GetCompetitiveSpawnUnitType(PlayerTypes ePlayer, bool bInclude
 	CvWeightedVector<UnitTypes, SAFE_ESTIMATE_NUM_UNITS, true> veUnitRankings;
 
 	// Loop through all Unit Classes
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 	{
 		const UnitTypes eLoopUnit = (UnitTypes) iUnitLoop;
 		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eLoopUnit);
@@ -9082,11 +8327,7 @@ UnitTypes CvGame::GetCompetitiveSpawnUnitType(PlayerTypes ePlayer, bool bInclude
 		// Unit has combat strength, make sure it isn't only defensive (and with no ranged combat ability)
 		if(bValid && pkUnitInfo->GetRange() == 0)
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iPromotionLoop = 0; iPromotionLoop < GC.getNumPromotionInfos(); iPromotionLoop++)
-#else
 			for(int iPromotionLoop = 0; iPromotionLoop < GC.getNumPromotionInfos(); iPromotionLoop++)
-#endif
 			{
 				const PromotionTypes ePromotion = (PromotionTypes) iPromotionLoop;
 				CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -9198,11 +8439,7 @@ UnitTypes CvGame::GetRandomUniqueUnitType(bool bIncludeCivsInGame, bool bInclude
 	CvWeightedVector<UnitTypes, SAFE_ESTIMATE_NUM_UNITS, true> veUnitRankings;
 
 	// Loop through all Unit Classes
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 	{
 		const UnitTypes eLoopUnit = (UnitTypes) iUnitLoop;
 		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eLoopUnit);
@@ -9216,11 +8453,7 @@ UnitTypes CvGame::GetRandomUniqueUnitType(bool bIncludeCivsInGame, bool bInclude
 		// Unit has combat strength, make sure it isn't only defensive (and with no ranged combat ability)
 		if(bValid && pkUnitInfo->GetRange() == 0)
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iPromotionLoop = 0; iPromotionLoop < GC.getNumPromotionInfos(); iPromotionLoop++)
-#else
 			for(int iPromotionLoop = 0; iPromotionLoop < GC.getNumPromotionInfos(); iPromotionLoop++)
-#endif
 			{
 				const PromotionTypes ePromotion = (PromotionTypes) iPromotionLoop;
 				CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -9398,10 +8631,8 @@ void CvGame::updateMoves()
 	}
 
 
-#ifndef AUI_GAME_BETTER_HYBRID_MODE
 	int currentTurn = getGameTurn();
 	bool activatePlayers = playersToProcess.empty() && m_lastTurnAICivsProcessed != currentTurn;
-#endif
 	// If no AI with an active turn, check humans.
 	if(playersToProcess.empty())
 	{
@@ -9421,16 +8652,6 @@ void CvGame::updateMoves()
 
 			if(!processPlayerAutoMoves)
 			{
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-				if (isAnySimultaneousTurns())
-				{//fully simultaneous turns.
-					// All humans must be ready for auto moves
-					bool readyForAutoMoves = true;
-					for (iI = 0; iI < MAX_PLAYERS; iI++)
-					{
-						CvPlayer& player = GET_PLAYER((PlayerTypes)iI);
-						if (player.isHuman() && player.getTurnOrder() == m_iCurrentTurnOrderActive && !player.isObserver() && !player.isAutoMoves())
-#else
 				if(!GC.getGame().isOption(GAMEOPTION_DYNAMIC_TURNS) && GC.getGame().isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
 				{//fully simultaneous turns.
 					// All humans must be ready for auto moves
@@ -9439,7 +8660,6 @@ void CvGame::updateMoves()
 					{
 						CvPlayer& player = GET_PLAYER((PlayerTypes)iI);
 						if(player.isHuman() && !player.isObserver() && !player.isAutoMoves())
-#endif
 							readyForAutoMoves = false;
 					}
 					processPlayerAutoMoves = readyForAutoMoves;
@@ -9461,10 +8681,6 @@ void CvGame::updateMoves()
 		}
 	}
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	// This needed to be moved so that simultaneous mode players would not be activated if there are any active human players
-	bool activatePlayers = playersToProcess.empty() && m_lastTurnAICivsProcessed != getGameTurn();
-#endif
 
 	FStaticVector<PlayerTypes, MAX_PLAYERS, true, c_eCiv5GameplayDLL, 0>::const_iterator i;
 
@@ -9652,11 +8868,7 @@ void CvGame::updateMoves()
 				}
 
 				// KWG: This code should go into CheckPlayerTurnDeactivate
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				if (!player.isEndTurn() && (!player.isHuman() || gDLL->HasReceivedTurnComplete(player.GetID())))
-#else
 				if(!player.isEndTurn() && gDLL->HasReceivedTurnComplete(player.GetID()) && player.isHuman() /* && (isNetworkMultiPlayer() || (!isNetworkMultiPlayer() && player.GetID() != getActivePlayer())) */)
-#endif
 				{
 					if(!player.hasBusyUnitOrCity())
 					{
@@ -9681,22 +8893,15 @@ void CvGame::updateMoves()
 
 	if(activatePlayers)
 	{
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-		if (isAnySimultaneousTurns())
-#else
 		if (isOption(GAMEOPTION_DYNAMIC_TURNS) || isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
-#endif
 		{//Activate human players who are playing simultaneous turns now that we've finished moves for the AI.
-#ifdef AUI_GAME_FIX_MULTIPLAYER_BARBARIANS_SPAWN_AFTER_MOVING
 			// Only spawn barbarians now, otherwise the barbarian player gets a turn to move/attack after its units spawn before the human players do
 			if (GC.getGame().getElapsedGameTurns() > 0)
 			{
 			CvBarbarians::DoCamps();
 			CvBarbarians::DoUnits();
 			}
-#endif
 			// KWG: This code should go into CheckPlayerTurnDeactivate
-#ifdef NQM_GAME_RANDOMIZE_TURN_ACTIVATION_ORDER_IN_SIMULTANEOUS
 			int aiShuffle[MAX_PLAYERS];
 			if (GC.getGame().isOption("GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED"))
 			{
@@ -9713,16 +8918,8 @@ void CvGame::updateMoves()
 			for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)
 			{
 				iI = aiShuffle[iJ];
-#else
-			for(iI = 0; iI < MAX_PLAYERS; iI++)
-			{
-#endif
 				CvPlayer& player = GET_PLAYER((PlayerTypes)iI);
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-				if (!player.isTurnActive() && player.isHuman() && player.isAlive() && (player.getTurnOrder() == m_iCurrentTurnOrderActive))
-#else
 				if(!player.isTurnActive() && player.isHuman() && player.isAlive() && player.isSimultaneousTurns())
-#endif
 				{
 					player.setTurnActive(true);
 				}
@@ -10060,11 +9257,7 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 	{
 		if(getAdjustedLandPercent(eVictory) > 0)
 		{
-#ifdef AUI_WARNING_FIXES
-			if (100 * GET_TEAM(eTeam).getTotalLand() < (int)GC.getMap().getLandPlots() * getAdjustedLandPercent(eVictory))
-#else
 			if(100 * GET_TEAM(eTeam).getTotalLand() < GC.getMap().getLandPlots() * getAdjustedLandPercent(eVictory))
-#endif
 			{
 				bValid = false;
 			}
@@ -10074,11 +9267,7 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 	// Buildings
 	if(bValid)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iK = 0; iK < GC.getNumBuildingClassInfos(); iK++)
-#else
 		for(int iK = 0; iK < GC.getNumBuildingClassInfos(); iK++)
-#endif
 		{
 			BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iK);
 			CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
@@ -10097,11 +9286,7 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 	// Projects
 	if(bValid)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iK = 0; iK < GC.getNumProjectInfos(); iK++)
-#else
 		for(int iK = 0; iK < GC.getNumProjectInfos(); iK++)
-#endif
 		{
 			const ProjectTypes eProject = static_cast<ProjectTypes>(iK);
 			CvProjectEntry* pkProjectInfo = GC.getProjectInfo(eProject);
@@ -10149,11 +9334,7 @@ void CvGame::testVictory()
 
 	std::vector<std::vector<int> > aaiGameWinners;
 	int iTeamLoop = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iVictoryLoop = 0;
-#else
 	int iVictoryLoop = 0;
-#endif
 
 	int iNumCompetitionWinners = 0;
 	for(iTeamLoop = 0; iTeamLoop < MAX_CIV_TEAMS; iTeamLoop++)
@@ -10388,15 +9569,6 @@ int CvGame::getJonRandNum(int iNum, const char* pszLog)
 	return m_jonRand.get((unsigned short)iNum, pszLog);
 }
 
-#ifdef AUI_BINOM_RNG
-//	--------------------------------------------------------------------------------
-/// Get a synchronous random number in the range of 0...iNum-1 with binomial distribution
-/// Allows for logging.
-int CvGame::getJonRandNumBinom(int iNum, const char* pszLog)
-{
-	return m_jonRand.getBinom(iNum, pszLog);
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 /// Get a synchronous random number in the range of 0...iNum-1
@@ -10433,115 +9605,6 @@ int CvGame::getAsyncRandNum(int iNum, const char* pszLog)
 int CvGame::calculateSyncChecksum()
 {
 	CvUnit* pLoopUnit;
-#if defined(AUI_WARNING_FIXES) || defined(AUI_GAME_FIX_SYNC_CHECKSUM_USE_UNSIGNED)
-	uint uiMultiplier;
-	uint uiValue = 0;
-	int iLoop;
-	uint iJ;
-
-#ifdef AUI_USE_SFMT_RNG
-	uiValue += getMapRand().getSeed().first;
-	uiValue += getMapRand().getSeed().second;
-	uiValue += getJonRand().getSeed().first;
-	uiValue += getJonRand().getSeed().second;
-#else
-	uiValue += getMapRand().getSeed();
-	uiValue += getJonRand().getSeed();
-#endif
-
-	uiValue += getNumCities();
-	uiValue += getTotalPopulation();
-
-	uiValue += GC.getMap().getOwnedPlots();
-	uiValue += GC.getMap().getNumAreas();
-
-	int iTurnSlice = getTurnSlice() % 4;
-
-	for (int iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		PlayerTypes ePlayer = static_cast<PlayerTypes>(iI);
-		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-		if (kPlayer.isEverAlive())
-		{
-			uiMultiplier = getPlayerScore((PlayerTypes)iI);
-
-			switch (iTurnSlice)
-			{
-			case 0:
-				uiMultiplier += kPlayer.getTotalPopulation() * 543271;
-				uiMultiplier += kPlayer.getTotalLand() * 327382;
-				uiMultiplier += kPlayer.GetTreasury()->GetGold() * 107564;
-				uiMultiplier += kPlayer.getPower() * 135647;
-				uiMultiplier += kPlayer.getNumCities() * 436432;
-				uiMultiplier += kPlayer.getNumUnits() * 324111;
-				break;
-
-			case 1:
-				for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
-				{
-					uiMultiplier += kPlayer.calculateTotalYield((YieldTypes)iJ) * 432754;
-				}
-				break;
-
-			case 2:
-				for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
-				{
-					uiMultiplier += kPlayer.getImprovementCount((ImprovementTypes)iJ) * 883422;
-				}
-
-				for (iJ = 0; iJ < GC.getNumBuildingClassInfos(); iJ++)
-				{
-					CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo((BuildingClassTypes)iJ);
-					if (pkBuildingClassInfo)
-					{
-						uiMultiplier += kPlayer.getBuildingClassCountPlusMaking((BuildingClassTypes)iJ) * 954531;
-					}
-				}
-
-				for (iJ = 0; iJ < GC.getNumUnitClassInfos(); iJ++)
-				{
-					CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo((UnitClassTypes)iJ);
-					if (pkUnitClassInfo)
-					{
-						uiMultiplier += kPlayer.getUnitClassCountPlusMaking((UnitClassTypes)iJ) * 754843;
-					}
-				}
-				break;
-
-			case 3:
-				for (pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
-				{
-					uiMultiplier += pLoopUnit->getX() * 876543;
-					uiMultiplier += pLoopUnit->getY() * 985310;
-					uiMultiplier += pLoopUnit->getDamage() * 736373;
-					uiMultiplier += pLoopUnit->getExperience() * 820622;
-					uiMultiplier += pLoopUnit->getLevel() * 367291;
-				}
-				break;
-			}
-
-			if (uiMultiplier != 0)
-			{
-				uiValue *= uiMultiplier;
-			}
-		}
-	}
-
-#ifdef SNOWVE_SENTRY_MONITORING
-	// One breadcrumb per turn, not per turn slice. The EXE calls this several times a second, which
-	// refilled the whole 40-entry ring in seconds and left every event carrying the last few moments
-	// before it instead of the last 40 turns of checksum history.
-	static int s_iLastChecksumTurn = -1;
-	if(isGameMultiPlayer() && getGameTurn() != s_iLastChecksumTurn)
-	{
-		s_iLastChecksumTurn = getGameTurn();
-		std::ostringstream oss;
-		oss << "turn=" << getGameTurn() << " turnSlice=" << iTurnSlice << " checksum=" << uiValue;
-		CvSentry::AddBreadcrumb("resync.checksum", oss.str().c_str());
-	}
-#endif
-	return (int)uiValue;
-#else
 	int iMultiplier;
 	int iValue;
 	int iLoop;
@@ -10549,15 +9612,8 @@ int CvGame::calculateSyncChecksum()
 
 	iValue = 0;
 
-#ifdef AUI_USE_SFMT_RNG
-	iValue += getMapRand().getSeed().first;
-	iValue += getMapRand().getSeed().second;
-	iValue += getJonRand().getSeed().first;
-	iValue += getJonRand().getSeed().second;
-#else
 	iValue += getMapRand().getSeed();
 	iValue += getJonRand().getSeed();
-#endif
 
 	iValue += getNumCities();
 	iValue += getTotalPopulation();
@@ -10651,7 +9707,6 @@ int CvGame::calculateSyncChecksum()
 	}
 #endif
 	return iValue;
-#endif
 }
 
 
@@ -10785,13 +9840,9 @@ void CvGame::Read(FDataStream& kStream)
 	kStream >> m_iMapScoreMod;
 
 	// m_uiInitialTime not saved
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 	kStream >> m_fPreviousTurnLen;
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	kStream >> m_fTimeElapsed;
 	kStream >> m_bIsPaused;
-#endif
 
 	kStream >> m_bScoreDirty;
 	kStream >> m_bCircumnavigated;
@@ -10850,9 +9901,7 @@ void CvGame::Read(FDataStream& kStream)
 	UnitArrayHelpers::Read(kStream, m_paiUnitCreatedCount);
 	UnitClassArrayHelpers::Read(kStream, m_paiUnitClassCreatedCount);
 	BuildingClassArrayHelpers::Read(kStream, m_paiBuildingClassCreatedCount);
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	BuildingClassArrayHelpers::Read(kStream, m_paiBuildingClassCreationTurn);
-#endif
 
 	CvInfosSerializationHelper::ReadHashedDataArray(kStream, m_paiProjectCreatedCount, GC.getNumProjectInfos());
 	CvInfosSerializationHelper::ReadHashedDataArray(kStream, m_paiVoteOutcome, GC.getNumVoteInfos());
@@ -10977,13 +10026,6 @@ void CvGame::Read(FDataStream& kStream)
 		}
 	}
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	kStream >> m_iCurrentTurnOrderActive;
-	kStream >> m_iLastTurnOrderID;
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-	kStream >> m_aiMaxTurnLengths;
-#endif
-#endif
 
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
@@ -11038,13 +10080,9 @@ void CvGame::Write(FDataStream& kStream) const
 	kStream << m_iMapScoreMod;
 
 	// m_uiInitialTime not saved
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 	kStream << m_fPreviousTurnLen;
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	kStream << m_fTimeElapsed;
 	kStream << m_bIsPaused;
-#endif
 
 	kStream << m_bScoreDirty;
 	kStream << m_bCircumnavigated;
@@ -11088,9 +10126,7 @@ void CvGame::Write(FDataStream& kStream) const
 
 	UnitClassArrayHelpers::Write(kStream, m_paiUnitClassCreatedCount, GC.getNumUnitClassInfos());
 	BuildingClassArrayHelpers::Write(kStream, m_paiBuildingClassCreatedCount, GC.getNumBuildingClassInfos());
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	BuildingClassArrayHelpers::Write(kStream, m_paiBuildingClassCreationTurn, GC.getNumBuildingClassInfos());
-#endif
 
 	CvInfosSerializationHelper::WriteHashedDataArray<ProjectTypes, int>(kStream, m_paiProjectCreatedCount, GC.getNumProjectInfos());
 	CvInfosSerializationHelper::WriteHashedDataArray<VoteTypes, PlayerVoteTypes>(kStream, m_paiVoteOutcome, GC.getNumVoteInfos());
@@ -11158,11 +10194,7 @@ void CvGame::Write(FDataStream& kStream) const
 			ZeroMemory((void*)szBuffer, dwSize);
 
 			DWORD dwBytesRead = 0;
-#ifdef AUI_WARNING_FIXES
-			if (ReadFile(hFile, szBuffer, dwSize, &dwBytesRead, NULL) != FALSE)
-#else
 			if(ReadFile(hFile, szBuffer, dwSize, &dwBytesRead, NULL) == TRUE)
-#endif
 			{
 				//Serialize out the file size first.
 				kStream << dwBytesRead;
@@ -11193,13 +10225,6 @@ void CvGame::Write(FDataStream& kStream) const
 		kStream << nilSize;
 	}
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	kStream << m_iCurrentTurnOrderActive;
-	kStream << m_iLastTurnOrderID;
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-	kStream << m_aiMaxTurnLengths;
-#endif
-#endif
 }
 
 //	---------------------------------------------------------------------------
@@ -11264,21 +10289,13 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 	{
 		if(eColor == NO_PLAYERCOLOR || GET_PLAYER((PlayerTypes)iI).getPlayerColor() == eColor)
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iK = 0; iK < GC.GetNumPlayerColorInfos(); iK++)
-#else
 			for(int iK = 0; iK < GC.GetNumPlayerColorInfos(); iK++)
-#endif
 			{
 				const PlayerColorTypes ePlayerColor = static_cast<PlayerColorTypes>(iK);
 				CvPlayerColorInfo* pkPlayerColorInfo = GC.GetPlayerColorInfo(ePlayerColor);
 				if(pkPlayerColorInfo)
 				{
-#ifdef AUI_WARNING_FIXES
-					if (iK != uint(pkBarbarianCivInfo->getDefaultPlayerColor()))
-#else
 					if(iK != pkBarbarianCivInfo->getDefaultPlayerColor())
-#endif
 					{
 						bool bValid = true;
 
@@ -11489,11 +10506,7 @@ bool CvGame::isUnitEverActive(UnitTypes eUnit) const
 	if(pkUnitInfo == NULL)
 		return false;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iCiv = 0; iCiv < GC.getNumCivilizationInfos(); ++iCiv)
-#else
 	for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); ++iCiv)
-#endif
 	{
 		const CivilizationTypes eCiv = static_cast<CivilizationTypes>(iCiv);
 		CvCivilizationInfo* pkCivilizationInfo = GC.getCivilizationInfo(eCiv);
@@ -11518,11 +10531,7 @@ bool CvGame::isBuildingEverActive(BuildingTypes eBuilding) const
 	CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
 	if(pkBuildingInfo)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iCiv = 0; iCiv < GC.getNumCivilizationInfos(); ++iCiv)
-#else
 		for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); ++iCiv)
-#endif
 		{
 			const CivilizationTypes eCivilization = static_cast<CivilizationTypes>(iCiv);
 			CvCivilizationInfo* pkCivilizationInfo = GC.getCivilizationInfo(eCivilization);
@@ -11555,11 +10564,7 @@ void CvGame::DoUpdateIndustrialRoute()
 {
 	RouteTypes eIndustrialRoute = NO_ROUTE;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iRouteLoop = 0; iRouteLoop < GC.getNumRouteInfos(); iRouteLoop++)
-#else
 	for(int iRouteLoop = 0; iRouteLoop < GC.getNumRouteInfos(); iRouteLoop++)
-#endif
 	{
 		const RouteTypes eRoute = static_cast<RouteTypes>(iRouteLoop);
 		CvRouteInfo* pkRouteInfo = GC.getRouteInfo(eRoute);
@@ -11643,11 +10648,7 @@ CvAdvisorRecommender* CvGame::GetAdvisorRecommender()
 }
 
 //	--------------------------------------------------------------------------------
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-int CvGame::GetTurnsBetweenMinorCivElections() const
-#else
 int CvGame::GetTurnsBetweenMinorCivElections()
-#endif
 {
 	int iTurnsBetweenCityStateElections = GC.getESPIONAGE_TURNS_BETWEEN_CITY_STATE_ELECTIONS();
 	iTurnsBetweenCityStateElections *= GC.getGame().getGameSpeedInfo().getMinorCivElectionFreqMod();
@@ -11656,11 +10657,7 @@ int CvGame::GetTurnsBetweenMinorCivElections()
 }
 
 //	--------------------------------------------------------------------------------
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-int CvGame::GetTurnsUntilMinorCivElection() const
-#else
 int CvGame::GetTurnsUntilMinorCivElection()
-#endif
 {
 	int iMod = 0;
 	int iTurnsBetweenCityStateElections = GetTurnsBetweenMinorCivElections();
@@ -11685,11 +10682,7 @@ int CvGame::GetTurnsUntilMinorCivElection()
 /// Returns: the action info index or -1.
 int CvGame::GetAction(int iKeyStroke, bool bAlt, bool bShift, bool bCtrl)
 {
-#ifdef AUI_WARNING_FIXES
-	uint i;
-#else
 	int i;
-#endif
 	int iActionIndex = -1;
 	int iPriority = -1;
 
@@ -11729,11 +10722,7 @@ int CvGame::GetAction(int iKeyStroke, bool bAlt, bool bShift, bool bCtrl)
 /// Returns: the action info index or -1.
 int CvGame::IsAction(int iKeyStroke, bool bAlt, bool bShift, bool bCtrl)
 {
-#ifdef AUI_WARNING_FIXES
-	uint i;
-#else
 	int i;
-#endif
 	int iActionIndex = -1;
 	int iPriority = -1;
 
@@ -11995,11 +10984,7 @@ void CvGame::DoTestConquestVictory()
 	// If we got here then only one player remains alive!
 	if (eTeamWhoWon != NO_TEAM)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iVictoryLoop = 0; iVictoryLoop < GC.getNumVictoryInfos(); iVictoryLoop++)
-#else
 		for(int iVictoryLoop = 0; iVictoryLoop < GC.getNumVictoryInfos(); iVictoryLoop++)
-#endif
 		{
 			VictoryTypes eVictory = static_cast<VictoryTypes>(iVictoryLoop);
 			CvVictoryInfo* pkVictoryInfo = GC.getVictoryInfo(eVictory);
@@ -12711,34 +11696,6 @@ int CalculateDigSiteWeight(int iIndex, FFastVector<CvArchaeologyData, true, c_eC
 			int iDivisor = 1;
 			// lower the value if there is at least one nearby site (say, 3 tiles distance)
 			int iRange = 3;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-			int iMaxDX, iDX;
-			CvPlot* pLoopPlot;
-			for (int iDY = -iRange; iDY <= iRange; iDY++)
-			{
-				iMaxDX = iRange - MAX(0, iDY);
-				for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-				{
-					// No need for range check because loops are set up properly
-					pLoopPlot = plotXY(iPlotX, iPlotY, iDX, iDY);
-					// Condensing 3 loops into 1
-					if (pLoopPlot)
-					{
-						if (chosenDigSites[pLoopPlot->GetPlotIndex()].m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS)
-						{
-							if (hexDistance(iDX, iDY) == 1)
-							{
-								iDivisor += 3;
-							}
-							else if (hexDistance(iDX, iDY) == 2)
-							{
-								iDivisor += 2;
-							}
-							else
-							{
-								iDivisor++;
-							}
-#else
 			for (int iDX = -iRange; iDX <= iRange; iDX++)
 			{
 				for (int iDY = -iRange; iDY <= iRange; iDY++)
@@ -12779,7 +11736,6 @@ int CalculateDigSiteWeight(int iIndex, FFastVector<CvArchaeologyData, true, c_eC
 						if (chosenDigSites[pLoopPlot->GetPlotIndex()].m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS)
 						{
 							iDivisor++;
-#endif
 						}
 					}
 				}
@@ -12810,11 +11766,7 @@ int CvGame::GetNumArchaeologySites() const
 	}
 
 	int iRtnValue = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-#else
 	int iPlotLoop;
-#endif
 	CvPlot *pPlot;
 	for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
 	{
@@ -12835,11 +11787,7 @@ int CvGame::GetNumHiddenArchaeologySites() const
 	}
 
 	int iRtnValue = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-#else
 	int iPlotLoop;
-#endif
 	CvPlot *pPlot;
 	for (iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
 	{
@@ -13209,23 +12157,11 @@ void CvGame::SpawnArchaeologySitesHistorically()
 		const int iRange = 3;
 		int iPlotX = iBestSite % iGridWidth;
 		int iPlotY = iBestSite / iGridWidth;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		int iMaxDX, iDX;
-		CvPlot* pLoopPlot;
-		for (int iDY = -iRange; iDY <= iRange; iDY++)
-		{
-			iMaxDX = iRange - MAX(0, iDY);
-			for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-			{
-				// No need for range check because loops are set up properly
-				pLoopPlot = plotXY(iPlotX, iPlotY, iDX, iDY);
-#else
 		for (int iDX = -iRange; iDX <= iRange; iDX++)
 		{
 			for (int iDY = -iRange; iDY <= iRange; iDY++)
 			{
 				CvPlot* pLoopPlot = plotXYWithRangeCheck(iPlotX, iPlotY, iDX, iDY, iRange);
-#endif
 				if (pLoopPlot)
 				{
 					int iIndex = pLoopPlot->GetPlotIndex();
@@ -13247,47 +12183,14 @@ CombatPredictionTypes CvGame::GetCombatPrediction(const CvUnit* pAttackingUnit, 
 
 	CombatPredictionTypes ePrediction = NO_COMBAT_PREDICTION;
 
-#ifndef DEL_RANGED_COUNTERATTACKS
 	if(pAttackingUnit->isRanged())
 	{
 		return COMBAT_PREDICTION_RANGED;
 	}
-#endif
 
 	CvPlot* pFromPlot = pAttackingUnit->plot();
 	CvPlot* pToPlot = pDefendingUnit->plot();
 
-#ifdef DEL_RANGED_COUNTERATTACKS
-	int iAttackingDamageInflicted = 0;
-	int iDefenderDamageInflicted = 0;
-	if (pAttackingUnit->isRanged())
-	{
-		if (!GC.getGame().isOption("GAMEOPTION_ENABLE_RANGED_COUNTERATTACKS") || pDefendingUnit->IsCityAttackOnly() ||
-			!((pDefendingUnit->canRangeStrike() && pDefendingUnit->canEverRangeStrikeAt(pFromPlot->getX(), pFromPlot->getY())) ||
-				// Melee unit counterattacks
-			(pDefendingUnit->IsCanAttackWithMove() && pToPlot->isAdjacent(pFromPlot) && pDefendingUnit->PlotValid(pFromPlot) && pDefendingUnit->PlotValid(pToPlot))))
-		{
-			return COMBAT_PREDICTION_RANGED;
-		}
-		else
-		{
-			iAttackingDamageInflicted = pAttackingUnit->GetRangeCombatDamage(pDefendingUnit, /*pCity*/ NULL, /*bIncludeRand*/ false);
-			if (pDefendingUnit->IsCanAttackRanged())
-			{
-				iDefenderDamageInflicted = pDefendingUnit->GetRangeCombatDamage(pAttackingUnit, NULL, false);
-			}
-			else if (iAttackingDamageInflicted + pDefendingUnit->getDamage() < pDefendingUnit->GetMaxHitPoints())
-			{
-				// Melee unit (defender) is counterattacking by attacking into the plot from which they were bombarded, where the attacker is
-				int iAttackerStrength = pAttackingUnit->GetMaxDefenseStrength(pFromPlot, pDefendingUnit);
-				int iDefenderStrength = pDefendingUnit->GetMaxAttackStrength(pToPlot, pFromPlot, pAttackingUnit);
-				iDefenderDamageInflicted = pDefendingUnit->getCombatDamage(iDefenderStrength, iAttackerStrength, iAttackingDamageInflicted + pDefendingUnit->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false);
-			}
-		}
-	}
-	else
-	{
-#endif
 
 	int iAttackingStrength = pAttackingUnit->GetMaxAttackStrength(pFromPlot, pToPlot, pDefendingUnit);
 	if(iAttackingStrength == 0)
@@ -13297,16 +12200,10 @@ CombatPredictionTypes CvGame::GetCombatPrediction(const CvUnit* pAttackingUnit, 
 
 	int iDefenderStrength = pDefendingUnit->GetMaxDefenseStrength(pToPlot, pAttackingUnit, false);
 
-#ifdef DEL_RANGED_COUNTERATTACKS
-		iAttackingDamageInflicted = pAttackingUnit->getCombatDamage(iAttackingStrength, iDefenderStrength, pAttackingUnit->getDamage(), false, false, false);
-		iDefenderDamageInflicted = pDefendingUnit->getCombatDamage(iDefenderStrength, iAttackingStrength, pDefendingUnit->getDamage(), false, false, false);
-	}
-#else
 	//iMyDamageInflicted = pMyUnit:GetCombatDamage(iMyStrength, iTheirStrength, pMyUnit:GetDamage() + iTheirFireSupportCombatDamage, false, false, false);
 	int iAttackingDamageInflicted = pAttackingUnit->getCombatDamage(iAttackingStrength, iDefenderStrength, pAttackingUnit->getDamage(), false, false, false);
 	int iDefenderDamageInflicted  = pDefendingUnit->getCombatDamage(iDefenderStrength, iAttackingStrength, pDefendingUnit->getDamage(), false, false, false);
 	//iTheirDamageInflicted = iTheirDamageInflicted + iTheirFireSupportCombatDamage;
-#endif
 
 	int iMaxUnitHitPoints = GC.getMAX_HIT_POINTS();
 	if(iAttackingDamageInflicted > iMaxUnitHitPoints)
@@ -13333,23 +12230,9 @@ CombatPredictionTypes CvGame::GetCombatPrediction(const CvUnit* pAttackingUnit, 
 
 	if(bAttackerDies && bDefenderDies)
 	{
-#ifdef AUI_GAME_FIX_COMBAT_PREDICTION_ACCURATE_PREDICT_TIES
-		// He who hath the least amount of damage survives with 1 HP left
-		if (pAttackingUnit->getDamage() + iDefenderDamageInflicted < pDefendingUnit->getDamage() + iAttackingDamageInflicted)
-		{
-			bAttackerDies = false;
-		}
-		else
-		{
-			bDefenderDies = false;
-		}
-	}
-	if (bAttackerDies)
-#else
 		ePrediction = COMBAT_PREDICTION_STALEMATE;
 	}
 	else if(bAttackerDies)
-#endif
 	{
 		ePrediction = COMBAT_PREDICTION_TOTAL_DEFEAT;
 	}

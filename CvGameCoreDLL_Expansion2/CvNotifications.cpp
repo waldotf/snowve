@@ -22,11 +22,7 @@
 // The NOTIFICATION_* hashes are signed enum values stored as uint (C4245)
 #pragma warning(push)
 #pragma warning(disable: 4245)
-#ifdef AUI_WARNING_FIXES
-static int V1_IndexToHash[] =
-#else
 static uint V1_IndexToHash[] = 
-#endif
 {
 	NOTIFICATION_GENERIC,
 	NOTIFICATION_TECH,
@@ -287,11 +283,7 @@ void CvNotifications::Read(FDataStream& kStream)
 		{
 			// Translate the old index the hash ID.
 			int iIndex = (int)(m_aNotifications[ui].m_eNotificationType);
-#ifdef AUI_WARNING_FIXES
-			if (iIndex >= 0 && iIndex < sizeof(V1_IndexToHash) / sizeof(int))
-#else
 			if (iIndex >= 0 && iIndex < sizeof(V1_IndexToHash)/sizeof(uint))
-#endif
 				m_aNotifications[ui].m_eNotificationType = (NotificationTypes)V1_IndexToHash[iIndex];
 		}
 	}
@@ -1104,7 +1096,6 @@ void CvNotifications::Activate(Notification& notification)
 		}
 		break;
 
-#ifndef AUI_WARNING_FIXES
 	case NOTIFICATION_LEAGUE_PROJECT_COMPLETE:
 		CvAssertMsg(notification.m_iGameDataIndex >= 0, "notification.m_iGameDataIndex is out of bounds");
 		if (notification.m_iGameDataIndex >= 0)
@@ -1115,7 +1106,6 @@ void CvNotifications::Activate(Notification& notification)
 			GC.GetEngineUserInterface()->AddPopup(kPopup);
 		}
 		break;
-#endif
 
 	default:	// Default behavior is to move the camera to the X,Y passed in
 	{
@@ -1421,7 +1411,6 @@ bool CvNotifications::IsNotificationRedundant(Notification& notification)
 	}
 	break;
 
-#ifndef AUI_WARNING_FIXES
 	case NOTIFICATION_LEAGUE_PROJECT_COMPLETE:
 	case NOTIFICATION_LEAGUE_PROJECT_PROGRESS:
 		{
@@ -1454,7 +1443,6 @@ bool CvNotifications::IsNotificationRedundant(Notification& notification)
 			return false;
 		}
 		break;
-#endif
 
 	default:
 		return false;
@@ -1615,23 +1603,11 @@ bool CvNotifications::IsNotificationExpired(int iIndex)
 			return true;
 		}
 
-#ifdef AUI_NOFITICATIONS_FIX_PRODUCTION_NOTIFICATION_REMOVAL_EXTRA_CHECKS
-		if (pCity->getOwner() != m_ePlayer)
-		{
-			return true;
-		}
-
-		if (pCity->isProductionAutomated())
-		{
-			return true;
-		}
-#else
 		// if the city is a puppet
 		if(pCity->IsPuppet())
 		{
 			return true;
 		}
-#endif
 
 		// City has chosen something
 		if(pCity->getOrderQueueLength() > 0)
@@ -1759,14 +1735,9 @@ bool CvNotifications::IsNotificationExpired(int iIndex)
 
 	case NOTIFICATION_LEAGUE_CALL_FOR_PROPOSALS:
 	{
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-		CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-		if (pLeague && !pLeague->CanPropose(m_ePlayer))
-#else
 		LeagueTypes eLeague = (LeagueTypes) m_aNotifications[iIndex].m_iGameDataIndex;
 		CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
 		if (!pLeague->CanPropose(m_ePlayer))
-#endif
 		{
 			return true;
 		}
@@ -1797,14 +1768,9 @@ bool CvNotifications::IsNotificationExpired(int iIndex)
 
 	case NOTIFICATION_LEAGUE_CALL_FOR_VOTES:
 	{
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-		CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-		if (pLeague && !pLeague->CanVote(m_ePlayer))
-#else
 		LeagueTypes eLeague = (LeagueTypes) m_aNotifications[iIndex].m_iGameDataIndex;
 		CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
 		if (!pLeague->CanVote(m_ePlayer))
-#endif
 		{
 			return true;
 		}
@@ -1895,9 +1861,7 @@ bool CvNotifications::IsNotificationTypeEndOfTurnExpired(NotificationTypes eNoti
 	case NOTIFICATION_RESURRECTED_MAJOR_CIV:
 	case NOTIFICATION_TURN_MODE_SEQUENTIAL:
 	case NOTIFICATION_TURN_MODE_SIMULTANEOUS:
-#ifndef AUI_WARNING_FIXES
 	case NOTIFICATION_PLAYER_KICKED:
-#endif
 
 	//XP1
 	case NOTIFICATION_RELIGION_FOUNDED_ACTIVE_PLAYER:

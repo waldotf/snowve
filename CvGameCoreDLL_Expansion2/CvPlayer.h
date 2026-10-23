@@ -78,10 +78,6 @@ public:
 	void reset(PlayerTypes eID = NO_PLAYER, bool bConstructorCall = false);
 	void gameStartInit();
 	void uninit();
-#ifdef AUI_GAME_AUTOPAUSE_ON_ACTIVE_DISCONNECT_IF_NOT_SEQUENTIAL
-	bool isDisconnected() const;
-	void setIsDisconnected(bool bNewValue);
-#endif
 
 	void initFreeState(CvGameInitialItemsOverrides& kOverrides);
 	void initFreeUnits(CvGameInitialItemsOverrides& kOverrides);
@@ -100,13 +96,8 @@ public:
 	bool CanLiberatePlayer(PlayerTypes ePlayer);
 	bool CanLiberatePlayerCity(PlayerTypes ePlayer);
 
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove = false, bool bSetupGraphical = true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0, bool bIsGifted = false);
-	CvUnit* initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove = false, bool bSetupGraphical = true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0, bool bIsGifted = false);
-#else
 	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove=false, bool bSetupGraphical=true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0);
 	CvUnit* initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove = false, bool bSetupGraphical = true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0);
-#endif
 
 	void disbandUnit(bool bAnnounce);
 	void killUnits();
@@ -160,22 +151,9 @@ public:
 	const CvString getWorstEnemyName() const;
 	ArtStyleTypes getArtStyleType() const;
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	int getCachedJONSCultureForThisTurn() const;
-	int getCachedScienceT100ForThisTurn() const;
-	int getCachedFaithForThisTurn() const;
-	int getCachedExcessHappinessForThisTurn() const;
-	int getCachedSpyStartingRank() const;
-#endif
 
 	void doTurn();
 	void doTurnPostDiplomacy();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	void cacheYields();
-#endif
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	void doSelfConsistencyCheckAllCities();
-#endif
 	void doTurnUnits();
 	void SetAllUnitsUnprocessed();
 	void DoUnitReset();
@@ -298,7 +276,6 @@ public:
 	int GetNumUnitsSuppliedByHandicap() const;
 	int GetNumUnitsSuppliedByCities() const;
 	int GetNumUnitsSuppliedByPopulation() const;
-#ifdef ENHANCED_GRAPHS
 	int GetNumTrainedUnits() const;
 	void ChangeNumTrainedUnits(int iChange);
 	int GetNumKilledUnits() const;
@@ -366,7 +343,6 @@ public:
 	void SetMayaBoostArtists(bool bValue);
 	bool GetMayaBoostMusicians() const;
 	void SetMayaBoostMusicians(bool bValue);
-#endif
 
 	int GetNumUnitsOutOfSupply() const;
 
@@ -425,11 +401,9 @@ public:
 
 	// Culture
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	int GetTotalJONSCulturePerTurnTimes100() const;
 	int GetJONSCulturePerTurnFromCitiesTimes100() const;
 	int GetJONSCulturePerTurnFromExcessHappinessTimes100() const;
-#endif
 	int GetTotalJONSCulturePerTurn() const;
 
 	int GetJONSCulturePerTurnFromCities() const;
@@ -445,10 +419,8 @@ public:
 	int GetCulturePerTurnFromMinorCivs() const;
 	int GetCulturePerTurnFromMinor(PlayerTypes eMinor) const;
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	int GetCulturePerTurnFromReligionTimes100() const;
 	int GetCulturePerTurnFromBonusTurnsTimes100() const;
-#endif
 	int GetCulturePerTurnFromReligion() const;
 
 	int GetCulturePerTurnFromBonusTurns() const;
@@ -457,7 +429,6 @@ public:
 	int GetJONSCultureCityModifier() const;
 	void ChangeJONSCultureCityModifier(int iChange);
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	int getJONSCultureTimes100() const;
 	void setJONSCultureTimes100(int iNewValue);
 	void changeJONSCultureTimes100(int iChange);
@@ -465,7 +436,6 @@ public:
 	int GetJONSCultureEverGeneratedTimes100() const;
 	void SetJONSCultureEverGeneratedTimes100(int iNewValue);
 	void ChangeJONSCultureEverGeneratedTimes100(int iChange);
-#endif
 	int getJONSCulture() const;
 	void setJONSCulture(int iNewValue);
 	void changeJONSCulture(int iChange);
@@ -528,15 +498,9 @@ public:
 	void DoUnresearchedTechBonusFromKill(UnitTypes eKilledUnitType, int iX, int iY, int &iNumBonuses);
 	void ReportYieldFromKill(YieldTypes eYield, int iValue, int iX, int iY, int iDelay);
 
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	bool CanFaithGiftMinors();
-#endif
-#ifdef NQ_ALLOW_RELIGION_ONE_SHOTS 
 	void DoReligionOneShots(ReligionTypes eReligion);
-#endif
-#ifdef NQ_GREAT_WORK_ON_UNIQUE_CONQUEST
 	void DoGreatWorkFromCityConquer(CvCity* pConqueredCity);
-#endif
 	void DoTechFromCityConquer(CvCity* pConqueredCity);
 
 	// Faith
@@ -605,18 +569,10 @@ public:
 
 	int GetUnhappinessFromCityCount(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
 	int GetUnhappinessFromCapturedCityCount(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
-#if defined(AUI_CITIZENS_FIX_FORCED_AVOID_GROWTH_ONLY_WHEN_GROWING_LOWERS_HAPPINESS) || defined(AUI_CITIZENS_UNHARDCODE_SPECIALIST_VALUE_HAPPINESS)
-	int GetUnhappinessFromCityPopulation(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL, const CvCity* pAssumeCityGrows = NULL, const CvCity* pAssumeCityExtraSpecialist = NULL) const;
-#else
 	int GetUnhappinessFromCityPopulation(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
-#endif
 	int GetUnhappinessFromCitySpecialists(CvCity* pAssumeCityAnnexed, CvCity* pAssumeCityPuppeted) const;
 	int GetUnhappinessFromPuppetCityPopulation() const;
-#if defined(AUI_CITIZENS_FIX_FORCED_AVOID_GROWTH_ONLY_WHEN_GROWING_LOWERS_HAPPINESS) || defined(AUI_CITIZENS_UNHARDCODE_SPECIALIST_VALUE_HAPPINESS)
-	int GetUnhappinessFromOccupiedCities(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL, const CvCity* pAssumeCityGrows = NULL, const CvCity* pAssumeCityExtraSpecialist = NULL) const;
-#else
 	int GetUnhappinessFromOccupiedCities(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
-#endif
 
 	int GetUnhappinessFromUnits() const;
 	void ChangeUnhappinessFromUnits(int iChange);
@@ -644,11 +600,9 @@ public:
 	void SetHappinessPerTradeRoute(int iValue);
 	void ChangeHappinessPerTradeRoute(int iChange);
 
-#ifdef NQ_RAIL_CONNECTION_HAPPINESS_FROM_POLICIES
 	int GetHappinessPerRailConnection() const;
 	void SetHappinessPerRailConnection(int iValue);
 	void ChangeHappinessPerRailConnection(int iChange);
-#endif
 
 	int GetHappinessPerXPopulation() const;
 	void SetHappinessPerXPopulation(int iValue);
@@ -668,10 +622,8 @@ public:
 	void ChangeEspionageModifier(int iChange);
 	int GetStartingSpyRank() const;
 	void ChangeStartingSpyRank(int iChange);
-#ifdef ENHANCED_GRAPHS
 	int GetNumStolenScience() const;
 	void ChangeNumStolenScience(int iChange);
-#endif
 	// END Espionage
 
 	int GetExtraLeagueVotes() const;
@@ -979,10 +931,8 @@ public:
 
 	int getHappinessToScience() const;
 	void changeHappinessToScience(int iChange);
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	int getGoldToScience() const;
 	void changeGoldToScience(int iChange);
-#endif
 
 	int getHalfSpecialistUnhappinessCount() const;
 	int getHalfMoreSpecialistUnhappinessCount() const;
@@ -1011,41 +961,26 @@ public:
 	bool IsEnablesSSPartHurry() const;
 	void ChangeEnablesSSPartHurryCount(int iChange);
 
-#ifdef NQ_DIABLE_RESISTANCE_TIME_VIA_POLICIES
 	int GetDisablesResistanceTimeCount() const;
 	bool IsDisablesResistanceTime() const;
 	void ChangeDisablesResistanceTimeCount(int iChange);
-#endif
 
-#ifdef NQ_PATRIOTIC_WAR
 	int GetDoubleTrainedMilitaryLandUnitCount() const;
 	bool IsDoubleTrainedMilitaryLandUnit() const;
 	void ChangeDoubleTrainedMilitaryLandUnitCount(int iChange);
-#endif
 
-#ifdef NQ_WAR_HERO
 	int GetWarHeroCount() const;
 	bool IsWarHero() const;
 	void ChangeWarHeroCount(int iChange);
-#endif
 
-#ifdef NQ_IGNORE_PUPPETS_FOR_RESEARCH_COSTS_FROM_POLICIES
-	int GetIgnorePuppetsForResearchCostsCount() const;
-	bool IsIgnorePuppetsForResearchCosts() const;
-	void ChangeIgnorePuppetsForResearchCostsCount(int iChange);
-#endif
 
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 	int GetNoMinorDOWIfFriendsCount() const;
 	bool IsNoMinorDOWIfFriends() const;
 	void ChangeNoMinorDOWIfFriendsCount(int iChange);
-#endif
 
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 	int GetAllowPuppetPurchasingCount() const;
 	bool IsAllowPuppetPurchasing() const;
 	void ChangeAllowPuppetPurchasingCount(int iChange);
-#endif
 
 	int GetEnablesSSPartPurchaseCount() const;
 	bool IsEnablesSSPartPurchase() const;
@@ -1102,12 +1037,8 @@ public:
 	int GetAbleToAnnexCityStatesCount() const;
 	void ChangeAbleToAnnexCityStatesCount(int iChange);
 
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	int GetNumTurnsBeforeMinorAlliesRefuseBribes() const;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	int GetGoldenAgeTileBonusFaith() const;
-#endif
 
 	int getCultureBombTimer() const;
 	void setCultureBombTimer(int iNewValue);
@@ -1159,10 +1090,8 @@ public:
 	void setStartTime(uint uiStartTime);
 	uint getTotalTimePlayed() const;
 
-#ifdef NQ_CHEAT_FIRST_ROYAL_LIBRARY_COMES_WITH_GREAT_WORK
 	void SetHasEverBuiltRoyalLibrary(bool bValue);
 	bool GetHasEverBuiltRoyalLibrary();
-#endif
 
 	bool isMinorCiv() const;
 	bool isMajorCiv() const;
@@ -1190,12 +1119,7 @@ public:
 	bool isTurnActive() const;
 	void setTurnActive(bool bNewValue, bool bDoTurn = true);
 	bool isSimultaneousTurns() const;
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	int getTurnOrder() const;
-	void setTurnOrder(int iTurnOrder);
-#else
 	void setDynamicTurnsSimultMode(bool simultaneousTurns);
-#endif
 
 	bool isAutoMoves() const;
 	void setAutoMoves(bool bNewValue);
@@ -1293,18 +1217,10 @@ public:
 
 	int GetScienceFromCitiesTimes100(bool bIgnoreTrade) const;
 	int GetScienceFromOtherPlayersTimes100() const;
-#ifdef AUI_CITIZENS_CONSIDER_HAPPINESS_VALUE_ON_OTHER_YIELDS
-	int GetScienceFromHappinessTimes100(bool bIgnoreHappinessRequirement = false) const;
-#else
 	int GetScienceFromHappinessTimes100() const;
-#endif
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	int GetScienceFromGoldTimes100() const;
-#endif
 	int GetScienceFromTraitsTimes100() const;
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	int GetMinorFriendshipGainBullyGoldSuccess() const;
-#endif
 	int GetScienceFromResearchAgreementsTimes100() const;
 	int GetScienceFromBudgetDeficitTimes100() const;
 
@@ -1382,22 +1298,14 @@ public:
 	int getResourceSiphoned(ResourceTypes eIndex) const;
 	void changeResourceSiphoned(ResourceTypes eIndex, int iChange);
 
-#ifdef AUI_CONSTIFY
-	int getResourceInOwnedPlots(ResourceTypes eIndex) const;
-#else
 	int getResourceInOwnedPlots(ResourceTypes eIndex);
-#endif
 
 	int getTotalImprovementsBuilt() const;
 	void changeTotalImprovementsBuilt(int iChange);
 	int getImprovementCount(ImprovementTypes eIndex) const;
 	void changeImprovementCount(ImprovementTypes eIndex, int iChange);
 
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY) || defined(NQ_HAPPINESS_FROM_GREAT_IMPROVEMENTS_FROM_POLICIES)
 	int getGreatPersonImprovementCount() const;
-#else
-	int getGreatPersonImprovementCount();
-#endif
 
 	int getFreeBuildingCount(BuildingTypes eIndex) const;
 	bool isBuildingFree(BuildingTypes eIndex) const;
@@ -1532,11 +1440,7 @@ public:
 
 	// Arbitrary Script Data
 	std::string getScriptData() const;
-#ifdef AUI_WARNING_FIXES
-	void setScriptData(const std::string& szNewValue);
-#else
 	void setScriptData(std::string szNewValue);
-#endif
 
 	const CvString& getPbemEmailAddress() const;
 	void setPbemEmailAddress(const char* szAddress);
@@ -1571,9 +1475,6 @@ public:
 	void UpdatePlots();  // Modifies the list of plots and sets which ones the player owns
 	void AddAPlot(CvPlot* pPlot); // adds a plot at the end of the list
 	CvPlotsVector& GetPlots();  // gets the list of plots the player owns
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-	const CvPlotsVector& GetPlots() const;
-#endif
 	int GetNumPlots() const;
 
 	int GetNumPlotsBought() const;
@@ -1615,11 +1516,7 @@ public:
 	void SetNumNaturalWondersDiscoveredInArea(int iValue);
 	void ChangeNumNaturalWondersDiscoveredInArea(int iChange);
 
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-	int GetNumNaturalWondersInOwnedPlots() const;
-#else
 	int GetNumNaturalWondersInOwnedPlots();
-#endif
 
 	int GetTurnsSinceSettledLastCity() const;
 	void SetTurnsSinceSettledLastCity(int iValue);
@@ -1744,11 +1641,7 @@ public:
 	int GetCityDistanceHighwaterMark() const;
 	void SetCityDistanceHighwaterMark(int iNewValue);
 
-#ifdef AUI_WARNING_FIXES
-	void SetEmbarkedGraphicOverride(const CvString& szGraphicName)
-#else
 	void SetEmbarkedGraphicOverride(CvString szGraphicName)
-#endif
 	{
 		m_strEmbarkedGraphicOverride = szGraphicName;
 	};
@@ -1787,13 +1680,8 @@ public:
 
 	virtual OperationSlot PeekAtNextUnitToBuildForOperationSlot(int iAreaID) = 0;
 	virtual OperationSlot CityCommitToBuildUnitForOperationSlot(int iAreaID, int iTurns, CvCity* pCity) = 0;
-#ifdef AUI_WARNING_FIXES
-	virtual void CityUncommitToBuildUnitForOperationSlot(const OperationSlot& thisSlot) = 0;
-	virtual void CityFinishedBuildingUnitForOperationSlot(const OperationSlot& thisSlot, CvUnit* pThisUnit) = 0;
-#else
 	virtual void CityUncommitToBuildUnitForOperationSlot(OperationSlot thisSlot) = 0;
 	virtual void CityFinishedBuildingUnitForOperationSlot(OperationSlot thisSlot, CvUnit* pThisUnit) = 0;
-#endif
 	virtual int GetNumUnitsNeededToBeBuilt() = 0;
 	const FAutoArchive& getSyncArchive() const;
 	FAutoArchive& getSyncArchive();
@@ -1867,17 +1755,7 @@ protected:
 	FAutoVariable<PlayerTypes, CvPlayer> m_eID;
 	FAutoVariable<LeaderHeadTypes, CvPlayer> m_ePersonalityType;
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	int m_iCachedJONSCultureForThisTurn;
-	int m_iCachedScienceT100ForThisTurn;
-	int m_iCachedFaithForThisTurn;
-	int m_iCachedExcessHappinessForThisTurn;
-	int m_iCachedSpyStartingRank;
-#endif
 
-#ifdef AUI_GAME_AUTOPAUSE_ON_ACTIVE_DISCONNECT_IF_NOT_SEQUENTIAL
-	FAutoVariable<bool, CvPlayer> m_bIsDisconnected;
-#endif
 	FAutoVariable<int, CvPlayer> m_iStartingX;
 	FAutoVariable<int, CvPlayer> m_iStartingY;
 	FAutoVariable<int, CvPlayer> m_iTotalPopulation;
@@ -1886,13 +1764,8 @@ protected:
 	FAutoVariable<int, CvPlayer> m_iJONSCulturePerTurnForFree;
 	FAutoVariable<int, CvPlayer> m_iJONSCulturePerTurnFromMinorCivs;
 	FAutoVariable<int, CvPlayer> m_iJONSCultureCityModifier;
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	FAutoVariable<int, CvPlayer> m_iJONSCultureT100;
 	FAutoVariable<int, CvPlayer> m_iJONSCultureEverGeneratedT100;
-#else
-	FAutoVariable<int, CvPlayer> m_iJONSCulture;
-	FAutoVariable<int, CvPlayer> m_iJONSCultureEverGenerated;
-#endif
 	FAutoVariable<int, CvPlayer> m_iCulturePerWonder;
 	FAutoVariable<int, CvPlayer> m_iCultureWonderMultiplier;
 	FAutoVariable<int, CvPlayer> m_iCulturePerTechResearched;
@@ -1910,9 +1783,7 @@ protected:
 	FAutoVariable<int, CvPlayer> m_iCityRevoltCounter;
 	FAutoVariable<int, CvPlayer> m_iHappinessPerGarrisonedUnitCount;
 	FAutoVariable<int, CvPlayer> m_iHappinessPerTradeRouteCount;
-#ifdef NQ_RAIL_CONNECTION_HAPPINESS_FROM_POLICIES
 	FAutoVariable<int, CvPlayer> m_iHappinessPerRailConnectionCount;
-#endif
 	int m_iHappinessPerXPopulation;
 	int m_iHappinessFromLeagues;
 	FAutoVariable<int, CvPlayer> m_iSpecialPolicyBuildingHappiness;  //unused
@@ -1925,7 +1796,6 @@ protected:
 	int m_iHappinessPerXPolicies;
 	int m_iEspionageModifier;
 	int m_iSpyStartingRank;
-#ifdef ENHANCED_GRAPHS
 	int m_iNumStolenScience;
 	int m_iNumTrainedUnits;
 	int m_iNumKilledUnits;
@@ -1960,7 +1830,6 @@ protected:
 	int m_bMayaBoostWriters;
 	int m_bMayaBoostArtists;
 	int m_bMayaBoostMusicians;
-#endif
 	int m_iExtraLeagueVotes;
 	FAutoVariable<int, CvPlayer> m_iAdvancedStartPoints;
 	FAutoVariable<int, CvPlayer> m_iAttackBonusTurns;
@@ -1979,15 +1848,9 @@ protected:
 	int m_iGreatWritersCreated;
 	int m_iGreatArtistsCreated;
 	int m_iGreatMusiciansCreated;
-#ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	bool m_bHasUsedReligiousSettlements;
-#endif
-#ifdef NQ_DEUS_VULT
 	bool m_bHasUsedDeusVult;
-#endif
-#ifdef NQ_GOLDEN_AGE_TURNS_FROM_BELIEF
 	bool m_bHasUsedDharma;
-#endif
 	int m_iGreatScientistsCreated; // GJS
 	int m_iGreatEngineersCreated; // GJS
 	int m_iGreatMerchantsCreated; // GJS
@@ -2063,9 +1926,7 @@ protected:
 	FAutoVariable<int, CvPlayer> m_iHappyPerMilitaryUnit;
 	FAutoVariable<int, CvPlayer> m_iHappinessToCulture;
 	FAutoVariable<int, CvPlayer> m_iHappinessToScience;
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	FAutoVariable<int, CvPlayer> m_iGoldToScience;
-#endif
 	FAutoVariable<int, CvPlayer> m_iHalfSpecialistUnhappinessCount;
 	FAutoVariable<int, CvPlayer> m_iHalfMoreSpecialistUnhappinessCount;
 	FAutoVariable<int, CvPlayer> m_iHalfSpecialistFoodCount;
@@ -2073,24 +1934,11 @@ protected:
 	int m_iGoldenAgeCultureBonusDisabledCount;
 	int m_iSecondReligionPantheonCount;
 	int m_iEnablesSSPartHurryCount;
-#ifdef NQ_DIABLE_RESISTANCE_TIME_VIA_POLICIES
 	int m_iDisablesResistanceTimeCount;
-#endif
-#ifdef NQ_PATRIOTIC_WAR
 	int m_iDoubleTrainedMilitaryLandUnitCount;
-#endif
-#ifdef NQ_WAR_HERO
 	int m_iWarHeroCount;
-#endif
-#ifdef NQ_IGNORE_PUPPETS_FOR_RESEARCH_COSTS_FROM_POLICIES
-	int m_iIgnorePuppetsForResearchCostsCount;
-#endif
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 	int m_iNoMinorDOWIfFriendsCount;
-#endif
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 	int m_iAllowPuppetPurchasingCount;
-#endif
 
 	int m_iEnablesSSPartPurchaseCount;
 	FAutoVariable<int, CvPlayer> m_iConscriptCount;
@@ -2175,9 +2023,7 @@ protected:
 
 	FAutoVariable<uint, CvPlayer> m_uiStartTime;  // XXX save these?
 
-#ifdef NQ_CHEAT_FIRST_ROYAL_LIBRARY_COMES_WITH_GREAT_WORK
 	FAutoVariable<bool, CvPlayer> m_bHasEverBuiltRoyalLibrary;
-#endif
 	FAutoVariable<bool, CvPlayer> m_bHasBetrayedMinorCiv;
 	FAutoVariable<bool, CvPlayer> m_bAlive;
 	FAutoVariable<bool, CvPlayer> m_bEverAlive;
@@ -2187,11 +2033,7 @@ protected:
 	bool						  m_bProcessedAutoMoves;		// Signal that we have processed the auto moves
 	FAutoVariable<bool, CvPlayer> m_bEndTurn;					// Signal that the player has completed their turn.  The turn will still be active until the auto-moves have been processed.
 	FAutoVariable<bool, CvPlayer> m_bIsGeneralHeal;
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	int							  m_iTurnOrder;
-#else
 	bool						  m_bDynamicTurnsSimultMode;
-#endif
 	FAutoVariable<bool, CvPlayer> m_bPbemNewTurn;
 	FAutoVariable<bool, CvPlayer> m_bExtendedGame;
 	FAutoVariable<bool, CvPlayer> m_bFoundedFirstCity;
@@ -2220,11 +2062,7 @@ protected:
 	std::vector<int> m_aiSiphonLuxuryCount;
 	std::vector<int> m_aiGreatWorkYieldChange;
 
-#ifdef AUI_WARNING_FIXES
-	typedef std::pair<int, int> PlayerOptionEntry;
-#else
 	typedef std::pair<uint, int> PlayerOptionEntry;
-#endif
 	typedef std::vector< PlayerOptionEntry > PlayerOptionsVector;
 	FAutoVariable<PlayerOptionsVector, CvPlayer> m_aOptions;
 
