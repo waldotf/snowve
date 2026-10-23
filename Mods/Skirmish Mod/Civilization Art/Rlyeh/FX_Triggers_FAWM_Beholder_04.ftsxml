@@ -1,0 +1,296 @@
+<trigger_system type="FGrannyTimedTriggerSystem">
+  <event_tracks>
+
+	  <!--	Great Prophet Effect Beholder	-->
+	  
+	  <event_track ec="1160">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1480">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1800">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1580">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2220">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1200">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1520">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1620">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1400">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2040">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1500">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1120">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1440">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1220">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1540">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1000">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1640">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1100">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1420">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1040">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2000">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1140">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1460">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2100">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1560">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2200">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1290">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1020">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1285">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1280">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1600">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2020">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1110">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1450">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="2440">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+    <event_track ec="1180">
+      <track id="1" name="Sound" />
+      <track id="2" name="Effect" />
+      <track id="3" name="Transfer" />
+      <track id="4" name="Action" />
+    </event_track>
+  </event_tracks>
+  <triggers>
+	  
+	<!-- ec="1100" -->
+	<trigger type="FTimedTriggerEffect" id="100" time="0.105557568" duration="0" repeat="0" ec="1100" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE" bone="HorseNeck3" />
+	<trigger type="FTimedTriggerTransfer" id="101" time="0.105557568" duration="0" repeat="0" ec="1100" track="3" refid="100" speed="20" tangent.x="0" tangent.y="0" tangent.z="0" />
+	<trigger type="FTimedTriggerEffect" id="506" time="0.75" duration="0" repeat="0" ec="1100" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE_FLASH" bone="HorseNeck3" />
+
+	<trigger type="FTimedTriggerSound" id="500" time="0.03" duration="1" repeat="0" ec="1100" track="1" tier="0" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" />
+	<trigger type="FTimedTriggerSound" id="502" time="0.50" duration="1" repeat="0" ec="1100" track="1" tier="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" />
+	<trigger type="FTimedTriggerSound" id="504" time="0.75" duration="1" repeat="0" ec="1100" track="1" tier="0" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" />
+	 
+
+	<!-- ec="1140" -->
+	<trigger type="FTimedTriggerEffect" id="102" time="0.105557568" duration="2" repeat="0" ec="1140" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE" bone="HorseNeck3" />
+	<trigger type="FTimedTriggerTransfer" id="103" time="0.105557568" duration="0" repeat="0" ec="1140" track="3" refid="102" speed="0" tangent.x="0" tangent.y="0" tangent.z="0" />
+	<trigger type="FTimedTriggerEffect" id="526" time="1.0" duration="0" repeat="0" ec="1140" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE_FLASH" bone="HorseNeck3" />
+
+	<trigger type="FTimedTriggerSound" id="520" time="0.03" duration="1" repeat="0" ec="1140" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="0" />
+	<trigger type="FTimedTriggerSound" id="522" time="0.50" duration="1" repeat="0" ec="1140" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="1" />
+	<trigger type="FTimedTriggerSound" id="524" time="0.75" duration="1" repeat="0" ec="1140" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="0" />
+
+
+	<!-- ec="1160" -->
+	<trigger type="FTimedTriggerEffect" id="104" time="0.105557568" duration="0" repeat="0" ec="1160" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE" bone="HorseNeck3" />
+	<trigger type="FTimedTriggerTransfer" id="105" time="0.105557568" duration="0" repeat="0" ec="1160" track="3" refid="104" speed="20" tangent.x="0" tangent.y="0" tangent.z="0" />
+	<trigger type="FTimedTriggerEffect" id="511" time="0.75" duration="0" repeat="0" ec="1160" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE_FLASH" bone="HorseNeck3" />
+
+	<trigger type="FTimedTriggerSound" id="510" time="0.03" duration="1" repeat="0" ec="1160" track="1" tier="0" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" />
+	<trigger type="FTimedTriggerSound" id="512" time="0.50" duration="1" repeat="0" ec="1160" track="1" tier="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" />
+	<trigger type="FTimedTriggerSound" id="514" time="0.75" duration="1" repeat="0" ec="1160" track="1" tier="0" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" />
+	  
+
+	<!-- ec="1180" -->
+	<trigger type="FTimedTriggerEffect" id="106" time="0.105557568" duration="2" repeat="0" ec="1180" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE" bone="HorseNeck3" />
+	<trigger type="FTimedTriggerTransfer" id="107" time="0.105557568" duration="0" repeat="0" ec="1180" track="3" refid="106" speed="0" tangent.x="-0" tangent.y="0" tangent.z="0" />
+	<trigger type="FTimedTriggerEffect" id="536" time="0.75" duration="0" repeat="0" ec="1180" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE_FLASH" bone="HorseNeck3" />
+
+	<trigger type="FTimedTriggerSound" id="530" time="0.03" duration="1" repeat="0" ec="1180" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="0" />
+	<trigger type="FTimedTriggerSound" id="532" time="0.50" duration="1" repeat="0" ec="1180" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="1" />
+	<trigger type="FTimedTriggerSound" id="534" time="0.75" duration="1" repeat="0" ec="1180" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="0" />
+
+	  
+	<!-- ec="2100" -->
+	<trigger type="FTimedTriggerEffect" id="108" time="0.105557568" duration="2" repeat="0" ec="2100" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE" bone="HorseNeck3" />
+	<trigger type="FTimedTriggerTransfer" id="109" time="0.105557568" duration="0" repeat="0" ec="2100" track="3" refid="108" speed="0" tangent.x="0" tangent.y="0" tangent.z="0" />
+	<trigger type="FTimedTriggerEffect" id="546" time="1.342595" duration="0" repeat="0" ec="2100" track="2" event="ART_DEF_VEFFECT_RELIGION_ACTIVATE_FLASH" bone="HorseNeck3" />
+
+	<trigger type="FTimedTriggerSound" id="540" time="0.03" duration="1" repeat="0" ec="2100" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="0" />
+	<trigger type="FTimedTriggerSound" id="542" time="0.50" duration="1" repeat="0" ec="2100" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="1" />
+	<trigger type="FTimedTriggerSound" id="544" time="0.75" duration="1" repeat="0" ec="2100" track="1" event="AS3D_UNIT_U_BYZANTIUM_DROMON_FLAME" bone="" tier="0" />
+
+	  
+
+	<trigger type="FTimedTriggerAction" id="77" time="0.451852" duration="0" repeat="0" ec="2100" track="4" tier="0" action="1" />
+    <trigger type="FTimedTriggerEffect" id="4" time="0" duration="0" repeat="0" ec="1200" track="2" tier="0" event="ART_DEF_VEFFECT_BLUNT_HIT_MD" bone="HorseNeck2" />
+    <trigger type="FTimedTriggerEffect" id="6" time="0" duration="0" repeat="0" ec="2200" track="2" tier="0" event="ART_DEF_VEFFECT_BLUNT_HIT_MD" bone="HorseNeck2" />
+    <trigger type="FTimedTriggerSound" id="23" time="0.4826057" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ANIMAL_BODY_FALL_$(TERRAIN)" bone="" />
+    <trigger type="FTimedTriggerSound" id="40" time="0.527474642" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ANIMAL_BODY_FALL_$(TERRAIN)" bone="" />
+    <trigger type="FTimedTriggerSound" id="53" time="0.6404759" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_DROP_AXE" bone="" />
+    <trigger type="FTimedTriggerSound" id="74" time="0.6623267" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ARMOUR_FALL" bone="" />
+    <trigger type="FTimedTriggerSound" id="71" time="0.037383" duration="0" repeat="0" ec="1400" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ARMOUR_MOVE" bone="" />
+    <trigger type="FTimedTriggerSound" id="67" time="0.036899" duration="0" repeat="0" ec="1120" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ARMOUR_MOVE" bone="" />
+    <trigger type="FTimedTriggerSound" id="69" time="0" duration="0" repeat="0" ec="1500" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_FORTIFY" bone="" />
+    <trigger type="FTimedTriggerSound" id="33" time="0.112963147" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_IMPACT_$(WEAPON)" bone="" />
+    <trigger type="FTimedTriggerSound" id="35" time="0.111406893" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_IMPACT_$(WEAPON)" bone="" />
+    <trigger type="FTimedTriggerSound" id="58" time="0" duration="0.53" repeat="0" ec="1400" track="1" tier="1" event="AS3D_UNIT_HORSEMAN_SPEAR_ARMOR_RUN_T1" bone="" />
+    <trigger type="FTimedTriggerSound" id="57" time="0" duration="0.53" repeat="0" ec="1400" track="1" tier="2" event="AS3D_UNIT_HORSEMAN_SPEAR_ARMOR_RUN_T2" bone="" />
+    <trigger type="FTimedTriggerSound" id="32" time="0.0263157636" duration="0" repeat="0" ec="1280" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ARMOUR_MOVE" bone="" />
+    <trigger type="FTimedTriggerSound" id="14" time="0.222223" duration="0" repeat="0" ec="1800" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_VICTORY_VOX_F" bone="" />
+    <trigger type="FTimedTriggerSound" id="36" time="0.48630935" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_BODY_FALL_$(TERRAIN)" bone="" />
+    <trigger type="FTimedTriggerSound" id="43" time="0.579364657" duration="0" repeat="0" ec="1200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_ARMOUR_FALL" bone="" />
+    <trigger type="FTimedTriggerSound" id="81" time="0.527474642" duration="0" repeat="0" ec="2200" track="1" tier="-1" event="AS3D_UNIT_HORSEMAN_BODY_FALL_$(TERRAIN)" bone="" />
+  </triggers>
+</trigger_system>

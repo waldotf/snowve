@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B1 (unofficial)[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B2[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -101104,7 +101104,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] [ICON_GOLD] Gold cost of upgrading military units reduced by 33%.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Military Academy[ENDCOLOR] in all cities, which grants +15 XP to newly trained units.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -145027,6 +145027,1499 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>+30% [ICON_STRENGTH] Combat Strength when fighting in or near the Capital. The bonus drops by 3% for each tile away from the Capital.</Text>
 		</Replace>
 
+
+		<!-- Atlantis -->
+		<!-- Atlantis -->
+		<Replace Tag="TXT_KEY_CIV_ATLANTIS_DESC">
+			<Text>Kingdom of the Shallow Sea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_ATLANTIS_SHORT_DESC">
+			<Text>Atlantis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_ATLANTIS_ADJECTIVE">
+			<Text>Atlantean</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_AMPHITRITE">
+			<Text>Amphitrite</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS_SHORT">
+			<Text>City of Riches</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS">
+			<Text>Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +3 [ICON_FOOD] Food to their destination city and +1 [ICON_CULTURE] Culture. River tiles provide +1 [ICON_GOLD] Gold after researching Civil Service.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN">
+			<Text>River Guardian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_RIVER_GUARDIAN">
+			<Text>Ancient Era Unit which specializes in defeating Mounted Units. Only Atlantis may build it. This Unit moves faster, moves at double speed through Marsh, fights better on River tiles and has no penalty when attacking across a river or from the sea, unlike the Spearman which it replaces.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_STRATEGY">
+			<Text>The River Guardian is the Atlantean unique unit, replacing the Spearman. It has +1 [ICON_MOVES] Movement, moves at double speed through Marsh and receives +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. It has no penalty when attacking across a river or from the sea. Like the Spearman, it is strong against mounted Units. It keeps these abilities when upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_TEXT">
+			<Text>The river valleys of Atlantis carried its grain and its trade. The River Guardians patrolled the banks and fords, wading through marsh and flood plain where heavier troops could not follow.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP">
+			<Text>Atlantean Cargo Ship</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_CARGO_SHIP">
+			<Text>Establishes land-based Trade Routes. Only Atlantis may build it. Replaces the Caravan.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_STRATEGY">
+			<Text>The Atlantean Cargo Ship is the Atlantean unique unit, replacing the Caravan. It works like the Caravan.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_TEXT">
+			<Text>Atlantean merchants did not stop at the shore. Their ships were hauled along rivers and over the land on rollers, so the same hulls that crossed the shallow sea also reached the inland cities.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN">
+			<Text>River Guardian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN_HELP">
+			<Text>+1 [ICON_MOVES] Movement. Double movement in Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. No penalty when attacking across a river or from the sea.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK">
+			<Text>Riverbank</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK_HELP">
+			<Text>+20% [ICON_STRENGTH] Combat Strength while standing on a River tile.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_RIVER_GOLD">
+			<Text>River Trade</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ATLANTIS_RIVER_GOLD_HELP">
+			<Text>River tiles worked by this city provide +1 [ICON_GOLD] Gold.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_ATLANTIS_TEXT">
+			<Text>Hail, Queen Amphitrite, bride of the sea and ruler of Atlantis! Beyond the Pillars of Heracles lies your island kingdom, ringed by canals and rich in orichalcum. Its rivers carry grain and gold to the capital, and its merchants send their ships wherever water and land allow. But the gods are jealous of such wealth. Will you build an empire that endures, or will the sea reclaim what it gave?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_ATLANTIS_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_ATLANTIS_TEXT_1">
+			<Text>Atlantis is known from two dialogues of Plato, the Timaeus and the Critias, written around 360 BC. Plato describes an island power beyond the Pillars of Heracles that Poseidon gave to the ten sons he had with the mortal Cleito. Their capital stood on a hill surrounded by rings of water and land, joined by canals and bridges, and the plain around it was crossed by a great network of channels that carried water and goods. According to Plato, Atlantis grew proud and attacked Athens, and in a single day and night it sank into the sea. Most scholars read the story as a philosophical allegory, but the image of a rich, drowned kingdom has inspired writers and explorers ever since.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_AMPHITRITE_PEDIA">
+			<Text>In Greek myth, Amphitrite was a sea goddess, a daughter of Nereus or of Oceanus, and the wife of Poseidon. When Poseidon courted her she fled to Atlas, until a dolphin found her and persuaded her to return and become queen of the sea. Ancient artists showed her riding in a shell chariot drawn by sea creatures, often holding a trident or a sceptre. In this game she rules Atlantis, the island that Poseidon gave to his descendants.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_NAME">
+			<Text>Amphitrite</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_SUBTITLE">
+			<Text>Queen of the Shallow Sea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_LIVED">
+			<Text>Mythical</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE_TITLES_1">
+			<Text>Queen of the Sea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_1">
+			<Text>Poseidonia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_2">
+			<Text>Gadeira</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_3">
+			<Text>Cleito</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_4">
+			<Text>Ampheres</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_5">
+			<Text>Euaemon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_6">
+			<Text>Mneseus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_7">
+			<Text>Autochthon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_8">
+			<Text>Elasippus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_9">
+			<Text>Mestor</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_10">
+			<Text>Azaes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_11">
+			<Text>Diaprepes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_12">
+			<Text>Euenor</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_13">
+			<Text>Leucippe</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_14">
+			<Text>Thalassa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_15">
+			<Text>Tritonis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_16">
+			<Text>Nereis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_17">
+			<Text>Pelagia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_18">
+			<Text>Okeanis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_19">
+			<Text>Coralline</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_ATLANTIS_20">
+			<Text>Orichalca</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_1">
+			<Text>Triton</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_2">
+			<Text>Proteus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_3">
+			<Text>Nereus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_4">
+			<Text>Glaucus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_5">
+			<Text>Galatea</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_6">
+			<Text>Thetis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_7">
+			<Text>Doris</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_8">
+			<Text>Palaemon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_9">
+			<Text>Ino</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_ATLANTIS_10">
+			<Text>Rhode</Text>
+		</Replace>
+
+		<!-- Qin -->
+		<Replace Tag="TXT_KEY_CIV_QIN_DESC">
+			<Text>Qin Empire</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_QIN_SHORT_DESC">
+			<Text>Qin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_QIN_ADJECTIVE">
+			<Text>Qin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_QIN_SHI_HUANG">
+			<Text>Qin Shi Huang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_QIN_SHORT">
+			<Text>Legalist Statecraft</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_QIN">
+			<Text>When one of your units is killed, gain [ICON_CULTURE] Culture equal to its base [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_QIN_LEGALIST_POPUP">
+			<Text>+{1_Num} [ICON_CULTURE]</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE">
+			<Text>Cast Iron Forge</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_HELP">
+			<Text>Unique Qin Forge replacement. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units and +20% when building Melee Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Melee Units created in the city start with the Mass Produced promotion.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_STRATEGY">
+			<Text>In addition to the regular abilities of the Forge which it replaces, the Cast Iron Forge provides +20% [ICON_PRODUCTION] Production when building Melee Units. It is available with Engineering instead of Metal Casting and needs no source of [ICON_RES_IRON] Iron nearby. Melee Units created within the city start with the Mass Produced promotion: -10% [ICON_STRENGTH] Combat Strength. Only the Qin may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_TEXT">
+			<Text>Chinese smiths cast iron in moulds centuries before it was common in the West. In the state workshops of Qin, weapons were made to standard measures and inscribed with the names of the official in charge and of the craftsman who made them, so that poor work could be traced and punished. The result was an arsenal large enough to equip the armies that unified China.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_QIN_MASS_PRODUCED">
+			<Text>Mass Produced</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_QIN_MASS_PRODUCED_HELP">
+			<Text>-10% [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING">
+			<Text>Nu Bing</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_QIN_NU_BING">
+			<Text>Classical ranged infantry Unit. Only the Qin may build it. This Unit starts with the Cover I and Ambush Formation I promotions and keeps them when upgraded, unlike the Composite Bowman which it replaces.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_STRATEGY">
+			<Text>The Nu Bing is the Qin unique unit, replacing the Composite Bowman. It starts with Cover I (+25% Defense against Ranged attacks) and Ambush Formation I (+25% [ICON_STRENGTH] Combat Strength against Mounted and Armor Units) and keeps both promotions when upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_TEXT">
+			<Text>The nu bing were the crossbowmen of the Qin armies. Their bronze trigger mechanisms were cast to standard measures, so a broken part could be replaced from any armoury. In battle they are thought to have shot in alternating ranks, one rank loosing while the next reloaded. In the tomb of the First Emperor, a formation of kneeling and standing crossbowmen still guards the second pit of the Terracotta Army.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_QIN_TEXT">
+			<Text>Hail, Ying Zheng, King of Qin! From the valley of the Wei River your armies march east against the six Warring States. Han, Zhao, Wei, Chu, Yan and Qi will fall one after another, and you will take a title no one has held before: Shi Huangdi, the First Emperor. One script, one currency, one law and one measure for all under Heaven; roads and canals across the land, and a great wall against the nomads of the north. But the empire must outlast its founder. Will your dynasty endure ten thousand generations?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_QIN_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_QIN_TEXT_1">
+			<Text>Qin began as a small state on the western frontier of the Zhou kingdom, in the valley of the Wei River. In the 4th century BC the minister Shang Yang reformed it along Legalist lines: strict laws applied to everyone, rewards for farming and for merit in war, and punishment for whole groups of households when one of them broke the law. Qin grew into the strongest of the Warring States, and between 230 and 221 BC King Ying Zheng conquered the other six. He proclaimed himself Shi Huangdi, the First Emperor, divided the empire into commanderies run by appointed officials, and standardized writing, coins, weights, measures and even the axle width of carts. Hundreds of thousands of conscripts built roads, canals, the first Great Wall and the Emperor's tomb with its Terracotta Army. The burden was immense. Soon after the First Emperor died in 210 BC, rebellions broke out, and in 206 BC the Qin dynasty fell. Its institutions survived it: the Han and every later dynasty ruled the unified empire that Qin had created, and China still bears its name.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_QIN_SHI_HUANG_PEDIA">
+			<Text>Ying Zheng was born in 259 BC in Handan, where his father was held as a hostage, and became King of Qin at the age of thirteen. After he took power from his regent Lü Buwei, he and his chancellor Li Si conquered the rival states one by one, surviving an attempt on his life by the assassin Jing Ke on the way. In 221 BC he united China and took the title Shi Huangdi, First Emperor. He ruled through law and fear: books of rival schools were burned, and critics were punished. In his later years he sought the elixir of immortality and sent expeditions across the sea to find it. He died in 210 BC on a tour of the east and was buried at Mount Li, guarded by an army of thousands of life-sized clay soldiers.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_NAME">
+			<Text>Qin Shi Huang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_SUBTITLE">
+			<Text>First Emperor of China</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_LIVED">
+			<Text>259 - 210 BC</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_QIN_SHI_HUANG_TITLES_1">
+			<Text>Shi Huangdi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_1">
+			<Text>Xi'an</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_2">
+			<Text>Xianyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_3">
+			<Text>Yongcheng</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_4">
+			<Text>Yueyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_5">
+			<Text>Linzi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_6">
+			<Text>Daliang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_7">
+			<Text>Ying</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_8">
+			<Text>Jinyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_9">
+			<Text>Langya</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_10">
+			<Text>Kuaiji</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_11">
+			<Text>Shouchun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_12">
+			<Text>Hanzhong</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_13">
+			<Text>Longxi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_14">
+			<Text>Yunzhong</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_15">
+			<Text>Jiuyuan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_16">
+			<Text>Nanhai</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_17">
+			<Text>Guilin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_18">
+			<Text>Dingtao</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_19">
+			<Text>Pingyang</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_QIN_20">
+			<Text>Lantian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_1">
+			<Text>Li Si</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_2">
+			<Text>Zhao Gao</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_3">
+			<Text>Meng Tian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_4">
+			<Text>Meng Yi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_5">
+			<Text>Wang Jian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_6">
+			<Text>Wang Ben</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_7">
+			<Text>Bai Qi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_8">
+			<Text>Xu Fu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_9">
+			<Text>Lü Buwei</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_QIN_10">
+			<Text>Zhang Han</Text>
+		</Replace>
+
+		<!-- Triumvirate -->
+		<Replace Tag="TXT_KEY_CIV_TRIUMVIRATE_DESC">
+			<Text>First Triumvirate</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TRIUMVIRATE_SHORT_DESC">
+			<Text>Triumvirate</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TRIUMVIRATE_ADJECTIVE">
+			<Text>Triumviral</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CRASSUS">
+			<Text>Marcus Licinius Crassus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TRIUMVIRATE_SHORT">
+			<Text>Amicitia et Clientela</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TRIUMVIRATE">
+			<Text>Units purchased with [ICON_GOLD] Gold cost 20% less. Military units purchased with [ICON_GOLD] Gold start with 15 XP. +2 [ICON_GOLD] Gold in cities with a garrisoned unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA">
+			<Text>Amicitia et Clientela</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_CLIENTELA_HELP">
+			<Text>Units purchased with [ICON_GOLD] Gold in this city start with 15 XP. +2 [ICON_GOLD] Gold while a unit is garrisoned in the city.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA">
+			<Text>Amicitia et Clientela</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_TRIUMVIRATE_CLIENTELA_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Amicitia et Clientela[ENDCOLOR] (Triumvirate)[NEWLINE][ICON_GOLD] Gold cost of purchasing units reduced by 20%.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM">
+			<Text>Cohors Vigilum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_HELP">
+			<Text>Unique Triumvirate Workshop replacement. Allows [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization. +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens in the city. Requires no [ICON_GOLD] Gold maintenance.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_STRATEGY">
+			<Text>In addition to the regular abilities of the Workshop which it replaces, the Cohors Vigilum provides +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens in the city and costs no [ICON_GOLD] Gold maintenance. Only the Triumvirate may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TRIUMVIRATE_COHORS_VIGILUM_TEXT">
+			<Text>Rome had no public fire service in the late Republic. According to Plutarch, Crassus owned more than five hundred slaves who were builders and architects. When a house caught fire, he bought it, and the houses next to it, from owners who sold for almost nothing in their fear, and had his men rebuild them; in this way much of Rome came into his hands. Later retellings add that his own fire brigade put out a fire only once the owner had sold. A public fire service came only under Augustus, who in AD 6 founded the cohortes vigilum: seven cohorts of freedmen that fought fires and kept watch over the city at night.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA">
+			<Text>Legio Mercenaria</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TRIUMVIRATE_LEGIO_MERCENARIA">
+			<Text>Strong, front-line land Unit of the Classical Era. Only the Triumvirate may build it. This Unit can only be purchased with [ICON_GOLD] Gold. It has a higher [ICON_STRENGTH] Combat Strength, can construct Roads and Forts and earns [ICON_GOLD] Gold from defeated enemies, unlike the Swordsman which it replaces.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_STRATEGY">
+			<Text>The Legio Mercenaria is the Triumvirate unique unit, replacing the Swordsman. It cannot be trained and can only be purchased with [ICON_GOLD] Gold. It is as powerful as the Legion and, like it, can construct Roads and Forts. It earns [ICON_GOLD] Gold equal to half the [ICON_STRENGTH] Combat Strength of each enemy unit it defeats.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TRIUMVIRATE_LEGIO_MERCENARIA_TEXT">
+			<Text>When the slave army of Spartacus had defeated the consuls, the Senate gave the command to Crassus. He restored discipline among the beaten legions by decimating a unit that had fled, and when Spartacus was cornered in the toe of Italy, Crassus' soldiers dug a ditch and raised a wall across the whole peninsula. The revolt was crushed in 71 BC. Plutarch reports Crassus' saying that no one was rich who could not keep an army on his own income.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_TRIUMVIRATE_TEXT">
+			<Text>Hail, Marcus Licinius Crassus, richest man in Rome! Your fortune rose from the estates of the proscribed and the ashes of burning houses, and with it you crushed the slave army of Spartacus. Now the Republic is held by three men: you, Pompey the Great and Gaius Julius Caesar, bound by a pact that no law created. Gold buys votes, friends and legions, but not glory. That is won in the field, and beyond the Euphrates the riches of the East lie open. Will you buy the world, or win it?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TRIUMVIRATE_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TRIUMVIRATE_TEXT_1">
+			<Text>The First Triumvirate was the private alliance of Gnaeus Pompeius Magnus, Marcus Licinius Crassus and Gaius Julius Caesar, formed in 60 or 59 BC. It had no legal standing. Each of the three wanted something the Senate refused him: Pompey land for his veterans and the approval of his settlement of the East, Crassus relief for the tax farmers of Asia, whose bid had proved too high, and Caesar the consulship and a great command. Together they had the votes, the money and the soldiers to get it. As consul in 59 BC, Caesar passed their laws, by force where needed, and his daughter Julia married Pompey to seal the bond. In 56 BC the three renewed their pact at Luca: Pompey and Crassus became consuls again in 55 BC, Caesar's command in Gaul was extended, and Crassus received Syria. In search of military glory to match his partners', Crassus invaded Parthia and died after his defeat at Carrhae in 53 BC. With Julia dead in 54 BC and Crassus gone, nothing held Pompey and Caesar together. In 49 BC Caesar crossed the Rubicon, and the civil war that followed ended the Republic.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CRASSUS_PEDIA">
+			<Text>Marcus Licinius Crassus was born about 115 BC into a noble plebeian family. His father and a brother died in the purges of Marius and Cinna, and the young Crassus hid for months in a cave in Spain before he joined Sulla. In Sulla's civil war he commanded the right wing at the Colline Gate in 82 BC, and in the proscriptions that followed he bought the confiscated estates of the condemned at a fraction of their value. He went on to deal in slaves, silver mines and above all Roman property, and became the richest man in Rome. He lent money freely to senators and defended clients in court, which bound many to him. After he crushed the revolt of Spartacus, he was consul with his rival Pompey in 70 BC, and around 60 BC he joined Pompey and Caesar in the First Triumvirate. Consul again in 55 BC, he took the province of Syria and went to war against Parthia, in search of the military glory his partners had. In 53 BC his army was surrounded by Parthian horse archers at Carrhae; his son Publius fell, and Crassus was killed during a parley. Later writers told that the Parthians poured molten gold into his mouth.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_NAME">
+			<Text>Marcus Licinius Crassus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_SUBTITLE">
+			<Text>Triumvir</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_LIVED">
+			<Text>c. 115 - 53 BC</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS_TITLES_1">
+			<Text>Consul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_1">
+			<Text>Roma</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_2">
+			<Text>Ostia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_3">
+			<Text>Tibur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_4">
+			<Text>Praeneste</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_5">
+			<Text>Capua</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_6">
+			<Text>Cumae</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_7">
+			<Text>Neapolis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_8">
+			<Text>Puteoli</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_9">
+			<Text>Tarentum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_10">
+			<Text>Brundisium</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_11">
+			<Text>Rhegium</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_12">
+			<Text>Syracusae</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_13">
+			<Text>Massilia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_14">
+			<Text>Carthago Nova</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_15">
+			<Text>Ephesus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_16">
+			<Text>Pergamum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_17">
+			<Text>Antiochia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TRIUMVIRATE_18">
+			<Text>Samosata</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_1">
+			<Text>Publius Crassus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_2">
+			<Text>Gaius Cassius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_3">
+			<Text>Octavius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_4">
+			<Text>Mummius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_5">
+			<Text>Vargunteius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_6">
+			<Text>Censorinus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_7">
+			<Text>Megabacchus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_8">
+			<Text>Clodius</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_9">
+			<Text>Catilina</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TRIUMVIRATE_10">
+			<Text>Tertulla</Text>
+		</Replace>
+
+		<!-- Tikal -->
+		<Replace Tag="TXT_KEY_CIV_TIKAL_DESC">
+			<Text>Kingdom of Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TIKAL_SHORT_DESC">
+			<Text>Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_TIKAL_ADJECTIVE">
+			<Text>Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CHAK_TOK_ICHAAK">
+			<Text>Chak Tok Ich'aak I</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TIKAL_SHORT">
+			<Text>Mutal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_TIKAL">
+			<Text>Jungle tiles provide +2 [ICON_PRODUCTION] Production.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH">
+			<Text>K'uh Nah</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_HELP">
+			<Text>Unique Tikal Shrine replacement. Jungle tiles worked by this city provide +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_STRATEGY">
+			<Text>In addition to the regular abilities of the Shrine which it replaces, the K'uh Nah makes every Jungle tile worked by the city provide +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture. Only Tikal may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIKAL_KUH_NAH_TEXT">
+			<Text>K'uh nah, "god house", is how the Classic Maya named the temples on top of their pyramids. At Tikal they rise above the rainforest canopy: Temple I, the tomb of the king Jasaw Chan K'awiil, stands 47 metres high over the Great Plaza. Inside the small rooms at the summit, priests and kings burned incense, let their own blood and called on the gods and ancestors.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW">
+			<Text>Ajaw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TIKAL_AJAW">
+			<Text>Great Person unit that provides a combat bonus to nearby units. Only Tikal may build it. This Unit can make ranged attacks, attacks twice per turn, moves after attacking and earns [ICON_CULTURE] Culture for each enemy unit it kills, unlike the Great General which it replaces.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW_STRATEGY">
+			<Text>The Ajaw is the Tikal unique unit, replacing the Great General. It is earned like a Great General and provides the same combat bonus to nearby units. Unlike the Great General, it can make ranged attacks (Range 2), attacks twice per turn, can move after attacking and heals every turn, even if it performs an action. Each enemy unit it kills provides [ICON_CULTURE] Culture equal to that unit's [ICON_STRENGTH] Combat Strength. Its [ICON_RANGE_STRENGTH] Ranged Combat Strength rises in every era (12, 19, 25, 32, 43, 75, 120, 200), its [ICON_STRENGTH] Combat Strength in the Medieval, Renaissance, Industrial and Modern eras. It cannot share a tile with another military unit. It can construct a Citadel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TIKAL_AJAW_TEXT">
+			<Text>Ajaw, "lord", was the title of Maya rulers; the greatest of them were k'uhul ajaw, "holy lord". A king of Tikal was priest, judge and war leader at once. Monuments show him in full war dress, holding the spear-thrower and darts brought to Tikal from Teotihuacan, with a captive bound at his feet. Victories were celebrated with the capture and sacrifice of enemy nobles, and the ruler who took them earned titles that he carried for the rest of his life.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_TIKAL_TEXT">
+			<Text>Hail, Chak Tok Ich'aak, Holy Lord of Mutal! In the heart of the rainforest your ancestors raised temples of stone above the trees, and your city became the greatest of the Maya lowlands. Your palace stands at the center of the Central Acropolis, and your sons will honor it for centuries. But strangers from the great city of Teotihuacan are marching east, and rival kings in Calakmul and Caracol wait for Tikal to fall. Lead your warriors through the jungle, Ajaw. Will your dynasty endure, and will the temples of Mutal still rise above the forest when the long count turns?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TIKAL_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_TIKAL_TEXT_1">
+			<Text>Tikal lies in the rainforest of the Peten in northern Guatemala. Its people called their kingdom Mutal, a name written with the knotted-hair emblem glyph. The site was settled before 800 BC, and in the last centuries BC its builders raised the first great pyramids. Around the first century AD Yax Ehb Xook founded the dynasty that ruled Tikal for some eight hundred years. In 378 AD, on the day the king Chak Tok Ich'aak I died, the warrior Siyaj K'ak' arrived from Teotihuacan in central Mexico, and a new king, Yax Nuun Ahiin, was placed on the throne. Under his successors Tikal dominated the central lowlands. In 562 it was defeated by Caracol, an ally of its great rival Calakmul, and for more than a century no new monuments were raised. In 695 the king Jasaw Chan K'awiil defeated Calakmul, and in the following decades Tikal built its most famous temples. In the ninth century its power faded, as did that of the other cities of the southern lowlands; the last dated monument was set up in 869, and by the end of the tenth century the city was abandoned to the forest.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CHAK_TOK_ICHAAK_PEDIA">
+			<Text>Chak Tok Ich'aak I was the fourteenth king in the dynastic line of Tikal and ruled from about 360 AD. His name is often translated as "Great Jaguar Paw" or "Great Burning Claw". On Stela 39 he stands over a bound captive. His palace in the Central Acropolis was not built over, as most royal buildings were, but kept and honored by the kings who came after him. He died on 14 January 378, the same day the warrior Siyaj K'ak' arrived from Teotihuacan. Whether he was killed in battle or by the newcomers is not known; within a year Siyaj K'ak' had placed Yax Nuun Ahiin, son of a Teotihuacan lord, on the throne of Tikal.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_NAME">
+			<Text>Chak Tok Ich'aak I</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_SUBTITLE">
+			<Text>Holy Lord of Mutal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_LIVED">
+			<Text>died 378 AD</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK_TITLES_1">
+			<Text>K'uhul Mutal Ajaw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1">
+			<Text>Ajaw of the Classical Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_1_HELP">
+			<Text>+58% [ICON_RANGE_STRENGTH] Ranged Combat Strength (19 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2">
+			<Text>Ajaw of the Medieval Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_2_HELP">
+			<Text>+108% [ICON_RANGE_STRENGTH] Ranged Combat Strength (25 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3">
+			<Text>Ajaw of the Renaissance Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_3_HELP">
+			<Text>+167% [ICON_RANGE_STRENGTH] Ranged Combat Strength (32 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4">
+			<Text>Ajaw of the Industrial Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_4_HELP">
+			<Text>+258% [ICON_RANGE_STRENGTH] Ranged Combat Strength (43 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5">
+			<Text>Ajaw of the Modern Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_5_HELP">
+			<Text>+525% [ICON_RANGE_STRENGTH] Ranged Combat Strength (75 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6">
+			<Text>Ajaw of the Atomic Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_6_HELP">
+			<Text>+900% [ICON_RANGE_STRENGTH] Ranged Combat Strength (120 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7">
+			<Text>Ajaw of the Information Era</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_TIKAL_AJAW_ERA_7_HELP">
+			<Text>+1567% [ICON_RANGE_STRENGTH] Ranged Combat Strength (200 instead of 12).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_1">
+			<Text>Mutal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_2">
+			<Text>Nakum</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_3">
+			<Text>El Zotz</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_4">
+			<Text>Holmul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_5">
+			<Text>Rio Azul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_6">
+			<Text>Xultun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_7">
+			<Text>Bejucal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_8">
+			<Text>Motul de San Jose</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_9">
+			<Text>Ixlu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_10">
+			<Text>Topoxte</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_11">
+			<Text>Ucanal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_12">
+			<Text>Jimbal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_13">
+			<Text>Zacpeten</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_14">
+			<Text>Uolantun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_15">
+			<Text>Aguateca</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_16">
+			<Text>Tamarindito</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_17">
+			<Text>Machaquila</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_18">
+			<Text>Ixkun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_19">
+			<Text>El Encanto</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_TIKAL_20">
+			<Text>Sacul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_1">
+			<Text>Yax Ehb Xook</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_2">
+			<Text>Une' B'ahlam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_3">
+			<Text>K'inich Muwaan Jol</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_4">
+			<Text>Lady of Tikal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_5">
+			<Text>Bird Claw</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_6">
+			<Text>Animal Skull</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_7">
+			<Text>Tun Kaywak</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_8">
+			<Text>Foliated Jaguar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_9">
+			<Text>Animal Headdress</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_TIKAL_10">
+			<Text>Dark Sun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_1">
+			<Text>Siyaj K'ak'</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_2">
+			<Text>Yax Nuun Ahiin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_3">
+			<Text>Siyaj Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_4">
+			<Text>K'an Chitam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_5">
+			<Text>Chak Tok Ich'aak II</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_6">
+			<Text>Kaloomte' B'ahlam</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_7">
+			<Text>Wak Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_8">
+			<Text>Nuun Ujol Chaak</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_9">
+			<Text>Jasaw Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_10">
+			<Text>Yik'in Chan K'awiil</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_11">
+			<Text>Yax Nuun Ahiin II</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GREAT_PERSON_TIKAL_AJAW_12">
+			<Text>Jasaw Chan K'awiil II</Text>
+		</Replace>
+
+		<!-- Paraguay -->
+		<Replace Tag="TXT_KEY_CIV_PARAGUAY_DESC">
+			<Text>Republic of Paraguay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_PARAGUAY_SHORT_DESC">
+			<Text>Paraguay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_PARAGUAY_ADJECTIVE">
+			<Text>Paraguayan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_FRANCISCO_SOLANO_LOPEZ">
+			<Text>Francisco Solano López</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_PARAGUAY_SHORT">
+			<Text>Baluarte Guaraní</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_PARAGUAY">
+			<Text>Enemy land units spend 1 extra [ICON_MOVES] Movement for each tile they enter in Paraguayan territory. Paraguayan land units spend 50% more [ICON_MOVES] Movement for each tile they enter in enemy territory. Only applies between players at war.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE">
+			<Text>Mbareté</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_PARAGUAY_MBARETE">
+			<Text>Mounted Unit specialized in defeating enemy Mounted Units. Only Paraguay may build it. This Unit is cheaper and has a lower [ICON_STRENGTH] Combat Strength than the Lancer, which it replaces, but receives +20% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE_STRATEGY">
+			<Text>The Mbareté is the Paraguayan unique unit, replacing the Lancer. It costs less than the Lancer and has a lower [ICON_STRENGTH] Combat Strength (23 instead of 26), but receives +20% [ICON_STRENGTH] Combat Strength in friendly territory. It loses this bonus when upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PARAGUAY_MBARETE_TEXT">
+			<Text>In Guaraní, mbarete means strong or powerful. During the War of the Triple Alliance (1864-1870), Paraguayan cavalrymen often fought with lances and sabres alone, as firearms were scarce. Mounted on small horses and at home in the marshes, forests and grasslands of their country, they harassed the far larger armies of Brazil, Argentina and Uruguay for five years.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_PARAGUAY_MBARETE">
+			<Text>Mbareté</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_PARAGUAY_MBARETE_HELP">
+			<Text>+20% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS">
+			<Text>Red de Estancias</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_HELP">
+			<Text>Unique Paraguayan Stable replacement. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Mounted Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this City produces +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_FOOD] Food. Each source of [ICON_RES_MAIZE] Maize produces +2 [ICON_FOOD] Food and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have at least one of these resources improved.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_STRATEGY">
+			<Text>In addition to the regular abilities of the Stable which it replaces, the Red de Estancias provides +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from each source of [ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep, [ICON_RES_COW] Cattle and [ICON_RES_MAIZE] Maize worked by the city. Only Paraguay may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_PARAGUAY_ESTANCIAS_TEXT">
+			<Text>After independence, the Paraguayan state took over the old Jesuit and church ranches and founded new ones. These estancias de la patria raised cattle and horses on a large scale, fed the army and supplied the state with hides for export. In the war against the Triple Alliance they provided much of the meat and many of the horses with which Paraguay held out for five years.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_PARAGUAY_TEXT">
+			<Text>Hail, Marshal Francisco Solano López, President of the Republic of Paraguay! Your father and Dr. Francia before him built a nation apart, between the great rivers Paraná and Paraguay: a state with its own foundries, its own railway and the largest army in South America. Now the empire of Brazil and the republic of Argentina press against your borders, and the small republic of Uruguay is in their hands. Behind the trenches of Humaitá and Curupayty your soldiers wait for the invader. Will Paraguay stand, or will it fall to the Triple Alliance?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_PARAGUAY_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_PARAGUAY_TEXT_1">
+			<Text>Paraguay declared its independence from Spain in 1811. Its first ruler, José Gaspar Rodríguez de Francia, closed the country to the outside world for almost thirty years and made the state the owner of most of the land. His successor Carlos Antonio López opened Paraguay again and modernized it with foreign engineers: an iron foundry, a shipyard, one of the first railways in South America and the fortress of Humaitá on the Paraguay River. In 1864 his son Francisco Solano López intervened in a civil war in Uruguay and went to war with Brazil and Argentina. The War of the Triple Alliance lasted until 1870 and was the bloodiest in the history of South America. The Paraguayans repelled the allies at Curupayty in 1866 and held Humaitá until 1868, but in the end Asunción was occupied and López was killed at Cerro Corá. Paraguay lost a large part of its territory and of its population. In the Chaco War against Bolivia (1932-1935) it won back the Chaco Boreal. Today Paraguay is one of the few countries where an indigenous language, Guaraní, is spoken by most of the people.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_FRANCISCO_SOLANO_LOPEZ_PEDIA">
+			<Text>Francisco Solano López was born in 1827 in Asunción, the eldest son of Carlos Antonio López. He became a brigadier general at eighteen and in 1853 travelled to Europe, where he bought weapons and ships and hired engineers for his country. When his father died in 1862, he became president. Two years later he went to war to protect Uruguay against Brazil, and when Argentina refused to let his army cross its territory, against Argentina too. The Triple Alliance of Brazil, Argentina and Uruguay was far stronger, but López fought on for more than five years, retreating into the interior of the country with the remnants of his army. He was killed by Brazilian soldiers at Cerro Corá on 1 March 1870, reportedly saying "¡Muero con mi patria!", "I die with my country!" He is still a controversial figure: a national hero to many Paraguayans, a tyrant to others.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_NAME">
+			<Text>Francisco Solano López</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_SUBTITLE">
+			<Text>President of Paraguay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_LIVED">
+			<Text>1827 - 1870 AD</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_FRANCISCO_SOLANO_LOPEZ_TITLES_1">
+			<Text>Mariscal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_1">
+			<Text>Asunción</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_2">
+			<Text>Humaitá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_3">
+			<Text>Villarrica</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_4">
+			<Text>Concepción</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_5">
+			<Text>Encarnación</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_6">
+			<Text>Pilar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_7">
+			<Text>Luque</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_8">
+			<Text>Caacupé</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_9">
+			<Text>Paraguarí</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_10">
+			<Text>San Pedro</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_11">
+			<Text>Piribebuy</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_12">
+			<Text>Caazapá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_13">
+			<Text>Itauguá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_14">
+			<Text>Areguá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_15">
+			<Text>Yaguarón</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_16">
+			<Text>Ybycuí</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_17">
+			<Text>Itá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_18">
+			<Text>San Lorenzo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_19">
+			<Text>Coronel Oviedo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_PARAGUAY_20">
+			<Text>Cerro Corá</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_1">
+			<Text>José</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_2">
+			<Text>Bernardino</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_3">
+			<Text>Elisa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_4">
+			<Text>Juan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_5">
+			<Text>Rosa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_6">
+			<Text>Vicente</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_7">
+			<Text>Francisca</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_8">
+			<Text>Pedro</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_9">
+			<Text>Ramona</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_PARAGUAY_10">
+			<Text>Antonio</Text>
+		</Replace>
+
+		<!-- Olmec -->
+		<Replace Tag="TXT_KEY_CIV_OLMEC_DESC">
+			<Text>Olmec Civilization</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OLMEC_SHORT_DESC">
+			<Text>Olmec</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OLMEC_ADJECTIVE">
+			<Text>Olmec</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_LO_POK">
+			<Text>Lo-Pok</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OLMEC_SHORT">
+			<Text>Jaguar Sun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OLMEC">
+			<Text>Dinosaur units (Raptor Scout, Triceratops Pikeman, Rex Rider) can earn unique promotions and have +1 [ICON_MOVES] Movement in Olmec territory. The Raptor Scout cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY">
+			<Text>Home Territory</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY_HELP">
+			<Text>+1 [ICON_MOVES] Movement in Olmec territory.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR">
+			<Text>Dinosaur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR_HELP">
+			<Text>Marks this unit as a Dinosaur for Olmec abilities and promotions.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_TERROR">
+			<Text>Terror</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_TERROR_HELP">
+			<Text>Enemy units receive -10% [ICON_STRENGTH] Combat Strength when adjacent to any unit with this promotion.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER">
+			<Text>Pack Hunter</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_HELP">
+			<Text>Flank attack bonus increased by 25%. +10% [ICON_STRENGTH] Combat Strength when attacking next to another Dinosaur unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS">
+			<Text>Pack Hunter: Pack Nearby</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_PACK_HUNTER_BONUS_HELP">
+			<Text>+10% [ICON_STRENGTH] Combat Strength when attacking. Another Dinosaur unit is adjacent.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_THICK_HIDE">
+			<Text>Thick Hide</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_THICK_HIDE_HELP">
+			<Text>+25% [COLOR_POSITIVE_TEXT]Defense[ENDCOLOR] against all [COLOR_POSITIVE_TEXT]Ranged Attacks[ENDCOLOR]. +10% [ICON_STRENGTH] Combat Strength when fighting in [COLOR_POSITIVE_TEXT]OPEN[ENDCOLOR] Terrain.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR">
+			<Text>Apex Predator</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_APEX_PREDATOR_HELP">
+			<Text>+20% [ICON_STRENGTH] Combat Strength when attacking wounded units. Heals 15 HP when it destroys an enemy unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT">
+			<Text>Raptor Scout</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_RAPTOR_SCOUT">
+			<Text>Early exploration Unit. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Scout, which it replaces, and can earn unique promotions. Cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY">
+			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT">
+			<Text>Velociraptor was a small, feathered hunter of the Late Cretaceous, about the size of a turkey, with a sickle-shaped claw on each foot. It lived some 75 million years ago, in what is now Mongolia, long before any human.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN">
+			<Text>Triceratops Pikeman</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN">
+			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. It starts with Cover I, which improves its Defense against Ranged Attacks, and can earn unique promotions.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
+			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and mounted-unit bonus as the Pikeman and starts with Cover I for +25% Defense against Ranged Attacks. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. Cover I and the Dinosaur promotions are kept when it upgrades.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
+			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER">
+			<Text>Rex Rider</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER">
+			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, and weakens adjacent enemy Units.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
+			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
+			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR">
+			<Text>Obsidian Altar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_HELP">
+			<Text>Unique Olmec Shrine replacement. +1 [ICON_CULTURE] Culture and no [ICON_GOLD] Gold maintenance. Dinosaur units trained or purchased in this city receive the Pack Hunter promotion for free.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_STRATEGY">
+			<Text>In addition to the regular abilities of the Shrine which it replaces, the Obsidian Altar provides +1 [ICON_CULTURE] Culture and costs no [ICON_GOLD] Gold maintenance. Dinosaur units trained or purchased in the city receive their first unique promotion, Pack Hunter, for free. Only the Olmec may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_OLMEC_OBSIDIAN_ALTAR_TEXT">
+			<Text>The Olmec carved great altars from single blocks of basalt. On Altar 4 of La Venta a ruler sits in a niche at the front, as if coming out of a cave into the world, holding a rope that leads around the stone; above him a jaguar mask spreads its fangs. Such altars were probably thrones where the ruler sat between the people and the underworld. Obsidian, a black volcanic glass, was traded over long distances and worked into blades for tools and for bloodletting.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_OLMEC_TEXT">
+			<Text>Greetings, Lo-Pok, Lord of the Rubber People! On the steaming coast of the Gulf, your ancestors raised the first great cities of Mesoamerica. At San Lorenzo and La Venta they carved the faces of their rulers into colossal heads of basalt, dragged from mountains far away, and built pyramids of clay where the jaguar was worshipped. Your traders carry jade, obsidian and rubber balls to distant lands, and the peoples who come after you will follow the gods you first gave form. Now the beasts of the jungle answer to your call. Will you lead them, Lord of the Jaguar Sun, and build a civilization that will stand the test of time?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OLMEC_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OLMEC_TEXT_1">
+			<Text>The Olmec were the earliest known major civilization of Mexico. From about 1600 BC they lived in the tropical lowlands of the Gulf Coast, in today's Veracruz and Tabasco. Their name means "rubber people" in Nahuatl and was given to them by the Aztecs much later; what they called themselves is not known. San Lorenzo was their first great center, flourishing from about 1200 to 900 BC; after it declined, La Venta took its place until about 400 BC, and Tres Zapotes lasted longer still. The Olmec are best known for their colossal heads, seventeen of which have been found, each carved from a single basalt boulder brought from the Tuxtla Mountains. They also carved jade and serpentine, built earthen pyramids, and may have been the first to play the Mesoamerican ballgame with rubber balls. Jaguar imagery and the "were-jaguar", half human and half jaguar, run through their art. Their trade and their style reached far into Mexico and Central America, to Chalcatzingo, Tlatilco and Takalik Abaj, and many later peoples, among them the Maya, built on their beliefs and inventions. By about 400 BC the Olmec heartland was largely abandoned.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_LO_POK_PEDIA">
+			<Text>No Olmec ruler is known by name: the Olmec left no texts that can be read today, and the few signs on their monuments are not deciphered. Lo-Pok is a ruler imagined for this game. The colossal heads of San Lorenzo and La Venta are thought to be portraits of real rulers, each with his own face and his own helmet-like headdress, and the great altars show rulers seated at the mouth of a cave, the entrance to the underworld. Such a ruler was priest and war leader at once, and the jaguar was the emblem of his power.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_NAME">
+			<Text>Lo-Pok</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_SUBTITLE">
+			<Text>Lord of the Jaguar Sun</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_LIVED">
+			<Text>imagined for this game</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK_TITLES_1">
+			<Text>Lord of the Rubber People</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_1">
+			<Text>San Lorenzo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_2">
+			<Text>La Venta</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_3">
+			<Text>Tres Zapotes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_4">
+			<Text>Laguna de los Cerros</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_5">
+			<Text>Chalcatzingo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_6">
+			<Text>Tlatilco</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_7">
+			<Text>Las Limas</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_8">
+			<Text>El Manatí</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_9">
+			<Text>Arroyo Pesquero</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_10">
+			<Text>Cerro de las Mesas</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_11">
+			<Text>Takalik Abaj</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_12">
+			<Text>Chalchuapa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_13">
+			<Text>Teopantecuanitlán</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_14">
+			<Text>Estero Rabón</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_15">
+			<Text>La Mojarra</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_16">
+			<Text>El Azuzul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OLMEC_17">
+			<Text>Loma del Zapote</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_1">
+			<Text>El Rey</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_2">
+			<Text>El Señor de las Limas</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_3">
+			<Text>El Luchador</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_4">
+			<Text>El Gobernante</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_5">
+			<Text>Jaguar Baby</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_6">
+			<Text>Rain Spirit</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_7">
+			<Text>Maize God</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_8">
+			<Text>Feathered Serpent</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_9">
+			<Text>Twin of Azuzul</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OLMEC_10">
+			<Text>Kunz</Text>
+		</Replace>
+
+		<!-- Oregon -->
+		<Replace Tag="TXT_KEY_CIV_OREGON_DESC">
+			<Text>Oregon Country</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OREGON_SHORT_DESC">
+			<Text>Oregon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_OREGON_ADJECTIVE">
+			<Text>Oregonian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN">
+			<Text>John McLoughlin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OREGON_SHORT">
+			<Text>Manifest Destiny</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_OREGON">
+			<Text>Settlers have +1 [ICON_MOVES] Movement. Roads and Railroads cost 50% less [ICON_GOLD] Gold maintenance.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN">
+			<Text>Wagon Train</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
+			<Text>Establishes land-based Trade Routes. Only Oregon may build it. It gains +25% [ICON_PRODUCTION] Production when trained.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY">
+			<Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 80 [ICON_PRODUCTION] Production and gains +25% [ICON_PRODUCTION] Production while being trained. Otherwise it works like the Caravan. When its Trade Route ends, it returns as a Caravan.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
+			<Text>Between 1841 and 1869 several hundred thousand emigrants travelled the Oregon Trail, some 2,000 miles from the Missouri River to the Willamette Valley. Families joined in wagon trains of dozens of covered wagons, each pulled by oxen or mules and loaded with food, tools and seeds. The journey took four to six months; the travellers crossed prairies, rivers, deserts and the Blue Mountains, and many of them walked most of the way beside their wagons.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OREGON_SETTLER">
+			<Text>Manifest Destiny</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_OREGON_SETTLER_HELP">
+			<Text>+1 [ICON_MOVES] Movement.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_OREGON_FRONTIER_POST">
+			<Text>Frontier Post</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP">
+			<Text>A Frontier Post can only be built on flat Grassland, Plains, Desert or Tundra tiles without a resource. It provides +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold for each adjacent Frontier Post. Building it removes Forest, Jungle and Marsh. Can only be built by Oregon.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT">
+			<Text>Before the settlers came, the Oregon Country was held together by a chain of fur trading posts of the Hudson's Bay Company: Fort Vancouver, Fort Nisqually, Fort Walla Walla, Fort Hall and Fort Boise, among others. They bought furs from Native trappers, grew their own grain and kept cattle, and later sold supplies to the emigrants of the Oregon Trail, who often reached them at the end of their strength.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST">
+			<Text>Construct a [LINK=IMPROVEMENT_OREGON_FRONTIER_POST]Frontier Post[\LINK]</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP">
+			<Text>Constructs a Frontier Post, which increases the amount of [ICON_FOOD] Food and [ICON_PRODUCTION] Production provided by this tile. +1 [ICON_GOLD] Gold for each adjacent Frontier Post.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_OREGON_TEXT">
+			<Text>Welcome, Doctor John McLoughlin, Chief Factor of Fort Vancouver and Father of Oregon! For twenty years you have ruled the Columbia District for the Hudson's Bay Company, from the Rocky Mountains to the Pacific. Now the wagons are coming: every summer more families cross the plains and the mountains on the long trail to the Willamette Valley, hungry, sick and penniless. You have fed them, lent them seed and tools and given them a start in the new land. The frontier is wide and rich. Will you lead your people across it and build a nation of farms, roads and towns that stands the test of time?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OREGON_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_OREGON_TEXT_1">
+			<Text>The Oregon Country was the land west of the Rocky Mountains between Spanish California and Russian Alaska. Britain and the United States both claimed it and agreed in 1818 to occupy it jointly. For two decades the Hudson's Bay Company ruled it in practice from Fort Vancouver on the Columbia River. American missionaries arrived in the 1830s, and from 1841 the first wagon trains crossed the continent on the Oregon Trail. In 1843 the settlers of the Willamette Valley met at Champoeg and set up a provisional government. The Oregon Treaty of 1846 divided the region along the 49th parallel; the southern part became the Oregon Territory in 1848, and Oregon became the 33rd state of the United States in 1859.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA">
+			<Text>John McLoughlin was born in 1784 at Rivière-du-Loup in Quebec. He trained as a physician and joined the North West Company as a doctor and fur trader, and after its merger with the Hudson's Bay Company in 1821 he was sent to the Columbia District. In 1825 he founded Fort Vancouver, which he ran for more than twenty years as the centre of the fur trade in the Pacific Northwest, with farms, mills and a shipyard. Against the interests of his company he helped the American emigrants who arrived exhausted from the Oregon Trail with food, seed and credit. He left the company in 1846, settled at Oregon City and became an American citizen. He died there in 1857. In 1957 the Oregon Legislative Assembly named him the Father of Oregon.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_NAME">
+			<Text>John McLoughlin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_SUBTITLE">
+			<Text>Chief Factor of Fort Vancouver</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_LIVED">
+			<Text>1784 - 1857 AD</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_TITLES_1">
+			<Text>Father of Oregon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_1">
+			<Text>Oregon City</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_2">
+			<Text>Fort Vancouver</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_3">
+			<Text>Portland</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_4">
+			<Text>Salem</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_5">
+			<Text>Astoria</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_6">
+			<Text>Champoeg</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_7">
+			<Text>Eugene</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_8">
+			<Text>The Dalles</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_9">
+			<Text>Albany</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_10">
+			<Text>Corvallis</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_11">
+			<Text>Jacksonville</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_12">
+			<Text>Pendleton</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_13">
+			<Text>Coos Bay</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_14">
+			<Text>Roseburg</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_15">
+			<Text>Baker City</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_16">
+			<Text>Bend</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_17">
+			<Text>Medford</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_18">
+			<Text>Tillamook</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_19">
+			<Text>Hood River</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_OREGON_20">
+			<Text>Klamath Falls</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_1">
+			<Text>Jesse</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_2">
+			<Text>Narcissa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_3">
+			<Text>Joseph</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_4">
+			<Text>Abigail</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_5">
+			<Text>Peter</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_6">
+			<Text>Tabitha</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_7">
+			<Text>Robert</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_8">
+			<Text>Marguerite</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_9">
+			<Text>Ewing</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_OREGON_10">
+			<Text>Sarah</Text>
+		</Replace>
+
+		<!-- R'lyeh -->
+		<Replace Tag="TXT_KEY_CIV_RLYEH_DESC">
+			<Text>R'lyeh Empire</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_RLYEH_SHORT_DESC">
+			<Text>R'lyeh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_RLYEH_ADJECTIVE">
+			<Text>R'lyeh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CTHULHU">
+			<Text>Cthulhu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_RLYEH_SHORT">
+			<Text>The Stars Are Right</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_RLYEH">
+			<Text>Holy Sites provide +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE">
+			<Text>R'lyeh Holy Site</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_RLYEH_HOLY_SITE_TEXT">
+			<Text>Has the same yields as the Holy Site and counts as a Holy Site for all beliefs, policies and abilities. Great Prophets of R'lyeh build it instead of the Holy Site.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR">
+			<Text>Eldritch Terror</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ELDRITCH_TERROR_HELP">
+			<Text>Enemy units receive -10% [ICON_STRENGTH] Combat Strength when adjacent to any unit with this promotion.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ABSORPTION">
+			<Text>Absorption</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ABSORPTION_HELP">
+			<Text>Heals 10 HP when it destroys an enemy unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_AMORPHOUS">
+			<Text>Amorphous</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_AMORPHOUS_HELP">
+			<Text>+25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted units. Cannot take Cover I or II.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH">
+			<Text>Shoggoth</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_RLYEH_SHOGGOTH">
+			<Text>Powerful Medieval infantry Unit. Only R'lyeh may build it. This Unit needs no [ICON_RES_IRON] Iron, can construct Roads, Forts, Mines and Quarries, is stronger against melee, gunpowder and mounted Units, weakens adjacent enemy Units and heals when it destroys an enemy Unit, unlike the Longswordsman which it replaces. Cannot take Cover.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH_STRATEGY">
+			<Text>The Shoggoth is the R'lyeh unique unit, replacing the Longswordsman. It has the same [ICON_STRENGTH] Combat Strength as the Longswordsman, costs more and needs no [ICON_RES_IRON] Iron. It can construct Roads, Forts, Mines and Quarries as fast as a Worker and repair pillaged Roads. It receives +25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted Units, but cannot take Cover I or II; a Swordsman upgraded into a Shoggoth loses them and may choose other promotions instead. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength, and it heals 10 HP when it destroys an enemy Unit. It upgrades to the Musketman and keeps these promotions, but not the ability to build.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH_TEXT">
+			<Text>Shoggoths are the servants of the Elder Things in H. P. Lovecraft's At the Mountains of Madness (1936): shapeless masses of protoplasm, faintly self-luminous, with countless temporary eyes forming and un-forming on their surface. The Elder Things bred them as laborers that could shape their bodies into whatever limb or organ a task required, until the shoggoths grew cunning and rose against their masters. Here they serve Cthulhu, digging, building and devouring for him.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE">
+			<Text>Blood Shrine</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_HELP">
+			<Text>Unique R'lyeh Shrine replacement. +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, at most +2 [ICON_RESEARCH] Science.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_STRATEGY">
+			<Text>In addition to the regular abilities of the Shrine which it replaces, the Blood Shrine provides +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens in the city, up to +2 [ICON_RESEARCH] Science at 6 Citizens. Only R'lyeh may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_TEXT">
+			<Text>Throughout the ages, adepts of the Great Old Ones have raised shrines in which to revere their gods. Within these walls they held appalling and degenerate rites, and received many rewards for them...</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE">
+			<Text>Blood Shrine Rites</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE_HELP">
+			<Text>+1 [ICON_RESEARCH] Science.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE">
+			<Text>Temple of the Nameless City</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_HELP">
+			<Text>Unique R'lyeh Temple replacement. Holy Sites worked by this city provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_STRATEGY">
+			<Text>In addition to the regular abilities of the Temple which it replaces, the Temple of the Nameless City makes every Holy Site worked by the city provide +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture. Only R'lyeh may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_RLYEH_NAMELESS_TEMPLE_TEXT">
+			<Text>In H. P. Lovecraft's story The Nameless City (1921), a traveller finds a city in the Arabian desert older than any human city. Its temples are hewn into the cliff and so low that he can only crawl through them on his belly, for they were built by a race of reptiles, whose mummies lie in cases along the walls and whose history is painted on the frescoes. One of them leads into a passage going down into the depths, from where a howling wind rises. Of this city the mad Arab Abdul Alhazred is said to have dreamt the night before he wrote his unexplained couplet: "That is not dead which can eternal lie, / And with strange aeons even death may die."</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_RLYEH_TEXT">
+			<Text>The stars have aligned once again for you, oh great and dread Cthulhu. Once, you and your star-spawn ruled this planet, until a great and unimaginable cataclysm cast your cities beneath the waves and yourself into a death-like slumber. Over untold eons the Earth above flourished again, while you waited for the stars to be right. The dreams of your great mind reached the first thinking creatures to arise, primitive Humanity, and turned many of them into followers who prepared your return in secret.[NEWLINE][NEWLINE]Now the stars are right, and you have awoken. Rising from the depths of the great ocean, you lead your jubilant followers to reconquer what is rightfully yours. It is time to make the planet yours once more.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_RLYEH_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_RLYEH_TEXT_1">
+			<Text>R'lyeh is the sunken city where Cthulhu lies dreaming, in H. P. Lovecraft's story The Call of Cthulhu (1928). Built in an age before mankind by Cthulhu and his star-spawn, it lies at the bottom of the South Pacific, a city of huge slimy green stone blocks whose angles are all wrong, as if built by a geometry not of this world. When the stars are right, the city will rise from the sea and its master will wake. Until then his cult waits for him all over the world, chanting "Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn": in his house at R'lyeh, dead Cthulhu waits dreaming. In the story an earthquake raises part of the city for a short time, and a few sailors who land on it wake Cthulhu, before the city sinks again.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_CTHULHU_PEDIA">
+			<Text>Cthulhu is a Great Old One. Long ago, before the dawn of Humanity, Cthulhu and his minions ruled the Earth and warred with the Elder Things. A great cataclysm destroyed his cities, buried his kingdom of R'lyeh beneath the waves and drove Cthulhu into a death-like slumber. After untold eons the stars are right for him to rise again, and his human followers prepare the way for him to reclaim what is rightfully his.[NEWLINE][NEWLINE]Lovecraft describes him as a being of vaguely human outline, but with an octopus-like head whose face is a mass of feelers, a scaly, rubbery-looking body, prodigious claws on hind and fore feet, and long, narrow wings behind.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CTHULHU_NAME">
+			<Text>Cthulhu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CTHULHU_SUBTITLE">
+			<Text>Ruler of R'lyeh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CTHULHU_LIVED">
+			<Text>Several billion BC - Present</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CTHULHU_TITLES_1">
+			<Text>Great Old One</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_CTHULHU_TITLES_2">
+			<Text>Dread Cthulhu</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_1">
+			<Text>R'lyeh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_2">
+			<Text>Leng</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_3">
+			<Text>Pnakotus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_4">
+			<Text>Lomar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_5">
+			<Text>Yuggoth</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_6">
+			<Text>Arkham</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_7">
+			<Text>Dunwich</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_8">
+			<Text>Ulthar</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_9">
+			<Text>Dylath-Leen</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_10">
+			<Text>Innsmouth</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_11">
+			<Text>K'n-yan</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_12">
+			<Text>Yian</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_13">
+			<Text>Abbadon</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_14">
+			<Text>Y'ha-nthlei</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_15">
+			<Text>Kingsport</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_16">
+			<Text>Sarnath</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_17">
+			<Text>Celephaïs</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_18">
+			<Text>Irem</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_19">
+			<Text>Kadath</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_RLYEH_20">
+			<Text>Carcosa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_1">
+			<Text>Nyarlathotep</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_2">
+			<Text>Noyes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_3">
+			<Text>Whateley</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_4">
+			<Text>Obed Marsh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_5">
+			<Text>Kamog</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_6">
+			<Text>Keziah Mason</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_7">
+			<Text>Brown Jenkin</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_8">
+			<Text>Enoch Bowen</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_9">
+			<Text>Khephnes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_10">
+			<Text>Ambrose Dexter</Text>
+		</Replace>
 
 	</Language_en_US>
 </GameData>

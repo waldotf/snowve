@@ -3,7 +3,7 @@
 
 	<!-- Overall Screen Container -->
 	<Container Anchor="C,C" Size="Full,Full" ID="MainMenuScreenUI" >
-		<Image Anchor="R,T" Offset="0,0"  Size="630,200" Texture="SkirmLogo.dds" ID="Civ5Logo" Hidden="0" />
+		<Image Anchor="R,T" Offset="0,0"  Size="630,200" Texture="CivilzationV_Logo.dds" ID="Civ5Logo" Hidden="0" />
 
 		<Grid Size="480,480" Anchor="C,C" Offset="0.32" Padding="0,0" Style="Grid9Detail140" >
 

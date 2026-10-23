@@ -1,22 +1,16 @@
--- Lobby ratings from the match archive: download, ELO calculation and cache.
--- The main menu starts the download (DLL functions Game.StartSkirmHttpGet and Game.GetSkirmHttpGetResult,
--- see tools/dll/), the lobby rates the downloaded matches and saves the result in the user data, so the
--- last ratings are still there when a later download fails.
+-- Lobby ratings from the match archive: archive file and ELO calculation.
+-- UpdateRatings.cmd in the mod folder saves the archive as SkirmEloArchive.lua, and the lobby rates it.
 -- Same rules as the archive website (elo.js): start 1500, K 64, team rating = average of its players,
 -- one overall pool plus one pool per format.
 
 SkirmEloRatings = SkirmEloRatings or {};
 local M = SkirmEloRatings;
 
-M.URL = "https://skirmstats.netlify.app/api/snapshots";
 M.START = 1500;
 M.K = 64;
-M.FORMATS = { "1v1", "2v2", "3v3", "4v4" };
 
 local POOLS = { "Overall", "1v1", "2v2", "3v3", "4v4" };
 local IS_FORMAT = { ["1v1"] = true, ["2v2"] = true, ["3v3"] = true, ["4v4"] = true };
-local CACHE_NAME = "SkirmEloRatings";
-local CACHE_FORMAT = "1";
 
 -- Lobby name key: ASCII whitespace trimmed, only A-Z lowercased.
 -- string.lower and %s depend on the locale and could break UTF-8 names. The site lowercases all of
@@ -24,33 +18,6 @@ local CACHE_FORMAT = "1";
 function M.NameKey( name )
 	local trimmed = string.match( name or "", "^[ \t\n\v\f\r]*(.-)[ \t\n\v\f\r]*$" );
 	return ( string.gsub( trimmed, "[A-Z]", function( c ) return string.char( string.byte( c ) + 32 ); end ) );
-end
-
--------------------------------------------------
--- Download
--------------------------------------------------
-
--- False when the DLL has no download functions (older DLL, or no Game table in this UI context).
-function M.CanDownload()
-	return Game ~= nil and Game.StartSkirmHttpGet ~= nil and Game.GetSkirmHttpGetResult ~= nil;
-end
-
--- Starts downloading the match archive in the background. The DLL keeps a running download instead of
--- starting a second one. Returns false when the download could not be started.
-function M.StartDownload()
-	if not M.CanDownload() then
-		return false;
-	end
-	return Game.StartSkirmHttpGet( M.URL ) ~= nil;
-end
-
--- Returns the download state ("unavailable", "none", "pending", "done" or "failed"), the response body
--- when done or the error message when failed, and the request ID, which changes with every download.
-function M.GetDownload()
-	if not M.CanDownload() then
-		return "unavailable";
-	end
-	return Game.GetSkirmHttpGetResult( M.URL );
 end
 
 -------------------------------------------------
@@ -374,81 +341,7 @@ local function Compute( matches )
 	return { Players = players, LatestMatch = latest, Matches = #matches, RatedMatches = rated };
 end
 
--------------------------------------------------
--- Cache
--------------------------------------------------
-
-local function OpenCache()
-	local ok, userData = pcall( Modding.OpenUserData, CACHE_NAME, 1 );
-	if ok then
-		return userData;
-	end
-	return nil;
-end
-
--- Name keys may hold any character; tabs and line breaks would break the cache lines.
-local function Escape( text )
-	return ( string.gsub( text, "[%%\t\r\n]", function( c ) return string.format( "%%%02X", string.byte( c ) ); end ) );
-end
-
-local function Unescape( text )
-	return ( string.gsub( text, "%%(%x%x)", function( hex ) return string.char( tonumber( hex, 16 ) ); end ) );
-end
-
--- One header line (latest match, rated matches, matches), then one line per player and pool.
-local function Serialize( data )
-	local lines = { data.LatestMatch .. "\t" .. data.RatedMatches .. "\t" .. data.Matches };
-	for key, pools in pairs( data.Players ) do
-		for pool, entry in pairs( pools ) do
-			table.insert( lines, Escape( key ) .. "\t" .. pool .. "\t" .. entry[1] .. "\t" .. entry[2] );
-		end
-	end
-	return table.concat( lines, "\n" );
-end
-
-local function Deserialize( text )
-	local data = nil;
-	for line in string.gmatch( text .. "\n", "([^\n]*)\n" ) do
-		if data == nil then
-			local latest, rated, matches = string.match( line, "^([^\t]*)\t(%d+)\t(%d+)$" );
-			if latest == nil then
-				return nil;
-			end
-			data = { Players = {}, LatestMatch = latest, RatedMatches = tonumber( rated ), Matches = tonumber( matches ) };
-		else
-			local key, pool, rating, games = string.match( line, "^([^\t]+)\t([^\t]+)\t(%-?%d+)\t(%d+)$" );
-			if key ~= nil then
-				key = Unescape( key );
-				data.Players[ key ] = data.Players[ key ] or {};
-				data.Players[ key ][ pool ] = { tonumber( rating ), tonumber( games ) };
-			end
-		end
-	end
-	return data;
-end
-
--- Ratings from the last successful download, or nil.
-function M.LoadCache()
-	local cache = OpenCache();
-	if cache == nil or cache.GetValue( "Format" ) ~= CACHE_FORMAT then
-		return nil;
-	end
-	local text = cache.GetValue( "Ratings" );
-	if type( text ) ~= "string" then
-		return nil;
-	end
-	return Deserialize( text );
-end
-
-local function SaveCache( data )
-	local cache = OpenCache();
-	if cache ~= nil then
-		cache.SetValue( "Format", CACHE_FORMAT );
-		cache.SetValue( "Ratings", Serialize( data ) );
-	end
-end
-
--- Rates a downloaded archive (the /api/snapshots response) and saves the ratings in the cache.
+-- Rates a downloaded archive (the /api/snapshots response).
 -- Returns the ratings, or nil and the error message.
 function M.Process( body )
 	local ok, result = pcall( function()
@@ -461,6 +354,28 @@ function M.Process( body )
 	if not ok then
 		return nil, tostring( result );
 	end
-	SaveCache( result );
 	return result;
+end
+
+-------------------------------------------------
+-- Archive file
+-------------------------------------------------
+
+-- Ratings from SkirmEloArchive.lua, which UpdateRatings.cmd writes. Civ V only finds the file when it
+-- was there at startup. Returns nil when there is no file, or nil and the error message.
+function M.LoadArchiveFile()
+	SkirmEloArchive = nil;
+	pcall( include, "SkirmEloArchive" );
+	local archive = SkirmEloArchive;
+	SkirmEloArchive = nil; -- the archive text is large, only the ratings are kept
+	if type( archive ) ~= "table" or type( archive.Json ) ~= "string" then
+		return nil;
+	end
+
+	local data, err = M.Process( archive.Json );
+	if data == nil then
+		return nil, "SkirmEloArchive.lua: " .. err;
+	end
+	data.FetchedAt = archive.FetchedAt;
+	return data;
 end

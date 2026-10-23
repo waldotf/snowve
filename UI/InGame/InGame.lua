@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B1[ENDCOLOR] - unofficial fork, not the original Malros Mod"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B2[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -1317,4 +1317,12 @@ ContextPtr:LoadNewContext("SkirmMpDiagnostics")
 ContextPtr:LoadNewContext("SkirmPromotionRules")
 ContextPtr:LoadNewContext("SkirmBuildingRules")
 ContextPtr:LoadNewContext("SkirmRedFort")
+ContextPtr:LoadNewContext("SkirmAtlantis")
+ContextPtr:LoadNewContext("SkirmQin")
+ContextPtr:LoadNewContext("SkirmTriumvirate")
+ContextPtr:LoadNewContext("SkirmTikal")
+ContextPtr:LoadNewContext("SkirmOlmec")
+ContextPtr:LoadNewContext("SkirmParaguay")
+ContextPtr:LoadNewContext("SkirmOregon")
+ContextPtr:LoadNewContext("SkirmRlyeh")
 ContextPtr:LoadNewContext("revealsides")

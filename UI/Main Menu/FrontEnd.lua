@@ -8,7 +8,8 @@ local tValidBGs = {
     "civilzationvatlas_Artillery.dds",
     "civilzationvatlas_Khan.dds",
     "civilzationvatlas_KnightKitten.dds",
-    "civilzationvatlas_Legion.dds",
+    "civilzationvatlas_Clermont.dds",
+    "civilzationvatlas_StarrySky.dds",
 }
 
 local iCurrentBG = math.random(#tValidBGs)

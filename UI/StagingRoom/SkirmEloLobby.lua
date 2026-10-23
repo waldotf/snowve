@@ -1,6 +1,6 @@
--- Lobby ELO panel: shows every human player's rating by team and lets the host balance the teams.
--- Ratings come from SkirmEloRatings.lua: the main menu downloads the match archive, the lobby rates it.
--- Until the download is done, or when it fails, the panel shows the ratings of the last download.
+-- Lobby ELO panel: shows every human player's rating by team and lets the host post a team suggestion.
+-- Ratings come from SkirmEloRatings.lua, which rates the match archive that UpdateRatings.cmd saved in
+-- the mod folder. The host shares its ratings with the other players, so only the host needs the archive.
 include( "SkirmEloRatings" );
 
 SkirmElo = SkirmElo or {};
@@ -12,21 +12,33 @@ M.Mode = M.Mode or "Overall";
 local PANEL_WIDTH = 300;
 local SCROLL_TOP = 76;
 local BOTTOM_RESERVE = 120;
+local MIN_LIST_HEIGHT = 4 * 24;    -- a 1v1: two team lines and two player lines
 local NAME_WIDTH = 190;
-local POLL_INTERVAL = 0.5;
+local UPDATE_HINT = "the host runs UpdateRatings.cmd in the mod folder, then restarts Civ V.";
+
+-- The host shares its ratings through game options, like the drafter its seed. Game options only hold
+-- integers: the archive date as YYYYMMDD (0 = the host shares no ratings), the rated games, and per human
+-- slot a check value of the player's name plus one option per pool with rating * RATING_FACTOR + rated
+-- games (0 = unrated). The name check keeps a slot's values from showing for the next player in that slot.
+local OPTION_DATE = "MALROS_ELO_DATE";
+local OPTION_MATCHES = "MALROS_ELO_MATCHES";
+local RATING_FACTOR = 100000;
 
 local g_LineIM = nil;
 local g_bInitialized = false;
 
-local g_Data = nil;                -- ratings in use: from the download, or from the cache until then
-local g_DownloadState = nil;       -- nil before the first refresh, then the state from SkirmEloRatings.GetDownload
-local g_DownloadError = nil;
-local g_ProcessedRequest = nil;    -- request ID of the last download rated here
-local g_ProcessError = nil;        -- why rating that download failed
-local g_bOwnDownloadStarted = false;
-local g_fPollTimer = 0;
+local g_bDataLoaded = false;
+local g_Data = nil;                -- ratings from SkirmEloArchive.lua, or nil
+local g_FileError = nil;           -- why SkirmEloArchive.lua could not be rated
+
+local g_Shared = {};               -- option values this host wrote in this lobby
+local g_ShareError = nil;          -- why the host could not share its ratings
 
 local function GetData()
+	if not g_bDataLoaded then
+		g_bDataLoaded = true;
+		g_Data, g_FileError = SkirmEloRatings.LoadArchiveFile();
+	end
 	return g_Data or { Players = {} };
 end
 
@@ -34,60 +46,64 @@ local function GetStartRating()
 	return SkirmEloRatings.START;
 end
 
--- Takes over the main menu's download and rates it once it is done. Starts a download when there is
--- none, because the main menu could not start one or the DLL was reloaded since.
-local function CheckDownload()
-	if g_Data == nil then
-		g_Data = SkirmEloRatings.LoadCache();
-	end
-
-	local status, payload, requestID = SkirmEloRatings.GetDownload();
-	if status == "none" and not g_bOwnDownloadStarted then
-		g_bOwnDownloadStarted = true;
-		SkirmEloRatings.StartDownload();
-		status, payload, requestID = SkirmEloRatings.GetDownload();
-	end
-
-	if status == "done" then
-		if requestID ~= g_ProcessedRequest then
-			g_ProcessedRequest = requestID;
-			local data, err = SkirmEloRatings.Process( payload );
-			g_Data = data or g_Data;
-			g_ProcessError = err;
-		end
-		if g_ProcessError ~= nil then
-			status, payload = "failed", g_ProcessError;
-		end
-	end
-
-	g_DownloadState = status;
-	g_DownloadError = status == "failed" and payload or nil;
+local function NameOption( playerID )
+	return "MALROS_ELO_NAME_" .. playerID;
 end
 
--- StagingRoom.lua runs its context update while this is true and calls M.Update from it.
-function M.IsLoading()
-	return g_DownloadState == "pending";
+local function RatingOption( mode, playerID )
+	return "MALROS_ELO_" .. string.upper( mode ) .. "_" .. playerID;
 end
 
-function M.Update( fDTime )
-	if not M.IsLoading() then
-		return;
+-- Value of a game option, or 0 when it is not set. The drafter only reads options after setting them;
+-- a client can read one before the host's update arrives, so a failed read counts as not set.
+local function GetOption( key )
+	local ok, value = pcall( PreGame.GetGameOption, key );
+	value = ok and tonumber( value ) or nil;
+	if value == nil or value <= 0 then
+		return 0;
 	end
-	g_fPollTimer = g_fPollTimer + fDTime;
-	if g_fPollTimer < POLL_INTERVAL then
-		return;
-	end
-	g_fPollTimer = 0;
+	return value;
+end
 
-	CheckDownload();
-	if not M.IsLoading() then
-		UpdateContextUpdate();
-		M.Refresh();
+-- Check value of a player name, from 1 to 2147483629. The products stay below 2^53, so Civ V's Lua 5.1
+-- computes it exactly on every machine.
+local function NameCheck( playerName )
+	local key = SkirmEloRatings.NameKey( playerName );
+	local hash = 0;
+	for i = 1, #key do
+		hash = ( hash * 31 + string.byte( key, i ) ) % 2147483629;
 	end
+	return hash + 1;
+end
+
+-- Date of the local archive as YYYYMMDD, or nil when there is nothing to share.
+local function GetShareDate()
+	local data = GetData();
+	if data.LatestMatch == nil or data.RatedMatches == 0 then
+		return nil;
+	end
+	return tonumber( ( string.gsub( data.LatestMatch, "%-", "" ) ) );
+end
+
+local function FormatDate( value )
+	return string.format( "%04d-%02d-%02d", math.floor( value / 10000 ), math.floor( value / 100 ) % 100, value % 100 );
+end
+
+-- True when this player shows the host's ratings instead of the own archive.
+local function UsesHostRatings()
+	return not Matchmaking.IsHost() and GetOption( OPTION_DATE ) > 0;
 end
 
 -- Rating and rated games of a player in a pool, or nil and 0 when the player is unrated there.
-function M.GetRating( playerName, mode )
+function M.GetRating( playerID, playerName, mode )
+	if UsesHostRatings() then
+		local value = GetOption( RatingOption( mode, playerID ) );
+		if value == 0 or GetOption( NameOption( playerID ) ) ~= NameCheck( playerName ) then
+			return nil, 0;
+		end
+		return math.floor( value / RATING_FACTOR ), value % RATING_FACTOR;
+	end
+
 	local entry = GetData().Players[ SkirmEloRatings.NameKey( playerName ) ];
 	local pool = entry and entry[ mode ];
 	if pool == nil then
@@ -153,7 +169,7 @@ local function GetLobbyPlayers()
 	local players = {};
 	for _, info in ipairs( Matchmaking.GetPlayerList() or {} ) do
 		if PreGame.GetSlotStatus( info.playerID ) == SlotStatus.SS_TAKEN then
-			local rating, games = M.GetRating( info.playerName, M.Mode );
+			local rating, games = M.GetRating( info.playerID, info.playerName, M.Mode );
 			table.insert( players, {
 				playerID = info.playerID,
 				name = info.playerName or "",
@@ -166,6 +182,10 @@ local function GetLobbyPlayers()
 	end
 	table.sort( players, function( a, b ) return a.playerID < b.playerID; end );
 	return players;
+end
+
+local function TeamName( teamID )
+	return Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_DEFAULT_TEAM_NAME", teamID + 1 );
 end
 
 local function Initialize()
@@ -189,40 +209,104 @@ local function Initialize()
 		M.Refresh();
 	end );
 
-	Controls.EloBalanceButton:RegisterCallback( Mouse.eLClick, M.BalanceTeams );
+	Controls.EloBalanceButton:RegisterCallback( Mouse.eLClick, M.SuggestTeams );
 end
 
--- Status line under the panel. It has room for two lines, so error details go into the tooltip.
-local function GetSourceText()
-	local data = g_Data;
-	local asOf = data and ( "ratings as of " .. data.LatestMatch .. ", " .. data.RatedMatches .. " rated games" );
-	if g_DownloadState == "pending" then
-		return asOf and ( "Loading the latest ratings, until then " .. asOf .. "." ) or "Loading the ratings...";
-	elseif g_DownloadState == "failed" then
-		return "Could not load the latest ratings." .. ( asOf and ( " Showing " .. asOf .. "." ) or "" );
-	elseif asOf == nil then
-		return "No rating data: this DLL cannot download the ratings.";
-	end
-	return "Ratings as of " .. data.LatestMatch .. ", " .. data.RatedMatches .. " rated games. (n) = games played, unrated players count as " .. GetStartRating() .. ".";
-end
-
-function M.Refresh()
-	if Controls.EloPanel == nil then
+-- The host writes the ratings of the lobby's human players into game options for the other players.
+-- It compares with the values it wrote before and does not read the options back, so it never reads an
+-- option nobody set. Unrated pools get a 0, so the clients find every option of a player. Only changed
+-- values are written and sent, so the refresh that the broadcast causes sends nothing.
+local function ShareRatings( players )
+	if not Matchmaking.IsHost() or PreGame.GameStarted() then
 		return;
 	end
+
+	local bChanged = false;
+	local function Set( key, value )
+		if g_Shared[ key ] ~= value then
+			PreGame.SetGameOption( key, value );
+			g_Shared[ key ] = value;
+			bChanged = true;
+		end
+	end
+
+	local date = GetShareDate();
+	if date == nil then
+		Set( OPTION_DATE, 0 );
+	else
+		Set( OPTION_DATE, date );
+		Set( OPTION_MATCHES, GetData().RatedMatches );
+		for _, player in ipairs( players ) do
+			Set( NameOption( player.playerID ), NameCheck( player.name ) );
+			for _, mode in ipairs( M.MODES ) do
+				local rating, games = M.GetRating( player.playerID, player.name, mode );
+				Set( RatingOption( mode, player.playerID ), rating and rating * RATING_FACTOR + games or 0 );
+			end
+		end
+	end
+
+	if bChanged then
+		SendGameOptionChanged(); -- MPGameOptions.lua, included by StagingRoom.lua
+	end
+end
+
+-- The staging room opened for a lobby: the host writes all its options again.
+function M.NewLobby()
+	g_Shared = {};
+end
+
+-- Status line under the panel. It has room for two lines, so details go into the tooltip.
+local function GetSourceText()
+	local legend = " (n) = games played, unrated players count as " .. GetStartRating() .. ".";
+	if g_ShareError ~= nil then
+		return "[COLOR_NEGATIVE_TEXT]Could not share the ratings: " .. g_ShareError .. "[ENDCOLOR]";
+	end
+	if UsesHostRatings() then
+		return "Host's ratings as of " .. FormatDate( GetOption( OPTION_DATE ) ) .. ", " .. GetOption( OPTION_MATCHES ) .. " games." .. legend;
+	end
+	local data = GetData();
+	if data.LatestMatch == nil then
+		return "No rating data. For ratings, " .. UPDATE_HINT;
+	end
+	return "Ratings as of " .. data.LatestMatch .. ", " .. data.RatedMatches .. " rated games." .. legend;
+end
+
+local function GetSourceTooltip()
+	local lines = {};
+	if UsesHostRatings() then
+		table.insert( lines, "The host's match archive rates all players, so everyone in the lobby sees the same ratings." );
+	elseif not Matchmaking.IsHost() and g_Data ~= nil then
+		table.insert( lines, "The host shares no ratings, so these come from your own archive." );
+	elseif Matchmaking.IsHost() and GetShareDate() ~= nil then
+		table.insert( lines, "All players in the lobby see these ratings." );
+	end
+	table.insert( lines, "For newer ratings, " .. UPDATE_HINT );
+	if not UsesHostRatings() then
+		if g_Data ~= nil and g_Data.FetchedAt ~= nil then
+			table.insert( lines, "Archive saved " .. g_Data.FetchedAt .. "." );
+		end
+		if g_FileError ~= nil then
+			table.insert( lines, g_FileError );
+		end
+	end
+	return table.concat( lines, "[NEWLINE]" );
+end
+
+local function Draw()
 	Initialize();
 
-	if not M.IsLoading() then
-		CheckDownload();
-		if M.IsLoading() then
-			UpdateContextUpdate();
-		end
+	-- Before the panel is drawn: if the broadcast refreshes the lobby right away, that refresh draws it
+	-- completely first. The panel shows the local ratings even when sharing fails.
+	local players = GetLobbyPlayers();
+	local bShared, shareError = pcall( ShareRatings, players );
+	g_ShareError = not bShared and tostring( shareError ) or nil;
+	if g_ShareError ~= nil then
+		print( "SkirmElo: could not share the ratings: " .. g_ShareError );
 	end
 
 	Controls.EloModePulldown:GetButton():SetText( "Rating: " .. M.Mode );
 	g_LineIM:ResetInstances();
 
-	local players = GetLobbyPlayers();
 	local teams, teamIDs = {}, {};
 	for _, player in ipairs( players ) do
 		local team = teams[ player.team ];
@@ -241,7 +325,7 @@ function M.Refresh()
 		team.average = team.sum / #team.members;
 
 		local header = g_LineIM:GetInstance();
-		header.NameLabel:SetText( "[COLOR_POSITIVE_TEXT]" .. Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_DEFAULT_TEAM_NAME", teamID + 1 ) .. "[ENDCOLOR]" );
+		header.NameLabel:SetText( "[COLOR_POSITIVE_TEXT]" .. TeamName( teamID ) .. "[ENDCOLOR]" );
 		header.EloLabel:SetText( "[COLOR_POSITIVE_TEXT]avg " .. math.floor( team.average + 0.5 ) .. "[ENDCOLOR]" );
 
 		for _, player in ipairs( team.members ) do
@@ -262,24 +346,41 @@ function M.Refresh()
 		Controls.EloSummaryLabel:SetText( "" );
 	end
 
-	local bCanBalance = #players >= 2 and #players % 2 == 0;
+	local bCanSuggest = #players >= 2 and #players % 2 == 0;
 	Controls.EloBalanceButton:SetHide( not Matchmaking.IsHost() or PreGame.GameStarted() );
-	Controls.EloBalanceButton:SetDisabled( not bCanBalance );
-	if bCanBalance then
-		Controls.EloBalanceButton:SetToolTipString( "Split the human players into two equal teams with the closest average " .. M.Mode .. " rating." );
+	Controls.EloBalanceButton:SetDisabled( not bCanSuggest );
+	if bCanSuggest then
+		Controls.EloBalanceButton:SetToolTipString( "Posts in the chat which two equal teams have the closest average " .. M.Mode .. " rating. Each player changes their own team." );
 	else
 		Controls.EloBalanceButton:SetToolTipString( "Needs an even number of human players." );
 	end
 
 	Controls.EloSourceLabel:SetText( "[COLOR_GREY]" .. GetSourceText() .. "[ENDCOLOR]" );
-	Controls.EloSourceLabel:SetToolTipString( g_DownloadError and ( "Download error: " .. g_DownloadError ) or "" );
+	Controls.EloSourceLabel:SetToolTipString( GetSourceTooltip() );
 
 	Controls.EloStack:CalculateSize();
 	Controls.EloStack:ReprocessAnchoring();
 	Controls.EloScroll:CalculateInternalSize();
 end
 
-function M.BalanceTeams()
+-- Runs from the staging room's RefreshPlayerList. An error shows in the status line instead of leaving
+-- the panel empty, and goes to Lua.log.
+function M.Refresh()
+	if Controls.EloPanel == nil then
+		return;
+	end
+
+	local ok, err = pcall( Draw );
+	if not ok then
+		print( "SkirmElo.Refresh: " .. tostring( err ) );
+		Controls.EloSourceLabel:SetText( "[COLOR_NEGATIVE_TEXT]Ratings error: " .. tostring( err ) .. "[ENDCOLOR]" );
+	end
+end
+
+-- Posts the balanced split in the chat and changes no teams: setting other human players' teams from
+-- the host is not a vanilla path, and their own player info can overwrite it on the other clients.
+-- The split goes into Team 1 and Team 2, whichever way needs fewer team changes.
+function M.SuggestTeams()
 	if not Matchmaking.IsHost() or PreGame.GameStarted() then
 		return;
 	end
@@ -290,20 +391,52 @@ function M.BalanceTeams()
 		return;
 	end
 
+	local changesKeep, changesSwap = 0, 0;
 	for _, player in ipairs( players ) do
-		PreGame.SetTeam( player.playerID, firstTeam[ player.playerID ] and 0 or 1 );
+		local target = firstTeam[ player.playerID ] and 0 or 1;
+		if player.team ~= target then
+			changesKeep = changesKeep + 1;
+		end
+		if player.team ~= 1 - target then
+			changesSwap = changesSwap + 1;
+		end
 	end
-	Network.BroadcastPlayerInfo();
-	Network.SendChat( "Teams balanced by " .. M.Mode .. " rating (average gap " .. math.floor( gap + 0.5 ) .. ")." );
+	local bSwap = changesSwap < changesKeep;
 
-	DoCheckTeams();
-	UpdateDisplay();
+	local members = { [0] = {}, [1] = {} };
+	local switches = {};
+	for _, player in ipairs( players ) do
+		local target = firstTeam[ player.playerID ] and 0 or 1;
+		if bSwap then
+			target = 1 - target;
+		end
+		table.insert( members[ target ], player.name );
+		if player.team ~= target then
+			table.insert( switches, player.name .. " to " .. TeamName( target ) );
+		end
+	end
+
+	local text = "Suggested teams by " .. M.Mode .. " rating (average gap " .. math.floor( gap + 0.5 ) .. "): "
+		.. TeamName( 0 ) .. ": " .. table.concat( members[0], ", " ) .. ". "
+		.. TeamName( 1 ) .. ": " .. table.concat( members[1], ", " ) .. ". ";
+	if #switches == 0 then
+		text = text .. "The teams already match.";
+	else
+		text = text .. "Switch: " .. table.concat( switches, ", " ) .. ".";
+	end
+	Network.SendChat( text );
 end
 
--- The staging room computes the side panel layout and passes the panel's position and height.
-function M.ApplyLayout( x, y, height )
+-- The staging room computes the side panel layout and passes the panel's position, its height and the
+-- room down to the chat. On small maps the drafter is short; the panel then grows until a 1v1 fits.
+function M.ApplyLayout( x, y, height, maxHeight )
 	if Controls.EloPanel == nil then
 		return;
+	end
+
+	height = math.max( height, SCROLL_TOP + MIN_LIST_HEIGHT + BOTTOM_RESERVE );
+	if maxHeight ~= nil and maxHeight > 0 then
+		height = math.min( height, maxHeight );
 	end
 
 	Controls.EloPanel:SetOffsetVal( x, y );

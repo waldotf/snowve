@@ -5,8 +5,8 @@
 -- ModVersion is also shown at the bottom of the main menu. Keep it in sync with the chat line in InGame.lua.
 -------------------------------------------------
 g_PatchNotes = {
-	ID = "8.5.3-B1",
-	ModVersion = "Malros Mod 8.5.3-B1 (unofficial)",
+	ID = "8.5.3-B2",
+	ModVersion = "Malros Mod 8.5.3-B2",
 	Subtitle = "Patch notes - changes since v8.5.3",
 	Sections = {
 		{
@@ -18,18 +18,32 @@ g_PatchNotes = {
 		{
 			Header = "Lobby",
 			Entries = {
-				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected.",
-				"[COLOR_YELLOW]Balance teams[ENDCOLOR] (host only): splits the human players into two equal teams with the closest average rating.",
+				"[COLOR_YELLOW]Ratings panel:[ENDCOLOR] The staging room shows each player's ELO rating from the match archive, by team, with the team averages and the win chance. Overall by default; 1v1, 2v2, 3v3 or 4v4 can be selected. For current ratings, run UpdateRatings.cmd in the mod folder, then start or restart the game.",
+				"[COLOR_YELLOW]Suggest teams[ENDCOLOR] (host only): posts in the chat which two equal teams have the closest average rating, and who has to switch. Each player changes their own team.",
 				"[COLOR_YELLOW]Teams:[ENDCOLOR] Players who join start in Team 1 (slots 1, 3, 5...) or Team 2 (slots 2, 4, 6...), so the drafter pairs play against each other. Teams 3, 4... can still be picked by hand.",
 				"[COLOR_YELLOW]Draft picks:[ENDCOLOR] Pick one of the two civs the drafter gave you, or mirror the civ of your drafter opponent. Drafter pairs follow the teams: the first player of Team 1 against the first of Team 2, and so on (with the default teams slot 5 against slot 6). You can only ready up with one of these civs. Settle the teams before you pick. The host can allow every civ with the game option Free Civ Pick.",
+				"[COLOR_YELLOW]Civilopedia:[ENDCOLOR] Opening it in the lobby no longer clears the chat, rolls a new draft or puts you back into your slot's default team. Chat lines written while it is open show when you close it.",
 				"[COLOR_YELLOW]Drafter fixes:[ENDCOLOR] Every civ now comes up about equally often (before, some came up almost four times as often as others). A reroll no longer shows a civ another pair already has, and when the host leaves, the new host keeps the draft.",
+			},
+		},
+		{
+			Header = "New Civilizations",
+			Entries = {
+				"[COLOR_YELLOW]Atlantis[ENDCOLOR] (Amphitrite): internal Trade Routes +3 [ICON_FOOD] Food and +1 [ICON_CULTURE] Culture, River tiles +1 [ICON_GOLD] Gold after Civil Service. Atlantean Cargo Ship (Caravan). River Guardian (Spearman): +1 [ICON_MOVES] Movement, double speed in Marsh, +20% [ICON_STRENGTH] on River tiles, Amphibious (no penalty attacking across rivers or from the sea), all kept on upgrade.",
+				"[COLOR_YELLOW]Qin[ENDCOLOR] (Qin Shi Huang): gains [ICON_CULTURE] Culture equal to the base [ICON_STRENGTH] Combat Strength of each unit it loses. Cast Iron Forge (Forge): available with Engineering, needs no Iron, +20% [ICON_PRODUCTION] Production towards melee units, but melee units trained in its city are Mass Produced (-10% [ICON_STRENGTH]). Nu Bing (Composite Bowman): starts with Cover I and Ambush Formation I and keeps them on upgrade.",
+				"[COLOR_YELLOW]Triumvirate[ENDCOLOR] (Crassus): all units cost 20% less [ICON_GOLD] Gold to buy, and military units bought with Gold start with 15 XP. +2 [ICON_GOLD] Gold in cities with a garrisoned unit. Legio Mercenaria (Swordsman): cannot be trained, only bought with Gold; as strong as the Legion, builds Roads and Forts, and gains [ICON_GOLD] Gold equal to half the [ICON_STRENGTH] Combat Strength of each enemy it defeats. Cohors Vigilum (Workshop): no maintenance, +1 [ICON_GOLD] Gold for every 2 [ICON_CITIZEN] Citizens.",
+				"[COLOR_YELLOW]Tikal[ENDCOLOR] (Chak Tok Ich'aak I): Jungle tiles +2 [ICON_PRODUCTION] Production. K'uh Nah (Shrine): Jungle tiles worked by the city +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture. Ajaw (Great General): a ranged Great General with Logistics and March; its kills give [ICON_CULTURE] Culture, and its [ICON_RANGE_STRENGTH] Ranged Combat Strength grows with the era from 12 to 200.",
+				"[COLOR_YELLOW]Paraguay[ENDCOLOR] (Francisco Solano López): enemy land units spend 1 extra [ICON_MOVES] Movement for each tile they enter in Paraguayan territory, but Paraguayan land units spend 50% more [ICON_MOVES] Movement in enemy territory (only at war). Mbareté (Lancer): 23 [ICON_STRENGTH] instead of 26, cheaper, +20% [ICON_STRENGTH] in friendly territory (lost on upgrade). Red de Estancias (Stable): +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from each Horses, Sheep, Cattle and Maize.",
+				"[COLOR_YELLOW]Olmec[ENDCOLOR] (Lo-Pok): Dinosaur units have +1 [ICON_MOVES] Movement in Olmec territory and have their own promotions: Pack Hunter (free for Dinosaurs trained or purchased in a city with an Obsidian Altar: +25% flanking, +10% attacking next to another Dinosaur), then Thick Hide (+25% Defense against Ranged attacks, +10% in open terrain), then Apex Predator (+20% against wounded units, heals 15 HP per kill). Raptor Scout (Scout): 7 [ICON_STRENGTH], 32 [ICON_PRODUCTION]. Triceratops Pikeman (Pikeman): 16 [ICON_STRENGTH], 110 [ICON_PRODUCTION], Cover I (+25% Defense against Ranged attacks). Rex Rider (Knight): 26 [ICON_STRENGTH], 200 [ICON_PRODUCTION], requires Horses, Terror. Triceratops and Rex upgrade to Lancer and Cavalry; the Raptor cannot be upgraded. Obsidian Altar (Shrine): +1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, no maintenance; Dinosaur units trained or purchased there receive Pack Hunter for free.",
+				"[COLOR_YELLOW]Oregon[ENDCOLOR] (John McLoughlin): Settlers +1 [ICON_MOVES] Movement, Roads and Railroads cost 50% less [ICON_GOLD] Gold maintenance. Wagon Train (Caravan): 80 [ICON_PRODUCTION] Production with +25% Production when trained. Frontier Post (Workers, Trapping): +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold for each adjacent Frontier Post; flat land without resources.",
+				"[COLOR_YELLOW]R'lyeh[ENDCOLOR] (Cthulhu): Holy Sites +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. Shoggoth (Longswordsman): needs no Iron, builds Roads, Forts, Mines and Quarries, +25% [ICON_STRENGTH] against melee, gunpowder and mounted units but no Cover, enemy land units next to it -10% [ICON_STRENGTH], heals 10 HP per kill. Blood Shrine (Shrine): +1 [ICON_RESEARCH] Science for every 3 [ICON_CITIZEN] Citizens, at most +2. Temple of the Nameless City (Temple): Holy Sites worked by the city +2 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture.",
 			},
 		},
 		{
 			Header = "Balance",
 			Entries = {
 				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +10% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
-				"[COLOR_YELLOW]Art of War - Finisher:[ENDCOLOR] No longer grants a free Social Policy. Instead, upgrading military units costs 33% less [ICON_GOLD] Gold.",
+				"[COLOR_YELLOW]Art of War - Finisher:[ENDCOLOR] No longer grants a free Social Policy. Instead, every city gets a free Military Academy (+15 XP for newly trained units).",
 				"[COLOR_YELLOW]Nine Garrisons:[ENDCOLOR] +15% [ICON_PRODUCTION] Military Production in its city (was +5% per Great Work in the city).",
 				"[COLOR_YELLOW]Apostolic Palace[ENDCOLOR] is split into two Reformation beliefs. Both work through the Grand Temple:\n   - Apostolic Palace: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture\n   - Holy See (new): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science\nBefore, Apostolic Palace alone gave +5 Food, +5 Production, +5 Gold, +3 Science and +3 Culture.",
 				"[COLOR_YELLOW]Walayah[ENDCOLOR] (Reformation belief) has been removed.",

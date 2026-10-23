@@ -15,6 +15,10 @@ include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
 -------------------------------------------------
 local m_SlotInstances = {};
 local g_ChatInstances = {};
+-- The staging room is itself a popup, and the Civilopedia is queued with a higher priority, so the popup queue
+-- hides the staging room while the Civilopedia is open and shows it again when it closes. It is still the same
+-- lobby: ShowHideHandler keeps the chat and skips the new-lobby resets then.
+local g_bPediaOpen = false;
 
 local g_AdvancedOptionIM = InstanceManager:new( "GameOption", "Text", Controls.AdvancedOptions );
 local g_AdvancedOptionsList = {};
@@ -404,12 +408,7 @@ Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
-	-- OnUpdate only runs when the game start countdown is ticking down or the ratings are downloading.
-	SkirmElo.Update( fDTime );
-	if( g_fCountdownTimer == -1 ) then
-		return;
-	end
-
+	-- OnUpdate only runs when the game start countdown is ticking down.
 	g_fCountdownTimer = g_fCountdownTimer - fDTime;
 	if( not Network.IsEveryoneConnected() ) then
 		-- not all players are connected anymore.  This is probably due to a player join in progress.
@@ -434,7 +433,7 @@ end
 -------------------------------------------------
 function StartCountdown()
 	g_fCountdownTimer = 10;
-	UpdateContextUpdate();
+	ContextPtr:SetUpdate( OnUpdate );
 end
 
 -------------------------------------------------
@@ -443,18 +442,7 @@ end
 function StopCountdown()
 	Controls.CountdownButton:SetHide(true);
 	g_fCountdownTimer = -1;
-	UpdateContextUpdate();
-end
-
--------------------------------------------------
--- Runs OnUpdate while the countdown or the ratings download needs it
--------------------------------------------------
-function UpdateContextUpdate()
-	if( g_fCountdownTimer ~= -1 or SkirmElo.IsLoading() ) then
-		ContextPtr:SetUpdate( OnUpdate );
-	else
-		ContextPtr:ClearUpdate();
-	end
+	ContextPtr:ClearUpdate();
 end
 
 
@@ -499,6 +487,7 @@ Events.MultiplayerHotJoinCompleted.Add(OnHotJoinCompleted);
 -------------------------------------------------
 function OnGameLaunched()
 
+	g_bPediaOpen = false;
 	UIManager:DequeuePopup( ContextPtr );
 
 end
@@ -1379,6 +1368,7 @@ function HandleExitRequest()
 	end
 	g_HostLobbyDraftInitialized = false;
 	g_iLocalDefaultTeamSlot = nil;
+	g_bPediaOpen = false;
 	-- CURSOREND
 	
 	local isHost = Matchmaking.IsHost();
@@ -1717,8 +1707,9 @@ Controls.OptionsPageTab:RegisterCallback( Mouse.eLClick, OnOptionsPageTab );
 function ShowHideHandler( bIsHide, bIsInit )
 
 		--print("ShowHideHandler Hide: " .. tostring(bIsHide) .. " Init: " .. tostring(bIsInit));
-    if( bIsHide ) then
+    if( bIsHide and not g_bPediaOpen ) then
 			Controls.ChatStack:DestroyAllChildren();
+			g_ChatInstances = {};
     end
     
     -- Create slot instances.
@@ -1735,10 +1726,16 @@ function ShowHideHandler( bIsHide, bIsInit )
     end
     
     if( not bIsHide ) then
-		g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
-		g_HostLobbyDraftInitialized = false; -- new lobby: the host rolls a new draft
+		local bBackFromPedia = g_bPediaOpen; -- the Civilopedia closed: same lobby as before
+		g_bPediaOpen = false;
+		if( not bBackFromPedia ) then
+			g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
+			g_HostLobbyDraftInitialized = false; -- new lobby: the host rolls a new draft
+			SkirmElo.NewLobby(); -- new lobby: the host shares all its ratings again
+		end
 
-		if( Matchmaking.IsHost() and
+		if( not bBackFromPedia and
+			Matchmaking.IsHost() and
 			not IsInGameScreen() and
 			PreGame.GetGameOption("GAMEOPTION_PITBOSS") == 1 and
 			OptionsManager.GetTurnNotifySmtpHost_Cached() ~= "" and
@@ -1748,7 +1745,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		end
     
 		-- Activate only the DLC allowed for this MP game.  Mods will also deactivated/activate too.
-		if (not ContextPtr:IsHotLoad()) then
+		if (not ContextPtr:IsHotLoad() and not bBackFromPedia) then
 			local prevCursor = UIManager:SetUICursor( 1 );
 			local bChanged = Modding.ActivateAllowedDLC();		
 			UIManager:SetUICursor( prevCursor );
@@ -2332,8 +2329,9 @@ function AddChatLine( text )
 	Controls.ChatScroll:SetScrollValue( 1 );
 end
 
+-- Lines that arrive while the Civilopedia is open are added too and show when it closes.
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
-	if( ContextPtr:IsHidden() == false and m_PlayerNames[ fromPlayer ] ~= nil ) then
+	if( ( ContextPtr:IsHidden() == false or g_bPediaOpen ) and m_PlayerNames[ fromPlayer ] ~= nil ) then
 		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );
 	end
 end
@@ -2341,7 +2339,7 @@ Events.GameMessageChat.Add( OnChat );
 
 -- Chat line only the local player sees.
 function AddLobbyNote( text )
-	if( ContextPtr:IsHidden() == false ) then
+	if( ContextPtr:IsHidden() == false or g_bPediaOpen ) then
 		AddChatLine( "[COLOR_WARNING_TEXT]" .. text .. "[ENDCOLOR]" );
 	end
 end
@@ -2559,6 +2557,7 @@ Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 
 -------------------------------------------------
 Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
+	g_bPediaOpen = true;
 	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
 end);
 
@@ -2581,7 +2580,8 @@ local scivs = {
 	"Russia",
 	"Uruguay",
 	"Hawaii",
-	"Wales"
+	"Wales",
+	"Atlantis"
 }
 
 local acivs = {
@@ -2607,7 +2607,8 @@ local acivs = {
 	"Soviet Union",
 	"Polynesia",
     "Zulu",
-	"Brunei"
+	"Brunei",
+	"Tikal"
 }
 
 local bcivs = {
@@ -2625,10 +2626,16 @@ local bcivs = {
     "Norway",
 	"Persia", 
     "Hungary",
+	"Qin",
 	"Netherlands",
 	"Texas",
 	"Songhai",
 	"Colombia",
+	"Triumvirate",
+	"Paraguay",
+	"Olmec",
+	"Oregon",
+	"R'lyeh",
     "Iroquois",
     "Normandy",
     "Zimbabwe"
@@ -3329,7 +3336,7 @@ function ApplyTierDraftPanelLayout()
 
 	-- ELO panel: mirror of the tier panels on the right, from the lobby tier top to the drafter bottom.
 	local eloTop = math.max( listTop - LOBBY_TIER_PANEL_HEIGHT - LOBBY_TIER_PANEL_GAP, 0 );
-	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop );
+	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop, listBottom - eloTop );
 end
 
 function RenderTierDraftPanel( draftResults, gameRankKey )
