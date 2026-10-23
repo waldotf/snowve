@@ -146323,7 +146323,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>R'lyeh Empire</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_RLYEH_SHORT_DESC">
-			<Text>zzR'lyeh</Text>
+			<Text>R'lyeh</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_RLYEH_ADJECTIVE">
 			<Text>R'lyeh</Text>
@@ -146353,7 +146353,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Absorption</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_ABSORPTION_HELP">
-			<Text>Heals 15 HP when it destroys an enemy unit.</Text>
+			<Text>Heals 10 HP when it destroys an enemy unit.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_RLYEH_AMORPHOUS">
 			<Text>Amorphous</Text>
@@ -146368,7 +146368,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Powerful Medieval infantry Unit. Only R'lyeh may build it. This Unit needs no [ICON_RES_IRON] Iron, can construct Roads, Forts, Mines and Quarries, is stronger against melee, gunpowder and mounted Units, weakens adjacent enemy Units and heals when it destroys an enemy Unit, unlike the Longswordsman which it replaces. Cannot take Cover.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH_STRATEGY">
-			<Text>The Shoggoth is the R'lyeh unique unit, replacing the Longswordsman. It has the same [ICON_STRENGTH] Combat Strength as the Longswordsman, costs more and needs no [ICON_RES_IRON] Iron. It can construct Roads, Forts, Mines and Quarries as fast as a Worker and repair pillaged Roads. It receives +25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted Units, but cannot take Cover I or II; a Swordsman upgraded into a Shoggoth loses them and may choose other promotions instead. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength, and it heals 15 HP when it destroys an enemy Unit. It upgrades to the Musketman and keeps these promotions, but not the ability to build.</Text>
+			<Text>The Shoggoth is the R'lyeh unique unit, replacing the Longswordsman. It has the same [ICON_STRENGTH] Combat Strength as the Longswordsman, costs more and needs no [ICON_RES_IRON] Iron. It can construct Roads, Forts, Mines and Quarries as fast as a Worker and repair pillaged Roads. It receives +25% [ICON_STRENGTH] Combat Strength against melee, gunpowder and mounted Units, but cannot take Cover I or II; a Swordsman upgraded into a Shoggoth loses them and may choose other promotions instead. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength, and it heals 10 HP when it destroys an enemy Unit. It upgrades to the Musketman and keeps these promotions, but not the ability to build.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_RLYEH_SHOGGOTH_TEXT">
 			<Text>Shoggoths are the servants of the Elder Things in H. P. Lovecraft's At the Mountains of Madness (1936): shapeless masses of protoplasm, faintly self-luminous, with countless temporary eyes forming and un-forming on their surface. The Elder Things bred them as laborers that could shape their bodies into whatever limb or organ a task required, until the shoggoths grew cunning and rose against their masters. Here they serve Cthulhu, digging, building and devouring for him.</Text>

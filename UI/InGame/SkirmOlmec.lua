@@ -13,6 +13,8 @@ local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iHomeTerritory = GameInfoTypes.PROMOTION_OLMEC_HOME_TERRITORY;
 local iPackHunter = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER;
 local iPackBonus = GameInfoTypes.PROMOTION_OLMEC_PACK_HUNTER_BONUS;
+local iThickHide = GameInfoTypes.PROMOTION_OLMEC_THICK_HIDE;
+local iApexPredator = GameInfoTypes.PROMOTION_OLMEC_APEX_PREDATOR;
 local iAltar = GameInfoTypes.BUILDING_OLMEC_OBSIDIAN_ALTAR;
 local iOlmec = GameInfoTypes.CIVILIZATION_OLMEC;
 
@@ -110,11 +112,20 @@ end
 GameEvents.CityTrained.Add( SkirmOlmecCityTrained );
 
 function SkirmOlmecCanHavePromotion( iPlayer, iUnit, iPromotion )
-	if iPromotion ~= iPackHunter then
+	if iPromotion ~= iPackHunter and iPromotion ~= iThickHide and iPromotion ~= iApexPredator then
 		return true;
 	end
 	local pPlayer = Players[ iPlayer ];
 	local pUnit = pPlayer and pPlayer:GetUnitByID( iUnit );
-	return pUnit ~= nil and pUnit:IsHasPromotion( iDinosaur );
+	if pUnit == nil or not pUnit:IsHasPromotion( iDinosaur ) then
+		return false;
+	end
+	if iPromotion == iPackHunter then
+		return true;
+	elseif iPromotion == iThickHide then
+		return pUnit:IsHasPromotion( iPackHunter );
+	else
+		return pUnit:IsHasPromotion( iPackHunter ) and pUnit:IsHasPromotion( iThickHide );
+	end
 end
 GameEvents.CanHavePromotion.Add( SkirmOlmecCanHavePromotion );

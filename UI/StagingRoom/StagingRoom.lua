@@ -2635,7 +2635,7 @@ local bcivs = {
 	"Paraguay",
 	"Olmec",
 	"Oregon",
-	--"R'lyeh",
+	"R'lyeh",
     "Iroquois",
     "Normandy",
     "Zimbabwe"
