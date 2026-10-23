@@ -1284,8 +1284,7 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 	}
 
 #ifdef SNOWVE_SENTRY_MONITORING
-	// Deliberately outside the NQ_ADD_REFORMATION_LUA_HOOK block above -- this report should not
-	// depend on whether that Lua hook happens to be compiled in.
+	// Deliberately outside the Lua hook block above -- this report should not depend on the hook.
 	SentryReportReligionEvent("reformation", ePlayer, eReligion, it->m_Beliefs);
 #endif
 

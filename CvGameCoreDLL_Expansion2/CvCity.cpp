@@ -3486,7 +3486,7 @@ void CvCity::SetResourceDemanded(ResourceTypes eResource)
 // 2. DEMAND SELECTION (this function)
 //    A pool of "valid" luxury resources is built: any luxury present on the map that the owning player
 //    does not currently have access to (getNumResourceAvailable == 0), excluding minor-civ-only resources
-//    and, when NQ_NO_UNIQUE_LUX_REQUESTS is defined, civ-unique luxuries.
+//    and civ-unique luxuries.
 //
 //    The index into that pool is chosen DETERMINISTICALLY:
 //      - slotPair  = (ownerID) / 2           (pairs slots 0&1, 2&3, 4&5, …)
@@ -3506,7 +3506,7 @@ void CvCity::SetResourceDemanded(ResourceTypes eResource)
 // 4. WLTKD END
 //    Each turn the counter decrements. When it reaches 0, this function is called again
 //    (bCurrentResourceInvalid = true) to pick the next demanded resource immediately.
-//    When NQ_WLTKD_RESOURCE_DEMAND_EXPIRES is defined, an unfulfilled demand also eventually
+//    An unfulfilled demand also eventually
 //    re-triggers this function via the ResourceDemandedCountdown timer.
 //
 void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)

@@ -119,6 +119,12 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   file starts listening to one of them, since that listener would silently never run. Reads the
   skipped names from the guarded blocks in the DLL, so there is no list to keep in sync. Runs
   from the pre-commit hook whenever Lua or DLL source is staged.
+- **unifdef.py** -- not a checker: rewrites DLL source with every feature-flag `#ifdef`
+  resolved (dead branches deleted, always-on branches unwrapped), leaving `_DEBUG`/SDK/build
+  conditions and any `--keep` flag alone. The DLL was cleaned with it in one pass, keeping only
+  `SNOWVE_SENTRY_MONITORING` and `SNOWVE_SKIP_UNLISTENED_LUA_HOOKS` as switches; the old flags
+  are listed in `_Defines.h`'s changelog. New fixes go in as plain code unless they really need a
+  switch. Check a run by comparing `cl /EP` output of each .cpp before and after.
 
 Each has a `--self-test` fixture per check. **A check that never fires is worse than no
 check** -- it reads as coverage. Add a fixture whenever you add a check.
