@@ -107,7 +107,7 @@ this repo is edited from environments that cannot run the game or a C++ compiler
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
   serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
-  It reads `_Defines.h`/`_FruityDefines.h` the way the compiler does (a `#define` inside
+  It reads `_Defines.h` the way the compiler does (a `#define` inside
   `/* */` is off), evaluates `#if defined(A) || defined(B)`, and only counts declarations
   in live code, so a live use of a local declared only under an off flag is FAIL (the
   `bFromPlotIsWater` bug in 7cd1e8d2). It also FAILs an `#ifdef` on a project flag

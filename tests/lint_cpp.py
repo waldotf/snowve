@@ -57,7 +57,7 @@ _KEYWORDS = (r"return|if|while|for|switch|case|else|sizeof|delete|new|throw|do"
              r"|and|or|not|typedef|struct|class|union|namespace")
 
 # Defines files, in the order CvGameCoreDLLPCH.h includes them.
-DEFINES_FILES = ("_Defines.h", "_FruityDefines.h")
+DEFINES_FILES = ("_Defines.h",)
 
 # This tree's own feature-flag prefixes (AUI_ from Delnar's AI mod, NQ_/NQM_
 # from NQMod, SNOWVE_/WEEVEE_ from this mod, ...). An #ifdef on one of these is
