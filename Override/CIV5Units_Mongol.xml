@@ -145046,7 +145046,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>City of Riches</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS">
-			<Text>Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +3 [ICON_FOOD] Food and +1 [ICON_CULTURE] Culture. River tiles provide +1 [ICON_GOLD] Gold after researching Civil Service.</Text>
+			<Text>Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +3 [ICON_FOOD] Food to their destination city and +1 [ICON_CULTURE] Culture. River tiles provide +1 [ICON_GOLD] Gold after researching Civil Service.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN">
 			<Text>River Guardian</Text>
