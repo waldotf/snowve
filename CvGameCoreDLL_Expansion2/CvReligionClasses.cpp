@@ -1224,7 +1224,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 					{
 						BeliefTypes eDestBelief = kReligion.m_Beliefs.GetBelief(iDestBelief);
 #ifdef ALLOW_SAMETURN_BELIEFS
-						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief && kReligion.m_Beliefs.m_paiBeliefAdoptionTurn[eDestBelief] > 0 && !kReligion.m_Beliefs.m_paiBeliefAdoptionTurn[eDestBelief] < GC.getGame().getGameTurn())
+						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief && kReligion.m_Beliefs.m_paiBeliefAdoptionTurn[eDestBelief] > 0 && GC.getGame().getGameTurn() > 0) // was "!adoptionTurn < gameTurn", which parses as (!adoptionTurn) < gameTurn, i.e. this (C4804)
 #else
 						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief)
 #endif
