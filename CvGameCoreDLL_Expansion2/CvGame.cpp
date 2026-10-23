@@ -265,7 +265,7 @@ void CvGame::init(HandicapTypes eHandicap)
 
 		for(int i = 0; i < iNumPlayers; i++)
 		{
-			int j = (getJonRand().get(iNumPlayers - i, NULL) + i);
+			int j = (getJonRand().get((unsigned short)(iNumPlayers - i), NULL) + i);
 
 			if(i != j)
 			{
@@ -10369,7 +10369,7 @@ CvRandom& CvGame::getMapRand()
 //	--------------------------------------------------------------------------------
 int CvGame::getMapRandNum(int iNum, const char* pszLog)
 {
-	return m_mapRand.get(iNum, pszLog);
+	return m_mapRand.get((unsigned short)iNum, pszLog);
 }
 
 
@@ -10385,7 +10385,7 @@ CvRandom& CvGame::getJonRand()
 /// Allows for logging.
 int CvGame::getJonRandNum(int iNum, const char* pszLog)
 {
-	return m_jonRand.get(iNum, pszLog);
+	return m_jonRand.get((unsigned short)iNum, pszLog);
 }
 
 #ifdef AUI_BINOM_RNG
@@ -10415,10 +10415,10 @@ int CvGame::getJonRandNumVA(int iNum, const char* pszLog, ...)
 		vsprintf_s(szOutput, uiOutputSize, pszLog, vl);
 		va_end(vl);
 
-		return m_jonRand.get(iNum, szOutput);
+		return m_jonRand.get((unsigned short)iNum, szOutput);
 	}
 	else
-		return m_jonRand.get(iNum);
+		return m_jonRand.get((unsigned short)iNum);
 }
 
 //	--------------------------------------------------------------------------------
@@ -10426,7 +10426,7 @@ int CvGame::getJonRandNumVA(int iNum, const char* pszLog, ...)
 /// This should only be called by operations that will not effect gameplay!
 int CvGame::getAsyncRandNum(int iNum, const char* pszLog)
 {
-	return GC.getASyncRand().get(iNum, pszLog);
+	return GC.getASyncRand().get((unsigned short)iNum, pszLog);
 }
 
 //	--------------------------------------------------------------------------------

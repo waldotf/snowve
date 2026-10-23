@@ -899,7 +899,7 @@ void shuffleArray(int* piShuffle, int iNum, CvRandom& rand)
 
 	for(iI = 0; iI < iNum; iI++)
 	{
-		iJ = (rand.get(iNum - iI, NULL) + iI);
+		iJ = (rand.get((unsigned short)(iNum - iI), NULL) + iI);
 
 		if(iI != iJ)
 		{

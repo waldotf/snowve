@@ -529,7 +529,7 @@ void CvBuilderTaskingAI::ConnectCitiesToCapital(CvCity* pPlayerCapital, CvCity* 
 		}
 
 		// mark nodes and reset values
-		pPlot->SetBuilderAIScratchPadTurn(iGameTurn);
+		pPlot->SetBuilderAIScratchPadTurn((short)iGameTurn);
 		pPlot->SetBuilderAIScratchPadPlayer(m_pPlayer->GetID());
 		pPlot->SetBuilderAIScratchPadValue(sValue);
 		pPlot->SetBuilderAIScratchPadRoute(eRoute);
@@ -599,7 +599,7 @@ void CvBuilderTaskingAI::ConnectCitiesForScenario(CvCity* pCity1, CvCity* pCity2
 		}
 
 		// mark nodes and reset values
-		pPlot->SetBuilderAIScratchPadTurn(iGameTurn);
+		pPlot->SetBuilderAIScratchPadTurn((short)iGameTurn);
 		pPlot->SetBuilderAIScratchPadPlayer(m_pPlayer->GetID());
 		pPlot->SetBuilderAIScratchPadValue(1000);
 		pPlot->SetBuilderAIScratchPadRoute(eRoute);
@@ -3339,7 +3339,7 @@ void CvBuilderTaskingAI::LogDirective(BuilderDirective directive, CvUnit* pUnit,
 			strTemp.Format("%d,", pPlot->getNumResource());
 			strLog += strTemp;
 #else
-			strLog += pPlot->getNumResource();
+			strLog += CvString::format("%d", pPlot->getNumResource());
 #endif
 			strLog += ",";
 		}

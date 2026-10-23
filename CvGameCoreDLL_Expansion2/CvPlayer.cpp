@@ -13899,7 +13899,7 @@ int CvPlayer::GetUnhappinessFromCitySpecialists(CvCity* pAssumeCityAnnexed, CvCi
 			if(isHalfMoreSpecialistUnhappiness())
 			{
 				iPopulation++; // Round up
-				iPopulation *= 0.5;
+				iPopulation /= 2;
 			}
 
 			iUnhappinessFromThisCity = iPopulation * iUnhappinessPerPop;

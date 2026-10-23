@@ -77,7 +77,7 @@ void SyncPlots()
 #ifdef AUI_WARNING_FIXES
 					gDLL->sendPlotSyncCheck(authoritativePlayer, short(plot->getX()), short(plot->getY()), memoryStream, callStacks);
 #else
-					gDLL->sendPlotSyncCheck(authoritativePlayer, plot->getX(), plot->getY(), memoryStream, callStacks);
+					gDLL->sendPlotSyncCheck(authoritativePlayer, (short)plot->getX(), (short)plot->getY(), memoryStream, callStacks);
 #endif
 				}
 			}
@@ -6101,7 +6101,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		auto_ptr<ICvPlot1> pDllPlot(new CvDllPlot(this));
 		gDLL->GameplayFeatureChanged(pDllPlot.get(), eNewValue);
 
-		m_eFeatureType = eNewValue;
+		m_eFeatureType = (char)eNewValue;
 
 		updateYield();
 		updateImpassable();
@@ -10322,7 +10322,7 @@ void CvPlot::read(FDataStream& kStream)
 	kStream >> m_ePlotType;
 	kStream >> m_eTerrainType;
 	if (uiVersion >= 3)
-		m_eFeatureType = (FeatureTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eFeatureType = (char)CvInfosSerializationHelper::ReadHashed(kStream);
 	else
 	{
 		kStream >> m_eFeatureType;

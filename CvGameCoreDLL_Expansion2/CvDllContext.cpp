@@ -920,17 +920,23 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 		_itoa_s(pkRandom->getResetCount(), formatBuf, 128, 10);
 		rngLogMessage += formatBuf;
 #else
-		rngLogMessage += _itoa_s(localSimRandomNumberGenerator.getSeed(), formatBuf, 10);
+		_itoa_s(localSimRandomNumberGenerator.getSeed(), formatBuf, 10);
+		rngLogMessage += formatBuf;
 		rngLogMessage += ", remote.seed=";
-		rngLogMessage += _itoa_s(pkRandom->getSeed(), formatBuf, 10);
+		_itoa_s(pkRandom->getSeed(), formatBuf, 10);
+		rngLogMessage += formatBuf;
 		rngLogMessage += "\n\tlocal.callCount=";
-		rngLogMessage += _itoa_s(localSimRandomNumberGenerator.getCallCount(), formatBuf, 10);
+		_itoa_s(localSimRandomNumberGenerator.getCallCount(), formatBuf, 10);
+		rngLogMessage += formatBuf;
 		rngLogMessage += ", remote.callCount=";
-		rngLogMessage += _itoa_s(pkRandom->getCallCount(), formatBuf, 10);
+		_itoa_s(pkRandom->getCallCount(), formatBuf, 10);
+		rngLogMessage += formatBuf;
 		rngLogMessage += "\n\tlocal.resetCount=";
-		rngLogMessage += _itoa_s(localSimRandomNumberGenerator.getResetCount(), formatBuf, 10);
+		_itoa_s(localSimRandomNumberGenerator.getResetCount(), formatBuf, 10);
+		rngLogMessage += formatBuf;
 		rngLogMessage += ", remote.resetCount=";
-		rngLogMessage += _itoa_s(pkRandom->getResetCount(), formatBuf, 10);
+		_itoa_s(pkRandom->getResetCount(), formatBuf, 10);
+		rngLogMessage += formatBuf;
 #endif
 		rngLogMessage += "\n";
 
@@ -973,19 +979,22 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 						_itoa_s(callNumber, formatBuf, 128, 10);
 						rngLogMessage += formatBuf;
 #else
-						rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+						_itoa_s(callNumber, formatBuf, 10);
+						rngLogMessage += formatBuf;
 						rngLogMessage += " random number seeds are different.\n";
 						if(callNumber > 0)
 						{
 							rngLogMessage += "Call #";
-							rngLogMessage += _itoa_s(callNumber - 1, formatBuf, 10);
+							_itoa_s(callNumber - 1, formatBuf, 10);
+							rngLogMessage += formatBuf;
 							rngLogMessage += "\nLocal:\n";
 							rngLogMessage += localCallStacks[callNumber - 1];
 							rngLogMessage += "\nRemote:\n";
 							rngLogMessage += remoteCallStacks[callNumber - 1];
 						}
 						rngLogMessage += "Call #";
-						rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+						_itoa_s(callNumber, formatBuf, 10);
+						rngLogMessage += formatBuf;
 #endif
 						rngLogMessage += "\nLocal:\n";
 						rngLogMessage += localCallStacks[callNumber];
@@ -1002,7 +1011,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 				_itoa_s(callNumber, formatBuf, 128, 10);
 				rngLogMessage += formatBuf;
 #else
-				rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+				_itoa_s(callNumber, formatBuf, 10);
+				rngLogMessage += formatBuf;
 #endif
 				rngLogMessage += "\n";
 				if(callNumber < localSeedHistory.size())
@@ -1018,7 +1028,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 				_itoa_s(callNumber, formatBuf, 128, 10);
 				rngLogMessage += formatBuf;
 #else
-				rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+				_itoa_s(callNumber, formatBuf, 10);
+				rngLogMessage += formatBuf;
 #endif
 				rngLogMessage += "\n";
 				if(callNumber < remoteSeedHistory.size())
@@ -1040,7 +1051,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 					_itoa_s(callNumber, formatBuf, 128, 10);
 					rngLogMessage += formatBuf;
 #else
-					rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+					_itoa_s(callNumber, formatBuf, 10);
+					rngLogMessage += formatBuf;
 #endif
 					rngLogMessage += "\n";
 					rngLogMessage += "Local :\n";
@@ -1076,7 +1088,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 					_itoa_s(callNumber, formatBuf, 128, 10);
 					rngLogMessage += formatBuf;
 #else
-					rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+					_itoa_s(callNumber, formatBuf, 10);
+					rngLogMessage += formatBuf;
 #endif
 					rngLogMessage += " LOCAL=";
 					if(localSeedIterator != localSeedHistory.end())
@@ -1085,7 +1098,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 						_itoa_s(*localSeedIterator, formatBuf, 128, 10);
 						rngLogMessage += formatBuf;
 #else
-						rngLogMessage += _itoa_s(*localSeedIterator, formatBuf, 10);
+						_itoa_s(*localSeedIterator, formatBuf, 10);
+						rngLogMessage += formatBuf;
 #endif
 						++localSeedIterator;
 					}
@@ -1096,7 +1110,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 						_itoa_s(*remoteSeedIterator, formatBuf, 128, 10);
 						rngLogMessage += formatBuf;
 #else
-						rngLogMessage += _itoa_s(*remoteSeedIterator, formatBuf, 10);
+						_itoa_s(*remoteSeedIterator, formatBuf, 10);
+						rngLogMessage += formatBuf;
 #endif
 						++remoteSeedIterator;
 					}
@@ -1119,7 +1134,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 							_itoa_s(repeatCount, formatBuf, 128, 10);
 							rngLogMessage += formatBuf;
 #else
-							rngLogMessage += _itoa_s(repeatCount, formatBuf, 10);
+							_itoa_s(repeatCount, formatBuf, 10);
+							rngLogMessage += formatBuf;
 #endif
 							rngLogMessage += " times\n";
 						}
@@ -1128,7 +1144,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 						_itoa_s(callNumber, formatBuf, 128, 10);
 						rngLogMessage += formatBuf;
 #else
-						rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+						_itoa_s(callNumber, formatBuf, 10);
+						rngLogMessage += formatBuf;
 #endif
 						rngLogMessage += "\n";
 						rngLogMessage += *i;
@@ -1156,7 +1173,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 							_itoa_s(repeatCount, formatBuf, 128, 10);
 							rngLogMessage += formatBuf;
 #else
-							rngLogMessage += _itoa_s(repeatCount, formatBuf, 10);
+							_itoa_s(repeatCount, formatBuf, 10);
+							rngLogMessage += formatBuf;
 #endif
 							rngLogMessage += " times\n";
 						}
@@ -1165,7 +1183,8 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes /*ePlayer*/, I
 						_itoa_s(callNumber, formatBuf, 128, 10);
 						rngLogMessage += formatBuf;
 #else
-						rngLogMessage += _itoa_s(callNumber, formatBuf, 10);
+						_itoa_s(callNumber, formatBuf, 10);
+						rngLogMessage += formatBuf;
 #endif
 						rngLogMessage += "\n";
 						rngLogMessage += *i;

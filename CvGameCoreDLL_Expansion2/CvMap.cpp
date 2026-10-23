@@ -2261,7 +2261,7 @@ void CvMap::DefaultContinentStamper()
 				if(iPlotDistance < iBestPlotDistance)
 				{
 					iBestPlotDistance = iPlotDistance;
-					pLoopMass->SetContinentType(iLargeContinentsArtStyle[i]);
+					pLoopMass->SetContinentType((char)iLargeContinentsArtStyle[i]);
 				}
 			}
 		}

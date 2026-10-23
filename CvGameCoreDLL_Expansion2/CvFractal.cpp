@@ -471,8 +471,8 @@ void CvFractal::ridgeBuilder(CvRandom& random, int iNumVoronoiSeeds, int iRidgeF
 	for(int iThisVoronoiSeedIndex = 0; iThisVoronoiSeedIndex < iNumVoronoiSeeds; iThisVoronoiSeedIndex++)
 	{
 		VoronoiSeed thisVoronoiSeed;
-		thisVoronoiSeed.m_iHexspaceY = random.get(m_iFracY, "Ridge Gen 1");
-		thisVoronoiSeed.m_iHexspaceX =  xToHexspaceX(random.get(m_iFracX, "Ridge Gen 2"), thisVoronoiSeed.m_iHexspaceY);
+		thisVoronoiSeed.m_iHexspaceY = random.get((unsigned short)m_iFracY, "Ridge Gen 1");
+		thisVoronoiSeed.m_iHexspaceX =  xToHexspaceX(random.get((unsigned short)m_iFracX, "Ridge Gen 2"), thisVoronoiSeed.m_iHexspaceY);
 #ifdef AUI_FRACTAL_RIDGE_USE_BINOM_RNG
 		thisVoronoiSeed.m_iWeakness = MAX(0, int(random.getBinom(7, "Ridge Gen 3")) - 3); // ??? do we want to parameterize this???
 #elif defined(AUI_USE_SFMT_RNG) || defined(AUI_WARNING_FIXES)
@@ -504,8 +504,8 @@ void CvFractal::ridgeBuilder(CvRandom& random, int iNumVoronoiSeeds, int iRidgeF
 
 				if(iDistanceBetweenVoronoiSeeds < 7)  // ??? parameterize ???
 				{
-					thisVoronoiSeed.m_iHexspaceX = random.get(m_iFracX, "Ridge Gen 6");
-					thisVoronoiSeed.m_iHexspaceY = random.get(m_iFracY, "Ridge Gen 7");
+					thisVoronoiSeed.m_iHexspaceX = random.get((unsigned short)m_iFracX, "Ridge Gen 6");
+					thisVoronoiSeed.m_iHexspaceY = random.get((unsigned short)m_iFracY, "Ridge Gen 7");
 					bNeedToRecheck = true;
 					break;
 				}

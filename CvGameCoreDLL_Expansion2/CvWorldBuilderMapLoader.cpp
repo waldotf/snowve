@@ -245,7 +245,7 @@ bool CvWorldBuilderMapLoader::Preload(const wchar_t* wszFilename, bool bScenario
 #ifdef AUI_WARNING_FIXES
 						sg_kSave.SwapPlayers(byte(uiNew), byte(i));
 #else
-						sg_kSave.SwapPlayers(uiNew, i);
+						sg_kSave.SwapPlayers((byte)uiNew, (byte)i);
 #endif
 
 						for(uint j = i + 1; j < uiPlayerCount; ++j)
@@ -320,7 +320,7 @@ void CvWorldBuilderMapLoader::SetupPlayers()
 		if(eStatus != SS_TAKEN && eStatus != SS_COMPUTER)
 			CvPreGame::setSlotStatus(ePlayer, SS_COMPUTER);
 
-		const CvWorldBuilderMap::Player& kPlayer = sg_kSave.GetPlayer(i);
+		const CvWorldBuilderMap::Player& kPlayer = sg_kSave.GetPlayer((byte)i);
 
 		CivilizationTypes eCivType = NO_CIVILIZATION;
 #ifdef AUI_WARNING_FIXES
@@ -431,7 +431,7 @@ void CvWorldBuilderMapLoader::SetupPlayers()
 #endif
 	{
 		const PlayerTypes ePlayer = (PlayerTypes)(i + MAX_MAJOR_CIVS);
-		const CvWorldBuilderMap::Player& kPlayer = sg_kSave.GetCityState(i);
+		const CvWorldBuilderMap::Player& kPlayer = sg_kSave.GetCityState((byte)i);
 
 		MinorCivTypes eCivType = NO_MINORCIV;
 #ifdef AUI_WARNING_FIXES
@@ -621,7 +621,7 @@ void CvWorldBuilderMapLoader::SetInitialItems(bool bFirstCall)
 #endif
 	{
 		const TeamTypes eTeam = (TeamTypes)i;
-		SetTeamInitialItems(GET_TEAM(eTeam), sg_kSave.GetTeam(i));
+		SetTeamInitialItems(GET_TEAM(eTeam), sg_kSave.GetTeam((byte)i));
 	}
 
 #ifdef AUI_WARNING_FIXES
@@ -634,7 +634,7 @@ void CvWorldBuilderMapLoader::SetInitialItems(bool bFirstCall)
 	{
 		const PlayerTypes ePlayer = (PlayerTypes)i;
 		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-		SetPlayerInitialItems(kPlayer, sg_kSave.GetPlayer(i));
+		SetPlayerInitialItems(kPlayer, sg_kSave.GetPlayer((byte)i));
 
 		if(!bFirstCall)
 		{
@@ -666,7 +666,7 @@ void CvWorldBuilderMapLoader::SetInitialItems(bool bFirstCall)
 #endif
 	{
 		const PlayerTypes ePlayer = (PlayerTypes)(i + MAX_MAJOR_CIVS);
-		SetPlayerInitialItems(GET_PLAYER(ePlayer), sg_kSave.GetCityState(i));
+		SetPlayerInitialItems(GET_PLAYER(ePlayer), sg_kSave.GetCityState((byte)i));
 	}
 }
 
@@ -1071,7 +1071,7 @@ bool CvWorldBuilderMapLoader::InitMap()
 	{
 		const PlayerTypes ePlayer = (PlayerTypes)i;
 		CvPlayer& kGameplayPlayer = GET_PLAYER(ePlayer);
-		const CvWorldBuilderMap::Player& kSavedPlayer = sg_kSave.GetPlayer(i);
+		const CvWorldBuilderMap::Player& kSavedPlayer = sg_kSave.GetPlayer((byte)i);
 
 		if(kSavedPlayer.m_uiStartX < sg_kSave.GetWidth() &&
 		        kSavedPlayer.m_uiStartY < sg_kSave.GetHeight())
@@ -1091,7 +1091,7 @@ bool CvWorldBuilderMapLoader::InitMap()
 	{
 		const PlayerTypes ePlayer = (PlayerTypes)(i + MAX_MAJOR_CIVS);
 		CvPlayer& kGameplayPlayer = GET_PLAYER(ePlayer);
-		const CvWorldBuilderMap::Player& kSavedPlayer = sg_kSave.GetCityState(i);
+		const CvWorldBuilderMap::Player& kSavedPlayer = sg_kSave.GetCityState((byte)i);
 
 		if(kSavedPlayer.m_uiStartX < sg_kSave.GetWidth() &&
 		        kSavedPlayer.m_uiStartY < sg_kSave.GetHeight())
@@ -2081,7 +2081,7 @@ int CvWorldBuilderMapLoader::GetMapPreview(lua_State* L)
 		for(int i = 0; i < sg_kTempMap.GetPlayerCount(); ++i)
 #endif
 		{
-			const CvWorldBuilderMap::Player& kPlayer = sg_kTempMap.GetPlayer(i);
+			const CvWorldBuilderMap::Player& kPlayer = sg_kTempMap.GetPlayer((byte)i);
 			if(kPlayer.m_bPlayable)
 			{
 				bool bFound = false;
@@ -2194,7 +2194,7 @@ int CvWorldBuilderMapLoader::GetMapPlayers(lua_State* L)
 		for(uint uiPlayer = 0; uiPlayer < uiPlayerCount; ++uiPlayer)
 #endif
 		{
-			const CvWorldBuilderMap::Player& kPlayer = sg_kTempMap.GetPlayer(uiPlayer);
+			const CvWorldBuilderMap::Player& kPlayer = sg_kTempMap.GetPlayer((byte)uiPlayer);
 
 			CivilizationTypes eCivType = NO_CIVILIZATION;
 			for(int iCiv = 0; iCiv < iCivCount; ++iCiv)

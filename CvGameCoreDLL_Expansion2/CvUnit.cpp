@@ -22071,7 +22071,7 @@ int CvUnit::UnitPathTo(int iX, int iY, int iFlags, int iPrevETA, bool bBuildingR
 #ifdef AUI_WARNING_FIXES
 			if (!pPathPlot || !canMoveInto(*pPathPlot, byte(iFlags) | MOVEFLAG_DESTINATION))
 #else
-			if(!pPathPlot || !canMoveInto(*pPathPlot, iFlags | MOVEFLAG_DESTINATION))
+			if(!pPathPlot || !canMoveInto(*pPathPlot, (byte)(iFlags | MOVEFLAG_DESTINATION)))
 #endif
 			{
 				// add route interrupted
