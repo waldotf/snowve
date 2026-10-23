@@ -247542,6 +247542,10 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALGOLDGENERATED</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED</Description>
 		</Row>
+		<Row>
+			<Type>REPLAYDATASET_TOTALKINGSDAYS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TOTALKINGSDAYS</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

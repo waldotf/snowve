@@ -120279,6 +120279,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Total Gold [ICON_GOLD] Generated
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALKINGSDAYS">
+			<Text>
+				Total Kingsdays
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data

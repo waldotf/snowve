@@ -62,7 +62,7 @@
 // Version 1 
 //	 * CvPlayer save version reset for expansion pack 2.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 17;
+const int g_CurrentCvPlayerVersion = 18;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -185,6 +185,7 @@ CvPlayer::CvPlayer() :
 	, m_iBuildingHammersSpent(0)
 	, m_iUnitHammersSpent(0)
 	, m_iKingsdayCount(0)
+	, m_iTotalKingsdays(0)
 	, m_iTotalScience(0)
 	, m_bMayaBoostScientist(false)
 	, m_bMayaBoostEngineers(false)
@@ -871,6 +872,7 @@ void CvPlayer::uninit()
 	m_iBuildingHammersSpent = 0;
 	m_iUnitHammersSpent = 0;
 	m_iKingsdayCount = 0;
+	m_iTotalKingsdays = 0;
 	m_iTotalScience = 0;
 	m_bMayaBoostScientist = 0;
 	m_bMayaBoostEngineers = 0;
@@ -9417,6 +9419,17 @@ int CvPlayer::GetKingsdayCount() const
 void CvPlayer::ChangeKingsdayCount(int iChange)
 {
 	m_iKingsdayCount += iChange;
+}
+
+/// Number of times one of our cities has started We Love the King Day, over the whole game
+int CvPlayer::GetTotalKingsdays() const
+{
+	return m_iTotalKingsdays;
+}
+
+void CvPlayer::ChangeTotalKingsdays(int iChange)
+{
+	m_iTotalKingsdays += iChange;
 }
 
 int CvPlayer::calculateNumCitiesFollowingReligion()
@@ -23758,6 +23771,14 @@ void CvPlayer::Read(FDataStream& kStream)
 			m_iUnitHammersSpent = 0;
 		}
 		kStream >> m_iKingsdayCount;
+		if(uiVersion >= 18)
+		{
+			kStream >> m_iTotalKingsdays;
+		}
+		else
+		{
+			m_iTotalKingsdays = 0;
+		}
 		kStream >> m_iTotalScience;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
@@ -24383,6 +24404,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iBuildingHammersSpent;
 	kStream << m_iUnitHammersSpent;
 	kStream << m_iKingsdayCount;
+	kStream << m_iTotalKingsdays;
 	kStream << m_iTotalScience;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
@@ -27017,6 +27039,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITHAMMERSSPENT"), iGameTurn, GetUnitHammersSpent());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALKINGSDAYS"), iGameTurn, GetTotalKingsdays());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMCITIESREL"), iGameTurn, calculateNumCitiesFollowingReligion());
 

@@ -328,6 +328,8 @@ public:
 	void ChangeUnitHammersSpent(int iChange);
 	int GetKingsdayCount() const;
 	void ChangeKingsdayCount(int iChange);
+	int GetTotalKingsdays() const;
+	void ChangeTotalKingsdays(int iChange);
 	int GetTotalScience() const;
 	void ChangeTotalScience(int iChange);
 	int calculateNumCitiesFollowingReligion();
@@ -1823,6 +1825,7 @@ protected:
 	int m_iBuildingHammersSpent;
 	int m_iUnitHammersSpent;
 	int m_iKingsdayCount;
+	int m_iTotalKingsdays;
 	int m_iTotalScience;
 	int m_bMayaBoostScientist;
 	int m_bMayaBoostEngineers;

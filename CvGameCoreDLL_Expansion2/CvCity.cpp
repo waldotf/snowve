@@ -9836,6 +9836,11 @@ int CvCity::GetWeLoveTheKingDayCounter() const
 void CvCity::SetWeLoveTheKingDayCounter(int iValue)
 {
 	VALIDATE_OBJECT
+	// Starting WLTKD (not extending one already running) counts toward the owner's Total Kingsdays
+	if(m_iWeLoveTheKingDayCounter <= 0 && iValue > 0)
+	{
+		GetPlayer()->ChangeTotalKingsdays(1);
+	}
 	m_iWeLoveTheKingDayCounter = iValue;
 }
 
