@@ -2500,7 +2500,7 @@ void setGameSpeed(GameSpeedTypes g)
 #ifdef AUI_WARNING_FIXES
 	switch (static_cast<int>(s_gameSpeed))
 #else
-	switch(s_gameSpeed)
+	switch((int)s_gameSpeed)
 #endif
 	{
 	case 0: // GAMESPEED_MARATHON

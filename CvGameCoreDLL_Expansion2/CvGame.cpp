@@ -6706,7 +6706,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 #ifdef AUI_WARNING_FIXES
 						switch (static_cast<int>(winnerHandicapType))
 #else
-						switch(winnerHandicapType)
+						switch((int)winnerHandicapType)
 #endif
 						{
 						case 0:
@@ -6744,7 +6744,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 #ifdef AUI_WARNING_FIXES
 						switch (static_cast<int>(eNewVictory))
 #else
-						switch(eNewVictory)
+						switch((int)eNewVictory)
 #endif
 						{
 						case 0:
@@ -7084,7 +7084,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 #ifdef AUI_WARNING_FIXES
 						switch (static_cast<int>(winnerHandicapType))
 #else
-						switch(winnerHandicapType)
+						switch((int)winnerHandicapType)
 #endif
 						{
 						case 5:	//	Win scenario on Emperor (any civ)  YOU! The Conqueror
@@ -7117,7 +7117,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 #ifdef AUI_WARNING_FIXES
 						switch (static_cast<int>(winnerHandicapType))
 #else
-						switch(winnerHandicapType)
+						switch((int)winnerHandicapType)
 #endif
 						{
 						case 5: // Emperor
@@ -7159,7 +7159,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 #ifdef AUI_WARNING_FIXES
 						switch (static_cast<int>(winnerHandicapType))
 #else
-						switch(winnerHandicapType)
+						switch((int)winnerHandicapType)
 #endif
 						{
 						case 3: // Prince

@@ -4273,7 +4273,7 @@ void CvPlayerPolicies::SetPolicyBranchFinished(PolicyBranchTypes eBranchType, bo
 #ifdef AUI_WARNING_FIXES
 				switch (static_cast<int>(eBranchType))
 #else
-				switch(eBranchType)
+				switch((int)eBranchType)
 #endif
 				{
 				case 0:

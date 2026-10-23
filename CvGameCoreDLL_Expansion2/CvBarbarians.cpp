@@ -271,8 +271,10 @@ void CvBarbarians::Read(FDataStream& kStream, uint uiParentVersion)
 	ArrayWrapper<int> kWrapper2(iWorldNumPlots, m_aiPlotBarbCampNumUnitsSpawned);
 	kStream >> kWrapper2;
 #else
-	kStream >> ArrayWrapper<short>(iWorldNumPlots, m_aiPlotBarbCampSpawnCounter);
-	kStream >> ArrayWrapper<short>(iWorldNumPlots, m_aiPlotBarbCampNumUnitsSpawned);
+	ArrayWrapper<short> kWrapper1(iWorldNumPlots, m_aiPlotBarbCampSpawnCounter);
+	kStream >> kWrapper1;
+	ArrayWrapper<short> kWrapper2(iWorldNumPlots, m_aiPlotBarbCampNumUnitsSpawned);
+	kStream >> kWrapper2;
 #endif
 }
 

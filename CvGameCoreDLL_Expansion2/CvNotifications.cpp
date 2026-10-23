@@ -811,7 +811,7 @@ void CvNotifications::Activate(Notification& notification)
 
 	gDLL->GameplayMinimapNotification(notification.m_iX, notification.m_iY, notification.m_iLookupIndex+1);	// The index is used to uniquely identify each flashing dot on the minimap. We're adding 1 since the selected unit is always 0. It ain't pretty, but it'll work
 
-	switch(notification.m_eNotificationType)
+	switch((int)notification.m_eNotificationType)
 	{
 	case NOTIFICATION_WONDER_COMPLETED_ACTIVE_PLAYER:
 	{
@@ -1131,7 +1131,7 @@ void CvNotifications::Activate(Notification& notification)
 //	---------------------------------------------------------------------------
 bool CvNotifications::IsNotificationRedundant(Notification& notification)
 {
-	switch(notification.m_eNotificationType)
+	switch((int)notification.m_eNotificationType)
 	{
 	case NOTIFICATION_TECH:
 	{
@@ -1833,7 +1833,7 @@ bool CvNotifications::IsNotificationExpired(int iIndex)
 //	---------------------------------------------------------------------------
 bool CvNotifications::IsNotificationTypeEndOfTurnExpired(NotificationTypes eNotificationType, int iForSpecificEntry /*= -1*/)
 {
-	switch(eNotificationType)
+	switch((int)eNotificationType)
 	{
 	case NOTIFICATION_POLICY:
 	case NOTIFICATION_FREE_POLICY:

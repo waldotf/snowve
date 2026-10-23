@@ -1985,7 +1985,7 @@ void CvTacticalAI::AssignBarbarianMoves()
 #ifdef AUI_WARNING_FIXES
 		switch (static_cast<AIBarbarianTacticalMove>(move.m_eMoveType))
 #else
-		switch(move.m_eMoveType)
+		switch((int)move.m_eMoveType)
 #endif
 		{
 		case AI_TACTICAL_BARBARIAN_CAPTURE_CITY:

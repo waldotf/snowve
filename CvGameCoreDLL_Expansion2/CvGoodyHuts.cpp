@@ -122,7 +122,8 @@ void CvGoodyHuts::Read(FDataStream& kStream, uint uiParentVersion)
 		ArrayWrapper<int> kWrapper(NUM_GOODIES_REMEMBERED, m_aaiPlayerGoodyHutResults[iI]);
 		kStream >> kWrapper;
 #else
-		kStream >> ArrayWrapper<int>(NUM_GOODIES_REMEMBERED, m_aaiPlayerGoodyHutResults[iI]);
+		ArrayWrapper<int> kWrapper(NUM_GOODIES_REMEMBERED, m_aaiPlayerGoodyHutResults[iI]);
+		kStream >> kWrapper;
 #endif
 	}
 }
