@@ -10,8 +10,8 @@ This rewrites each file the way the compiler sees it for those flags: a branch
 that cannot compile is deleted, a branch that always compiles loses its
 #if/#else/#endif lines, and the directives of every other branch are kept.
 
-Only project feature flags are judged, using the same rules as lint_cpp.py
-(PROJECT_FLAG_RE, the defines files, KNOWN_OFF_FLAGS). Anything else -- _DEBUG,
+Only feature flags are judged: names the defines files #define (live or inside
+a /* */ block) and lint_cpp.py's KNOWN_OFF_FLAGS. Anything else -- _DEBUG,
 WIN32, FINAL_RELEASE, include guards, `#if PATH_CITY_WEIGHT != 0` -- is left
 exactly as it is, as is every flag named with --keep (a trailing * makes it a
 prefix). A condition that mixes a judged flag with an unjudged name is also left
@@ -44,13 +44,14 @@ class Judge(object):
     def __call__(self, name):
         if name in self.keep_names or name.startswith(self.keep_prefixes):
             return None
-        if not lint_cpp.PROJECT_FLAG_RE.match(name):
-            return None
+        # every name the defines files #define, prefixed or not
+        # (ENHANCED_GRAPHS, TURN_TIMER_PAUSE_BUTTON, ...), is a feature flag
         if name in self.live:
             return True
         if name in self.known or name in lint_cpp.KNOWN_OFF_FLAGS:
             return False
-        return None  # an unknown project flag: lint_cpp.py reports it, we leave it
+        return None  # build config, include guard, or an unknown project flag
+                     # (lint_cpp.py reports those); left alone
 
 
 def _mentions_judged(expr, judge):
@@ -182,12 +183,15 @@ def load_judge(keep):
 
 
 def self_test():
-    judge = Judge(live={"AUI_ON"}, known={"AUI_ON", "AUI_OFF"}, keep=["SNOWVE_*"])
+    judge = Judge(live={"AUI_ON", "ENHANCED_GRAPHS"}, known={"AUI_ON", "AUI_OFF", "ENHANCED_GRAPHS"},
+                  keep=["SNOWVE_*"])
     cases = [
         ("plain on", "a\n#ifdef AUI_ON\nb\n#else\nc\n#endif\nd\n", "a\nb\nd\n"),
         ("plain off", "a\n#ifdef AUI_OFF\nb\n#else\nc\n#endif\nd\n", "a\nc\nd\n"),
         ("ifndef", "#ifndef AUI_OFF\nb\n#endif\n", "b\n"),
         ("unknown kept", "#ifdef _DEBUG\nb\n#endif\n", "#ifdef _DEBUG\nb\n#endif\n"),
+        ("unknown project flag kept", "#ifdef AUI_TYPO\nb\n#endif\n", "#ifdef AUI_TYPO\nb\n#endif\n"),
+        ("unprefixed known flag", "#ifdef ENHANCED_GRAPHS\nb\n#endif\n", "b\n"),
         ("keep prefix", "#ifdef SNOWVE_X\nb\n#endif\n", "#ifdef SNOWVE_X\nb\n#endif\n"),
         ("nested in dead", "#ifdef AUI_OFF\n#ifdef _DEBUG\nx\n#endif\n#endif\ny\n", "y\n"),
         ("unknown inside live", "#ifdef AUI_ON\n#ifdef _DEBUG\nx\n#endif\n#endif\n",
@@ -211,7 +215,7 @@ def self_test():
         if got != want:
             bad += 1
             print("FAIL %s:\n  want %r\n  got  %r" % (name, want, got))
-    _, stats = unifdef(cases[11][1], judge)
+    _, stats = unifdef(dict((c[0], c[1]) for c in cases)["mixed unresolved"], judge)
     if len(stats["unresolved"]) != 1:
         bad += 1
         print("FAIL mixed condition not reported as unresolved")
