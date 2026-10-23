@@ -237,9 +237,6 @@ public:
 		m_iID = 0;
 		m_iAttackStrength = 0;
 		m_iExpectedTargetDamage = 0;
-#ifdef DEL_RANGED_COUNTERATTACKS
-		m_iExpectedSelfDamage = 0;
-#endif
 	}
 
 	bool operator<(const CvTacticalCity& city) const
@@ -264,16 +261,6 @@ public:
 	{
 		return m_iExpectedTargetDamage;
 	};
-#ifdef DEL_RANGED_COUNTERATTACKS
-	void SetExpectedSelfDamage(int iExpectedDamage)
-	{
-		m_iExpectedSelfDamage = iExpectedDamage;
-	};
-	int GetExpectedSelfDamage() const
-	{
-		return m_iExpectedSelfDamage;
-	};
-#endif
 
 	// Derived
 	int GetAttackPriority() const
@@ -285,9 +272,6 @@ private:
 	int m_iID;
 	int m_iAttackStrength;
 	int m_iExpectedTargetDamage;
-#ifdef DEL_RANGED_COUNTERATTACKS
-	int m_iExpectedSelfDamage;
-#endif
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -319,11 +303,7 @@ public:
 	{
 		return (m_iAuxData > target.m_iAuxData);
 	};
-#ifdef AUI_CONSTIFY
-	inline AITacticalTargetType GetTargetType() const
-#else
 	inline AITacticalTargetType GetTargetType()
-#endif
 	{
 		return m_eTargetType;
 	}
@@ -331,11 +311,7 @@ public:
 	{
 		m_eTargetType = eTargetType;
 	}
-#ifdef AUI_CONSTIFY
-	inline int GetTargetX() const
-#else
 	inline int GetTargetX()
-#endif
 	{
 		return m_iTargetX;
 	}
@@ -343,11 +319,7 @@ public:
 	{
 		m_iTargetX = iValue;
 	}
-#ifdef AUI_CONSTIFY
-	inline int GetTargetY() const
-#else
 	inline int GetTargetY()
-#endif
 	{
 		return m_iTargetY;
 	}
@@ -355,11 +327,7 @@ public:
 	{
 		m_iTargetY = iValue;
 	}
-#ifdef AUI_CONSTIFY
-	inline PlayerTypes GetTargetPlayer() const
-#else
 	inline PlayerTypes GetTargetPlayer()
-#endif
 	{
 		return m_eTargetPlayer;
 	}
@@ -380,11 +348,7 @@ public:
 
 	// AuxData is used for a pointer to the actual target object (CvUnit, CvCity, etc.)
 	//    (for improvements & barbarian camps this is set to the plot).
-#ifdef AUI_CONSTIFY
-	inline void* GetAuxData() const
-#else
 	inline void* GetAuxData()
-#endif
 	{
 		return m_pAuxData;
 	}
@@ -397,11 +361,7 @@ public:
 	// For defensive items used to SORT targets in priority order
 	//    Set to the weight for defensive bastions
 	//    Set to the danger for cities to be garrisoned
-#ifdef AUI_CONSTIFY
-	inline int GetAuxIntData() const
-#else
 	inline int GetAuxIntData()
-#endif
 	{
 		return m_iAuxData;
 	}
@@ -567,9 +527,6 @@ public:
 		m_iY = 0;
 		m_eTargetType = AI_TACTICAL_TARGET_NONE;
 		m_iLastTurn = 0;
-#ifdef AUI_WARNING_FIXES
-		m_bIsNavalInvasion = false;
-#endif
 	};
 
 	int GetX() const
@@ -950,11 +907,7 @@ private:
 	bool FindClosestNavalOperationUnit(CvPlot* pTargetPlot, bool bEscortedUnits);
 	int ComputeTotalExpectedDamage(CvTacticalTarget* target, CvPlot* pTargetPlot);
 	int ComputeTotalExpectedBombardDamage(UnitHandle pTarget);
-#ifdef AUI_CONSTIFY
-	bool IsExpectedToDamageWithRangedAttack(UnitHandle pAttacker, CvPlot* pTarget) const;
-#else
 	bool IsExpectedToDamageWithRangedAttack(UnitHandle pAttacker, CvPlot* pTarget);
-#endif
 	bool MoveToEmptySpaceNearTarget(UnitHandle pUnit, CvPlot* pTargetPlot, bool bLand=true);
 	bool MoveToEmptySpaceTwoFromTarget(UnitHandle pUnit, CvPlot* pTargetPlot, bool bLand=true);
 	bool MoveToUsingSafeEmbark(UnitHandle pUnit, CvPlot* pTargetPlot, bool &bMoveWasSafe);

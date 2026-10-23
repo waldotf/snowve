@@ -36,13 +36,7 @@ CvTacticalMoveXMLEntry::CvTacticalMoveXMLEntry(void)
 {
 	m_iPriority = -1;
 	m_iOffenseWeight = 0;
-#ifdef AUI_WARNING_FIXES
-	m_eMoveType = NO_TACTICAL_MOVE;
-	m_iDefenseWeight = 0;
-	m_bDominanceZoneMove = false;
-#else
 	m_iOffenseWeight = 0;
-#endif
 	m_bOperationsCanRecruit = false;
 }
 
@@ -710,11 +704,7 @@ void CvTacticalAI::CombatResolved(void* pAttacker, bool bVictorious, bool bCityA
 				bFoundIt = true;
 				break;
 			}
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-			++nextToErase;
-#else
 			nextToErase++;
-#endif
 		}
 
 		// Couldn't find it ... could have been an accidental attack moving to deploy near a target
@@ -751,11 +741,7 @@ void CvTacticalAI::CombatResolved(void* pAttacker, bool bVictorious, bool bCityA
 		else
 		{
 			nextInList = nextToErase;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-			++nextInList;
-#else
 			nextInList++;
-#endif
 
 			// Matching IDs, we have a follow-up attack
 			if(nextInList != m_QueuedAttacks.end() && nextInList->GetSeriesID() == nextToErase->GetSeriesID())
@@ -784,11 +770,7 @@ int CvTacticalAI::PlotAlreadyTargeted(CvPlot* pPlot)
 	if(m_QueuedAttacks.size() > 0)
 	{
 		std::list<CvQueuedAttack>::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); ++it)
-#else
 		for(it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); it++)
-#endif
 		{
 			if(it->GetTarget()->GetTargetX() == pPlot->getX() &&
 			        it->GetTarget()->GetTargetY() == pPlot->getY())
@@ -806,11 +788,7 @@ bool CvTacticalAI::IsInQueuedAttack(const CvUnit* pUnit)
 	if(m_QueuedAttacks.size() > 0)
 	{
 		std::list<CvQueuedAttack>::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); ++it)
-#else
 		for(it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); it++)
-#endif
 		{
 			if(it->GetAttacker() == pUnit)
 			{
@@ -827,11 +805,7 @@ bool CvTacticalAI::IsCityInQueuedAttack(const CvCity* pAttackCity)
 	if(m_QueuedAttacks.size() > 0)
 	{
 		std::list<CvQueuedAttack>::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); ++it)
-#else
 		for(it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); it++)
-#endif
 		{
 			if(it->IsCityAttack() && it->GetAttacker() == (void*)pAttackCity)
 			{
@@ -850,11 +824,7 @@ int CvTacticalAI::NearXQueuedAttacks(const CvPlot* pPlot, const int iRange)
 	if(m_QueuedAttacks.size() > 0)
 	{
 		std::list<CvQueuedAttack>::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); ++it)
-#else
 		for(it = m_QueuedAttacks.begin(); it != m_QueuedAttacks.end(); it++)
-#endif
 		{
 			int iDistance;
 			iDistance = plotDistance(pPlot->getX(), pPlot->getY(), it->GetTarget()->GetTargetX(), it->GetTarget()->GetTargetY());
@@ -1101,10 +1071,8 @@ AITacticalPosture CvTacticalAI::SelectPosture(CvTacticalDominanceZone* pZone, AI
 			eChosenPosture = AI_TACTICAL_POSTURE_EXPLOIT_FLANKS;
 		}
 		break;
-#ifndef AUI_WARNING_FIXES
 
 		break;
-#endif
 	}
 	case TACTICAL_TERRITORY_FRIENDLY:
 	{
@@ -1133,11 +1101,7 @@ AITacticalPosture CvTacticalAI::SelectPosture(CvTacticalDominanceZone* pZone, AI
 
 		// Counterattack - for first time must be stronger or even with enemy having a ranged advantage
 		else if(pZone->GetDominanceFlag() == TACTICAL_DOMINANCE_FRIENDLY ||
-#ifdef AUI_WARNING_FIXES
-				(pZone->GetDominanceFlag() == TACTICAL_DOMINANCE_EVEN && eRangedDominance == TACTICAL_DOMINANCE_ENEMY))
-#else
 		        pZone->GetDominanceFlag() == TACTICAL_DOMINANCE_EVEN && eRangedDominance == TACTICAL_DOMINANCE_ENEMY)
-#endif
 		{
 			eChosenPosture = AI_TACTICAL_POSTURE_COUNTERATTACK;
 		}
@@ -1207,11 +1171,7 @@ void CvTacticalAI::EstablishTacticalPriorities()
 	m_MovePriorityList.clear();
 
 	// Loop through each possible tactical move
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumTacticalMoveInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumTacticalMoveInfos(); iI++)
-#endif
 	{
 		const TacticalAIMoveTypes eTacticalAIMove = static_cast<TacticalAIMoveTypes>(iI);
 		CvTacticalMoveXMLEntry* pkTacticalMoveInfo = GC.getTacticalMoveInfo(eTacticalAIMove);
@@ -1336,9 +1296,7 @@ void CvTacticalAI::EstablishBarbarianPriorities()
 /// Make lists of everything we might want to target with the tactical AI this turn
 void CvTacticalAI::FindTacticalTargets()
 {
-#ifndef AUI_WARNING_FIXES
 	int iI;
-#endif
 	CvPlot* pLoopPlot;
 	CvTacticalTarget newTarget;
 	bool bValidPlot;
@@ -1351,11 +1309,7 @@ void CvTacticalAI::FindTacticalTargets()
 	bool bBarbsAllowedYet = GC.getGame().getGameTurn() >= GC.getGame().GetBarbarianReleaseTurn();
 
 	// Look at every tile on map
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getMap().numPlots(); iI++)
-#else
 	for(iI = 0; iI < GC.getMap().numPlots(); iI++)
-#endif
 	{
 		pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
 		bValidPlot = false;
@@ -1644,11 +1598,7 @@ void CvTacticalAI::ProcessDominanceZones()
 		UpdatePostures();
 
 		// Proceed in priority order
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_MovePriorityList.begin(); it != m_MovePriorityList.end(); ++it)
-#else
 		for(it = m_MovePriorityList.begin(); it != m_MovePriorityList.end(); it++)
-#endif
 		{
 			CvTacticalMove move = *it;
 
@@ -1972,21 +1922,13 @@ void CvTacticalAI::AssignBarbarianMoves()
 	FStaticVector<CvTacticalMove, 256, true, c_eCiv5GameplayDLL >::iterator it;
 
 	// Proceed in priority order
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_MovePriorityList.begin(); it != m_MovePriorityList.end(); ++it)
-#else
 	for(it = m_MovePriorityList.begin(); it != m_MovePriorityList.end(); it++)
-#endif
 	{
 		CvTacticalMove move = *it;
 
 		AI_PERF_FORMAT("AI-perf-tact.csv", ("Barb Move: %d, Turn %03d, %s", (int)move.m_eMoveType, GC.getGame().getElapsedGameTurns(), m_pPlayer->getCivilizationShortDescription()) );
 
-#ifdef AUI_WARNING_FIXES
-		switch (static_cast<AIBarbarianTacticalMove>(move.m_eMoveType))
-#else
 		switch((int)move.m_eMoveType)
-#endif
 		{
 		case AI_TACTICAL_BARBARIAN_CAPTURE_CITY:
 			PlotCaptureCityMoves();
@@ -2281,12 +2223,7 @@ void CvTacticalAI::PlotDestroyUnitMoves(AITacticalTargetType targetType, bool bM
 						{
 							CvString strLogString, strTemp, strPlayerName;
 							strPlayerName = GET_PLAYER(pDefender->getOwner()).getCivilizationShortDescription();
-#ifdef AUI_WARNING_FIXES
-							CvUnitEntry* pkUnitInfo = GC.getUnitInfo(pDefender->getUnitType());
-							strTemp = (pkUnitInfo != NULL) ? pkUnitInfo->GetDescription() : "Unknown Unit Type";
-#else
 							strTemp = GC.getUnitInfo(pDefender->getUnitType())->GetDescription();
-#endif
 							switch(targetType)
 							{
 							case AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT:
@@ -2323,11 +2260,7 @@ void CvTacticalAI::PlotMovesToSafety(bool bCombatUnits)
 	m_CurrentMoveUnits.clear();
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -2406,11 +2339,7 @@ void CvTacticalAI::PlotRepositionMoves()
 	m_CurrentMoveUnits.clear();
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -2443,11 +2372,7 @@ void CvTacticalAI::PlotBarbarianMove(bool bAggressive)
 		m_CurrentMoveUnits.clear();
 
 		// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 		for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 		{
 			UnitHandle pUnit = m_pPlayer->getUnit(*it);
 			if(pUnit)
@@ -2474,11 +2399,7 @@ void CvTacticalAI::PlotBarbarianCivilianEscortMove()
 	{
 		m_CurrentMoveUnits.clear();
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 		for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 		{
 			UnitHandle pUnit = m_pPlayer->getUnit(*it);
 
@@ -2545,9 +2466,7 @@ void CvTacticalAI::PlotBarbarianPlunderTradeUnitMove(DomainTypes eDomain)
 /// Process units that we recruited out of operational moves.  Haven't used them, so let them go ahead with those moves
 void CvTacticalAI::PlotOperationalArmyMoves()
 {
-#ifndef AUI_WARNING_FIXES
 	list<int>::iterator it;
-#endif
 
 	// Update all operations (moved down - previously was in the PlayerAI object)
 	CvAIOperation* nextOp = NULL;
@@ -2915,11 +2834,7 @@ void CvTacticalAI::PlotHealMoves()
 	CvTacticalUnit unit;
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -3096,11 +3011,7 @@ void CvTacticalAI::PlotAirInterceptMoves()
 	CvTacticalDominanceZone *pZone;
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -3153,11 +3064,7 @@ void CvTacticalAI::PlotAirSweepMoves()
 	CvTacticalDominanceZone *pZone;
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit && (pUnit->getDamage() * 2) < GC.getMAX_HIT_POINTS())
@@ -3308,11 +3215,7 @@ void CvTacticalAI::PlotDefensiveAirlifts()
 	if(pCity && pCity->getOwner() == m_pPlayer->GetID() && pZone->GetTerritoryType() == TACTICAL_TERRITORY_FRIENDLY && pCity->CanAirlift()&& pZone->GetEnemyUnitCount() > 0)
 	{
 		// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 		for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 		{
 			UnitHandle pUnit = m_pPlayer->getUnit(*it);
 			if(pUnit)
@@ -3346,11 +3249,7 @@ void CvTacticalAI::PlotDefensiveAirlifts()
 
 	// Mark units processed
 	vector<int>::const_iterator unitIt;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (unitIt = aProcessedUnits.begin(); unitIt != aProcessedUnits.end(); ++unitIt)
-#else
 	for (unitIt = aProcessedUnits.begin(); unitIt != aProcessedUnits.end(); unitIt++)
-#endif
 	{
 		UnitProcessed(*unitIt);
 	}
@@ -3364,11 +3263,7 @@ void CvTacticalAI::PlotEscortEmbarkedMoves()
 	CvTacticalUnit unit;
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -3505,28 +3400,6 @@ void CvTacticalAI::PlotExploitFlanksMoves()
 	m_TempTargets.clear();
 
 	// Loop through unit targets finding attack for this turn
-#ifdef AUI_ITERATORIZE
-	for (TacticalList::iterator it = m_ZoneTargets.begin(); it != m_ZoneTargets.end(); ++it)
-	{
-		if (it->GetTargetType() == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT ||
-			it->GetTargetType() == AI_TACTICAL_TARGET_MEDIUM_PRIORITY_UNIT ||
-			it->GetTargetType() == AI_TACTICAL_TARGET_LOW_PRIORITY_UNIT)
-		{
-			m_pMap->ClearDynamicFlags();
-			pTarget = GC.getMap().plot(it->GetTargetX(), it->GetTargetY());
-			m_pMap->SetTargetFlankBonusCells(pTarget);
-
-			bAttackMade = ExecuteFlankAttack(*it);
-			if (bAttackMade)
-			{
-				bAttackUnderway = true;
-			}
-
-			// No attack, see if we can set one up on this target later
-			else
-			{
-				m_TempTargets.push_back(*it);
-#else
 	for(unsigned int iI = 0; iI < m_ZoneTargets.size(); iI++)
 	{
 		if(m_ZoneTargets[iI].GetTargetType() == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT ||
@@ -3547,7 +3420,6 @@ void CvTacticalAI::PlotExploitFlanksMoves()
 			else
 			{
 				m_TempTargets.push_back(m_ZoneTargets[iI]);
-#endif
 			}
 		}
 	}
@@ -3720,11 +3592,7 @@ void CvTacticalAI::PlotWithdrawMoves()
 	CvTacticalDominanceZone* pZone = m_pMap->GetZone(m_iCurrentZoneIndex);
 
 	// Loop through all recruited units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -3863,11 +3731,7 @@ void CvTacticalAI::ReviewUnassignedUnits()
 	list<int>::iterator it;
 
 	// Loop through all remaining units
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -3974,26 +3838,12 @@ void CvTacticalAI::PlotSingleHexOperationMoves(CvAIEscortedOperation* pOperation
 								ExecuteMoveToPlot(pCivilian, pPlot);
 								if(GC.getLogging() && GC.getAILogging())
 								{
-#ifdef AUI_WARNING_FIXES
-									CvString strTemp = "";
-									CvString strLogString;
-									CvUnitEntry* pTempUnitInfo = GC.getUnitInfo(pEscort->getUnitType());
-									if (pTempUnitInfo)
-										strTemp = pTempUnitInfo->GetDescription();
-#else
 									CvString strTemp;
 									CvString strLogString;
 									strTemp = GC.getUnitInfo(pEscort->getUnitType())->GetDescription();
-#endif
 									strLogString.Format("Moving escorting %s to open hex, Open hex X: %d, Open hex Y: %d, X: %d, Y: %d", strTemp.GetCString(), pPlot->getX(), pPlot->getY(), pEscort->getX(), pEscort->getY());
 									LogTacticalMessage(strLogString);
-#ifdef AUI_WARNING_FIXES
-									pTempUnitInfo = GC.getUnitInfo(pCivilian->getUnitType());
-									if (pTempUnitInfo)
-										strTemp = pTempUnitInfo->GetDescription();
-#else
 									strTemp = GC.getUnitInfo(pCivilian->getUnitType())->GetDescription();
-#endif
 									strLogString.Format("Moving %s to open hex, Open hex X: %d, Open hex Y: %d, X: %d, Y: %d", strTemp.GetCString(), pPlot->getX(), pPlot->getY(), pCivilian->getX(), pCivilian->getY());
 									LogTacticalMessage(strLogString);
 								}
@@ -5000,19 +4850,11 @@ void CvTacticalAI::ExecuteGatherMoves(CvArmyAI* pArmy)
 
 	int iUnitsToPlace = iUnits;
 
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_TempTargets.begin(); it != m_TempTargets.end() && !bDone; ++it)
-	{
-		eTargetType = it->GetTargetType();
-
-		pLoopPlot = GC.getMap().plot(it->GetTargetX(), it->GetTargetY());
-#else
 	for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 	{
 		eTargetType = m_TempTargets[iI].GetTargetType();
 
 		pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 		
 		// Don't use if there's already a unit not in the army here
 		UnitHandle pUnitAlreadyThere = pLoopPlot->getBestDefender(NO_PLAYER);
@@ -5020,15 +4862,6 @@ void CvTacticalAI::ExecuteGatherMoves(CvArmyAI* pArmy)
 		{
 			if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, false /*bMustBeRangedUnit*/))
 			{
-#ifdef AUI_ITERATORIZE
-				for (std::vector<CvTacticalUnit>::const_iterator it2 = m_CurrentMoveUnits.begin(); it2 != m_CurrentMoveUnits.end(); ++it2)
-				{
-					CvBlockingUnit block;
-					block.SetUnitID(it2->GetID());
-					block.SetPlot(pLoopPlot);
-					block.SetNumChoices((int)m_CurrentMoveUnits.size());
-					block.SetDistanceToTarget(it2->GetMovesToTarget());
-#else
 				for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 				{
 					CvBlockingUnit block;
@@ -5036,7 +4869,6 @@ void CvTacticalAI::ExecuteGatherMoves(CvArmyAI* pArmy)
 					block.SetPlot(pLoopPlot);
 					block.SetNumChoices((int)m_CurrentMoveUnits.size());
 					block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 					m_PotentialBlocks.push_back(block);
 				}
 				iUnitsToPlace--;
@@ -5083,11 +4915,7 @@ void CvTacticalAI::ExecuteFormationMoves(CvArmyAI* pArmy, CvPlot *pClosestCurren
 
 	int iMeleeUnits = 0;
 	int iRangedUnits = 0;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_OperationUnits.begin(); it != m_OperationUnits.end(); ++it)
-#else
 	for(it = m_OperationUnits.begin(); it != m_OperationUnits.end(); it++)
-#endif
 	{
 		CvUnit *pOpUnit = m_pPlayer->getUnit(it->GetUnitID());
 		if (pOpUnit->IsCanAttackRanged())
@@ -5120,30 +4948,18 @@ void CvTacticalAI::ExecuteFormationMoves(CvArmyAI* pArmy, CvPlot *pClosestCurren
 		// First loop for melee units who should be out front
 		int iMeleeUnitsToPlace = iMeleeUnits;
 		bool bDone = false;
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_TempTargets.begin(); it2 != m_TempTargets.end() && !bDone; ++it2)
-		{
-			eTargetType = it2->GetTargetType();
-
-			pLoopPlot = GC.getMap().plot(it2->GetTargetX(), it2->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			eTargetType = m_TempTargets[iI].GetTargetType();
 
 			pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 
 			// Don't use if there's already someone here
 			if (!pLoopPlot->getBestDefender(NO_PLAYER))
 			{
 				if(FindClosestOperationUnit(pLoopPlot, false /*bSafeForRanged*/, false /*bMustBeRangedUnit*/))
 				{
-#ifdef AUI_ITERATORIZE
-					UnitHandle pInnerUnit = m_pPlayer->getUnit(m_CurrentMoveUnits.begin()->GetID());
-#else
 					UnitHandle pInnerUnit = m_pPlayer->getUnit(m_CurrentMoveUnits[0].GetID());
-#endif
 					bool bMoveWasSafe;
 					MoveToUsingSafeEmbark(pInnerUnit, pLoopPlot, bMoveWasSafe);
 					pInnerUnit->finishMoves();
@@ -5176,19 +4992,11 @@ void CvTacticalAI::ExecuteFormationMoves(CvArmyAI* pArmy, CvPlot *pClosestCurren
 		// Second loop for ranged units
 		int iRangedUnitsToPlace = iRangedUnits;
 		bDone = false;
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_TempTargets.begin(); it2 != m_TempTargets.end() && !bDone; ++it2)
-		{
-			eTargetType = it2->GetTargetType();
-
-			pLoopPlot = GC.getMap().plot(it2->GetTargetX(), it2->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			eTargetType = m_TempTargets[iI].GetTargetType();
 
 			pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
 			{
 				// Don't use if there's already someone here
@@ -5196,11 +5004,7 @@ void CvTacticalAI::ExecuteFormationMoves(CvArmyAI* pArmy, CvPlot *pClosestCurren
 				{
 					if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, true /*bMustBeRangedUnit*/))
 					{
-#ifdef AUI_ITERATORIZE
-						UnitHandle pInnerUnit = m_pPlayer->getUnit(m_CurrentMoveUnits.begin()->GetID());
-#else
 						UnitHandle pInnerUnit = m_pPlayer->getUnit(m_CurrentMoveUnits[0].GetID());
-#endif
 						bool bMoveWasSafe;
 						MoveToUsingSafeEmbark(pInnerUnit, pLoopPlot, bMoveWasSafe);
 						pInnerUnit->finishMoves();
@@ -5221,30 +5025,18 @@ void CvTacticalAI::ExecuteFormationMoves(CvArmyAI* pArmy, CvPlot *pClosestCurren
 		}
 
 		// Third loop for ranged units we couldn't put in an ideal spot
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_TempTargets.begin(); it2 != m_TempTargets.end() && !bDone; ++it2)
-		{
-			eTargetType = it2->GetTargetType();
-
-			pLoopPlot = GC.getMap().plot(it2->GetTargetX(), it2->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			eTargetType = m_TempTargets[iI].GetTargetType();
 
 			pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 
 			// Don't use if there's already someone here
 			if (!pLoopPlot->getBestDefender(NO_PLAYER))
 			{
 				if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, true /*bMustBeRangedUnit*/))
 				{
-#ifdef AUI_ITERATORIZE
-					UnitHandle pInnerUnit = m_pPlayer->getUnit(m_CurrentMoveUnits.begin()->GetID());
-#else
 					UnitHandle pInnerUnit = m_pPlayer->getUnit(m_CurrentMoveUnits[0].GetID());
-#endif
 					bool bMoveWasSafe;
 					MoveToUsingSafeEmbark(pInnerUnit, pLoopPlot, bMoveWasSafe);
 					pInnerUnit->finishMoves();
@@ -5570,11 +5362,7 @@ void CvTacticalAI::ExecuteNavalFormationMoves(CvArmyAI* pArmy, CvPlot* pTurnTarg
 
 	int iNavalUnits = 0;
 	int iEscortedUnits = 0;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_OperationUnits.begin(); it != m_OperationUnits.end(); ++it)
-#else
 	for(it = m_OperationUnits.begin(); it != m_OperationUnits.end(); it++)
-#endif
 	{
 		CvUnit *pOpUnit = m_pPlayer->getUnit(it->GetUnitID());
 		if (pOpUnit)
@@ -5628,26 +5416,11 @@ void CvTacticalAI::ExecuteNavalFormationMoves(CvArmyAI* pArmy, CvPlot* pTurnTarg
 		bool bDone = false;
 		int iMostUnitsToPlace = iMostUnits;
 
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_TempTargets.begin(); it2 != m_TempTargets.end() && !bDone; ++it2)
-		{
-			pLoopPlot = GC.getMap().plot(it2->GetTargetX(), it2->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 			if(FindClosestNavalOperationUnit(pLoopPlot, bMoreEscorted))
 			{
-#ifdef AUI_ITERATORIZE
-				for (std::vector<CvTacticalUnit>::const_iterator it3 = m_CurrentMoveUnits.begin(); it3 != m_CurrentMoveUnits.end(); ++it3)
-				{
-					CvBlockingUnit block;
-					block.SetUnitID(it3->GetID());
-					block.SetPlot(pLoopPlot);
-					block.SetNumChoices((int)m_CurrentMoveUnits.size());
-					block.SetDistanceToTarget(it3->GetMovesToTarget());
-#else
 				for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 				{
 					CvBlockingUnit block;
@@ -5655,7 +5428,6 @@ void CvTacticalAI::ExecuteNavalFormationMoves(CvArmyAI* pArmy, CvPlot* pTurnTarg
 					block.SetPlot(pLoopPlot);
 					block.SetNumChoices((int)m_CurrentMoveUnits.size());
 					block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 					m_PotentialBlocks.push_back(block);
 				}
 				iMostUnitsToPlace--;
@@ -5687,17 +5459,10 @@ void CvTacticalAI::ExecuteNavalFormationMoves(CvArmyAI* pArmy, CvPlot* pTurnTarg
 			m_TempTargets.clear();
 			CvTacticalTarget temp;
 
-#ifdef AUI_ITERATORIZE
-			for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_ChosenBlocks.begin(); it2 != m_ChosenBlocks.end(); ++it2)
-			{
-				temp.SetTargetX(it2->GetPlot()->getX());
-				temp.SetTargetY(it2->GetPlot()->getY());
-#else
 			for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 			{
 				temp.SetTargetX(m_ChosenBlocks[iI].GetPlot()->getX());
 				temp.SetTargetY(m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 				m_TempTargets.push_back(temp);
 			}
 
@@ -5705,26 +5470,11 @@ void CvTacticalAI::ExecuteNavalFormationMoves(CvArmyAI* pArmy, CvPlot* pTurnTarg
 			bDone = false;
 			int iLeastUnitsToPlace = iLeastUnits;
 
-#ifdef AUI_ITERATORIZE
-			for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_TempTargets.begin(); it2 != m_TempTargets.end() && !bDone; ++it2)
-			{
-				pLoopPlot = GC.getMap().plot(it2->GetTargetX(), it2->GetTargetY());
-#else
 			for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 			{
 				pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 				if(FindClosestNavalOperationUnit(pLoopPlot, !bMoreEscorted))
 				{
-#ifdef AUI_ITERATORIZE
-					for (std::vector<CvTacticalUnit>::const_iterator it3 = m_CurrentMoveUnits.begin(); it3 != m_CurrentMoveUnits.end(); ++it3)
-					{
-						CvBlockingUnit block;
-						block.SetUnitID(it3->GetID());
-						block.SetPlot(pLoopPlot);
-						block.SetNumChoices((int)m_CurrentMoveUnits.size());
-						block.SetDistanceToTarget(it3->GetMovesToTarget());
-#else
 					for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 					{
 						CvBlockingUnit block;
@@ -5732,7 +5482,6 @@ void CvTacticalAI::ExecuteNavalFormationMoves(CvArmyAI* pArmy, CvPlot* pTurnTarg
 						block.SetPlot(pLoopPlot);
 						block.SetNumChoices((int)m_CurrentMoveUnits.size());
 						block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 						m_PotentialBlocks.push_back(block);
 					}
 					iLeastUnitsToPlace--;
@@ -5937,11 +5686,7 @@ void CvTacticalAI::IdentifyPriorityBarbarianTargets()
 	CvPlot* pLoopPlot;
 	CvTacticalTarget* pTarget;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getMap().numPlots(); iI++)
-#else
 	for(int iI = 0; iI < GC.getMap().numPlots(); iI++)
-#endif
 	{
 		pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
 		if(pLoopPlot->getImprovementType() == GC.getBARBARIAN_CAMP_IMPROVEMENT())
@@ -6277,10 +6022,6 @@ void CvTacticalAI::ExecuteAttack(CvTacticalTarget* pTarget, CvPlot* pTargetPlot,
 	// Start by applying damage from city bombards
 	for(unsigned int iI = 0; iI < m_CurrentMoveCities.size() && iDamageRemaining > 0; iI++)
 	{
-#ifdef DEL_RANGED_COUNTERATTACKS
-		if (!bInflictWhatWeTake || m_CurrentMoveCities[iI].GetExpectedTargetDamage() >= m_CurrentMoveCities[iI].GetExpectedSelfDamage())
-		{
-#endif
 		CvCity* pCity = m_pPlayer->getCity(m_CurrentMoveCities[iI].GetID());
 		if(pCity != NULL)
 		{
@@ -6294,9 +6035,6 @@ void CvTacticalAI::ExecuteAttack(CvTacticalTarget* pTarget, CvPlot* pTargetPlot,
 			// Subtract off expected damage
 			iDamageRemaining -= m_CurrentMoveCities[iI].GetExpectedTargetDamage();
 		}
-#ifdef DEL_RANGED_COUNTERATTACKS
-		}
-#endif
 	}
 
 	// First loop is ranged units only
@@ -6427,11 +6165,7 @@ void CvTacticalAI::ExecuteAttack(CvTacticalTarget* pTarget, CvPlot* pTargetPlot,
 						{
 							// Find spaces adjacent to target we can move into with MP left
 							std::vector<CvPlot *>::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-							for (it = plotList.begin(); it != plotList.end(); ++it)
-#else
 							for (it = plotList.begin(); it != plotList.end(); it++)
-#endif
 							{
 								if (TurnsToReachTarget(pUnit, *it, false /*bReusePaths*/, false /*bIgnoreUnits*/, true /*bIgnoreStacking*/) == 0)
 								{
@@ -6976,19 +6710,11 @@ void CvTacticalAI::ExecuteBarbarianCivilianEscortMove()
 					pCivilian->finishMoves();
 					UnitProcessed(pCivilian->GetID());
 				}
-#ifdef AUI_WARNING_FIXES
-				else if (pCurrent)
-#else
 				else
-#endif
 				{
 					if(pCurrent->getNumUnits() > 1)
 					{
-#ifdef AUI_WARNING_FIXES
-						for (uint iJ = 0; iJ < pCurrent->getNumUnits(); iJ++)
-#else
 						for(int iJ = 0; iJ < pCurrent->getNumUnits(); iJ++)
-#endif
 						{
 							pLoopUnit = pCurrent->getUnitByIndex(iJ);
 							if(pLoopUnit->GetID() != pCivilian->GetID() &&
@@ -7471,11 +7197,7 @@ bool CvTacticalAI::ExecuteSafeBombards(CvTacticalTarget& kTarget)
 	// If so, bombs away!
 	m_CurrentMoveUnits.clear();
 	list<int>::iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit && pUnit->IsCanAttackRanged() && !pUnit->isOutOfAttacks())
@@ -7528,9 +7250,6 @@ bool CvTacticalAI::ExecuteSafeBombards(CvTacticalTarget& kTarget)
 	// For each plot that we can bombard from that the enemy can't attack, try and move a ranged unit there.
 	// If so, make that move and mark that tile as blocked with our unit.  If unit has movement left, queue up an attack
 	int iDX, iDY;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-#endif
 	CvPlot* pLoopPlot;
 	int iPlotIndex;
 	CvTacticalAnalysisCell* pCell;
@@ -7539,32 +7258,15 @@ bool CvTacticalAI::ExecuteSafeBombards(CvTacticalTarget& kTarget)
 	{
 		int iRange = m_pMap->GetBestFriendlyRange();
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		for (iDY = -iRange; iDY <= iRange; iDY++)
-		{
-			iMaxDX = iRange - MAX(0, iDY);
-			for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 		for(iDX = -(iRange); iDX <= iRange; iDX++)
 		{
 			for(iDY = -(iRange); iDY <= iRange; iDY++)
-#endif
 			{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				if (iDX == 0 && iDY == 0)
-					continue;
-#endif
 				pLoopPlot = plotXY(kTarget.GetTargetX(), kTarget.GetTargetY(), iDX, iDY);
 				if(pLoopPlot != NULL)
 				{
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-					int iDistance = hexDistance(iDX, iDY);
-#else
 					int iDistance = plotDistance(pLoopPlot->getX(), pLoopPlot->getY(), kTarget.GetTargetX(), kTarget.GetTargetY());
-#endif
-#ifndef AUI_HEXSPACE_DX_LOOPS
 					if(iDistance > 0 && iDistance <= iRange)
-#endif
 					{
 						iPlotIndex = GC.getMap().plotNum(pLoopPlot->getX(), pLoopPlot->getY());
 						pCell = m_pMap->GetCell(iPlotIndex);
@@ -7663,9 +7365,6 @@ bool CvTacticalAI::ExecuteOneProtectedBombard(CvTacticalTarget& kTarget)
 {
 	UnitHandle pFirstAttacker;
 	int iDX, iDY;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-#endif
 	CvPlot* pAttackPlot;
 	int iPlotIndex;
 	CvTacticalAnalysisCell* pCell;
@@ -7695,32 +7394,15 @@ bool CvTacticalAI::ExecuteOneProtectedBombard(CvTacticalTarget& kTarget)
 	m_TempTargets.clear();
 
 	// Build a list of all plots that have LOS to target where no enemy unit is adjacent
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	for (iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 	for(iDX = -(iRange); iDX <= iRange; iDX++)
 	{
 		for(iDY = -(iRange); iDY <= iRange; iDY++)
-#endif
 		{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-			if (iDY == 0 && iDX == 0)
-				continue;
-#endif
 			pAttackPlot = plotXY(kTarget.GetTargetX(), kTarget.GetTargetY(), iDX, iDY);
 			if(pAttackPlot != NULL)
 			{
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-				int iPlotDistance = hexDistance(iDX, iDY);
-#else
 				int iPlotDistance = plotDistance(pAttackPlot->getX(), pAttackPlot->getY(), kTarget.GetTargetX(), kTarget.GetTargetY());
-#endif
-#ifndef AUI_HEXSPACE_DX_LOOPS
 				if(iPlotDistance > 0 && iPlotDistance <= iRange)
-#endif
 				{
 					iPlotIndex = GC.getMap().plotNum(pAttackPlot->getX(), pAttackPlot->getY());
 					pCell = m_pMap->GetCell(iPlotIndex);
@@ -7794,64 +7476,31 @@ bool CvTacticalAI::ExecuteOneProtectedBombard(CvTacticalTarget& kTarget)
 	std::stable_sort(m_TempTargets.begin(), m_TempTargets.end());
 
 	// Have to rebuild blocking position info for this specific spot
-#ifdef AUI_ITERATORIZE
-	pAttackPlot = GC.getMap().plot(m_TempTargets.begin()->GetTargetX(), m_TempTargets.begin()->GetTargetY());
-#else
 	pAttackPlot = GC.getMap().plot(m_TempTargets[0].GetTargetX(), m_TempTargets[0].GetTargetY());
-#endif
-#ifdef AUI_WARNING_FIXES
-	if (!pAttackPlot)
-		return false;
-#endif
 	int iPlotDistance = plotDistance(pAttackPlot->getX(), pAttackPlot->getY(), kTarget.GetTargetX(), kTarget.GetTargetY());
 	bool bHaveLOS = pAttackPlot->canSeePlot(pTargetPlot, m_pPlayer->getTeam(), iRange, NO_DIRECTION);
 	if(FindClosestUnit(pAttackPlot, 0, false/*bMustHaveHalfHP*/, true /*bMustBeRangedUnit*/, iPlotDistance, !bHaveLOS, false/*bMustBeMeleeUnit*/,  false/*bIgnoreUnits*/, pTargetPlot) ||
 	        FindClosestUnit(pAttackPlot, 1, false/*bMustHaveHalfHP*/, true /*bMustBeRangedUnit*/, iPlotDistance, !bHaveLOS, false/*bMustBeMeleeUnit*/,  false/*bIgnoreUnits*/, pTargetPlot))
 	{
-#ifdef AUI_ITERATORIZE
-		int iAttackingUnitID = m_CurrentMoveUnits.begin()->GetID();
-#else
 		int iAttackingUnitID = m_CurrentMoveUnits[0].GetID();
-#endif
-#ifdef AUI_WARNING_FIXES
-		if(CanCoverFromEnemy(pAttackPlot, iNumUnitsRequiredToCover, iAttackingUnitID))
-#else
 		if(pAttackPlot && CanCoverFromEnemy(pAttackPlot, iNumUnitsRequiredToCover, iAttackingUnitID))
-#endif
 		{
 			// Make each blocking move
-#ifdef AUI_ITERATORIZE
-			for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-			{
-				CvUnit* pChosenUnit = m_pPlayer->getUnit(it->GetUnitID());
-				if (pChosenUnit)
-				{
-					if (pChosenUnit->plot() != it->GetPlot())
-#else
 			for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 			{
 				CvUnit* pChosenUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
 				if(pChosenUnit)
 				{
 					if (pChosenUnit->plot() != m_ChosenBlocks[iI].GetPlot())
-#endif
 					{
 						if(GC.getLogging() && GC.getAILogging())
 						{
 							CvString strMsg;
 							strMsg.Format("Moving to cover a protected bombard with %s, X: %d, Y: %d", pChosenUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-								it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 								m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 							LogTacticalMessage(strMsg, false);
 						}
-#ifdef AUI_ITERATORIZE
-						pChosenUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 						pChosenUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 					}
 					else if (pChosenUnit->canPillage(pChosenUnit->plot()) && pChosenUnit->getDamage() > 0)
 					{
@@ -7860,11 +7509,7 @@ bool CvTacticalAI::ExecuteOneProtectedBombard(CvTacticalTarget& kTarget)
 						{
 							CvString strMsg;
 							strMsg.Format("Pillaging during a protected bombard with %s, X: %d, Y: %d", pChosenUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-								it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 								m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 							LogTacticalMessage(strMsg, false);
 						}
 					}
@@ -7875,11 +7520,7 @@ bool CvTacticalAI::ExecuteOneProtectedBombard(CvTacticalTarget& kTarget)
 						{
 							CvString strMsg;
 							strMsg.Format("Fortifying during a protected bombard with %s, X: %d, Y: %d", pChosenUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-								it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 								m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 							LogTacticalMessage(strMsg, false);
 						}
 					}
@@ -7889,11 +7530,7 @@ bool CvTacticalAI::ExecuteOneProtectedBombard(CvTacticalTarget& kTarget)
 						{
 							CvString strMsg;
 							strMsg.Format("Sitting during a protected bombard with %s, X: %d, Y: %d", pChosenUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-								it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 								m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 							LogTacticalMessage(strMsg, false);
 						}
 					}
@@ -8024,15 +7661,9 @@ bool CvTacticalAI::ExecuteFlankAttack(CvTacticalTarget& kTarget)
 		{
 			// Compute best way to fill the hexes
 			m_PotentialBlocks.clear();
-#ifdef AUI_ITERATORIZE
-			for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_TempTargets.begin(); it != m_TempTargets.end(); ++it)
-			{
-				pLoopPlot = GC.getMap().plot(it->GetTargetX(), it->GetTargetY());
-#else
 			for(unsigned int iI = 0; iI < m_TempTargets.size(); iI++)
 			{
 				pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 				if(!FindClosestUnit(pLoopPlot, 1, false/*bMustHaveHalfHP*/, false /*bMustBeRangedUnit*/, 0 /*iRangeRequired*/, false /*bNeedsIgnoreLOS*/, true /*bMustBeMeleeUnit*/))
 				{
 					iFillableHexes--;
@@ -8044,15 +7675,6 @@ bool CvTacticalAI::ExecuteFlankAttack(CvTacticalTarget& kTarget)
 				else
 				{
 					// Save off the units that could get here
-#ifdef AUI_ITERATORIZE
-					for (std::vector<CvTacticalUnit>::const_iterator it2 = m_CurrentMoveUnits.begin(); it2 != m_CurrentMoveUnits.end(); ++it2)
-					{
-						CvBlockingUnit block;
-						block.SetUnitID(it2->GetID());
-						block.SetPlot(pLoopPlot);
-						block.SetNumChoices((int)m_CurrentMoveUnits.size());
-						block.SetDistanceToTarget(it2->GetMovesToTarget());
-#else
 					for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 					{
 						CvBlockingUnit block;
@@ -8060,7 +7682,6 @@ bool CvTacticalAI::ExecuteFlankAttack(CvTacticalTarget& kTarget)
 						block.SetPlot(pLoopPlot);
 						block.SetNumChoices((int)m_CurrentMoveUnits.size());
 						block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 						m_PotentialBlocks.push_back(block);
 					}
 				}
@@ -8069,50 +7690,29 @@ bool CvTacticalAI::ExecuteFlankAttack(CvTacticalTarget& kTarget)
 			if(AssignFlankingUnits(iFillableHexes))
 			{
 				// Make moves up into hexes
-#ifdef AUI_ITERATORIZE
-				for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-				{
-					CvUnit* pUnit = m_pPlayer->getUnit(it->GetUnitID());
-					if (pUnit)
-					{
-						if (pUnit->plot() != it->GetPlot())
-#else
 				for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 				{
 					CvUnit* pUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
 					if(pUnit)
 					{
 						if(pUnit->plot() == m_ChosenBlocks[iI].GetPlot())
-#endif
 						{
 							if(GC.getLogging() && GC.getAILogging())
 							{
 								CvString strMsg;
 								strMsg.Format("Already in a flanking position with %s, X: %d, Y: %d", pUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-											  it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 								              m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 								LogTacticalMessage(strMsg, false);
 							}
 						}
 						else
 						{
-#ifdef AUI_ITERATORIZE
-							pUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 							pUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 							if(GC.getLogging() && GC.getAILogging())
 							{
 								CvString strMsg;
 								strMsg.Format("Moving into a flanking position with %s, X: %d, Y: %d", pUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-											  it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 								              m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 								LogTacticalMessage(strMsg, false);
 							}
 
@@ -8160,11 +7760,7 @@ void CvTacticalAI::ExecuteCloseOnTarget(CvTacticalTarget& kTarget, CvTacticalDom
 	m_OperationUnits.clear();
 	m_GeneralsToMove.clear();
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -8223,32 +7819,14 @@ void CvTacticalAI::ExecuteCloseOnTarget(CvTacticalTarget& kTarget, CvTacticalDom
 
 		// First loop for ranged unit spots
 		bool bDone = false;
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it3 = m_TempTargets.begin(); it3 != m_TempTargets.end(); ++it3)
-		{
-			AITacticalTargetType eTargetType = it3->GetTargetType();
-			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
-			{
-				CvPlot* pLoopPlot = GC.getMap().plot(it3->GetTargetX(), it3->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			AITacticalTargetType eTargetType = m_TempTargets[iI].GetTargetType();
 			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
 			{
 				CvPlot* pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 				if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, true /*bMustBeRangedUnit*/))
 				{
-#ifdef AUI_ITERATORIZE
-					for (std::vector<CvTacticalUnit>::const_iterator it2 = m_CurrentMoveUnits.begin(); it2 != m_CurrentMoveUnits.end(); ++it2)
-					{
-						CvBlockingUnit block;
-						block.SetUnitID(it2->GetID());
-						block.SetPlot(pLoopPlot);
-						block.SetNumChoices((int)m_CurrentMoveUnits.size());
-						block.SetDistanceToTarget(it2->GetMovesToTarget());
-#else
 					for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 					{
 						CvBlockingUnit block;
@@ -8256,7 +7834,6 @@ void CvTacticalAI::ExecuteCloseOnTarget(CvTacticalTarget& kTarget, CvTacticalDom
 						block.SetPlot(pLoopPlot);
 						block.SetNumChoices((int)m_CurrentMoveUnits.size());
 						block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 						m_PotentialBlocks.push_back(block);
 					}
 
@@ -8276,32 +7853,14 @@ void CvTacticalAI::ExecuteCloseOnTarget(CvTacticalTarget& kTarget, CvTacticalDom
 		iMeleeUnits += iRangedUnitsToPlace;
 		iMeleeUnitsToPlace += iRangedUnitsToPlace;
 		bDone = false;
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it3 = m_TempTargets.begin(); it3 != m_TempTargets.end(); ++it3)
-		{
-			AITacticalTargetType eTargetType = it3->GetTargetType();
-			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
-			{
-				CvPlot* pLoopPlot = GC.getMap().plot(it3->GetTargetX(), it3->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			AITacticalTargetType eTargetType = m_TempTargets[iI].GetTargetType();
 			if (eTargetType != AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
 			{
 				CvPlot* pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 				if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, false /*bMustBeRangedUnit*/))
 				{
-#ifdef AUI_ITERATORIZE
-					for (std::vector<CvTacticalUnit>::const_iterator it2 = m_CurrentMoveUnits.begin(); it2 != m_CurrentMoveUnits.end(); ++it2)
-					{
-						CvBlockingUnit block;
-						block.SetUnitID(it2->GetID());
-						block.SetPlot(pLoopPlot);
-						block.SetNumChoices((int)m_CurrentMoveUnits.size());
-						block.SetDistanceToTarget(it2->GetMovesToTarget());
-#else
 					for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 					{
 						CvBlockingUnit block;
@@ -8309,7 +7868,6 @@ void CvTacticalAI::ExecuteCloseOnTarget(CvTacticalTarget& kTarget, CvTacticalDom
 						block.SetPlot(pLoopPlot);
 						block.SetNumChoices((int)m_CurrentMoveUnits.size());
 						block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 						m_PotentialBlocks.push_back(block);
 					}
 
@@ -8346,11 +7904,7 @@ void CvTacticalAI::ExecuteHedgehogDefense(CvTacticalTarget& kTarget, CvTacticalD
 	m_OperationUnits.clear();
 	m_GeneralsToMove.clear();
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(*it);
 		if(pUnit)
@@ -8405,32 +7959,14 @@ void CvTacticalAI::ExecuteHedgehogDefense(CvTacticalTarget& kTarget, CvTacticalD
 
 		// First loop for ranged unit spots
 		bool bDone = false;
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it3 = m_TempTargets.begin(); it3 != m_TempTargets.end() && !bDone; ++it3)
-		{
-			AITacticalTargetType eTargetType = it3->GetTargetType();
-			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
-			{
-				CvPlot* pLoopPlot = GC.getMap().plot(it3->GetTargetX(), it3->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			AITacticalTargetType eTargetType = m_TempTargets[iI].GetTargetType();
 			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
 			{
 				CvPlot* pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 				if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, true /*bMustBeRangedUnit*/))
 				{
-#ifdef AUI_ITERATORIZE
-					for (std::vector<CvTacticalUnit>::const_iterator it2 = m_CurrentMoveUnits.begin(); it2 != m_CurrentMoveUnits.end(); ++it2)
-					{
-						CvBlockingUnit block;
-						block.SetUnitID(it2->GetID());
-						block.SetPlot(pLoopPlot);
-						block.SetNumChoices((int)m_CurrentMoveUnits.size());
-						block.SetDistanceToTarget(it2->GetMovesToTarget());
-#else
 					for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 					{
 						CvBlockingUnit block;
@@ -8438,7 +7974,6 @@ void CvTacticalAI::ExecuteHedgehogDefense(CvTacticalTarget& kTarget, CvTacticalD
 						block.SetPlot(pLoopPlot);
 						block.SetNumChoices((int)m_CurrentMoveUnits.size());
 						block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 						m_PotentialBlocks.push_back(block);
 					}
 
@@ -8458,32 +7993,14 @@ void CvTacticalAI::ExecuteHedgehogDefense(CvTacticalTarget& kTarget, CvTacticalD
 		iMeleeUnits += iRangedUnitsToPlace;
 		iMeleeUnitsToPlace += iRangedUnitsToPlace;
 		bDone = false;
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvTacticalTarget, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it3 = m_TempTargets.begin(); it3 != m_TempTargets.end() && !bDone; ++it3)
-		{
-			AITacticalTargetType eTargetType = it3->GetTargetType();
-			if (eTargetType == AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
-			{
-				CvPlot* pLoopPlot = GC.getMap().plot(it3->GetTargetX(), it3->GetTargetY());
-#else
 		for(unsigned int iI = 0; iI < m_TempTargets.size() && !bDone; iI++)
 		{
 			AITacticalTargetType eTargetType = m_TempTargets[iI].GetTargetType();
 			if (eTargetType != AI_TACTICAL_TARGET_HIGH_PRIORITY_UNIT)
 			{
 				CvPlot* pLoopPlot = GC.getMap().plot(m_TempTargets[iI].GetTargetX(), m_TempTargets[iI].GetTargetY());
-#endif
 				if(FindClosestOperationUnit(pLoopPlot, true /*bSafeForRanged*/, false /*bMustBeRangedUnit*/))
 				{
-#ifdef AUI_ITERATORIZE
-					for (std::vector<CvTacticalUnit>::const_iterator it2 = m_CurrentMoveUnits.begin(); it2 != m_CurrentMoveUnits.end(); ++it2)
-					{
-						CvBlockingUnit block;
-						block.SetUnitID(it2->GetID());
-						block.SetPlot(pLoopPlot);
-						block.SetNumChoices((int)m_CurrentMoveUnits.size());
-						block.SetDistanceToTarget(it2->GetMovesToTarget());
-#else
 					for(unsigned int jJ = 0; jJ < m_CurrentMoveUnits.size(); jJ++)
 					{
 						CvBlockingUnit block;
@@ -8491,7 +8008,6 @@ void CvTacticalAI::ExecuteHedgehogDefense(CvTacticalTarget& kTarget, CvTacticalD
 						block.SetPlot(pLoopPlot);
 						block.SetNumChoices((int)m_CurrentMoveUnits.size());
 						block.SetDistanceToTarget(m_CurrentMoveUnits[jJ].GetMovesToTarget());
-#endif
 						m_PotentialBlocks.push_back(block);
 					}
 
@@ -8556,21 +8072,6 @@ void CvTacticalAI::ExecuteWithdrawMoves()
 	CvCity* pNearestCity;
 	int iTurnsToReachTarget;
 
-#ifdef AUI_ITERATORIZE
-	for (std::vector<CvTacticalUnit>::iterator it = m_CurrentMoveUnits.begin(); it != m_CurrentMoveUnits.end(); ++it)
-	{
-		UnitHandle pUnit = m_pPlayer->getUnit(it->GetID());
-		if (pUnit)
-		{
-			// Compute moves to nearest city and use as sort criteria
-			pNearestCity = GC.getMap().findCity(pUnit->getX(), pUnit->getY(), m_pPlayer->GetID(), NO_TEAM, true /* bSameArea */);
-			if (pNearestCity != NULL)
-			{
-				iTurnsToReachTarget = TurnsToReachTarget(pUnit, pNearestCity->plot());
-				it->SetMovesToTarget(iTurnsToReachTarget);
-				it->SetAttackStrength(1000 - iTurnsToReachTarget);
-				it->SetHealthPercent(10, 10);
-#else
 	for(unsigned int iI = 0; iI < m_CurrentMoveUnits.size(); iI++)
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(m_CurrentMoveUnits[iI].GetID());
@@ -8584,7 +8085,6 @@ void CvTacticalAI::ExecuteWithdrawMoves()
 				m_CurrentMoveUnits[iI].SetMovesToTarget(iTurnsToReachTarget);
 				m_CurrentMoveUnits[iI].SetAttackStrength(1000-iTurnsToReachTarget);
 				m_CurrentMoveUnits[iI].SetHealthPercent(10,10);
-#endif
 			}
 		}
 	}
@@ -8593,15 +8093,9 @@ void CvTacticalAI::ExecuteWithdrawMoves()
 	std::stable_sort(m_CurrentMoveUnits.begin(), m_CurrentMoveUnits.end());
 
 	// Execute the moves
-#ifdef AUI_ITERATORIZE
-	for (std::vector<CvTacticalUnit>::iterator it = m_CurrentMoveUnits.begin(); it != m_CurrentMoveUnits.end(); ++it)
-	{
-		UnitHandle pUnit = m_pPlayer->getUnit(it->GetID());
-#else
 	for(unsigned int iI = 0; iI < m_CurrentMoveUnits.size(); iI++)
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(m_CurrentMoveUnits[iI].GetID());
-#endif
 		if(pUnit)
 		{
 			// Compute moves to nearest city and use as sort criteria
@@ -8611,11 +8105,7 @@ void CvTacticalAI::ExecuteWithdrawMoves()
 				MoveToEmptySpaceNearTarget(pUnit, pNearestCity->plot(), (pUnit->getDomainType()==DOMAIN_LAND));
 
 				pUnit->finishMoves();
-#ifdef AUI_ITERATORIZE
-				UnitProcessed(it->GetID(), pUnit->IsCombatUnit());
-#else
 				UnitProcessed(m_CurrentMoveUnits[iI].GetID(), pUnit->IsCombatUnit());
-#endif
 
 				if(GC.getLogging() && GC.getAILogging())
 				{
@@ -8632,15 +8122,9 @@ void CvTacticalAI::ExecuteWithdrawMoves()
 /// Move naval units on top of embarked units in danger
 void CvTacticalAI::ExecuteEscortEmbarkedMoves()
 {
-#ifdef AUI_ITERATORIZE
-	for (std::vector<CvTacticalUnit>::iterator it = m_CurrentMoveUnits.begin(); it != m_CurrentMoveUnits.end(); ++it)
-	{
-		UnitHandle pUnit = m_pPlayer->getUnit(it->GetID());
-#else
 	for(unsigned int iI = 0; iI < m_CurrentMoveUnits.size(); iI++)
 	{
 		UnitHandle pUnit = m_pPlayer->getUnit(m_CurrentMoveUnits[iI].GetID());
-#endif
 		if(pUnit)
 		{
 			CvPlot *pBestTarget = NULL;
@@ -8689,11 +8173,7 @@ void CvTacticalAI::ExecuteEscortEmbarkedMoves()
 			if (pBestTarget)
 			{
 				ExecuteMoveToPlot(pUnit, pBestTarget);
-#ifdef AUI_ITERATORIZE
-				UnitProcessed(it->GetID());
-#else
 				UnitProcessed(m_CurrentMoveUnits[iI].GetID());
-#endif
 
 				if(GC.getLogging() && GC.getAILogging())
 				{
@@ -8711,11 +8191,7 @@ void CvTacticalAI::TurnOffMove(TacticalAIMoveTypes eType)
 {
 	FStaticVector<CvTacticalMove, 256, true, c_eCiv5GameplayDLL >::iterator it;
 
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_MovePriorityList.begin(); it != m_MovePriorityList.end(); ++it)
-#else
 	for(it = m_MovePriorityList.begin(); it != m_MovePriorityList.end(); it++)
-#endif
 	{
 		if(it->m_eMoveType == eType)
 		{
@@ -8736,11 +8212,7 @@ bool CvTacticalAI::FindUnitsForThisMove(TacticalAIMoveTypes eMove, CvPlot* pTarg
 	m_CurrentMoveHighPriorityUnits.clear();
 
 	// Loop through all units available to tactical AI this turn
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		pLoopUnit = m_pPlayer->getUnit(*it);
 		if(pLoopUnit && pLoopUnit->getDomainType() != DOMAIN_AIR && pLoopUnit->IsCombatUnit())
@@ -8862,11 +8334,7 @@ bool CvTacticalAI::FindUnitsWithinStrikingDistance(CvPlot* pTarget, int iNumTurn
 	bool bIsCityTarget = pTarget->getPlotCity() != NULL;
 
 	// Loop through all units available to tactical AI this turn
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		pLoopUnit = m_pPlayer->getUnit(*it);
 		if(pLoopUnit)
@@ -8990,9 +8458,7 @@ bool CvTacticalAI::FindUnitsWithinStrikingDistance(CvPlot* pTarget, int iNumTurn
 /// Fills m_CurrentMoveCities with all cities within bombard range of a target (returns TRUE if 1 or more found)
 bool CvTacticalAI::FindCitiesWithinStrikingDistance(CvPlot* pTargetPlot)
 {
-#ifndef AUI_WARNING_FIXES
 	list<int>::iterator it;
-#endif
 	CvCity* pLoopCity;
 	int iLoop;
 
@@ -9028,11 +8494,7 @@ bool CvTacticalAI::FindParatroopersWithinStrikingDistance(CvPlot* pTarget)
 	m_CurrentMoveUnits.clear();
 
 	// Loop through all units available to tactical AI this turn
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		pLoopUnit = m_pPlayer->getUnit(*it);
 		if(pLoopUnit && pLoopUnit->canParadropAt(pLoopUnit->plot(), pTarget->getX(), pTarget->getY()))
@@ -9063,11 +8525,7 @@ bool CvTacticalAI::FindClosestUnit(CvPlot* pTarget, int iNumTurnsAway, bool bMus
 	m_CurrentMoveUnits.clear();
 
 	// Loop through all units available to tactical AI this turn
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
-#else
 	for(it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); it++)
-#endif
 	{
 		pLoopUnit = m_pPlayer->getUnit(*it);
 		if(pLoopUnit)
@@ -9165,11 +8623,7 @@ bool CvTacticalAI::FindClosestOperationUnit(CvPlot* pTarget, bool bSafeForRanged
 	m_CurrentMoveUnits.clear();
 
 	// Loop through all units available to operation
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_OperationUnits.begin(); it != m_OperationUnits.end(); ++it)
-#else
 	for(it = m_OperationUnits.begin(); it != m_OperationUnits.end(); it++)
-#endif
 	{
 		pLoopUnit = m_pPlayer->getUnit(it->GetUnitID());
 		if(pLoopUnit)
@@ -9225,11 +8679,7 @@ bool CvTacticalAI::FindClosestNavalOperationUnit(CvPlot* pTarget, bool bEscorted
 	m_CurrentMoveUnits.clear();
 
 	// Loop through all units available to operation
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_OperationUnits.begin(); it != m_OperationUnits.end(); ++it)
-#else
 	for(it = m_OperationUnits.begin(); it != m_OperationUnits.end(); it++)
-#endif
 	{
 		pLoopUnit = m_pPlayer->getUnit(it->GetUnitID());
 		if(pLoopUnit)
@@ -9296,26 +8746,6 @@ int CvTacticalAI::ComputeTotalExpectedDamage(CvTacticalTarget* pTarget, CvPlot* 
 				{
 					iExpectedDamage = pAttacker->GetRangeCombatDamage(pDefender.pointer(), NULL, false);
 					iExpectedSelfDamage = 0;
-#ifdef DEL_RANGED_COUNTERATTACKS
-					if (GC.getGame().isOption("GAMEOPTION_ENABLE_RANGED_COUNTERATTACKS") && !pDefender->IsCityAttackOnly())
-					{
-						if ((pDefender->canRangeStrike() && pDefender->GetRange() >= pAttacker->GetRange()) ||
-							(pDefender->IsCanAttackWithMove() && pAttacker->plot()->isAdjacent(pDefender->plot()) && pDefender->PlotValid(pDefender->plot()) && pDefender->PlotValid(pAttacker->plot())))
-						{
-							if (pDefender->IsCanAttackRanged())
-							{
-								iExpectedSelfDamage = pDefender->GetRangeCombatDamage(pAttacker.pointer(), NULL, true);
-							}
-							else if (iExpectedDamage + pDefender->getDamage() < pDefender->GetMaxHitPoints())
-							{
-								// Melee unit (defender) is counterattacking by attacking into the plot from which they were bombarded, where the attacker is
-								int iAttackerStrength = pAttacker->GetMaxDefenseStrength(pAttacker->plot(), pDefender.pointer());
-								int iDefenderStrength = pDefender->GetMaxAttackStrength(pDefender->plot(), pAttacker->plot(), pAttacker.pointer());
-								iExpectedSelfDamage = pDefender->getCombatDamage(iDefenderStrength, iAttackerStrength, iExpectedDamage + pDefender->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false);
-							}
-						}
-					}
-#endif
 				}
 				else
 				{
@@ -9346,15 +8776,6 @@ int CvTacticalAI::ComputeTotalExpectedDamage(CvTacticalTarget* pTarget, CvPlot* 
 				{
 					iExpectedDamage = pAttacker->GetRangeCombatDamage(NULL, pCity, false);
 					iExpectedSelfDamage = 0;
-#ifdef DEL_RANGED_COUNTERATTACKS
-					if (GC.getGame().isOption("GAMEOPTION_ENABLE_RANGED_COUNTERATTACKS"))
-					{
-						if (pCity->canRangeStrikeAt(pAttacker->getX(), pAttacker->getY(), true))
-						{
-							iExpectedSelfDamage = pCity->rangeCombatDamage(pAttacker.pointer(), NULL, true);
-						}
-					}
-#endif
 				}
 				else
 				{
@@ -9386,46 +8807,12 @@ int CvTacticalAI::ComputeTotalExpectedBombardDamage(UnitHandle pTarget)
 {
 	int rtnValue = 0;
 	int iExpectedDamage;
-#ifdef DEL_RANGED_COUNTERATTACKS
-	int iExpectedSelfDamage = 0;
-#endif
 
 	// Now loop through all the cities that can bombard it
 	for(unsigned int iI = 0; iI < m_CurrentMoveCities.size(); iI++)
 	{
 		CvCity* pAttackingCity = m_pPlayer->getCity(m_CurrentMoveCities[iI].GetID());
 		iExpectedDamage = pAttackingCity->rangeCombatDamage(pTarget.pointer(), NULL, false);
-#ifdef DEL_RANGED_COUNTERATTACKS
-		iExpectedSelfDamage = 0;
-		if (GC.getGame().isOption("GAMEOPTION_ENABLE_RANGED_COUNTERATTACKS"))
-		{
-			if (// Ranged unit counterattacks
-				(pTarget->canRangeStrike() && pTarget->canEverRangeStrikeAt(pAttackingCity->getX(), pAttackingCity->getY())) ||
-				// Melee unit counterattacks
-				(pTarget->IsCanAttackWithMove() && pTarget->plot()->isAdjacent(pAttackingCity->plot()) && pTarget->PlotValid(pTarget->plot()) && pTarget->PlotValid(pAttackingCity->plot())))
-			{
-				if (pTarget->IsCanAttackRanged())
-				{
-					iExpectedSelfDamage = pTarget->GetRangeCombatDamage(NULL, pAttackingCity, false);
-				}
-				else if (iExpectedDamage + pTarget->getDamage() < pTarget->GetMaxHitPoints())
-				{
-					// Melee unit (defender) is counterattacking by attacking into the plot from which they were bombarded, where the attacker is
-					int iAttackerStrength = pAttackingCity->getStrengthValue();
-					int iDefenderStrength = pTarget->GetMaxAttackStrength(pTarget->plot(), pAttackingCity->plot(), NULL);
-					iExpectedSelfDamage = pTarget->getCombatDamage(iDefenderStrength, iAttackerStrength, iExpectedDamage + pTarget->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ true);
-					iExpectedDamage = MAX(iExpectedDamage, pTarget->getCombatDamage(iAttackerStrength, iDefenderStrength, pAttackingCity->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ true, /*bDefenderIsCity*/ false));
-				}
-			}
-
-			// Cities can't be knocked to less than 1 HP by counterattacks
-			if (iExpectedSelfDamage + pAttackingCity->getDamage() >= pAttackingCity->GetMaxHitPoints())
-			{
-				iExpectedSelfDamage = pAttackingCity->GetMaxHitPoints() - pAttackingCity->getDamage() - 1;
-			}
-		}
-		m_CurrentMoveCities[iI].SetExpectedSelfDamage(iExpectedSelfDamage);
-#endif
 		m_CurrentMoveCities[iI].SetExpectedTargetDamage(iExpectedDamage);
 		rtnValue += iExpectedDamage;
 	}
@@ -9433,11 +8820,7 @@ int CvTacticalAI::ComputeTotalExpectedBombardDamage(UnitHandle pTarget)
 	return rtnValue;
 }
 
-#ifdef AUI_CONSTIFY
-bool CvTacticalAI::IsExpectedToDamageWithRangedAttack(UnitHandle pAttacker, CvPlot* pTargetPlot) const
-#else
 bool CvTacticalAI::IsExpectedToDamageWithRangedAttack(UnitHandle pAttacker, CvPlot* pTargetPlot)
-#endif
 {
 	int iExpectedDamage = 0;
 
@@ -9767,22 +9150,11 @@ CvPlot* CvTacticalAI::FindBestBarbarianSeaMove(UnitHandle pUnit)
 		// Now looking for BEST score
 		iBestValue = 0;
 		int iMovementRange = pUnit->movesLeft() / GC.getMOVE_DENOMINATOR();
-#ifdef AUI_HEXSPACE_DX_LOOPS
-		int iMaxDX, iX;
-		CvPlot* pConsiderPlot;
-		for (int iY = -iMovementRange; iY <= iMovementRange; iY++)
-		{
-			iMaxDX = iMovementRange - MAX(0, iY);
-			for (iX = -iMovementRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-			{
-				pConsiderPlot = plotXY(pUnit->getX(), pUnit->getY(), iX, iY);
-#else
 		for(int iX = -iMovementRange; iX <= iMovementRange; iX++)
 		{
 			for(int iY = -iMovementRange; iY <= iMovementRange; iY++)
 			{
 				CvPlot* pConsiderPlot = plotXYWithRangeCheck(pUnit->getX(), pUnit->getY(), iX, iY, iMovementRange);
-#endif
 				if(!pConsiderPlot)
 				{
 					continue;
@@ -9825,11 +9197,7 @@ CvPlot* CvTacticalAI::FindBestBarbarianSeaMove(UnitHandle pUnit)
 				// If still have no value, score equal to distance from my current plot
 				if(iValue == 0)
 				{
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-					iValue = hexDistance(iX, iY);
-#else
 					iValue = plotDistance(pUnit->getX(), pUnit->getY(), pConsiderPlot->getX(), pConsiderPlot->getY());
-#endif
 				}
 
 				if(iValue > iBestValue)
@@ -9854,22 +9222,11 @@ CvPlot* CvTacticalAI::FindBarbarianExploreTarget(UnitHandle pUnit)
 	// Now looking for BEST score
 	iBestValue = 0;
 	int iMovementRange = pUnit->movesLeft() / GC.getMOVE_DENOMINATOR();
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	CvPlot* pPlot;
-	for (int iY = -iMovementRange; iY <= iMovementRange; iY++)
-	{
-		iMaxDX = iMovementRange - MAX(0, iY);
-		for (iX = -iMovementRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			pPlot = plotXY(pUnit->getX(), pUnit->getY(), iX, iY);
-#else
 	for(int iX = -iMovementRange; iX <= iMovementRange; iX++)
 	{
 		for(int iY = -iMovementRange; iY <= iMovementRange; iY++)
 		{
 			CvPlot* pPlot = plotXYWithRangeCheck(pUnit->getX(), pUnit->getY(), iX, iY, iMovementRange);
-#endif
 			if(!pPlot)
 			{
 				continue;
@@ -9912,11 +9269,7 @@ CvPlot* CvTacticalAI::FindBarbarianExploreTarget(UnitHandle pUnit)
 			// If still have no value, score equal to distance from my current plot
 			if(iValue == 0)
 			{
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-				iValue = hexDistance(iX, iY);
-#else
 				iValue = plotDistance(pUnit->getX(), pUnit->getY(), pPlot->getX(), pPlot->getY());
-#endif
 			}
 
 			if(iValue > iBestValue)
@@ -9939,22 +9292,11 @@ CvPlot* CvTacticalAI::FindBarbarianGankTradeRouteTarget(UnitHandle pUnit)
 	// Now looking for BEST score
 	iBestValue = 0;
 	int iMovementRange = pUnit->movesLeft() / GC.getMOVE_DENOMINATOR();
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	CvPlot* pPlot;
-	for (int iY = -iMovementRange; iY <= iMovementRange; iY++)
-	{
-		iMaxDX = iMovementRange - MAX(0, iY);
-		for (iX = -iMovementRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			pPlot = plotXY(pUnit->getX(), pUnit->getY(), iX, iY);
-#else
 	for(int iX = -iMovementRange; iX <= iMovementRange; iX++)
 	{
 		for(int iY = -iMovementRange; iY <= iMovementRange; iY++)
 		{
 			CvPlot* pPlot = plotXYWithRangeCheck(pUnit->getX(), pUnit->getY(), iX, iY, iMovementRange);
-#endif
 			if(!pPlot)
 			{
 				continue;
@@ -10162,17 +9504,6 @@ bool CvTacticalAI::CanCoverFromEnemy(CvPlot* pPlot, int& iNumUnitsRequiredToCove
 					else
 					{
 						// Save off the units that could get here
-#ifdef AUI_ITERATORIZE
-						for (std::vector<CvTacticalUnit>::const_iterator it = m_CurrentMoveUnits.begin(); it != m_CurrentMoveUnits.end(); ++it)
-						{
-							if (it->GetID() != iAttackingUnitID)
-							{
-								CvBlockingUnit block;
-								block.SetUnitID(it->GetID());
-								block.SetPlot(pLoopPlot);
-								block.SetNumChoices((int)m_CurrentMoveUnits.size());
-								block.SetDistanceToTarget(it->GetMovesToTarget());
-#else
 						for(unsigned int iJ = 0; iJ < m_CurrentMoveUnits.size(); iJ++)
 						{
 							if(m_CurrentMoveUnits[iJ].GetID() != iAttackingUnitID)
@@ -10182,7 +9513,6 @@ bool CvTacticalAI::CanCoverFromEnemy(CvPlot* pPlot, int& iNumUnitsRequiredToCove
 								block.SetPlot(pLoopPlot);
 								block.SetNumChoices((int)m_CurrentMoveUnits.size());
 								block.SetDistanceToTarget(m_CurrentMoveUnits[iJ].GetMovesToTarget());
-#endif
 								m_PotentialBlocks.push_back(block);
 							}
 						}
@@ -10210,15 +9540,9 @@ bool CvTacticalAI::AssignCoveringUnits(int iNumUnitsRequiredToCover)
 		m_NewlyChosen.clear();
 
 		// Loop through potential blocks looking for assignments we MUST make (only one possibility)
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>:: const_iterator it = m_PotentialBlocks.begin(); it != m_PotentialBlocks.end(); ++it)
-		{
-			CvBlockingUnit temp = *it;
-#else
 		for(unsigned int iI = 0; iI < m_PotentialBlocks.size(); iI++)
 		{
 			CvBlockingUnit temp = m_PotentialBlocks[iI];
-#endif
 
 			if(temp.GetNumChoices() == 1)
 			{
@@ -10237,15 +9561,9 @@ bool CvTacticalAI::AssignCoveringUnits(int iNumUnitsRequiredToCover)
 			else
 			{
 				// Copy to final list
-#ifdef AUI_ITERATORIZE
-				for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_NewlyChosen.begin(); it != m_NewlyChosen.end(); ++it)
-				{
-					m_ChosenBlocks.push_back(*it);
-#else
 				for(unsigned int jJ = 0; jJ < m_NewlyChosen.size(); jJ++)
 				{
 					m_ChosenBlocks.push_back(m_NewlyChosen[jJ]);
-#endif
 				}
 
 				RemoveChosenUnits();
@@ -10286,19 +9604,11 @@ bool CvTacticalAI::AssignDeployingUnits(int iNumUnitsRequiredToDeploy)
 		bChoseOne = false;
 		m_NewlyChosen.clear();
 
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_PotentialBlocks.begin(); it != m_PotentialBlocks.end(); ++it)
-		{
-			if (it->GetNumChoices() == 1)
-			{
-				m_NewlyChosen.push_back(*it);
-#else
 		for(unsigned int iI = 0; iI < m_PotentialBlocks.size(); iI++)
 		{
 			if(m_PotentialBlocks[iI].GetNumChoices() == 1)
 			{
 				m_NewlyChosen.push_back(m_PotentialBlocks[iI]);
-#endif
 				bChoseOne = true;
 			}
 		}
@@ -10313,15 +9623,9 @@ bool CvTacticalAI::AssignDeployingUnits(int iNumUnitsRequiredToDeploy)
 			else
 			{
 				// Copy to final list
-#ifdef AUI_ITERATORIZE
-				for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_NewlyChosen.begin(); it != m_NewlyChosen.end(); ++it)
-				{
-					m_ChosenBlocks.push_back(*it);
-#else
 				for(unsigned int jJ = 0; jJ < m_NewlyChosen.size(); jJ++)
 				{
 					m_ChosenBlocks.push_back(m_NewlyChosen[jJ]);
-#endif
 				}
 
 				RemoveChosenUnits();
@@ -10341,19 +9645,11 @@ bool CvTacticalAI::AssignDeployingUnits(int iNumUnitsRequiredToDeploy)
 		bChoseOne = false;
 		m_NewlyChosen.clear();
 
-#ifdef AUI_ITERATORIZE
-		m_NewlyChosen.push_back(*m_PotentialBlocks.begin());
-		m_ChosenBlocks.push_back(*m_PotentialBlocks.begin());
-
-		// Don't copy the other entries for this hex so pass in the number of choices here
-		RemoveChosenUnits(m_PotentialBlocks.begin()->GetNumChoices());
-#else
 		m_NewlyChosen.push_back(m_PotentialBlocks[0]);
 		m_ChosenBlocks.push_back(m_PotentialBlocks[0]);
 
 		// Don't copy the other entries for this hex so pass in the number of choices here
 		RemoveChosenUnits(m_PotentialBlocks[0].GetNumChoices());
-#endif
 
 		// Do we have enough units left to cover everything?
 		if(NumUniqueUnitsLeft() < (iNumUnitsRequiredToDeploy - (int)m_ChosenBlocks.size()))
@@ -10373,17 +9669,6 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 	std::stable_sort(m_ChosenBlocks.begin(), m_ChosenBlocks.end(), TacticalAIHelpers::CvBlockingUnitDistanceSort);
 
 	// First loop through is for units that have a unit moving into their hex.  They need to leave first!
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-	{
-		CvUnit* pUnit = m_pPlayer->getUnit(it->GetUnitID());
-		if (pUnit)
-		{
-			if (pUnit->plot() != it->GetPlot() && IsInChosenMoves(pUnit->plot()) && it->GetPlot()->getNumFriendlyUnitsOfType(pUnit) == 0)
-			{
-				bool bMoveWasSafe;
-				MoveToUsingSafeEmbark(pUnit, it->GetPlot(), bMoveWasSafe);
-#else
 	for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 	{
 		CvUnit* pUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
@@ -10393,48 +9678,23 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 			{
 				bool bMoveWasSafe;
 				MoveToUsingSafeEmbark(pUnit, m_ChosenBlocks[iI].GetPlot(), bMoveWasSafe);
-#endif
 
 				if(GC.getLogging() && GC.getAILogging())
 				{
 					CvString strMsg;
 					strMsg.Format("Deploying %s (to get out of way), To X: %d, To Y: %d, At X: %d, At Y: %d, Distance Before Move: %d",
-#ifdef AUI_ITERATORIZE
-						pUnit->getName().GetCString(), it->GetPlot()->getX(), it->GetPlot()->getY(),
-						pUnit->getX(), pUnit->getY(), it->GetDistanceToTarget());
-#else
 					              pUnit->getName().GetCString(), m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY(),
 					              pUnit->getX(), pUnit->getY(), m_ChosenBlocks[iI].GetDistanceToTarget());
-#endif
 					LogTacticalMessage(strMsg);
 				}
 
 				// Use number of choices field to indicate already moved
-#ifdef AUI_ITERATORIZE
-				it->SetNumChoices(-1);
-#else
 				m_ChosenBlocks[iI].SetNumChoices(-1);
-#endif
 			}
 		}
 	}
 
 	// Second loop is for units moving into their chosen spot normally
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-	{
-		CvUnit* pUnit = m_pPlayer->getUnit(it->GetUnitID());
-		if (pUnit)
-		{
-			if (pUnit->plot() == it->GetPlot())
-			{
-				it->SetNumChoices(-1);
-			}
-			else
-			{
-				// Someone we didn't move above?
-				if (it->GetNumChoices() != -1)
-#else
 	for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 	{
 		CvUnit* pUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
@@ -10448,38 +9708,24 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 			{
 				// Someone we didn't move above?
 				if(m_ChosenBlocks[iI].GetNumChoices() != -1)
-#endif
 				{
 					CvPlot* pPlotBeforeMove = pUnit->plot();
 					bool bMoveWasSafe;
-#ifdef AUI_ITERATORIZE
-					MoveToUsingSafeEmbark(pUnit, it->GetPlot(), bMoveWasSafe);
-#else
 					MoveToUsingSafeEmbark(pUnit, m_ChosenBlocks[iI].GetPlot(), bMoveWasSafe);
-#endif
 
 					if(GC.getLogging() && GC.getAILogging())
 					{
 						CvString strMsg;
 						strMsg.Format("Deploying %s, To X: %d, To Y: %d, At X: %d, At Y: %d, Distance Before Move: %d",
-#ifdef AUI_ITERATORIZE
-							pUnit->getName().GetCString(), it->GetPlot()->getX(), it->GetPlot()->getY(),
-							pUnit->getX(), pUnit->getY(), it->GetDistanceToTarget());
-#else
 						              pUnit->getName().GetCString(), m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY(),
 						              pUnit->getX(), pUnit->getY(), m_ChosenBlocks[iI].GetDistanceToTarget());
-#endif
 						LogTacticalMessage(strMsg);
 					}
 
 					// Use number of choices field to indicate already moved
 					if(pPlotBeforeMove != pUnit->plot())
 					{
-#ifdef AUI_ITERATORIZE
-						it->SetNumChoices(-1);
-#else
 						m_ChosenBlocks[iI].SetNumChoices(-1);
-#endif
 					}
 				}
 			}
@@ -10489,18 +9735,6 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 	// Third loop is for units we still haven't been able to move (other units must be blocking their target for this turn)
 	if (iFallbackMoveRange > 0)
 	{
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-		{
-			CvUnit* pUnit = m_pPlayer->getUnit(it->GetUnitID());
-			if (pUnit)
-			{
-				// Someone we didn't move above?
-				if (it->GetNumChoices() != -1)
-				{
-					CvPlot* pPlotBeforeMove = pUnit->plot();
-					if (MoveToEmptySpaceNearTarget(UnitHandle(pUnit), it->GetPlot(), (pUnit->getDomainType() == DOMAIN_LAND)))
-#else
 		for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 		{
 			CvUnit* pUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
@@ -10511,29 +9745,19 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 				{
 					CvPlot* pPlotBeforeMove = pUnit->plot();
 					if(MoveToEmptySpaceNearTarget(UnitHandle(pUnit), m_ChosenBlocks[iI].GetPlot(), (pUnit->getDomainType()==DOMAIN_LAND)))
-#endif
 					{
 						if(GC.getLogging() && GC.getAILogging())
 						{
 							CvString strMsg;
 							strMsg.Format("Deploying %s to space near target, Target X: %d, Target Y: %d, At X: %d, At Y: %d, Distance Before Move: %d",
-#ifdef AUI_ITERATORIZE
-								pUnit->getName().GetCString(), it->GetPlot()->getX(), it->GetPlot()->getY(),
-								pUnit->getX(), pUnit->getY(), it->GetDistanceToTarget());
-#else
 								pUnit->getName().GetCString(), m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY(),
 								pUnit->getX(), pUnit->getY(), m_ChosenBlocks[iI].GetDistanceToTarget());
-#endif
 							LogTacticalMessage(strMsg);
 						}
 
 						if(pPlotBeforeMove != pUnit->plot())
 						{
-#ifdef AUI_ITERATORIZE
-							it->SetNumChoices(-1);
-#else
 							m_ChosenBlocks[iI].SetNumChoices(-1);
-#endif
 						}
 					}
 				}
@@ -10544,17 +9768,6 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 	// Fourth loop let's unit end within 2 of target
 	if (iFallbackMoveRange > 1)
 	{
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-		{
-			CvUnit* pUnit = m_pPlayer->getUnit(it->GetUnitID());
-			if (pUnit)
-			{
-				// Someone we didn't move above?
-				if (it->GetNumChoices() != -1)
-				{
-					if (MoveToEmptySpaceNearTarget(UnitHandle(pUnit), it->GetPlot(), (pUnit->getDomainType() == DOMAIN_LAND)))
-#else
 		for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 		{
 			CvUnit* pUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
@@ -10564,19 +9777,13 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 				if(m_ChosenBlocks[iI].GetNumChoices() != -1)
 				{
 					if (MoveToEmptySpaceTwoFromTarget(UnitHandle(pUnit), m_ChosenBlocks[iI].GetPlot(), (pUnit->getDomainType()==DOMAIN_LAND)))
-#endif
 					{
 						if(GC.getLogging() && GC.getAILogging())
 						{
 							CvString strMsg;
 							strMsg.Format("Deploying %s to space within 2 of target, Target X: %d, Target Y: %d, At X: %d, At Y: %d, Distance Before Move: %d",
-#ifdef AUI_ITERATORIZE
-								pUnit->getName().GetCString(), it->GetPlot()->getX(), it->GetPlot()->getY(),
-								pUnit->getX(), pUnit->getY(), it->GetDistanceToTarget());
-#else
 								pUnit->getName().GetCString(), m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY(),
 								pUnit->getX(), pUnit->getY(), m_ChosenBlocks[iI].GetDistanceToTarget());
-#endif
 							LogTacticalMessage(strMsg);
 						}
 					}
@@ -10586,15 +9793,9 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 	}
 
 	// Finish moves for all units
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-	{
-		CvUnit* pUnit = m_pPlayer->getUnit(it->GetUnitID());
-#else
 	for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 	{
 		CvUnit* pUnit = m_pPlayer->getUnit(m_ChosenBlocks[iI].GetUnitID());
-#endif
 		if(!pUnit->isDelayedDeath())
 		{
 			if (pUnit->getMoves() > 0)
@@ -10606,11 +9807,7 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 					{
 						CvString strMsg;
 						strMsg.Format("Already in position, will pillage with %s, X: %d, Y: %d", pUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-							it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 							m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 						LogTacticalMessage(strMsg);
 					}
 
@@ -10622,11 +9819,7 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 					{
 						CvString strMsg;
 						strMsg.Format("Already in position, will fortify with %s, X: %d, Y: %d", pUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-							it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 							m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 						LogTacticalMessage(strMsg);
 					}
 				}
@@ -10636,11 +9829,7 @@ void CvTacticalAI::PerformChosenMoves(int iFallbackMoveRange)
 					{
 						CvString strMsg;
 						strMsg.Format("Already in position, no move for %s, X: %d, Y: %d", pUnit->getName().GetCString(),
-#ifdef AUI_ITERATORIZE
-							it->GetPlot()->getX(), it->GetPlot()->getY());
-#else
 							m_ChosenBlocks[iI].GetPlot()->getX(), m_ChosenBlocks[iI].GetPlot()->getY());
-#endif
 						LogTacticalMessage(strMsg);
 					}
 				}
@@ -10657,40 +9846,21 @@ void CvTacticalAI::MoveGreatGeneral(CvArmyAI* pArmyAI)
 	UnitHandle pGeneral;
 	int iRange;
 
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvOperationUnit, SAFE_ESTIMATE_NUM_MULTIUNITFORMATION_ENTRIES, true, c_eCiv5GameplayDLL, 0>::iterator it = m_GeneralsToMove.begin(); it != m_GeneralsToMove.end(); ++it)
-	{
-		CvPlot* pBestPlot = NULL;
-		int iBestScore = -1;
-		pGeneral = m_pPlayer->getUnit(it->GetUnitID());
-#else
 	for (unsigned int iI = 0; iI < m_GeneralsToMove.size(); iI++)
 	{
 		CvPlot* pBestPlot = NULL;
 		int iBestScore = -1;
 		pGeneral = m_pPlayer->getUnit(m_GeneralsToMove[iI].GetUnitID());
-#endif
 
 		if(pGeneral)
 		{
 			iRange = (pGeneral->maxMoves() * 3) / GC.getMOVE_DENOMINATOR();  // Enough to make a decent road move
-#ifdef AUI_HEXSPACE_DX_LOOPS
-			int iMaxDX, iX;
-			CvPlot* pEvalPlot;
-			for (int iY = -iRange; iY <= iRange; iY++)
-			{
-				iMaxDX = iRange - MAX(0, iY);
-				for (iX = -iRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-				{
-					pEvalPlot = plotXY(pGeneral->getX(), pGeneral->getY(), iX, iY);
-#else
 			for(int iX = -iRange; iX <= iRange; iX++)
 			{
 				for(int iY = -iRange; iY <= iRange; iY++)
 				{
 					CvPlot* pEvalPlot = NULL;
 					pEvalPlot = plotXYWithRangeCheck(pGeneral->getX(), pGeneral->getY(), iX, iY, iRange);
-#endif
 					if(!pEvalPlot)
 					{
 						continue;
@@ -10743,15 +9913,9 @@ void CvTacticalAI::MoveGreatGeneral(CvArmyAI* pArmyAI)
 // Is one of the chosen moves to this plot?
 bool CvTacticalAI::IsInChosenMoves(CvPlot* pPlot)
 {
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_ChosenBlocks.begin(); it != m_ChosenBlocks.end(); ++it)
-	{
-		if (it->GetPlot() == pPlot)
-#else
 	for(unsigned int iI = 0; iI < m_ChosenBlocks.size(); iI++)
 	{
 		if(m_ChosenBlocks[iI].GetPlot() == pPlot)
-#endif
 		{
 			return true;
 		}
@@ -10763,19 +9927,11 @@ bool CvTacticalAI::IsInChosenMoves(CvPlot* pPlot)
 /// Were we forced to select the same unit to block twice?
 bool CvTacticalAI::HaveDuplicateUnit()
 {
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_NewlyChosen.begin(); it + 1 != m_NewlyChosen.end(); ++it)
-	{
-		for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = it + 1; it2 != m_NewlyChosen.end(); ++it2)
-		{
-			if (it->GetUnitID() == it2->GetUnitID())
-#else
 	for(unsigned int iI = 0; iI < m_NewlyChosen.size()- 1; iI++)
 	{
 		for(unsigned int jJ = iI + 1; jJ < m_NewlyChosen.size(); jJ++)
 		{
 			if(m_NewlyChosen[iI].GetUnitID() == m_NewlyChosen[jJ].GetUnitID())
-#endif
 			{
 				return true;
 			}
@@ -10791,18 +9947,6 @@ void CvTacticalAI::RemoveChosenUnits(int iStartIndex)
 	m_TemporaryBlocks = m_PotentialBlocks;
 	m_PotentialBlocks.clear();
 
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_TemporaryBlocks.begin() + iStartIndex; it != m_TemporaryBlocks.end(); ++it)
-	{
-		bool bCopyIt = true;
-
-		CvBlockingUnit block = *it;
-
-		// Loop through chosen array looking for occurrences of this unit
-		for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::const_iterator it2 = m_NewlyChosen.begin(); it2 != m_NewlyChosen.end(); ++it2)
-		{
-			if (block.GetUnitID() == it2->GetUnitID())
-#else
 	for(unsigned int iI = iStartIndex; iI < m_TemporaryBlocks.size(); iI++)
 	{
 		bool bCopyIt = true;
@@ -10813,7 +9957,6 @@ void CvTacticalAI::RemoveChosenUnits(int iStartIndex)
 		for(unsigned int jJ = 0; jJ < m_NewlyChosen.size() && bCopyIt; jJ++)
 		{
 			if(block.GetUnitID() == m_NewlyChosen[jJ].GetUnitID())
-#endif
 			{
 				bCopyIt = false;
 			}
@@ -10826,21 +9969,6 @@ void CvTacticalAI::RemoveChosenUnits(int iStartIndex)
 	}
 
 	// Rebuild number of choices
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_PotentialBlocks.begin(); it != m_PotentialBlocks.end(); ++it)
-	{
-		int iNumFound = 0;
-		CvPlot* pPlot = it->GetPlot();
-
-		for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it2 = m_PotentialBlocks.begin(); it2 != m_PotentialBlocks.end(); ++it2)
-		{
-			if (pPlot == it2->GetPlot())
-			{
-				iNumFound++;
-			}
-		}
-		it->SetNumChoices(iNumFound);
-#else
 	for(unsigned int iI = 0; iI < m_PotentialBlocks.size(); iI++)
 	{
 		int iNumFound = 0;
@@ -10854,7 +9982,6 @@ void CvTacticalAI::RemoveChosenUnits(int iStartIndex)
 			}
 		}
 		m_PotentialBlocks[iI].SetNumChoices(iNumFound);
-#endif
 	}
 }
 
@@ -10874,15 +10001,6 @@ int CvTacticalAI::NumUniqueUnitsLeft()
 	m_TemporaryBlocks = m_PotentialBlocks;
 	std::stable_sort(m_TemporaryBlocks.begin(), m_TemporaryBlocks.end());
 
-#ifdef AUI_ITERATORIZE
-	iCurrentID = m_TemporaryBlocks.begin()->GetUnitID();
-	for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_TemporaryBlocks.begin() + 1; it != m_TemporaryBlocks.end(); ++it)
-	{
-		if (it->GetUnitID() != iCurrentID)
-		{
-			iRtnValue++;
-			iCurrentID = it->GetUnitID();
-#else
 	iCurrentID = m_TemporaryBlocks[0].GetUnitID();
 	for(unsigned int iI = 1; iI < m_TemporaryBlocks.size(); iI++)
 	{
@@ -10890,7 +10008,6 @@ int CvTacticalAI::NumUniqueUnitsLeft()
 		{
 			iRtnValue++;
 			iCurrentID = m_TemporaryBlocks[iI].GetUnitID();
-#endif
 		}
 	}
 
@@ -10962,19 +10079,11 @@ bool CvTacticalAI::ChooseRemainingAssignments(int iNumUnitsDesired, int iNumUnit
 			if(iScore > iBestScore)
 			{
 				m_NewlyChosen.clear();
-#ifdef AUI_ITERATORIZE
-				for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_TemporaryBlocks.begin(); it != m_TemporaryBlocks.end(); ++it)
-				{
-					if (it->GetDistanceToTarget() != MAX_INT)
-					{
-						m_NewlyChosen.push_back(*it);
-#else
 				for(unsigned int iI = 0; iI < m_TemporaryBlocks.size(); iI++)
 				{
 					if(m_TemporaryBlocks[iI].GetDistanceToTarget() != MAX_INT)
 					{
 						m_NewlyChosen.push_back(m_TemporaryBlocks[iI]);
-#endif
 					}
 				}
 				iBestScore = iScore;
@@ -11005,15 +10114,9 @@ bool CvTacticalAI::ChooseRemainingAssignments(int iNumUnitsDesired, int iNumUnit
 		}
 
 		// Copy final choices into output
-#ifdef AUI_ITERATORIZE
-		for (FStaticVector<CvBlockingUnit, NUM_CITY_PLOTS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_NewlyChosen.begin(); it != m_NewlyChosen.end(); ++it)
-		{
-			m_ChosenBlocks.push_back(*it);
-#else
 		for(unsigned int iI = 0; iI < m_NewlyChosen.size(); iI++)
 		{
 			m_ChosenBlocks.push_back(m_NewlyChosen[iI]);
-#endif
 		}
 
 		return (int)m_ChosenBlocks.size() >= iNumUnitsAcceptable;
@@ -11028,19 +10131,11 @@ int CvTacticalAI::ScoreAssignments(bool bCanLeaveOpenings)
 	int iScore = 0;
 
 	// Any assignment appear twice?
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>::iterator it = m_TemporaryBlocks.begin(); it + 1 != m_TemporaryBlocks.end(); ++it)
-	{
-		for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>::iterator it2 = it + 1; it2 != m_TemporaryBlocks.end(); ++it2)
-		{
-			if (it->GetUnitID() == it2->GetUnitID())
-#else
 	for(unsigned int iI = 0; iI < m_TemporaryBlocks.size(); iI++)
 	{
 		for(unsigned int jJ = iI + 1; jJ < m_TemporaryBlocks.size(); jJ++)
 		{
 			if(m_TemporaryBlocks[iI].GetUnitID() == m_TemporaryBlocks[jJ].GetUnitID())
-#endif
 			{
 				if(!bCanLeaveOpenings)
 				{
@@ -11049,15 +10144,6 @@ int CvTacticalAI::ScoreAssignments(bool bCanLeaveOpenings)
 				else
 				{
 					// "Clear" the move with greater distance by setting it to MAX_INT distance
-#ifdef AUI_ITERATORIZE
-					if (it->GetDistanceToTarget() < it2->GetDistanceToTarget())
-					{
-						it2->SetDistanceToTarget(MAX_INT);
-					}
-					else
-					{
-						it->SetDistanceToTarget(MAX_INT);
-#else
 					if(m_TemporaryBlocks[iI].GetDistanceToTarget() < m_TemporaryBlocks[jJ].GetDistanceToTarget())
 					{
 						m_TemporaryBlocks[jJ].SetDistanceToTarget(MAX_INT);
@@ -11065,7 +10151,6 @@ int CvTacticalAI::ScoreAssignments(bool bCanLeaveOpenings)
 					else
 					{
 						m_TemporaryBlocks[iI].SetDistanceToTarget(MAX_INT);
-#endif
 					}
 				}
 			}
@@ -11073,21 +10158,12 @@ int CvTacticalAI::ScoreAssignments(bool bCanLeaveOpenings)
 	}
 
 	// Legal, so let's score it
-#ifdef AUI_ITERATORIZE
-	for (FStaticVector<CvBlockingUnit, SAFE_ESTIMATE_NUM_BLOCKING_UNITS, true, c_eCiv5GameplayDLL, 0>::const_iterator it = m_TemporaryBlocks.begin(); it != m_TemporaryBlocks.end(); ++it)
-	{
-		if (it->GetDistanceToTarget() != MAX_INT)
-		{
-			iScore += (10000 - (it->GetDistanceToTarget() * 1000));
-			iScore += m_pPlayer->getUnit(it->GetUnitID())->GetPower();
-#else
 	for(unsigned int iI = 0; iI < m_TemporaryBlocks.size(); iI++)
 	{
 		if(m_TemporaryBlocks[iI].GetDistanceToTarget() != MAX_INT)
 		{
 			iScore += (10000 - (m_TemporaryBlocks[iI].GetDistanceToTarget() * 1000));
 			iScore += m_pPlayer->getUnit(m_TemporaryBlocks[iI].GetUnitID())->GetPower();
-#endif
 		}
 	}
 

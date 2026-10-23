@@ -168,24 +168,6 @@ CvDiplomacyAI::DiplomacyAIData::DiplomacyAIData() :
 //=====================================
 /// Constructor
 CvDiplomacyAI::CvDiplomacyAI():
-#ifdef AUI_WARNING_FIXES
-	m_pPlayer(NULL),
-	m_eDemandTargetPlayer(0),
-	m_bDemandReady(false),
-	m_iVictoryCompetitiveness(0),
-	m_iWonderCompetitiveness(0),
-	m_iMinorCivCompetitiveness(0),
-	m_iBoldness(0),
-	m_iDiploBalance(0),
-	m_iWarmongerHate(0),
-	m_iDenounceWillingness(0),
-	m_iDoFWillingness(0),
-	m_iLoyalty(0),
-	m_iNeediness(0),
-	m_iForgiveness(0),
-	m_iChattiness(0),
-	m_iMeanness(0),
-#endif
 	m_pDiploData(NULL),
 	m_paDiploLogStatementTurnCountScratchPad(NULL),
 	m_paeMajorCivOpinion(NULL),
@@ -1057,51 +1039,17 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 
 	int iI;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapMajorOpinion(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#else
 	ArrayWrapper<char> wrapMajorOpinion(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#endif
 	kStream >> wrapMajorOpinion;
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> wrapOtherMajorOpinion(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
-#else
 		ArrayWrapper<char> wrapOtherMajorOpinion(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
-#endif
 		kStream >> wrapOtherMajorOpinion;
 
 		ArrayWrapper<bool> wrapWorkingAgainstPlayerAccepted(MAX_MAJOR_CIVS, m_ppaabWorkingAgainstPlayerAccepted[iI]);
 		kStream >> wrapWorkingAgainstPlayerAccepted;
 
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> workingAgainstPlayerCounter(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
-		kStream >> workingAgainstPlayerCounter;
-
-		ArrayWrapper<int> wrapCoopWarAcceptedState(MAX_MAJOR_CIVS, m_ppaacCoopWarAcceptedState[iI]);
-		kStream >> wrapCoopWarAcceptedState;
-
-		ArrayWrapper<int> wrapCoopWarCounter(MAX_MAJOR_CIVS, m_ppaaiCoopWarCounter[iI]);
-		kStream >> wrapCoopWarCounter;
-	}
-
-	ArrayWrapper<int> wrapm_paeMajorCivApproach(MAX_MAJOR_CIVS, m_paeMajorCivApproach);
-	kStream >> wrapm_paeMajorCivApproach;
-
-	ArrayWrapper<int> wrapm_paeMinorCivApproach(MAX_MINOR_CIVS, m_paeMinorCivApproach);
-	kStream >> wrapm_paeMinorCivApproach;
-
-	ArrayWrapper<int> wrapm_paeApproachTowardsUsGuess(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuess);
-	kStream >> wrapm_paeApproachTowardsUsGuess;
-
-	ArrayWrapper<int> wrapm_paeApproachTowardsUsGuessCounter(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuessCounter);
-	kStream >> wrapm_paeApproachTowardsUsGuessCounter;
-
-
-	ArrayWrapper<int> wrapm_paiNumWondersBeatenTo(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#else
 		ArrayWrapper<short> workingAgainstPlayerCounter(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
 		kStream >> workingAgainstPlayerCounter;
 
@@ -1126,7 +1074,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 
 
 	ArrayWrapper<short> wrapm_paiNumWondersBeatenTo(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#endif
 	kStream >> wrapm_paiNumWondersBeatenTo;
 
 	ArrayWrapper<bool> wrapm_pabMusteringForAttack(MAX_CIV_PLAYERS, m_pabMusteringForAttack);
@@ -1140,74 +1087,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_pabWantToRouteToMinor;
 
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paeWantPeaceCounter(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
-	kStream >> wrapm_paeWantPeaceCounter;
-
-	ArrayWrapper<int> wrapm_paePeaceTreatyWillingToOffer(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToOffer);
-	kStream >> wrapm_paePeaceTreatyWillingToOffer;
-
-	ArrayWrapper<int> wrapm_paePeaceTreatyWillingToAccept(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToAccept);
-	kStream >> wrapm_paePeaceTreatyWillingToAccept;
-
-
-	ArrayWrapper<int> wrapm_paeWarFace(MAX_CIV_PLAYERS, m_paeWarFace);
-	kStream >> wrapm_paeWarFace;
-
-	ArrayWrapper<int> wrapm_paeWarState(MAX_CIV_PLAYERS, m_paeWarState);
-	kStream >> wrapm_paeWarState;
-
-	ArrayWrapper<int> wrapm_paeWarProjection(MAX_CIV_PLAYERS, m_paeWarProjection);
-	kStream >> wrapm_paeWarProjection;
-
-	ArrayWrapper<int> wrapm_paeLastWarProjection(MAX_CIV_PLAYERS, m_paeLastWarProjection);
-	kStream >> wrapm_paeLastWarProjection;
-
-	ArrayWrapper<int> wrapm_paeWarGoal(MAX_CIV_PLAYERS, m_paeWarGoal);
-	kStream >> wrapm_paeWarGoal;
-
-	ArrayWrapper<int> wrapm_paiPlayerNumTurnsAtWar(MAX_CIV_PLAYERS, m_paiPlayerNumTurnsAtWar);
-	kStream >> wrapm_paiPlayerNumTurnsAtWar;
-
-	ArrayWrapper<int> wrapm_paiNumWarsFought(MAX_CIV_PLAYERS, m_paiNumWarsFought);
-	kStream >> wrapm_paiNumWarsFought;
-
-	ArrayWrapper<int> wrapm_paePlayerMilitaryStrengthComparedToUs(MAX_CIV_PLAYERS, m_paePlayerMilitaryStrengthComparedToUs);
-	kStream >> wrapm_paePlayerMilitaryStrengthComparedToUs;
-
-	ArrayWrapper<int> wrapm_paePlayerEconomicStrengthComparedToUs(MAX_CIV_PLAYERS, m_paePlayerEconomicStrengthComparedToUs);
-	kStream >> wrapm_paePlayerEconomicStrengthComparedToUs;
-
-	ArrayWrapper<int> wrapm_paePlayerTargetValue(MAX_CIV_PLAYERS, m_paePlayerTargetValue);
-	kStream >> wrapm_paePlayerTargetValue;
-
-
-	ArrayWrapper<int> wrapm_paePlayerLandDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerLandDisputeLevel);
-	kStream >> wrapm_paePlayerLandDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerLastTurnLandDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerLastTurnLandDisputeLevel);
-	kStream >> wrapm_paePlayerLastTurnLandDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerVictoryDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerVictoryDisputeLevel);
-	kStream >> wrapm_paePlayerVictoryDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerWonderDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerWonderDisputeLevel);
-	kStream >> wrapm_paePlayerWonderDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerMinorCivDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerMinorCivDisputeLevel);
-	kStream >> wrapm_paePlayerMinorCivDisputeLevel;
-
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerLandDisputeLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerLandDisputeLevel[iI]);
-		kStream >> wrapm_ppaaeOtherPlayerLandDisputeLevel;
-
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerVictoryDisputeLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerVictoryDisputeLevel[iI]);
-		kStream >> wrapm_ppaaeOtherPlayerVictoryDisputeLevel;
-
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerWarDamageLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerWarDamageLevel[iI]);
-#else
 	ArrayWrapper<short> wrapm_paeWantPeaceCounter(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
 	kStream >> wrapm_paeWantPeaceCounter;
 
@@ -1274,17 +1153,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		kStream >> wrapm_ppaaeOtherPlayerVictoryDisputeLevel;
 
 		ArrayWrapper<char> wrapm_ppaaeOtherPlayerWarDamageLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerWarDamageLevel[iI]);
-#endif
 		kStream >> wrapm_ppaaeOtherPlayerWarDamageLevel;
 
 		ArrayWrapper<int> wrapm_ppaaiOtherPlayerWarValueLost(MAX_CIV_PLAYERS, m_ppaaiOtherPlayerWarValueLost[iI]);
 		kStream >> wrapm_ppaaiOtherPlayerWarValueLost;
 
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerMilitaryThreat(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#else
 		ArrayWrapper<char> wrapm_ppaaeOtherPlayerMilitaryThreat(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#endif
 		kStream >> wrapm_ppaaeOtherPlayerMilitaryThreat;
 	}
 
@@ -1297,34 +1171,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		kStream >> wrapm_ppaabSentAttackMessageToMinorCivProtector;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paeWarDamageLevel(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
-#else
 	ArrayWrapper<char> wrapm_paeWarDamageLevel(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
-#endif
 	kStream >> wrapm_paeWarDamageLevel;
 
 	ArrayWrapper<int> wrapm_paiWarValueLost(MAX_CIV_PLAYERS, m_paiWarValueLost);
 	kStream >> wrapm_paiWarValueLost;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paeMilitaryAggressivePosture(MAX_CIV_PLAYERS, m_paeMilitaryAggressivePosture);
-	kStream >> wrapm_paeMilitaryAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paeLastTurnMilitaryAggressivePosture(MAX_CIV_PLAYERS, m_paeLastTurnMilitaryAggressivePosture);
-	kStream >> wrapm_paeLastTurnMilitaryAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paeExpansionAggressivePosture(MAX_CIV_PLAYERS, m_paeExpansionAggressivePosture);
-	kStream >> wrapm_paeExpansionAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paePlotBuyingAggressivePosture(MAX_CIV_PLAYERS, m_paePlotBuyingAggressivePosture);
-	kStream >> wrapm_paePlotBuyingAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paeMilitaryThreat(MAX_CIV_PLAYERS, m_paeMilitaryThreat);
-	kStream >> wrapm_paeMilitaryThreat;
-
-	ArrayWrapper<int> wrapm_paeWarmongerThreat(MAX_CIV_PLAYERS, m_paeWarmongerThreat);
-#else
 	ArrayWrapper<char> wrapm_paeMilitaryAggressivePosture(MAX_CIV_PLAYERS, m_paeMilitaryAggressivePosture);
 	kStream >> wrapm_paeMilitaryAggressivePosture;
 
@@ -1341,31 +1193,17 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_paeMilitaryThreat;
 
 	ArrayWrapper<char> wrapm_paeWarmongerThreat(MAX_CIV_PLAYERS, m_paeWarmongerThreat);
-#endif
 	kStream >> wrapm_paeWarmongerThreat;
 
 	ArrayWrapper<bool> wrapm_pabPlayerNoSettleRequestAccepted(MAX_MAJOR_CIVS, m_pabPlayerNoSettleRequestAccepted);
 	kStream >> wrapm_pabPlayerNoSettleRequestAccepted;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPlayerNoSettleRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerNoSettleRequestCounter);
-#else
 	ArrayWrapper<short> wrapm_paiPlayerNoSettleRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerNoSettleRequestCounter);
-#endif
 	kStream >> wrapm_paiPlayerNoSettleRequestCounter;
 
 	ArrayWrapper<bool> wrapm_pabPlayerStopSpyingRequestAccepted(MAX_MAJOR_CIVS, m_pabPlayerStopSpyingRequestAccepted);
 	kStream >> wrapm_pabPlayerStopSpyingRequestAccepted;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPlayerStopSpyingRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerStopSpyingRequestCounter);
-	kStream >> wrapm_paiPlayerStopSpyingRequestCounter;
-
-	ArrayWrapper<int> wrapm_paiDemandCounter(MAX_MAJOR_CIVS, m_paiDemandCounter);
-	kStream >> wrapm_paiDemandCounter;
-
-	ArrayWrapper<int> wrapm_paiDemandTooSoonNumTurns(MAX_MAJOR_CIVS, m_paiDemandTooSoonNumTurns);
-#else
 	ArrayWrapper<short> wrapm_paiPlayerStopSpyingRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerStopSpyingRequestCounter);
 	kStream >> wrapm_paiPlayerStopSpyingRequestCounter;
 
@@ -1373,17 +1211,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_paiDemandCounter;
 
 	ArrayWrapper<short> wrapm_paiDemandTooSoonNumTurns(MAX_MAJOR_CIVS, m_paiDemandTooSoonNumTurns);
-#endif
 	kStream >> wrapm_paiDemandTooSoonNumTurns;
 
 	ArrayWrapper<bool> wrapm_pabDoFAccepted(MAX_MAJOR_CIVS, m_pabDoFAccepted);
 	kStream >> wrapm_pabDoFAccepted;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiDoFCounter(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#else
 	ArrayWrapper<short> wrapm_paiDoFCounter(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#endif
 	kStream >> wrapm_paiDoFCounter;
 
 	ArrayWrapper<bool> wrapm_pabDenouncedPlayer(MAX_MAJOR_CIVS, m_pabDenouncedPlayer);
@@ -1392,87 +1225,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabFriendDenouncedUs(MAX_MAJOR_CIVS, m_pabFriendDenouncedUs);
 	kStream >> wrapm_pabFriendDenouncedUs;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiDenouncedPlayerCounter(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#else
 	ArrayWrapper<short> wrapm_paiDenouncedPlayerCounter(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#endif
 	kStream >> wrapm_paiDenouncedPlayerCounter;
 
 	ArrayWrapper<bool> wrapm_pabFriendDeclaredWarOnUs(MAX_MAJOR_CIVS, m_pabFriendDeclaredWarOnUs);
 	kStream >> wrapm_pabFriendDeclaredWarOnUs;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiNumRequestsRefused(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
-	kStream >> wrapm_paiNumRequestsRefused;
-
-	ArrayWrapper<int> wrapm_paiNumCiviliansReturnedToMe(MAX_MAJOR_CIVS, m_paiNumCiviliansReturnedToMe);
-	kStream >> wrapm_paiNumCiviliansReturnedToMe;
-
-	if (uiVersion >= 4)
-	{
-		ArrayWrapper<int> wrapm_paiNumLandmarksBuiltForMe(MAX_MAJOR_CIVS, m_paiNumLandmarksBuiltForMe);
-		kStream >> wrapm_paiNumLandmarksBuiltForMe;
-	}
-	else
-	{
-		for (int i = 0; i<MAX_MAJOR_CIVS; i++)
-		{
-			m_paiNumLandmarksBuiltForMe[i] = 0;
-		}
-	}
-
-	ArrayWrapper<int> wrapm_paiResurrected(MAX_MAJOR_CIVS, m_paiResurrectedOnTurn);
-	kStream >> wrapm_paiResurrected;
-
-	ArrayWrapper<int> wrapm_paiNumTimesCultureBombed(MAX_MAJOR_CIVS, m_paiNumTimesCultureBombed);
-	kStream >> wrapm_paiNumTimesCultureBombed;
-
-	ArrayWrapper<int> wrapm_paiNegativeReligiousConversionPoints(MAX_MAJOR_CIVS, m_paiNegativeReligiousConversionPoints);
-	kStream >> wrapm_paiNegativeReligiousConversionPoints;
-
-	if (uiVersion > 1)
-	{
-		ArrayWrapper<int> wrapm_paiNegativeArchaeologyPoints(MAX_MAJOR_CIVS, m_paiNegativeArchaeologyPoints);
-		kStream >> wrapm_paiNegativeArchaeologyPoints;
-	}
-	else
-	{
-		for (int i = 0; i<MAX_MAJOR_CIVS; i++)
-		{
-			m_paiNegativeArchaeologyPoints[i] = 0;
-		}
-	}
-
-	ArrayWrapper<int> wrapm_paiNumTimesNuked(MAX_MAJOR_CIVS, m_paiNumTimesNuked);
-	kStream >> wrapm_paiNumTimesNuked;
-
-	ArrayWrapper<int> wrapm_paiNumTimesRobbedBy(MAX_MAJOR_CIVS, m_paiNumTimesRobbedBy);
-	kStream >> wrapm_paiNumTimesRobbedBy;
-
-	ArrayWrapper<int> wrapm_paiNumTimesIntrigueSharedBy(MAX_MAJOR_CIVS, m_paiNumTimesIntrigueSharedBy);
-	kStream >> wrapm_paiNumTimesIntrigueSharedBy;
-
-	ArrayWrapper<int> wrapm_paiBrokenExpansionPromiseValue(MAX_MAJOR_CIVS, m_paiBrokenExpansionPromiseValue);
-	kStream >> wrapm_paiBrokenExpansionPromiseValue;
-	ArrayWrapper<int> wrapm_paiIgnoredExpansionPromiseValue(MAX_MAJOR_CIVS, m_paiIgnoredExpansionPromiseValue);
-	kStream >> wrapm_paiIgnoredExpansionPromiseValue;
-
-	ArrayWrapper<int> wrapm_paiBrokenBorderPromiseValue(MAX_MAJOR_CIVS, m_paiBrokenBorderPromiseValue);
-	kStream >> wrapm_paiBrokenBorderPromiseValue;
-	ArrayWrapper<int> wrapm_paiIgnoredBorderPromiseValue(MAX_MAJOR_CIVS, m_paiIgnoredBorderPromiseValue);
-	kStream >> wrapm_paiIgnoredBorderPromiseValue;
-
-	ArrayWrapper<int> wrapm_aiDeclaredWarOnFriendValue(MAX_MAJOR_CIVS, m_paiDeclaredWarOnFriendValue);
-	kStream >> wrapm_aiDeclaredWarOnFriendValue;
-
-	ArrayWrapper<int> wrapm_paiTradeValue(MAX_MAJOR_CIVS, m_paiTradeValue);
-	kStream >> wrapm_paiTradeValue;
-
-	ArrayWrapper<int> wrapm_paiCommonFoeValue(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
-	kStream >> wrapm_paiCommonFoeValue;
-	ArrayWrapper<int> wrapm_paiAssistValue(MAX_MAJOR_CIVS, m_paiAssistValue);
-#else
 	ArrayWrapper<short> wrapm_paiNumRequestsRefused(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
 	kStream >> wrapm_paiNumRequestsRefused;
 
@@ -1542,7 +1300,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<short> wrapm_paiCommonFoeValue(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
 	kStream >> wrapm_paiCommonFoeValue;
 	ArrayWrapper<short> wrapm_paiAssistValue(MAX_MAJOR_CIVS, m_paiAssistValue);
-#endif
 	kStream >> wrapm_paiAssistValue;
 
 	ArrayWrapper<bool> wrapm_pabPlayerMadeMilitaryPromise(MAX_MAJOR_CIVS, m_pabPlayerMadeMilitaryPromise);
@@ -1554,17 +1311,10 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabPlayerIgnoredMilitaryPromise(MAX_MAJOR_CIVS, m_pabPlayerIgnoredMilitaryPromise);
 	kStream >> wrapm_pabPlayerIgnoredMilitaryPromise;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPlayerMilitaryPromiseCounter(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
-	kStream >> wrapm_paiPlayerMilitaryPromiseCounter;
-
-	ArrayWrapper<int> wrapm_paiPlayerMadeExpansionPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#else
 	ArrayWrapper<short> wrapm_paiPlayerMilitaryPromiseCounter(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
 	kStream >> wrapm_paiPlayerMilitaryPromiseCounter;
 
 	ArrayWrapper<short> wrapm_paiPlayerMadeExpansionPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#endif
 	kStream >> wrapm_paiPlayerMadeExpansionPromiseTurn;		
 
 	ArrayWrapper<bool> wrapm_pabPlayerBrokenExpansionPromise(MAX_MAJOR_CIVS, m_pabPlayerBrokenExpansionPromise);
@@ -1573,17 +1323,10 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabPlayerIgnoredExpansionPromise(MAX_MAJOR_CIVS, m_pabPlayerIgnoredExpansionPromise);
 	kStream >> wrapm_pabPlayerIgnoredExpansionPromise;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paePlayerExpansionPromiseData(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
-	kStream >> wrapm_paePlayerExpansionPromiseData;
-
-	ArrayWrapper<int> wrapm_paiPlayerMadeBorderPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#else
 	ArrayWrapper<char> wrapm_paePlayerExpansionPromiseData(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
 	kStream >> wrapm_paePlayerExpansionPromiseData;
 
 	ArrayWrapper<short> wrapm_paiPlayerMadeBorderPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#endif
 	kStream >> wrapm_paiPlayerMadeBorderPromiseTurn;
 
 	ArrayWrapper<bool> wrapm_pabPlayerBrokenBorderPromise(MAX_MAJOR_CIVS, m_pabPlayerBrokenBorderPromise);
@@ -1592,11 +1335,7 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabPlayerIgnoredBorderPromise(MAX_MAJOR_CIVS, m_pabPlayerIgnoredBorderPromise);
 	kStream >> wrapm_pabPlayerIgnoredBorderPromise;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paePlayerBorderPromiseData(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#else
 	ArrayWrapper<char> wrapm_paePlayerBorderPromiseData(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#endif
 	kStream >> wrapm_paePlayerBorderPromiseData;
 
 	ArrayWrapper<bool> wrapm_pabPlayerMadeAttackCityStatePromise(MAX_MAJOR_CIVS, m_pabPlayerMadeAttackCityStatePromise);
@@ -1696,48 +1435,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> m_iChattiness;
 	kStream >> m_iMeanness;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPersonalityMajorCivApproachBiases(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
-	kStream >> wrapm_paiPersonalityMajorCivApproachBiases;
-
-	ArrayWrapper<int> wrapm_paiPersonalityMinorCivApproachBiases(NUM_MINOR_CIV_APPROACHES, m_paiPersonalityMinorCivApproachBiases);
-	kStream >> wrapm_paiPersonalityMinorCivApproachBiases;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceAttackedProtectedMinor(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceAttackedProtectedMinor);
-	kStream >> wrapm_paiOtherPlayerTurnsSinceAttackedProtectedMinor;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerProtectedMinorAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorAttacked);
-	kStream >> wrapm_paiOtherPlayerProtectedMinorAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumProtectedMinorsAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsAttacked);
-	kStream >> wrapm_paiOtherPlayerNumProtectedMinorsAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceKilledProtectedMinor(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceKilledProtectedMinor);
-	kStream >> wrapm_paiOtherPlayerTurnsSinceKilledProtectedMinor;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerProtectedMinorKilled(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorKilled);
-	kStream >> wrapm_paiOtherPlayerProtectedMinorKilled;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumProtectedMinorsKilled(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsKilled);
-	kStream >> wrapm_paiOtherPlayerNumProtectedMinorsKilled;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumProtectedMinorsBullied(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsBullied);
-	kStream >> wrapm_paiOtherPlayerNumProtectedMinorsBullied;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor);
-	kStream >> wrapm_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMinorsAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsAttacked);
-	kStream >> wrapm_paiOtherPlayerNumMinorsAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMinorsConquered(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsConquered);
-	kStream >> wrapm_paiOtherPlayerNumMinorsConquered;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMajorsAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsAttacked);
-	kStream >> wrapm_paiOtherPlayerNumMajorsAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMajorsConquered(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#else
 	ArrayWrapper<char> wrapm_paiPersonalityMajorCivApproachBiases(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
 	kStream >> wrapm_paiPersonalityMajorCivApproachBiases;
 
@@ -1778,7 +1475,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_paiOtherPlayerNumMajorsAttacked;
 
 	ArrayWrapper<char> wrapm_paiOtherPlayerNumMajorsConquered(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#endif
 	kStream >> wrapm_paiOtherPlayerNumMajorsConquered;
 
 	ArrayWrapper<int> wrapm_paiOtherPlayerWarmongerAmount(MAX_MAJOR_CIVS, m_paiOtherPlayerWarmongerAmount);
@@ -1786,21 +1482,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 
 	if (uiVersion >= 3)
 	{
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceWeDislikedTheirProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceWeDislikedTheirProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceTheyFoiledOurProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheyFoiledOurProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceTheyFoiledOurProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurHosting(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
-#else
 		ArrayWrapper<short> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
 		kStream >> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal;
 
@@ -1814,7 +1495,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		kStream >> wrapm_paiOtherPlayerTurnsSinceTheyFoiledOurProposal;
 
 		ArrayWrapper<short> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurHosting(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
-#endif
 		kStream >> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurHosting;
 	}
 	else
@@ -1829,11 +1509,7 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiNumCitiesLiberated(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#else
 	ArrayWrapper<short> wrapm_paiNumCitiesLiberated(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#endif
 	kStream >> wrapm_paiNumCitiesLiberated;
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
@@ -1856,29 +1532,10 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 
 	int iI;
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#else
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#endif
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
-#ifdef AUI_WARNING_FIXES
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
-		kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_ppaabWorkingAgainstPlayerAccepted[iI]);
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaacCoopWarAcceptedState[iI]);
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaaiCoopWarCounter[iI]);
-	}
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeMajorCivApproach);
-	kStream << ArrayWrapper<int>(MAX_MINOR_CIVS, m_paeMinorCivApproach);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuess);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuessCounter);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#else
 		kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
 		kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_ppaabWorkingAgainstPlayerAccepted[iI]);
 		kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
@@ -1892,45 +1549,11 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuessCounter);
 
 	kStream << ArrayWrapper<short>(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_CIV_PLAYERS, m_pabMusteringForAttack);
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabWantsResearchAgreementWithPlayer);
 	kStream << ArrayWrapper<bool>(MAX_MINOR_CIVS, m_pabWantToRouteToMinor);
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToOffer);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToAccept);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarFace);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarState);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarProjection);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeLastWarProjection);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarGoal);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiPlayerNumTurnsAtWar);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiNumWarsFought);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerMilitaryStrengthComparedToUs);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerEconomicStrengthComparedToUs);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerTargetValue);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerLandDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerLastTurnLandDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerVictoryDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerWonderDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerMinorCivDisputeLevel);
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerLandDisputeLevel[iI]);
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerVictoryDisputeLevel[iI]);
-
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerWarDamageLevel[iI]);
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaiOtherPlayerWarValueLost[iI]);
-
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#else
 	kStream << ArrayWrapper<short>(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToOffer);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToAccept);
@@ -1962,7 +1585,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaiOtherPlayerWarValueLost[iI]);
 
 		kStream << ArrayWrapper<char>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#endif
 	}
 
 	// Added in Version 29
@@ -1972,31 +1594,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 		kStream << ArrayWrapper<bool>(MAX_CIV_PLAYERS, m_ppaabSentAttackMessageToMinorCivProtector[iI]);
 	}
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiWarValueLost);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeMilitaryAggressivePosture);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeLastTurnMilitaryAggressivePosture);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeExpansionAggressivePosture);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlotBuyingAggressivePosture);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeMilitaryThreat);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarmongerThreat);
-
-	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerNoSettleRequestAccepted);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerNoSettleRequestCounter);
-
-	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerStopSpyingRequestAccepted);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerStopSpyingRequestCounter);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDemandCounter);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDemandTooSoonNumTurns);
-
-	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabDoFAccepted);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#else
 	kStream << ArrayWrapper<char>(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
 	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiWarValueLost);
 
@@ -2020,42 +1617,12 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabDoFAccepted);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#endif
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabDenouncedPlayer);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabFriendDenouncedUs);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabFriendDeclaredWarOnUs);
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumCiviliansReturnedToMe);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumLandmarksBuiltForMe);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiResurrectedOnTurn);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesCultureBombed);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNegativeReligiousConversionPoints);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNegativeArchaeologyPoints);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesNuked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesRobbedBy);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesIntrigueSharedBy);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiBrokenExpansionPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiIgnoredExpansionPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiBrokenBorderPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiIgnoredBorderPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDeclaredWarOnFriendValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiTradeValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiAssistValue);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiNumCiviliansReturnedToMe);
@@ -2079,38 +1646,21 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiTradeValue);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiAssistValue);
-#endif
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerMadeMilitaryPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenMilitaryPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerIgnoredMilitaryPromise);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenExpansionPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerIgnoredExpansionPromise);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#else
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenBorderPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerIgnoredBorderPromise);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#else
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#endif
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerMadeAttackCityStatePromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenAttackCityStatePromise);
@@ -2157,27 +1707,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << m_iChattiness;
 	kStream << m_iMeanness;
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
-	kStream << ArrayWrapper<int>(NUM_MINOR_CIV_APPROACHES, m_paiPersonalityMinorCivApproachBiases);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceAttackedProtectedMinor);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorAttacked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsAttacked);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceKilledProtectedMinor);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorKilled);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsKilled);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsBullied);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsAttacked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsConquered);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsAttacked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#else
 	kStream << ArrayWrapper<char>(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
 	kStream << ArrayWrapper<char>(NUM_MINOR_CIV_APPROACHES, m_paiPersonalityMinorCivApproachBiases);
 
@@ -2197,19 +1726,9 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsConquered);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsAttacked);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#endif
 
 	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerWarmongerAmount);
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheyFoiledOurProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurProposal);
@@ -2217,7 +1736,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#endif
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
@@ -2385,53 +1903,13 @@ int CvDiplomacyAI::GetRandomPersonalityWeight(int iOriginalValue) const
 	int iMax = /*20*/ GC.getPERSONALITY_FLAVOR_MAX_VALUE();
 	int iPlusMinus = /*2*/ GC.getFLAVOR_RANDOMIZATION_RANGE();
 
-#ifdef AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USES_BINOM_RNG
-	int iAdjust = GC.getGame().getJonRandNumBinom(iPlusMinus * 2 + 1, "Diplomacy AI Random Weight");
-#else
 	int iAdjust = GC.getGame().getJonRandNum((iPlusMinus * 2 + 1), "Diplomacy AI Random Weight");
-#endif
 	int iRtnValue = iOriginalValue + iAdjust - iPlusMinus;
 
-#ifdef AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USE_REROLLS
-	int iRerolls = 0;
-	if (iRtnValue < iMin)
-	{
-		iRerolls = iMin - iRtnValue;
-		iRtnValue = iMin;
-	}
-	else if (iRtnValue > iMax)
-	{
-		iRerolls = iRtnValue - iMax;
-		iRtnValue = iMax;
-	}
-
-	while (iRerolls != 0)
-	{
-#ifdef AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USES_BINOM_RNG
-		iAdjust = GC.getGame().getJonRandNumBinom(2 * iRerolls + 1, "Adjusting Personality Flavor") - iRerolls;
-#else
-		iAdjust = GC.getGame().getJonRandNum(2 * iRerolls + 1, "Adjusting Personality Flavor") - iRerolls;
-#endif
-		iRtnValue += iAdjust;
-
-		iRerolls = 0;
-		if (iRtnValue < iMin)
-		{
-			iRerolls = iMin - iRtnValue;
-			iRtnValue = iMin;
-		}
-		else if (iRtnValue > iMax)
-		{
-			iRerolls = iRtnValue - iMax;
-			iRtnValue = iMax;
-		}
-	}
-#else
 	if(iRtnValue < iMin)
 		iRtnValue = iMin;
 	else if(iRtnValue > iMax)
 		iRtnValue = iMax;
-#endif
 
 	return iRtnValue;
 }
@@ -5302,11 +4780,7 @@ bool CvDiplomacyAI::IsLuxuryRequest(PlayerTypes ePlayer, CvDeal* pDeal, int& iWe
 
 	ResourceTypes eLuxuryToAskFor = NO_RESOURCE;
 
-#ifdef AUI_WARNING_FIXES
-	uint iResourceLoop;
-#else
 	int iResourceLoop;
-#endif
 
 	// See if the other player has a Resource to trade
 	for(iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
@@ -5484,21 +4958,6 @@ bool CvDiplomacyAI::IsWantsOpenBordersWithPlayer(PlayerTypes ePlayer)
 
 	// If going for culture win always want open borders against civs we need influence on
 	AIGrandStrategyTypes eCultureStrategy = (AIGrandStrategyTypes) GC.getInfoTypeForString("AIGRANDSTRATEGY_CULTURE");
-#ifdef AUI_WARNING_FIXES
-	const CvPlayerCulture* pPlayerCulture = m_pPlayer->GetCulture();
-	if (eCultureStrategy != NO_AIGRANDSTRATEGY && m_pPlayer->GetGrandStrategyAI()->GetActiveGrandStrategy() == eCultureStrategy && pPlayerCulture->GetTourism() > 0)
-	{
-		// The civ we need influence on the most should ALWAYS be included
-		if (pPlayerCulture->GetCivLowestInfluence(false /*bCheckOpenBorders*/) == ePlayer)
-		{
-			return true;
-		}
-
-		// If have influence over half the civs, want OB with the other half
-		if (pPlayerCulture->GetNumCivsToBeInfluentialOn() <= m_pPlayer->GetCulture()->GetNumCivsInfluentialOn())
-		{
-			if (pPlayerCulture->GetInfluenceLevel(ePlayer) < INFLUENCE_LEVEL_INFLUENTIAL)
-#else
 	if (eCultureStrategy != NO_AIGRANDSTRATEGY && m_pPlayer->GetGrandStrategyAI()->GetActiveGrandStrategy() == eCultureStrategy && m_pPlayer->GetCulture()->GetTourism() > 0 )
 	{
 		// The civ we need influence on the most should ALWAYS be included
@@ -5511,7 +4970,6 @@ bool CvDiplomacyAI::IsWantsOpenBordersWithPlayer(PlayerTypes ePlayer)
 		if (m_pPlayer->GetCulture()->GetNumCivsToBeInfluentialOn() <= m_pPlayer->GetCulture()->GetNumCivsInfluentialOn())
 		{
 			if (m_pPlayer->GetCulture()->GetInfluenceLevel(ePlayer) < INFLUENCE_LEVEL_INFLUENTIAL)
-#endif
 			{
 				return true;
 			}
@@ -5813,7 +5271,6 @@ void CvDiplomacyAI::DoUpdatePeaceTreatyWillingness()
 						eTreatyWillingToAccept = PEACE_TREATY_WHITE_PEACE;
 					}
 				}
-#ifdef NQM_AI_GIMP_ALWAYS_WHITE_PEACE
 				if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE") && GET_PLAYER(eLoopPlayer).isHuman())
 				{
 					if (eTreatyWillingToOffer < PEACE_TREATY_WHITE_PEACE)
@@ -5821,7 +5278,6 @@ void CvDiplomacyAI::DoUpdatePeaceTreatyWillingness()
 					if (eTreatyWillingToAccept != PEACE_TREATY_WHITE_PEACE)
 						eTreatyWillingToAccept = PEACE_TREATY_WHITE_PEACE;
 				}
-#endif
 			}
 
 			SetTreatyWillingToOffer(eLoopPlayer, eTreatyWillingToOffer);
@@ -5836,10 +5292,8 @@ bool CvDiplomacyAI::IsWillingToMakePeaceWithHuman(PlayerTypes ePlayer)
 	CvPlayer& kHumanPlayer = GET_PLAYER(ePlayer);
 	if (kHumanPlayer.isHuman())
 	{
-#ifdef NQM_AI_GIMP_ALWAYS_WHITE_PEACE
 		if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE"))
 			return true;
-#endif
 		bool bWillMakePeace = GetPlayerNumTurnsAtWar(ePlayer) >= 5;
 
 
@@ -6058,11 +5512,7 @@ void CvDiplomacyAI::MakeWar()
 		for(int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
 		{
 			PlayerTypes eTarget = (PlayerTypes)iPlayerLoop;
-#ifdef AUI_DIPLOMACY_AI_FIX_WAR_DECLARATION_IN_MULTIPLAYER
-			if (IsPlayerValid(eTarget))
-#else
 			if(IsValidUIDiplomacyTarget(eTarget) && IsPlayerValid(eTarget))
-#endif
 			{
 				iWeight = (int)GetWarProjection(eTarget) + 1;
 
@@ -8103,10 +7553,8 @@ void CvDiplomacyAI::SetEstimateOtherPlayerLandDisputeLevel(PlayerTypes ePlayer, 
 /// Is ePlayer expanding recklessly?
 bool CvDiplomacyAI::IsPlayerRecklessExpander(PlayerTypes ePlayer)
 {
-#ifdef NQ_GAME_OPTION_DISABLE_RECKLESS_EXPANDER
 	if (GC.getGame().isOption("GAMEOPTION_DISABLE_RECKLESS_EXPANDER"))
 		return false;
-#endif
 
 	// If the player is too far away from us, we don't care
 	if(GetPlayer()->GetProximityToPlayer(ePlayer) < PLAYER_PROXIMITY_CLOSE)
@@ -8316,11 +7764,7 @@ void CvDiplomacyAI::ChangeRecentTradeValue(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
 		m_paiTradeValue[ePlayer] = (short)(m_paiTradeValue[ePlayer] + iChange);
-#ifdef AUI_WARNING_FIXES
-		int iMaxOpinionValue = GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_TRADE_MAX());
-#else
 		short iMaxOpinionValue = (short)(GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_TRADE_MAX()));
-#endif
 
 		// Must be between 0 and maximum possible boost to opinion
 		if(m_paiTradeValue[ePlayer] < 0)
@@ -8348,11 +7792,7 @@ void CvDiplomacyAI::ChangeCommonFoeValue(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
 		m_paiCommonFoeValue[ePlayer] = (short)(m_paiCommonFoeValue[ePlayer] + iChange);
-#ifdef AUI_WARNING_FIXES
-		int iMaxOpinionValue = GC.getCOMMON_FOE_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_COMMON_FOE_MAX());
-#else
 		short iMaxOpinionValue = (short)(GC.getCOMMON_FOE_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_COMMON_FOE_MAX()));
-#endif
 
 		// Must be between 0 and maximum possible boost to opinion
 		if(m_paiCommonFoeValue[ePlayer] < 0)
@@ -8381,11 +7821,7 @@ void CvDiplomacyAI::ChangeRecentAssistValue(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
 		m_paiAssistValue[ePlayer] = (short)(m_paiAssistValue[ePlayer] + iChange);
-#ifdef AUI_WARNING_FIXES
-		int iMaxOpinionValue = GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * GC.getOPINION_WEIGHT_ASSIST_MAX();
-#else
 		short iMaxOpinionValue = (short)(GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * GC.getOPINION_WEIGHT_ASSIST_MAX());
-#endif
 
 		if (m_paiAssistValue[ePlayer] < -iMaxOpinionValue)
 		{
@@ -9110,16 +8546,9 @@ void CvDiplomacyAI::DoUpdateEstimateOtherPlayerVictoryDisputeLevels()
 						iVictoryDisputeWeight = 0;
 
 						// Do we think their Grand Strategies match?
-#ifdef AUI_WARNING_FIXES
-						const CvGrandStrategyAI* pGrandStrategyAI = GetPlayer()->GetGrandStrategyAI();
-						if (pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategy(eLoopPlayer) == pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategy(eLoopOtherPlayer))
-						{
-							switch (pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopPlayer))
-#else
 						if(GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategy(eLoopPlayer) == GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategy(eLoopOtherPlayer))
 						{
 							switch(GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopPlayer))
-#endif
 							{
 							case GUESS_CONFIDENCE_POSITIVE:
 								iVictoryDisputeWeight += /*7*/ GC.getVICTORY_DISPUTE_OTHER_PLAYER_GRAND_STRATEGY_MATCH_POSITIVE();
@@ -9131,11 +8560,7 @@ void CvDiplomacyAI::DoUpdateEstimateOtherPlayerVictoryDisputeLevels()
 								iVictoryDisputeWeight += /*3*/ GC.getVICTORY_DISPUTE_OTHER_PLAYER_GRAND_STRATEGY_MATCH_UNSURE();
 								break;
 							}
-#ifdef AUI_WARNING_FIXES
-							switch (pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopOtherPlayer))
-#else
 							switch(GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopOtherPlayer))
-#endif
 							{
 							case GUESS_CONFIDENCE_POSITIVE:
 								iVictoryDisputeWeight += /*7*/ GC.getVICTORY_DISPUTE_OTHER_PLAYER_GRAND_STRATEGY_MATCH_POSITIVE();
@@ -12364,22 +11789,12 @@ void CvDiplomacyAI::DoContactMinorCivs()
 	EconomicAIStrategyTypes eNeedHappiness = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_NEED_HAPPINESS");
 	EconomicAIStrategyTypes eNeedHappinessCritical = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_NEED_HAPPINESS_CRITICAL");
 	EconomicAIStrategyTypes eLosingMoney = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_LOSING_MONEY");
-#ifdef AUI_WARNING_FIXES
-	CvEconomicAI* pEconomicAI = GetPlayer()->GetEconomicAI();
-	bool bFoundCity = (eFoundCity != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eFoundCity) : false;
-	bool bExpandLikeCrazy = (eExpandLikeCrazy != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eExpandLikeCrazy) : false;
-	bool bExpandToOtherContinents = (eExpandToOtherContinents != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eExpandToOtherContinents) : false;
-	bool bNeedHappiness = (eNeedHappiness != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eNeedHappiness) : false;
-	bool bNeedHappinessCritical = (eNeedHappinessCritical != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eNeedHappinessCritical) : false;
-	bool bLosingMoney = (eLosingMoney != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eLosingMoney) : false;
-#else
 	bool bFoundCity = (eFoundCity != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eFoundCity) : false;
 	bool bExpandLikeCrazy = (eExpandLikeCrazy != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eExpandLikeCrazy) : false;
 	bool bExpandToOtherContinents = (eExpandToOtherContinents != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eExpandToOtherContinents) : false;
 	bool bNeedHappiness = (eNeedHappiness != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eNeedHappiness) : false;
 	bool bNeedHappinessCritical = (eNeedHappinessCritical != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eNeedHappinessCritical) : false;
 	bool bLosingMoney = (eLosingMoney != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eLosingMoney) : false;
-#endif
 
 	// **************************
 	// Would we like to buyout a minor this turn?  (Austria UA)
@@ -12413,11 +11828,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 	if(iDiplomacyFlavor >= /*4*/ GC.getMC_ALWAYS_GIFT_DIPLO_THRESHOLD() ||
 	        IsGoingForDiploVictory() ||
 	        IsGoingForCultureVictory() ||
-#ifdef AUI_WARNING_FIXES
-			pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT) ||
-#else
 	        GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT) ||
-#endif
 	        IsHasActiveGoldQuest() ||
 	        m_pPlayer->calculateGoldRate() > 100) // if we are very wealthy always do this
 	{
@@ -12441,13 +11852,8 @@ void CvDiplomacyAI::DoContactMinorCivs()
 	// **************************
 	bool bWantsToBullyUnit = false;
 
-#ifdef AUI_WARNING_FIXES
-	if (pEconomicAI->GetWorkersToCitiesRatio() < 0.25 &&  //antonjs: todo: XML
-		pEconomicAI->GetImprovedToImprovablePlotsRatio() < 0.50) //antonjs: todo: XML
-#else
 	if(GetPlayer()->GetEconomicAI()->GetWorkersToCitiesRatio() < 0.25 &&  //antonjs: todo: XML
 	        GetPlayer()->GetEconomicAI()->GetImprovedToImprovablePlotsRatio() < 0.50) //antonjs: todo: XML
-#endif
 	{
 		bWantsToBullyUnit = true;
 	}
@@ -12469,13 +11875,8 @@ void CvDiplomacyAI::DoContactMinorCivs()
 
 	if(iGoldFlavor >= 6 ||  //antonjs: todo: GC.getMC_ALWAYS_BULLY_GOLD_THRESHOLD()
 	        IsGoingForWorldConquest() ||
-#ifdef AUI_WARNING_FIXES
-		pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_UNIT) ||
-		pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_BUILDING) ||
-#else
 	        GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_UNIT) ||
 	        GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_BUILDING) ||
-#endif
 	        bLosingMoney ||
 	        m_pPlayer->calculateGoldRate() < 0) // if we are losing gold per turn
 	{
@@ -12901,7 +12302,6 @@ void CvDiplomacyAI::DoContactMinorCivs()
 					//antonjs: consider: different behavior to CS that have been bullied by others, bullied by rival, etc.
 
 					// Do we want it enough?
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 					bool bAcceptsBribes = true;
 					PlayerTypes iAlly = pMinorCivAI->GetAlly();
 					if (iAlly != NO_PLAYER && iAlly != eID)
@@ -12913,9 +12313,6 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						}
 					}
 					if(iValue > GC.getMC_GIFT_WEIGHT_THRESHOLD() && bAcceptsBribes)
-#else
-					if(iValue > GC.getMC_GIFT_WEIGHT_THRESHOLD())
-#endif
 					{
 						veMinorsToGiveGold.push_back(sGiftInfo, iValue);
 						bWantsToGiveGoldToThisMinor = true;
@@ -12930,11 +12327,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 				if(eApproach == MINOR_CIV_APPROACH_BULLY)
 				{
 					// Only bother if we can successfully bully
-#ifdef AUI_WARNING_FIXES
-					if (pMinorCivAI->CanMajorBullyUnit(eID))
-#else
 					if(pMinor->GetMinorCivAI()->CanMajorBullyUnit(eID))
-#endif
 					{
 						// The closer we are the better, because the unit travels less distance to get home
 						if(GetPlayer()->GetProximityToPlayer(eMinor) == PLAYER_PROXIMITY_NEIGHBORS)
@@ -12951,11 +12344,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						//antonjs: consider: if military unit, it would be a good thing to get it near a rival or ongoing war
 
 						// If this minor has a PtP from someone, bullying it could have big consequences
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsProtectedByAnyMajor())
-#else
 						if(pMinor->GetMinorCivAI()->IsProtectedByAnyMajor())
-#endif
 						{
 							iValue += -20;
 							//antonjs: consider: scale based on which major is protecting it
@@ -12969,11 +12358,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						//antonjs: consider: distance to other majors
 
 						// If we are getting a bonus, don't mess that up!
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsAllies(eID) || pMinorCivAI->IsFriends(eID))
-#else
 						if(pMinor->GetMinorCivAI()->IsAllies(eID) || pMinor->GetMinorCivAI()->IsFriends(eID))
-#endif
 						{
 							iValue = 0;
 						}
@@ -12995,11 +12380,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 				if(eApproach == MINOR_CIV_APPROACH_BULLY)
 				{
 					// Only bother if we can successfully bully
-#ifdef AUI_WARNING_FIXES
-					if (pMinorCivAI->CanMajorBullyGold(eID))
-#else
 					if(pMinor->GetMinorCivAI()->CanMajorBullyGold(eID))
-#endif
 					{
 						// The closer we are the better
 						if(GetPlayer()->GetProximityToPlayer(eMinor) == PLAYER_PROXIMITY_NEIGHBORS)
@@ -13008,32 +12389,20 @@ void CvDiplomacyAI::DoContactMinorCivs()
 							iValue += 20;
 
 						// We like to keep bullying the same minor
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsEverBulliedByMajor(eID))
-#else
 						if(pMinor->GetMinorCivAI()->IsEverBulliedByMajor(eID))
-#endif
 						{
 							iValue += 20;
 						}
 
 						// If we have not bullied this minor recently, but someone else has, it might be good to wait for an opportunity to gain a lot of INF
-#ifdef AUI_WARNING_FIXES
-						if (!pMinorCivAI->IsRecentlyBulliedByMajor(eID) && pMinorCivAI->IsRecentlyBulliedByAnyMajor())
-#else
 						if(!pMinor->GetMinorCivAI()->IsRecentlyBulliedByMajor(eID) && pMinor->GetMinorCivAI()->IsRecentlyBulliedByAnyMajor())
-#endif
 						{
 							iValue += -10;
 							//antonjs: consider: but if everyone near the minor has bullied it, then there is nobody to come to its rescue, so we can bully safely
 						}
 
 						// If this minor has a PtP from someone, bullying it could have big consequences
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsProtectedByAnyMajor())
-#else
 						if(pMinor->GetMinorCivAI()->IsProtectedByAnyMajor())
-#endif
 						{
 							iValue += -10;
 							//antonjs: consider: scale based on which major is protecting it
@@ -13047,11 +12416,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						//antonjs: consider: distance to other majors
 
 						// If we are getting a bonus, don't mess that up!
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsAllies(eID) || pMinorCivAI->IsFriends(eID))
-#else
 						if(pMinor->GetMinorCivAI()->IsAllies(eID) || pMinor->GetMinorCivAI()->IsFriends(eID))
-#endif
 						{
 							iValue = 0;
 						}
@@ -13098,21 +12463,12 @@ void CvDiplomacyAI::DoContactMinorCivs()
 			}
 			else
 			{
-#ifdef AUI_WARNING_FIXES
-				if (!pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT))
-				{
-					LogMinorCivBuyout(eLoopMinor, iBuyoutCost, /*bSaving*/ true);
-
-					int iPriority = GC.getAI_GOLD_PRIORITY_BUYOUT_CITY_STATE();
-					pEconomicAI->StartSaveForPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT, iBuyoutCost, iPriority);
-#else
 				if(!GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT))
 				{
 					LogMinorCivBuyout(eLoopMinor, iBuyoutCost, /*bSaving*/ true);
 
 					int iPriority = GC.getAI_GOLD_PRIORITY_BUYOUT_CITY_STATE();
 					GetPlayer()->GetEconomicAI()->StartSaveForPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT, iBuyoutCost, iPriority);
-#endif
 				}
 			}
 		}
@@ -15354,11 +14710,7 @@ void CvDiplomacyAI::DoFYIDenouncedHumanEnemy(PlayerTypes ePlayer, DiploStatement
 				else if(eOpinion == MAJOR_CIV_OPINION_ALLY)
 					iWeight += 10;
 
-#ifdef AUI_WARNING_FIXES
-				if(eApproach == MAJOR_CIV_APPROACH_FRIENDLY)
-#else
 				if(eOpinion == MAJOR_CIV_APPROACH_FRIENDLY)
-#endif
 					iWeight += 2;
 
 				// Add weight if they're strong
@@ -15450,11 +14802,7 @@ void CvDiplomacyAI::DoFYIBefriendedHumanFriend(PlayerTypes ePlayer, DiploStateme
 				else if(eOpinion == MAJOR_CIV_OPINION_ALLY)
 					iWeight += 10;
 
-#ifdef AUI_WARNING_FIXES
-				if (eApproach == MAJOR_CIV_APPROACH_FRIENDLY)
-#else
 				if(eOpinion == MAJOR_CIV_APPROACH_FRIENDLY)
-#endif
 					iWeight += 2;
 
 				iWeight += GetChattiness();		// Usually ranges from 3 to 7
@@ -15552,9 +14900,6 @@ void CvDiplomacyAI::DoIdeologicalStatement(PlayerTypes ePlayer, DiploStatementTy
 	int iTurnsBetweenStatements = MAX_TURNS_SAFE_ESTIMATE;
 
 	CvPlayer &kTheirPlayer = GET_PLAYER(ePlayer);
-#ifdef AUI_WARNING_FIXES
-	CvPlayerCulture& kTheirCulture = *kTheirPlayer.GetCulture();
-#endif
 
 	if(eStatement == NO_DIPLO_STATEMENT_TYPE)
 	{
@@ -15571,11 +14916,7 @@ void CvDiplomacyAI::DoIdeologicalStatement(PlayerTypes ePlayer, DiploStatementTy
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		if (kTheirCulture.GetInfluenceLevel(m_pPlayer->GetID()) >= INFLUENCE_LEVEL_INFLUENTIAL)
-#else
 		if (kTheirPlayer.GetCulture()->GetInfluenceLevel(m_pPlayer->GetID()) >= INFLUENCE_LEVEL_INFLUENTIAL)
-#endif
 		{
 			eTempStatement = DIPLO_STATEMENT_YOUR_CULTURE_INFLUENTIAL;
 
@@ -15593,26 +14934,14 @@ void CvDiplomacyAI::DoIdeologicalStatement(PlayerTypes ePlayer, DiploStatementTy
 		{
 			PublicOpinionTypes eOpinionInMyCiv = m_pPlayer->GetCulture()->GetPublicOpinionType();
 			PlayerTypes eMyGreatestInfluence = m_pPlayer->GetCulture()->GetPublicOpinionBiggestInfluence();
-#ifdef AUI_WARNING_FIXES
-			PublicOpinionTypes eOpinionInTheirCiv = kTheirCulture.GetPublicOpinionType();
-			PlayerTypes eTheirGreatestInfluence = kTheirCulture.GetPublicOpinionBiggestInfluence();
-
-			// Did this player recently switch ideology due to our pressure?
-			int iIdeologySwitchTurn = kTheirCulture.GetTurnIdeologySwitch();
-#else
 			PublicOpinionTypes eOpinionInTheirCiv = kTheirPlayer.GetCulture()->GetPublicOpinionType();
 			PlayerTypes eTheirGreatestInfluence = kTheirPlayer.GetCulture()->GetPublicOpinionBiggestInfluence();
 
 			// Did this player recently switch ideology due to our pressure?
 			int iIdeologySwitchTurn = kTheirPlayer.GetCulture()->GetTurnIdeologySwitch();
-#endif
 			if (iIdeologySwitchTurn > 0 && iIdeologySwitchTurn + 10 > GC.getGame().getGameTurn())
 			{
-#ifdef AUI_WARNING_FIXES
-				kTheirCulture.SetTurnIdeologySwitch(-1);  // Reset so they only get 1 popup
-#else
 				kTheirPlayer.GetCulture()->SetTurnIdeologySwitch(-1);  // Reset so they only get 1 popup
-#endif
 				if (eTheirBranch == eFreedom)
 				{
 					eStatement = DIPLO_STATEMENT_SWITCH_OUR_IDEOLOGY_FREEDOM;
@@ -19175,11 +18504,7 @@ void CvDiplomacyAI::SetCoopWarAcceptedState(PlayerTypes ePlayer, PlayerTypes eTa
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetCoopWarCounter(PlayerTypes ePlayer, PlayerTypes eTargetPlayer) const
-#else
 short CvDiplomacyAI::GetCoopWarCounter(PlayerTypes ePlayer, PlayerTypes eTargetPlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19369,11 +18694,7 @@ bool CvDiplomacyAI::IsDemandTooSoon(PlayerTypes ePlayer) const
 	return false;
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDemandTooSoonNumTurns(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDemandTooSoonNumTurns(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19388,11 +18709,7 @@ bool CvDiplomacyAI::IsDemandEverMade(PlayerTypes ePlayer) const
 	return true;
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDemandCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDemandCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19592,29 +18909,15 @@ void CvDiplomacyAI::SetPlayerNoSettleRequestAccepted(PlayerTypes ePlayer, bool b
 			int iCityLoop;
 			for(pLoopCity = GET_PLAYER(ePlayer).firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iCityLoop))
 			{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				int iMaxDX;
-				for (iLoopY = -iRange; iLoopY <= iRange; iLoopY++)
-				{
-					iMaxDX = iRange - MAX(0, iLoopY);
-					for (iLoopX = -iRange - MIN(0, iLoopY); iLoopX <= iMaxDX; iLoopX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 				for(iLoopX = -(iRange); iLoopX <= iRange; iLoopX++)
 				{
 					for(iLoopY = -(iRange); iLoopY <= iRange; iLoopY++)
-#endif
 					{
 						pNearbyPlot = plotXY(pLoopCity->getX(), pLoopCity->getY(), iLoopX, iLoopY);
 
 						if(pNearbyPlot != NULL)
 						{
-#ifndef AUI_HEXSPACE_DX_LOOPS
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-							if (hexDistance(iLoopX, iLoopY) <= iRange)
-#else
 							if(plotDistance(pNearbyPlot->getX(), pNearbyPlot->getY(), pLoopCity->getX(), pLoopCity->getY()) <= iRange)
-#endif
-#endif
 							{
 								pNearbyPlot->SetNoSettling(eID, true);
 							}
@@ -19635,11 +18938,7 @@ void CvDiplomacyAI::SetPlayerNoSettleRequestAccepted(PlayerTypes ePlayer, bool b
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetPlayerNoSettleRequestCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetPlayerNoSettleRequestCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19738,11 +19037,7 @@ void CvDiplomacyAI::SetPlayerStopSpyingRequestAccepted(PlayerTypes ePlayer, bool
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetPlayerStopSpyingRequestCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetPlayerStopSpyingRequestCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
@@ -19947,11 +19242,7 @@ void CvDiplomacyAI::SetDoFAccepted(PlayerTypes ePlayer, bool bValue)
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDoFCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDoFCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -20339,11 +19630,7 @@ bool CvDiplomacyAI::IsDenouncingPlayer(PlayerTypes ePlayer) const
 	return (IsDenouncedPlayer(ePlayer) && GetDenouncedPlayerCounter(ePlayer) == 1);
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDenouncedPlayerCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDenouncedPlayerCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -21073,11 +20360,7 @@ void CvDiplomacyAI::SetPlayerIgnoredMilitaryPromise(PlayerTypes ePlayer, bool bV
 	m_pabPlayerIgnoredMilitaryPromise[ePlayer] = bValue;
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetPlayerMilitaryPromiseCounter(PlayerTypes ePlayer)
-#else
 short CvDiplomacyAI::GetPlayerMilitaryPromiseCounter(PlayerTypes ePlayer)
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -21830,11 +21113,7 @@ void CvDiplomacyAI::ChangeNegativeArchaeologyPoints(PlayerTypes ePlayer, int iCh
 		if(!GC.getGame().isGameMultiPlayer() && GET_PLAYER(ePlayer).isHuman() && ePlayer == GC.getGame().getActivePlayer())
 		{
 			if (m_paiNegativeArchaeologyPoints[ePlayer] >= 50 ||
-#ifdef AUI_WARNING_FIXES
-				(m_paiNegativeArchaeologyPoints[ePlayer] >= 40 && IsPlayerBrokenNoDiggingPromise(ePlayer)))
-#else
 				m_paiNegativeArchaeologyPoints[ePlayer] >= 40 && IsPlayerBrokenNoDiggingPromise(ePlayer))
-#endif
 			{
 				gDLL->UnlockAchievement(ACHIEVEMENT_XP2_34);
 			}

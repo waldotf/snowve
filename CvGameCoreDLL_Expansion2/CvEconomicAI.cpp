@@ -274,11 +274,7 @@ void CvEconomicAI::Init(CvEconomicAIStrategyXMLEntries* pAIStrategies, CvPlayer*
 	m_aiTempFlavors = FNEW(int[GC.getNumFlavorTypes()], c_eCiv5GameplayDLL, 0);
 
 	m_auiYields.clear();
-#ifdef AUI_WARNING_FIXES
-	m_auiYields.push_back_copy(0, uint(NUM_YIELD_TYPES));
-#else
 	m_auiYields.push_back_copy((uint)-1, NUM_YIELD_TYPES);
-#endif
 	m_RequestedSavings.clear();
 
 	Reset();
@@ -496,11 +492,7 @@ CvEconomicAIStrategyXMLEntries* CvEconomicAI::GetEconomicAIStrategies()
 }
 
 /// Returns whether or not a player has adopted this Strategy
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-bool CvEconomicAI::IsUsingStrategy(EconomicAIStrategyTypes eStrategy) const
-#else
 bool CvEconomicAI::IsUsingStrategy(EconomicAIStrategyTypes eStrategy)
-#endif
 {
 	return m_pabUsingStrategy[(int) eStrategy];
 }
@@ -526,11 +518,7 @@ void CvEconomicAI::SetUsingStrategy(EconomicAIStrategyTypes eStrategy, bool bVal
 }
 
 /// Returns the turn on which a Strategy was adopted (-1 if it hasn't been)
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-int CvEconomicAI::GetTurnStrategyAdopted(EconomicAIStrategyTypes eStrategy) const
-#else
 int CvEconomicAI::GetTurnStrategyAdopted(EconomicAIStrategyTypes eStrategy)
-#endif
 {
 	return m_paiTurnStrategyAdopted[(int) eStrategy];
 }
@@ -869,11 +857,7 @@ CvCity* CvEconomicAI::GetBestGreatWorkCity(CvPlot *pStartPlot, GreatWorkType eGr
 	return pBestCity;
 }
 
-#ifdef AUI_WARNING_FIXES
-void AppendToLog(CvString& strHeader, CvString& strLog, const CvString& strHeaderValue, const CvString& strValue)
-#else
 void AppendToLog(CvString& strHeader, CvString& strLog, CvString strHeaderValue, CvString strValue)
-#endif
 {
 	strHeader += strHeaderValue;
 	strHeader += ",";
@@ -881,11 +865,7 @@ void AppendToLog(CvString& strHeader, CvString& strLog, CvString strHeaderValue,
 	strLog += ",";
 }
 
-#ifdef AUI_WARNING_FIXES
-void AppendToLog(CvString& strHeader, CvString& strLog, const CvString& strHeaderValue, int iValue)
-#else
 void AppendToLog(CvString& strHeader, CvString& strLog, CvString strHeaderValue, int iValue)
-#endif
 {
 	strHeader += strHeaderValue;
 	strHeader += ",";
@@ -894,11 +874,7 @@ void AppendToLog(CvString& strHeader, CvString& strLog, CvString strHeaderValue,
 	strLog += str;
 }
 
-#ifdef AUI_WARNING_FIXES
-void AppendToLog(CvString& strHeader, CvString& strLog, const CvString& strHeaderValue, float fValue)
-#else
 void AppendToLog(CvString& strHeader, CvString& strLog, CvString strHeaderValue, float fValue)
-#endif
 {
 	strHeader += strHeaderValue;
 	strHeader += ",";
@@ -992,22 +968,11 @@ int CvEconomicAI::ScoreExplorePlot(CvPlot* pPlot, TeamTypes eTeam, int iRange, D
 
 	FAssertMsg(pPlot->isRevealed(eTeam), "Plot isn't revealed. This isn't good.");
 	CvPlot* pEvalPlot = NULL;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iX;
-	for (int iY = -iRange; iY <= iRange; iY++)
-	{
-		iMaxDX = iRange - MAX(0, iY);
-		for (iX = -iRange - MIN(0, iY); iX <= iMaxDX; iX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pEvalPlot = plotXY(iPlotX, iPlotY, iX, iY);
-#else
 	for(int iX = -iRange; iX <= iRange; iX++)
 	{
 		for(int iY = -iRange; iY <= iRange; iY++)
 		{
 			pEvalPlot = plotXYWithRangeCheck(iPlotX, iPlotY, iX, iY, iRange);
-#endif
 			if(!pEvalPlot)
 			{
 				continue;
@@ -1023,16 +988,9 @@ int CvEconomicAI::ScoreExplorePlot(CvPlot* pPlot, TeamTypes eTeam, int iRange, D
 				continue;
 			}
 
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-			int iMainDistance = hexDistance(iX, iY);
-#endif
 			if(pEvalPlot->isAdjacentRevealed(eTeam))
 			{
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-				if (iMainDistance > 1)
-#else
 				if(plotDistance(iPlotX, iPlotY, pEvalPlot->getX(), pEvalPlot->getY()) > 1)
-#endif
 				{
 					CvPlot* pAdjacentPlot;
 					bool bViewBlocked = true;
@@ -1111,12 +1069,8 @@ int CvEconomicAI::ScoreExplorePlot(CvPlot* pPlot, TeamTypes eTeam, int iRange, D
 				iResultValue += iGoodScore;
 			}
 
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-			iResultValue += (iRange - iMainDistance) * iAdjacencyBonus;
-#else
 			int iDistance = plotDistance(iPlotX, iPlotY, pEvalPlot->getX(), pEvalPlot->getY());
 			iResultValue += (iRange - iDistance) * iAdjacencyBonus;
-#endif
 		}
 	}
 
@@ -1135,11 +1089,7 @@ void CvEconomicAI::StartSaveForPurchase(PurchaseType ePurchase, int iAmount, int
 }
 
 /// Have we put in a request for this type of purchase?
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-bool CvEconomicAI::IsSavingForThisPurchase(PurchaseType ePurchase) const
-#else
 bool CvEconomicAI::IsSavingForThisPurchase(PurchaseType ePurchase)
-#endif
 {
 	return (m_RequestedSavings[(int)ePurchase].m_iAmount > 0);
 }
@@ -1200,30 +1150,17 @@ bool CvEconomicAI::CanWithdrawMoneyForPurchase(PurchaseType ePurchase, int iAmou
 }
 
 /// Returns amount of gold economic AI is willing to release for this type of purchase. May not be full gold balance if higher priority requests are in. Does not actually spend the gold.
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-int CvEconomicAI::AmountAvailableForPurchase(PurchaseType ePurchase) const
-#else
 int CvEconomicAI::AmountAvailableForPurchase(PurchaseType ePurchase)
-#endif
 {
 	int iBalance = m_pPlayer->GetTreasury()->GetGold();
 
 	// Copy into temp array and sort by priority
-#ifdef AUI_WARNING_FIXES
-	FStaticVector<CvPurchaseRequest, NUM_PURCHASE_TYPES, true, c_eCiv5GameplayDLL, 0> vTempRequestedSavings = m_RequestedSavings;
-	std::stable_sort(vTempRequestedSavings.begin(), vTempRequestedSavings.end());
-
-	for (FStaticVector<CvPurchaseRequest, NUM_PURCHASE_TYPES, true, c_eCiv5GameplayDLL, 0>::iterator it = vTempRequestedSavings.begin(); it != vTempRequestedSavings.end(); ++it)
-	{
-		CvPurchaseRequest request = *it;
-#else
 	m_TempRequestedSavings = m_RequestedSavings;
 	std::stable_sort(m_TempRequestedSavings.begin(), m_TempRequestedSavings.end());
 
 	for(int iI = 0; iI < (int)m_TempRequestedSavings.size(); iI++)
 	{
 		CvPurchaseRequest request = m_TempRequestedSavings[iI];
-#endif
 
 		// Is this higher priority than the request we care about?
 		if(request.m_eType != ePurchase)
@@ -1245,19 +1182,11 @@ int CvEconomicAI::AmountAvailableForPurchase(PurchaseType ePurchase)
 	}
 
 	CvAssert(false);
-#ifdef AUI_WARNING_FIXES
-	return iBalance;
-#else
 	return false;  // Should never reach here
-#endif
 }
 
 /// What is the ratio of workers we have to the number of cities we have?
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-double CvEconomicAI::GetWorkersToCitiesRatio() const
-#else
 double CvEconomicAI::GetWorkersToCitiesRatio()
-#endif
 {
 	int iNumWorkers = m_pPlayer->GetNumUnitsWithUnitAI(UNITAI_WORKER, true, false); // includes workers currently being produced
 	int iNumCities = m_pPlayer->getNumCities();
@@ -1267,11 +1196,7 @@ double CvEconomicAI::GetWorkersToCitiesRatio()
 }
 
 /// What is the ratio of our improved plots to all the plots we are able to improve?
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-double CvEconomicAI::GetImprovedToImprovablePlotsRatio() const
-#else
 double CvEconomicAI::GetImprovedToImprovablePlotsRatio()
-#endif
 {
 	const CvPlotsVector& aiPlots = m_pPlayer->GetPlots();
 	int iNumValidPlots = 0;
@@ -1795,11 +1720,7 @@ void CvEconomicAI::DoHurry()
 	int iTurnsSaved = 0;
 	int iHurryAmount = 0;
 	int iHurryAmountAvailable = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iI = 0;
-#else
 	int iI = 0;
-#endif
 
 	CvCity* pBestHurryCity = NULL;
 	int iBestHurryTurnsSaved = 0;
@@ -1826,25 +1747,14 @@ void CvEconomicAI::DoHurry()
 					iTurnsSaved = pLoopCity->getProductionTurnsLeft() - 1;
 					if(iTurnsSaved > 0)
 					{
-#ifdef AUI_WARNING_FIXES
-						CvHurryInfo* pHurryInfo = GC.getHurryInfo((HurryTypes)iI);
-						if (!pHurryInfo)
-							continue;
-						if (pHurryInfo->getGoldPerProduction() > 0)
-#else
 						if(GC.getHurryInfo((HurryTypes)iI)->getGoldPerProduction() > 0)
-#endif
 						{
 							// Don't gold rush at all anymore (save gold to buy tiles)
 
 							// iHurryAmount = pLoopCity->hurryGold((HurryTypes)iI);
 							// iHurryAmountAvailable = m_pPlayer->getGold();
 						}
-#ifdef AUI_WARNING_FIXES
-						else if (pHurryInfo->getProductionPerPopulation() > 0)
-#else
 						else if(GC.getHurryInfo((HurryTypes)iI)->getProductionPerPopulation() > 0)
-#endif
 						{
 							// Only pop rush if over our current Happiness limit
 							if(m_pPlayer->IsEmpireUnhappy())
@@ -1962,12 +1872,7 @@ void CvEconomicAI::DoPlotPurchases()
 /// Determine how our recon efforts are going
 void CvEconomicAI::DoReconState()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-	int iDirectionLoop, iUnitLoop;
-#else
 	int iPlotLoop, iDirectionLoop, iUnitLoop;
-#endif
 	CvPlot* pPlot;
 	CvPlot* pAdjacentPlot;
 	CvUnit* pLoopUnit;
@@ -2188,11 +2093,7 @@ void CvEconomicAI::DoReconState()
 void CvEconomicAI::DoAntiquitySites()
 {
 	int iNumSites = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-#else
 	int iPlotLoop;
-#endif
 	CvPlot *pPlot;
 	ResourceTypes eArtifactResourceType = static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE());
 	ResourceTypes eHiddenArtifactResourceType = static_cast<ResourceTypes>(GC.getHIDDEN_ARTIFACT_RESOURCE());
@@ -2401,11 +2302,7 @@ void CvEconomicAI::UpdatePlots()
 	TeamTypes ePlayerTeam = m_pPlayer->getTeam();
 
 	CvPlot* pPlot;
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getMap().numPlots(); i++)
-#else
 	for(int i = 0; i < GC.getMap().numPlots(); i++)
-#endif
 	{
 		pPlot = GC.getMap().plotByIndexUnchecked(i);
 		if(pPlot == NULL)
@@ -2933,11 +2830,7 @@ bool EconomicAIHelpers::IsTestStrategy_ReallyNeedReconSea(CvPlayer* pPlayer)
 
 			// Figure out which Promotion is the one which makes a unit not cross oceans
 			PromotionTypes eOceanImpassablePromotion = NO_PROMOTION;
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#else
 			for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-#endif
 			{
 				const PromotionTypes eLoopPromotion = static_cast<PromotionTypes>(iI);
 				CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(eLoopPromotion);
@@ -3156,11 +3049,7 @@ bool EconomicAIHelpers::IsTestStrategy_EarlyExpansion(CvPlayer* pPlayer)
 	int iFlavorExpansion = 0;
 	int iFlavorGrowth = 0;
 
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((pPlayer->isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!pPlayer->isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if(GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && pPlayer->isHuman())
-#endif
 	{
 		return false;
 	}
@@ -3226,11 +3115,7 @@ bool EconomicAIHelpers::IsTestStrategy_EnoughExpansion(EconomicAIStrategyTypes e
 	int iBestArea;
 	int iSecondBestArea;
 
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((pPlayer->isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!pPlayer->isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if (GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && pPlayer->isHuman())
-#endif
 	{
 		return true;
 	}
@@ -3445,11 +3330,7 @@ bool EconomicAIHelpers::IsTestStrategy_FoundCity(EconomicAIStrategyTypes /*eStra
 	int iNumAreas;
 	int iArea = -1;
 
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((pPlayer->isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!pPlayer->isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if(GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && pPlayer->isHuman())
-#endif
 	{
 		return false;
 	}
@@ -3694,12 +3575,8 @@ bool EconomicAIHelpers::IsTestStrategy_NeedImprovement(CvPlayer* pPlayer, YieldT
 
 	// loop through the build types to find one that we can use
 	BuildTypes eBuild;
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#else
 	int iBuildIndex;
 	for(iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#endif
 	{
 		eBuild = (BuildTypes)iBuildIndex;
 		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
@@ -3848,11 +3725,7 @@ bool EconomicAIHelpers::IsTestStrategy_IslandStart(EconomicAIStrategyTypes eStra
 			iStartArea = pPlayer->getStartingPlot()->getArea();
 
 			// Have we revealed a high enough percentage of the coast of our landmass?
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getMap().numPlots(); iI++)
-#else
 			for(int iI = 0; iI < GC.getMap().numPlots(); iI++)
-#endif
 			{
 				pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
 				if(pLoopPlot->getArea() == iStartArea)
@@ -3882,11 +3755,7 @@ bool EconomicAIHelpers::IsTestStrategy_IslandStart(EconomicAIStrategyTypes eStra
 /// Are we running out of room on our current landmass?
 bool EconomicAIHelpers::IsTestStrategy_ExpandToOtherContinents(CvPlayer* pPlayer)
 {
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((pPlayer->isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!pPlayer->isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if(GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && pPlayer->isHuman())
-#endif
 	{
 		return false;
 	}
@@ -3942,11 +3811,7 @@ bool EconomicAIHelpers::IsTestStrategy_ExpandToOtherContinents(CvPlayer* pPlayer
 /// Is there a lot more room on a known island other than our current landmass?
 bool EconomicAIHelpers::IsTestStrategy_ReallyExpandToOtherContinents(CvPlayer* pPlayer)
 {
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((pPlayer->isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!pPlayer->isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if(GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && pPlayer->isHuman())
-#endif
 	{
 		return false;
 	}
@@ -4025,11 +3890,7 @@ bool EconomicAIHelpers::IsTestStrategy_MostlyOnTheCoast(CvPlayer* pPlayer)
 
 bool EconomicAIHelpers::IsTestStrategy_ExpandLikeCrazy(EconomicAIStrategyTypes eStrategy, CvPlayer* pPlayer)
 {
-#ifdef NQM_AI_GIMP_NO_BUILDING_SETTLERS
 	if ((pPlayer->isHuman() && GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE)) || (!pPlayer->isHuman() && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS")))
-#else
-	if(GC.getGame().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && pPlayer->isHuman())
-#endif
 	{
 		return false;
 	}

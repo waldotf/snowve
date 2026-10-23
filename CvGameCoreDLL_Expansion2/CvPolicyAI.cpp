@@ -18,10 +18,6 @@
 CvPolicyAI::CvPolicyAI(CvPlayerPolicies* currentPolicies):
 	m_pCurrentPolicies(currentPolicies)
 {
-#ifdef AUI_WARNING_FIXES
-	m_iPolicyWeightPropagationLevels = 0;
-	m_iPolicyWeightPercentDropNewBranch = 0;
-#endif	
 }
 
 /// Destructor
@@ -101,11 +97,7 @@ void CvPolicyAI::Write(FDataStream& kStream)
 	uint uiPolicyCount = m_pCurrentPolicies->GetPolicies()->GetNumPolicies();
 	kStream << uiPolicyCount;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pCurrentPolicies->GetPolicies()->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pCurrentPolicies->GetPolicies()->GetNumPolicies(); i++)
-#endif
 	{
 		CvInfosSerializationHelper::WriteHashed(kStream, static_cast<const PolicyTypes>(i));
 		kStream << m_PolicyAIWeights.GetWeight(i);
@@ -115,24 +107,13 @@ void CvPolicyAI::Write(FDataStream& kStream)
 /// Establish weights for one flavor; can be called multiple times to layer strategies
 void CvPolicyAI::AddFlavorWeights(FlavorTypes eFlavor, int iWeight, int iPropagationPercent)
 {
-#ifdef AUI_WARNING_FIXES
-	uint iPolicy;
-#else
 	int iPolicy;
-#endif
 	CvPolicyEntry* entry;
-#ifndef AUI_WARNING_FIXES
 	int* paiTempWeights;
-#endif
 
 	CvPolicyXMLEntries* pkPolicyEntries = m_pCurrentPolicies->GetPolicies();
 	// Create a temporary array of weights
-#ifdef AUI_WARNING_FIXES
-	FFastVector<int, true> paiTempWeights;
-	paiTempWeights.reserve(pkPolicyEntries->GetNumPolicies());
-#else
 	paiTempWeights = (int*)_alloca(sizeof(int*) * pkPolicyEntries->GetNumPolicies());
-#endif
 
 	// Loop through all our policies
 	for(iPolicy = 0; iPolicy < pkPolicyEntries->GetNumPolicies(); iPolicy++)
@@ -141,15 +122,9 @@ void CvPolicyAI::AddFlavorWeights(FlavorTypes eFlavor, int iWeight, int iPropaga
 
 		// Set its weight by looking at policy's weight for this flavor and using iWeight multiplier passed in
 		if(entry)
-#ifdef AUI_WARNING_FIXES
-			paiTempWeights.push_back(entry->GetFlavorValue(eFlavor) * iWeight);
-		else
-			paiTempWeights.push_back(0);
-#else
 			paiTempWeights[iPolicy] = entry->GetFlavorValue(eFlavor) * iWeight;
 		else
 			paiTempWeights[iPolicy] = 0;
-#endif
 	}
 
 	// Propagate these values left in the tree so prereqs get bought
@@ -166,21 +141,12 @@ void CvPolicyAI::AddFlavorWeights(FlavorTypes eFlavor, int iWeight, int iPropaga
 }
 
 /// Choose a player's next policy purchase (could be opening a branch)
-#ifdef AUI_WARNING_FIXES
-uint CvPolicyAI::ChooseNextPolicy(CvPlayer* pPlayer)
-#else
 int CvPolicyAI::ChooseNextPolicy(CvPlayer* pPlayer)
-#endif
 {
 	RandomNumberDelegate fcn;
 	fcn = MakeDelegate(&GC.getGame(), &CvGame::getJonRandNum);
-#ifdef AUI_WARNING_FIXES
-	uint iRtnValue = (uint)NO_POLICY;
-	uint iPolicyLoop;
-#else
 	int iRtnValue = (int)NO_POLICY;
 	int iPolicyLoop;
-#endif
 	vector<int> aLevel3Tenets;
 
 	bool bMustChooseTenet = (pPlayer->GetNumFreeTenets() > 0);
@@ -221,11 +187,7 @@ int CvPolicyAI::ChooseNextPolicy(CvPlayer* pPlayer)
 
 	// Did we already start a branch in the set that is mutually exclusive?
 	bool bStartedAMutuallyExclusiveBranch = false;
-#ifdef AUI_WARNING_FIXES
-	for (uint iBranchLoop = 0; iBranchLoop < GC.getNumPolicyBranchInfos(); iBranchLoop++)
-#else
 	for(int iBranchLoop = 0; iBranchLoop < GC.getNumPolicyBranchInfos(); iBranchLoop++)
-#endif
 	{
 		const PolicyBranchTypes ePolicyBranch = static_cast<PolicyBranchTypes>(iBranchLoop);
 		CvPolicyBranchEntry* pkPolicyBranchInfo = GC.getPolicyBranchInfo(ePolicyBranch);
@@ -247,11 +209,7 @@ int CvPolicyAI::ChooseNextPolicy(CvPlayer* pPlayer)
 	// Loop though the branches adding each as another possibility
 	if (!bMustChooseTenet)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iBranchLoop = 0; iBranchLoop < GC.getNumPolicyBranchInfos(); iBranchLoop++)
-#else
 		for(int iBranchLoop = 0; iBranchLoop < GC.getNumPolicyBranchInfos(); iBranchLoop++)
-#endif
 		{
 			const PolicyBranchTypes ePolicyBranch = static_cast<PolicyBranchTypes>(iBranchLoop);
 			CvPolicyBranchEntry* pkPolicyBranchInfo = GC.getPolicyBranchInfo(ePolicyBranch);
@@ -292,11 +250,7 @@ int CvPolicyAI::ChooseNextPolicy(CvPlayer* pPlayer)
 	if (aLevel3Tenets.size() > 0)
 	{
 		vector<int>::const_iterator it;
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-		for (it = aLevel3Tenets.begin(); it != aLevel3Tenets.end(); ++it)
-#else
 		for (it = aLevel3Tenets.begin(); it != aLevel3Tenets.end(); it++)
-#endif
 		{
 			CvPolicyEntry *pEntry;
 			pEntry = m_pCurrentPolicies->GetPolicies()->GetPolicyEntry(*it);
@@ -354,11 +308,7 @@ int CvPolicyAI::ChooseNextPolicy(CvPlayer* pPlayer)
 	}
 
 	// Log our choice
-#ifdef AUI_WARNING_FIXES
-	if (iRtnValue != (uint)NO_POLICY)
-#else
 	if(iRtnValue != (int)NO_POLICY)
-#endif
 	{
 		if(iRtnValue >= GC.getNumPolicyBranchInfos())
 		{
@@ -679,17 +629,9 @@ int CvPolicyAI::GetBranchBuildingHappiness(CvPlayer* pPlayer, PolicyBranchTypes 
 {
 	// Policy Building Mods
 	int iSpecialPolicyBuildingHappiness = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iBuildingClassLoop;
-#else
 	int iBuildingClassLoop;
-#endif
 	BuildingClassTypes eBuildingClass;
-#ifdef AUI_WARNING_FIXES
-	for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 	{
 		PolicyTypes ePolicy = (PolicyTypes)iPolicyLoop;
 		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
@@ -734,15 +676,9 @@ int CvPolicyAI::GetBranchBuildingHappiness(CvPlayer* pPlayer, PolicyBranchTypes 
 int CvPolicyAI::GetNumHappinessPolicies(CvPlayer* pPlayer, PolicyBranchTypes eBranch)
 {
 	int iRtnValue = 0;
-#ifdef AUI_WARNING_FIXES
-	uint iBuildingClassLoop;
-	BuildingClassTypes eBuildingClass;
-	for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 	int iBuildingClassLoop;
 	BuildingClassTypes eBuildingClass;
 	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 	{
 		PolicyTypes ePolicy = (PolicyTypes)iPolicyLoop;
 		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
@@ -787,15 +723,9 @@ int CvPolicyAI::GetNumHappinessPolicies(CvPlayer* pPlayer, PolicyBranchTypes eBr
 // PRIVATE METHODS
 //=====================================
 /// Add weights to policies that are prereqs for the ones already weighted in this strategy
-#ifdef AUI_WARNING_FIXES
-void CvPolicyAI::WeightPrereqs(FFastVector<int, true> paiTempWeights, int iPropagationPercent)
-{
-	uint iPolicyLoop;
-#else
 void CvPolicyAI::WeightPrereqs(int* paiTempWeights, int iPropagationPercent)
 {
 	int iPolicyLoop;
-#endif
 
 	// Loop through policies looking for ones that are just getting some new weight
 	for(iPolicyLoop = 0; iPolicyLoop < m_pCurrentPolicies->GetPolicies()->GetNumPolicies(); iPolicyLoop++)
@@ -849,11 +779,7 @@ int CvPolicyAI::WeighBranch(PolicyBranchTypes eBranch)
 	CvPolicyBranchEntry* pkPolicyBranchInfo = GC.getPolicyBranchInfo(eBranch);
 	if(pkPolicyBranchInfo)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iPolicyLoop = 0; iPolicyLoop < m_pCurrentPolicies->GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 		for(int iPolicyLoop = 0; iPolicyLoop < m_pCurrentPolicies->GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 		{
 			const PolicyTypes ePolicyLoop = static_cast<PolicyTypes>(iPolicyLoop);
 			CvPolicyEntry* pkLoopPolicyInfo = GC.getPolicyInfo(ePolicyLoop);
@@ -929,11 +855,7 @@ void CvPolicyAI::LogPossiblePolicies()
 		strBaseString.Format("%03d, ", GC.getGame().getElapsedGameTurns());
 		strBaseString += playerName + ", ";
 
-#ifdef AUI_WARNING_FIXES
-		uint iNumBranches = GC.getNumPolicyBranchInfos();
-#else
 		int iNumBranches = GC.getNumPolicyBranchInfos();
-#endif
 
 		// Dump out the weight of each possible policy
 		for(int iI = 0; iI < m_AdoptablePolicies.size(); iI++)

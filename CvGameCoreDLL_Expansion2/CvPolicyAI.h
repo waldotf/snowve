@@ -40,11 +40,7 @@ public:
 	void AddFlavorWeights(FlavorTypes eFlavor, int iWeight, int iPropagationPercent);
 
 	// Choose a player's next policy purchase
-#ifdef AUI_WARNING_FIXES
-	uint ChooseNextPolicy(CvPlayer* pPlayer);
-#else
 	int ChooseNextPolicy(CvPlayer* pPlayer);
-#endif
 
 	// Ideology
 	void DoChooseIdeology(CvPlayer* pPlayer);
@@ -54,11 +50,7 @@ public:
 
 private:
 	// Internal methods
-#ifdef AUI_WARNING_FIXES
-	void WeightPrereqs(FFastVector<int, true> paiTempWeights, int iPropagationPercent);
-#else
 	void WeightPrereqs(int* paiTempWeightst, int iPropagationPercent);
-#endif
 	void PropagateWeights(int iPolicy, int iWeight, int iPropagationPercent, int iPropagationLevel);
 	int WeighBranch(PolicyBranchTypes eBranch);
 	bool IsBranchEffectiveInGame(PolicyBranchTypes eBranch);
@@ -75,11 +67,7 @@ private:
 	CvWeightedVector<int, SAFE_ESTIMATE_NUM_POLICIES, true> m_PolicyAIWeights;
 
 	// First NUM_POLICY_BRANCH_TYPE entries are branches; policies start after that
-#ifdef AUI_WARNING_FIXES
-	CvWeightedVector<uint, SAFE_ESTIMATE_NUM_POLICIES, true> m_AdoptablePolicies;
-#else
 	CvWeightedVector<int, SAFE_ESTIMATE_NUM_POLICIES, true> m_AdoptablePolicies;
-#endif
 
 	// Locally cached GlobalAIDefines
 	int m_iPolicyWeightPropagationLevels;
