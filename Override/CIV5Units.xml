@@ -25317,14 +25317,14 @@
 		<Row>
 			<BeliefType>BELIEF_HAWKS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>7</YieldChange>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HAWKS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_FORTUNE</BeliefType>
