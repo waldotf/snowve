@@ -146174,10 +146174,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Wagon Train</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
-			<Text>Establishes land-based Trade Routes. Only Oregon may build it. It gains +25% [ICON_PRODUCTION] Production when trained.</Text>
+			<Text>Establishes land-based Trade Routes. Only Oregon may build it. Oregon receives +25% [ICON_PRODUCTION] Production towards this Unit, unlike the Caravan, which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY">
-			<Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 80 [ICON_PRODUCTION] Production and gains +25% [ICON_PRODUCTION] Production while being trained. Otherwise it works like the Caravan. When its Trade Route ends, it returns as a Caravan.</Text>
+			<Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 80 [ICON_PRODUCTION] Production like the Caravan, and Oregon receives +25% [ICON_PRODUCTION] Production towards it. Otherwise it works like the Caravan. When its Trade Route ends, it returns as a Caravan.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
 			<Text>Between 1841 and 1869 several hundred thousand emigrants travelled the Oregon Trail, some 2,000 miles from the Missouri River to the Willamette Valley. Families joined in wagon trains of dozens of covered wagons, each pulled by oxen or mules and loaded with food, tools and seeds. The journey took four to six months; the travellers crossed prairies, rivers, deserts and the Blue Mountains, and many of them walked most of the way beside their wagons.</Text>
