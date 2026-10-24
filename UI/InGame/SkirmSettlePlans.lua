@@ -1,5 +1,7 @@
 -- Skirm settle plans. Ctrl+K marks the tile under the mouse as a planned city spot for your team; Ctrl+K on a marked
--- tile removes the mark, also one a teammate set. A mark shows the civ symbol of the player who set it.
+-- tile removes the mark, also one a teammate set. A mark tints and outlines the tile in the color of the player who set
+-- it (hex highlight styles SkirmSettlePlanFill and SkirmSettlePlan in UI/Core/Highlights.xml) and shows that player's
+-- civ symbol at a fixed screen size. Each player can have at most MAX_OWN_MARKS marks.
 -- The marks are no game state: they travel as team chat lines that end in a {SKP...} code, which every client of the
 -- team reads here. So they cannot cause a desync, and players of other teams never receive them. Codes:
 --   {SKP+x,y}                the sender marked x,y
@@ -14,10 +16,15 @@ include( "IconSupport" );
 local CODE_PATTERN = "{SKP([%+%-%?=])([%d,;]*)}";
 local MAX_CODE_LENGTH = 200;
 local CITY_CLEAR_DISTANCE = 2;
+local MAX_OWN_MARKS = 15;
+local OUTLINE_STYLE = "SkirmSettlePlan";
+local FILL_STYLE = "SkirmSettlePlanFill";
+local FILL_ALPHA = 0.35;
 
 local tMarks = {};		-- [ "x,y" ] = { X, Y, Player, Instance }
 local tFreeInstances = {};
 local bKeyHeld = false;
+local bCityScreenOpen = false;
 
 local function GetKey( iX, iY )
 	return iX .. "," .. iY;
@@ -43,9 +50,46 @@ local function SendCode( sTextKey, sCode )
 	end
 end
 
+local function HighlightMark( tMark, bOn )
+	if bOn and bCityScreenOpen then
+		return;
+	end
+	local vHex = ToHexFromGrid( Vector2( tMark.X, tMark.Y ) );
+	local vColor = EUI.PrimaryColors[ tMark.Player ] or Vector4( 1, 1, 1, 1 );
+	Events.SerialEventHexHighlight( vHex, bOn, Vector4( vColor.x, vColor.y, vColor.z, 1 ), OUTLINE_STYLE );
+	Events.SerialEventHexHighlight( vHex, bOn, Vector4( vColor.x, vColor.y, vColor.z, FILL_ALPHA ), FILL_STYLE );
+end
+
+-- The city screen has its own highlights, so the marks leave the map while it is open.
+local function HighlightAllMarks( bOn )
+	bCityScreenOpen = not bOn;
+	if bOn then
+		for _, tMark in pairs( tMarks ) do
+			HighlightMark( tMark, true );
+		end
+	else
+		Events.ClearHexHighlightStyle( OUTLINE_STYLE );
+		Events.ClearHexHighlightStyle( FILL_STYLE );
+	end
+	Controls.MarkStore:SetHide( not bOn );
+end
+
+local function CountMarks( iPlayer )
+	local iCount = 0;
+	for _, tMark in pairs( tMarks ) do
+		if tMark.Player == iPlayer then
+			iCount = iCount + 1;
+		end
+	end
+	return iCount;
+end
+
 local function ShowMark( iX, iY, iPlayer )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
+	if tMark ~= nil and tMark.Player ~= iPlayer then
+		HighlightMark( tMark, false );
+	end
 	if tMark == nil then
 		local tInstance = table.remove( tFreeInstances );
 		if tInstance == nil then
@@ -60,14 +104,16 @@ local function ShowMark( iX, iY, iPlayer )
 	end
 	tMark.Player = iPlayer;
 	local tInstance = tMark.Instance;
-	CivIconHookup( iPlayer, 45, tInstance.CivIcon, tInstance.CivIconBG, tInstance.CivIconShadow, false, true );
+	CivIconHookup( iPlayer, 64, tInstance.CivIcon, tInstance.CivIconBG, tInstance.CivIconShadow, true, true, tInstance.CivIconHighlight );
 	tInstance.Mark:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_TT", GetPlayerName( iPlayer ) ) );
+	HighlightMark( tMark, true );
 end
 
 local function HideMark( iX, iY )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
 	if tMark ~= nil then
+		HighlightMark( tMark, false );
 		tMark.Instance.Anchor:SetHide( true );
 		table.insert( tFreeInstances, tMark.Instance );
 		tMarks[ sKey ] = nil;
@@ -80,6 +126,8 @@ local function ToggleMark( pPlot )
 	if tMarks[ sKey ] ~= nil then
 		HideMark( iX, iY );
 		SendCode( "TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
+	elseif CountMarks( Game.GetActivePlayer() ) >= MAX_OWN_MARKS then
+		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS ) );
 	else
 		ShowMark( iX, iY, Game.GetActivePlayer() );
 		SendCode( "TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ADD", "{SKP+" .. sKey .. "}" );
@@ -160,8 +208,8 @@ local function OnGameInitComplete()
 end
 Events.SequenceGameInitComplete.Add( OnGameInitComplete );
 
-Events.SerialEventEnterCityScreen.Add( function() Controls.MarkStore:SetHide( true ); end );
-Events.SerialEventExitCityScreen.Add( function() Controls.MarkStore:SetHide( false ); end );
+Events.SerialEventEnterCityScreen.Add( function() HighlightAllMarks( false ); end );
+Events.SerialEventExitCityScreen.Add( function() HighlightAllMarks( true ); end );
 
 local function InputHandler( uiMsg, wParam, lParam )
 	if wParam ~= Keys.K then
