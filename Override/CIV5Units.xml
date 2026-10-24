@@ -222829,7 +222829,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_YESHIVA</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>200</Cost> <!-- Half the Faith cost -->
+            <Cost>188</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
@@ -222868,7 +222868,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_GUG</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>53</Cost> <!-- Half the Faith cost -->
+            <Cost>60</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
@@ -222933,7 +222933,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_MOSQUE</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>75</Cost> <!-- Half the Faith cost -->
+            <Cost>60</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
@@ -222959,7 +222959,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_SHINSENS</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>75</Cost> <!-- Half the Faith cost -->
+            <Cost>38</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>

@@ -6484,12 +6484,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_HELP"> 
 			<Text>
-				+2 [ICON_GOLD] Gold per city and +1 [ICON_GOLD] Gold from each worked Luxury Resource.
+				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. Luxury resources worked by this City produce +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_STRATEGY"> 
 			<Text>
-				Monasteries provide +2 [ICON_GOLD] Gold per city and +1 [ICON_GOLD] Gold from each worked Luxury Resource. They can only be purchased in cities following a religion with the Monasteries belief.
+				Monasteries increase a city's [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] output, more for each Luxury resource the city works. Can only be built in cities following a religion with the Monasteries belief. Construct this building by purchasing it with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONUMENT_DESC"> 
@@ -90361,7 +90361,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_BELIEF_MONASTERIES"> 
 			<Text>
-				Unlocks [COLOR_POSITIVE_TEXT]Monasteries[ENDCOLOR] (+2 [ICON_GOLD] Gold per city, +1 [ICON_GOLD] Gold from each worked Luxury Resource)
+				Use [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Monasteries[ENDCOLOR] (+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], more with [ICON_RES_WINE] Wine or [ICON_RES_INCENSE] Incense)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_BRIEFING"> 
@@ -131720,7 +131720,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Yeshivas cost 200 [ICON_PRODUCTION] Production or 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to build/purchase (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -134759,7 +134759,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 
 		<Row Tag="TXT_KEY_BELIEF_MONA">
-			<Text>Unlocks Monasteries (+2 [ICON_GOLD] Gold per city, +1 [ICON_GOLD] Gold from each worked Luxury Resource).</Text>
+			<Text>Use 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Monasteries (+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from each Luxury Resource)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_MONA_SHORT">
 			<Text>Monasteries</Text>
