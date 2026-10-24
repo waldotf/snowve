@@ -10,7 +10,15 @@ local function array_has_value(tab, val)
 	return false
 end
 
-
+-- Skirm: reveal only plots the team has not seen yet. SequenceGameInitComplete also fires on its own for a player
+-- who rejoins, and SetRevealed on a plot the team already knows updates the owner, route and improvement the team
+-- remembers there (CvPlot::setRevealed). Human units check that remembered owner when they enter a tile
+-- (CvUnit::canMoveInto), so the rejoined game would let different moves through than the others (desync).
+local function Reveal(pPlot, iTeam)
+	if not pPlot:IsRevealed(iTeam, false) then
+		pPlot:SetRevealed(iTeam, true)
+	end
+end
 
 local worldWonders = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24}
 
@@ -28,9 +36,9 @@ function RevealWonders()
 				for i = 1, 17 do 
 					if pPlot:GetFeatureType() == worldWonders[i] then 
 						if pPlot:GetX() <= iMaxX / 2 then
-							pPlot:SetRevealed(iTeam1, true)
-						elseif pPlot:GetX() >= iMaxX / 2 then 
-							pPlot:SetRevealed(iTeam2, true)
+							Reveal(pPlot, iTeam1)
+						elseif pPlot:GetX() >= iMaxX / 2 then
+							Reveal(pPlot, iTeam2)
 						end
 					end
 				end
@@ -60,9 +68,9 @@ function RevealSides()
 					luxCount[resourceID] = luxCount[resourceID] + 1
 				end
 				if (pPlot:GetX() <= math.floor(iMaxX /2) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then 
-					pPlot:SetRevealed(iTeam1, true)
+					Reveal(pPlot, iTeam1)
 				elseif (pPlot:GetX() >= math.ceil(iMaxX / 2) and not (pPlot:GetTerrainType() == TerrainTypes.TERRAIN_SNOW)) then
-					pPlot:SetRevealed(iTeam2, true)
+					Reveal(pPlot, iTeam2)
 				end
 			end
 		end

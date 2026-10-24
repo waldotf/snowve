@@ -74,6 +74,8 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Georgia:[ENDCOLOR] Cities can only build a religious building if their religion has the belief for it, the same rule as buying it with [ICON_PEACE] Faith. Cities without a religion cannot build any of them.",
 				"[COLOR_YELLOW]Defiance maps:[ENDCOLOR] Citrus no longer appears on desert. It now goes on forested or jungle hills, like Coconut and Rubber. Desert tiles no longer get a forest under Deer, Fur, Citrus, Dye, Truffles or Cocoa. Applies to Defiance Skirmish v7, Ball, Donut, Seton's Clutch and North vs South.",
 				"[COLOR_YELLOW]Cathedral:[ENDCOLOR] Its description read \"Weed\". It now lists the building's effects.",
+				"[COLOR_YELLOW]Ireland - Fenian:[ENDCOLOR] Its unit art was missing, which could crash the game when the unit appeared. It now uses the Rifleman model.",
+				"[COLOR_YELLOW]Reveal Sides and Reveal Wonders:[ENDCOLOR] A player who rejoins a running game no longer gets out of sync with the others.",
 			},
 		},
 	},
