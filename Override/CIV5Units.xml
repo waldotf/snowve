@@ -268657,10 +268657,6 @@
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
 		</Row>
 		<Row> 
-			<PromotionType>PROMOTION_TARGETING_1</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-		</Row>
-		<Row> 
 			<PromotionType>PROMOTION_TARGETING_2</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
 		</Row>
@@ -268669,20 +268665,12 @@
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
 		</Row>
 		<Row> 
-			<PromotionType>PROMOTION_TARGETING_2</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-		</Row>
-		<Row> 
 			<PromotionType>PROMOTION_TARGETING_3</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_TARGETING_3</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_TARGETING_3</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_COASTAL_RAIDER_1</PromotionType> 
