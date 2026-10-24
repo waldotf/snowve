@@ -52,7 +52,7 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Piety - Mandate of Heaven:[ENDCOLOR] +1 [ICON_FOOD] Food from every Shrine and +2 [ICON_FOOD] Food from every Temple. Before, it gave +1 Food only while a city was building one.",
 				"[COLOR_YELLOW]Monasteries:[ENDCOLOR] +2 [ICON_GOLD] Gold and +1 [ICON_GOLD] Gold from each worked Luxury resource, instead of [ICON_PEACE] Faith and [ICON_CULTURE] Culture.",
 				"[COLOR_YELLOW]Stupas:[ENDCOLOR] +2 [ICON_FOOD] Food instead of +2 [ICON_PEACE] Faith.",
-				"[COLOR_YELLOW]Beliefs:[ENDCOLOR] Feed the World: Temples +3 [ICON_FOOD] Food (was +2). Zakat: +12 [ICON_GOLD] Gold (was +10). Zodiac: its buildings +1 [ICON_PEACE] Faith (was +3) and +1 [ICON_PRODUCTION] Production. World Church: per 3 foreign followers (was 5). Kotel: +6 [ICON_HAPPINESS_1] Happiness (was +3 from the Palace and +1 from each National Wonder). Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold and +3 [ICON_FOOD] Food (was +7 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food).",
+				"[COLOR_YELLOW]Beliefs:[ENDCOLOR] Feed the World: Temples +3 [ICON_FOOD] Food (was +2). Zakat: +12 [ICON_GOLD] Gold (was +10). Zodiac: its buildings +1 [ICON_PEACE] Faith (was +3) and +1 [ICON_PRODUCTION] Production. World Church: per 3 foreign followers (was 5). Kotel: +6 [ICON_HAPPINESS_1] Happiness from the Palace (was +3, and +1 from each National Wonder). Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold and +3 [ICON_FOOD] Food (was +7 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food).",
 				"[COLOR_YELLOW]Archers[ENDCOLOR] can no longer take Targeting I-III.",
 			},
 		},

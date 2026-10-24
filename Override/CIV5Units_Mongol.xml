@@ -131170,7 +131170,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL">
 			<Text>
-				+6 [ICON_HAPPINESS_1] Happiness.
+				+6 [ICON_HAPPINESS_1] Happiness from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
