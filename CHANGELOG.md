@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.5.3-B2
+## 8.5.3-B3
 
 Not yet tested in a live game.
 
