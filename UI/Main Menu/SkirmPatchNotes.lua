@@ -42,7 +42,7 @@ g_PatchNotes = {
 		{
 			Header = "Balance",
 			Entries = {
-				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units no longer get XP from Great Works. Instead, they get +10% [ICON_STRENGTH] Combat Strength when defending. The free Scriptorium (+50% flanking) stays.",
+				"[COLOR_YELLOW]Art of War - Epic Training:[ENDCOLOR] Newly trained units get +5 XP for every [ICON_GREAT_WORK] Great Work in their city (was +10; the tooltip said +8). The free Scriptorium (+50% flanking) stays.",
 				"[COLOR_YELLOW]Art of War - Finisher:[ENDCOLOR] No longer grants a free Social Policy. Instead, every city gets a free Military Academy (+15 XP for newly trained units).",
 				"[COLOR_YELLOW]Nine Garrisons:[ENDCOLOR] +15% [ICON_PRODUCTION] Military Production in its city (was +5% per Great Work in the city).",
 				"[COLOR_YELLOW]Apostolic Palace[ENDCOLOR] is split into two Reformation beliefs. Both work through the Grand Temple:\n   - Apostolic Palace: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture\n   - Holy See (new): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science\nBefore, Apostolic Palace alone gave +5 Food, +5 Production, +5 Gold, +3 Science and +3 Culture.",
@@ -54,6 +54,7 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Stupas:[ENDCOLOR] +2 [ICON_FOOD] Food instead of +2 [ICON_PEACE] Faith.",
 				"[COLOR_YELLOW]Beliefs:[ENDCOLOR] Feed the World: Temples +3 [ICON_FOOD] Food (was +2). Zakat: +12 [ICON_GOLD] Gold (was +10). Zodiac: its buildings +1 [ICON_PEACE] Faith (was +3) and +1 [ICON_PRODUCTION] Production. World Church: per 3 foreign followers (was 5). Kotel: +6 [ICON_HAPPINESS_1] Happiness (was +3 from the Palace and +1 from each National Wonder). Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold and +3 [ICON_FOOD] Food (was +7 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food).",
 				"[COLOR_YELLOW]Archers[ENDCOLOR] can no longer take Targeting I-III.",
+				"[COLOR_YELLOW]Siege units[ENDCOLOR] can no longer take Range and Logistics.",
 			},
 		},
 		{
