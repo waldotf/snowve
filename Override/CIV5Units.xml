@@ -267374,19 +267374,6 @@
 			<LostWithUpgrade>true</LostWithUpgrade>
 		</Row>
 		<Row>
-			<Type>PROMOTION_OLMEC_HOME_TERRITORY</Type>
-			<Description>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY</Description>
-			<Help>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY_HELP</Help>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>true</CannotBeChosen>
-			<PediaType>PEDIA_ATTRIBUTES</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY</PediaEntry>
-			<MovesChange>1</MovesChange>
-			<LostWithUpgrade>true</LostWithUpgrade>
-		</Row>
-		<Row>
 			<Type>PROMOTION_OLMEC_TERROR</Type>
 			<Description>TXT_KEY_PROMOTION_OLMEC_TERROR</Description>
 			<Help>TXT_KEY_PROMOTION_OLMEC_TERROR_HELP</Help>
@@ -267505,6 +267492,20 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_RLYEH_AMORPHOUS</PediaEntry>
+		</Row>
+		<!-- Olmec -->
+		<Row>
+			<Type>PROMOTION_OLMEC_HOME_TERRITORY</Type>
+			<Description>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY</Description>
+			<Help>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OLMEC_HOME_TERRITORY</PediaEntry>
+			<MovesChange>1</MovesChange>
+			<LostWithUpgrade>true</LostWithUpgrade>
 		</Row>
 	</UnitPromotions> 
 

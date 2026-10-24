@@ -145965,7 +145965,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Dinosaur</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR_HELP">
-			<Text>Marks this unit as a Dinosaur for Olmec abilities and promotions.</Text>
+			<Text>+1 [ICON_MOVES] Movement in Olmec territory. Can earn the Pack Hunter, Thick Hide and Apex Predator promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_TERROR">
 			<Text>Terror</Text>
@@ -146004,7 +146004,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Early exploration Unit. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Scout, which it replaces, and can earn unique promotions. Cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY">
-			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
+			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT">
 			<Text>Velociraptor was a small, feathered hunter of the Late Cretaceous, about the size of a turkey, with a sickle-shaped claw on each foot. It lived some 75 million years ago, in what is now Mongolia, long before any human.</Text>
@@ -146013,10 +146013,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Triceratops Pikeman</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN">
-			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. It starts with Cover I, which improves its Defense against Ranged Attacks, and can earn unique promotions.</Text>
+			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. This Unit starts with Cover I and can earn unique promotions, unlike the Pikeman, which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
-			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and mounted-unit bonus as the Pikeman and starts with Cover I for +25% Defense against Ranged Attacks. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. Cover I and the Dinosaur promotions are kept when it upgrades.</Text>
+			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength, cost and bonus against mounted Units as the Pikeman, starts with Cover I (+25% Defense against Ranged Attacks) and has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it keeps Cover I and the Dinosaur promotions it has earned, but can earn no further ones.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
 			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
@@ -146028,7 +146028,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, and weakens adjacent enemy Units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
-			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions.</Text>
+			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions it has earned, but can earn no further ones.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
 			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
