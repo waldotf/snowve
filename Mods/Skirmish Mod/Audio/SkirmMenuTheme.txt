@@ -1,0 +1,11 @@
+Main menu music: SkirmMenuTheme.mp3
+
+Pyotr Ilyich Tchaikovsky (1840-1893): 1812 Overture (Ouverture solennelle "1812"), Op. 49
+Performed by the Skidmore College Orchestra. Recording provided by Musopen (https://musopen.org).
+Source: https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg
+License: Public domain (composition and recording; Wikimedia Commons permission ticket 2008012110017088).
+Musopen asks, as a courtesy, that its recordings are not sold directly and that derived works credit Musopen.
+
+Changes: converted from Ogg Vorbis (48 kHz) to MP3 (44.1 kHz, 192 kbit/s), the first second of room noise
+removed, 20 ms fade-in, volume lowered by 2.5 dB so the peaks stay below 0 dBFS. The recording already ends
+with 1.5 seconds of silence, which is kept for looping.

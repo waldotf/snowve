@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod v8.5.3[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B2[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -1308,11 +1308,21 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
-ContextPtr:LoadNewContext("skirmutilities")
 ContextPtr:LoadNewContext("GoldScienceConvertPopup")
 ContextPtr:LoadNewContext("ConcedeConfirmPopup")
 ContextPtr:LoadNewContext("ConcedeChooseWinnerPopup")
 ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
 ContextPtr:LoadNewContext("SkirmProdBurstPopup")
 ContextPtr:LoadNewContext("SkirmMpDiagnostics")
+ContextPtr:LoadNewContext("SkirmPromotionRules")
+ContextPtr:LoadNewContext("SkirmBuildingRules")
+ContextPtr:LoadNewContext("SkirmRedFort")
+ContextPtr:LoadNewContext("SkirmAtlantis")
+ContextPtr:LoadNewContext("SkirmQin")
+ContextPtr:LoadNewContext("SkirmTriumvirate")
+ContextPtr:LoadNewContext("SkirmTikal")
+ContextPtr:LoadNewContext("SkirmOlmec")
+ContextPtr:LoadNewContext("SkirmParaguay")
+ContextPtr:LoadNewContext("SkirmOregon")
+ContextPtr:LoadNewContext("SkirmRlyeh")
 ContextPtr:LoadNewContext("revealsides")

@@ -1,0 +1,42 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Olmec",
+	"colors": {
+		"icon": [0.96, 0.86, 0.55],
+		"background": [0.12, 0.35, 0.22]
+	},
+	"atlas": {
+		"file": "OlmecAtlas_{size}.dds",
+		"columns": 4,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/portrait.jpg" },
+			{ "index": 2, "unit": "src/raptor.png", "symbol": "src/emblem.png" },
+			{ "index": 3, "unit": "src/triceratops.png", "symbol": "src/emblem.png" },
+			{ "index": 4, "unit": "src/rex.png", "symbol": "src/emblem.png" },
+			{ "index": 5, "portrait": "src/altar.jpg" }
+		]
+	},
+	"flags": {
+		"file": "OlmecUnitFlags_32.dds",
+		"columns": 4,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/flag_raptor.png" },
+			{ "index": 1, "shape": "symbol", "symbol": "src/flag_triceratops.png" },
+			{ "index": 2, "shape": "symbol", "symbol": "src/flag_rex.png" }
+		]
+	},
+	"alpha": {
+		"file": "OlmecAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Olmec_DoM.dds",
+		"source": "src/scene.jpg",
+		"width": 1024,
+		"height": 768
+	}
+}
