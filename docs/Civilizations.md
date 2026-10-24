@@ -617,7 +617,7 @@ Fishing Boats and Dry Docks instantly claim all surrounding neutral tiles. Recei
 ### Unique Buildings
 
 #### Cooperative (Replaces: Factory)
-Unique Chilean Replacement for the Factory. Unlike the Factory, you only need 1 Cooperative building to unlock your Ideology. +2 Happiness, and +2 Gold from Rubber.
+Unique Chilean Replacement for the Factory. Unlike the Factory, it unlocks at Economics instead of Industrialization. +2 Happiness, and +2 Gold from Rubber.
 
 ### Unique Units
 
