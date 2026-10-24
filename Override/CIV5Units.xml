@@ -47183,7 +47183,7 @@
 			<Strategy>TXT_KEY_BUILDING_CATHEDRAL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_CATHDEDRAL_HELP</Help> 
 			<Cost>-1</Cost> 
-			<FaithCost>180</FaithCost> 
+			<FaithCost>120</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -49031,7 +49031,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy> 
 			<Cost>-1</Cost> 
-			<FaithCost>375</FaithCost> 
+			<FaithCost>300</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -222829,7 +222829,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_YESHIVA</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>188</Cost> <!-- Half the Faith cost -->
+            <Cost>150</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
@@ -222842,7 +222842,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_CATHEDRAL</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>90</Cost> <!-- Half the Faith cost -->
+            <Cost>60</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
