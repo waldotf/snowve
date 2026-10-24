@@ -5,8 +5,8 @@
 -- ModVersion is also shown at the bottom of the main menu. Keep it in sync with the chat line in InGame.lua.
 -------------------------------------------------
 g_PatchNotes = {
-	ID = "8.5.3-B3",
-	ModVersion = "Malros Mod 8.5.3-B3",
+	ID = "8.5.3-B3.1",
+	ModVersion = "Malros Mod 8.5.3-B3.1",
 	Subtitle = "Patch notes - changes since v8.5.3",
 	Sections = {
 		{
@@ -24,6 +24,12 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Draft picks:[ENDCOLOR] Pick one of the two civs the drafter gave you, or mirror the civ of your drafter opponent. Drafter pairs follow the teams: the first player of Team 1 against the first of Team 2, and so on (with the default teams slot 5 against slot 6). You can only ready up with one of these civs. Settle the teams before you pick. The host can allow every civ with the game option Free Civ Pick.",
 				"[COLOR_YELLOW]Civilopedia:[ENDCOLOR] Opening it in the lobby no longer clears the chat, rolls a new draft or puts you back into your slot's default team. Chat lines written while it is open show when you close it.",
 				"[COLOR_YELLOW]Drafter fixes:[ENDCOLOR] Every civ now comes up about equally often (before, some came up almost four times as often as others). A reroll no longer shows a civ another pair already has, and when the host leaves, the new host keeps the draft.",
+			},
+		},
+		{
+			Header = "In Game",
+			Entries = {
+				"[COLOR_YELLOW]City spot marks:[ENDCOLOR] Press Ctrl+K over a tile to mark it as a planned city spot for your team. The tile is tinted and outlined in your color and shows your civ symbol; only your team sees it. Ctrl+K on a marked tile removes the mark. At most 15 marks per player. Marks are not saved with the game.",
 			},
 		},
 		{
