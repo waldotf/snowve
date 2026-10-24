@@ -5087,7 +5087,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP"> 
 			<Text>
-				Weed
+				+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. 1 slot for an Artist and 1 slot for a [ICON_GREAT_WORK] Great Work of Art or Artifact.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CATHEDRAL"> 
