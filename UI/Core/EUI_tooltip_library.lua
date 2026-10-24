@@ -533,29 +533,6 @@ local function GetSpecialistYields( city, specialist )
 	return tip
 end
 
--- Skirm: the Faith price without a city, worked out like CvCity::GetFaithPurchaseCost in the DLL: the era's
--- FaithCostMultiplier, the game speed's ConstructPercent, then rounded down to GOLD_PURCHASE_VISIBLE_DIVISOR.
--- Policy discounts need a player and are left out. The plain FaithCost is the Standard speed price.
-local function GetBuildingFaithCostWithoutCity( building )
-	local faithCost = building.FaithCost or 0
-	if faithCost <= 0 then
-		return 0
-	end
-	local era = GameInfo.Eras[ Game and Teams[Game.GetActiveTeam()]:GetCurrentEra() or PreGame.GetEra() ]
-	if era and era.FaithCostMultiplier then
-		faithCost = math_floor( faithCost * era.FaithCostMultiplier / 100 )
-	end
-	local gameSpeed = GameInfo.GameSpeeds[ Game and Game.GetGameSpeedType() or PreGame.GetGameSpeed() ]
-	if gameSpeed and gameSpeed.ConstructPercent then
-		faithCost = math_floor( faithCost * gameSpeed.ConstructPercent / 100 )
-	end
-	local divisor = GameDefines and GameDefines.GOLD_PURCHASE_VISIBLE_DIVISOR or 1
-	if divisor > 1 then
-		faithCost = math_floor( faithCost / divisor ) * divisor
-	end
-	return faithCost
-end
-
 local function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader, bNoMaintenance, city )
 	local building = GameInfo.Buildings[ buildingID ]
 	if not building then
@@ -1163,7 +1140,7 @@ local function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader,
 			if city then
 				faithCost = city:GetBuildingFaithPurchaseCost( buildingID, true )
 			else
-				faithCost = GetBuildingFaithCostWithoutCity( building )
+				faithCost = building.FaithCost or 0
 			end
 			if faithCost > 0 then
 				if costTip then
