@@ -1636,7 +1636,7 @@ Replaces the Musketman. Stronger siege capability.
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Scientific Theory instead of Industrialization. In addition to normal Factory effects, provides +2 Production for each building enabled by luxuries in the city (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
+Available at Scientific Theory instead of Industrialization. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
 
 ### Unique Unit
 
