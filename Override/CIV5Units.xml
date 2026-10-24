@@ -222684,22 +222684,23 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-	</Trait_InternalTradeRouteYieldChanges> 
+		<Row>
+			<TraitType>TRAIT_ATLANTIS</TraitType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+	</Trait_InternalTradeRouteYieldChanges>
 	<!--End New Tables-->
 
 	<Table name="Trait_YieldChangesIncomingTradeRoute">
 		<Column name="TraitType" type="text"  />
 		<Column name="YieldType" type="text"  />
 		<Column name="Yield" type="integer"  />
-	</Table> 
+	</Table>
 	<Trait_YieldChangesIncomingTradeRoute>
 		<Delete />
-		<Row>
-			<TraitType>TRAIT_ATLANTIS</TraitType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
-		</Row>
-	</Trait_YieldChangesIncomingTradeRoute> 
+
+	</Trait_YieldChangesIncomingTradeRoute>
 
 	<Table name="Trait_YieldChangesLuxuryResources">
 		<Column name="TraitType" type="text"  />
