@@ -316335,8 +316335,8 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_TYPE_59</Help>
 			<Combat>75</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>610</Cost>
-			<FaithCost>900</FaithCost>
+			<Cost>525</Cost>
+			<FaithCost>780</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
 			<MoveAfterPurchase>false</MoveAfterPurchase>

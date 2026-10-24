@@ -143779,7 +143779,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Type 59</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_HELP_TYPE_59">
-		<Text>Unique Tank for the PRC. Same as the Tank, but it upgrades to Modern Armor for free.</Text>
+		<Text>Unique Tank for the PRC. Cheaper than the Tank (it costs the same as a Landship), and it upgrades to Modern Armor for free.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CIV5_TYPE_59_TEXT">
 		<Text>The Type 59 was China's first mass-produced main battle tank, a licensed copy of the Soviet T-54A built at Factory 617 in Baotou from 1958. Around ten thousand were made, and it served the People's Liberation Army for decades, upgraded many times along the way.</Text>

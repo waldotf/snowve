@@ -1641,7 +1641,7 @@ Available at Scientific Theory instead of Industrialization. In addition to norm
 ### Unique Unit
 
 #### Type 59 (Replaces: Tank)
-Same as the Tank, but upgrades to Modern Armor for free.
+Same as the Tank, but costs the same as a Landship (525 instead of 610) and upgrades to Modern Armor for free.
 
 ---
 
