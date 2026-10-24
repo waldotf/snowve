@@ -143755,7 +143755,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1904 - 1997</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_DESC">
-		<Text>+25% [ICON_PRODUCTION] Production toward Granaries, Water Mills, Lighthouses, Aqueducts, Grocers, Stables, Hospitals, Medical Labs and Supermarkets.</Text>
+		<Text>+25% [ICON_PRODUCTION] Production toward buildings that may provide [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_SHORT_DESC">
 		<Text>Household Responsibility System</Text>
@@ -143764,7 +143764,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Township and Village Enterprise</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_HELP">
-		<Text>Unique Factory for the PRC. Available at Scientific Theory instead of Industrialization. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each luxury building in the city: Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse and Circus.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+		<Text>Unique Factory for the PRC. Available at Scientific Theory instead of Industrialization. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building enabled by luxuries in the city.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_PEDIA">
 		<Text>Township and village enterprises were market-oriented firms owned by township and village governments in rural China. Outside the state plan, and staffed by the labor freed up by the household responsibility system, they made consumer goods, building materials and processed food for the new markets. From 1978 to the mid-1990s they grew to roughly a third of China's industrial output and employed more than a hundred million people.</Text>
@@ -143773,7 +143773,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Township Enterprises</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_LUXURY_HELP">
-		<Text>+2 [ICON_PRODUCTION] Production for each luxury building in a city with a Township and Village Enterprise.</Text>
+		<Text>+2 [ICON_PRODUCTION] Production for each building enabled by luxuries in a city with a Township and Village Enterprise.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_TYPE_59">
 		<Text>Type 59</Text>

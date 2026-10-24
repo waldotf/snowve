@@ -1631,12 +1631,12 @@ Replaces the Musketman. Stronger siege capability.
 **Leader**: Deng Xiaoping
 
 ### Unique Ability: Household Responsibility System
-+25% Production toward Granaries, Water Mills, Lighthouses, Aqueducts, Grocers, Stables, Hospitals, Medical Labs and Supermarkets.
++25% Production toward buildings that may provide Food (Granary, Water Mill, Lighthouse, Aqueduct, Grocer, Stable, Hospital, Medical Lab, Supermarket).
 
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Scientific Theory instead of Industrialization. In addition to normal Factory effects, provides +2 Production for each luxury building in the city (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
+Available at Scientific Theory instead of Industrialization. In addition to normal Factory effects, provides +2 Production for each building enabled by luxuries in the city (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
 
 ### Unique Unit
 
