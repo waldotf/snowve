@@ -168,24 +168,6 @@ CvDiplomacyAI::DiplomacyAIData::DiplomacyAIData() :
 //=====================================
 /// Constructor
 CvDiplomacyAI::CvDiplomacyAI():
-#ifdef AUI_WARNING_FIXES
-	m_pPlayer(NULL),
-	m_eDemandTargetPlayer(0),
-	m_bDemandReady(false),
-	m_iVictoryCompetitiveness(0),
-	m_iWonderCompetitiveness(0),
-	m_iMinorCivCompetitiveness(0),
-	m_iBoldness(0),
-	m_iDiploBalance(0),
-	m_iWarmongerHate(0),
-	m_iDenounceWillingness(0),
-	m_iDoFWillingness(0),
-	m_iLoyalty(0),
-	m_iNeediness(0),
-	m_iForgiveness(0),
-	m_iChattiness(0),
-	m_iMeanness(0),
-#endif
 	m_pDiploData(NULL),
 	m_paDiploLogStatementTurnCountScratchPad(NULL),
 	m_paeMajorCivOpinion(NULL),
@@ -1057,51 +1039,17 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 
 	int iI;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapMajorOpinion(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#else
 	ArrayWrapper<char> wrapMajorOpinion(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#endif
 	kStream >> wrapMajorOpinion;
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> wrapOtherMajorOpinion(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
-#else
 		ArrayWrapper<char> wrapOtherMajorOpinion(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
-#endif
 		kStream >> wrapOtherMajorOpinion;
 
 		ArrayWrapper<bool> wrapWorkingAgainstPlayerAccepted(MAX_MAJOR_CIVS, m_ppaabWorkingAgainstPlayerAccepted[iI]);
 		kStream >> wrapWorkingAgainstPlayerAccepted;
 
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> workingAgainstPlayerCounter(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
-		kStream >> workingAgainstPlayerCounter;
-
-		ArrayWrapper<int> wrapCoopWarAcceptedState(MAX_MAJOR_CIVS, m_ppaacCoopWarAcceptedState[iI]);
-		kStream >> wrapCoopWarAcceptedState;
-
-		ArrayWrapper<int> wrapCoopWarCounter(MAX_MAJOR_CIVS, m_ppaaiCoopWarCounter[iI]);
-		kStream >> wrapCoopWarCounter;
-	}
-
-	ArrayWrapper<int> wrapm_paeMajorCivApproach(MAX_MAJOR_CIVS, m_paeMajorCivApproach);
-	kStream >> wrapm_paeMajorCivApproach;
-
-	ArrayWrapper<int> wrapm_paeMinorCivApproach(MAX_MINOR_CIVS, m_paeMinorCivApproach);
-	kStream >> wrapm_paeMinorCivApproach;
-
-	ArrayWrapper<int> wrapm_paeApproachTowardsUsGuess(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuess);
-	kStream >> wrapm_paeApproachTowardsUsGuess;
-
-	ArrayWrapper<int> wrapm_paeApproachTowardsUsGuessCounter(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuessCounter);
-	kStream >> wrapm_paeApproachTowardsUsGuessCounter;
-
-
-	ArrayWrapper<int> wrapm_paiNumWondersBeatenTo(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#else
 		ArrayWrapper<short> workingAgainstPlayerCounter(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
 		kStream >> workingAgainstPlayerCounter;
 
@@ -1126,7 +1074,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 
 
 	ArrayWrapper<short> wrapm_paiNumWondersBeatenTo(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#endif
 	kStream >> wrapm_paiNumWondersBeatenTo;
 
 	ArrayWrapper<bool> wrapm_pabMusteringForAttack(MAX_CIV_PLAYERS, m_pabMusteringForAttack);
@@ -1140,74 +1087,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_pabWantToRouteToMinor;
 
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paeWantPeaceCounter(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
-	kStream >> wrapm_paeWantPeaceCounter;
-
-	ArrayWrapper<int> wrapm_paePeaceTreatyWillingToOffer(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToOffer);
-	kStream >> wrapm_paePeaceTreatyWillingToOffer;
-
-	ArrayWrapper<int> wrapm_paePeaceTreatyWillingToAccept(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToAccept);
-	kStream >> wrapm_paePeaceTreatyWillingToAccept;
-
-
-	ArrayWrapper<int> wrapm_paeWarFace(MAX_CIV_PLAYERS, m_paeWarFace);
-	kStream >> wrapm_paeWarFace;
-
-	ArrayWrapper<int> wrapm_paeWarState(MAX_CIV_PLAYERS, m_paeWarState);
-	kStream >> wrapm_paeWarState;
-
-	ArrayWrapper<int> wrapm_paeWarProjection(MAX_CIV_PLAYERS, m_paeWarProjection);
-	kStream >> wrapm_paeWarProjection;
-
-	ArrayWrapper<int> wrapm_paeLastWarProjection(MAX_CIV_PLAYERS, m_paeLastWarProjection);
-	kStream >> wrapm_paeLastWarProjection;
-
-	ArrayWrapper<int> wrapm_paeWarGoal(MAX_CIV_PLAYERS, m_paeWarGoal);
-	kStream >> wrapm_paeWarGoal;
-
-	ArrayWrapper<int> wrapm_paiPlayerNumTurnsAtWar(MAX_CIV_PLAYERS, m_paiPlayerNumTurnsAtWar);
-	kStream >> wrapm_paiPlayerNumTurnsAtWar;
-
-	ArrayWrapper<int> wrapm_paiNumWarsFought(MAX_CIV_PLAYERS, m_paiNumWarsFought);
-	kStream >> wrapm_paiNumWarsFought;
-
-	ArrayWrapper<int> wrapm_paePlayerMilitaryStrengthComparedToUs(MAX_CIV_PLAYERS, m_paePlayerMilitaryStrengthComparedToUs);
-	kStream >> wrapm_paePlayerMilitaryStrengthComparedToUs;
-
-	ArrayWrapper<int> wrapm_paePlayerEconomicStrengthComparedToUs(MAX_CIV_PLAYERS, m_paePlayerEconomicStrengthComparedToUs);
-	kStream >> wrapm_paePlayerEconomicStrengthComparedToUs;
-
-	ArrayWrapper<int> wrapm_paePlayerTargetValue(MAX_CIV_PLAYERS, m_paePlayerTargetValue);
-	kStream >> wrapm_paePlayerTargetValue;
-
-
-	ArrayWrapper<int> wrapm_paePlayerLandDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerLandDisputeLevel);
-	kStream >> wrapm_paePlayerLandDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerLastTurnLandDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerLastTurnLandDisputeLevel);
-	kStream >> wrapm_paePlayerLastTurnLandDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerVictoryDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerVictoryDisputeLevel);
-	kStream >> wrapm_paePlayerVictoryDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerWonderDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerWonderDisputeLevel);
-	kStream >> wrapm_paePlayerWonderDisputeLevel;
-
-	ArrayWrapper<int> wrapm_paePlayerMinorCivDisputeLevel(MAX_CIV_PLAYERS, m_paePlayerMinorCivDisputeLevel);
-	kStream >> wrapm_paePlayerMinorCivDisputeLevel;
-
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerLandDisputeLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerLandDisputeLevel[iI]);
-		kStream >> wrapm_ppaaeOtherPlayerLandDisputeLevel;
-
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerVictoryDisputeLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerVictoryDisputeLevel[iI]);
-		kStream >> wrapm_ppaaeOtherPlayerVictoryDisputeLevel;
-
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerWarDamageLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerWarDamageLevel[iI]);
-#else
 	ArrayWrapper<short> wrapm_paeWantPeaceCounter(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
 	kStream >> wrapm_paeWantPeaceCounter;
 
@@ -1274,17 +1153,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		kStream >> wrapm_ppaaeOtherPlayerVictoryDisputeLevel;
 
 		ArrayWrapper<char> wrapm_ppaaeOtherPlayerWarDamageLevel(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerWarDamageLevel[iI]);
-#endif
 		kStream >> wrapm_ppaaeOtherPlayerWarDamageLevel;
 
 		ArrayWrapper<int> wrapm_ppaaiOtherPlayerWarValueLost(MAX_CIV_PLAYERS, m_ppaaiOtherPlayerWarValueLost[iI]);
 		kStream >> wrapm_ppaaiOtherPlayerWarValueLost;
 
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> wrapm_ppaaeOtherPlayerMilitaryThreat(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#else
 		ArrayWrapper<char> wrapm_ppaaeOtherPlayerMilitaryThreat(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#endif
 		kStream >> wrapm_ppaaeOtherPlayerMilitaryThreat;
 	}
 
@@ -1297,34 +1171,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		kStream >> wrapm_ppaabSentAttackMessageToMinorCivProtector;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paeWarDamageLevel(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
-#else
 	ArrayWrapper<char> wrapm_paeWarDamageLevel(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
-#endif
 	kStream >> wrapm_paeWarDamageLevel;
 
 	ArrayWrapper<int> wrapm_paiWarValueLost(MAX_CIV_PLAYERS, m_paiWarValueLost);
 	kStream >> wrapm_paiWarValueLost;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paeMilitaryAggressivePosture(MAX_CIV_PLAYERS, m_paeMilitaryAggressivePosture);
-	kStream >> wrapm_paeMilitaryAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paeLastTurnMilitaryAggressivePosture(MAX_CIV_PLAYERS, m_paeLastTurnMilitaryAggressivePosture);
-	kStream >> wrapm_paeLastTurnMilitaryAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paeExpansionAggressivePosture(MAX_CIV_PLAYERS, m_paeExpansionAggressivePosture);
-	kStream >> wrapm_paeExpansionAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paePlotBuyingAggressivePosture(MAX_CIV_PLAYERS, m_paePlotBuyingAggressivePosture);
-	kStream >> wrapm_paePlotBuyingAggressivePosture;
-
-	ArrayWrapper<int> wrapm_paeMilitaryThreat(MAX_CIV_PLAYERS, m_paeMilitaryThreat);
-	kStream >> wrapm_paeMilitaryThreat;
-
-	ArrayWrapper<int> wrapm_paeWarmongerThreat(MAX_CIV_PLAYERS, m_paeWarmongerThreat);
-#else
 	ArrayWrapper<char> wrapm_paeMilitaryAggressivePosture(MAX_CIV_PLAYERS, m_paeMilitaryAggressivePosture);
 	kStream >> wrapm_paeMilitaryAggressivePosture;
 
@@ -1341,31 +1193,17 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_paeMilitaryThreat;
 
 	ArrayWrapper<char> wrapm_paeWarmongerThreat(MAX_CIV_PLAYERS, m_paeWarmongerThreat);
-#endif
 	kStream >> wrapm_paeWarmongerThreat;
 
 	ArrayWrapper<bool> wrapm_pabPlayerNoSettleRequestAccepted(MAX_MAJOR_CIVS, m_pabPlayerNoSettleRequestAccepted);
 	kStream >> wrapm_pabPlayerNoSettleRequestAccepted;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPlayerNoSettleRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerNoSettleRequestCounter);
-#else
 	ArrayWrapper<short> wrapm_paiPlayerNoSettleRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerNoSettleRequestCounter);
-#endif
 	kStream >> wrapm_paiPlayerNoSettleRequestCounter;
 
 	ArrayWrapper<bool> wrapm_pabPlayerStopSpyingRequestAccepted(MAX_MAJOR_CIVS, m_pabPlayerStopSpyingRequestAccepted);
 	kStream >> wrapm_pabPlayerStopSpyingRequestAccepted;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPlayerStopSpyingRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerStopSpyingRequestCounter);
-	kStream >> wrapm_paiPlayerStopSpyingRequestCounter;
-
-	ArrayWrapper<int> wrapm_paiDemandCounter(MAX_MAJOR_CIVS, m_paiDemandCounter);
-	kStream >> wrapm_paiDemandCounter;
-
-	ArrayWrapper<int> wrapm_paiDemandTooSoonNumTurns(MAX_MAJOR_CIVS, m_paiDemandTooSoonNumTurns);
-#else
 	ArrayWrapper<short> wrapm_paiPlayerStopSpyingRequestCounter(MAX_MAJOR_CIVS, m_paiPlayerStopSpyingRequestCounter);
 	kStream >> wrapm_paiPlayerStopSpyingRequestCounter;
 
@@ -1373,17 +1211,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_paiDemandCounter;
 
 	ArrayWrapper<short> wrapm_paiDemandTooSoonNumTurns(MAX_MAJOR_CIVS, m_paiDemandTooSoonNumTurns);
-#endif
 	kStream >> wrapm_paiDemandTooSoonNumTurns;
 
 	ArrayWrapper<bool> wrapm_pabDoFAccepted(MAX_MAJOR_CIVS, m_pabDoFAccepted);
 	kStream >> wrapm_pabDoFAccepted;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiDoFCounter(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#else
 	ArrayWrapper<short> wrapm_paiDoFCounter(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#endif
 	kStream >> wrapm_paiDoFCounter;
 
 	ArrayWrapper<bool> wrapm_pabDenouncedPlayer(MAX_MAJOR_CIVS, m_pabDenouncedPlayer);
@@ -1392,87 +1225,12 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabFriendDenouncedUs(MAX_MAJOR_CIVS, m_pabFriendDenouncedUs);
 	kStream >> wrapm_pabFriendDenouncedUs;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiDenouncedPlayerCounter(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#else
 	ArrayWrapper<short> wrapm_paiDenouncedPlayerCounter(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#endif
 	kStream >> wrapm_paiDenouncedPlayerCounter;
 
 	ArrayWrapper<bool> wrapm_pabFriendDeclaredWarOnUs(MAX_MAJOR_CIVS, m_pabFriendDeclaredWarOnUs);
 	kStream >> wrapm_pabFriendDeclaredWarOnUs;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiNumRequestsRefused(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
-	kStream >> wrapm_paiNumRequestsRefused;
-
-	ArrayWrapper<int> wrapm_paiNumCiviliansReturnedToMe(MAX_MAJOR_CIVS, m_paiNumCiviliansReturnedToMe);
-	kStream >> wrapm_paiNumCiviliansReturnedToMe;
-
-	if (uiVersion >= 4)
-	{
-		ArrayWrapper<int> wrapm_paiNumLandmarksBuiltForMe(MAX_MAJOR_CIVS, m_paiNumLandmarksBuiltForMe);
-		kStream >> wrapm_paiNumLandmarksBuiltForMe;
-	}
-	else
-	{
-		for (int i = 0; i<MAX_MAJOR_CIVS; i++)
-		{
-			m_paiNumLandmarksBuiltForMe[i] = 0;
-		}
-	}
-
-	ArrayWrapper<int> wrapm_paiResurrected(MAX_MAJOR_CIVS, m_paiResurrectedOnTurn);
-	kStream >> wrapm_paiResurrected;
-
-	ArrayWrapper<int> wrapm_paiNumTimesCultureBombed(MAX_MAJOR_CIVS, m_paiNumTimesCultureBombed);
-	kStream >> wrapm_paiNumTimesCultureBombed;
-
-	ArrayWrapper<int> wrapm_paiNegativeReligiousConversionPoints(MAX_MAJOR_CIVS, m_paiNegativeReligiousConversionPoints);
-	kStream >> wrapm_paiNegativeReligiousConversionPoints;
-
-	if (uiVersion > 1)
-	{
-		ArrayWrapper<int> wrapm_paiNegativeArchaeologyPoints(MAX_MAJOR_CIVS, m_paiNegativeArchaeologyPoints);
-		kStream >> wrapm_paiNegativeArchaeologyPoints;
-	}
-	else
-	{
-		for (int i = 0; i<MAX_MAJOR_CIVS; i++)
-		{
-			m_paiNegativeArchaeologyPoints[i] = 0;
-		}
-	}
-
-	ArrayWrapper<int> wrapm_paiNumTimesNuked(MAX_MAJOR_CIVS, m_paiNumTimesNuked);
-	kStream >> wrapm_paiNumTimesNuked;
-
-	ArrayWrapper<int> wrapm_paiNumTimesRobbedBy(MAX_MAJOR_CIVS, m_paiNumTimesRobbedBy);
-	kStream >> wrapm_paiNumTimesRobbedBy;
-
-	ArrayWrapper<int> wrapm_paiNumTimesIntrigueSharedBy(MAX_MAJOR_CIVS, m_paiNumTimesIntrigueSharedBy);
-	kStream >> wrapm_paiNumTimesIntrigueSharedBy;
-
-	ArrayWrapper<int> wrapm_paiBrokenExpansionPromiseValue(MAX_MAJOR_CIVS, m_paiBrokenExpansionPromiseValue);
-	kStream >> wrapm_paiBrokenExpansionPromiseValue;
-	ArrayWrapper<int> wrapm_paiIgnoredExpansionPromiseValue(MAX_MAJOR_CIVS, m_paiIgnoredExpansionPromiseValue);
-	kStream >> wrapm_paiIgnoredExpansionPromiseValue;
-
-	ArrayWrapper<int> wrapm_paiBrokenBorderPromiseValue(MAX_MAJOR_CIVS, m_paiBrokenBorderPromiseValue);
-	kStream >> wrapm_paiBrokenBorderPromiseValue;
-	ArrayWrapper<int> wrapm_paiIgnoredBorderPromiseValue(MAX_MAJOR_CIVS, m_paiIgnoredBorderPromiseValue);
-	kStream >> wrapm_paiIgnoredBorderPromiseValue;
-
-	ArrayWrapper<int> wrapm_aiDeclaredWarOnFriendValue(MAX_MAJOR_CIVS, m_paiDeclaredWarOnFriendValue);
-	kStream >> wrapm_aiDeclaredWarOnFriendValue;
-
-	ArrayWrapper<int> wrapm_paiTradeValue(MAX_MAJOR_CIVS, m_paiTradeValue);
-	kStream >> wrapm_paiTradeValue;
-
-	ArrayWrapper<int> wrapm_paiCommonFoeValue(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
-	kStream >> wrapm_paiCommonFoeValue;
-	ArrayWrapper<int> wrapm_paiAssistValue(MAX_MAJOR_CIVS, m_paiAssistValue);
-#else
 	ArrayWrapper<short> wrapm_paiNumRequestsRefused(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
 	kStream >> wrapm_paiNumRequestsRefused;
 
@@ -1542,7 +1300,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<short> wrapm_paiCommonFoeValue(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
 	kStream >> wrapm_paiCommonFoeValue;
 	ArrayWrapper<short> wrapm_paiAssistValue(MAX_MAJOR_CIVS, m_paiAssistValue);
-#endif
 	kStream >> wrapm_paiAssistValue;
 
 	ArrayWrapper<bool> wrapm_pabPlayerMadeMilitaryPromise(MAX_MAJOR_CIVS, m_pabPlayerMadeMilitaryPromise);
@@ -1554,17 +1311,10 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabPlayerIgnoredMilitaryPromise(MAX_MAJOR_CIVS, m_pabPlayerIgnoredMilitaryPromise);
 	kStream >> wrapm_pabPlayerIgnoredMilitaryPromise;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPlayerMilitaryPromiseCounter(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
-	kStream >> wrapm_paiPlayerMilitaryPromiseCounter;
-
-	ArrayWrapper<int> wrapm_paiPlayerMadeExpansionPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#else
 	ArrayWrapper<short> wrapm_paiPlayerMilitaryPromiseCounter(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
 	kStream >> wrapm_paiPlayerMilitaryPromiseCounter;
 
 	ArrayWrapper<short> wrapm_paiPlayerMadeExpansionPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#endif
 	kStream >> wrapm_paiPlayerMadeExpansionPromiseTurn;		
 
 	ArrayWrapper<bool> wrapm_pabPlayerBrokenExpansionPromise(MAX_MAJOR_CIVS, m_pabPlayerBrokenExpansionPromise);
@@ -1573,17 +1323,10 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabPlayerIgnoredExpansionPromise(MAX_MAJOR_CIVS, m_pabPlayerIgnoredExpansionPromise);
 	kStream >> wrapm_pabPlayerIgnoredExpansionPromise;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paePlayerExpansionPromiseData(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
-	kStream >> wrapm_paePlayerExpansionPromiseData;
-
-	ArrayWrapper<int> wrapm_paiPlayerMadeBorderPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#else
 	ArrayWrapper<char> wrapm_paePlayerExpansionPromiseData(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
 	kStream >> wrapm_paePlayerExpansionPromiseData;
 
 	ArrayWrapper<short> wrapm_paiPlayerMadeBorderPromiseTurn(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#endif
 	kStream >> wrapm_paiPlayerMadeBorderPromiseTurn;
 
 	ArrayWrapper<bool> wrapm_pabPlayerBrokenBorderPromise(MAX_MAJOR_CIVS, m_pabPlayerBrokenBorderPromise);
@@ -1592,11 +1335,7 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	ArrayWrapper<bool> wrapm_pabPlayerIgnoredBorderPromise(MAX_MAJOR_CIVS, m_pabPlayerIgnoredBorderPromise);
 	kStream >> wrapm_pabPlayerIgnoredBorderPromise;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paePlayerBorderPromiseData(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#else
 	ArrayWrapper<char> wrapm_paePlayerBorderPromiseData(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#endif
 	kStream >> wrapm_paePlayerBorderPromiseData;
 
 	ArrayWrapper<bool> wrapm_pabPlayerMadeAttackCityStatePromise(MAX_MAJOR_CIVS, m_pabPlayerMadeAttackCityStatePromise);
@@ -1696,48 +1435,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> m_iChattiness;
 	kStream >> m_iMeanness;
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiPersonalityMajorCivApproachBiases(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
-	kStream >> wrapm_paiPersonalityMajorCivApproachBiases;
-
-	ArrayWrapper<int> wrapm_paiPersonalityMinorCivApproachBiases(NUM_MINOR_CIV_APPROACHES, m_paiPersonalityMinorCivApproachBiases);
-	kStream >> wrapm_paiPersonalityMinorCivApproachBiases;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceAttackedProtectedMinor(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceAttackedProtectedMinor);
-	kStream >> wrapm_paiOtherPlayerTurnsSinceAttackedProtectedMinor;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerProtectedMinorAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorAttacked);
-	kStream >> wrapm_paiOtherPlayerProtectedMinorAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumProtectedMinorsAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsAttacked);
-	kStream >> wrapm_paiOtherPlayerNumProtectedMinorsAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceKilledProtectedMinor(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceKilledProtectedMinor);
-	kStream >> wrapm_paiOtherPlayerTurnsSinceKilledProtectedMinor;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerProtectedMinorKilled(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorKilled);
-	kStream >> wrapm_paiOtherPlayerProtectedMinorKilled;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumProtectedMinorsKilled(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsKilled);
-	kStream >> wrapm_paiOtherPlayerNumProtectedMinorsKilled;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumProtectedMinorsBullied(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsBullied);
-	kStream >> wrapm_paiOtherPlayerNumProtectedMinorsBullied;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor);
-	kStream >> wrapm_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMinorsAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsAttacked);
-	kStream >> wrapm_paiOtherPlayerNumMinorsAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMinorsConquered(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsConquered);
-	kStream >> wrapm_paiOtherPlayerNumMinorsConquered;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMajorsAttacked(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsAttacked);
-	kStream >> wrapm_paiOtherPlayerNumMajorsAttacked;
-
-	ArrayWrapper<int> wrapm_paiOtherPlayerNumMajorsConquered(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#else
 	ArrayWrapper<char> wrapm_paiPersonalityMajorCivApproachBiases(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
 	kStream >> wrapm_paiPersonalityMajorCivApproachBiases;
 
@@ -1778,7 +1475,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 	kStream >> wrapm_paiOtherPlayerNumMajorsAttacked;
 
 	ArrayWrapper<char> wrapm_paiOtherPlayerNumMajorsConquered(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#endif
 	kStream >> wrapm_paiOtherPlayerNumMajorsConquered;
 
 	ArrayWrapper<int> wrapm_paiOtherPlayerWarmongerAmount(MAX_MAJOR_CIVS, m_paiOtherPlayerWarmongerAmount);
@@ -1786,21 +1482,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 
 	if (uiVersion >= 3)
 	{
-#ifdef AUI_WARNING_FIXES
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceWeDislikedTheirProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceWeDislikedTheirProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceTheyFoiledOurProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheyFoiledOurProposal);
-		kStream >> wrapm_paiOtherPlayerTurnsSinceTheyFoiledOurProposal;
-
-		ArrayWrapper<int> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurHosting(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
-#else
 		ArrayWrapper<short> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
 		kStream >> wrapm_paiOtherPlayerTurnsSinceWeLikedTheirProposal;
 
@@ -1814,7 +1495,6 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		kStream >> wrapm_paiOtherPlayerTurnsSinceTheyFoiledOurProposal;
 
 		ArrayWrapper<short> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurHosting(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
-#endif
 		kStream >> wrapm_paiOtherPlayerTurnsSinceTheySupportedOurHosting;
 	}
 	else
@@ -1829,11 +1509,7 @@ void CvDiplomacyAI::Read(FDataStream& kStream)
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	ArrayWrapper<int> wrapm_paiNumCitiesLiberated(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#else
 	ArrayWrapper<short> wrapm_paiNumCitiesLiberated(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#endif
 	kStream >> wrapm_paiNumCitiesLiberated;
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
@@ -1856,29 +1532,10 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 
 	int iI;
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#else
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paeMajorCivOpinion);
-#endif
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
-#ifdef AUI_WARNING_FIXES
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
-		kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_ppaabWorkingAgainstPlayerAccepted[iI]);
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaacCoopWarAcceptedState[iI]);
-		kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_ppaaiCoopWarCounter[iI]);
-	}
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeMajorCivApproach);
-	kStream << ArrayWrapper<int>(MAX_MINOR_CIVS, m_paeMinorCivApproach);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuess);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuessCounter);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#else
 		kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_ppaaeOtherPlayerMajorCivOpinion[iI]);
 		kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_ppaabWorkingAgainstPlayerAccepted[iI]);
 		kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_ppaaiWorkingAgainstPlayerCounter[iI]);
@@ -1892,45 +1549,11 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paeApproachTowardsUsGuessCounter);
 
 	kStream << ArrayWrapper<short>(MAX_CIV_PLAYERS, m_paiNumWondersBeatenTo);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_CIV_PLAYERS, m_pabMusteringForAttack);
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabWantsResearchAgreementWithPlayer);
 	kStream << ArrayWrapper<bool>(MAX_MINOR_CIVS, m_pabWantToRouteToMinor);
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToOffer);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToAccept);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarFace);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarState);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarProjection);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeLastWarProjection);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarGoal);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiPlayerNumTurnsAtWar);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiNumWarsFought);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerMilitaryStrengthComparedToUs);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerEconomicStrengthComparedToUs);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerTargetValue);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerLandDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerLastTurnLandDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerVictoryDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerWonderDisputeLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlayerMinorCivDisputeLevel);
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerLandDisputeLevel[iI]);
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerVictoryDisputeLevel[iI]);
-
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerWarDamageLevel[iI]);
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaiOtherPlayerWarValueLost[iI]);
-
-		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#else
 	kStream << ArrayWrapper<short>(MAX_CIV_PLAYERS, m_paeWantPeaceCounter);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToOffer);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePeaceTreatyWillingToAccept);
@@ -1962,7 +1585,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 		kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_ppaaiOtherPlayerWarValueLost[iI]);
 
 		kStream << ArrayWrapper<char>(MAX_CIV_PLAYERS, m_ppaaeOtherPlayerMilitaryThreat[iI]);
-#endif
 	}
 
 	// Added in Version 29
@@ -1972,31 +1594,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 		kStream << ArrayWrapper<bool>(MAX_CIV_PLAYERS, m_ppaabSentAttackMessageToMinorCivProtector[iI]);
 	}
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiWarValueLost);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeMilitaryAggressivePosture);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeLastTurnMilitaryAggressivePosture);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeExpansionAggressivePosture);
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paePlotBuyingAggressivePosture);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeMilitaryThreat);
-
-	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paeWarmongerThreat);
-
-	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerNoSettleRequestAccepted);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerNoSettleRequestCounter);
-
-	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerStopSpyingRequestAccepted);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerStopSpyingRequestCounter);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDemandCounter);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDemandTooSoonNumTurns);
-
-	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabDoFAccepted);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#else
 	kStream << ArrayWrapper<char>(MAX_CIV_PLAYERS, m_paeWarDamageLevel);
 	kStream << ArrayWrapper<int>(MAX_CIV_PLAYERS, m_paiWarValueLost);
 
@@ -2020,42 +1617,12 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabDoFAccepted);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiDoFCounter);
-#endif
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabDenouncedPlayer);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabFriendDenouncedUs);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiDenouncedPlayerCounter);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabFriendDeclaredWarOnUs);
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumCiviliansReturnedToMe);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumLandmarksBuiltForMe);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiResurrectedOnTurn);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesCultureBombed);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNegativeReligiousConversionPoints);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNegativeArchaeologyPoints);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesNuked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesRobbedBy);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumTimesIntrigueSharedBy);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiBrokenExpansionPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiIgnoredExpansionPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiBrokenBorderPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiIgnoredBorderPromiseValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiDeclaredWarOnFriendValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiTradeValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiAssistValue);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiNumRequestsRefused);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiNumCiviliansReturnedToMe);
@@ -2079,38 +1646,21 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiTradeValue);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiCommonFoeValue);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiAssistValue);
-#endif
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerMadeMilitaryPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenMilitaryPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerIgnoredMilitaryPromise);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiPlayerMilitaryPromiseCounter);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiPlayerMadeExpansionPromiseTurn);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenExpansionPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerIgnoredExpansionPromise);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#else
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePlayerExpansionPromiseData);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiPlayerMadeBorderPromiseTurn);
-#endif
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenBorderPromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerIgnoredBorderPromise);
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#else
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paePlayerBorderPromiseData);
-#endif
 
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerMadeAttackCityStatePromise);
 	kStream << ArrayWrapper<bool>(MAX_MAJOR_CIVS, m_pabPlayerBrokenAttackCityStatePromise);
@@ -2157,27 +1707,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << m_iChattiness;
 	kStream << m_iMeanness;
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
-	kStream << ArrayWrapper<int>(NUM_MINOR_CIV_APPROACHES, m_paiPersonalityMinorCivApproachBiases);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceAttackedProtectedMinor);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorAttacked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsAttacked);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceKilledProtectedMinor);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerProtectedMinorKilled);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsKilled);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumProtectedMinorsBullied);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsAttacked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsConquered);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsAttacked);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#else
 	kStream << ArrayWrapper<char>(NUM_MAJOR_CIV_APPROACHES, m_paiPersonalityMajorCivApproachBiases);
 	kStream << ArrayWrapper<char>(NUM_MINOR_CIV_APPROACHES, m_paiPersonalityMinorCivApproachBiases);
 
@@ -2197,19 +1726,9 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMinorsConquered);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsAttacked);
 	kStream << ArrayWrapper<char>(MAX_MAJOR_CIVS, m_paiOtherPlayerNumMajorsConquered);
-#endif
 
 	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerWarmongerAmount);
 
-#ifdef AUI_WARNING_FIXES
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheyFoiledOurProposal);
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
-
-	kStream << ArrayWrapper<int>(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#else
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeLikedTheirProposal);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal);
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurProposal);
@@ -2217,7 +1736,6 @@ void CvDiplomacyAI::Write(FDataStream& kStream) const
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiOtherPlayerTurnsSinceTheySupportedOurHosting);
 
 	kStream << ArrayWrapper<short>(MAX_MAJOR_CIVS, m_paiNumCitiesLiberated);
-#endif
 
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
@@ -2308,13 +1826,13 @@ void CvDiplomacyAI::DoInitializePersonality()
 
 		for(int iApproachLoop = 0; iApproachLoop < NUM_MAJOR_CIV_APPROACHES; iApproachLoop++)
 		{
-			m_paiPersonalityMajorCivApproachBiases[iApproachLoop] = GetRandomPersonalityWeight(playerLeaderInfo.GetMajorCivApproachBias(iApproachLoop));
+			m_paiPersonalityMajorCivApproachBiases[iApproachLoop] = (char)(GetRandomPersonalityWeight(playerLeaderInfo.GetMajorCivApproachBias(iApproachLoop)));
 			CvAssertMsg(m_paiPersonalityMajorCivApproachBiases[iApproachLoop] >= 0, "DIPLOMACY_AI: Personality Approach weight is negative.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
 		}
 
 		for(int iApproachLoop = 0; iApproachLoop < NUM_MINOR_CIV_APPROACHES; iApproachLoop++)
 		{
-			m_paiPersonalityMinorCivApproachBiases[iApproachLoop] = GetRandomPersonalityWeight(playerLeaderInfo.GetMinorCivApproachBias(iApproachLoop));
+			m_paiPersonalityMinorCivApproachBiases[iApproachLoop] = (char)(GetRandomPersonalityWeight(playerLeaderInfo.GetMinorCivApproachBias(iApproachLoop)));
 			CvAssertMsg(m_paiPersonalityMinorCivApproachBiases[iApproachLoop] >= 0, "DIPLOMACY_AI: Personality Approach weight is negative.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
 		}
 	}
@@ -2364,13 +1882,13 @@ void CvDiplomacyAI::DoInitializePersonality()
 
 		for(int iApproachLoop = 0; iApproachLoop < NUM_MAJOR_CIV_APPROACHES; iApproachLoop++)
 		{
-			m_paiPersonalityMajorCivApproachBiases[iApproachLoop] = iDefaultFlavorValue;
+			m_paiPersonalityMajorCivApproachBiases[iApproachLoop] = (char)iDefaultFlavorValue;
 			CvAssertMsg(m_paiPersonalityMajorCivApproachBiases[iApproachLoop] >= 0, "DIPLOMACY_AI: Personality Approach weight is negative.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
 		}
 
 		for(int iApproachLoop = 0; iApproachLoop < NUM_MINOR_CIV_APPROACHES; iApproachLoop++)
 		{
-			m_paiPersonalityMinorCivApproachBiases[iApproachLoop] = iDefaultFlavorValue;
+			m_paiPersonalityMinorCivApproachBiases[iApproachLoop] = (char)iDefaultFlavorValue;
 			CvAssertMsg(m_paiPersonalityMinorCivApproachBiases[iApproachLoop] >= 0, "DIPLOMACY_AI: Personality Approach weight is negative.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
 		}
 	}
@@ -2385,53 +1903,13 @@ int CvDiplomacyAI::GetRandomPersonalityWeight(int iOriginalValue) const
 	int iMax = /*20*/ GC.getPERSONALITY_FLAVOR_MAX_VALUE();
 	int iPlusMinus = /*2*/ GC.getFLAVOR_RANDOMIZATION_RANGE();
 
-#ifdef AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USES_BINOM_RNG
-	int iAdjust = GC.getGame().getJonRandNumBinom(iPlusMinus * 2 + 1, "Diplomacy AI Random Weight");
-#else
 	int iAdjust = GC.getGame().getJonRandNum((iPlusMinus * 2 + 1), "Diplomacy AI Random Weight");
-#endif
 	int iRtnValue = iOriginalValue + iAdjust - iPlusMinus;
 
-#ifdef AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USE_REROLLS
-	int iRerolls = 0;
-	if (iRtnValue < iMin)
-	{
-		iRerolls = iMin - iRtnValue;
-		iRtnValue = iMin;
-	}
-	else if (iRtnValue > iMax)
-	{
-		iRerolls = iRtnValue - iMax;
-		iRtnValue = iMax;
-	}
-
-	while (iRerolls != 0)
-	{
-#ifdef AUI_DIPLOMACY_GET_RANDOM_PERSONALITY_WEIGHT_USES_BINOM_RNG
-		iAdjust = GC.getGame().getJonRandNumBinom(2 * iRerolls + 1, "Adjusting Personality Flavor") - iRerolls;
-#else
-		iAdjust = GC.getGame().getJonRandNum(2 * iRerolls + 1, "Adjusting Personality Flavor") - iRerolls;
-#endif
-		iRtnValue += iAdjust;
-
-		iRerolls = 0;
-		if (iRtnValue < iMin)
-		{
-			iRerolls = iMin - iRtnValue;
-			iRtnValue = iMin;
-		}
-		else if (iRtnValue > iMax)
-		{
-			iRerolls = iRtnValue - iMax;
-			iRtnValue = iMax;
-		}
-	}
-#else
 	if(iRtnValue < iMin)
 		iRtnValue = iMin;
 	else if(iRtnValue > iMax)
 		iRtnValue = iMax;
-#endif
 
 	return iRtnValue;
 }
@@ -2999,7 +2477,7 @@ void CvDiplomacyAI::SetMajorCivOpinion(PlayerTypes ePlayer, MajorCivOpinionTypes
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eOpinion >= 0, "DIPLOMACY_AI: Invalid MajorCivOpinionType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eOpinion < NUM_MAJOR_CIV_OPINION_TYPES, "DIPLOMACY_AI: Invalid MajorCivOpinionType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeMajorCivOpinion[ePlayer] = eOpinion;
+	m_paeMajorCivOpinion[ePlayer] = (char)eOpinion;
 }
 
 /// How many Majors do we have a particular Opinion towards?
@@ -3131,7 +2609,7 @@ void CvDiplomacyAI::SetMajorCivOtherPlayerOpinion(PlayerTypes ePlayer, PlayerTyp
 	CvAssertMsg(eWithPlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayerOpinion >= 0, "DIPLOMACY_AI: Invalid MajorCivOpinionType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayerOpinion < NUM_MAJOR_CIV_OPINION_TYPES, "DIPLOMACY_AI: Invalid MajorCivOpinionType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_ppaaeOtherPlayerMajorCivOpinion[ePlayer][eWithPlayer] = ePlayerOpinion;
+	m_ppaaeOtherPlayerMajorCivOpinion[ePlayer][eWithPlayer] = (char)ePlayerOpinion;
 }
 
 
@@ -3150,7 +2628,7 @@ void CvDiplomacyAI::DoUpdateMajorCivApproaches()
 
 		if(IsPlayerValid(eLoopPlayer))
 		{
-			m_paeApproachScratchPad[iPlayerLoop] = GetMajorCivApproach(eLoopPlayer, /*bHideTrueFeelings*/ false);
+			m_paeApproachScratchPad[iPlayerLoop] = (char)GetMajorCivApproach(eLoopPlayer, /*bHideTrueFeelings*/ false);
 			SetMajorCivApproach(eLoopPlayer, NO_MAJOR_CIV_APPROACH);
 		}
 	}
@@ -3429,12 +2907,6 @@ MajorCivApproachTypes CvDiplomacyAI::GetBestApproachTowardsMajorCiv(PlayerTypes 
 	// WORKING AGAINST THIS PLAYER?
 	////////////////////////////////////
 
-	//if (IsWorkingAgainstPlayer(ePlayer))
-	//{
-	//	viApproachWeights[MAJOR_CIV_APPROACH_DECEPTIVE] += /*10*/ GC.getAPPROACH_DECEPTIVE_WORKING_AGAINST_PLAYER();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_HOSTILE] += /*10*/ GC.getAPPROACH_HOSTILE_WORKING_AGAINST_PLAYER();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] += /*10*/ GC.getAPPROACH_WAR_WORKING_AGAINST_PLAYER();
-	//}
 
 	////////////////////////////////////
 	// MISTREATED OUR PROTECTED MINORS?
@@ -4106,7 +3578,7 @@ void CvDiplomacyAI::SetMajorCivApproach(PlayerTypes ePlayer, MajorCivApproachTyp
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eApproach >= NO_MAJOR_CIV_APPROACH, "DIPLOMACY_AI: Invalid MajorCivApproachType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");		// NO_MAJOR_CIV_APPROACH is valid because the Approach gets reset at the start of every turn.  We have an assert there that tests it though
 	CvAssertMsg(eApproach < NUM_MAJOR_CIV_APPROACHES, "DIPLOMACY_AI: Invalid MajorCivApproachType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeMajorCivApproach[ePlayer] = eApproach;
+	m_paeMajorCivApproach[ePlayer] = (char)eApproach;
 }
 
 /// How many Majors do we have a particular Approach towards?
@@ -4146,7 +3618,7 @@ void CvDiplomacyAI::DoUpdateMinorCivApproaches()
 		{
 			if(IsPlayerValid(eLoopPlayer))
 			{
-				m_paeApproachScratchPad[eLoopPlayer] = GetMinorCivApproach(eLoopPlayer);
+				m_paeApproachScratchPad[eLoopPlayer] = (char)GetMinorCivApproach(eLoopPlayer);
 				SetMinorCivApproach(eLoopPlayer, NO_MINOR_CIV_APPROACH);
 			}
 		}
@@ -4483,17 +3955,6 @@ MinorCivApproachTypes CvDiplomacyAI::GetBestApproachTowardsMinorCiv(PlayerTypes 
 	// MILITARY THREAT
 	////////////////////////////////////
 
-	//switch (GetMilitaryThreat(ePlayer))
-	//{
-	//case THREAT_CRITICAL:
-	//	//viApproachWeights[MAJOR_CIV_APPROACH_DECEPTIVE] += /*0*/ GC.getAPPROACH_DECEPTIVE_MILITARY_THREAT_CRITICAL();
-	//	//break;
-	//case THREAT_SEVERE:
-	//case THREAT_MAJOR:
-	//case THREAT_MINOR:
-	//case THREAT_NONE:
-	//	break;
-	//}
 
 	int iPlayerLoop;
 	PlayerTypes eLoopPlayer;
@@ -4716,33 +4177,6 @@ MinorCivApproachTypes CvDiplomacyAI::GetBestApproachTowardsMinorCiv(PlayerTypes 
 	//// WAR PROJECTION - how do we think a war against ePlayer will go?
 	//////////////////////////////////////
 
-	//switch (GetWarProjection(ePlayer))
-	//{
-	//case WAR_PROJECTION_DESTRUCTION:
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] *= /*25*/ GC.getMINOR_APPROACH_WAR_PROJECTION_DESTRUCTION_PERCENT();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] /= 100;
-	//	break;
-	//case WAR_PROJECTION_DEFEAT:
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] *= /*40*/ GC.getMINOR_APPROACH_WAR_PROJECTION_DEFEAT_PERCENT();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] /= 100;
-	//	break;
-	//case WAR_PROJECTION_STALEMATE:
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] *= /*60*/ GC.getMINOR_APPROACH_WAR_PROJECTION_STALEMATE_PERCENT();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] /= 100;
-	//	break;
-	//case WAR_PROJECTION_UNKNOWN:
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] *= /*70*/ GC.getMINOR_APPROACH_WAR_PROJECTION_UNKNOWN_PERCENT();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] /= 100;
-	//	break;
-	//case WAR_PROJECTION_GOOD:
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] *= /*100*/ GC.getMINOR_APPROACH_WAR_PROJECTION_GOOD_PERCENT();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] /= 100;
-	//	break;
-	//case WAR_PROJECTION_VERY_GOOD:
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] *= /*110*/ GC.getMINOR_APPROACH_WAR_PROJECTION_VERY_GOOD_PERCENT();
-	//	viApproachWeights[MAJOR_CIV_APPROACH_WAR] /= 100;
-	//	break;
-	//}
 
 	////////////////////////////////////
 	// PEACE TREATY - have we made peace with this player before?  If so, reduce war weight
@@ -4872,7 +4306,7 @@ void CvDiplomacyAI::SetMinorCivApproach(PlayerTypes ePlayer, MinorCivApproachTyp
 	CvAssertMsg(eApproach >= NO_MINOR_CIV_APPROACH, "DIPLOMACY_AI: Invalid MinorCivApproachType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");		// NO_MINOR_CIV_APPROACH is valid because we use it to reset at the start of every turn.  We have an assert to test -1 there.
 	CvAssertMsg(eApproach < NUM_MINOR_CIV_APPROACHES, "DIPLOMACY_AI: Invalid MinorCivApproachType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeMinorCivApproach[eMinor] = eApproach;
+	m_paeMinorCivApproach[eMinor] = (char)eApproach;
 }
 
 /// How many Minors do we have a particular Approach towards?
@@ -4946,7 +4380,7 @@ void CvDiplomacyAI::SetApproachTowardsUsGuess(PlayerTypes ePlayer, MajorCivAppro
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eApproach >= 0, "DIPLOMACY_AI: Invalid MajorCivApproachType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eApproach < NUM_MAJOR_CIV_APPROACHES, "DIPLOMACY_AI: Invalid MajorCivApproachType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeApproachTowardsUsGuess[ePlayer] = eApproach;
+	m_paeApproachTowardsUsGuess[ePlayer] = (char)eApproach;
 }
 
 /// How long have we thought ePlayer has had his Approach towards us
@@ -4963,7 +4397,7 @@ void CvDiplomacyAI::SetApproachTowardsUsGuessCounter(PlayerTypes ePlayer, int iV
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting ApproachTowardsUsGuessCounter to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeApproachTowardsUsGuessCounter[ePlayer] = iValue;
+	m_paeApproachTowardsUsGuessCounter[ePlayer] = (char)iValue;
 }
 
 /// Changes how long we've thought ePlayer has had his Approach towards us
@@ -5018,7 +4452,7 @@ void CvDiplomacyAI::SetDemandTargetPlayer(PlayerTypes ePlayer)
 	CvAssertMsg(ePlayer >= NO_PLAYER, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");	// We could be targeting no one to make a demand (duh)
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_eDemandTargetPlayer = ePlayer;
+	m_eDemandTargetPlayer = (char)ePlayer;
 }
 
 /// Update out desire to make a demand from a player
@@ -5302,11 +4736,7 @@ bool CvDiplomacyAI::IsLuxuryRequest(PlayerTypes ePlayer, CvDeal* pDeal, int& iWe
 
 	ResourceTypes eLuxuryToAskFor = NO_RESOURCE;
 
-#ifdef AUI_WARNING_FIXES
-	uint iResourceLoop;
-#else
 	int iResourceLoop;
-#endif
 
 	// See if the other player has a Resource to trade
 	for(iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
@@ -5484,21 +4914,6 @@ bool CvDiplomacyAI::IsWantsOpenBordersWithPlayer(PlayerTypes ePlayer)
 
 	// If going for culture win always want open borders against civs we need influence on
 	AIGrandStrategyTypes eCultureStrategy = (AIGrandStrategyTypes) GC.getInfoTypeForString("AIGRANDSTRATEGY_CULTURE");
-#ifdef AUI_WARNING_FIXES
-	const CvPlayerCulture* pPlayerCulture = m_pPlayer->GetCulture();
-	if (eCultureStrategy != NO_AIGRANDSTRATEGY && m_pPlayer->GetGrandStrategyAI()->GetActiveGrandStrategy() == eCultureStrategy && pPlayerCulture->GetTourism() > 0)
-	{
-		// The civ we need influence on the most should ALWAYS be included
-		if (pPlayerCulture->GetCivLowestInfluence(false /*bCheckOpenBorders*/) == ePlayer)
-		{
-			return true;
-		}
-
-		// If have influence over half the civs, want OB with the other half
-		if (pPlayerCulture->GetNumCivsToBeInfluentialOn() <= m_pPlayer->GetCulture()->GetNumCivsInfluentialOn())
-		{
-			if (pPlayerCulture->GetInfluenceLevel(ePlayer) < INFLUENCE_LEVEL_INFLUENTIAL)
-#else
 	if (eCultureStrategy != NO_AIGRANDSTRATEGY && m_pPlayer->GetGrandStrategyAI()->GetActiveGrandStrategy() == eCultureStrategy && m_pPlayer->GetCulture()->GetTourism() > 0 )
 	{
 		// The civ we need influence on the most should ALWAYS be included
@@ -5511,7 +4926,6 @@ bool CvDiplomacyAI::IsWantsOpenBordersWithPlayer(PlayerTypes ePlayer)
 		if (m_pPlayer->GetCulture()->GetNumCivsToBeInfluentialOn() <= m_pPlayer->GetCulture()->GetNumCivsInfluentialOn())
 		{
 			if (m_pPlayer->GetCulture()->GetInfluenceLevel(ePlayer) < INFLUENCE_LEVEL_INFLUENTIAL)
-#endif
 			{
 				return true;
 			}
@@ -5813,7 +5227,6 @@ void CvDiplomacyAI::DoUpdatePeaceTreatyWillingness()
 						eTreatyWillingToAccept = PEACE_TREATY_WHITE_PEACE;
 					}
 				}
-#ifdef NQM_AI_GIMP_ALWAYS_WHITE_PEACE
 				if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE") && GET_PLAYER(eLoopPlayer).isHuman())
 				{
 					if (eTreatyWillingToOffer < PEACE_TREATY_WHITE_PEACE)
@@ -5821,7 +5234,6 @@ void CvDiplomacyAI::DoUpdatePeaceTreatyWillingness()
 					if (eTreatyWillingToAccept != PEACE_TREATY_WHITE_PEACE)
 						eTreatyWillingToAccept = PEACE_TREATY_WHITE_PEACE;
 				}
-#endif
 			}
 
 			SetTreatyWillingToOffer(eLoopPlayer, eTreatyWillingToOffer);
@@ -5836,10 +5248,8 @@ bool CvDiplomacyAI::IsWillingToMakePeaceWithHuman(PlayerTypes ePlayer)
 	CvPlayer& kHumanPlayer = GET_PLAYER(ePlayer);
 	if (kHumanPlayer.isHuman())
 	{
-#ifdef NQM_AI_GIMP_ALWAYS_WHITE_PEACE
 		if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE"))
 			return true;
-#endif
 		bool bWillMakePeace = GetPlayerNumTurnsAtWar(ePlayer) >= 5;
 
 
@@ -5874,7 +5284,7 @@ void CvDiplomacyAI::SetTreatyWillingToOffer(PlayerTypes ePlayer, PeaceTreatyType
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTreaty >= NO_PEACE_TREATY_TYPE, "DIPLOMACY_AI: Invalid PeaceTreatyType Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTreaty < NUM_PEACE_TREATY_TYPES, "DIPLOMACY_AI: Invalid PeaceTreatyType Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePeaceTreatyWillingToOffer[ePlayer] = eTreaty;
+	m_paePeaceTreatyWillingToOffer[ePlayer] = (char)eTreaty;
 }
 
 // What are we willing to accept from ePlayer to make peace?
@@ -5892,7 +5302,7 @@ void CvDiplomacyAI::SetTreatyWillingToAccept(PlayerTypes ePlayer, PeaceTreatyTyp
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTreaty >= NO_PEACE_TREATY_TYPE, "DIPLOMACY_AI: Invalid PeaceTreatyType Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTreaty < NUM_PEACE_TREATY_TYPES, "DIPLOMACY_AI: Invalid PeaceTreatyType Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePeaceTreatyWillingToAccept[ePlayer] = eTreaty;
+	m_paePeaceTreatyWillingToAccept[ePlayer] = (char)eTreaty;
 }
 
 /// Do we actually want peace with ePlayer?
@@ -5932,7 +5342,7 @@ void CvDiplomacyAI::SetWantPeaceCounter(PlayerTypes ePlayer, int iValue)
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting WantPeaceCounter to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeWantPeaceCounter[ePlayer] = iValue;
+	m_paeWantPeaceCounter[ePlayer] = (short)iValue;
 }
 
 /// Changes how long we've had our current War Goal with ePlayer
@@ -6058,11 +5468,7 @@ void CvDiplomacyAI::MakeWar()
 		for(int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
 		{
 			PlayerTypes eTarget = (PlayerTypes)iPlayerLoop;
-#ifdef AUI_DIPLOMACY_AI_FIX_WAR_DECLARATION_IN_MULTIPLAYER
-			if (IsPlayerValid(eTarget))
-#else
 			if(IsValidUIDiplomacyTarget(eTarget) && IsPlayerValid(eTarget))
-#endif
 			{
 				iWeight = (int)GetWarProjection(eTarget) + 1;
 
@@ -6176,7 +5582,7 @@ void CvDiplomacyAI::SetWarFaceWithPlayer(PlayerTypes ePlayer, WarFaceTypes eWarF
 	CvAssertMsg(eWarFace >= 0, "DIPLOMACY_AI: Invalid WarFaceType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eWarFace < NUM_WAR_FACES, "DIPLOMACY_AI: Invalid WarFaceType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeWarFace[ePlayer] = eWarFace;
+	m_paeWarFace[ePlayer] = (char)eWarFace;
 }
 
 /// Are we building up for an attack on ePlayer?
@@ -6244,7 +5650,7 @@ void CvDiplomacyAI::SetWarState(PlayerTypes ePlayer, WarStateTypes eWarState)
 	CvAssertMsg(eWarState >= NO_WAR_STATE_TYPE, "DIPLOMACY_AI: Invalid WarStateType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");	// NO_WAR_STATE_TYPE is a valid possibility (if we're not at war)
 	CvAssertMsg(eWarState < NUM_WAR_STATES, "DIPLOMACY_AI: Invalid WarStateType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeWarState[ePlayer] = eWarState;
+	m_paeWarState[ePlayer] = (char)eWarState;
 }
 
 /// Updates what the state of war is with all Players
@@ -6522,7 +5928,7 @@ void CvDiplomacyAI::SetWarProjection(PlayerTypes ePlayer, WarProjectionTypes eWa
 	CvAssertMsg(eWarProjection >= 0, "DIPLOMACY_AI: Invalid WarProjectionType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eWarProjection < NUM_WAR_PROJECTION_TYPES, "DIPLOMACY_AI: Invalid WarProjectionType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeWarProjection[ePlayer] = eWarProjection;
+	m_paeWarProjection[ePlayer] = (char)eWarProjection;
 }
 
 /// previous value of GetWarProjection
@@ -6541,7 +5947,7 @@ void CvDiplomacyAI::SetLastWarProjection(PlayerTypes ePlayer, WarProjectionTypes
 	CvAssertMsg(eWarProjection >= 0, "DIPLOMACY_AI: Invalid WarProjectionType.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eWarProjection < NUM_WAR_PROJECTION_TYPES, "DIPLOMACY_AI: Invalid WarProjectionType.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeLastWarProjection[ePlayer] = eWarProjection;
+	m_paeLastWarProjection[ePlayer] = (char)eWarProjection;
 
 }
 
@@ -6749,7 +6155,7 @@ void CvDiplomacyAI::SetWarGoal(PlayerTypes ePlayer, WarGoalTypes eWarGoal)
 	//	CvAssert(false);
 	//}
 
-	m_paeWarGoal[ePlayer] = eWarGoal;
+	m_paeWarGoal[ePlayer] = (char)eWarGoal;
 }
 
 /// Updates what the Goal of war is with all Players
@@ -6888,7 +6294,7 @@ void CvDiplomacyAI::SetPlayerNumTurnsAtWar(PlayerTypes ePlayer, int iValue)
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting PlayerNumTurnsAtWar to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paiPlayerNumTurnsAtWar[ePlayer] = iValue;
+	m_paiPlayerNumTurnsAtWar[ePlayer] = (short)iValue;
 }
 
 /// Sets how many turns we've been at war with this Player
@@ -6915,7 +6321,7 @@ void CvDiplomacyAI::SetNumWarsFought(PlayerTypes ePlayer, int iValue)
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting NumWarsFought to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paiNumWarsFought[ePlayer] = iValue;
+	m_paiNumWarsFought[ePlayer] = (short)iValue;
 }
 
 /// How many times have we gone to war?
@@ -6942,7 +6348,7 @@ void CvDiplomacyAI::SetPlayerMilitaryStrengthComparedToUs(PlayerTypes ePlayer, S
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eMilitaryStrength >= 0, "DIPLOMACY_AI: Invalid StrengthType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eMilitaryStrength < NUM_STRENGTH_VALUES, "DIPLOMACY_AI: Invalid StrengthType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerMilitaryStrengthComparedToUs[ePlayer] = eMilitaryStrength;
+	m_paePlayerMilitaryStrengthComparedToUs[ePlayer] = (char)eMilitaryStrength;
 }
 
 /// Updates what our assessment is of all players' overall military strength
@@ -7025,7 +6431,7 @@ void CvDiplomacyAI::SetPlayerEconomicStrengthComparedToUs(PlayerTypes ePlayer, S
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eEconomicStrength >= 0, "DIPLOMACY_AI: Invalid StrengthType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eEconomicStrength < NUM_STRENGTH_VALUES, "DIPLOMACY_AI: Invalid StrengthType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerEconomicStrengthComparedToUs[ePlayer] = eEconomicStrength;
+	m_paePlayerEconomicStrengthComparedToUs[ePlayer] = (char)eEconomicStrength;
 }
 
 /// Updates what our assessment is of all players' overall Economic strength
@@ -7107,7 +6513,7 @@ void CvDiplomacyAI::SetPlayerTargetValue(PlayerTypes ePlayer, TargetValueTypes e
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTargetValue >= 0, "DIPLOMACY_AI: Invalid TargetValueType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTargetValue < NUM_TARGET_VALUES, "DIPLOMACY_AI: Invalid TargetValueType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerTargetValue[ePlayer] = eTargetValue;
+	m_paePlayerTargetValue[ePlayer] = (char)eTargetValue;
 }
 
 /// Updates what our assessment is of all players' value as a military target
@@ -7332,7 +6738,7 @@ void CvDiplomacyAI::SetMilitaryThreat(PlayerTypes ePlayer, ThreatTypes eMilitary
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eMilitaryThreat >= 0, "DIPLOMACY_AI: Invalid ThreatType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eMilitaryThreat < NUM_THREAT_VALUES, "DIPLOMACY_AI: Invalid v.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeMilitaryThreat[ePlayer] = eMilitaryThreat;
+	m_paeMilitaryThreat[ePlayer] = (char)eMilitaryThreat;
 }
 
 /// Updates how threatening each player is Militarily
@@ -7487,7 +6893,7 @@ void CvDiplomacyAI::SetEstimateOtherPlayerMilitaryThreat(PlayerTypes ePlayer, Pl
 	CvAssertMsg(eWithPlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eThreatType >= 0, "DIPLOMACY_AI: Invalid ThreatType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eThreatType < NUM_THREAT_VALUES, "DIPLOMACY_AI: Invalid ThreatType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_ppaaeOtherPlayerMilitaryThreat[ePlayer][eWithPlayer] = eThreatType;
+	m_ppaaeOtherPlayerMilitaryThreat[ePlayer][eWithPlayer] = (char)eThreatType;
 }
 
 /// Updates what our guess is as to the level of Military Threat one player feels from another
@@ -7558,31 +6964,6 @@ void CvDiplomacyAI::DoUpdateEstimateOtherPlayerMilitaryThreats()
 						iMilitaryThreat += iMilitaryRatio;
 
 						//// At war: what is the current status of things?
-						//if (GET_TEAM(GetTeam()).isAtWar(GET_PLAYER(eLoopPlayer).getTeam()))
-						//{
-						//	// War State
-						//	switch (GetWarState(eLoopPlayer))
-						//	{
-						//	case WAR_STATE_CALM:
-						//		iMilitaryThreat += /*0*/ GC.getMILITARY_THREAT_WAR_STATE_CALM();
-						//		break;
-						//	case WAR_STATE_NEARLY_WON:
-						//		iMilitaryThreat += /*-100*/ GC.getMILITARY_THREAT_WAR_STATE_NEARLY_WON();
-						//		break;
-						//	case WAR_STATE_OFFENSIVE:
-						//		iMilitaryThreat += /*-40*/ GC.getMILITARY_THREAT_WAR_STATE_OFFENSIVE();
-						//		break;
-						//	case WAR_STATE_STALEMATE:
-						//		iMilitaryThreat += /*30*/ GC.getMILITARY_THREAT_WAR_STATE_STALEMATE();
-						//		break;
-						//	case WAR_STATE_DEFENSIVE:
-						//		iMilitaryThreat += /*80*/ GC.getMILITARY_THREAT_WAR_STATE_DEFENSIVE();
-						//		break;
-						//	case WAR_STATE_NEARLY_DEFEATED:
-						//		iMilitaryThreat += /*150*/ GC.getMILITARY_THREAT_WAR_STATE_NEARLY_DEFEATED();
-						//		break;
-						//	}
-						//}
 
 						// Factor in Friends this player has
 
@@ -7654,7 +7035,7 @@ void CvDiplomacyAI::SetWarmongerThreat(PlayerTypes ePlayer, ThreatTypes eWarmong
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eWarmongerThreat >= 0, "DIPLOMACY_AI: Invalid ThreatType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eWarmongerThreat < NUM_THREAT_VALUES, "DIPLOMACY_AI: Invalid ThreatType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeWarmongerThreat[ePlayer] = eWarmongerThreat;
+	m_paeWarmongerThreat[ePlayer] = (char)eWarmongerThreat;
 }
 
 /// Updates how much of a threat each player is to run amok and break everything
@@ -7922,7 +7303,7 @@ void CvDiplomacyAI::SetLandDisputeLevel(PlayerTypes ePlayer, DisputeLevelTypes e
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel >= 0, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel < NUM_DISPUTE_LEVELS, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerLandDisputeLevel[ePlayer] = eDisputeLevel;
+	m_paePlayerLandDisputeLevel[ePlayer] = (char)eDisputeLevel;
 }
 
 /// Updates what is our level of Dispute with a player is over Land
@@ -7944,7 +7325,7 @@ void CvDiplomacyAI::DoUpdateLandDisputeLevels()
 		ePlayer = (PlayerTypes) iPlayerLoop;
 
 		// Update last turn's values
-		m_paePlayerLastTurnLandDisputeLevel[ePlayer] = GetLandDisputeLevel(ePlayer);
+		m_paePlayerLastTurnLandDisputeLevel[ePlayer] = (char)GetLandDisputeLevel(ePlayer);
 
 		if(IsPlayerValid(ePlayer))
 		{
@@ -8004,13 +7385,6 @@ void CvDiplomacyAI::DoUpdateLandDisputeLevels()
 			// If we're not actually trying to expand any more, then we shouldn't be as upset about land!
 			//EconomicAIStrategyTypes eStrategyNormalExpansion = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_EARLY_EXPANSION", true);
 
-			//if (eStrategyNormalExpansion != NO_ECONOMICAISTRATEGY)
-			//{
-			//	if (!GetPlayer()->GetEconomicAI()->IsUsingStrategy(eStrategyNormalExpansion))
-			//	{
-			//		iLandDisputeWeight += /*0*/ GC.getLAND_DISPUTE_NO_EXPANSION_STRATEGY();
-			//	}
-			//}
 
 			// If the player has deleted the EXPANSION Flavor we have to account for that
 			iExpansionFlavor = /*5*/ GC.getDEFAULT_FLAVOR_VALUE();
@@ -8097,16 +7471,14 @@ void CvDiplomacyAI::SetEstimateOtherPlayerLandDisputeLevel(PlayerTypes ePlayer, 
 	CvAssertMsg(eWithPlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel >= 0, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel < NUM_DISPUTE_LEVELS, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_ppaaeOtherPlayerLandDisputeLevel[ePlayer][eWithPlayer] = eDisputeLevel;
+	m_ppaaeOtherPlayerLandDisputeLevel[ePlayer][eWithPlayer] = (char)eDisputeLevel;
 }
 
 /// Is ePlayer expanding recklessly?
 bool CvDiplomacyAI::IsPlayerRecklessExpander(PlayerTypes ePlayer)
 {
-#ifdef NQ_GAME_OPTION_DISABLE_RECKLESS_EXPANDER
 	if (GC.getGame().isOption("GAMEOPTION_DISABLE_RECKLESS_EXPANDER"))
 		return false;
-#endif
 
 	// If the player is too far away from us, we don't care
 	if(GetPlayer()->GetProximityToPlayer(ePlayer) < PLAYER_PROXIMITY_CLOSE)
@@ -8169,7 +7541,7 @@ void CvDiplomacyAI::SetBrokenExpansionPromiseValue(PlayerTypes ePlayer, int iVal
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiBrokenExpansionPromiseValue[(int)ePlayer] = iValue;
+	m_paiBrokenExpansionPromiseValue[(int)ePlayer] = (short)iValue;
 }
 // Changing the value of the expansion broken promise
 void CvDiplomacyAI::ChangeBrokenExpansionPromiseValue(PlayerTypes ePlayer, int iChange)
@@ -8178,7 +7550,7 @@ void CvDiplomacyAI::ChangeBrokenExpansionPromiseValue(PlayerTypes ePlayer, int i
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	if (iChange != 0)
 	{
-		m_paiBrokenExpansionPromiseValue[(int)ePlayer] += iChange;
+		m_paiBrokenExpansionPromiseValue[(int)ePlayer] = (short)(m_paiBrokenExpansionPromiseValue[(int)ePlayer] + iChange);
 		if (m_paiBrokenExpansionPromiseValue[(int)ePlayer] < 0)
 		{
 			m_paiBrokenExpansionPromiseValue[(int)ePlayer] = 0;
@@ -8195,7 +7567,7 @@ void CvDiplomacyAI::SetIgnoredExpansionPromiseValue(PlayerTypes ePlayer, int iVa
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiIgnoredExpansionPromiseValue[(int)ePlayer] = iValue;
+	m_paiIgnoredExpansionPromiseValue[(int)ePlayer] = (short)iValue;
 }
 // Changing the value of the expansion ignored promise
 void CvDiplomacyAI::ChangeIgnoredExpansionPromiseValue(PlayerTypes ePlayer, int iChange)
@@ -8204,7 +7576,7 @@ void CvDiplomacyAI::ChangeIgnoredExpansionPromiseValue(PlayerTypes ePlayer, int 
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	if (iChange != 0)
 	{
-		m_paiIgnoredExpansionPromiseValue[(int)ePlayer] += iChange;
+		m_paiIgnoredExpansionPromiseValue[(int)ePlayer] = (short)(m_paiIgnoredExpansionPromiseValue[(int)ePlayer] + iChange);
 		if (m_paiIgnoredExpansionPromiseValue[(int)ePlayer] < 0)
 		{
 			m_paiIgnoredExpansionPromiseValue[(int)ePlayer] = 0;
@@ -8221,7 +7593,7 @@ void CvDiplomacyAI::SetBrokenBorderPromiseValue(PlayerTypes ePlayer, int iValue)
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiBrokenBorderPromiseValue[(int)ePlayer] = iValue;
+	m_paiBrokenBorderPromiseValue[(int)ePlayer] = (short)iValue;
 
 }
 
@@ -8231,7 +7603,7 @@ void CvDiplomacyAI::ChangeBrokenBorderPromiseValue(PlayerTypes ePlayer, int iCha
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	if (iChange != 0)
 	{
-		m_paiBrokenBorderPromiseValue[(int)ePlayer] += iChange;
+		m_paiBrokenBorderPromiseValue[(int)ePlayer] = (short)(m_paiBrokenBorderPromiseValue[(int)ePlayer] + iChange);
 		if (m_paiBrokenBorderPromiseValue[(int)ePlayer] < 0)
 		{
 			m_paiBrokenBorderPromiseValue[(int)ePlayer] = 0;
@@ -8248,7 +7620,7 @@ void CvDiplomacyAI::SetIgnoredBorderPromiseValue(PlayerTypes ePlayer, int iValue
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiIgnoredBorderPromiseValue[(int)ePlayer] = iValue;
+	m_paiIgnoredBorderPromiseValue[(int)ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeIgnoredBorderPromiseValue(PlayerTypes ePlayer, int iChange)
@@ -8257,7 +7629,7 @@ void CvDiplomacyAI::ChangeIgnoredBorderPromiseValue(PlayerTypes ePlayer, int iCh
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	if (iChange != 0)
 	{
-		m_paiIgnoredBorderPromiseValue[(int)ePlayer] += iChange;
+		m_paiIgnoredBorderPromiseValue[(int)ePlayer] = (short)(m_paiIgnoredBorderPromiseValue[(int)ePlayer] + iChange);
 		if (m_paiIgnoredBorderPromiseValue[(int)ePlayer] < 0)
 		{
 			m_paiIgnoredBorderPromiseValue[(int)ePlayer] = 0;
@@ -8276,7 +7648,7 @@ void CvDiplomacyAI::ChangeDeclaredWarOnFriendValue(PlayerTypes ePlayer, int iCha
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	if (iChange != 0)
 	{
-		m_paiDeclaredWarOnFriendValue[(int)ePlayer] += iChange;
+		m_paiDeclaredWarOnFriendValue[(int)ePlayer] = (short)(m_paiDeclaredWarOnFriendValue[(int)ePlayer] + iChange);
 		if (m_paiDeclaredWarOnFriendValue[(int)ePlayer] < 0)
 		{
 			m_paiDeclaredWarOnFriendValue[(int)ePlayer] = 0;
@@ -8295,7 +7667,7 @@ void CvDiplomacyAI::ChangeNumCitiesLiberated(PlayerTypes ePlayer, int iChange)
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	if (iChange != 0)
 	{
-		m_paiNumCitiesLiberated[(int)ePlayer] += iChange;
+		m_paiNumCitiesLiberated[(int)ePlayer] = (short)(m_paiNumCitiesLiberated[(int)ePlayer] + iChange);
 		CvAssertMsg(m_paiNumCitiesLiberated[(int)ePlayer] >= 0, "Num cities liberated is less than zero");
 	}
 }
@@ -8315,12 +7687,8 @@ void CvDiplomacyAI::ChangeRecentTradeValue(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiTradeValue[ePlayer] += iChange;
-#ifdef AUI_WARNING_FIXES
-		int iMaxOpinionValue = GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_TRADE_MAX());
-#else
-		short iMaxOpinionValue = GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_TRADE_MAX());
-#endif
+		m_paiTradeValue[ePlayer] = (short)(m_paiTradeValue[ePlayer] + iChange);
+		short iMaxOpinionValue = (short)(GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_TRADE_MAX()));
 
 		// Must be between 0 and maximum possible boost to opinion
 		if(m_paiTradeValue[ePlayer] < 0)
@@ -8347,12 +7715,8 @@ void CvDiplomacyAI::ChangeCommonFoeValue(PlayerTypes ePlayer, int iChange)
 	{
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiCommonFoeValue[ePlayer] += iChange;
-#ifdef AUI_WARNING_FIXES
-		int iMaxOpinionValue = GC.getCOMMON_FOE_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_COMMON_FOE_MAX());
-#else
-		short iMaxOpinionValue = GC.getCOMMON_FOE_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_COMMON_FOE_MAX());
-#endif
+		m_paiCommonFoeValue[ePlayer] = (short)(m_paiCommonFoeValue[ePlayer] + iChange);
+		short iMaxOpinionValue = (short)(GC.getCOMMON_FOE_VALUE_PER_OPINION_WEIGHT() * -(GC.getOPINION_WEIGHT_COMMON_FOE_MAX()));
 
 		// Must be between 0 and maximum possible boost to opinion
 		if(m_paiCommonFoeValue[ePlayer] < 0)
@@ -8380,12 +7744,8 @@ void CvDiplomacyAI::ChangeRecentAssistValue(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiAssistValue[ePlayer] += iChange;
-#ifdef AUI_WARNING_FIXES
-		int iMaxOpinionValue = GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * GC.getOPINION_WEIGHT_ASSIST_MAX();
-#else
-		short iMaxOpinionValue = GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * GC.getOPINION_WEIGHT_ASSIST_MAX();
-#endif
+		m_paiAssistValue[ePlayer] = (short)(m_paiAssistValue[ePlayer] + iChange);
+		short iMaxOpinionValue = (short)(GC.getDEAL_VALUE_PER_OPINION_WEIGHT() * GC.getOPINION_WEIGHT_ASSIST_MAX());
 
 		if (m_paiAssistValue[ePlayer] < -iMaxOpinionValue)
 		{
@@ -8516,7 +7876,7 @@ void CvDiplomacyAI::SetTurnsSinceWeLikedTheirProposal(PlayerTypes ePlayer, int i
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
 
-	m_paiOtherPlayerTurnsSinceWeLikedTheirProposal[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceWeLikedTheirProposal[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeTurnsSinceWeLikedTheirProposal(PlayerTypes ePlayer, int iChange)
@@ -8540,7 +7900,7 @@ void CvDiplomacyAI::SetTurnsSinceWeDislikedTheirProposal(PlayerTypes ePlayer, in
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
 
-	m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceWeDislikedTheirProposal[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeTurnsSinceWeDislikedTheirProposal(PlayerTypes ePlayer, int iChange)
@@ -8564,7 +7924,7 @@ void CvDiplomacyAI::SetTurnsSinceTheySupportedOurProposal(PlayerTypes ePlayer, i
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
 
-	m_paiOtherPlayerTurnsSinceTheySupportedOurProposal[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceTheySupportedOurProposal[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeTurnsSinceTheySupportedOurProposal(PlayerTypes ePlayer, int iChange)
@@ -8588,7 +7948,7 @@ void CvDiplomacyAI::SetTurnsSinceTheyFoiledOurProposal(PlayerTypes ePlayer, int 
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
 
-	m_paiOtherPlayerTurnsSinceTheyFoiledOurProposal[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceTheyFoiledOurProposal[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeTurnsSinceTheyFoiledOurProposal(PlayerTypes ePlayer, int iChange)
@@ -8612,7 +7972,7 @@ void CvDiplomacyAI::SetTurnsSinceTheySupportedOurHosting(PlayerTypes ePlayer, in
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
 
-	m_paiOtherPlayerTurnsSinceTheySupportedOurHosting[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceTheySupportedOurHosting[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeTurnsSinceTheySupportedOurHosting(PlayerTypes ePlayer, int iChange)
@@ -8771,7 +8131,7 @@ void CvDiplomacyAI::SetExpansionAggressivePosture(PlayerTypes ePlayer, Aggressiv
 	CvAssertMsg(ePosture >= 0, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePosture < NUM_AGGRESSIVE_POSTURE_TYPES, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeExpansionAggressivePosture[ePlayer] = ePosture;
+	m_paeExpansionAggressivePosture[ePlayer] = (char)ePosture;
 }
 
 /// Updates how aggressively this player's Units are positioned in relation to us
@@ -8923,7 +8283,7 @@ void CvDiplomacyAI::SetPlotBuyingAggressivePosture(PlayerTypes ePlayer, Aggressi
 	CvAssertMsg(ePosture >= 0, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePosture < NUM_AGGRESSIVE_POSTURE_TYPES, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paePlotBuyingAggressivePosture[ePlayer] = ePosture;
+	m_paePlotBuyingAggressivePosture[ePlayer] = (char)ePosture;
 }
 
 /// Updates how aggressively ePlayer is buying land near us
@@ -8986,7 +8346,7 @@ void CvDiplomacyAI::SetVictoryDisputeLevel(PlayerTypes ePlayer, DisputeLevelType
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel >= 0, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel < NUM_DISPUTE_LEVELS, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerVictoryDisputeLevel[ePlayer] = eDisputeLevel;
+	m_paePlayerVictoryDisputeLevel[ePlayer] = (char)eDisputeLevel;
 }
 
 /// Updates what is our level of Dispute with a player is over Victory
@@ -9074,7 +8434,7 @@ void CvDiplomacyAI::SetEstimateOtherPlayerVictoryDisputeLevel(PlayerTypes ePlaye
 	CvAssertMsg(eWithPlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel >= 0, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel < NUM_DISPUTE_LEVELS, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_ppaaeOtherPlayerVictoryDisputeLevel[ePlayer][eWithPlayer] = eDisputeLevel;
+	m_ppaaeOtherPlayerVictoryDisputeLevel[ePlayer][eWithPlayer] = (char)eDisputeLevel;
 }
 
 /// Updates what is our guess as to the levels of Dispute between other players over Victory is
@@ -9110,16 +8470,9 @@ void CvDiplomacyAI::DoUpdateEstimateOtherPlayerVictoryDisputeLevels()
 						iVictoryDisputeWeight = 0;
 
 						// Do we think their Grand Strategies match?
-#ifdef AUI_WARNING_FIXES
-						const CvGrandStrategyAI* pGrandStrategyAI = GetPlayer()->GetGrandStrategyAI();
-						if (pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategy(eLoopPlayer) == pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategy(eLoopOtherPlayer))
-						{
-							switch (pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopPlayer))
-#else
 						if(GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategy(eLoopPlayer) == GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategy(eLoopOtherPlayer))
 						{
 							switch(GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopPlayer))
-#endif
 							{
 							case GUESS_CONFIDENCE_POSITIVE:
 								iVictoryDisputeWeight += /*7*/ GC.getVICTORY_DISPUTE_OTHER_PLAYER_GRAND_STRATEGY_MATCH_POSITIVE();
@@ -9131,11 +8484,7 @@ void CvDiplomacyAI::DoUpdateEstimateOtherPlayerVictoryDisputeLevels()
 								iVictoryDisputeWeight += /*3*/ GC.getVICTORY_DISPUTE_OTHER_PLAYER_GRAND_STRATEGY_MATCH_UNSURE();
 								break;
 							}
-#ifdef AUI_WARNING_FIXES
-							switch (pGrandStrategyAI->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopOtherPlayer))
-#else
 							switch(GetPlayer()->GetGrandStrategyAI()->GetGuessOtherPlayerActiveGrandStrategyConfidence(eLoopOtherPlayer))
-#endif
 							{
 							case GUESS_CONFIDENCE_POSITIVE:
 								iVictoryDisputeWeight += /*7*/ GC.getVICTORY_DISPUTE_OTHER_PLAYER_GRAND_STRATEGY_MATCH_POSITIVE();
@@ -9190,7 +8539,7 @@ void CvDiplomacyAI::SetWonderDisputeLevel(PlayerTypes ePlayer, DisputeLevelTypes
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel >= 0, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel < NUM_DISPUTE_LEVELS, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerWonderDisputeLevel[ePlayer] = eDisputeLevel;
+	m_paePlayerWonderDisputeLevel[ePlayer] = (char)eDisputeLevel;
 }
 
 /// Updates what is our level of Dispute with a player is over Wonder
@@ -9246,7 +8595,7 @@ void CvDiplomacyAI::SetMinorCivDisputeLevel(PlayerTypes ePlayer, DisputeLevelTyp
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel >= 0, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDisputeLevel < NUM_DISPUTE_LEVELS, "DIPLOMACY_AI: Invalid DisputeLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerMinorCivDisputeLevel[ePlayer] = eDisputeLevel;
+	m_paePlayerMinorCivDisputeLevel[ePlayer] = (char)eDisputeLevel;
 }
 
 /// Updates what is our level of Dispute with a player is over Minor Civ Friendship
@@ -9319,7 +8668,7 @@ void CvDiplomacyAI::SetNumWondersBeatenTo(PlayerTypes ePlayer, int iNewValue)
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iNewValue >= 0, "DIPLOMACY_AI: Setting NumWondersBeatenTo to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiNumWondersBeatenTo[ePlayer] = iNewValue;
+	m_paiNumWondersBeatenTo[ePlayer] = (short)iNewValue;
 }
 
 /// How many wonders has ePlayer beaten us to?
@@ -9342,7 +8691,7 @@ void CvDiplomacyAI::SetWarDamageLevel(PlayerTypes ePlayer, WarDamageLevelTypes e
 	CvAssertMsg(ePlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDamageLevel >= 0, "DIPLOMACY_AI: Invalid WarDamageLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDamageLevel < NUM_WAR_DAMAGE_LEVEL_TYPES, "DIPLOMACY_AI: Invalid WarDamageLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paeWarDamageLevel[ePlayer] = eDamageLevel;
+	m_paeWarDamageLevel[ePlayer] = (char)eDamageLevel;
 }
 
 /// Updates how much damage have we taken in a war against all Players
@@ -9562,7 +8911,7 @@ void CvDiplomacyAI::SetOtherPlayerWarDamageLevel(PlayerTypes ePlayer, PlayerType
 	CvAssertMsg(eLostToPlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDamageLevel >= 0, "DIPLOMACY_AI: Invalid WarDamageLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eDamageLevel < NUM_WAR_DAMAGE_LEVEL_TYPES, "DIPLOMACY_AI: Invalid WarDamageLevelType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_ppaaeOtherPlayerWarDamageLevel[ePlayer][eLostToPlayer] = eDamageLevel;
+	m_ppaaeOtherPlayerWarDamageLevel[ePlayer][eLostToPlayer] = (char)eDamageLevel;
 }
 
 /// Updates what is our guess as to amount of war damage a player has suffered to another player
@@ -9731,7 +9080,7 @@ void CvDiplomacyAI::SetMilitaryAggressivePosture(PlayerTypes ePlayer, Aggressive
 	CvAssertMsg(ePosture >= 0, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePosture < NUM_AGGRESSIVE_POSTURE_TYPES, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeMilitaryAggressivePosture[ePlayer] = ePosture;
+	m_paeMilitaryAggressivePosture[ePlayer] = (char)ePosture;
 }
 
 
@@ -9751,7 +9100,7 @@ void CvDiplomacyAI::SetLastTurnMilitaryAggressivePosture(PlayerTypes ePlayer, Ag
 	CvAssertMsg(ePosture >= 0, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePosture < NUM_AGGRESSIVE_POSTURE_TYPES, "DIPLOMACY_AI: Invalid AggressivePostureType.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-	m_paeLastTurnMilitaryAggressivePosture[ePlayer] = ePosture;
+	m_paeLastTurnMilitaryAggressivePosture[ePlayer] = (char)ePosture;
 }
 
 /// Updates how aggressively this player's Units are positioned in relation to us
@@ -10093,12 +9442,6 @@ void CvDiplomacyAI::DoPlayerDeclaredWarOnSomeone(PlayerTypes ePlayer, TeamTypes 
 					{
 						eThirdParty = (PlayerTypes) iThirdPartyLoop;
 
-						// WAS working with the guy we're now at war with against someone else
-						//if (IsWorkingAgainstPlayerAccepted(eThem, eThirdParty))
-						//{
-						//	SetWorkingAgainstPlayerAccepted(eThem, eThirdParty, false);
-						//	SetWorkingAgainstPlayerCounter(eThem, eThirdParty, -666);
-						//}
 
 						// WAS in or planning a coop war with the guy we're now at war with
 						if(GetCoopWarAcceptedState(eThem, eThirdParty) >= COOP_WAR_STATE_SOON)
@@ -10285,7 +9628,7 @@ void CvDiplomacyAI::SetOtherPlayerTurnsSinceAttackedProtectedMinor(PlayerTypes e
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting OtherPlayerTurnsSinceAttackedProtectedMinor to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerTurnsSinceAttackedProtectedMinor[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceAttackedProtectedMinor[ePlayer] = (short)iValue;
 }
 
 /// Changes when the last time ePlayer Attacked a Minor we were protecting was
@@ -10309,7 +9652,7 @@ void CvDiplomacyAI::SetOtherPlayerProtectedMinorAttacked(PlayerTypes ePlayer, Pl
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eAttackedPlayer >= MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eAttackedPlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerProtectedMinorAttacked[ePlayer] = eAttackedPlayer;
+	m_paiOtherPlayerProtectedMinorAttacked[ePlayer] = (char)eAttackedPlayer;
 }
 
 /// How many ProtectedMinors have we seen this Player attack
@@ -10326,7 +9669,7 @@ void CvDiplomacyAI::SetOtherPlayerNumProtectedMinorsAttacked(PlayerTypes ePlayer
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of protected Minors to be negative.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerNumProtectedMinorsAttacked[ePlayer] = iValue;
+	m_paiOtherPlayerNumProtectedMinorsAttacked[ePlayer] = (char)iValue;
 }
 
 /// Changes how many ProtectedMinors have we seen this Player attack
@@ -10353,7 +9696,7 @@ void CvDiplomacyAI::SetOtherPlayerTurnsSinceKilledProtectedMinor(PlayerTypes ePl
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of turns since protected Minor was killed to be negative.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerTurnsSinceKilledProtectedMinor[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceKilledProtectedMinor[ePlayer] = (short)iValue;
 }
 
 /// Changes when the last time ePlayer Killed a Minor we were protecting was
@@ -10377,7 +9720,7 @@ void CvDiplomacyAI::SetOtherPlayerProtectedMinorKilled(PlayerTypes ePlayer, Play
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eKilledPlayer >= MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eKilledPlayer < MAX_CIV_PLAYERS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerProtectedMinorKilled[ePlayer] = eKilledPlayer;
+	m_paiOtherPlayerProtectedMinorKilled[ePlayer] = (char)eKilledPlayer;
 }
 
 /// How many ProtectedMinors have we seen this Player attack
@@ -10393,7 +9736,7 @@ void CvDiplomacyAI::SetOtherPlayerNumProtectedMinorsKilled(PlayerTypes ePlayer, 
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerNumProtectedMinorsKilled[ePlayer] = iValue;
+	m_paiOtherPlayerNumProtectedMinorsKilled[ePlayer] = (char)iValue;
 }
 
 /// Changes how many ProtectedMinors have we seen this Player attack
@@ -10462,7 +9805,7 @@ void CvDiplomacyAI::SetOtherPlayerNumProtectedMinorsBullied(PlayerTypes ePlayer,
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of protected Minors to be negative.  Please send Anton your save file and version.");
-	m_paiOtherPlayerNumProtectedMinorsBullied[ePlayer] = iValue;
+	m_paiOtherPlayerNumProtectedMinorsBullied[ePlayer] = (char)iValue;
 }
 
 /// Changes how many ProtectedMinors have we seen this Player bully
@@ -10496,7 +9839,7 @@ void CvDiplomacyAI::SetOtherPlayerTurnsSinceSidedWithProtectedMinor(PlayerTypes 
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Anton your save file and version.");
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
 
-	m_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor[ePlayer] = iValue;
+	m_paiOtherPlayerTurnsSinceSidedWithTheirProtectedMinor[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeOtherPlayerTurnsSinceSidedWithProtectedMinor(PlayerTypes ePlayer, int iChange)
@@ -10522,7 +9865,7 @@ void CvDiplomacyAI::SetOtherPlayerNumMinorsAttacked(PlayerTypes ePlayer, int iVa
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of minors attacked to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerNumMinorsAttacked[ePlayer] = iValue;
+	m_paiOtherPlayerNumMinorsAttacked[ePlayer] = (char)iValue;
 }
 
 /// Changes how many Minors have we seen this Player attack
@@ -10546,7 +9889,7 @@ void CvDiplomacyAI::SetOtherPlayerNumMinorsConquered(PlayerTypes ePlayer, int iV
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of minors conquered to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerNumMinorsConquered[ePlayer] = iValue;
+	m_paiOtherPlayerNumMinorsConquered[ePlayer] = (char)iValue;
 }
 
 /// Changes how many Minors have we seen this Player conquer
@@ -10570,7 +9913,7 @@ void CvDiplomacyAI::SetOtherPlayerNumMajorsAttacked(PlayerTypes ePlayer, int iVa
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of Majors attacked to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerNumMajorsAttacked[ePlayer] = iValue;
+	m_paiOtherPlayerNumMajorsAttacked[ePlayer] = (char)iValue;
 }
 
 /// Changes how many Majors have we seen this Player attack
@@ -10611,7 +9954,7 @@ void CvDiplomacyAI::SetOtherPlayerNumMajorsConquered(PlayerTypes ePlayer, int iV
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(iValue >= 0, "DIPLOMACY_AI: Setting number of Majors conquered to a negative value.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiOtherPlayerNumMajorsConquered[ePlayer] = iValue;
+	m_paiOtherPlayerNumMajorsConquered[ePlayer] = (char)iValue;
 }
 
 /// Changes how many Majors have we seen this Player conquer
@@ -10665,12 +10008,6 @@ void CvDiplomacyAI::DoFirstContact(PlayerTypes ePlayer)
 		DoFirstContactInitRelationship(ePlayer);
 
 		//// Major Civ
-		//if (!GET_PLAYER(ePlayer).isMinorCiv())
-		//{
-		//	SetPlayerMilitaryStrengthComparedToUs(ePlayer, STRENGTH_AVERAGE);
-		//	SetMajorCivApproach(ePlayer, MAJOR_CIV_APPROACH_NEUTRAL);
-		//	SetMajorCivOpinion(ePlayer, MAJOR_CIV_OPINION_NEUTRAL);
-		//}
 		//// Minor Civ
 		//else
 		//	SetMinorCivApproach(ePlayer, MINOR_CIV_APPROACH_IGNORE);
@@ -11156,20 +10493,7 @@ void CvDiplomacyAI::DoSendStatementToPlayer(PlayerTypes ePlayer, DiploStatementT
 	//	SetWorkingAgainstPlayerAccepted(ePlayer, eAgainstPlayer, false);
 	//	SetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer, -666);
 
-	//	// Send message to human
-	//	if (bShouldShowLeaderScene)
-	//	{
-	//		const char* strAgainstPlayerKey = GET_PLAYER(eAgainstPlayer).getNameKey();
-	//		szText = GetDiploStringForMessage(DIPLO_MESSAGE_END_WORK_AGAINST_SOMEONE, ePlayer, strAgainstPlayerKey);
 
-	//		gDLL->GameplayDiplomacyAILeaderMessage(GetPlayer()->GetID(), DIPLO_UI_STATE_BLANK_DISCUSSION, szText, LEADERHEAD_ANIM_NEGATIVE);
-	//	}
-	//	else if (!bHuman)
-	//	{
-	//		GET_PLAYER(ePlayer).GetDiplomacyAI()->SetWorkingAgainstPlayerAccepted(GetPlayer()->GetID(), eAgainstPlayer, false);
-	//		GET_PLAYER(ePlayer).GetDiplomacyAI()->SetWorkingAgainstPlayerCounter(GetPlayer()->GetID(), eAgainstPlayer, -666);
-	//	}
-	//}
 
 	// We'd like to declare war on someone
 	else if(eStatement == DIPLO_STATEMENT_COOP_WAR_REQUEST)
@@ -12189,7 +11513,7 @@ void CvDiplomacyAI::DoContactPlayer(PlayerTypes ePlayer)
 		{
 			CvAssert(eStatement < NUM_DIPLO_LOG_STATEMENT_TYPES);
 
-			m_paDiploLogStatementTurnCountScratchPad[eStatement] = GetDiploLogStatementTurnForIndex(ePlayer, iDiploLogStatement);
+			m_paDiploLogStatementTurnCountScratchPad[eStatement] = (short)GetDiploLogStatementTurnForIndex(ePlayer, iDiploLogStatement);
 		}
 	}
 
@@ -12301,7 +11625,9 @@ void CvDiplomacyAI::DoContactPlayer(PlayerTypes ePlayer)
 	else if(!GC.getGame().isOption(GAMEOPTION_ALWAYS_WAR))
 	{
 		//	OFFERS - all members but ePlayer passed by address
-		DoPeaceOffer(ePlayer, eStatement, pDeal);
+		// Snowve: AI never proposes peace to a major civ, human or AI. It can still accept a peace deal a human offers,
+		// and still makes peace with city-states in DoMakePeaceWithMinors()
+		//DoPeaceOffer(ePlayer, eStatement, pDeal);
 	}
 
 #if !defined(FINAL_RELEASE)
@@ -12362,22 +11688,12 @@ void CvDiplomacyAI::DoContactMinorCivs()
 	EconomicAIStrategyTypes eNeedHappiness = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_NEED_HAPPINESS");
 	EconomicAIStrategyTypes eNeedHappinessCritical = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_NEED_HAPPINESS_CRITICAL");
 	EconomicAIStrategyTypes eLosingMoney = (EconomicAIStrategyTypes) GC.getInfoTypeForString("ECONOMICAISTRATEGY_LOSING_MONEY");
-#ifdef AUI_WARNING_FIXES
-	CvEconomicAI* pEconomicAI = GetPlayer()->GetEconomicAI();
-	bool bFoundCity = (eFoundCity != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eFoundCity) : false;
-	bool bExpandLikeCrazy = (eExpandLikeCrazy != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eExpandLikeCrazy) : false;
-	bool bExpandToOtherContinents = (eExpandToOtherContinents != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eExpandToOtherContinents) : false;
-	bool bNeedHappiness = (eNeedHappiness != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eNeedHappiness) : false;
-	bool bNeedHappinessCritical = (eNeedHappinessCritical != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eNeedHappinessCritical) : false;
-	bool bLosingMoney = (eLosingMoney != NO_ECONOMICAISTRATEGY) ? pEconomicAI->IsUsingStrategy(eLosingMoney) : false;
-#else
 	bool bFoundCity = (eFoundCity != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eFoundCity) : false;
 	bool bExpandLikeCrazy = (eExpandLikeCrazy != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eExpandLikeCrazy) : false;
 	bool bExpandToOtherContinents = (eExpandToOtherContinents != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eExpandToOtherContinents) : false;
 	bool bNeedHappiness = (eNeedHappiness != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eNeedHappiness) : false;
 	bool bNeedHappinessCritical = (eNeedHappinessCritical != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eNeedHappinessCritical) : false;
 	bool bLosingMoney = (eLosingMoney != NO_ECONOMICAISTRATEGY) ? GetPlayer()->GetEconomicAI()->IsUsingStrategy(eLosingMoney) : false;
-#endif
 
 	// **************************
 	// Would we like to buyout a minor this turn?  (Austria UA)
@@ -12411,11 +11727,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 	if(iDiplomacyFlavor >= /*4*/ GC.getMC_ALWAYS_GIFT_DIPLO_THRESHOLD() ||
 	        IsGoingForDiploVictory() ||
 	        IsGoingForCultureVictory() ||
-#ifdef AUI_WARNING_FIXES
-			pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT) ||
-#else
 	        GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT) ||
-#endif
 	        IsHasActiveGoldQuest() ||
 	        m_pPlayer->calculateGoldRate() > 100) // if we are very wealthy always do this
 	{
@@ -12439,13 +11751,8 @@ void CvDiplomacyAI::DoContactMinorCivs()
 	// **************************
 	bool bWantsToBullyUnit = false;
 
-#ifdef AUI_WARNING_FIXES
-	if (pEconomicAI->GetWorkersToCitiesRatio() < 0.25 &&  //antonjs: todo: XML
-		pEconomicAI->GetImprovedToImprovablePlotsRatio() < 0.50) //antonjs: todo: XML
-#else
 	if(GetPlayer()->GetEconomicAI()->GetWorkersToCitiesRatio() < 0.25 &&  //antonjs: todo: XML
 	        GetPlayer()->GetEconomicAI()->GetImprovedToImprovablePlotsRatio() < 0.50) //antonjs: todo: XML
-#endif
 	{
 		bWantsToBullyUnit = true;
 	}
@@ -12467,13 +11774,8 @@ void CvDiplomacyAI::DoContactMinorCivs()
 
 	if(iGoldFlavor >= 6 ||  //antonjs: todo: GC.getMC_ALWAYS_BULLY_GOLD_THRESHOLD()
 	        IsGoingForWorldConquest() ||
-#ifdef AUI_WARNING_FIXES
-		pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_UNIT) ||
-		pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_BUILDING) ||
-#else
 	        GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_UNIT) ||
 	        GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_BUILDING) ||
-#endif
 	        bLosingMoney ||
 	        m_pPlayer->calculateGoldRate() < 0) // if we are losing gold per turn
 	{
@@ -12899,7 +12201,6 @@ void CvDiplomacyAI::DoContactMinorCivs()
 					//antonjs: consider: different behavior to CS that have been bullied by others, bullied by rival, etc.
 
 					// Do we want it enough?
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 					bool bAcceptsBribes = true;
 					PlayerTypes iAlly = pMinorCivAI->GetAlly();
 					if (iAlly != NO_PLAYER && iAlly != eID)
@@ -12911,9 +12212,6 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						}
 					}
 					if(iValue > GC.getMC_GIFT_WEIGHT_THRESHOLD() && bAcceptsBribes)
-#else
-					if(iValue > GC.getMC_GIFT_WEIGHT_THRESHOLD())
-#endif
 					{
 						veMinorsToGiveGold.push_back(sGiftInfo, iValue);
 						bWantsToGiveGoldToThisMinor = true;
@@ -12928,11 +12226,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 				if(eApproach == MINOR_CIV_APPROACH_BULLY)
 				{
 					// Only bother if we can successfully bully
-#ifdef AUI_WARNING_FIXES
-					if (pMinorCivAI->CanMajorBullyUnit(eID))
-#else
 					if(pMinor->GetMinorCivAI()->CanMajorBullyUnit(eID))
-#endif
 					{
 						// The closer we are the better, because the unit travels less distance to get home
 						if(GetPlayer()->GetProximityToPlayer(eMinor) == PLAYER_PROXIMITY_NEIGHBORS)
@@ -12949,11 +12243,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						//antonjs: consider: if military unit, it would be a good thing to get it near a rival or ongoing war
 
 						// If this minor has a PtP from someone, bullying it could have big consequences
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsProtectedByAnyMajor())
-#else
 						if(pMinor->GetMinorCivAI()->IsProtectedByAnyMajor())
-#endif
 						{
 							iValue += -20;
 							//antonjs: consider: scale based on which major is protecting it
@@ -12967,11 +12257,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						//antonjs: consider: distance to other majors
 
 						// If we are getting a bonus, don't mess that up!
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsAllies(eID) || pMinorCivAI->IsFriends(eID))
-#else
 						if(pMinor->GetMinorCivAI()->IsAllies(eID) || pMinor->GetMinorCivAI()->IsFriends(eID))
-#endif
 						{
 							iValue = 0;
 						}
@@ -12993,11 +12279,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 				if(eApproach == MINOR_CIV_APPROACH_BULLY)
 				{
 					// Only bother if we can successfully bully
-#ifdef AUI_WARNING_FIXES
-					if (pMinorCivAI->CanMajorBullyGold(eID))
-#else
 					if(pMinor->GetMinorCivAI()->CanMajorBullyGold(eID))
-#endif
 					{
 						// The closer we are the better
 						if(GetPlayer()->GetProximityToPlayer(eMinor) == PLAYER_PROXIMITY_NEIGHBORS)
@@ -13006,32 +12288,20 @@ void CvDiplomacyAI::DoContactMinorCivs()
 							iValue += 20;
 
 						// We like to keep bullying the same minor
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsEverBulliedByMajor(eID))
-#else
 						if(pMinor->GetMinorCivAI()->IsEverBulliedByMajor(eID))
-#endif
 						{
 							iValue += 20;
 						}
 
 						// If we have not bullied this minor recently, but someone else has, it might be good to wait for an opportunity to gain a lot of INF
-#ifdef AUI_WARNING_FIXES
-						if (!pMinorCivAI->IsRecentlyBulliedByMajor(eID) && pMinorCivAI->IsRecentlyBulliedByAnyMajor())
-#else
 						if(!pMinor->GetMinorCivAI()->IsRecentlyBulliedByMajor(eID) && pMinor->GetMinorCivAI()->IsRecentlyBulliedByAnyMajor())
-#endif
 						{
 							iValue += -10;
 							//antonjs: consider: but if everyone near the minor has bullied it, then there is nobody to come to its rescue, so we can bully safely
 						}
 
 						// If this minor has a PtP from someone, bullying it could have big consequences
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsProtectedByAnyMajor())
-#else
 						if(pMinor->GetMinorCivAI()->IsProtectedByAnyMajor())
-#endif
 						{
 							iValue += -10;
 							//antonjs: consider: scale based on which major is protecting it
@@ -13045,11 +12315,7 @@ void CvDiplomacyAI::DoContactMinorCivs()
 						//antonjs: consider: distance to other majors
 
 						// If we are getting a bonus, don't mess that up!
-#ifdef AUI_WARNING_FIXES
-						if (pMinorCivAI->IsAllies(eID) || pMinorCivAI->IsFriends(eID))
-#else
 						if(pMinor->GetMinorCivAI()->IsAllies(eID) || pMinor->GetMinorCivAI()->IsFriends(eID))
-#endif
 						{
 							iValue = 0;
 						}
@@ -13096,21 +12362,12 @@ void CvDiplomacyAI::DoContactMinorCivs()
 			}
 			else
 			{
-#ifdef AUI_WARNING_FIXES
-				if (!pEconomicAI->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT))
-				{
-					LogMinorCivBuyout(eLoopMinor, iBuyoutCost, /*bSaving*/ true);
-
-					int iPriority = GC.getAI_GOLD_PRIORITY_BUYOUT_CITY_STATE();
-					pEconomicAI->StartSaveForPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT, iBuyoutCost, iPriority);
-#else
 				if(!GetPlayer()->GetEconomicAI()->IsSavingForThisPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT))
 				{
 					LogMinorCivBuyout(eLoopMinor, iBuyoutCost, /*bSaving*/ true);
 
 					int iPriority = GC.getAI_GOLD_PRIORITY_BUYOUT_CITY_STATE();
 					GetPlayer()->GetEconomicAI()->StartSaveForPurchase(PURCHASE_TYPE_MINOR_CIV_GIFT, iBuyoutCost, iPriority);
-#endif
 				}
 			}
 		}
@@ -14069,69 +13326,8 @@ void CvDiplomacyAI::DoRequestFriendDenounceStatement(PlayerTypes ePlayer, DiploS
 }
 
 /// Possible Contact Statement
-//void CvDiplomacyAI::DoWorkAgainstSomeoneStatement(PlayerTypes ePlayer, DiploStatementTypes &eStatement, int &iData1)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	if (eStatement == NO_DIPLO_STATEMENT_TYPE)
-//	{
-//		PlayerTypes eTargetPlayer;
-//
-//		if (DoTestWorkingAgainstPlayersDesire(ePlayer, eTargetPlayer))
-//		{
-//			DiploStatementTypes eTempStatement = DIPLO_STATEMENT_DENOUNCE;
-//
-//			if (GetNumTurnsSinceStatementSent(ePlayer, eTempStatement) >= 60 &&
-//				GetNumTurnsSinceStatementSent(ePlayer, DIPLO_STATEMENT_DENOUNCE_RANDFAILED) >= 10)
-//			{
-//				bool bSendStatement = true;
-//
-//				// 1 in 2 chance we don't actually send the message (don't want full predictability)
-//				//if (50 < GC.getGame().getJonRandNum(100, "Diplomacy AI: rand roll to see if we ask to work with a player"))
-//				//	bSendStatement = false;
-//
-//				if (bSendStatement)
-//				{
-//					eStatement = eTempStatement;
-//					iData1 = eTargetPlayer;
-//				}
-//
-//				// Add this statement to the log so we don't evaluate it again until time has passed
-//				else
-//					DoAddNewStatementToDiploLog(ePlayer, DIPLO_STATEMENT_DENOUNCE_RANDFAILED);
-//			}
-//		}
-//	}
-//}
 
 /// Possible Contact Statement
-//void CvDiplomacyAI::DoEndWorkAgainstSomeoneStatement(PlayerTypes ePlayer, DiploStatementTypes &eStatement, int &iData1)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	if (eStatement == NO_DIPLO_STATEMENT_TYPE)
-//	{
-//		PlayerTypes eTargetPlayer;
-//
-//		if (!DoTestContinueWorkingAgainstPlayersDesire(ePlayer, eTargetPlayer))
-//		{
-//			DiploStatementTypes eTempStatement = DIPLO_STATEMENT_END_WORK_AGAINST_SOMEONE;
-//			int iTurnsBetweenStatements = 1;
-//
-//			if (GetNumTurnsSinceStatementSent(ePlayer, eTempStatement) >= iTurnsBetweenStatements)
-//			{
-//				eStatement = eTempStatement;
-//				iData1 = eTargetPlayer;
-//			}
-//
-//			// Add this statement to the log so we don't evaluate it again until time has passed
-//			//else
-//			//	DoAddNewStatementToDiploLog(ePlayer, eTempStatement);
-//		}
-//	}
-//}
 
 /// Possible Contact Statement - Luxury Trade
 void CvDiplomacyAI::DoLuxuryTrade(PlayerTypes ePlayer, DiploStatementTypes& eStatement, CvDeal* pDeal)
@@ -14478,34 +13674,6 @@ void CvDiplomacyAI::DoRenewExpiredDeal(PlayerTypes ePlayer, DiploStatementTypes&
 }
 
 /// Possible Contact Statement - Plan Research Agreement
-//void CvDiplomacyAI::DoResearchAgreementPlan(PlayerTypes ePlayer, DiploStatementTypes &eStatement)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	if (eStatement == NO_DIPLO_STATEMENT_TYPE)
-//	{
-//		// AI must want RA
-//		if (IsWantsResearchAgreementWithPlayer(ePlayer))
-//		{
-//			// We can't make a RA RIGHT NOW (otherwise we'd use the offer in the function above this one)
-//			if (!IsCanMakeResearchAgreementRightNow(ePlayer))
-//			{
-//				// Can't ALREADY have a RA
-//				if (!GET_TEAM(GetPlayer()->getTeam()).IsHasResearchAgreement(GET_PLAYER(ePlayer).getTeam()))
-//				{
-//					DiploStatementTypes eTempStatement = DIPLO_STATEMENT_PLAN_RESEARCH_AGREEMENT;
-//					int iTurnsBetweenStatements = 20;
-//
-//					if (GetNumTurnsSinceStatementSent(ePlayer, eTempStatement) >= iTurnsBetweenStatements)
-//					{
-//						eStatement = eTempStatement;
-//					}
-//				}
-//			}
-//		}
-//	}
-//}
 
 /// Possible Contact Statement - Request
 void CvDiplomacyAI::DoRequest(PlayerTypes ePlayer, DiploStatementTypes& eStatement, CvDeal* pDeal)
@@ -14578,74 +13746,8 @@ void CvDiplomacyAI::DoGift(PlayerTypes ePlayer, DiploStatementTypes& eStatement,
 }
 
 /// Possible Contact Statement
-//void CvDiplomacyAI::DoNowUnforgivableStatement(PlayerTypes ePlayer, DiploStatementTypes &eStatement)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	if (eStatement == NO_DIPLO_STATEMENT_TYPE)
-//	{
-//		bool bSendStatement = false;
-//
-//		// Unforgivable!
-//		if (GetMajorCivOpinion(ePlayer) == MAJOR_CIV_OPINION_UNFORGIVABLE)
-//		{
-//			// Our approach (real or fake) can't be Friendly
-//			if (GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ true) != MAJOR_CIV_APPROACH_FRIENDLY)
-//			{
-//				bSendStatement = true;
-//			}
-//		}
-//
-//		if (bSendStatement)
-//		{
-//			DiploStatementTypes eTempStatement = DIPLO_STATEMENT_NOW_UNFORGIVABLE;
-//			int iTurnsBetweenStatements = MAX_TURNS_SAFE_ESTIMATE;
-//
-//			if (GetNumTurnsSinceStatementSent(ePlayer, eTempStatement) >= iTurnsBetweenStatements)
-//			{
-//				eStatement = eTempStatement;
-//			}
-//		}
-//	}
-//}
 
 /// Possible Contact Statement
-//void CvDiplomacyAI::DoNowEnemyStatement(PlayerTypes ePlayer, DiploStatementTypes &eStatement)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	if (eStatement == NO_DIPLO_STATEMENT_TYPE)
-//	{
-//		bool bSendStatement = false;
-//
-//		// Don't show this message if we've already given a more severe one
-//		if (m_paDiploLogStatementTurnCountScratchPad[DIPLO_STATEMENT_NOW_UNFORGIVABLE] == MAX_TURNS_SAFE_ESTIMATE)
-//		{
-//			// An enemy
-//			if (GetMajorCivOpinion(ePlayer) == MAJOR_CIV_OPINION_ENEMY)
-//			{
-//				// Our approach (real or fake) can't be Friendly
-//				if (GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ true) != MAJOR_CIV_APPROACH_FRIENDLY)
-//				{
-//					bSendStatement = true;
-//				}
-//			}
-//
-//			if (bSendStatement)
-//			{
-//				DiploStatementTypes eTempStatement = DIPLO_STATEMENT_NOW_ENEMY;
-//				int iTurnsBetweenStatements = MAX_TURNS_SAFE_ESTIMATE;
-//
-//				if (GetNumTurnsSinceStatementSent(ePlayer, eTempStatement) >= iTurnsBetweenStatements)
-//				{
-//					eStatement = eTempStatement;
-//				}
-//			}
-//		}
-//	}
-//}
 
 /// Possible Contact Statement
 void CvDiplomacyAI::DoHostileStatement(PlayerTypes ePlayer, DiploStatementTypes& eStatement)
@@ -14680,27 +13782,6 @@ void CvDiplomacyAI::DoHostileStatement(PlayerTypes ePlayer, DiploStatementTypes&
 }
 
 /// Possible Contact Statement
-//void CvDiplomacyAI::DoFriendlyStatement(PlayerTypes ePlayer, DiploStatementTypes &eStatement)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	MajorCivApproachTypes eApproach = GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ true);
-//
-//	if (eStatement == NO_DIPLO_STATEMENT_TYPE)
-//	{
-//		if (eApproach == MAJOR_CIV_APPROACH_FRIENDLY)
-//		{
-//			DiploStatementTypes eTempStatement = DIPLO_STATEMENT_COMPLIMENT;
-//			int iTurnsBetweenStatements = 35;
-//
-//			if (GetNumTurnsSinceStatementSent(ePlayer, eTempStatement) >= iTurnsBetweenStatements)
-//			{
-//				eStatement = eTempStatement;
-//			}
-//		}
-//	}
-//}
 
 /// Possible Contact Statement
 void CvDiplomacyAI::DoAfraidStatement(PlayerTypes ePlayer, DiploStatementTypes& eStatement)
@@ -15352,11 +14433,7 @@ void CvDiplomacyAI::DoFYIDenouncedHumanEnemy(PlayerTypes ePlayer, DiploStatement
 				else if(eOpinion == MAJOR_CIV_OPINION_ALLY)
 					iWeight += 10;
 
-#ifdef AUI_WARNING_FIXES
-				if(eApproach == MAJOR_CIV_APPROACH_FRIENDLY)
-#else
 				if(eOpinion == MAJOR_CIV_APPROACH_FRIENDLY)
-#endif
 					iWeight += 2;
 
 				// Add weight if they're strong
@@ -15448,11 +14525,7 @@ void CvDiplomacyAI::DoFYIBefriendedHumanFriend(PlayerTypes ePlayer, DiploStateme
 				else if(eOpinion == MAJOR_CIV_OPINION_ALLY)
 					iWeight += 10;
 
-#ifdef AUI_WARNING_FIXES
-				if (eApproach == MAJOR_CIV_APPROACH_FRIENDLY)
-#else
 				if(eOpinion == MAJOR_CIV_APPROACH_FRIENDLY)
-#endif
 					iWeight += 2;
 
 				iWeight += GetChattiness();		// Usually ranges from 3 to 7
@@ -15550,9 +14623,6 @@ void CvDiplomacyAI::DoIdeologicalStatement(PlayerTypes ePlayer, DiploStatementTy
 	int iTurnsBetweenStatements = MAX_TURNS_SAFE_ESTIMATE;
 
 	CvPlayer &kTheirPlayer = GET_PLAYER(ePlayer);
-#ifdef AUI_WARNING_FIXES
-	CvPlayerCulture& kTheirCulture = *kTheirPlayer.GetCulture();
-#endif
 
 	if(eStatement == NO_DIPLO_STATEMENT_TYPE)
 	{
@@ -15569,11 +14639,7 @@ void CvDiplomacyAI::DoIdeologicalStatement(PlayerTypes ePlayer, DiploStatementTy
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		if (kTheirCulture.GetInfluenceLevel(m_pPlayer->GetID()) >= INFLUENCE_LEVEL_INFLUENTIAL)
-#else
 		if (kTheirPlayer.GetCulture()->GetInfluenceLevel(m_pPlayer->GetID()) >= INFLUENCE_LEVEL_INFLUENTIAL)
-#endif
 		{
 			eTempStatement = DIPLO_STATEMENT_YOUR_CULTURE_INFLUENTIAL;
 
@@ -15591,26 +14657,14 @@ void CvDiplomacyAI::DoIdeologicalStatement(PlayerTypes ePlayer, DiploStatementTy
 		{
 			PublicOpinionTypes eOpinionInMyCiv = m_pPlayer->GetCulture()->GetPublicOpinionType();
 			PlayerTypes eMyGreatestInfluence = m_pPlayer->GetCulture()->GetPublicOpinionBiggestInfluence();
-#ifdef AUI_WARNING_FIXES
-			PublicOpinionTypes eOpinionInTheirCiv = kTheirCulture.GetPublicOpinionType();
-			PlayerTypes eTheirGreatestInfluence = kTheirCulture.GetPublicOpinionBiggestInfluence();
-
-			// Did this player recently switch ideology due to our pressure?
-			int iIdeologySwitchTurn = kTheirCulture.GetTurnIdeologySwitch();
-#else
 			PublicOpinionTypes eOpinionInTheirCiv = kTheirPlayer.GetCulture()->GetPublicOpinionType();
 			PlayerTypes eTheirGreatestInfluence = kTheirPlayer.GetCulture()->GetPublicOpinionBiggestInfluence();
 
 			// Did this player recently switch ideology due to our pressure?
 			int iIdeologySwitchTurn = kTheirPlayer.GetCulture()->GetTurnIdeologySwitch();
-#endif
 			if (iIdeologySwitchTurn > 0 && iIdeologySwitchTurn + 10 > GC.getGame().getGameTurn())
 			{
-#ifdef AUI_WARNING_FIXES
-				kTheirCulture.SetTurnIdeologySwitch(-1);  // Reset so they only get 1 popup
-#else
 				kTheirPlayer.GetCulture()->SetTurnIdeologySwitch(-1);  // Reset so they only get 1 popup
-#endif
 				if (eTheirBranch == eFreedom)
 				{
 					eStatement = DIPLO_STATEMENT_SWITCH_OUR_IDEOLOGY_FREEDOM;
@@ -17108,12 +16162,6 @@ void CvDiplomacyAI::DoFromUIDiploEvent(PlayerTypes eFromPlayer, FromUIDiploEvent
 				//{
 				//	gDLL->sendChangeWar(GetTeam(), /*bWar*/ false);
 
-				// Now add peace items to the UI deal so that it's ready for us to make an offer
-				//pUIDeal->ClearItems();
-				//pUIDeal->SetPlayer1(eFromPlayer);	// The order of these is very important!
-				//pUIDeal->SetPlayer2(eMyPlayer);	// The order of these is very important!
-				//pUIDeal->AddPeaceTreaty(eMyPlayer, GC.getPEACE_TREATY_LENGTH());
-				//pUIDeal->AddPeaceTreaty(eFromPlayer, GC.getPEACE_TREATY_LENGTH());
 
 				// This is essentially the same as the human opening the trade screen
 				GetPlayer()->GetDealAI()->DoTradeScreenOpened();
@@ -17845,27 +16893,7 @@ void CvDiplomacyAI::DoFromUIDiploEvent(PlayerTypes eFromPlayer, FromUIDiploEvent
 	//		SetWorkingAgainstPlayerCounter(eFromPlayer, eAgainstPlayer, 0);
 	//		GET_PLAYER(eFromPlayer).GetDiplomacyAI()->SetWorkingAgainstPlayerCounter(eMyPlayer, eAgainstPlayer, 0);
 
-	//		// Human says sorry, no
-	//		if (iArg1 == 1 || iArg1 == 2)
-	//		{
-	//			if (bActivePlayer)
-	//			{
-	//				strText = GetDiploStringForMessage(DIPLO_MESSAGE_DISAPPOINTED);
-	//				gDLL->GameplayDiplomacyAILeaderMessage(eMyPlayer, DIPLO_UI_STATE_BLANK_DISCUSSION, strText, LEADERHEAD_ANIM_NEGATIVE);
-	//			}
-	//		}
-	//		// Human agrees
-	//		else if (iArg1 == 3)
-	//		{
-	//			SetWorkingAgainstPlayerAccepted(eFromPlayer, eAgainstPlayer, true);
-	//			GET_PLAYER(eFromPlayer).GetDiplomacyAI()->SetWorkingAgainstPlayerAccepted(eMyPlayer, eAgainstPlayer, true);
 
-	//			if (bActivePlayer)
-	//			{
-	//				strText = GetDiploStringForMessage(DIPLO_MESSAGE_PLEASED);
-	//				gDLL->GameplayDiplomacyAILeaderMessage(eMyPlayer, DIPLO_UI_STATE_BLANK_DISCUSSION, strText, LEADERHEAD_ANIM_POSITIVE);
-	//			}
-	//		}
 
 	//		break;
 	//	}
@@ -18475,12 +17503,6 @@ const char* CvDiplomacyAI::GetGreetHumanMessage(LeaderheadAnimationTypes& eAnima
 	if(IsDoFAccepted(eHuman))
 		veValidGreetings.push_back(DIPLO_MESSAGE_GREETING_WORKING_WITH);
 
-	// Working against anyone?
-	//for (int iThirdPartyLoop = 0; iThirdPartyLoop < MAX_MAJOR_CIVS; iThirdPartyLoop++)
-	//{
-	//	// Must be alive
-	//	if (!GET_PLAYER((PlayerTypes) iThirdPartyLoop).isAlive())
-	//		continue;
 
 	//	if (IsWorkingAgainstPlayerAccepted(eHuman, (PlayerTypes) iThirdPartyLoop))
 	//		veValidGreetings.push_back(DIPLO_MESSAGE_GREETING_WORKING_AGAINST);
@@ -18588,22 +17610,7 @@ const char* CvDiplomacyAI::GetGreetHumanMessage(LeaderheadAnimationTypes& eAnima
 		//{
 		//	int iThirdPartyLoop = 0;
 
-		//	// Loop until we've picked a random guy
-		//	do
-		//	{
-		//		// Reset to beginning of list
-		//		if (iThirdPartyLoop >= MAX_MAJOR_CIVS)
-		//			iThirdPartyLoop = 0;
 
-		//		if (IsWorkingAgainstPlayerAccepted(eHuman, (PlayerTypes) iThirdPartyLoop))
-		//		{
-		//			// Rand roll
-		//			if (GC.getGame().getAsyncRandNum(100, "Diplomacy AI: Random against player greeting.") < 33)
-		//			{
-		//				strOptionalKey = GET_PLAYER((PlayerTypes) iThirdPartyLoop).getNameKey();
-		//				bFoundPlayer = true;
-		//			}
-		//		}
 
 		//		iThirdPartyLoop++;
 
@@ -19169,15 +18176,11 @@ void CvDiplomacyAI::SetCoopWarAcceptedState(PlayerTypes ePlayer, PlayerTypes eTa
 
 	if(eValue != GetCoopWarAcceptedState(ePlayer, eTargetPlayer))
 	{
-		m_ppaacCoopWarAcceptedState[ePlayer][eTargetPlayer] = eValue;
+		m_ppaacCoopWarAcceptedState[ePlayer][eTargetPlayer] = (char)eValue;
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetCoopWarCounter(PlayerTypes ePlayer, PlayerTypes eTargetPlayer) const
-#else
 short CvDiplomacyAI::GetCoopWarCounter(PlayerTypes ePlayer, PlayerTypes eTargetPlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19192,7 +18195,7 @@ void CvDiplomacyAI::SetCoopWarCounter(PlayerTypes ePlayer, PlayerTypes eTargetPl
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTargetPlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(eTargetPlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_ppaaiCoopWarCounter[ePlayer][eTargetPlayer] = iValue;
+	m_ppaaiCoopWarCounter[ePlayer][eTargetPlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeCoopWarCounter(PlayerTypes ePlayer, PlayerTypes eTargetPlayer, int iChange)
@@ -19248,13 +18251,6 @@ bool CvDiplomacyAI::IsContinueCoopWar(PlayerTypes ePlayer, PlayerTypes eTargetPl
 	if(eOpinionTowardsTarget >= MAJOR_CIV_OPINION_FRIEND)
 		return false;
 
-	// If we've worked together for at least 20 turns, and are competitors, there's a chance we break things off
-	//if (GetCoopWarCounter(ePlayer) > 20)
-	//{
-	//	if (eOpinion == MAJOR_CIV_OPINION_COMPETITOR)
-	//	{
-	//		int iChance = 10 - GetWorkTargetWillingness();
-	//		int iRand = GC.getGame().getJonRandNum(100, "Diplomacy AI: Rand for whether AI wants to work Target player");
 
 	//		if (iRand < iChance)
 	//			return false;
@@ -19348,7 +18344,7 @@ void CvDiplomacyAI::DoDemandMade(PlayerTypes ePlayer)
 	int iRand = GC.getGame().getJonRandNum(/*10*/ GC.getDEMAND_TURN_LIMIT_RAND(), "Diplomacy AI: Number of turns before demand can be accepted.");
 	iNumTurns += iRand;
 
-	m_paiDemandTooSoonNumTurns[ePlayer] = iNumTurns;
+	m_paiDemandTooSoonNumTurns[ePlayer] = (short)iNumTurns;
 }
 
 bool CvDiplomacyAI::IsDemandTooSoon(PlayerTypes ePlayer) const
@@ -19367,11 +18363,7 @@ bool CvDiplomacyAI::IsDemandTooSoon(PlayerTypes ePlayer) const
 	return false;
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDemandTooSoonNumTurns(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDemandTooSoonNumTurns(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19386,11 +18378,7 @@ bool CvDiplomacyAI::IsDemandEverMade(PlayerTypes ePlayer) const
 	return true;
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDemandCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDemandCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19401,7 +18389,7 @@ void CvDiplomacyAI::SetDemandCounter(PlayerTypes ePlayer, int iValue)
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiDemandCounter[ePlayer] = iValue;
+	m_paiDemandCounter[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeDemandCounter(PlayerTypes ePlayer, int iChange)
@@ -19590,29 +18578,15 @@ void CvDiplomacyAI::SetPlayerNoSettleRequestAccepted(PlayerTypes ePlayer, bool b
 			int iCityLoop;
 			for(pLoopCity = GET_PLAYER(ePlayer).firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iCityLoop))
 			{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				int iMaxDX;
-				for (iLoopY = -iRange; iLoopY <= iRange; iLoopY++)
-				{
-					iMaxDX = iRange - MAX(0, iLoopY);
-					for (iLoopX = -iRange - MIN(0, iLoopY); iLoopX <= iMaxDX; iLoopX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 				for(iLoopX = -(iRange); iLoopX <= iRange; iLoopX++)
 				{
 					for(iLoopY = -(iRange); iLoopY <= iRange; iLoopY++)
-#endif
 					{
 						pNearbyPlot = plotXY(pLoopCity->getX(), pLoopCity->getY(), iLoopX, iLoopY);
 
 						if(pNearbyPlot != NULL)
 						{
-#ifndef AUI_HEXSPACE_DX_LOOPS
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-							if (hexDistance(iLoopX, iLoopY) <= iRange)
-#else
 							if(plotDistance(pNearbyPlot->getX(), pNearbyPlot->getY(), pLoopCity->getX(), pLoopCity->getY()) <= iRange)
-#endif
-#endif
 							{
 								pNearbyPlot->SetNoSettling(eID, true);
 							}
@@ -19633,11 +18607,7 @@ void CvDiplomacyAI::SetPlayerNoSettleRequestAccepted(PlayerTypes ePlayer, bool b
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetPlayerNoSettleRequestCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetPlayerNoSettleRequestCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19648,7 +18618,7 @@ void CvDiplomacyAI::SetPlayerNoSettleRequestCounter(PlayerTypes ePlayer, int iVa
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiPlayerNoSettleRequestCounter[ePlayer] = iValue;
+	m_paiPlayerNoSettleRequestCounter[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangePlayerNoSettleRequestCounter(PlayerTypes ePlayer, int iChange)
@@ -19736,11 +18706,7 @@ void CvDiplomacyAI::SetPlayerStopSpyingRequestAccepted(PlayerTypes ePlayer, bool
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetPlayerStopSpyingRequestCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetPlayerStopSpyingRequestCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
@@ -19751,7 +18717,7 @@ void CvDiplomacyAI::SetPlayerStopSpyingRequestCounter(PlayerTypes ePlayer, int i
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiPlayerStopSpyingRequestCounter[ePlayer] = iValue;
+	m_paiPlayerStopSpyingRequestCounter[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangePlayerStopSpyingRequestCounter(PlayerTypes ePlayer, int iChange)
@@ -19945,11 +18911,7 @@ void CvDiplomacyAI::SetDoFAccepted(PlayerTypes ePlayer, bool bValue)
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDoFCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDoFCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -19960,7 +18922,7 @@ void CvDiplomacyAI::SetDoFCounter(PlayerTypes ePlayer, int iValue)
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiDoFCounter[ePlayer] = iValue;
+	m_paiDoFCounter[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeDoFCounter(PlayerTypes ePlayer, int iChange)
@@ -20337,11 +19299,7 @@ bool CvDiplomacyAI::IsDenouncingPlayer(PlayerTypes ePlayer) const
 	return (IsDenouncedPlayer(ePlayer) && GetDenouncedPlayerCounter(ePlayer) == 1);
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetDenouncedPlayerCounter(PlayerTypes ePlayer) const
-#else
 short CvDiplomacyAI::GetDenouncedPlayerCounter(PlayerTypes ePlayer) const
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -20352,7 +19310,7 @@ void CvDiplomacyAI::SetDenouncedPlayerCounter(PlayerTypes ePlayer, int iValue)
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiDenouncedPlayerCounter[ePlayer] = iValue;
+	m_paiDenouncedPlayerCounter[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangeDenouncedPlayerCounter(PlayerTypes ePlayer, int iChange)
@@ -20607,328 +19565,18 @@ int CvDiplomacyAI::GetWeDeclaredWarOnFriendCount()
 
 
 /// Do we want to work against anyone with ePlayer?
-//bool CvDiplomacyAI::DoTestWorkingAgainstPlayersDesire(PlayerTypes ePlayer, PlayerTypes &eChosenAgainstPlayer)
-//{
-//	MajorCivApproachTypes eApproach = GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ false);
-//
-//	// If player is planning War, always say no
-//	if (eApproach == MAJOR_CIV_APPROACH_WAR)
-//		return false;
-//	// If player is Hostile, always say no
-//	else if (eApproach == MAJOR_CIV_APPROACH_HOSTILE)
-//		return false;
-//
-//	MajorCivOpinionTypes eOpinion = GetMajorCivOpinion(ePlayer);
-//
-//	// If player is unforgivable, always say no
-//	if (eOpinion == MAJOR_CIV_OPINION_UNFORGIVABLE)
-//		return false;
-//	// If player is an enemy, always say no
-//	//else if (eOpinion == MAJOR_CIV_OPINION_ENEMY)
-//	//	return false;
-//
-//	PlayerTypes eBestPlayer = NO_PLAYER;
-//	int iBestPlayerScore = 0;
-//
-//	CvTeam* pOtherTeam = &GET_TEAM(GET_PLAYER(ePlayer).getTeam());
-//
-//	int iTempScore;
-//
-//	// Loop through all players to see if we can find a good target
-//	PlayerTypes eAgainstPlayerLoop;
-//	for (int iAgainstPlayerLoop = 0; iAgainstPlayerLoop < MAX_MAJOR_CIVS; iAgainstPlayerLoop++)
-//	{
-//		eAgainstPlayerLoop = (PlayerTypes) iAgainstPlayerLoop;
-//
-//		// Player must be valid
-//		if (!IsPlayerValid(eAgainstPlayerLoop))
-//			continue;
-//
-//		// Don't test player against himself
-//		if (eAgainstPlayerLoop == ePlayer)
-//			continue;
-//
-//		// Players must have met one another
-//		if (!pOtherTeam->isHasMet(GET_PLAYER(eAgainstPlayerLoop).getTeam()))
-//			continue;
-//
-//		// Have we already made the agreement?
-//		if (IsWorkingAgainstPlayerAccepted(ePlayer, eAgainstPlayerLoop))
-//			continue;
-//
-//		// 15 turn buffer if we've been rejected before
-//		if (GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayerLoop) >= 0 && GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayerLoop) < 15)
-//			continue;
-//
-//		iTempScore = GetWorkingAgainstPlayerAcceptableScore(ePlayer, eAgainstPlayerLoop, /*bAskedByPlayer*/ false);
-//
-//		if (iTempScore > iBestPlayerScore)
-//		{
-//			iBestPlayerScore = iTempScore;
-//			eBestPlayer = eAgainstPlayerLoop;
-//		}
-//	}
-//
-//	// Found someone?
-//	if (eBestPlayer != NO_PLAYER)
-//	{
-//		eChosenAgainstPlayer = eBestPlayer;
-//		return true;
-//	}
-//
-//	return false;
-//}
 //
 ///// Is this AI willing to work Against ePlayer?
-//int CvDiplomacyAI::GetWorkingAgainstPlayerAcceptableScore(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer, bool bAskedByPlayer)
-//{
-//	MajorCivApproachTypes eApproachTowardsPlayer = GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ false);
-//	MajorCivOpinionTypes eOpinionTowardsPlayer = GetMajorCivOpinion(ePlayer);
-//	MajorCivOpinionTypes eOpinionTowardsAgainst = GetMajorCivOpinion(eAgainstPlayer);
-//
-//	// If player is planning War, always say no
-//	if (eApproachTowardsPlayer == MAJOR_CIV_APPROACH_WAR)
-//		return 0;
-//	// If player is Hostile, always say no
-//	else if (eApproachTowardsPlayer == MAJOR_CIV_APPROACH_HOSTILE)
-//		return 0;
-//
-//	// If player is unforgivable, always say no
-//	if (eOpinionTowardsPlayer == MAJOR_CIV_OPINION_UNFORGIVABLE)
-//		return 0;
-//	// If player is an enemy, always say no
-//	else if (eOpinionTowardsPlayer == MAJOR_CIV_OPINION_ENEMY)
-//		return 0;
-//
-//	// Are we working AGAINST ePlayer with someone else?
-//	if (IsWorkingAgainstPlayer(ePlayer))
-//		return 0;
-//
-//	// Only players we've met, are alive, etc.
-//	if (!IsPlayerValid(eAgainstPlayer))
-//		return 0;
-//
-//	// Don't work against people we're working WITH!
-//	if (IsDoFAccepted(eAgainstPlayer))
-//		return 0;
-//
-//	int iWeight = 0;
-//
-//	// ePlayer asked us, so if we like him we're more likely to accept
-//	if (bAskedByPlayer)
-//	{
-//		if (eApproachTowardsPlayer == MAJOR_CIV_APPROACH_FRIENDLY)
-//			iWeight += 2;
-//		else if (eOpinionTowardsPlayer <= MAJOR_CIV_OPINION_FAVORABLE)
-//			iWeight += 2;
-//	}
-//
-//	// Weight for Approach
-//	//if (eApproach == MAJOR_CIV_APPROACH_DECEPTIVE)
-//	//	iWeight += 3;
-//	//else if (eApproach == MAJOR_CIV_APPROACH_GUARDED)
-//	//	iWeight += -1;
-//	//else if (eApproach == MAJOR_CIV_APPROACH_FRIENDLY)
-//	//	iWeight += 3;
-//
-//	// Weight for Opinion
-//	if (eOpinionTowardsAgainst == MAJOR_CIV_OPINION_UNFORGIVABLE)
-//		iWeight += 10;
-//	else if (eOpinionTowardsAgainst == MAJOR_CIV_OPINION_ENEMY)
-//		iWeight += 7;
-//	else if (eOpinionTowardsAgainst == MAJOR_CIV_OPINION_COMPETITOR)
-//		iWeight += 4;
-//	else if (eOpinionTowardsAgainst == MAJOR_CIV_OPINION_FAVORABLE)
-//		iWeight += -1;
-//	else if (eOpinionTowardsAgainst == MAJOR_CIV_OPINION_FRIEND)
-//		iWeight += -5;
-//	else if (eOpinionTowardsAgainst == MAJOR_CIV_OPINION_ALLY)
-//		iWeight += -10;
-//
-//	// If we're working with ePlayer then increase weight (if we're already willing to work against this guy)
-//	if (iWeight > 0 && IsDoFAccepted(ePlayer))
-//		iWeight += 2;
-//
-//	// Base Personality value; ranges from 0 to 10 (ish)
-//	iWeight += GetDenounceWillingness();
-//
-//	// Rand
-//	iWeight += GC.getGame().getJonRandNum(5, "Diplomacy AI: Rand for whether AI wants to work Against player");
-//
-//	// Weight must be high enough for us to return a true desire
-//	if (iWeight >= 12)
-//		return iWeight;
-//
-//	return 0;
-//}
 //
 ///// Has ePlayer asked to work Against eAgainstPlayer lately?
-//bool CvDiplomacyAI::IsWorkingAgainstPlayerMessageTooSoon(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer) const
-//{
-//	if (GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer) >= 0 &&
-//		GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer) < 30)
-//		return true;
-//
-//	return false;
-//}
 //
 ///// Has ePlayer ever asked about working Against us?
-//bool CvDiplomacyAI::IsWorkingAgainstPlayerEverAsked(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer) const
-//{
-//	// Counter set to -1 at start. Gets reset to -666
-//	if (GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer) == -1)
-//		return false;
-//
-//	return true;
-//}
-//
-//bool CvDiplomacyAI::IsWorkingAgainstPlayerRejected(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer) const
-//{
-//	// If the counter is -1, it means he hasn't asked
-//	if (GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer) == -1)
-//		return false;
-//
-//	// Did the player actually accept?
-//	if (IsWorkingAgainstPlayerAccepted(ePlayer, eAgainstPlayer))
-//		return false;
-//
-//	return true;
-//}
-//
-//bool CvDiplomacyAI::IsWorkingAgainstPlayerAccepted(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer) const
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	return m_ppaabWorkingAgainstPlayerAccepted[ePlayer][eAgainstPlayer];
-//}
-//
-//void CvDiplomacyAI::SetWorkingAgainstPlayerAccepted(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer, bool bValue)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	if (bValue != IsWorkingAgainstPlayerAccepted(ePlayer, eAgainstPlayer))
-//	{
-//		m_ppaabWorkingAgainstPlayerAccepted[ePlayer][eAgainstPlayer] = bValue;
-//	}
-//}
-//
-//short CvDiplomacyAI::GetWorkingAgainstPlayerCounter(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer) const
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	return m_ppaaiWorkingAgainstPlayerCounter[ePlayer][eAgainstPlayer];
-//}
-//
-//void CvDiplomacyAI::SetWorkingAgainstPlayerCounter(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer, int iValue)
-//{
-//	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	CvAssertMsg(eAgainstPlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//	m_ppaaiWorkingAgainstPlayerCounter[ePlayer][eAgainstPlayer] = iValue;
-//}
-//
-//void CvDiplomacyAI::ChangeWorkingAgainstPlayerCounter(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer, int iChange)
-//{
-//	SetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer, GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer) + iChange);
-//}
 //
 ///// Are we done working with anyone against someone else?
-//bool CvDiplomacyAI::DoTestContinueWorkingAgainstPlayersDesire(PlayerTypes ePlayer, PlayerTypes &eAgainstPlayer)
-//{
-//	// Loop through all players to see if we can find a good target
-//	PlayerTypes eAgainstPlayerLoop;
-//	for (int iAgainstPlayerLoop = 0; iAgainstPlayerLoop < MAX_MAJOR_CIVS; iAgainstPlayerLoop++)
-//	{
-//		eAgainstPlayerLoop = (PlayerTypes) iAgainstPlayerLoop;
-//
-//		if (IsWorkingAgainstPlayerAccepted(ePlayer, eAgainstPlayerLoop))
-//		{
-//			if (!IsContinueWorkingAgainstPlayer(ePlayer, eAgainstPlayerLoop))
-//			{
-//				eAgainstPlayer = eAgainstPlayerLoop;
-//				return false;
-//			}
-//		}
-//	}
-//
-//	return true;
-//}
 //
 ///// Do we want to continue working Against ePlayer?
-//bool CvDiplomacyAI::IsContinueWorkingAgainstPlayer(PlayerTypes ePlayer, PlayerTypes eAgainstPlayer)
-//{
-//	CvAssertMsg(IsWorkingAgainstPlayerAccepted(ePlayer, eAgainstPlayer), "Diplomacy AI: Testing whether we should continue working Against a player, but we aren't right now. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-//
-//	// If this guy is dead, don't get out of the agreement, as that looks weird
-//	if (!GET_PLAYER(eAgainstPlayer).isAlive())
-//		return true;
-//
-//	MajorCivApproachTypes eApproachTowardsPlayer = GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ false);
-//	MajorCivOpinionTypes eOpinionTowardsPlayer = GetMajorCivOpinion(ePlayer);
-//	MajorCivApproachTypes eApproachTowardsAgainst = GetMajorCivApproach(eAgainstPlayer, /*bHideTrueFeelings*/ false);
-//	MajorCivOpinionTypes eOpinionTowardsAgainst = GetMajorCivOpinion(eAgainstPlayer);
-//
-//	// Locked in for at least 20 turns
-//	if (GetWorkingAgainstPlayerCounter(ePlayer, eAgainstPlayer) < 20)
-//		return true;
-//
-//	// If we're enemies or unforgivable then we're done working with this guy
-//	if (eOpinionTowardsPlayer <= MAJOR_CIV_OPINION_ENEMY)
-//		return false;
-//
-//	// Changed our approach towards ePlayer
-//	if (eApproachTowardsPlayer == MAJOR_CIV_APPROACH_HOSTILE ||
-//		GetMajorCivApproach(ePlayer, /*bHideTrueFeelings*/ true) == MAJOR_CIV_APPROACH_HOSTILE)
-//		return false;
-//
-//	// If we've decided we like the guy now, we're done
-//	if (eApproachTowardsAgainst == MAJOR_CIV_APPROACH_FRIENDLY)
-//		return false;
-//
-//	if (eOpinionTowardsAgainst >= MAJOR_CIV_OPINION_FRIEND)
-//		return false;
-//
-//	// If we've worked together for at least 20 turns, and are competitors, there's a chance we break things off
-//	//if (GetWorkingAgainstPlayerCounter(ePlayer) > 20)
-//	//{
-//	//	if (eOpinion == MAJOR_CIV_OPINION_COMPETITOR)
-//	//	{
-//	//		int iChance = 10 - GetDenounceWillingness();
-//	//		int iRand = GC.getGame().getJonRandNum(100, "Diplomacy AI: Rand for whether AI wants to work Against player");
-//
-//	//		if (iRand < iChance)
-//	//			return false;
-//	//	}
-//	//}
-//
-//	return true;
-//}
 //
 ///// Check everyone we know to see if we're working with them against ePlayer
-//bool CvDiplomacyAI::IsWorkingAgainstPlayer(PlayerTypes ePlayer)
-//{
-//	PlayerTypes eLoopPlayer;
-//	for (int iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
-//	{
-//		eLoopPlayer = (PlayerTypes) iPlayerLoop;
-//
-//		if (IsPlayerValid(eLoopPlayer))
-//		{
-//			if (IsWorkingAgainstPlayerAccepted(eLoopPlayer, ePlayer))
-//				return true;
-//		}
-//	}
-//
-//	return false;
-//}
 
 
 
@@ -21071,11 +19719,7 @@ void CvDiplomacyAI::SetPlayerIgnoredMilitaryPromise(PlayerTypes ePlayer, bool bV
 	m_pabPlayerIgnoredMilitaryPromise[ePlayer] = bValue;
 }
 
-#ifdef AUI_WARNING_FIXES
-int CvDiplomacyAI::GetPlayerMilitaryPromiseCounter(PlayerTypes ePlayer)
-#else
 short CvDiplomacyAI::GetPlayerMilitaryPromiseCounter(PlayerTypes ePlayer)
-#endif
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
@@ -21086,7 +19730,7 @@ void CvDiplomacyAI::SetPlayerMilitaryPromiseCounter(PlayerTypes ePlayer, int iVa
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paiPlayerMilitaryPromiseCounter[ePlayer] = iValue;
+	m_paiPlayerMilitaryPromiseCounter[ePlayer] = (short)iValue;
 }
 
 void CvDiplomacyAI::ChangePlayerMilitaryPromiseCounter(PlayerTypes ePlayer, int iChange)
@@ -21131,7 +19775,7 @@ void CvDiplomacyAI::SetPlayerMadeExpansionPromise(PlayerTypes ePlayer, bool bVal
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	if (bValue)
 	{
-		m_paiPlayerMadeExpansionPromiseTurn[ePlayer] = GC.getGame().getGameTurn();
+		m_paiPlayerMadeExpansionPromiseTurn[ePlayer] = (short)(GC.getGame().getGameTurn());
 	}
 	else
 	{
@@ -21184,7 +19828,7 @@ void CvDiplomacyAI::SetPlayerExpansionPromiseData(PlayerTypes ePlayer, Aggressiv
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerExpansionPromiseData[ePlayer] = eValue;
+	m_paePlayerExpansionPromiseData[ePlayer] = (char)eValue;
 }
 
 bool CvDiplomacyAI::EverMadeExpansionPromise(PlayerTypes ePlayer)
@@ -21240,11 +19884,11 @@ void CvDiplomacyAI::SetPlayerMadeBorderPromise(PlayerTypes ePlayer, bool bValue)
 
 	if (bValue)
 	{
-		m_paiPlayerMadeBorderPromiseTurn[ePlayer] = GC.getGame().getGameTurn();
+		m_paiPlayerMadeBorderPromiseTurn[ePlayer] = (short)(GC.getGame().getGameTurn());
 	}
 	else
 	{
-		m_paiPlayerMadeBorderPromiseTurn[ePlayer] = GC.getGame().getGameTurn();
+		m_paiPlayerMadeBorderPromiseTurn[ePlayer] = (short)(GC.getGame().getGameTurn());
 		SetPlayerBorderPromiseData(ePlayer, NO_AGGRESSIVE_POSTURE_TYPE);
 	}
 }
@@ -21293,7 +19937,7 @@ void CvDiplomacyAI::SetPlayerBorderPromiseData(PlayerTypes ePlayer, AggressivePo
 {
 	CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-	m_paePlayerBorderPromiseData[ePlayer] = eValue;
+	m_paePlayerBorderPromiseData[ePlayer] = (char)eValue;
 }
 
 bool CvDiplomacyAI::EverMadeBorderPromise(PlayerTypes ePlayer)
@@ -21712,7 +20356,7 @@ void CvDiplomacyAI::ChangeNumCiviliansReturnedToMe(PlayerTypes ePlayer, int iCha
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNumCiviliansReturnedToMe[ePlayer] += iChange;
+		m_paiNumCiviliansReturnedToMe[ePlayer] = (short)(m_paiNumCiviliansReturnedToMe[ePlayer] + iChange);
 		CvAssertMsg(m_paiNumCiviliansReturnedToMe[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Civilians returned. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
 		// Message for human
@@ -21748,7 +20392,7 @@ void CvDiplomacyAI::ChangeNumLandmarksBuiltForMe(PlayerTypes ePlayer, int iChang
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNumLandmarksBuiltForMe[ePlayer] += iChange;
+		m_paiNumLandmarksBuiltForMe[ePlayer] = (short)(m_paiNumLandmarksBuiltForMe[ePlayer] + iChange);
 		CvAssertMsg(m_paiNumLandmarksBuiltForMe[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Landmarks built. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	}
 }
@@ -21775,7 +20419,7 @@ void CvDiplomacyAI::SetResurrectedBy(PlayerTypes ePlayer, bool bValue)
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	if(bValue)
 	{
-		m_paiResurrectedOnTurn[ePlayer] = GC.getGame().getGameTurn();
+		m_paiResurrectedOnTurn[ePlayer] = (short)(GC.getGame().getGameTurn());
 	}
 	else
 	{
@@ -21800,7 +20444,7 @@ void CvDiplomacyAI::ChangeNumTimesCultureBombed(PlayerTypes ePlayer, int iChange
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNumTimesCultureBombed[ePlayer] += iChange;
+		m_paiNumTimesCultureBombed[ePlayer] = (short)(m_paiNumTimesCultureBombed[ePlayer] + iChange);
 		CvAssertMsg(m_paiNumTimesCultureBombed[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Culture Bombs returned. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	}
 }
@@ -21822,17 +20466,13 @@ void CvDiplomacyAI::ChangeNegativeArchaeologyPoints(PlayerTypes ePlayer, int iCh
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Ed this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Ed this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNegativeArchaeologyPoints[ePlayer] += iChange;
+		m_paiNegativeArchaeologyPoints[ePlayer] = (short)(m_paiNegativeArchaeologyPoints[ePlayer] + iChange);
 		CvAssertMsg(m_paiNegativeArchaeologyPoints[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Digs in Other Player's Lands returned. Please send Ed this with your last 5 autosaves and what changelist # you're playing.");
 
 		if(!GC.getGame().isGameMultiPlayer() && GET_PLAYER(ePlayer).isHuman() && ePlayer == GC.getGame().getActivePlayer())
 		{
 			if (m_paiNegativeArchaeologyPoints[ePlayer] >= 50 ||
-#ifdef AUI_WARNING_FIXES
-				(m_paiNegativeArchaeologyPoints[ePlayer] >= 40 && IsPlayerBrokenNoDiggingPromise(ePlayer)))
-#else
 				m_paiNegativeArchaeologyPoints[ePlayer] >= 40 && IsPlayerBrokenNoDiggingPromise(ePlayer))
-#endif
 			{
 				gDLL->UnlockAchievement(ACHIEVEMENT_XP2_34);
 			}
@@ -21859,7 +20499,7 @@ void CvDiplomacyAI::ChangeNegativeReligiousConversionPoints(PlayerTypes ePlayer,
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNegativeReligiousConversionPoints[ePlayer] += iChange;
+		m_paiNegativeReligiousConversionPoints[ePlayer] = (short)(m_paiNegativeReligiousConversionPoints[ePlayer] + iChange);
 		CvAssertMsg(m_paiNegativeReligiousConversionPoints[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Religious Conversions returned. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	}
 }
@@ -21881,7 +20521,7 @@ void CvDiplomacyAI::ChangeNumTimesNuked(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNumTimesNuked[ePlayer] += iChange;
+		m_paiNumTimesNuked[ePlayer] = (short)(m_paiNumTimesNuked[ePlayer] + iChange);
 		CvAssertMsg(m_paiNumTimesNuked[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Culture Bombs returned. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
 	}
 }
@@ -21903,7 +20543,7 @@ void CvDiplomacyAI::ChangeNumTimesRobbedBy(PlayerTypes ePlayer, int iChange)
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNumTimesRobbedBy[ePlayer] += iChange;
+		m_paiNumTimesRobbedBy[ePlayer] = (short)(m_paiNumTimesRobbedBy[ePlayer] + iChange);
 		CvAssertMsg(m_paiNumTimesRobbedBy[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Robbed By returned. Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	}
 }
@@ -21925,7 +20565,7 @@ void CvDiplomacyAI::ChangeNumTimesIntrigueSharedBy(PlayerTypes ePlayer, int iCha
 		CvAssertMsg(ePlayer >= 0, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 		CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "DIPLOMACY_AI: Invalid Player Index.  Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 
-		m_paiNumTimesIntrigueSharedBy[ePlayer] += iChange;
+		m_paiNumTimesIntrigueSharedBy[ePlayer] = (short)(m_paiNumTimesIntrigueSharedBy[ePlayer] + iChange);
 		CvAssertMsg(m_paiNumTimesIntrigueSharedBy[ePlayer] >= 0, "DIPLOMACY_AI: Invalid # of Robbed By returned. Please send slewis this with your last 5 autosaves and what changelist # you're playing.");
 	}
 }

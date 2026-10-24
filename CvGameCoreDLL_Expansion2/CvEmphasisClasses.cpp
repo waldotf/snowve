@@ -82,11 +82,7 @@ std::vector<CvEmphasisEntry*>& CvEmphasisXMLEntries::GetEmphasisEntries()
 }
 
 /// Number of defined policies
-#ifdef AUI_WARNING_FIXES
-uint CvEmphasisXMLEntries::GetNumEmphases() const
-#else
 int CvEmphasisXMLEntries::GetNumEmphases()
-#endif
 {
 	return m_paEmphasisEntries.size();
 }
@@ -103,11 +99,7 @@ void CvEmphasisXMLEntries::DeleteArray()
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-_Ret_maybenull_ CvEmphasisEntry* CvEmphasisXMLEntries::GetEntry(uint index)
-#else
 CvEmphasisEntry* CvEmphasisXMLEntries::GetEntry(int index)
-#endif
 {
 	return m_paEmphasisEntries[index];
 }
@@ -116,15 +108,7 @@ CvEmphasisEntry* CvEmphasisXMLEntries::GetEntry(int index)
 // CvCityEmphases
 //=====================================
 /// Constructor
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-CvCityEmphases::CvCityEmphases(CvCity* pCity) :
-	m_aiEmphasizeYieldCount(), m_pCity(pCity), m_pEmphases(NULL), m_iEmphasizeAvoidGrowthCount(0), m_iEmphasizeGreatPeopleCount(0)
-#elif defined(AUI_WARNING_FIXES)
-CvCityEmphases::CvCityEmphases(CvCity* pCity) :
-	m_aiEmphasizeYieldCount(), m_pCity(NULL), m_pEmphases(NULL), m_iEmphasizeAvoidGrowthCount(0), m_iEmphasizeGreatPeopleCount(0)
-#else
 CvCityEmphases::CvCityEmphases()
-#endif
 {
 	m_pbEmphasize = NULL;
 }
@@ -166,15 +150,8 @@ void CvCityEmphases::Reset()
 
 	CvAssertMsg(m_pbEmphasize == NULL, "m_pbEmphasize not NULL!!!");
 	CvAssertMsg(GC.getNumEmphasisInfos() > 0,  "GC.getNumEmphasizeInfos() is not greater than zero but an array is being allocated in CvCityEmphases::Reset");
-#ifdef AUI_WARNING_FIXES
-	SAFE_DELETE_ARRAY(m_pbEmphasize);
-#endif
 	m_pbEmphasize = FNEW(bool[GC.getNumEmphasisInfos()], c_eCiv5GameplayDLL, 0);
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumEmphasisInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumEmphasisInfos(); iI++)
-#endif
 	{
 		m_pbEmphasize[iI] = false;
 	}
@@ -232,10 +209,6 @@ void CvCityEmphases::SetEmphasize(EmphasizeTypes eIndex, bool bNewValue)
 
 		CvEmphasisEntry* pkEmphasis = GC.getEmphasisInfo(eIndex);
 
-#ifdef AUI_WARNING_FIXES
-		if (!pkEmphasis)
-			return;
-#endif
 
 		if(pkEmphasis->IsAvoidGrowth())
 		{

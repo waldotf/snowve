@@ -49,11 +49,7 @@ void CvAdvisorCounsel::Reset(void)
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-bool CounselSort(const CvAdvisorCounsel::Counsel& Counsel1, const CvAdvisorCounsel::Counsel& Counsel2)
-#else
 bool CounselSort(const CvAdvisorCounsel::Counsel Counsel1, const CvAdvisorCounsel::Counsel Counsel2)
-#endif
 {
 	// if the advisors are different types
 	if(Counsel1.m_eAdvisor != Counsel2.m_eAdvisor)
@@ -215,11 +211,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 	TechTypes eMilitaryBuildingTech = NO_TECH;
 	BuildingTypes eRecommendedBuilding = NO_BUILDING;
 	CvPlayerTechs* pPlayerTechs = GET_PLAYER(ePlayer).GetPlayerTechs();
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < pPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < pPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#endif
 	{
 		TechTypes eTech = (TechTypes)iTechLoop;
 		if(pPlayerTechs->CanResearch(eTech) && pPlayerTechs->GetCurrentResearch() != eTech)
@@ -371,11 +363,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				uiCounselIndex++;
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint i = 0; i < GC.getNumUnitInfos(); i++)
-#else
 			for(int i = 0; i < GC.getNumUnitInfos(); i++)
-#endif
 			{
 				UnitTypes eUnitType = (UnitTypes)i;
 				CvUnitEntry* pUnitEntry = GC.getUnitInfo(eUnitType);
@@ -402,11 +390,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				}
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint i = 0; i < GC.getNumBuildingInfos(); i++)
-#else
 			for(int i = 0; i < GC.getNumBuildingInfos(); i++)
-#endif
 			{
 				BuildingTypes eBuildingType = (BuildingTypes)i;
 				CvBuildingEntry* pBuildingEntry = GC.getBuildingInfo(eBuildingType);
@@ -595,19 +579,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_WARPROJECTION_DESTRUCTION_WAR");
 					strLoc << GET_PLAYER(eOtherPlayer).getCivilizationInfo().GetTextKey();
 				}
-				//}
-				//else
-				//{
-				//	int iRating = 50;
-				//	// warn player to avoid
-				//	if (iRating > iMessageRating)
-				//	{
-				//		iMessageRating = iRating;
-				//		eAdvisor = ADVISOR_FOREIGN;
-				//		strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_WARPROJECTION_DESTRUCTION_PEACE");
-				//		strLoc << GC.getCivilizationInfo(GET_PLAYER(eOtherPlayer).getCivilizationType())->GetTextKey();
-				//	}
-				//}
 			}
 			break;
 			case WAR_PROJECTION_DEFEAT:
@@ -625,19 +596,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << GET_PLAYER(eOtherPlayer).getCivilizationInfo().GetTextKey();
 				}
 
-				//}
-				//else
-				//{
-				//	// warn player to avoid
-				//	int iRating = 49;
-				//	if (iRating > iMessageRating)
-				//	{
-				//		iMessageRating = iRating;
-				//		eAdvisor = ADVISOR_MILITARY;
-				//		strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_WARPROJECTION_DEFEAT_PEACE");
-				//		strLoc << GC.getCivilizationInfo(GET_PLAYER(eOtherPlayer).getCivilizationType())->GetTextKey();
-				//	}
-				//}
 			}
 			break;
 			case WAR_PROJECTION_UNKNOWN:
@@ -656,11 +614,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << GET_PLAYER(eOtherPlayer).getCivilizationInfo().GetTextKey();
 				}
 
-				//}
-				//else
-				//{
-				//	// no warning for other states
-				//}
 			}
 			break;
 			case WAR_PROJECTION_GOOD:
@@ -678,19 +631,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << GET_PLAYER(eOtherPlayer).getCivilizationInfo().GetTextKey();
 				}
 
-				//}
-				//else
-				//{
-				//	// we could rough them up
-				//	int iRating = 48;
-				//	if (iRating > iMessageRating)
-				//	{
-				//		iMessageRating = iRating;
-				//		eAdvisor = ADVISOR_FOREIGN;
-				//		strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_WARPROJECTION_GOOD_PEACE");
-				//		strLoc << GC.getCivilizationInfo(GET_PLAYER(eOtherPlayer).getCivilizationType())->GetTextKey();
-				//	}
-				//}
 			}
 			break;
 			case WAR_PROJECTION_VERY_GOOD:
@@ -708,19 +648,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << GET_PLAYER(eOtherPlayer).getCivilizationInfo().GetTextKey();
 				}
 
-				//}
-				//else
-				//{
-				//	// we could take these guys
-				//	int iRating = 97;
-				//	if (iRating > iMessageRating)
-				//	{
-				//		iMessageRating = iRating;
-				//		eAdvisor = ADVISOR_FOREIGN;
-				//		strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_WARPROJECTION_VERY_GOOD_PEACE");
-				//		strLoc << GC.getCivilizationInfo(GET_PLAYER(eOtherPlayer).getCivilizationType())->GetTextKey();
-				//	}
-				//}
 			}
 			break;
 			}
@@ -1448,61 +1375,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
 				strLoc << GET_PLAYER(eEnemyPlayer).getCivilizationInfo().GetTextKey();
 			}
-			/*
-			else if (eQuest != NO_MINOR_CIV_QUEST_TYPE)
-			{
-				int iQuestData = pMinorCivAI->GetQuestData1(ePlayer, eQuest);
-
-				switch (eQuest)
-				{
-				case MINOR_CIV_QUEST_ROUTE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_ROUTE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_KILL_CAMP:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_KILL_CAMP");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_CONNECT_RESOURCE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_CONNECT_RESOURCE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getResourceInfo((ResourceTypes)iQuestData)->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_CONSTRUCT_WONDER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_CONSTRUCT_WONDER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getBuildingInfo((BuildingTypes)iQuestData)->GetDescription();
-					break;
-				case MINOR_CIV_QUEST_GREAT_PERSON:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_GREAT_PERSON");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getUnitInfo((UnitTypes)iQuestData)->GetDescription();
-					break;
-				case MINOR_CIV_QUEST_KILL_CITY_STATE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_KILL_CITY_STATE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getMinorCivInfo(GET_PLAYER((PlayerTypes)iQuestData).GetMinorCivAI()->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_FIND_PLAYER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_FIND_PLAYER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GET_PLAYER((PlayerTypes)iQuestData).getCivilizationInfo().GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_FIND_NATURAL_WONDER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_FIND_NATURAL_WONDER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				default:
-					CvAssertMsg(false, "No entry for this quest type!");
-					break;
-				}
-			}
-			else if (pMinorCivAI->GetTurnsSinceThreatenedByBarbarians() >= 0)
-			{
-				strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY_QUEST_CLEAR_BARBARIANS");
-				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-			}
-			*/
 			else
 			{
 				strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_ALLY");
@@ -1519,61 +1391,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
 				strLoc << GET_PLAYER(eEnemyPlayer).getCivilizationInfo().GetTextKey();
 			}
-			/*
-			else if (eQuest != NO_MINOR_CIV_QUEST_TYPE)
-			{
-				int iQuestData = pMinorCivAI->GetQuestData1(ePlayer, eQuest);
-
-				switch (eQuest)
-				{
-				case MINOR_CIV_QUEST_ROUTE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_ROUTE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_KILL_CAMP:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_KILL_CAMP");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_CONNECT_RESOURCE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_CONNECT_RESOURCE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getResourceInfo((ResourceTypes)iQuestData)->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_CONSTRUCT_WONDER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_CONSTRUCT_WONDER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getBuildingInfo((BuildingTypes)iQuestData)->GetDescription();
-					break;
-				case MINOR_CIV_QUEST_GREAT_PERSON:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_GREAT_PERSON");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getUnitInfo((UnitTypes)iQuestData)->GetDescription();
-					break;
-				case MINOR_CIV_QUEST_KILL_CITY_STATE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_KILL_CITY_STATE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getMinorCivInfo(GET_PLAYER((PlayerTypes)iQuestData).GetMinorCivAI()->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_FIND_PLAYER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_FIND_PLAYER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GET_PLAYER((PlayerTypes)iQuestData).getCivilizationInfo().GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_FIND_NATURAL_WONDER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_FIND_NATURAL_WONDER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				default:
-					CvAssertMsg(false, "No entry for this quest type!");
-					break;
-				}
-			}
-			else if (pMinorCivAI->GetTurnsSinceThreatenedByBarbarians() >= 0)
-			{
-				strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP_QUEST_CLEAR_BARBARIANS");
-				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-			}
-			*/
 			else
 			{
 				strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_ALMOST_LOST_CITY_STATE_FRIENDSHIP");
@@ -1589,70 +1406,10 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
 				strLoc << GET_PLAYER(eEnemyPlayer).getCivilizationInfo().GetTextKey();
 			}
-			/*
-			else if (eQuest != NO_MINOR_CIV_QUEST_TYPE)
-			{
-				int iQuestData = pMinorCivAI->GetQuestData1(ePlayer, eQuest);
-
-				switch (eQuest)
-				{
-				case MINOR_CIV_QUEST_ROUTE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_ROUTE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_KILL_CAMP:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_KILL_CAMP");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_CONNECT_RESOURCE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_CONNECT_RESOURCE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getResourceInfo((ResourceTypes)iQuestData)->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_CONSTRUCT_WONDER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_CONSTRUCT_WONDER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getBuildingInfo((BuildingTypes)iQuestData)->GetDescription();
-					break;
-				case MINOR_CIV_QUEST_GREAT_PERSON:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_GREAT_PERSON");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getUnitInfo((UnitTypes)iQuestData)->GetDescription();
-					break;
-				case MINOR_CIV_QUEST_KILL_CITY_STATE:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_KILL_CITY_STATE");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GC.getMinorCivInfo(GET_PLAYER((PlayerTypes)iQuestData).GetMinorCivAI()->GetMinorCivType())->GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_FIND_PLAYER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_FIND_PLAYER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					strLoc << GET_PLAYER((PlayerTypes)iQuestData).getCivilizationInfo().GetTextKey();
-					break;
-				case MINOR_CIV_QUEST_FIND_NATURAL_WONDER:
-					strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_FIND_NATURAL_WONDER");
-					strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-					break;
-				default:
-					CvAssertMsg(false, "No entry for this quest type!");
-					break;
-				}
-			}
-			else if (pMinorCivAI->GetTurnsSinceThreatenedByBarbarians() >= 0)
-			{
-				strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE_QUEST_CLEAR_BARBARIANS");
-				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-			}
-			*/
 			else
 			{
 				iMessageRating = 0;
 			}
-			//else
-			//{
-			//	strLoc = Localization::Lookup("TXT_KEY_DIPLOSTRATEGY_BEFRIEND_CITY_STATE");
-			//	strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
-			//}
 		}
 
 		if(iMessageRating > 0)
@@ -1702,11 +1459,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			}
 
 			BuildingClassTypes eScienceBuildingClass = NO_BUILDINGCLASS;
-#ifdef AUI_WARNING_FIXES
-			for (uint i = 0; i < GC.getNumBuildingClassInfos(); i++)
-#else
 			for(int i = 0; i < GC.getNumBuildingClassInfos(); i++)
-#endif
 			{
 				BuildingClassTypes eBuildingClass = (BuildingClassTypes)i;
 
@@ -1729,11 +1482,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			}
 
 			BuildingTypes eRecommendedResearchBuilding = NO_BUILDING;
-#ifdef AUI_WARNING_FIXES
-			for (uint i = 0; i < GC.getNumBuildingInfos(); i++)
-#else
 			for(int i = 0; i < GC.getNumBuildingInfos(); i++)
-#endif
 			{
 				BuildingTypes eBuildingType = (BuildingTypes)i;
 				CvBuildingEntry* pkEntry = GC.getBuildingInfo(eBuildingType);
@@ -1800,11 +1549,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			// if we don't have any of this resource
 			if(GET_PLAYER(ePlayer).getNumResourceTotal(eResource) < iNumOfResource)
 			{
-#ifdef AUI_WARNING_FIXES
-				for (uint iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
-#else
 				for(int iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
-#endif
 				{
 					BuildTypes eBuild = (BuildTypes)iBuild;
 					CvBuildInfo* pkBuild = GC.getBuildInfo(eBuild);
@@ -1901,11 +1646,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 	ResourceTypes eTradableResource = NO_RESOURCE;
 	PlayerTypes eTargetPlayer = NO_PLAYER;
 	TeamTypes ePlayerTeam = GET_PLAYER(ePlayer).getTeam();
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumResourceInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumResourceInfos(); i++)
-#endif
 	{
 		ResourceTypes eResource = (ResourceTypes)i;
 		CvResourceInfo* pResourceInfo = GC.getResourceInfo(eResource);
@@ -1946,11 +1687,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				continue;
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint k = 0; k < GC.getNumResourceInfos(); k++)
-#else
 			for(int k = 0; k < GC.getNumResourceInfos(); k++)
-#endif
 			{
 				ResourceTypes eTradebackResource = (ResourceTypes)k;
 				const CvResourceInfo* pkTradeResourceInfo = GC.getResourceInfo(eTradebackResource);

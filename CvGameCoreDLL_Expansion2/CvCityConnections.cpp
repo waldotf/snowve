@@ -53,11 +53,7 @@ void CvCityConnections::Init(CvPlayer* pPlayer)
 	ResizeRouteInfo(m_uiRouteInfosDimension);
 
 	m_aBuildingsAllowWaterRoutes.clear();
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.GetGameBuildings()->GetNumBuildings(); i++)
-#else
 	for(int i = 0; i < GC.GetGameBuildings()->GetNumBuildings(); i++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(i);
 		CvBuildingEntry* pkBuildingInfo = pkBuildingEntries->GetEntry(eBuilding);
@@ -82,9 +78,6 @@ void CvCityConnections::Uninit(void)
 		delete [] m_aRouteInfos;
 		m_aRouteInfos = NULL;
 	}
-#ifdef AUI_WARNING_FIXES
-	m_uiRouteInfosDimension = 0;
-#endif
 }
 
 /// Serialization read
@@ -286,11 +279,7 @@ void CvCityConnections::UpdateRouteInfo(void)
 
 	// pass 0 = can cities connect via water routes
 	// pass 1 = can cities connect via land and water routes
-#ifdef AUI_WARNING_FIXES
-	for (char iPass = 0; iPass < 2; iPass++)
-#else
 	for(int iPass = 0; iPass < 2; iPass++)
-#endif
 	{
 		if(iPass == 0 && !bAllowWaterRoutes)  // if in the first pass, we can't embark, skip
 		{
@@ -339,13 +328,8 @@ void CvCityConnections::UpdateRouteInfo(void)
 					continue;
 				}
 
-				// this path already has an existing route (usually water)
-				//if(pRouteInfo->m_cRouteState & (HAS_ANY_ROUTE | HAS_BEST_ROUTE | HAS_WATER_ROUTE))
-				//{
-				//	continue;
-				//}
 
-				pRouteInfo->m_cPassEval = iPass + 1;
+				pRouteInfo->m_cPassEval = (char)(iPass + 1);
 
 				if(iPass == 0)  // check water route
 				{

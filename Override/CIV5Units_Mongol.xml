@@ -4590,7 +4590,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP">
-			<Text>With this option enabled, the number of Harvest Festival and Goddess of the Hunt tiles on the map is revealed turn 0.</Text>
+			<Text>With this option enabled, the number of Goddess of the Hunt, Harvest Festival and Stone Circles tiles on each side is shown in the Map window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_REVEAL">
 			<Text>Strategics Reveal</Text>
@@ -4604,7 +4604,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
-			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
+			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles on each side is shown in the Map window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES">
 			<Text>Hide Enemy Scores</Text>
@@ -41604,7 +41604,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT"> 
 			<Text>
-				Unique Improvement available to Brunei. Available at Optics. This improvement may only be built on a water tile and next to at least 1 land tile. This improvement yields + 1 [ICON_CULTURE] Culture, +1 [ICON_GOLD] Gold and +1 [ICON_FOOD] Food. +1 [ICON_PRODUCTION] Production at the Astronomy Technology. 
+				Unique Improvement available to Brunei. Available at Guilds. May be built on Marsh and Flood Plains, and on water tiles adjacent to at least 3 land tiles (including Lakes). Yields +3 [ICON_PRODUCTION] Production. Gains +2 [ICON_PEACE] Faith at Theology, and +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through this improvement. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 
@@ -118221,7 +118221,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HOVERING_UNIT_HELP"> 
 			<Text>
-				Unit may pass over Mountains, but takes damage if ending its turn on a Mountain.
+				Unit may pass over Mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST"> 
@@ -120277,6 +120277,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED">
 			<Text>
 				Total Gold [ICON_GOLD] Generated
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALKINGSDAYS">
+			<Text>
+				Total Kingsdays
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -134411,7 +134416,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE"> 
 			<Text>
-				Upon discovery of Optics, +3 [ICON_PRODUCTION] Production from Lakes.
+				Purchasing a building or unit with [ICON_GOLD] Gold begins a [COLOR_POSITIVE_TEXT]We Love the King Day[ENDCOLOR] in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE_SHORT"> 
@@ -137350,7 +137355,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HELICOPTER_GUNSHIP"> 
 			<Text>
-				Unit specialized in fighting Modern Armor and Tanks. It is capable of hovering over mountains, but takes damage if ending its turn on one.
+				Unit specialized in fighting Modern Armor and Tanks. It is capable of hovering over mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HOPLITE"> 

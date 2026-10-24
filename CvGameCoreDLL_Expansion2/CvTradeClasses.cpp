@@ -29,11 +29,7 @@
 
 //	--------------------------------------------------------------------------------
 /// Default constructor
-#ifdef AUI_WARNING_FIXES
-CvGameTrade::CvGameTrade() : m_aaiTechDifference()
-#else
 CvGameTrade::CvGameTrade()
-#endif
 {
 	Reset();
 }
@@ -68,32 +64,18 @@ void CvGameTrade::Reset (void)
 	m_CurrentTemporaryPopupRoute.iPlotX = 0;
 	m_CurrentTemporaryPopupRoute.iPlotY = 0;
 	m_CurrentTemporaryPopupRoute.type = TRADE_CONNECTION_INTERNATIONAL;
-#ifdef AUI_WARNING_FIXES
-	ResetTechDifference();
-#endif
 }
 
 //	--------------------------------------------------------------------------------
 /// DoTurn
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvGameTrade::DoTurn(PlayerTypes eForPlayer)
-{
-	ResetTechDifference(eForPlayer);
-	BuildTechDifference(eForPlayer);
-#else
 void CvGameTrade::DoTurn (void)
 {
 	ResetTechDifference();
 	BuildTechDifference();
-#endif
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::CanCreateTradeRoute(const CvCity* pOriginCity, const CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType, bool bIgnoreExisting, bool bCheckPath /*= true*/) const
-#else
 bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType, bool bIgnoreExisting, bool bCheckPath /*= true*/)
-#endif
 {
 	if (pOriginCity == NULL)
 	{
@@ -133,22 +115,16 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 		if (eConnectionType == TRADE_CONNECTION_FOOD)
 		{
 			bool bAllowsFoodConnection = false;
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 			for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 			{
 				BuildingTypes eBuilding = (BuildingTypes)GET_PLAYER(pOriginCity->getOwner()).getCivilizationInfo().getCivilizationBuildings(iI);
 				if(eBuilding != NO_BUILDING)
 				{
 					CvBuildingEntry* pBuildingEntry = GC.GetGameBuildings()->GetEntry(eBuilding);
-#ifndef AUI_WARNING_FIXES
 					if (!pBuildingEntry)
 					{
 						continue;
 					}
-#endif
 
 					if (pBuildingEntry && pBuildingEntry->AllowsFoodTradeRoutes())
 					{
@@ -168,22 +144,16 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 		else if (eConnectionType == TRADE_CONNECTION_PRODUCTION)
 		{
 			bool bAllowsProductionConnection = false;
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 			for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 			{
 				BuildingTypes eBuilding = (BuildingTypes)GET_PLAYER(pOriginCity->getOwner()).getCivilizationInfo().getCivilizationBuildings(iI);
 				if(eBuilding != NO_BUILDING)
 				{
 					CvBuildingEntry* pBuildingEntry = GC.GetGameBuildings()->GetEntry(eBuilding);
-#ifndef AUI_WARNING_FIXES
 					if (!pBuildingEntry)
 					{
 						continue;
 					}
-#endif
 
 					if (pBuildingEntry && pBuildingEntry->AllowsProductionTradeRoutes())
 					{
@@ -245,11 +215,7 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::CanCreateTradeRoute(PlayerTypes eOriginPlayer, PlayerTypes eDestPlayer, DomainTypes eDomainRestriction) const
-#else
 bool CvGameTrade::CanCreateTradeRoute(PlayerTypes eOriginPlayer, PlayerTypes eDestPlayer, DomainTypes eDomainRestriction)
-#endif
 {
 	CvGameTrade* pGameTrade = GC.getGame().GetGameTrade();
 
@@ -319,21 +285,13 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	{
 		if (pOriginCity->isCoastal(0) && pDestCity->isCoastal(0))	// Both must be on the coast (a lake is ok)  A better check would be to see if they are adjacent to the same water body.
 		{
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-			bSuccess = GC.GetInternationalTradeRouteWaterFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer + (eDestPlayer << 8), false);
-#else
 			bSuccess = GC.GetInternationalTradeRouteWaterFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer, false);
-#endif
 			pPathfinderNode = GC.GetInternationalTradeRouteWaterFinder().GetLastNode();
 		}
 	}
 	else if (eDomain == DOMAIN_LAND)
 	{
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-		bSuccess = GC.GetInternationalTradeRouteLandFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer + (eDestPlayer << 8), false);
-#else
 		bSuccess = GC.GetInternationalTradeRouteLandFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer, false);
-#endif
 		pPathfinderNode = GC.GetInternationalTradeRouteLandFinder().GetLastNode();
 	}
 
@@ -378,15 +336,9 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 
 	// reveal all plots to the player who created the trade route
 	TeamTypes eOriginTeam = GET_PLAYER(eOriginPlayer).getTeam();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionPlotList::const_iterator it = m_aTradeConnections[iNewTradeRouteIndex].m_aPlotList.begin(); it != m_aTradeConnections[iNewTradeRouteIndex].m_aPlotList.end(); ++it)
-	{
-		GC.getMap().plot(it->m_iX, it->m_iY)->setRevealed(eOriginTeam, true, true);
-#else
 	for (uint ui = 0; ui < m_aTradeConnections[iNewTradeRouteIndex].m_aPlotList.size(); ui++)
 	{
 		GC.getMap().plot(m_aTradeConnections[iNewTradeRouteIndex].m_aPlotList[ui].m_iX, m_aTradeConnections[iNewTradeRouteIndex].m_aPlotList[ui].m_iY)->setRevealed(eOriginTeam, true, true);
-#endif
 	}
 
 	m_aTradeConnections[iNewTradeRouteIndex].m_iTradeUnitLocationIndex = 0;
@@ -400,9 +352,7 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	}
 	
 	int iTargetTurns = 30; // how many turns do we want the cycle to consume
-#ifdef NQ_TRADE_ROUTE_DURATION_SCALES_WITH_GAME_SPEED
 	iTargetTurns = iTargetTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
-#endif
 	int iCircuitsToComplete = 1; // how many circuits do we want this trade route to run to reach the target turns
 	if (iTurnsPerCircuit != 0)
 	{
@@ -463,18 +413,11 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsValidTradeRoutePath(const CvCity* pOriginCity, const CvCity* pDestCity, DomainTypes eDomain) const
-#else
 bool CvGameTrade::IsValidTradeRoutePath (CvCity* pOriginCity, CvCity* pDestCity, DomainTypes eDomain)
-#endif
 {
 	// AI_PERF_FORMAT("Trade-route-perf.csv", ("CvGameTrade::IsValidTradeRoutePath, Turn %03d, %s, %s, %d, %d, %s, %d, %d", GC.getGame().getElapsedGameTurns(), pOriginCity->GetPlayer()->getCivilizationShortDescription(), pOriginCity->getName().c_str(), pOriginCity->getX(), pOriginCity->getY(), pDestCity->getName().c_str(), pDestCity->getX(), pDestCity->getY()) );
 
 	PlayerTypes eOriginPlayer = pOriginCity->getOwner();
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-	PlayerTypes eDestPlayer = pDestCity->getOwner();
-#endif
 
 	int iOriginX = pOriginCity->getX();
 	int iOriginY = pOriginCity->getY();
@@ -487,21 +430,13 @@ bool CvGameTrade::IsValidTradeRoutePath (CvCity* pOriginCity, CvCity* pDestCity,
 	{
 		if (pOriginCity->isCoastal(0) && pDestCity->isCoastal(0))	// Both must be on the coast (a lake is ok)  A better check would be to see if they are adjacent to the same water body.
 		{
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-			bSuccess = GC.GetInternationalTradeRouteWaterFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer + (eDestPlayer << 8), false);
-#else
 			bSuccess = GC.GetInternationalTradeRouteWaterFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer, false);
-#endif
 			pPathfinderNode = GC.GetInternationalTradeRouteWaterFinder().GetLastNode();
 		}
 	}
 	else if (eDomain == DOMAIN_LAND)
 	{
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-		bSuccess = GC.GetInternationalTradeRouteLandFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer + (eDestPlayer << 8), false);
-#else
 		bSuccess = GC.GetInternationalTradeRouteLandFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer, false);
-#endif
 		pPathfinderNode = GC.GetInternationalTradeRouteLandFinder().GetLastNode();
 	}
 
@@ -528,11 +463,7 @@ bool CvGameTrade::IsValidTradeRoutePath (CvCity* pOriginCity, CvCity* pDestCity,
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-CvPlot* CvGameTrade::GetPlotAdjacentToWater(const CvPlot* pTargetLandPlot, const CvPlot* pFromLandPlot) const
-#else
 CvPlot* CvGameTrade::GetPlotAdjacentToWater (CvPlot* pTargetLandPlot, CvPlot* pFromLandPlot)
-#endif
 {
 	CvPlot* pCoastalPlot = NULL;
 	int iBestDistance = MAX_INT;
@@ -556,23 +487,12 @@ CvPlot* CvGameTrade::GetPlotAdjacentToWater (CvPlot* pTargetLandPlot, CvPlot* pF
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsDestinationExclusive(const TradeConnection& kTradeConnection) const
-{
-	const TradeConnection* pConnection = NULL;
-#else
 bool CvGameTrade::IsDestinationExclusive(const TradeConnection& kTradeConnection)
 {
 	TradeConnection* pConnection = NULL;
-#endif
-#ifdef AUI_ITERATORIZE
-	for (pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
 		pConnection = &(m_aTradeConnections[ui]);
-#endif
 		if (pConnection->m_iDestX == kTradeConnection.m_iDestX && pConnection->m_iDestY == kTradeConnection.m_iDestY)
 		{
 			// if we're double counting the same route, ignore
@@ -591,11 +511,7 @@ bool CvGameTrade::IsDestinationExclusive(const TradeConnection& kTradeConnection
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsConnectionInternational(const TradeConnection& kConnection) const
-#else
 bool CvGameTrade::IsConnectionInternational	(const TradeConnection& kConnection)
-#endif
 {
 	TeamTypes eOriginTeam = NO_TEAM;
 	TeamTypes eDestTeam = NO_TEAM;
@@ -614,36 +530,20 @@ bool CvGameTrade::IsConnectionInternational	(const TradeConnection& kConnection)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsCityConnectedToPlayer(const CvCity* pCity, PlayerTypes eOtherPlayer, bool bOnlyOwnedByCityOwner) const
-#else
 bool CvGameTrade::IsCityConnectedToPlayer (CvCity* pCity, PlayerTypes eOtherPlayer, bool bOnlyOwnedByCityOwner)
-#endif
 {
 	PlayerTypes eCityOwnerPlayer = pCity->getOwner();
 	int iCityX = pCity->getX();
 	int iCityY = pCity->getY();
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
 		
-#ifndef AUI_ITERATORIZE
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
-#endif
 
 		if (pConnection->m_eOriginOwner == eCityOwnerPlayer && pConnection->m_eDestOwner == eOtherPlayer)
 		{
@@ -665,35 +565,17 @@ bool CvGameTrade::IsCityConnectedToPlayer (CvCity* pCity, PlayerTypes eOtherPlay
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-void CvGameTrade::CopyPathIntoTradeConnection(const CvAStarNode* pNode, TradeConnection* pTradeConnection) const
-#else
 void CvGameTrade::CopyPathIntoTradeConnection (CvAStarNode* pNode, TradeConnection* pTradeConnection)
-#endif
 {
 	// beyond the origin player's trade range
-#ifndef AUI_TRADE_OPTIMIZE_COPY_PATH_INTO_TRADE_CONNECTION
 	int iPathSteps = 0;
-#endif
-#ifdef AUI_CONSTIFY
-	const CvAStarNode* pWalkingPath = pNode;
-#else
 	CvAStarNode* pWalkingPath = pNode;
-#endif
 	while (pWalkingPath)
 	{
-#ifdef AUI_TRADE_OPTIMIZE_COPY_PATH_INTO_TRADE_CONNECTION
-		TradeConnectionPlot kTradeConnectionPlot;
-		pTradeConnection->m_aPlotList.push_back(kTradeConnectionPlot);
-#else
 		iPathSteps++;
-#endif
 		pWalkingPath = pWalkingPath->m_pParent;
 	}
 
-#ifdef AUI_TRADE_OPTIMIZE_COPY_PATH_INTO_TRADE_CONNECTION
-	int iIndex = pTradeConnection->m_aPlotList.size();
-#else
 	pTradeConnection->m_aPlotList.clear();
 	for (int i = 0; i < iPathSteps; i++)
 	{
@@ -702,27 +584,17 @@ void CvGameTrade::CopyPathIntoTradeConnection (CvAStarNode* pNode, TradeConnecti
 	}
 
 	int iIndex = iPathSteps - 1;
-#endif
 	while (pNode != NULL)
 	{
-#ifdef AUI_TRADE_OPTIMIZE_COPY_PATH_INTO_TRADE_CONNECTION
-		iIndex--;
-#endif
 		pTradeConnection->m_aPlotList[iIndex].m_iX = pNode->m_iX;
 		pTradeConnection->m_aPlotList[iIndex].m_iY = pNode->m_iY;
 		pNode = pNode->m_pParent;
-#ifndef AUI_TRADE_OPTIMIZE_COPY_PATH_INTO_TRADE_CONNECTION
 		iIndex--;
-#endif
 	}
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetDomainModifierTimes100(DomainTypes eDomain) const
-#else
 int CvGameTrade::GetDomainModifierTimes100 (DomainTypes eDomain)
-#endif
 {
 	if (eDomain == DOMAIN_SEA)
 	{
@@ -735,27 +607,13 @@ int CvGameTrade::GetDomainModifierTimes100 (DomainTypes eDomain)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsPlayerConnectedToPlayer(PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer) const
-#else
 bool CvGameTrade::IsPlayerConnectedToPlayer (PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer)
-#endif
 {
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
 
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -774,29 +632,15 @@ bool CvGameTrade::IsPlayerConnectedToPlayer (PlayerTypes eFirstPlayer, PlayerTyp
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::CountNumPlayerConnectionsToPlayer(PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer) const
-#else
 int CvGameTrade::CountNumPlayerConnectionsToPlayer (PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer)
-#endif
 {
 	int iCount = 0;
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
 
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -815,32 +659,18 @@ int CvGameTrade::CountNumPlayerConnectionsToPlayer (PlayerTypes eFirstPlayer, Pl
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsCityConnectedToCity(const CvCity* pFirstCity, const CvCity* pSecondCity) const
-#else
 bool CvGameTrade::IsCityConnectedToCity (CvCity* pFirstCity, CvCity* pSecondCity)
-#endif
 {
 	int iFirstCityX = pFirstCity->getX();
 	int iFirstCityY = pFirstCity->getY();
 	int iSecondCityX = pSecondCity->getX();
 	int iSecondCityY = pSecondCity->getY();
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
 
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -859,32 +689,18 @@ bool CvGameTrade::IsCityConnectedToCity (CvCity* pFirstCity, CvCity* pSecondCity
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsCityConnectedFromCityToCity(const CvCity* pOriginCity, const CvCity* pDestCity) const
-#else
 bool CvGameTrade::IsCityConnectedFromCityToCity (CvCity* pOriginCity, CvCity* pDestCity)
-#endif
 {
 	int iFirstCityX = pOriginCity->getX();
 	int iFirstCityY = pOriginCity->getY();
 	int iSecondCityX = pDestCity->getX();
 	int iSecondCityY = pDestCity->getY();
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
 
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -899,31 +715,17 @@ bool CvGameTrade::IsCityConnectedFromCityToCity (CvCity* pOriginCity, CvCity* pD
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetNumTimesOriginCity(const CvCity* pCity, bool bOnlyInternational) const
-#else
 int CvGameTrade::GetNumTimesOriginCity (CvCity* pCity, bool bOnlyInternational)
-#endif
 {
 	int iCount = 0;
 	int iCityX = pCity->getX();
 	int iCityY = pCity->getY();
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
 
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -948,31 +750,17 @@ int CvGameTrade::GetNumTimesOriginCity (CvCity* pCity, bool bOnlyInternational)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetNumTimesDestinationCity(const CvCity* pCity, bool bOnlyInternational) const
-#else
 int CvGameTrade::GetNumTimesDestinationCity (CvCity* pCity, bool bOnlyInternational)
-#endif
 {
 	int iCount = 0;
 	int iCityX = pCity->getX();
 	int iCityY = pCity->getY();
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(m_aTradeConnections[ui]);
-#endif
 
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -997,11 +785,7 @@ int CvGameTrade::GetNumTimesDestinationCity (CvCity* pCity, bool bOnlyInternatio
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetEmptyTradeRouteIndex() const
-#else
 int CvGameTrade::GetEmptyTradeRouteIndex (void)
-#endif
 {
 	for (uint i = 0; i < m_aTradeConnections.size(); i++)
 	{
@@ -1015,11 +799,7 @@ int CvGameTrade::GetEmptyTradeRouteIndex (void)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsTradeRouteIndexEmpty(int iIndex) const
-#else
 bool CvGameTrade::IsTradeRouteIndexEmpty(int iIndex)
-#endif
 {
 	if (m_aTradeConnections[iIndex].m_iOriginX == -1 && m_aTradeConnections[iIndex].m_iOriginY == -1 && m_aTradeConnections[iIndex].m_iDestX == -1 && m_aTradeConnections[iIndex].m_iDestY == -1)
 	{
@@ -1063,11 +843,7 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	kTradeConnection.m_eOriginOwner = NO_PLAYER;
 	kTradeConnection.m_eDomain = NO_DOMAIN;
 	kTradeConnection.m_eConnectionType = NUM_TRADE_CONNECTION_TYPES;
-#ifdef AUI_WARNING_FIXES
-	kTradeConnection.m_iTradeUnitLocationIndex = MAX_UNSIGNED_INT;
-#else
 	kTradeConnection.m_iTradeUnitLocationIndex = -1;
-#endif
 	kTradeConnection.m_bTradeUnitMovingForward = false;
 	kTradeConnection.m_iCircuitsCompleted = 0;
 	kTradeConnection.m_iCircuitsToComplete = 0;
@@ -1088,43 +864,6 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	return true;
 }
 
-#ifdef AUI_ITERATORIZE
-TradeConnectionList::iterator CvGameTrade::GetEmptyTradeRouteIter()
-{
-	for (TradeConnectionList::iterator it = m_aTradeConnections.begin(); it != m_aTradeConnections.end(); ++it)
-	{
-		if (IsTradeRouteIndexEmpty(it))
-		{
-			return it;
-		}
-	}
-
-	return NULL;
-}
-
-TradeConnectionList::const_iterator CvGameTrade::GetEmptyTradeRouteIter() const
-{
-	for (TradeConnectionList::const_iterator it = m_aTradeConnections.begin(); it != m_aTradeConnections.end(); ++it)
-	{
-		if (IsTradeRouteIndexEmpty(it))
-		{
-			return it;
-		}
-	}
-
-	return NULL;
-}
-
-bool CvGameTrade::IsTradeRouteIndexEmpty(const TradeConnectionList::iterator it) const
-{
-	return (it == NULL || (it->m_iOriginX == -1 && it->m_iOriginY == -1 && it->m_iDestX == -1 && it->m_iDestY == -1));
-}
-
-bool CvGameTrade::IsTradeRouteIndexEmpty(const TradeConnectionList::const_iterator it) const
-{
-	return (it == NULL || (it->m_iOriginX == -1 && it->m_iOriginY == -1 && it->m_iDestX == -1 && it->m_iDestY == -1));
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 /// Called when a city changes hands
@@ -1238,11 +977,7 @@ void CvGameTrade::ClearAllCityStateTradeRoutes (void)
 
 //	--------------------------------------------------------------------------------
 /// Called when war is declared between teams
-#ifdef NQM_TEAM_TRADE_ROUTES_CANCELLED_NOT_DESTROYED_FOR_WAR_DEFENDER_ON_DOW
 void CvGameTrade::CancelTradeBetweenTeams(TeamTypes eTeam1, TeamTypes eTeam2, bool bReturnUnits)
-#else
-void CvGameTrade::CancelTradeBetweenTeams (TeamTypes eTeam1, TeamTypes eTeam2)
-#endif
 {
 	// there shouldn't be trade routes between the same team
 	if (eTeam1 == eTeam2)
@@ -1261,7 +996,6 @@ void CvGameTrade::CancelTradeBetweenTeams (TeamTypes eTeam1, TeamTypes eTeam2)
 		TeamTypes eDestTeam = GET_PLAYER(m_aTradeConnections[ui].m_eDestOwner).getTeam();
 		if ((eOriginTeam == eTeam1 && eDestTeam == eTeam2) || (eOriginTeam == eTeam2 && eDestTeam == eTeam1)) 
 		{
-#ifdef NQM_TEAM_TRADE_ROUTES_CANCELLED_NOT_DESTROYED_FOR_WAR_DEFENDER_ON_DOW
 			if (bReturnUnits)
 			{
 				UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain);
@@ -1271,13 +1005,11 @@ void CvGameTrade::CancelTradeBetweenTeams (TeamTypes eTeam1, TeamTypes eTeam2)
 					GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).initUnit(eUnitType, m_aTradeConnections[ui].m_iOriginX, m_aTradeConnections[ui].m_iOriginY, UNITAI_TRADE_UNIT);
 				}
 			}
-#endif
 			EmptyTradeRoute(ui);
 		}
 	}
 }
 
-#ifdef NQM_TEAM_TRADE_ROUTES_CANCELLED_NOT_DESTROYED_FOR_WAR_DEFENDER_ON_DOW
 // This invalides trade routes (i.e. cancels them and sends their units back) instead of destroying them
 void CvGameTrade::InvalidateTradeBetweenTeams(TeamTypes eOriginTeam, TeamTypes eDestinationTeam)
 {
@@ -1308,7 +1040,6 @@ void CvGameTrade::InvalidateTradeBetweenTeams(TeamTypes eOriginTeam, TeamTypes e
 		}
 	}
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 // when war is declared, both sides plunder each others trade routes for cash!
@@ -1391,37 +1122,21 @@ void CvGameTrade::DoAutoWarPlundering(TeamTypes eTeam1, TeamTypes eTeam2)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetNumTradeRoutesInPlot(const CvPlot* pPlot) const
-#else
 int CvGameTrade::GetNumTradeRoutesInPlot (CvPlot* pPlot)
-#endif
 {
 	int iResult = 0;
 	int iX = pPlot->getX();
 	int iY = pPlot->getY();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
 		if (IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
 
-#ifdef AUI_ITERATORIZE
-		for (TradeConnectionPlotList::const_iterator it = pConnection->m_aPlotList.begin(); it != pConnection->m_aPlotList.end(); ++it)
-		{
-			if (it->m_iX == iX && it->m_iY == iY)
-#else
 		for (uint uiPlot = 0; uiPlot < m_aTradeConnections[ui].m_aPlotList.size(); uiPlot++)
 		{
 			if (m_aTradeConnections[ui].m_aPlotList[uiPlot].m_iX == iX && m_aTradeConnections[ui].m_aPlotList[uiPlot].m_iY == iY)
-#endif
 			{
 				iResult++;
 			}
@@ -1433,11 +1148,7 @@ int CvGameTrade::GetNumTradeRoutesInPlot (CvPlot* pPlot)
 
 //	--------------------------------------------------------------------------------
 /// GetIndexFromID
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetIndexFromID(int iID) const
-#else
 int CvGameTrade::GetIndexFromID (int iID)
-#endif
 {
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
@@ -1452,11 +1163,7 @@ int CvGameTrade::GetIndexFromID (int iID)
 
 //	--------------------------------------------------------------------------------
 /// GetOwnerFromID
-#ifdef AUI_CONSTIFY
-PlayerTypes CvGameTrade::GetOwnerFromID(int iID) const
-#else
 PlayerTypes CvGameTrade::GetOwnerFromID (int iID)
-#endif
 {
 	int iIndex = GetIndexFromID(iID);
 	if (iIndex < -1)
@@ -1469,11 +1176,7 @@ PlayerTypes CvGameTrade::GetOwnerFromID (int iID)
 
 //	--------------------------------------------------------------------------------
 /// GetDestFromID
-#ifdef AUI_CONSTIFY
-PlayerTypes CvGameTrade::GetDestFromID(int iID) const
-#else
 PlayerTypes CvGameTrade::GetDestFromID (int iID)
-#endif
 {
 	int iIndex = GetIndexFromID(iID);
 	if (iIndex < -1)
@@ -1484,7 +1187,6 @@ PlayerTypes CvGameTrade::GetDestFromID (int iID)
 	return m_aTradeConnections[iIndex].m_eDestOwner;
 }
 
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 //	--------------------------------------------------------------------------------
 /// GetDomainFromID
 DomainTypes CvGameTrade::GetDomainFromID (int iID)
@@ -1497,15 +1199,10 @@ DomainTypes CvGameTrade::GetDomainFromID (int iID)
 
 	return m_aTradeConnections[iIndex].m_eDomain;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 /// GetIndexFromUnitID
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetIndexFromUnitID(int iUnitID, PlayerTypes eOwner) const
-#else
 int CvGameTrade::GetIndexFromUnitID(int iUnitID, PlayerTypes eOwner)
-#endif
 {
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 		if (m_aTradeConnections[ui].m_unitID == iUnitID && m_aTradeConnections[ui].m_eOriginOwner == eOwner)
@@ -1515,21 +1212,11 @@ int CvGameTrade::GetIndexFromUnitID(int iUnitID, PlayerTypes eOwner)
 
 //	--------------------------------------------------------------------------------
 /// Is this unit id used? This indicates that this unit is automated
-#ifdef AUI_CONSTIFY
-bool CvGameTrade::IsUnitIDUsed(int iUnitID) const
-#else
 bool CvGameTrade::IsUnitIDUsed (int iUnitID)
-#endif
 {
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = m_aTradeConnections.begin(); pConnection != m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pConnection->m_unitID == iUnitID)
-#else
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
 		if (m_aTradeConnections[ui].m_unitID == iUnitID)
-#endif
 		{
 			return true;
 		}
@@ -1567,25 +1254,6 @@ CvCity* CvGameTrade::GetDestCity(const TradeConnection& kTradeConnection)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvGameTrade::ResetTechDifference(PlayerTypes eForPlayer)
-{
-	if (eForPlayer == NO_PLAYER)
-	{
-		for (uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
-		{
-			for (uint ui2 = 0; ui2 < MAX_MAJOR_CIVS; ui2++)
-			{
-				m_aaiTechDifference[ui][ui2] = -1; // undefined
-			}
-		}
-	}
-	else
-	{
-		for (uint ui2 = 0; ui2 < MAX_MAJOR_CIVS; ui2++)
-		{
-			m_aaiTechDifference[eForPlayer][ui2] = -1; // undefined
-#else
 void CvGameTrade::ResetTechDifference ()
 {
 	for (uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
@@ -1593,17 +1261,12 @@ void CvGameTrade::ResetTechDifference ()
 		for (uint ui2 = 0; ui2 < MAX_MAJOR_CIVS; ui2++)
 		{
 			m_aaiTechDifference[ui][ui2] = -1; // undefined
-#endif
 		}
 	}
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvGameTrade::BuildTechDifference(PlayerTypes eForPlayer)
-#else
 void CvGameTrade::BuildTechDifference ()
-#endif
 {
 	if(GC.getGame().isOption(GAMEOPTION_NO_SCIENCE))
 	{
@@ -1611,86 +1274,6 @@ void CvGameTrade::BuildTechDifference ()
 	}
 
 	// for each major civ
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	if (eForPlayer == NO_PLAYER)
-	{
-		for (uint uiPlayer1 = 0; uiPlayer1 < MAX_MAJOR_CIVS; uiPlayer1++)
-		{
-			PlayerTypes ePlayer1 = (PlayerTypes)uiPlayer1;
-			TeamTypes eTeam1 = GET_PLAYER(ePlayer1).getTeam();
-
-			for (uint uiPlayer2 = 0; uiPlayer2 < MAX_MAJOR_CIVS; uiPlayer2++)
-			{
-				PlayerTypes ePlayer2 = (PlayerTypes)uiPlayer2;
-				TeamTypes eTeam2 = GET_PLAYER(ePlayer2).getTeam();
-
-				if (eTeam1 == eTeam2)
-				{
-					m_aaiTechDifference[uiPlayer1][uiPlayer2] = 0;
-				}
-				else if (!GET_PLAYER(ePlayer1).isAlive() || !GET_PLAYER(ePlayer2).isAlive())
-				{
-					m_aaiTechDifference[uiPlayer1][uiPlayer2] = 0;
-				}
-				else
-				{
-					int iTechDifference = 0;
-
-					CvPlayerTechs* pPlayerTechs = GET_PLAYER(ePlayer1).GetPlayerTechs();
-					for (uint iTechLoop = 0; iTechLoop < pPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-					{
-						TechTypes eTech = (TechTypes)iTechLoop;
-						bool bPlayer1Knows = GET_TEAM(eTeam1).GetTeamTechs()->HasTech(eTech);
-						bool bPlayer2Knows = GET_TEAM(eTeam2).GetTeamTechs()->HasTech(eTech);
-						if (bPlayer2Knows && !bPlayer1Knows)
-						{
-							iTechDifference++;
-						}
-					}
-
-					m_aaiTechDifference[uiPlayer1][uiPlayer2] = iTechDifference;
-				}
-			}
-		}
-	}
-	else
-	{
-		TeamTypes eTeam1 = GET_PLAYER(eForPlayer).getTeam();
-
-		for (uint uiPlayer2 = 0; uiPlayer2 < MAX_MAJOR_CIVS; uiPlayer2++)
-		{
-			PlayerTypes ePlayer2 = (PlayerTypes)uiPlayer2;
-			TeamTypes eTeam2 = GET_PLAYER(ePlayer2).getTeam();
-
-			if (eTeam1 == eTeam2)
-			{
-				m_aaiTechDifference[eForPlayer][uiPlayer2] = 0;
-			}
-			else if (!GET_PLAYER(eForPlayer).isAlive() || !GET_PLAYER(ePlayer2).isAlive())
-			{
-				m_aaiTechDifference[eForPlayer][uiPlayer2] = 0;
-			}
-			else
-			{
-				int iTechDifference = 0;
-
-				CvPlayerTechs* pPlayerTechs = GET_PLAYER(eForPlayer).GetPlayerTechs();
-				for (uint iTechLoop = 0; iTechLoop < pPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-				{
-					TechTypes eTech = (TechTypes)iTechLoop;
-					bool bPlayer1Knows = GET_TEAM(eTeam1).GetTeamTechs()->HasTech(eTech);
-					bool bPlayer2Knows = GET_TEAM(eTeam2).GetTeamTechs()->HasTech(eTech);
-					if (bPlayer2Knows && !bPlayer1Knows)
-					{
-						iTechDifference++;
-					}
-				}
-
-				m_aaiTechDifference[eForPlayer][uiPlayer2] = iTechDifference;
-			}
-		}
-	}
-#else
 	for (uint uiPlayer1 = 0; uiPlayer1 < MAX_MAJOR_CIVS; uiPlayer1++)
 	{
 		PlayerTypes ePlayer1 = (PlayerTypes)uiPlayer1;
@@ -1714,11 +1297,7 @@ void CvGameTrade::BuildTechDifference ()
 				int iTechDifference = 0;
 				
 				CvPlayerTechs* pPlayerTechs = GET_PLAYER(ePlayer1).GetPlayerTechs();
-#ifdef AUI_WARNING_FIXES
-				for (uint iTechLoop = 0; iTechLoop < pPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#else
 				for(int iTechLoop = 0; iTechLoop < pPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#endif
 				{
 					TechTypes eTech = (TechTypes)iTechLoop;
 					bool bPlayer1Knows = GET_TEAM(eTeam1).GetTeamTechs()->HasTech(eTech);
@@ -1733,15 +1312,10 @@ void CvGameTrade::BuildTechDifference ()
 			}
 		}
 	}
-#endif
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvGameTrade::GetTechDifference(PlayerTypes ePlayer, PlayerTypes ePlayer2) const
-#else
 int CvGameTrade::GetTechDifference (PlayerTypes ePlayer, PlayerTypes ePlayer2)
-#endif
 {
 	if(GC.getGame().isOption(GAMEOPTION_NO_SCIENCE))
 	{
@@ -1812,11 +1386,7 @@ bool CvGameTrade::StepUnit (int iIndex)
 
 	// if the unit needs to turn around
 	TradeConnection &kTradeConnection = m_aTradeConnections[iIndex];
-#ifdef AUI_WARNING_FIXES
-	bool bAtEndGoingForward = (kTradeConnection.m_bTradeUnitMovingForward && kTradeConnection.m_iTradeUnitLocationIndex + 1 >= kTradeConnection.m_aPlotList.size());
-#else
 	bool bAtEndGoingForward = (kTradeConnection.m_bTradeUnitMovingForward && kTradeConnection.m_iTradeUnitLocationIndex >= ((int)kTradeConnection.m_aPlotList.size() - 1));
-#endif
 	bool bAtEndGoingBackward = (!kTradeConnection.m_bTradeUnitMovingForward && kTradeConnection.m_iTradeUnitLocationIndex <= 0);
 	if (bAtEndGoingForward || bAtEndGoingBackward)
 	{
@@ -1891,34 +1461,19 @@ void CvGameTrade::CreateVis(int iIndex)
 }
 
 //	----------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-CvUnit* CvGameTrade::GetVis(uint iIndex) const
-{
-	CvAssertMsg(iIndex < m_aTradeConnections.size(), "iIndex out of bounds");
-	if (iIndex >= m_aTradeConnections.size())
-#else
 CvUnit* CvGameTrade::GetVis(int iIndex)
 {
 	CvAssertMsg(iIndex >= 0 && iIndex < (int)m_aTradeConnections.size(), "iIndex out of bounds");
 	if (iIndex < 0 || iIndex >= (int)m_aTradeConnections.size())
-#endif
 	{
 		return NULL;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	const TradeConnection& kTradeConnection = m_aTradeConnections[iIndex];
-#else
 	TradeConnection& kTradeConnection = m_aTradeConnections[iIndex];
-#endif
 	if (kTradeConnection.m_unitID != -1)
 	{
-#ifdef AUI_WARNING_FIXES
-		return GET_PLAYER(kTradeConnection.m_eOriginOwner).getUnit(kTradeConnection.m_unitID);
-#else
 		CvPlayer& kPlayer = GET_PLAYER(kTradeConnection.m_eOriginOwner);
 		return kPlayer.getUnit(kTradeConnection.m_unitID);
-#endif
 	}
 
 	return NULL;
@@ -1952,35 +1507,15 @@ void CvGameTrade::DisplayTemporaryPopupTradeRoute(int iDestX, int iDestY, TradeC
 		}
 	}
 
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-	PlayerTypes eDestPlayer = NO_PLAYER;
-	CvPlot* pDestPlot = GC.getMap().plot(iDestX, iDestY);
-	if (pDestPlot)
-	{
-		CvCity* pDestCity = pDestPlot->getPlotCity();
-		if (pDestCity)
-		{
-			eDestPlayer = pDestCity->getOwner();
-		}
-	}
-#endif
 
 	switch (eDomain)
 	{
 	case DOMAIN_LAND:
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-		bSuccess = GC.GetInternationalTradeRouteLandFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer + (eDestPlayer << 8), false);
-#else
 		bSuccess = GC.GetInternationalTradeRouteLandFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer, false);
-#endif
 		pPathfinderNode = GC.GetInternationalTradeRouteLandFinder().GetLastNode();
 		break;
 	case DOMAIN_SEA:
-#ifdef AUI_ASTAR_TRADE_ROUTE_COST_TILE_OWNERSHIP_PREFS
-		bSuccess = GC.GetInternationalTradeRouteWaterFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer + (eDestPlayer << 8), false);
-#else
 		bSuccess = GC.GetInternationalTradeRouteWaterFinder().GeneratePath(iOriginX, iOriginY, iDestX, iDestY, eOriginPlayer, false);
-#endif
 		pPathfinderNode = GC.GetInternationalTradeRouteWaterFinder().GetLastNode();
 		break;
 	}
@@ -2162,38 +1697,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvGameTrade& readFrom)
 	saveTo << uiVersion;
 
 	saveTo << readFrom.m_aTradeConnections.size();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator it = readFrom.m_aTradeConnections.begin(); it != readFrom.m_aTradeConnections.end(); ++it)
-	{
-		saveTo << it->m_iID;
-
-		saveTo << it->m_iOriginX;
-		saveTo << it->m_iOriginY;
-		saveTo << it->m_iDestX;
-		saveTo << it->m_iDestY;
-		saveTo << it->m_eOriginOwner;
-		saveTo << it->m_eDestOwner;
-		saveTo << (int)it->m_eDomain;
-		saveTo << (int)it->m_eConnectionType;
-		saveTo << it->m_iTradeUnitLocationIndex;
-		saveTo << it->m_bTradeUnitMovingForward;
-		saveTo << it->m_unitID;
-		saveTo << it->m_iCircuitsCompleted;
-		saveTo << it->m_iCircuitsToComplete;
-		saveTo << it->m_iTurnRouteComplete;
-
-		saveTo << it->m_aPlotList.size();
-		for (TradeConnectionPlotList::const_iterator it2 = it->m_aPlotList.begin(); it2 != it->m_aPlotList.end(); ++it2)
-		{
-			saveTo << it2->m_iX;
-			saveTo << it2->m_iY;
-		}
-
-		for (uint ui = 0; ui < NUM_YIELD_TYPES; ui++)
-		{
-			saveTo << it->m_aiOriginYields[ui];
-			saveTo << it->m_aiDestYields[ui];
-#else
 	for (uint ui = 0; ui < readFrom.m_aTradeConnections.size(); ui++)
 	{
 		saveTo << readFrom.m_aTradeConnections[ui].m_iID;
@@ -2224,7 +1727,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvGameTrade& readFrom)
 		{
 			saveTo << readFrom.m_aTradeConnections[ui].m_aiOriginYields[ui2];
 			saveTo << readFrom.m_aTradeConnections[ui].m_aiDestYields[ui2];
-#endif
 		}
 	}
 
@@ -2332,11 +1834,7 @@ void CvPlayerTrade::MoveUnits (void)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	if (bAsOriginPlayer)
 	{
@@ -2391,11 +1889,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionGPTValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer, bool bOriginCity) const
-#else
 int CvPlayerTrade::GetTradeConnectionGPTValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer, bool bOriginCity)
-#endif
 {
 	if (bAsOriginPlayer)
 	{
@@ -2448,11 +1942,7 @@ int CvPlayerTrade::GetTradeConnectionGPTValueTimes100(const TradeConnection& kTr
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionResourceValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionResourceValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	if (bAsOriginPlayer)
 	{
@@ -2479,11 +1969,7 @@ int CvPlayerTrade::GetTradeConnectionResourceValueTimes100(const TradeConnection
 				}
 
 				int iValue = 0;
-#ifdef AUI_WARNING_FIXES
-				for (uint i = 0; i < GC.getNumResourceInfos(); i++)
-#else
 				for(int i = 0; i < GC.getNumResourceInfos(); i++)
-#endif
 				{
 					ResourceTypes eResource = (ResourceTypes)i;
 					const CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
@@ -2516,11 +2002,7 @@ int CvPlayerTrade::GetTradeConnectionResourceValueTimes100(const TradeConnection
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionYourBuildingValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionYourBuildingValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	// this only applies to international trade routes, so otherwise, buzz off!
 	if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection))
@@ -2552,11 +2034,7 @@ int CvPlayerTrade::GetTradeConnectionYourBuildingValueTimes100(const TradeConnec
 	if (bAsOriginPlayer)
 	{
 		CvCity* pOriginCity = CvGameTrade::GetOriginCity(kTradeConnection);
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingTypes eBuilding = (BuildingTypes)GET_PLAYER(pOriginCity->getOwner()).getCivilizationInfo().getCivilizationBuildings(iI);
 			if(eBuilding != NO_BUILDING)
@@ -2597,11 +2075,7 @@ int CvPlayerTrade::GetTradeConnectionYourBuildingValueTimes100(const TradeConnec
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionTheirBuildingValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionTheirBuildingValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	// this only applies to international trade routes, so otherwise, buzz off!
 	if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection))
@@ -2660,11 +2134,7 @@ int CvPlayerTrade::GetTradeConnectionTheirBuildingValueTimes100(const TradeConne
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionExclusiveValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield) const
-#else
 int CvPlayerTrade::GetTradeConnectionExclusiveValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield)
-#endif
 {
 	// unnecessary code to make it compile for now
 	if (eYield != NO_YIELD)
@@ -2684,11 +2154,7 @@ int CvPlayerTrade::GetTradeConnectionExclusiveValueTimes100(const TradeConnectio
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionPolicyValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield) const
-#else
 int CvPlayerTrade::GetTradeConnectionPolicyValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield)
-#endif
 {
 	// unnecessary code to make it compile for now
 	if (eYield != NO_YIELD)
@@ -2752,11 +2218,7 @@ int CvPlayerTrade::GetTradeConnectionPolicyValueTimes100(const TradeConnection& 
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionOtherTraitValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionOtherTraitValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	int iValue = 0;
 	if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_INTERNATIONAL)
@@ -2771,11 +2233,7 @@ int CvPlayerTrade::GetTradeConnectionOtherTraitValueTimes100(const TradeConnecti
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield) const
-#else
 int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield)
-#endif
 {
 	// unnecessary code to make it compile for now
 	if (eYield != NO_YIELD)
@@ -2787,11 +2245,7 @@ int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConn
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	// unnecessary code to make it compile for now
 	if (eYield != NO_YIELD)
@@ -2834,11 +2288,7 @@ int CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100(const TradeConne
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
-#else
 int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
-#endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 	int iValue = 0;
@@ -2871,10 +2321,6 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 
 					int iModifier = 100;
 					int iDomainModifier = GetTradeConnectionDomainValueModifierTimes100(kTradeConnection, eYield);
-#ifdef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
-					iValue *= iDomainModifier + 100;
-					iValue /= 100;
-#endif
 					int iOriginRiverModifier = GetTradeConnectionRiverValueModifierTimes100(kTradeConnection, eYield, bAsOriginPlayer);
 
 					iValue = iBaseValue;
@@ -2887,9 +2333,7 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 					//iValue += iPolicyBonus;
 					iValue += iTraitBonus;
 
-#ifndef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
 					iModifier += iDomainModifier;
-#endif
 					iModifier += iOriginRiverModifier;
 
 					iValue *= iModifier;
@@ -2926,10 +2370,6 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 
 						int iModifier = 100;
 						int iDomainModifier = GetTradeConnectionDomainValueModifierTimes100(kTradeConnection, eYield);
-#ifdef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
-						iValue *= iDomainModifier + 100;
-						iValue /= 100;
-#endif
 						int iDestRiverModifier = GetTradeConnectionRiverValueModifierTimes100(kTradeConnection, eYield, false);
 						int iTraitBonus = GetTradeConnectionOtherTraitValueTimes100(kTradeConnection, eYield, false);
 
@@ -2938,9 +2378,7 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 						iValue += iTheirBuildingBonus;
 						iValue += iTraitBonus;
 
-#ifndef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
 						iModifier += iDomainModifier;
-#endif
 						iModifier += iDestRiverModifier;
 
 						iValue *= iModifier;
@@ -2982,26 +2420,16 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 
 					int iModifier = 100;
 					int iDomainModifier = GetTradeConnectionDomainValueModifierTimes100(kTradeConnection, eYield);
-#ifdef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
-					iValue *= iDomainModifier + 100;
-					iValue /= 100;
-#else
 					iModifier += iDomainModifier;
-#endif
 					iModifier += GET_PLAYER(kTradeConnection.m_eDestOwner).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INTERNAL_TRADE_MODIFIER);
 					iValue *= iModifier;
 					iValue /= 100;
-#ifdef FRUITY_TRADITION_LANDED_ELITE
-					iValue += GET_PLAYER(kTradeConnection.m_eDestOwner).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INTERNAL_TRADE_FOOD_YIELD_CHANGE);
-#endif
 				}
 
-#ifdef NQ_INTERNAL_TRADE_ROUTE_PRODUCTION_YIELD_CHANGE_FROM_POLICIES
 				if (eYield == YIELD_PRODUCTION)
 				{
 					iValue += GET_PLAYER(kTradeConnection.m_eDestOwner).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INTERNAL_TRADE_PRODUCTION_YIELD_CHANGE);
 				}
-#endif
 
 				break;
 			case TRADE_CONNECTION_PRODUCTION:
@@ -3014,25 +2442,12 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 
 					int iModifier = 100;
 					int iDomainModifier = GetTradeConnectionDomainValueModifierTimes100(kTradeConnection, eYield);
-#ifdef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
-					iValue *= iDomainModifier + 100;
-					iValue /= 100;
-#else
 					iModifier += iDomainModifier;
-#endif
 					iModifier += GET_PLAYER(kTradeConnection.m_eDestOwner).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INTERNAL_TRADE_MODIFIER);
 					iValue *= iModifier;
 					iValue /= 100;
-#ifdef NQ_INTERNAL_TRADE_ROUTE_PRODUCTION_YIELD_CHANGE_FROM_POLICIES
 					iValue += GET_PLAYER(kTradeConnection.m_eDestOwner).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INTERNAL_TRADE_PRODUCTION_YIELD_CHANGE);
-#endif
 				}
-#ifdef FRUITY_TRADITION_LANDED_ELITE
-				if (eYield == YIELD_FOOD)
-				{
-					iValue = GET_PLAYER(kTradeConnection.m_eDestOwner).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INTERNAL_TRADE_FOOD_YIELD_CHANGE);
-				}
-#endif
 
 				break;
 			}
@@ -3046,17 +2461,11 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 void CvPlayerTrade::UpdateTradeConnectionValues (void)
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
 
 		if (pTrade->IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -3080,32 +2489,18 @@ void CvPlayerTrade::UpdateTradeConnectionValues (void)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeValuesAtCityTimes100(const CvCity *const pCity, YieldTypes eYield) const
-#else
 int CvPlayerTrade::GetTradeValuesAtCityTimes100 (const CvCity *const pCity, YieldTypes eYield)
-#endif
 {
 	int iResult = 0;
 	int iCityX = pCity->getX();
 	int iCityY = pCity->getY();
 
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#endif
 
 		if (pTrade->IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -3131,29 +2526,15 @@ int CvPlayerTrade::GetTradeValuesAtCityTimes100 (const CvCity *const pCity, Yiel
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetAllTradeValueTimes100(YieldTypes eYield) const
-#else
 int CvPlayerTrade::GetAllTradeValueTimes100 (YieldTypes eYield)
-#endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 	int iTotal = 0;
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#endif
 
 		if (pTrade->IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -3173,29 +2554,15 @@ int CvPlayerTrade::GetAllTradeValueTimes100 (YieldTypes eYield)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetAllTradeValueFromPlayerTimes100(YieldTypes eYield, PlayerTypes ePlayer) const
-#else
 int CvPlayerTrade::GetAllTradeValueFromPlayerTimes100 (YieldTypes eYield, PlayerTypes ePlayer)
-#endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 	int iTotal = 0;
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#endif
 
 		if (pTrade->IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
@@ -3215,22 +2582,14 @@ int CvPlayerTrade::GetAllTradeValueFromPlayerTimes100 (YieldTypes eYield, Player
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::IsConnectedToPlayer(PlayerTypes eOtherPlayer) const
-#else
 bool CvPlayerTrade::IsConnectedToPlayer(PlayerTypes eOtherPlayer)
-#endif
 {
 	return GC.getGame().GetGameTrade()->IsPlayerConnectedToPlayer(m_pPlayer->GetID(), eOtherPlayer);
 }
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::CanCreateTradeRoute(const CvCity* pOriginCity, const CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType, bool bIgnoreExisting, bool bCheckPath /* = true */) const
-#else
 bool CvPlayerTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType, bool bIgnoreExisting, bool bCheckPath /* = true */)
-#endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 
@@ -3256,11 +2615,7 @@ bool CvPlayerTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, 
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::CanCreateTradeRoute(PlayerTypes eOtherPlayer, DomainTypes eDomain) const
-#else
 bool CvPlayerTrade::CanCreateTradeRoute(PlayerTypes eOtherPlayer, DomainTypes eDomain)
-#endif
 {
 	CvGameTrade* pGameTrade = GC.getGame().GetGameTrade();
 
@@ -3293,11 +2648,7 @@ bool CvPlayerTrade::CanCreateTradeRoute(PlayerTypes eOtherPlayer, DomainTypes eD
 
 //	--------------------------------------------------------------------------------
 //	Can the player create any trade routes in the domain, even with itself.
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::CanCreateTradeRoute(DomainTypes eDomain) const
-#else
 bool CvPlayerTrade::CanCreateTradeRoute(DomainTypes eDomain)
-#endif
 {
 	CvGameTrade* pGameTrade = GC.getGame().GetGameTrade();
 
@@ -3368,25 +2719,15 @@ bool CvPlayerTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Dom
 		bool bConnectedToChina = false;
 		bool bConnectedToIndia = false;
 
-#ifdef AUI_ITERATORIZE
-		for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-		{
-			if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 		CvGameTrade* pGameTrade = GC.getGame().GetGameTrade();
 		for (uint ui = 0; ui < pGameTrade->m_aTradeConnections.size(); ui++)
 		{
 			if (pGameTrade->IsTradeRouteIndexEmpty(ui))
-#endif
 			{
 				continue;
 			}
 
-#ifdef AUI_ITERATORIZE
-			TradeConnection kConnection = *pConnection;
-#else
 			TradeConnection kConnection = pGameTrade->m_aTradeConnections[ui];
-#endif
 			if (kConnection.m_eOriginOwner != m_pPlayer->GetID())
 			{
 				continue;
@@ -3429,11 +2770,7 @@ bool CvPlayerTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Dom
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-TradeConnection* CvPlayerTrade::GetTradeConnection(const CvCity* pOriginCity, const CvCity* pDestCity)
-#else
 TradeConnection* CvPlayerTrade::GetTradeConnection(CvCity* pOriginCity, CvCity* pDestCity)
-#endif
 {
 	int iOriginX = pOriginCity->getX();
 	int iOriginY = pOriginCity->getY();
@@ -3441,14 +2778,9 @@ TradeConnection* CvPlayerTrade::GetTradeConnection(CvCity* pOriginCity, CvCity* 
 	int iDestY = pDestCity->getY();
 
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#endif
 		if (pConnection->m_eOriginOwner == m_pPlayer->GetID())
 		{
 			if (pConnection->m_iOriginX == iOriginX && pConnection->m_iOriginY == iOriginY && pConnection->m_iDestX == iDestX && pConnection->m_iDestY == iDestY)
@@ -3462,26 +2794,13 @@ TradeConnection* CvPlayerTrade::GetTradeConnection(CvCity* pOriginCity, CvCity* 
 }
 
 //Returns the number of city state trade routes connected to a city
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetNumberOfCityStateTradeRoutes() const
-#else
 int CvPlayerTrade::GetNumberOfCityStateTradeRoutes()
-#endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 	int iNumConnections = 0;
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#else
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[ui]);
-#endif
-#endif
 
 		if (pConnection->m_eOriginOwner == m_pPlayer->GetID())
 		{
@@ -3496,27 +2815,13 @@ int CvPlayerTrade::GetNumberOfCityStateTradeRoutes()
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::IsPreviousTradeRoute(const CvCity* pOriginCity, const CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType) const
-#else
 bool CvPlayerTrade::IsPreviousTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType)
-#endif
 {
 	int iOriginCityX = pOriginCity->getX();
 	int iOriginCityY = pOriginCity->getY();
 	int iDestCityX = pDestCity->getX();
 	int iDestCityY = pDestCity->getY();
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator it = m_aRecentlyExpiredConnections.begin(); it != m_aRecentlyExpiredConnections.end(); ++it)
-	{
-		if (it->m_iOriginX == iOriginCityX &&
-			it->m_iOriginY == iOriginCityY &&
-			it->m_iDestX == iDestCityX &&
-			it->m_iDestY == iDestCityY &&
-			it->m_eDomain == eDomain &&
-			it->m_eConnectionType == eConnectionType)
-#else
 	for (uint ui = 0; ui < m_aRecentlyExpiredConnections.size(); ui++)
 	{
 		if (m_aRecentlyExpiredConnections[ui].m_iOriginX == iOriginCityX &&
@@ -3525,7 +2830,6 @@ bool CvPlayerTrade::IsPreviousTradeRoute(CvCity* pOriginCity, CvCity* pDestCity,
 			m_aRecentlyExpiredConnections[ui].m_iDestY == iDestCityY &&
 			m_aRecentlyExpiredConnections[ui].m_eDomain == eDomain &&
 			m_aRecentlyExpiredConnections[ui].m_eConnectionType == eConnectionType) 
-#endif
 		{
 			return true;
 		}
@@ -3535,11 +2839,7 @@ bool CvPlayerTrade::IsPreviousTradeRoute(CvCity* pOriginCity, CvCity* pDestCity,
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetNumPotentialConnections(const CvCity* pFromCity, DomainTypes eDomain) const
-#else
 int CvPlayerTrade::GetNumPotentialConnections (CvCity* pFromCity, DomainTypes eDomain)
-#endif
 {
 	CvGameTrade* pGameTrade = GC.getGame().GetGameTrade();
 
@@ -3588,11 +2888,7 @@ int CvPlayerTrade::GetNumPotentialConnections (CvCity* pFromCity, DomainTypes eD
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<int> CvPlayerTrade::GetTradeUnitsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound, bool bExcludingMe, bool bOnlyWar) const
-#else
 std::vector<int> CvPlayerTrade::GetTradeUnitsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound, bool bExcludingMe, bool bOnlyWar)
-#endif
 {
 	std::vector<int> aiTradeConnectionIDs;
 
@@ -3607,20 +2903,10 @@ std::vector<int> CvPlayerTrade::GetTradeUnitsAtPlot(const CvPlot* pPlot, bool bF
 	TeamTypes eMyTeam = m_pPlayer->getTeam();
 
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint uiConnection = 0; uiConnection < pTrade->m_aTradeConnections.size(); uiConnection++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(pTrade->m_aTradeConnections[uiConnection]);
-#else
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[uiConnection]);
-#endif
 		if (pTrade->IsTradeRouteIndexEmpty(uiConnection))
-#endif
 		{
 			continue;
 		}
@@ -3658,11 +2944,7 @@ std::vector<int> CvPlayerTrade::GetTradeUnitsAtPlot(const CvPlot* pPlot, bool bF
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<int> CvPlayerTrade::GetTradePlotsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound, bool bExcludingMe, bool bOnlyWar) const
-#else
 std::vector<int> CvPlayerTrade::GetTradePlotsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound, bool bExcludingMe, bool bOnlyWar)
-#endif
 {
 	std::vector<int> aiTradeConnectionIDs;
 
@@ -3677,20 +2959,10 @@ std::vector<int> CvPlayerTrade::GetTradePlotsAtPlot(const CvPlot* pPlot, bool bF
 	TeamTypes eMyTeam = m_pPlayer->getTeam();
 
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint uiConnection = 0; uiConnection < pTrade->m_aTradeConnections.size(); uiConnection++)
 	{
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pConnection = &(pTrade->m_aTradeConnections[uiConnection]);
-#else
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[uiConnection]);
-#endif
 		if (pTrade->IsTradeRouteIndexEmpty(uiConnection))
-#endif
 		{
 			continue;
 		}
@@ -3713,15 +2985,9 @@ std::vector<int> CvPlayerTrade::GetTradePlotsAtPlot(const CvPlot* pPlot, bool bF
 			continue;
 		}
 
-#ifdef AUI_ITERATORIZE
-		for (TradeConnectionPlotList::const_iterator it = pConnection->m_aPlotList.begin(); it != pConnection->m_aPlotList.end(); ++it)
-		{
-			if (it->m_iX == iX && it->m_iY == iY)
-#else
 		for (uint ui = 0; ui < pConnection->m_aPlotList.size(); ui++)
 		{
 			if (pConnection->m_aPlotList[ui].m_iX == iX && pConnection->m_aPlotList[ui].m_iY == iY)
-#endif
 			{
 				aiTradeConnectionIDs.push_back(pConnection->m_iID);
 				if (bFailAtFirstFound)
@@ -3741,21 +3007,13 @@ std::vector<int> CvPlayerTrade::GetTradePlotsAtPlot(const CvPlot* pPlot, bool bF
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<int> CvPlayerTrade::GetOpposingTradeUnitsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound) const
-#else
 std::vector<int> CvPlayerTrade::GetOpposingTradeUnitsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound)
-#endif
 {
 	return GetTradeUnitsAtPlot(pPlot, bFailAtFirstFound, true, false);
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::ContainsOpposingPlayerTradeUnit(const CvPlot* pPlot) const
-#else
 bool CvPlayerTrade::ContainsOpposingPlayerTradeUnit(const CvPlot* pPlot)
-#endif
 {
 	std::vector<int> aiTradeConnectionIDs;
 	aiTradeConnectionIDs = GetOpposingTradeUnitsAtPlot(pPlot, true);
@@ -3770,21 +3028,13 @@ bool CvPlayerTrade::ContainsOpposingPlayerTradeUnit(const CvPlot* pPlot)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<int> CvPlayerTrade::GetEnemyTradeUnitsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound) const
-#else
 std::vector<int> CvPlayerTrade::GetEnemyTradeUnitsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound)
-#endif
 {
 	return GetTradeUnitsAtPlot(pPlot, bFailAtFirstFound, true, true);
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::ContainsEnemyTradeUnit(const CvPlot* pPlot) const
-#else
 bool CvPlayerTrade::ContainsEnemyTradeUnit(const CvPlot* pPlot)
-#endif
 {
 	std::vector<int> aiTradeConnectionIDs;
 	aiTradeConnectionIDs = GetEnemyTradeUnitsAtPlot(pPlot, true);
@@ -3799,21 +3049,13 @@ bool CvPlayerTrade::ContainsEnemyTradeUnit(const CvPlot* pPlot)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<int> CvPlayerTrade::GetEnemyTradePlotsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound) const
-#else
 std::vector<int> CvPlayerTrade::GetEnemyTradePlotsAtPlot(const CvPlot* pPlot, bool bFailAtFirstFound)
-#endif
 {
 	return GetTradePlotsAtPlot(pPlot, bFailAtFirstFound, true, true);
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::ContainsEnemyTradePlot(const CvPlot* pPlot) const
-#else
 bool CvPlayerTrade::ContainsEnemyTradePlot(const CvPlot* pPlot)
-#endif
 {
 	std::vector<int> aiTradeConnectionIDs;
 	aiTradeConnectionIDs = GetEnemyTradePlotsAtPlot(pPlot, true);
@@ -4034,11 +3276,7 @@ bool CvPlayerTrade::PlunderTradeRoute(int iTradeConnectionID)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeRouteRange(DomainTypes eDomain, const CvCity* pOriginCity) const
-#else
 int CvPlayerTrade::GetTradeRouteRange (DomainTypes eDomain, CvCity* pOriginCity)
-#endif
 {
 	int iRange = 0;
 
@@ -4074,11 +3312,7 @@ int CvPlayerTrade::GetTradeRouteRange (DomainTypes eDomain, CvCity* pOriginCity)
 	CvTechEntry* pTechInfo = NULL; 
 
 	int iExtendedRange = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < pMyPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < pMyPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#endif
 	{
 		TechTypes eTech = (TechTypes)iTechLoop;
 		if (!pMyTeamTechs->HasTech(eTech))
@@ -4095,11 +3329,7 @@ int CvPlayerTrade::GetTradeRouteRange (DomainTypes eDomain, CvCity* pOriginCity)
 	}
 	
 	int iRangeModifier = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		BuildingTypes eBuilding = (BuildingTypes)GET_PLAYER(pOriginCity->getOwner()).getCivilizationInfo().getCivilizationBuildings(iI);
 		if(eBuilding != NO_BUILDING)
@@ -4132,11 +3362,7 @@ int CvPlayerTrade::GetTradeRouteRange (DomainTypes eDomain, CvCity* pOriginCity)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeRouteSpeed(DomainTypes eDomain) const
-#else
 int CvPlayerTrade::GetTradeRouteSpeed (DomainTypes eDomain)
-#endif
 {
 	switch (eDomain)
 	{
@@ -4153,11 +3379,7 @@ int CvPlayerTrade::GetTradeRouteSpeed (DomainTypes eDomain)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-uint CvPlayerTrade::GetNumTradeRoutesPossible() const
-#else
 uint CvPlayerTrade::GetNumTradeRoutesPossible (void)
-#endif
 {
 	int iNumRoutes = 0;
 
@@ -4174,11 +3396,7 @@ uint CvPlayerTrade::GetNumTradeRoutesPossible (void)
 	if (pMyPlayerTechEntries == NULL)
 		return 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < pMyPlayerTechEntries->GetNumTechs(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < pMyPlayerTechEntries->GetNumTechs(); iTechLoop++)
-#endif
 	{
 		TechTypes eTech = (TechTypes)iTechLoop;
 		if (!pMyTeamTechs->HasTech(eTech))
@@ -4194,25 +3412,19 @@ uint CvPlayerTrade::GetNumTradeRoutesPossible (void)
 		}
 	}
 
-#ifdef NQ_EXTRA_TRADE_ROUTES_FROM_BELIEF
 	ReligionTypes eFoundedReligion = GC.getGame().GetGameReligions()->GetFounderBenefitsReligion(m_pPlayer->GetID());
 	if (eFoundedReligion && eFoundedReligion != NO_RELIGION)
 	{
 		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eFoundedReligion, NO_PLAYER);
 		iNumRoutes += pReligion->m_Beliefs.GetExtraTradeRoutes();
 	}
-#endif
 
 	CvCivilizationInfo& kCivInfo = m_pPlayer->getCivilizationInfo();
 	int iLoop = 0;
 	CvCity* pLoopCity;
 	for(pLoopCity = m_pPlayer->firstCity(&iLoop); pLoopCity != NULL; pLoopCity = m_pPlayer->nextCity(&iLoop))
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingTypes eBuilding = (BuildingTypes)kCivInfo.getCivilizationBuildings(iI);
 			if(eBuilding != NO_BUILDING)
@@ -4246,11 +3458,7 @@ uint CvPlayerTrade::GetNumTradeRoutesPossible (void)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetNumTradeRoutesUsed(bool bContinueTraining) const
-#else
 int CvPlayerTrade::GetNumTradeRoutesUsed (bool bContinueTraining)
-#endif
 {
 	int iReturnValue = 0;
 	int iLoop;
@@ -4280,16 +3488,11 @@ int CvPlayerTrade::GetNumTradeRoutesUsed (bool bContinueTraining)
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetNumTradeRoutesRemaining(bool bContinueTraining) const
-#else
 int CvPlayerTrade::GetNumTradeRoutesRemaining (bool bContinueTraining)
-#endif
 {
 	return (GetNumTradeRoutesPossible() - GetNumTradeRoutesUsed(bContinueTraining));
 }
 
-#ifdef NQ_FAITH_PER_FOREIGN_TRADE_ROUTE
 //	--------------------------------------------------------------------------------
 int CvPlayerTrade::GetNumForeignTradeRoutes(PlayerTypes ePlayer)
 {
@@ -4309,46 +3512,25 @@ int CvPlayerTrade::GetNumForeignTradeRoutes(PlayerTypes ePlayer)
 	}
 	return iResult;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetNumDifferentTradingPartners() const
-#else
 int CvPlayerTrade::GetNumDifferentTradingPartners (void)
-#endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 
-#ifdef AUI_TRADE_FIX_GET_NUM_DIFFERENT_TRADING_PARTNERS_USES_ARRAY
-	bool abConnections[MAX_CIV_PLAYERS] = {};
-#else
 	std::vector<bool> abConnections;
 	abConnections.resize(MAX_CIV_PLAYERS, false);
-#endif
 
 	int iResult = 0;
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator pTradeConnection = pTrade->m_aTradeConnections.begin(); pTradeConnection != pTrade->m_aTradeConnections.end(); ++pTradeConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pTradeConnection))
-#else
 	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
 	{
 		if (pTrade->IsTradeRouteIndexEmpty(ui))
-#endif
 		{
 			continue;
 		}
 
-#ifndef AUI_ITERATORIZE
-#ifdef AUI_CONSTIFY
-		const TradeConnection* pTradeConnection = &(pTrade->m_aTradeConnections[ui]);
-#else
 		TradeConnection* pTradeConnection = &(pTrade->m_aTradeConnections[ui]);
-#endif
-#endif
 		if (pTradeConnection->m_eOriginOwner == pTradeConnection->m_eDestOwner)
 		{
 			continue;
@@ -4380,44 +3562,20 @@ int CvPlayerTrade::GetNumDifferentTradingPartners (void)
 void CvPlayerTrade::UpdateTradeConnectionWasPlundered()
 {
 	int iTurnsUntilForget = 30;
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionWasPlunderedList::iterator it = m_aTradeConnectionWasPlundered.begin(); it != m_aTradeConnectionWasPlundered.end(); ++it)
-	{
-		if ((it->m_iTurnPlundered + iTurnsUntilForget) <= GC.getGame().getGameTurn())
-		{
-			// erasing entry to make sure vector doesn't get bigger than it should
-			m_aTradeConnectionWasPlundered.erase(it);
-			--it;
-#else
 	for (uint ui = 0; ui < m_aTradeConnectionWasPlundered.size(); ui++)
 	{
 		if ((m_aTradeConnectionWasPlundered[ui].m_iTurnPlundered + iTurnsUntilForget) <= GC.getGame().getGameTurn())
 		{
 			// setting turn plundered to -1 to flag it as not counting
 			m_aTradeConnectionWasPlundered[ui].m_iTurnPlundered = -1;
-#endif
 		}
 	}
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvPlayerTrade::AddTradeConnectionWasPlundered(const TradeConnection& kTradeConnection)
-#else
 void CvPlayerTrade::AddTradeConnectionWasPlundered(const TradeConnection kTradeConnection)
-#endif
 {
 	bool bAdded = false;
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionWasPlunderedList::iterator it = m_aTradeConnectionWasPlundered.begin(); it != m_aTradeConnectionWasPlundered.end(); ++it)
-	{
-		if (it->m_kTradeConnection.m_iOriginX == kTradeConnection.m_iOriginX &&
-			it->m_kTradeConnection.m_iOriginY == kTradeConnection.m_iOriginY &&
-			it->m_kTradeConnection.m_iDestX == kTradeConnection.m_iDestX &&
-			it->m_kTradeConnection.m_iDestY == kTradeConnection.m_iDestY)
-		{
-			it->m_iTurnPlundered = GC.getGame().getGameTurn();
-#else
 	for (uint ui = 0; ui < m_aTradeConnectionWasPlundered.size(); ui++)
 	{
 		if (m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iOriginX == kTradeConnection.m_iOriginX &&
@@ -4426,7 +3584,6 @@ void CvPlayerTrade::AddTradeConnectionWasPlundered(const TradeConnection kTradeC
 			m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iDestY   == kTradeConnection.m_iDestY)
 		{
 			m_aTradeConnectionWasPlundered[ui].m_iTurnPlundered = GC.getGame().getGameTurn();
-#endif
 			bAdded = true;
 			break;
 		}
@@ -4435,36 +3592,16 @@ void CvPlayerTrade::AddTradeConnectionWasPlundered(const TradeConnection kTradeC
 	if (!bAdded)
 	{
 		TradeConnectionWasPlundered kWasPlundered;
-#ifdef AUI_ITERATORIZE
-		m_aTradeConnectionWasPlundered.push_back(kWasPlundered);
-		const TradeConnectionWasPlunderedList::iterator it = m_aTradeConnectionWasPlundered.end() - 1;
-		it->m_kTradeConnection = kTradeConnection;
-		it->m_iTurnPlundered = GC.getGame().getGameTurn();
-#else
 		uint uiIndex = m_aTradeConnectionWasPlundered.size();
 		m_aTradeConnectionWasPlundered.push_back(kWasPlundered);
 		m_aTradeConnectionWasPlundered[uiIndex].m_kTradeConnection = kTradeConnection;
 		m_aTradeConnectionWasPlundered[uiIndex].m_iTurnPlundered = GC.getGame().getGameTurn();
-#endif
 	}
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-bool CvPlayerTrade::CheckTradeConnectionWasPlundered(const TradeConnection& kTradeConnection) const
-#else
 bool CvPlayerTrade::CheckTradeConnectionWasPlundered(const TradeConnection& kTradeConnection)
-#endif
 {
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionWasPlunderedList::const_iterator it = m_aTradeConnectionWasPlundered.begin(); it != m_aTradeConnectionWasPlundered.end(); ++it)
-	{
-		if (it->m_kTradeConnection.m_iOriginX == kTradeConnection.m_iOriginX &&
-			it->m_kTradeConnection.m_iOriginY == kTradeConnection.m_iOriginY &&
-			it->m_kTradeConnection.m_iDestX == kTradeConnection.m_iDestX &&
-			it->m_kTradeConnection.m_iDestY == kTradeConnection.m_iDestY &&
-			it->m_iTurnPlundered != -1)
-#else
 	for (uint ui = 0; ui < m_aTradeConnectionWasPlundered.size(); ui++)
 	{
 		if (m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iOriginX == kTradeConnection.m_iOriginX &&
@@ -4472,7 +3609,6 @@ bool CvPlayerTrade::CheckTradeConnectionWasPlundered(const TradeConnection& kTra
 			m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iDestX   == kTradeConnection.m_iDestX &&
 			m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iDestY   == kTradeConnection.m_iDestY &&
 			m_aTradeConnectionWasPlundered[ui].m_iTurnPlundered != -1)
-#endif
 		{
 			return true;
 		}
@@ -4498,11 +3634,7 @@ UnitTypes CvPlayerTrade::GetTradeUnit (DomainTypes eDomain)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<CvString> CvPlayerTrade::GetPlotToolTips(CvPlot* pPlot) const
-#else
 std::vector<CvString> CvPlayerTrade::GetPlotToolTips (CvPlot* pPlot)
-#endif
 {
 	std::vector<CvString> aToolTips;
 
@@ -4520,22 +3652,14 @@ std::vector<CvString> CvPlayerTrade::GetPlotToolTips (CvPlot* pPlot)
 
 	Localization::String strResult;
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint uiConnection = 0; uiConnection < pTrade->m_aTradeConnections.size(); uiConnection++)
 	{
 		if (pTrade->IsTradeRouteIndexEmpty(uiConnection))
-#endif
 		{
 			continue;
 		}
 
-#ifndef AUI_ITERATORIZE
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[uiConnection]);
-#endif
 
 		bool bDisplayInfo = false;
 		if (pConnection->m_eOriginOwner == ePlayer || pConnection->m_eDestOwner == ePlayer)
@@ -4569,7 +3693,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotToolTips (CvPlot* pPlot)
 					// (if major to minor)
 					// Kyoto (Japan) ~~ Monaco (City-State)
 
-					if (uiPlotIndex == pConnection->m_iTradeUnitLocationIndex)
+					if (uiPlotIndex == (uint)pConnection->m_iTradeUnitLocationIndex)
 					{
 						if (pConnection->m_eDomain == DOMAIN_LAND)
 						{
@@ -4614,11 +3738,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotToolTips (CvPlot* pPlot)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips(CvPlot* pPlot) const
-#else
 std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
-#endif
 {
 	std::vector<CvString> aToolTips;
 
@@ -4636,22 +3756,14 @@ std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
 
 	Localization::String strResult;
 
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator pConnection = pTrade->m_aTradeConnections.begin(); pConnection != pTrade->m_aTradeConnections.end(); ++pConnection)
-	{
-		if (pTrade->IsTradeRouteIndexEmpty(pConnection))
-#else
 	for (uint uiConnection = 0; uiConnection < pTrade->m_aTradeConnections.size(); uiConnection++)
 	{
 		if (pTrade->IsTradeRouteIndexEmpty(uiConnection))
-#endif
 		{
 			continue;
 		}
 
-#ifndef AUI_ITERATORIZE
 		TradeConnection* pConnection = &(pTrade->m_aTradeConnections[uiConnection]);
-#endif
 
 		bool bDisplayInfo = false;
 		if (pConnection->m_eOriginOwner == ePlayer || pConnection->m_eDestOwner == ePlayer)
@@ -4678,34 +3790,21 @@ std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
 				{
 					pOriginCity = GC.getMap().plot(pConnection->m_iOriginX, pConnection->m_iOriginY)->getPlotCity();
 					pDestCity = GC.getMap().plot(pConnection->m_iDestX, pConnection->m_iDestY)->getPlotCity();
-					if (uiPlotIndex == pConnection->m_iTradeUnitLocationIndex)
+					if (uiPlotIndex == (uint)pConnection->m_iTradeUnitLocationIndex)
 					{
-#ifdef AUI_WARNING_FIXES
-						CvUnitEntry* pTradeUnitInfo = GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain));
-#endif
 						Localization::String strLine;
 						if(strcmp(GET_PLAYER(pConnection->m_eOriginOwner).getNickName(), "") != 0)
 						{
 							strLine = Localization::Lookup("TXT_KEY_MULTIPLAYER_UNIT_TT");
 							strLine << GET_PLAYER(pConnection->m_eOriginOwner).getNickName();
 							strLine << GET_PLAYER(pConnection->m_eOriginOwner).getCivilizationAdjectiveKey();
-#ifdef AUI_WARNING_FIXES
-							if (pTradeUnitInfo)
-								strLine << pTradeUnitInfo->GetDescription();
-#else
 							strLine << GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain))->GetDescription();
-#endif
 						}
 						else
 						{
 							strLine = Localization::Lookup("TXT_KEY_PLOTROLL_UNIT_DESCRIPTION_CIV");
 							strLine << GET_PLAYER(pConnection->m_eOriginOwner).getCivilizationAdjectiveKey();
-#ifdef AUI_WARNING_FIXES
-							if (pTradeUnitInfo)
-								strLine << pTradeUnitInfo->GetDescription();
-#else
 							strLine << GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain))->GetDescription();
-#endif
 						}
 
 						
@@ -4828,26 +3927,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerTrade& readFrom)
 	saveTo << uiVersion;
 
 	saveTo << readFrom.m_aRecentlyExpiredConnections.size();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::const_iterator it = readFrom.m_aRecentlyExpiredConnections.begin(); it != readFrom.m_aRecentlyExpiredConnections.end(); ++it)
-	{
-		saveTo << it->m_iID;
-
-		saveTo << it->m_iOriginX;
-		saveTo << it->m_iOriginY;
-		saveTo << it->m_iDestX;
-		saveTo << it->m_iDestY;
-		saveTo << it->m_eOriginOwner;
-		saveTo << it->m_eDestOwner;
-		saveTo << (int)it->m_eDomain;
-		saveTo << (int)it->m_eConnectionType;
-		saveTo << it->m_iTradeUnitLocationIndex;
-		saveTo << it->m_bTradeUnitMovingForward;
-		saveTo << it->m_unitID;
-		saveTo << it->m_iCircuitsCompleted;
-		saveTo << it->m_iCircuitsToComplete;
-		saveTo << it->m_iTurnRouteComplete;
-#else
 	for (uint ui = 0; ui < readFrom.m_aRecentlyExpiredConnections.size(); ui++)
 	{
 		saveTo << readFrom.m_aRecentlyExpiredConnections[ui].m_iID;
@@ -4866,30 +3945,9 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerTrade& readFrom)
 		saveTo << readFrom.m_aRecentlyExpiredConnections[ui].m_iCircuitsCompleted;
 		saveTo << readFrom.m_aRecentlyExpiredConnections[ui].m_iCircuitsToComplete;
 		saveTo << readFrom.m_aRecentlyExpiredConnections[ui].m_iTurnRouteComplete;
-#endif
 	}
 
 	saveTo << readFrom.m_aTradeConnectionWasPlundered.size();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionWasPlunderedList::const_iterator it = readFrom.m_aTradeConnectionWasPlundered.begin(); it != readFrom.m_aTradeConnectionWasPlundered.end(); ++it)
-	{
-		saveTo << it->m_iTurnPlundered;
-
-		saveTo << it->m_kTradeConnection.m_iOriginX;
-		saveTo << it->m_kTradeConnection.m_iOriginY;
-		saveTo << it->m_kTradeConnection.m_iDestX;
-		saveTo << it->m_kTradeConnection.m_iDestY;
-		saveTo << it->m_kTradeConnection.m_eOriginOwner;
-		saveTo << it->m_kTradeConnection.m_eDestOwner;
-		saveTo << (int)it->m_kTradeConnection.m_eDomain;
-		saveTo << (int)it->m_kTradeConnection.m_eConnectionType;
-		saveTo << it->m_kTradeConnection.m_iTradeUnitLocationIndex;
-		saveTo << it->m_kTradeConnection.m_bTradeUnitMovingForward;
-		saveTo << it->m_kTradeConnection.m_unitID;
-		saveTo << it->m_kTradeConnection.m_iCircuitsCompleted;
-		saveTo << it->m_kTradeConnection.m_iCircuitsToComplete;
-		saveTo << it->m_kTradeConnection.m_iTurnRouteComplete;
-#else
 	for (uint ui = 0; ui < readFrom.m_aTradeConnectionWasPlundered.size(); ui++)
 	{
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_iTurnPlundered;
@@ -4908,7 +3966,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerTrade& readFrom)
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iCircuitsCompleted;
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iCircuitsToComplete;
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iTurnRouteComplete;
-#endif
 	}
 
 	return saveTo;
@@ -4919,9 +3976,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerTrade& readFrom)
 //=====================================
 /// Constructor
 CvTradeAI::CvTradeAI(void):
-#ifdef AUI_WARNING_FIXES
-	m_iRemovableValue(0),
-#endif
 m_pPlayer(NULL)
 {
 }
@@ -5063,11 +4117,7 @@ void CvTradeAI::GetAvailableTR(TradeConnectionList& aTradeConnectionList)
 }
 
 /// Score TR
-#ifdef AUI_CONSTIFY
-int CvTradeAI::ScoreInternationalTR(const TradeConnection& kTradeConnection) const
-#else
 int CvTradeAI::ScoreInternationalTR (const TradeConnection& kTradeConnection)
-#endif
 {
 	// don't evaluate other trade types
 	if (kTradeConnection.m_eConnectionType != TRADE_CONNECTION_INTERNATIONAL)
@@ -5187,11 +4237,7 @@ int CvTradeAI::ScoreInternationalTR (const TradeConnection& kTradeConnection)
 }
 
 /// Score Food TR
-#ifdef AUI_CONSTIFY
-int CvTradeAI::ScoreFoodTR(const TradeConnection& kTradeConnection, const CvCity* pSmallestCity) const
-#else
 int CvTradeAI::ScoreFoodTR (const TradeConnection& kTradeConnection, CvCity* pSmallestCity)
-#endif
 {
 	if (kTradeConnection.m_eConnectionType != TRADE_CONNECTION_FOOD)
 	{
@@ -5248,11 +4294,7 @@ int CvTradeAI::ScoreFoodTR (const TradeConnection& kTradeConnection, CvCity* pSm
 }
 
 /// Score Production TR
-#ifdef AUI_CONSTIFY
-int CvTradeAI::ScoreProductionTR(const TradeConnection& kTradeConnection, std::vector<const CvCity*>& aTargetCityList) const
-#else
 int CvTradeAI::ScoreProductionTR (const TradeConnection& kTradeConnection, std::vector<CvCity*> aTargetCityList)
-#endif
 {
 	// only consider production trades
 	if (kTradeConnection.m_eConnectionType != TRADE_CONNECTION_PRODUCTION)
@@ -5268,15 +4310,9 @@ int CvTradeAI::ScoreProductionTR (const TradeConnection& kTradeConnection, std::
 
 	// if we're not going to a target production city, ignore
 	bool bValidTarget = false;
-#ifdef AUI_ITERATORIZE
-	for (std::vector<const CvCity*>::iterator it = aTargetCityList.begin(); it != aTargetCityList.end(); ++it)
-	{
-		if (kTradeConnection.m_iDestX == (*it)->getX() && kTradeConnection.m_iDestY == (*it)->getY())
-#else
 	for (uint ui = 0; ui < aTargetCityList.size(); ui++)
 	{
 		if (kTradeConnection.m_iDestX == aTargetCityList[ui]->getX() && kTradeConnection.m_iDestY == aTargetCityList[ui]->getY())
-#endif
 		{
 			bValidTarget = true;
 			break;
@@ -5380,19 +4416,11 @@ void CvTradeAI::PrioritizeTradeRoutes(TradeConnectionList& aTradeConnectionList)
 		if (pSmallestCity)
 		{
 			aFoodSortedTR.clear();
-#ifdef AUI_ITERATORIZE
-			for (TradeConnectionList::iterator it = aTradeConnectionList.begin(); it != aTradeConnectionList.end(); ++it)
-			{
-				TRSortElement kElement;
-				kElement.m_kTradeConnection = *it;
-				kElement.m_iScore = ScoreFoodTR(*it, pSmallestCity);
-#else
 			for (uint ui = 0; ui < aTradeConnectionList.size(); ui++)
 			{
 				TRSortElement kElement;
 				kElement.m_kTradeConnection = aTradeConnectionList[ui];
 				kElement.m_iScore = ScoreFoodTR(aTradeConnectionList[ui], pSmallestCity);
-#endif
 				if (kElement.m_iScore > 0)
 				{
 					aFoodSortedTR.push_back(kElement);
@@ -5406,11 +4434,7 @@ void CvTradeAI::PrioritizeTradeRoutes(TradeConnectionList& aTradeConnectionList)
 	// PRODUCTION PRODUCTION PRODUCTION PRODUCTION
 	// - Search for wonder city
 	// - Search for spaceship city
-#ifdef AUI_CONSTIFY
-	std::vector<const CvCity*> apProductionTargetCities;
-#else
 	std::vector<CvCity*> apProductionTargetCities;
-#endif
 	CvCity* pWonderCity = m_pPlayer->GetCitySpecializationAI()->GetWonderBuildCity();
 	if (pWonderCity)
 	{
@@ -5436,19 +4460,11 @@ void CvTradeAI::PrioritizeTradeRoutes(TradeConnectionList& aTradeConnectionList)
 	if (apProductionTargetCities.size() > 0)
 	{
 		aProductionSortedTR.clear();
-#ifdef AUI_ITERATORIZE
-		for (TradeConnectionList::iterator it = aTradeConnectionList.begin(); it != aTradeConnectionList.end(); ++it)
-		{
-			TRSortElement kElement;
-			kElement.m_kTradeConnection = *it;
-			kElement.m_iScore = ScoreProductionTR(*it, apProductionTargetCities);
-#else
 		for (uint ui = 0; ui < aTradeConnectionList.size(); ui++)
 		{
 			TRSortElement kElement;
 			kElement.m_kTradeConnection = aTradeConnectionList[ui];
 			kElement.m_iScore = ScoreProductionTR(aTradeConnectionList[ui], apProductionTargetCities);
-#endif
 			if (kElement.m_iScore > 0)
 			{
 				aProductionSortedTR.push_back(kElement);
@@ -5459,19 +4475,11 @@ void CvTradeAI::PrioritizeTradeRoutes(TradeConnectionList& aTradeConnectionList)
 
 	// GOLD GOLD GOLD GOLD
 	aGoldSortedTR.clear();
-#ifdef AUI_ITERATORIZE
-	for (TradeConnectionList::iterator it = aTradeConnectionList.begin(); it != aTradeConnectionList.end(); ++it)
-	{
-		TRSortElement kElement;
-		kElement.m_kTradeConnection = *it;
-		kElement.m_iScore = ScoreInternationalTR(*it);
-#else
 	for (uint ui = 0; ui < aTradeConnectionList.size(); ui++)
 	{
 		TRSortElement kElement;
 		kElement.m_kTradeConnection = aTradeConnectionList[ui];
 		kElement.m_iScore = ScoreInternationalTR(aTradeConnectionList[ui]);
-#endif
 		if (kElement.m_iScore > 0)
 		{
 			aGoldSortedTR.push_back(kElement);
@@ -5484,59 +4492,32 @@ void CvTradeAI::PrioritizeTradeRoutes(TradeConnectionList& aTradeConnectionList)
 	aTradeConnectionList.clear();
 
 	// add all the gold trs
-#ifdef AUI_ITERATORIZE
-	std::vector<TRSortElement>::iterator it;
-	uint ui = 0;
-	for (it = aGoldSortedTR.begin(); ui < uiNumInternationalTradesToAdd && it < aGoldSortedTR.end(); ++it)
-	{
-		aTradeConnectionList.push_back(it->m_kTradeConnection);
-		ui++;
-#else
 	for (uint ui = 0; ui < uiNumInternationalTradesToAdd && ui < aGoldSortedTR.size(); ui++)
 	{
 		aTradeConnectionList.push_back(aGoldSortedTR[ui].m_kTradeConnection);
-#endif
 	}
 
 	// add first food
 	if (aFoodSortedTR.size() > 0) 
 	{
-#ifdef AUI_ITERATORIZE
-		aTradeConnectionList.push_back(aFoodSortedTR.begin()->m_kTradeConnection);
-#else
 		aTradeConnectionList.push_back(aFoodSortedTR[0].m_kTradeConnection);
-#endif
 	}
 	
 	// add first production tr
 	if (aProductionSortedTR.size() > 0)
 	{
-#ifdef AUI_ITERATORIZE
-		aTradeConnectionList.push_back(aProductionSortedTR.begin()->m_kTradeConnection);
-#else
 		aTradeConnectionList.push_back(aProductionSortedTR[0].m_kTradeConnection);
-#endif
 	}
 
 	// add all the gold trs
-#ifdef AUI_ITERATORIZE
-	for (;it < aGoldSortedTR.end(); ++it)
-	{
-		aTradeConnectionList.push_back(it->m_kTradeConnection);
-#else
 	for (uint ui = uiNumInternationalTradesToAdd; ui < aGoldSortedTR.size(); ui++)
 	{
 		aTradeConnectionList.push_back(aGoldSortedTR[ui].m_kTradeConnection);
-#endif
 	}
 }
 
 /// ChooseTradeUnitTargetPlot
-#ifdef AUI_CONSTIFY
-bool CvTradeAI::ChooseTradeUnitTargetPlot(CvUnit* pUnit, int& iOriginPlotIndex, int& iDestPlotIndex, TradeConnectionType& eTradeConnectionType, bool& bDisband, const TradeConnectionList& aTradeConnections) const
-#else
 bool CvTradeAI::ChooseTradeUnitTargetPlot(CvUnit* pUnit, int& iOriginPlotIndex, int& iDestPlotIndex, TradeConnectionType& eTradeConnectionType, bool& bDisband, const TradeConnectionList& aTradeConnections)
-#endif
 {
 	// clearing the returned data
 	iOriginPlotIndex = MAX_INT;
@@ -5555,18 +4536,6 @@ bool CvTradeAI::ChooseTradeUnitTargetPlot(CvUnit* pUnit, int& iOriginPlotIndex, 
 	//CvPlayerTrade* pPlayerTrade = m_pPlayer->GetTrade();
 	uint uiNumDuplicateTRs = 0;
 	uint uiNumTradeRoutesPossible =  pkTradeAI->GetNumTradeRoutesPossible();
-#ifdef AUI_ITERATORIZE
-	const TradeConnectionList::const_iterator pNoMoreTradeRoutesPossible = aTradeConnections.begin() + uiNumTradeRoutesPossible;
-	for (TradeConnectionList::const_iterator it = aTradeConnections.begin(); it != aTradeConnections.end() && it < pNoMoreTradeRoutesPossible; ++it)
-	{
-		for (TradeConnectionList::const_iterator it2 = it + 1; it2 != aTradeConnections.end() && it2 < pNoMoreTradeRoutesPossible; ++it2)
-		{
-			if (it->m_iOriginX == it2->m_iOriginX &&
-				it->m_iOriginY == it2->m_iOriginY &&
-				it->m_iDestX == it2->m_iDestX &&
-				it->m_iDestY == it2->m_iDestY &&
-				it->m_eConnectionType == it2->m_eConnectionType)
-#else
 	uint uiNumTradeConnections = aTradeConnections.size();
 
 	for (uint ui = 0; ui < uiNumTradeRoutesPossible && ui < uiNumTradeConnections; ui++)
@@ -5578,36 +4547,12 @@ bool CvTradeAI::ChooseTradeUnitTargetPlot(CvUnit* pUnit, int& iOriginPlotIndex, 
 				aTradeConnections[ui].m_iDestX   == aTradeConnections[ui2].m_iDestX && 
 				aTradeConnections[ui].m_iDestY   == aTradeConnections[ui2].m_iDestY && 
 				aTradeConnections[ui].m_eConnectionType == aTradeConnections[ui2].m_eConnectionType)
-#endif
 			{
 				uiNumDuplicateTRs++;
 			}
 		}
 	}
 
-#ifdef AUI_ITERATORIZE
-	const TradeConnectionList::const_iterator pDisbandThreshold = aTradeConnections.begin() + uiNumTradeRoutesPossible + uiNumDuplicateTRs;
-	for (TradeConnectionList::const_iterator it = aTradeConnections.begin(); it != aTradeConnections.end() && it < pNoMoreTradeRoutesPossible; ++it)
-	{
-		if (it >= pDisbandThreshold)
-		{
-			if ((uiNumTradeRoutesPossible - pkTradeAI->GetNumTradeRoutesUsed(true)) == 0) // GetNumTradeRoutesRemaining(true)
-			{
-				bDisband = true;
-				return true;
-			}
-		}
-
-		if (it->m_eDomain == pUnit->getDomainType())
-		{
-			CvPlot* pPlot = GC.getMap().plot(it->m_iOriginX, it->m_iOriginY);
-			if (pUnit->canMakeTradeRouteAt(pPlot, it->m_iDestX, it->m_iDestY, it->m_eConnectionType))
-			{
-				CvPlot* pDestPlot = GC.getMap().plot(it->m_iDestX, it->m_iDestY);
-				iOriginPlotIndex = pPlot->GetPlotIndex();
-				iDestPlotIndex = pDestPlot->GetPlotIndex();
-				eTradeConnectionType = it->m_eConnectionType;
-#else
 	for (uint ui = 0; ui < aTradeConnections.size(); ui++)
 	{
 		if (ui >= (uiNumTradeRoutesPossible + uiNumDuplicateTRs))
@@ -5628,7 +4573,6 @@ bool CvTradeAI::ChooseTradeUnitTargetPlot(CvUnit* pUnit, int& iOriginPlotIndex, 
 				iOriginPlotIndex = pPlot->GetPlotIndex();
 				iDestPlotIndex = pDestPlot->GetPlotIndex();
 				eTradeConnectionType = aTradeConnections[ui].m_eConnectionType;
-#endif
 				return true;
 			}
 		}

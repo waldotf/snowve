@@ -686,11 +686,7 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 		if(pSpy->m_iReviveCounter >= iSpyTurnsToRevive)
 		{
 			pSpy->m_iName = GetNextSpyName();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-			pSpy->m_eRank = (CvSpyRank)m_pPlayer->getCachedSpyStartingRank();
-#else
 			pSpy->m_eRank = (CvSpyRank)m_pPlayer->GetStartingSpyRank();
-#endif
 			pSpy->m_eSpyState = SPY_STATE_UNASSIGNED;
 			pSpy->m_iCityX = -1;
 			pSpy->m_iCityY = -1;
@@ -726,11 +722,7 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 	}
 
 	// if we just established surveillance in the city, turn the lights on
-#ifdef AUI_WARNING_FIXES
-	if (HasEstablishedSurveillance(uiSpyIndex) && !bHadSurveillance && pCity)
-#else
 	if(HasEstablishedSurveillance(uiSpyIndex) && !bHadSurveillance)
-#endif
 	{
 		pCity->plot()->changeAdjacentSight(m_pPlayer->getTeam(), GC.getESPIONAGE_SURVEILLANCE_SIGHT_RANGE(), true, NO_INVISIBLE, NO_DIRECTION, false);
 	}
@@ -988,11 +980,7 @@ CvCity* CvPlayerEspionage::GetCityWithSpy(uint uiSpyIndex)
 	CvAssertMsg(uiSpyIndex < m_aSpyList.size(), "uiSpyIndex is out of bounds");
 	if(uiSpyIndex >= m_aSpyList.size())
 	{
-#ifdef AUI_WARNING_FIXES
-		return NULL;
-#else
 		return false;
-#endif
 	}
 
 	if(m_aSpyList[uiSpyIndex].m_iCityX == -1 && m_aSpyList[uiSpyIndex].m_iCityY == -1)
@@ -1315,28 +1303,6 @@ void CvPlayerEspionage::UpdateCity(CvCity* pCity)
 	pCityEspionage->m_aiRate[m_pPlayer->GetID()] = pCityEspionage->m_aiLastPotential[m_pPlayer->GetID()];
 }
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvPlayerEspionage::CacheSpyStats()
-{
-	for (SpyList::iterator itSpy = m_aSpyList.begin(); itSpy != m_aSpyList.end(); ++itSpy)
-	{
-		itSpy->m_eCachedRank = itSpy->m_eRank;
-		itSpy->m_iMyPoliciesEspionageModifierCached = m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_STEAL_TECH_FASTER_MODIFIER);
-
-		CvPlot* pCityPlot = GC.getMap().plot(itSpy->m_iCityX, itSpy->m_iCityY);
-		if (pCityPlot)
-		{
-			CvCity* pLoopCity = pCityPlot->getPlotCity();
-			if (pLoopCity)
-			{
-				itSpy->m_iInfluenceMajorCivSpyRankBonusCached = m_pPlayer->GetCulture()->GetInfluenceMajorCivSpyRankBonus(pLoopCity->getOwner());
-				itSpy->m_iInfluenceCityStateSpyRankBonusCached = m_pPlayer->GetCulture()->GetInfluenceCityStateSpyRankBonus(pLoopCity->getOwner());
-				itSpy->m_iInfluenceSurveillanceTimeCached = m_pPlayer->GetCulture()->GetInfluenceSurveillanceTime(pLoopCity->getOwner());
-			}
-		}
-	}
-}
-#endif
 
 /// CalcPerTurn - How much the spy will do at this task per turn
 int CvPlayerEspionage::CalcPerTurn(int iSpyState, CvCity* pCity, int iSpyIndex)
@@ -1372,17 +1338,8 @@ int CvPlayerEspionage::CalcPerTurn(int iSpyState, CvCity* pCity, int iSpyIndex)
 			int iResult = max(iFinalModifier, 1);
 			if(iSpyIndex >= 0)
 			{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				int iSpyRank = m_aSpyList[iSpyIndex].m_eCachedRank;
-				iSpyRank += m_aSpyList[iSpyIndex].m_iInfluenceMajorCivSpyRankBonusCached;
-				iMyPoliciesEspionageModifier = m_aSpyList[iSpyIndex].m_iMyPoliciesEspionageModifierCached;
-				iFinalModifier = (iBaseYieldRate * (100 + iCityEspionageModifier + iPlayerEspionageModifier + iTheirPoliciesEspionageModifier + iMyPoliciesEspionageModifier)) / 100;
-
-				iResult = MAX(iFinalModifier, 1);
-#else
 				int iSpyRank = m_aSpyList[iSpyIndex].m_eRank;
 				iSpyRank += m_pPlayer->GetCulture()->GetInfluenceMajorCivSpyRankBonus(eCityOwner);
-#endif
 				iResult *= 100 + (GC.getESPIONAGE_GATHERING_INTEL_RATE_BY_SPY_RANK_PERCENT() * iSpyRank);
 				iResult /= 100;
 			}
@@ -1398,13 +1355,8 @@ int CvPlayerEspionage::CalcPerTurn(int iSpyState, CvCity* pCity, int iSpyIndex)
 			int iResult = 1;
 			if(iSpyIndex >= 0)
 			{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				int iSpyRank = m_aSpyList[iSpyIndex].m_eCachedRank;
-				iSpyRank += m_aSpyList[iSpyIndex].m_iInfluenceCityStateSpyRankBonusCached;
-#else
 				int iSpyRank = m_aSpyList[iSpyIndex].m_eRank;
 				iSpyRank += m_pPlayer->GetCulture()->GetInfluenceCityStateSpyRankBonus(pCity->getOwner());
-#endif
 				iResult = (iSpyRank + 1) * (iSpyRank + 1);
 			}
 			return iResult;
@@ -1440,11 +1392,7 @@ int CvPlayerEspionage::CalcRequired(int iSpyState, CvCity* pCity, int iSpyIndex)
 	CvAssertMsg(pCity, "pCity is null");
 	CvAssertMsg(iSpyIndex >= 0, "iSpyIndex is out of bounds");
 #else
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-int CvPlayerEspionage::CalcRequired(int iSpyState, CvCity* pCity, int iSpyIndex)
-#else
 int CvPlayerEspionage::CalcRequired(int iSpyState, CvCity* pCity, int)
-#endif
 {
 #endif
 
@@ -1460,14 +1408,7 @@ int CvPlayerEspionage::CalcRequired(int iSpyState, CvCity* pCity, int)
 		int iTime = 3;
 		if (pCity)
 		{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-			if (iSpyIndex >= 0)
-			{
-				iTime = m_aSpyList[iSpyIndex].m_iInfluenceSurveillanceTimeCached;
-			}
-#else
 			iTime = m_pPlayer->GetCulture()->GetInfluenceSurveillanceTime(pCity->getOwner());
-#endif
 		}
 		return iTime;
 	}
@@ -1763,37 +1704,21 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 	{
 		int iAllySpyIndex = pCityEspionage->m_aiSpyAssignment[eAllyPlayer];
 		iAllySpyRank = GET_PLAYER(eAllyPlayer).GetEspionage()->m_aSpyList[iAllySpyIndex].m_eRank;
-#ifdef AUI_ESPIONAGE_FIX_RESTORE_ENEMY_SPY_COUP_MALUS
 		bNoAllySpy = false;
-#else
-		bNoAllySpy = true;
-#endif
 	}
 
 	int iAllyInfluence = pMinorCivAI->GetEffectiveFriendshipWithMajorTimes100(eAllyPlayer);
-#ifdef NQ_COUP_FORMULA_USES_BASE_FRIENDSHIP_NOT_EFFECTIVE_FRIENDSHIP
-	int iMyInfluence = pMinorCivAI->GetBaseFriendshipWithMajorTimes100(m_pPlayer->GetID());
-#else
 	int iMyInfluence = pMinorCivAI->GetEffectiveFriendshipWithMajorTimes100(m_pPlayer->GetID());
-#endif
 	int iDeltaInfluence = iAllyInfluence - iMyInfluence;
 
-	//float fNobodyBonus = 0.5;
-	//float fMultiplyConstant = 3.0f;
-	//float fSpyLevelDeltaZero = 0.0f;
-	//float fSpyLevelDeltaOne = 1.5f;
-	//float fSpyLevelDeltaTwo = 2.25;
-	//float fSpyLevelDeltaThree = 3.0f;
 
 	float fNobodyBonus = GC.getESPIONAGE_COUP_NOBODY_BONUS();
 	float fMultiplyConstant = GC.getESPIONAGE_COUP_MULTIPLY_CONSTANT();
 	float fSpyLevelDeltaZero = GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_ZERO();
 	float fSpyLevelDeltaOne = GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_ONE();
 	float fSpyLevelDeltaTwo = GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_TWO();
-#ifndef NQM_PRUNING
 	float fSpyLevelDeltaThree = GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_THREE();
 	float fSpyLevelDeltaFour = GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_FOUR();
-#endif
 
 	float fAllySpyValue = 0.0f;
 	float fMySpyValue = 0.0;
@@ -1811,14 +1736,12 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 	case 2:
 		fMySpyValue = fSpyLevelDeltaTwo;
 		break;
-#ifndef NQM_PRUNING
 	case 3:
 		fMySpyValue = fSpyLevelDeltaThree;
 		break;
 	case 4:
 		fMySpyValue = fSpyLevelDeltaFour;
 		break;
-#endif
 	}
 
 	switch (iAllySpyRank)
@@ -1842,9 +1765,7 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 
 	int iResultPercentage = 100 - (int)((iDeltaInfluence * fSpyMultipier) / 100);
 
-#ifdef NQ_COUP_CHANCE_MODIFIER_FROM_POLICIES
 	iResultPercentage += m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_COUP_CHANCE_MODIFIER);
-#endif
 
 	if(iResultPercentage > 85)
 	{
@@ -1855,13 +1776,6 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 		iResultPercentage = 0;
 	}
 
-	//int iAdjustedAllyInfluenceTimes100 = iAllyInfluence * (100 + m_aSpyList[uiSpyIndex].m_eRank * 100);
-	//int iAdjustedAllyInfluence = iAdjustedAllyInfluenceTimes100 / 100;
-	//int iResultPercentage = 0;
-	//if (iAdjustedAllyInfluence != 0)
-	//{
-	//	iResultPercentage = 100 - ((iDeltaInfluence * 100) / iAdjustedAllyInfluence);
-	//}
 
 
 	return iResultPercentage;
@@ -1902,11 +1816,7 @@ bool CvPlayerEspionage::AttemptCoup(uint uiSpyIndex)
 	int aiNewInfluenceValueTimes100[MAX_MAJOR_CIVS];
 	for(uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
 	{
-#ifdef NQ_COUP_FORMULA_USES_BASE_FRIENDSHIP_NOT_EFFECTIVE_FRIENDSHIP
-		aiNewInfluenceValueTimes100[ui] = pMinorCivAI->GetBaseFriendshipWithMajorTimes100((PlayerTypes)ui);
-#else
 		aiNewInfluenceValueTimes100[ui] = pMinorCivAI->GetEffectiveFriendshipWithMajorTimes100((PlayerTypes)ui);
-#endif
 	}
 
 	m_aSpyList[uiSpyIndex].m_bEvaluateReassignment = true; // flag for reassignment
@@ -1928,13 +1838,9 @@ bool CvPlayerEspionage::AttemptCoup(uint uiSpyIndex)
 		aiNewInfluenceValueTimes100[m_pPlayer->GetID()] = iInfluenceTemp;
 
 		// reduce the influence of all the other players
-#ifdef AUI_WARNING_FIXES
-		for (int ui = 0; ui < MAX_MAJOR_CIVS; ui++)
-#else
 		for(uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
-#endif
 		{
-			if(ui == m_pPlayer->GetID())
+			if((int)ui == (int)m_pPlayer->GetID())
 			{
 				continue;
 			}
@@ -1944,10 +1850,6 @@ bool CvPlayerEspionage::AttemptCoup(uint uiSpyIndex)
 			{
 				int iNewInfluence = aiNewInfluenceValueTimes100[ui] - (GC.getESPIONAGE_COUP_OTHER_PLAYERS_INFLUENCE_DROP() * 100);
 				iNewInfluence = max(iNewInfluence, 0);
-#ifdef NQ_COUP_FORMULA_USES_BASE_FRIENDSHIP_NOT_EFFECTIVE_FRIENDSHIP
-				// cap all others at the ally threshold of 60 though (it's further reduced by 20 later)
-				iNewInfluence = min(iNewInfluence, GC.getFRIENDSHIP_THRESHOLD_ALLIES() * 100);
-#endif
 				aiNewInfluenceValueTimes100[ui] = iNewInfluence;
 			}
 		}
@@ -2154,9 +2056,6 @@ int CvPlayerEspionage::GetPercentOfStateComplete(uint uiSpyIndex)
 	PlayerTypes ePlayer = m_pPlayer->GetID();
 	CvCity* pCity = NULL;
 	CvCityEspionage* pCityEspionage = NULL;
-#ifdef AUI_WARNING_FIXES
-	const CvGame& kGame = GC.getGame();
-#endif
 
 	switch(m_aSpyList[uiSpyIndex].m_eSpyState)
 	{
@@ -2180,15 +2079,9 @@ int CvPlayerEspionage::GetPercentOfStateComplete(uint uiSpyIndex)
 		}
 		return -1;
 	case SPY_STATE_RIG_ELECTION:
-#ifdef AUI_WARNING_FIXES
-		if (kGame.GetTurnsBetweenMinorCivElections() != 0)
-		{
-			return ((kGame.GetTurnsBetweenMinorCivElections() - kGame.GetTurnsUntilMinorCivElection()) * 100) / kGame.GetTurnsBetweenMinorCivElections();
-#else
 		if(GC.getGame().GetTurnsBetweenMinorCivElections() != 0)
 		{
 			return ((GC.getGame().GetTurnsBetweenMinorCivElections() - GC.getGame().GetTurnsUntilMinorCivElection()) * 100) / GC.getGame().GetTurnsBetweenMinorCivElections();
-#endif
 		}
 		else
 		{
@@ -2277,11 +2170,7 @@ void CvPlayerEspionage::BuildStealableTechList(PlayerTypes ePlayer)
 
 	CvPlayerTechs* pMyPlayerTechs = m_pPlayer->GetPlayerTechs();
 	CvPlayerTechs* pOtherPlayerTechs = GET_PLAYER(ePlayer).GetPlayerTechs();
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < pOtherPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < pOtherPlayerTechs->GetTechs()->GetNumTechs(); iTechLoop++)
-#endif
 	{
 		TechTypes eTech = (TechTypes)iTechLoop;
 
@@ -3872,39 +3761,16 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerEspionage& readFrom)
 	saveTo << readFrom.m_aSpyNotificationMessages.size();
 	for(uint ui = 0; ui < readFrom.m_aSpyNotificationMessages.size(); ui++)
 	{
-#ifdef AUI_WARNING_FIXES
-		const SpyNotificationMessage& kSpyNotificationMessage = readFrom.m_aSpyNotificationMessages[ui];
-		saveTo << kSpyNotificationMessage.m_iCityX;
-		saveTo << kSpyNotificationMessage.m_iCityY;
-		saveTo << kSpyNotificationMessage.m_eAttackingPlayer;
-		saveTo << kSpyNotificationMessage.m_iSpyResult;
-		saveTo << kSpyNotificationMessage.m_eStolenTech;
-#else
 		saveTo << readFrom.m_aSpyNotificationMessages[ui].m_iCityX;
 		saveTo << readFrom.m_aSpyNotificationMessages[ui].m_iCityY;
 		saveTo << readFrom.m_aSpyNotificationMessages[ui].m_eAttackingPlayer;
 		saveTo << readFrom.m_aSpyNotificationMessages[ui].m_iSpyResult;
 		saveTo << readFrom.m_aSpyNotificationMessages[ui].m_eStolenTech;
-#endif
 	}
 
 	saveTo << readFrom.m_aIntrigueNotificationMessages.size();
 	for(uint ui = 0; ui < readFrom.m_aIntrigueNotificationMessages.size(); ui++)
 	{
-#ifdef AUI_WARNING_FIXES
-		const IntrigueNotificationMessage& kIntrigueNotificationMessage = readFrom.m_aIntrigueNotificationMessages[ui];
-		saveTo << kIntrigueNotificationMessage.m_eDiscoveringPlayer;
-		saveTo << kIntrigueNotificationMessage.m_eSourcePlayer;
-		saveTo << kIntrigueNotificationMessage.m_eTargetPlayer;
-		saveTo << kIntrigueNotificationMessage.m_eBuilding;
-		saveTo << kIntrigueNotificationMessage.m_eProject;
-		saveTo << kIntrigueNotificationMessage.m_iIntrigueType;
-		saveTo << kIntrigueNotificationMessage.m_iTurnNum;
-		saveTo << kIntrigueNotificationMessage.m_iCityX;
-		saveTo << kIntrigueNotificationMessage.m_iCityY;
-		saveTo << kIntrigueNotificationMessage.m_strSpyName;
-		saveTo << kIntrigueNotificationMessage.m_bShared;
-#else
 		saveTo << readFrom.m_aIntrigueNotificationMessages[ui].m_eDiscoveringPlayer;
 		saveTo << readFrom.m_aIntrigueNotificationMessages[ui].m_eSourcePlayer;
 		saveTo << readFrom.m_aIntrigueNotificationMessages[ui].m_eTargetPlayer;
@@ -3916,19 +3782,13 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerEspionage& readFrom)
 		saveTo << readFrom.m_aIntrigueNotificationMessages[ui].m_iCityY;
 		saveTo << readFrom.m_aIntrigueNotificationMessages[ui].m_strSpyName;
 		saveTo << readFrom.m_aIntrigueNotificationMessages[ui].m_bShared;
-#endif
 	}
 
 	return saveTo;
 }
 
 // Constructor
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-CvCityEspionage::CvCityEspionage(CvCity* pCity) :
-	m_pCity(pCity)
-#else
 CvCityEspionage::CvCityEspionage(void)
-#endif
 {
 	Reset();
 }
@@ -5025,11 +4885,7 @@ void CvEspionageAI::BuildOffenseCityList(EspionageCityList& aOffenseCityList)
 	int iMaxTechCost = -1;
 	CvPlayerTechs* pMyPlayerTechs = m_pPlayer->GetPlayerTechs();
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		const TechTypes eTech = static_cast<TechTypes>(iTechLoop);
 		CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);

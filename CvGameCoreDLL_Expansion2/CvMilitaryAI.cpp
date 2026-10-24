@@ -928,22 +928,14 @@ CvUnit* CvMilitaryAI::BuyEmergencyUnit(UnitAITypes eUnitType, CvCity* pCity)
 bool CvMilitaryAI::BuyEmergencyBuilding(CvCity* pCity)
 {
 	// Loop through adding the available buildings
-#ifdef AUI_WARNING_FIXES
-	for (uint iBldgLoop = 0; iBldgLoop < GC.GetGameBuildings()->GetNumBuildings(); iBldgLoop++)
-#else
 	for(int iBldgLoop = 0; iBldgLoop < GC.GetGameBuildings()->GetNumBuildings(); iBldgLoop++)
-#endif
 	{
 		const BuildingTypes eBldg = static_cast<BuildingTypes>(iBldgLoop);
 		CvBuildingEntry* pkBuildingInfo = GC.GetGameBuildings()->GetEntry(eBldg);
 		if(pkBuildingInfo)
 		{
 			// Make sure this building can be built now
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 			if(pCity->canConstruct(eBldg) && (pkBuildingInfo->GetDefenseModifier() > 0 || pkBuildingInfo->GetDefensePerCitizen() > 0))
-#else
-			if(pCity->canConstruct(eBldg) && pkBuildingInfo->GetDefenseModifier() > 0)
-#endif
 			{
 				if(pCity->IsCanPurchase(/*bTestPurchaseCost*/ true, /*bTestTrainable*/ true, NO_UNIT, eBldg, NO_PROJECT, YIELD_GOLD))
 				{
@@ -1574,11 +1566,7 @@ int CvMilitaryAI::GetBarbarianThreatTotal()
 	iRtnValue += GC.getAI_MILITARY_THREAT_WEIGHT_MAJOR() * m_iBarbarianCampCount;
 
 	// One minor threat for every X barbarians
-#ifdef AUI_MILITARY_FIX_BARBARIAN_THREAT
-	iRtnValue += m_iVisibleBarbarianCount * GC.getAI_MILITARY_BARBARIANS_FOR_MINOR_THREAT();
-#else
 	iRtnValue += m_iVisibleBarbarianCount / GC.getAI_MILITARY_BARBARIANS_FOR_MINOR_THREAT();
-#endif
 
 	return iRtnValue;
 }
@@ -2265,11 +2253,7 @@ void CvMilitaryAI::ScanForBarbarians()
 {
 	AI_PERF_FORMAT("Military-AI-perf.csv", ("ScanForBarbarians, Turn %03d, %s", GC.getGame().getElapsedGameTurns(), m_pPlayer->getCivilizationShortDescription()) );
 
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-#else
 	int iPlotLoop;
-#endif
 	CvPlot* pPlot;
 
 	m_iBarbarianCampCount = 0;
@@ -3090,114 +3074,6 @@ void CvMilitaryAI::UpdateOperations()
 				}
 			}
 
-			/*
-			for(iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
-			{
-				eLoopPlayer = (PlayerTypes) iPlayerLoop;
-
-				// Is this a player we have relations with?
-				if(eLoopPlayer != m_pPlayer->GetID() && m_pPlayer->GetDiplomacyAI()->IsPlayerValid(eLoopPlayer))
-				{
-					eWarState = m_pPlayer->GetDiplomacyAI()->GetWarState(eLoopPlayer);
-
-					switch(eWarState)
-					{
-						// If roughly equal in number, let's try to annoy him with raids
-					case WAR_STATE_STALEMATE:
-						//iFilledSlots = MilitaryAIHelpers::NumberOfFillableSlots(m_pPlayer, MUFORMATION_FAST_PILLAGERS, false, &iNumRequiredSlots, &iLandReservesUsed);
-
-						//// Not willing to build units to get this off the ground
-						//if(iFilledSlots >= iNumRequiredSlots && iLandReservesUsed <= GetLandReservesAvailable())
-						//{
-						//	m_pPlayer->addAIOperation(AI_OPERATION_PILLAGE_ENEMY, eLoopPlayer);
-						//}
-						//break;
-
-						// If we are dominant, time to take down one of his cities
-					case WAR_STATE_NEARLY_WON:
-					case WAR_STATE_OFFENSIVE:
-						RequestBasicAttack(eLoopPlayer, 1);
-						break;
-
-						// No one near the other, let's look at a strength comparison before deciding what to do
-					case WAR_STATE_CALM:
-						{
-							bool bRequestAttack = false;
-
-							// slewis - add callbacks here to see if we need to attack anyways
-							StrengthTypes eMilitaryStrength = m_pPlayer->GetDiplomacyAI()->GetPlayerMilitaryStrengthComparedToUs(eLoopPlayer);
-
-							bool bAttackAnyway = true;
-
-							if(eMilitaryStrength <= STRENGTH_AVERAGE || bAttackAnyway)
-							{
-								TargetValueTypes eTargetType = m_pPlayer->GetDiplomacyAI()->GetPlayerTargetValue(eLoopPlayer);
-								if(eTargetType > TARGET_VALUE_IMPOSSIBLE)
-								{
-									bRequestAttack = true;
-								}
-							}
-
-							if(bRequestAttack)
-							{
-								RequestBasicAttack(eLoopPlayer, 1);
-							}
-							//else
-							//{
-							//	iFilledSlots = MilitaryAIHelpers::NumberOfFillableSlots(m_pPlayer, MUFORMATION_FAST_PILLAGERS, false, &iNumRequiredSlots, &iLandReservesUsed);
-
-							//	// Not willing to build units to get this off the ground
-							//	if(iFilledSlots >= iNumRequiredSlots && iLandReservesUsed <= GetLandReservesAvailable())
-							//	{
-							//		m_pPlayer->addAIOperation(AI_OPERATION_PILLAGE_ENEMY, eLoopPlayer);
-							//	}
-							//}
-						}
-
-					case WAR_STATE_DEFENSIVE:
-					case WAR_STATE_NEARLY_DEFEATED:
-						{
-							//CvCity *pThreatenedCity;
-							//int iOperationID;
-
-							//// Start by seeing if we have a city that needs defense
-							//for (int iI = 0; iI < m_pPlayer->getNumCities(); iI++)
-							//{
-							//	pThreatenedCity = GetMostThreatenedCity(iI);
-							//	if (pThreatenedCity == NULL)
-							//	{
-							//		break;
-							//	}
-
-							//	// Do we already have an operation protecting this city?
-							//	if (!m_pPlayer->haveAIOperationOfType(AI_OPERATION_CITY_CLOSE_DEFENSE, &iOperationID, NO_PLAYER, pThreatenedCity->plot()))
-							//	{
-							//		iFilledSlots = MilitaryAIHelpers::NumberOfFillableSlots(m_pPlayer, MUFORMATION_CLOSE_CITY_DEFENSE, false, &iNumRequiredSlots);
-
-							//		// Not willing to build units to get this off the ground
-							//		if (iFilledSlots >= iNumRequiredSlots)
-							//		{
-							//			m_pPlayer->addAIOperation(AI_OPERATION_CITY_CLOSE_DEFENSE, eLoopPlayer);
-							//		}
-							//	}
-							//}
-
-							//// With any extra defensive bandwidth let's add rapid response forces
-							//iFilledSlots = MilitaryAIHelpers::NumberOfFillableSlots(m_pPlayer, MUFORMATION_RAPID_RESPONSE_FORCE, false, &iNumRequiredSlots);
-
-							//// Not willing to build units to get this off the ground
-							//if (iFilledSlots >= iNumRequiredSlots)
-							//{
-							//	m_pPlayer->addAIOperation(AI_OPERATION_RAPID_RESPONSE, eLoopPlayer);
-							//}
-						}
-						break;
-
-					default:
-						break;
-					}
-				}
-			}*/
 		}
 	
 		// naval attack
@@ -3580,11 +3456,7 @@ UnitHandle CvMilitaryAI::FindBestUnitToScrap(bool bLand, bool bDeficitForcedDisb
 				CvUnitEntry* pUpgradeUnitInfo = GC.GetGameUnits()->GetEntry(eUpgradeUnit);
 				if(pUpgradeUnitInfo != NULL)
 				{
-#ifdef AUI_WARNING_FIXES
-					for(uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos() && !bSkipThisOne; iResourceLoop++)
-#else
 					for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos() && !bSkipThisOne; iResourceLoop++)
-#endif
 					{
 						ResourceTypes eResource = (ResourceTypes) iResourceLoop;
 						int iNumResourceNeeded = pUpgradeUnitInfo->GetResourceQuantityRequirement(eResource);
@@ -3761,10 +3633,6 @@ bool CvMilitaryAI::WillAirUnitRebase(CvUnit* pUnit) const
 	{
 		CvPlot* pTarget = pLoopCity->plot();
 
-#ifdef AUI_WARNING_FIXES
-		if (!pTarget)
-			continue;
-#endif
 
 		if(pLoopCity->getDamage() > (pLoopCity->GetMaxHitPoints() / 5))
 		{
@@ -3817,33 +3685,6 @@ int CvMilitaryAI::GetNumEnemyAirUnitsInRange(CvPlot* pCenterPlot, int /*iRange*/
 					}
 				}
 
-				// Loop through each of their cities
-				//int iLoop;
-				//CvCity* pLoopCity;
-				//for(pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
-				//{
-				//	CvPlot *pCityPlot = pLoopCity->plot();
-				//	if (pCityPlot->isRevealed(m_pPlayer->getTeam()) && plotDistance(pCenterPlot->getX(), pCenterPlot->getY(), pLoopCity->getX(), pLoopCity->getY()) <= iRange)
-				//	{
-				//		for (int iUnitLoop = 0; iUnitLoop < pCityPlot->getNumUnits(); iUnitLoop++)
-				//		{
-				//			CvUnit *pUnit = pCityPlot->getUnitByIndex(iUnitLoop);
-				//			{
-				//				if (pUnit->getDomainType() == DOMAIN_AIR)
-				//				{
-				//					if (pUnit->IsAirSweepCapable() || pUnit->canAirDefend())
-				//					{
-				//						if (bCountFighters) iRtnValue++;
-				//					}
-				//					else
-				//					{
-				//						if (bCountBombers) iRtnValue++;
-				//					}
-				//				}
-				//			}
-				//		}
-				//	}
-				//}
 			}
 		}
 	}
@@ -3877,11 +3718,7 @@ CvPlot *CvMilitaryAI::GetBestAirSweepTarget(CvUnit* pFighter) const
 						{
 							int iCountFighters = 0;
 
-#ifdef AUI_WARNING_FIXES
-							for (uint iUnitLoop = 0; iUnitLoop < pCityPlot->getNumUnits(); iUnitLoop++)
-#else
 							for (int iUnitLoop = 0; iUnitLoop < pCityPlot->getNumUnits(); iUnitLoop++)
-#endif
 							{
 								CvUnit *pUnit = pCityPlot->getUnitByIndex(iUnitLoop);
 								{
@@ -3914,11 +3751,7 @@ CvPlot *CvMilitaryAI::GetBestAirSweepTarget(CvUnit* pFighter) const
 int CvMilitaryAI::GetPowerOfStrongestBuildableUnit(DomainTypes eDomain)
 {
 	int iRtnValue = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumUnitInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumUnitInfos(); iI++)
-#endif
 	{
 		const UnitTypes eUnit = static_cast<UnitTypes>(iI);
 		CvUnitEntry* pkUnitEntry = GC.getUnitInfo(eUnit);
@@ -4883,11 +4716,7 @@ int MilitaryAIHelpers::NumberOfFillableSlots(CvPlayer* pPlayer, MultiunitFormati
 						{
 							if (!bMustBeDeepWaterNaval || pLoopUnit->getDomainType() != DOMAIN_SEA || !pLoopUnit->isTerrainImpassable(TERRAIN_OCEAN))
 							{
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-								for (it = slotsToFill.begin(); it != slotsToFill.end(); ++it)
-#else
 								for(it = slotsToFill.begin(); it != slotsToFill.end(); it++)
-#endif
 								{
 									CvFormationSlotEntry slotEntry = *it;
 									CvUnitEntry& kUnitInfo = pLoopUnit->getUnitInfo();
@@ -4965,11 +4794,7 @@ UnitAITypes MilitaryAIHelpers::FirstSlotCityCanFill(CvPlayer* pPlayer, Multiunit
 						{
 							if (!bMustBeDeepWaterNaval || pLoopUnit->getDomainType() != DOMAIN_SEA || !pLoopUnit->isTerrainImpassable(TERRAIN_OCEAN))
 							{
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-								for (it = slotsToFill.begin(); it != slotsToFill.end(); ++it)
-#else
 								for(it = slotsToFill.begin(); it != slotsToFill.end(); it++)
-#endif
 								{
 									CvFormationSlotEntry slotEntry = *it;
 									CvUnitEntry& kUnitInfo = pLoopUnit->getUnitInfo();

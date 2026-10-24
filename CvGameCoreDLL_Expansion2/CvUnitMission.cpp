@@ -185,11 +185,7 @@ void CvUnitMission::PushMission(UnitHandle hUnit, MissionTypes eMission, int iDa
 				int iNumResource = 0;
 
 				// Update the amount of a Resource used up by popped Build
-#ifdef AUI_WARNING_FIXES
-				for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 				for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 				{
 					iNumResource = 0;
 
@@ -279,11 +275,7 @@ void CvUnitMission::PopMission(UnitHandle hUnit)
 		int iNumResource;
 
 		// Update the amount of a Resource used up by popped Build
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			iNumResource = 0;
 
@@ -434,11 +426,7 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 
 		if(pkMissionData->iPushTurn == GC.getGame().getGameTurn() || (pkMissionData->iFlags & MOVE_UNITS_THROUGH_ENEMY))
 		{
-#ifdef AUI_UNIT_MISSION_FIX_CONTINUE_MISSION_CIVILIANS_DONT_ATTEMPT_ATTACK
-			if (pkMissionData->eMissionType == CvTypes::getMISSION_MOVE_TO() && !hUnit->IsDoingPartialMove() && hUnit->canMove() && hUnit->IsCanAttack() && hUnit->m_unitMoveLocs.size() == 0)
-#else
 			if(pkMissionData->eMissionType == CvTypes::getMISSION_MOVE_TO() && !hUnit->IsDoingPartialMove() && hUnit->canMove() && hUnit->m_unitMoveLocs.size() == 0)
-#endif
 			{
 				CvPlot* pPlot = GC.getMap().plot(pkMissionData->iData1, pkMissionData->iData2);
 				if(hUnit->IsAutomated() && pPlot->isVisible(hUnit->getTeam()) && hUnit->canMoveInto(*pPlot, CvUnit::MOVEFLAG_ATTACK))
@@ -586,11 +574,7 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 					}
 
 					// Find unit to move out
-#ifdef AUI_WARNING_FIXES
-					for (uint iI = 0; iI < pTargetPlot->getNumUnits(); iI++)
-#else
 					for(int iI = 0; iI < pTargetPlot->getNumUnits(); iI++)
-#endif
 					{
 						CvUnit* pUnit2 = pTargetPlot->getUnitByIndex(iI);
 
@@ -655,7 +639,6 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 
 			else if(kMissionData.eMissionType == CvTypes::getMISSION_RANGE_ATTACK())
 			{
-#ifdef FIX_AIR_STRIKE_WHEN_DECLARING_WAR
 				// Air mission
 				if(hUnit->getDomainType() == DOMAIN_AIR && hUnit->GetBaseCombatStrength() == 0)
 				{
@@ -675,12 +658,6 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 						bDone = true;
 					}
 				}
-#else
-				if(CvUnitCombat::AttackRanged(*hUnit, kMissionData.iData1, kMissionData.iData2, (kMissionData.iFlags &  MISSION_MODIFIER_NO_DEFENSIVE_SUPPORT)?CvUnitCombat::ATTACK_OPTION_NO_DEFENSIVE_SUPPORT:CvUnitCombat::ATTACK_OPTION_NONE) != CvUnitCombat::ATTACK_ABORTED)
-				{
-					bDone = true;
-				}
-#endif
 			}
 
 			else if(kMissionData.eMissionType == CvTypes::getMISSION_NUKE())
@@ -889,12 +866,6 @@ bool CvUnitMission::CanStartMission(UnitHandle hUnit, int iMission, int iData1, 
 		return false;
 	}
 
-#ifdef AUI_UNIT_MISSION_FIX_NO_MISSION_ON_DEATH
-	if (hUnit->isDelayedDeath())
-	{
-		return false;
-	}
-#endif
 
 	// Prevented by scripting?
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -1041,7 +1012,6 @@ bool CvUnitMission::CanStartMission(UnitHandle hUnit, int iMission, int iData1, 
 			return true;
 		}
 	}
-#ifdef REMOVE_PARADROP_ANIMATION
 	else if (iMission == (MissionTypes)-2)
 	{
 		if (hUnit->canParadropAt(pPlot, iData1, iData2))
@@ -1049,7 +1019,6 @@ bool CvUnitMission::CanStartMission(UnitHandle hUnit, int iMission, int iData1, 
 			return true;
 		}
 	}
-#endif
 	else if(iMission == CvTypes::getMISSION_PARADROP())
 	{
 		if(hUnit->canParadropAt(pPlot, iData1, iData2))
@@ -1280,7 +1249,7 @@ bool CvUnitMission::CanStartMission(UnitHandle hUnit, int iMission, int iData1, 
 			return true;
 		}
 	}
-	else if(iMission = CvTypes::getMISSION_GENERAL_HEAL())
+	else if(iMission == CvTypes::getMISSION_GENERAL_HEAL())
 	{
 		if(hUnit->canGeneralHeal(pPlot, bTestVisible))
 		{
@@ -1446,7 +1415,6 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 					bDelete = true;
 				}
 			}
-#ifdef REMOVE_PARADROP_ANIMATION
 
 			else if (pkQueueData->eMissionType == (MissionTypes)-2)
 			{
@@ -1455,7 +1423,6 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 					bAction = true;
 				}
 			}
-#endif
 
 			else if(pkQueueData->eMissionType == CvTypes::getMISSION_PARADROP())
 			{

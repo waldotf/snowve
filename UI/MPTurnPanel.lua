@@ -39,6 +39,8 @@ end
 -- Belief categories, in display order.
 local g_BeliefCategories = { "Pantheon", "Founder", "Follower", "Enhancer", "Reformation" };
 
+local PIETY_BRANCH = GameInfoTypes[ "POLICY_BRANCH_PIETY" ];
+
 -----------------------------------------------------
 -- Utility Functions
 -------------------------------------------------
@@ -120,13 +122,38 @@ function GetStreamerPolicyText( pPlayer )
 end
 
 ----------------------------------------------
+-- Whose religion the panel shows: a player on the team who has opened Piety and
+-- founded a religion, preferring the active player, otherwise the active player.
+function GetStreamerReligionPlayer( pPlayer )
+	local function IsPietyFounder( pCandidate )
+		return PIETY_BRANCH ~= nil and pCandidate:IsPolicyBranchUnlocked( PIETY_BRANCH ) and pCandidate:HasCreatedReligion();
+	end
+
+	if IsPietyFounder( pPlayer ) then
+		return pPlayer;
+	end
+
+	local iTeam = pPlayer:GetTeam();
+	for iOther = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local pOther = Players[ iOther ];
+		if iOther ~= pPlayer:GetID() and pOther ~= nil and pOther:IsAlive() and pOther:GetTeam() == iTeam and IsPietyFounder( pOther ) then
+			return pOther;
+		end
+	end
+
+	return pPlayer;
+end
+
+----------------------------------------------
 -- The two religion lines: beliefs by name, ordered pantheon, founder, follower,
 -- enhancer, reformation. Returns line 1, line 2 and a tooltip describing each belief.
+-- The religion shown is the team's Piety player's when there is one (see above).
 function GetStreamerReligionText( pPlayer )
 	local greyNone = ": " .. Locale.ConvertTextKey( "TXT_KEY_RO_BELIEFS_NONE" ) .. "[ENDCOLOR]";
 
-	if pPlayer:HasCreatedReligion() then
-		local eReligion = pPlayer:GetReligionCreatedByPlayer();
+	local pReligionPlayer = GetStreamerReligionPlayer( pPlayer );
+	if pReligionPlayer:HasCreatedReligion() then
+		local eReligion = pReligionPlayer:GetReligionCreatedByPlayer();
 
 		local beliefs = {};
 		for _, iBelief in ipairs( Game.GetBeliefsInReligion( eReligion ) ) do
@@ -174,6 +201,10 @@ function GetStreamerReligionText( pPlayer )
 		local title = Locale.ConvertTextKey( Game.GetReligionName( eReligion ) );
 		if religion ~= nil and religion.IconString ~= nil then
 			title = religion.IconString .. " " .. title;
+		end
+		if pReligionPlayer:GetID() ~= pPlayer:GetID() then
+			-- a teammate's religion, so say whose it is
+			title = title .. " (" .. pReligionPlayer:GetName() .. ")";
 		end
 		table.insert( toolTip, 1, title );
 

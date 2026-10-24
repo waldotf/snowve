@@ -556,11 +556,7 @@ std::vector<CvTechEntry*>& CvTechXMLEntries::GetTechEntries()
 }
 
 /// Number of defined techs
-#ifdef AUI_WARNING_FIXES
-uint CvTechXMLEntries::GetNumTechs() const
-#else
 int CvTechXMLEntries::GetNumTechs()
-#endif
 {
 	return m_paTechEntries.size();
 }
@@ -577,11 +573,7 @@ void CvTechXMLEntries::DeleteArray()
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-_Ret_maybenull_ CvTechEntry* CvTechXMLEntries::GetEntry(uint index)
-#else
 CvTechEntry* CvTechXMLEntries::GetEntry(int index)
-#endif
 {
 	return m_paTechEntries[index];
 }
@@ -664,11 +656,7 @@ void CvPlayerTechs::Uninit()
 /// Reset tech status array to all false
 void CvPlayerTechs::Reset()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 	CvBuildingXMLEntries* pkGameBuildings = GC.GetGameBuildings();
 
 	for(iI = 0; iI < m_pTechs->GetNumTechs(); iI++)
@@ -744,18 +732,10 @@ void CvPlayerTechs::Reset()
 					if(pkImprovementEntry->IsSpecificCivRequired() && pkImprovementEntry->GetRequiredCivilization() == m_pPlayer->getCivilizationType())
 					{
 						// Find corresponding build
-#ifdef AUI_WARNING_FIXES
-						for (uint jJ = 0; jJ < GC.getNumBuildInfos(); jJ++)
-#else
 						for(int jJ = 0; jJ < GC.getNumBuildInfos(); jJ++)
-#endif
 						{
 							CvBuildInfo* pkBuildEntry = GC.getBuildInfo((BuildTypes)jJ);
-#ifdef AUI_WARNING_FIXES
-							if (pkBuildEntry && (uint)pkBuildEntry->getImprovement() == iI)
-#else
 							if(pkBuildEntry && pkBuildEntry->getImprovement() == iI)
-#endif
 							{
 								int iTech = pkBuildEntry->getTechPrereq();
 								if(iTech != NO_TECH)
@@ -771,12 +751,8 @@ void CvPlayerTechs::Reset()
 		}
 
 		// Player Traits
-#ifdef AUI_WARNING_FIXES
-		for (uint iTraitLoop = 0; iTraitLoop < GC.getNumTraitInfos(); iTraitLoop++)
-#else
 		int iNumTraits = GC.getNumTraitInfos();
 		for(int iTraitLoop = 0; iTraitLoop < iNumTraits; iTraitLoop++)
-#endif
 		{
 			TraitTypes eTraitLoop = (TraitTypes) iTraitLoop;
 			// Do we have this trait?
@@ -1001,11 +977,7 @@ void CvPlayerTechs::SetLocalePriorities()
 {
 	int iLoop;
 	CvCity* pCity;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	for(iI = 0; iI < m_pTechs->GetNumTechs(); iI++)
 	{
@@ -1038,11 +1010,7 @@ void CvPlayerTechs::SetLocalePriorities()
 						// Loop through the build types to find one that we can use
 						ImprovementTypes eCorrectImprovement = NO_IMPROVEMENT;
 						BuildTypes eCorrectBuild = NO_BUILD;
-#ifdef AUI_WARNING_FIXES
-						uint iBuildIndex;
-#else
 						int iBuildIndex;
-#endif
 						for(iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
 						{
 							const BuildTypes eBuild = static_cast<BuildTypes>(iBuildIndex);
@@ -1075,15 +1043,9 @@ void CvPlayerTechs::SetLocalePriorities()
 						if(!m_pPlayer->canBuild(pLoopPlot, eCorrectBuild, false, false))
 						{
 							// Find the tech associated with this build and increment its multiplier
-#ifdef AUI_WARNING_FIXES
-							uint iTech = (uint)GC.getBuildInfo(eCorrectBuild)->getTechPrereq();
-							CvAssert(iTech < m_pTechs->GetNumTechs());		// Just assert on a value off the top end, a -1 is ok to just skip silently
-							if (iTech < m_pTechs->GetNumTechs())
-#else
 							int iTech = GC.getBuildInfo(eCorrectBuild)->getTechPrereq();
 							CvAssert(iTech < m_pTechs->GetNumTechs());		// Just assert on a value off the top end, a -1 is ok to just skip silently
 							if (iTech >= 0 && iTech < m_pTechs->GetNumTechs())
-#endif
 							{
 								m_piLocaleTechPriority[iTech]++;
 								m_peLocaleTechResources[iTech] = eResource;
@@ -1101,9 +1063,6 @@ void CvPlayerTechs::SetLocalePriorities()
 /// Accessor: Can we start research?
 bool CvPlayerTechs::IsResearch() const
 {
-#ifdef AUI_PLAYERTECH_FIX_CAN_RESEARCH_WITH_NO_FOUNDED_CITY
-	return (m_pPlayer->getNumCities() > 0);
-#else
 	// Have we founded a city?
 	if(!m_pPlayer->isFoundedFirstCity())
 	{
@@ -1111,7 +1070,6 @@ bool CvPlayerTechs::IsResearch() const
 	}
 
 	return true;
-#endif
 }
 
 /// Accessor: Is this tech disabled?
@@ -1256,14 +1214,9 @@ bool CvPlayerTechs::CanResearch(TechTypes eTech, bool bTrade) const
 /// Can we pick this as a Free Tech (ex. from a Wonder)?
 bool CvPlayerTechs::CanResearchForFree(TechTypes eTech) const
 {
-#ifdef AUI_WARNING_FIXES
-	CvAssertMsg(uint(eTech) < GC.getNumTechInfos(), "eTech is expected to be within maximum bounds (invalid Index)");
-	if (uint(eTech) >= GC.getNumTechInfos()) return false;
-#else
 	CvAssertMsg(eTech >= 0, "eTech is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eTech < GC.getNumTechInfos(), "eTech is expected to be within maximum bounds (invalid Index)");
 	if(eTech < 0 || eTech >= GC.getNumTechInfos()) return false;
-#endif
 
 	// We can pick any tech that we are able to research
 	return CanResearch(eTech);
@@ -1307,11 +1260,7 @@ bool CvPlayerTechs::IsCurrentResearchRepeat() const
 /// Accessor: Is there anything left to research?
 bool CvPlayerTechs::IsNoResearchAvailable() const
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	if(GetCurrentResearch() != NO_TECH)
 	{
@@ -1337,11 +1286,7 @@ void CvPlayerTechs::CheckForTechAchievement() const
 		//Check for Catherine Achievement
 		if((CvString)m_pPlayer->getLeaderTypeKey() == "LEADER_CATHERINE")
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumTechInfos(); iI++)
-#else
 			for(int iI = 0; iI < GC.getNumTechInfos(); iI++)
-#endif
 			{
 				const TechTypes eTech = static_cast<TechTypes>(iI);
 				CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
@@ -1376,11 +1321,7 @@ void CvPlayerTechs::CheckForTechAchievement() const
 		//Check for all achievements
 		if(m_pPlayer->GetPlayerTechs()->IsCurrentResearchRepeat())
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumTechInfos() - 1; iI++)
-#else
 			for(int iI = 0; iI < GC.getNumTechInfos() - 1; iI++)
-#endif
 			{
 				const TechTypes eTech = static_cast<TechTypes>(iI);
 				CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
@@ -1441,11 +1382,7 @@ int CvPlayerTechs::GetResearchTurnsLeftTimes100(TechTypes eTech, bool bOverflow)
 				if((iI == m_pPlayer->GetID()) || kPlayer.GetPlayerTechs()->GetCurrentResearch() == eTech)
 				{
 					iResearchRate += kPlayer.GetScienceTimes100();
-#ifdef AUI_PLAYER_FIX_NO_RESEARCH_OVERFLOW_DOUBLE_DIP
 					iOverflow += kPlayer.getOverflowResearch();
-#else
-					iOverflow += (kPlayer.getOverflowResearch() * m_pPlayer->calculateResearchModifier(eTech)) / 100;
-#endif
 				}
 			}
 		}
@@ -1485,11 +1422,7 @@ int CvPlayerTechs::GetNumTechsCanBeResearched() const
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GetTechs()->GetNumTechs(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GetTechs()->GetNumTechs(); iTechLoop++)
-#endif
 	{
 		if(CanResearch((TechTypes)iTechLoop))
 		{
@@ -1511,9 +1444,6 @@ CvTechXMLEntries* CvPlayerTechs::GetTechs() const
 /// include the player's research adjustment
 int CvPlayerTechs::GetResearchCost(TechTypes eTech) const
 {
-#ifdef AUI_TECH_FIX_TEAMER_RESEARCH_COSTS
-	return GET_TEAM(m_pPlayer->getTeam()).GetTeamTechs()->GetResearchCost(eTech);
-#else
 	// Get the research cost for the team
 	int iResearchCost = GET_TEAM(m_pPlayer->getTeam()).GetTeamTechs()->GetResearchCost(eTech);
 	
@@ -1533,12 +1463,7 @@ int CvPlayerTechs::GetResearchCost(TechTypes eTech) const
 	}
 	// NQMP GJS - new Dictatorship of the Proletariat i.e. Communism END
 
-#ifdef NQ_IGNORE_PUPPETS_FOR_RESEARCH_COSTS_FROM_POLICIES
-	bool bIncludePuppets = (GC.getGame().isOption("GAMEOPTION_FAST_HAND"));
-	iMod = iMod * m_pPlayer->GetMaxEffectiveCities(bIncludePuppets);
-#else
 	iMod = iMod * m_pPlayer->GetMaxEffectiveCities(/*bIncludePuppets*/ true);
-#endif
 	iResearchCost = iResearchCost * (100 + iMod) / 100;
 
 	// We're going to round up so that the user wont get confused when the research progress seems to be equal to the research cost, but it is not acutally done.
@@ -1549,7 +1474,6 @@ int CvPlayerTechs::GetResearchCost(TechTypes eTech) const
 		iResearchCost = (iResearchCost / 100);
 
 	return iResearchCost;
-#endif
 }
 
 //	----------------------------------------------------------------------------
@@ -1572,11 +1496,7 @@ int CvPlayerTechs::GetMedianTechResearch() const
 	vector<int> aiTechCosts;
 	int iRtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		TechTypes eTech = (TechTypes)iTechLoop;
 
@@ -1703,11 +1623,6 @@ void CvPlayerTechs::LogFlavors(FlavorTypes eFlavor)
 //=====================================
 /// Constructor
 CvTeamTechs::CvTeamTechs():
-#ifdef AUI_WARNING_FIXES
-	m_pTechs(NULL),
-	m_pTeam(NULL),
-	m_eLastTechAcquired(NO_TECH),
-#endif
 	m_pabHasTech(NULL),
 	m_pabNoTradeTech(NULL),
 	m_paiResearchProgress(NULL),
@@ -1752,11 +1667,7 @@ void CvTeamTechs::Uninit()
 /// Reset tech status arrays
 void CvTeamTechs::Reset()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	m_eLastTechAcquired = NO_TECH;
 
@@ -1866,21 +1777,12 @@ void CvTeamTechs::Read(FDataStream& kStream)
 	kStream >> m_eLastTechAcquired;
 
 	// Read the number of techs
-#ifdef AUI_WARNING_FIXES
-	uint iNumSavedTechs;
-	kStream >> iNumSavedTechs;
-
-	if (iNumSavedTechs)
-	{
-		uint iNumActiveTechs = m_pTechs->GetNumTechs();
-#else
 	int iNumSavedTechs;
 	kStream >> iNumSavedTechs;
 
 	if(iNumSavedTechs)
 	{
 		int iNumActiveTechs = m_pTechs->GetNumTechs();
-#endif
 
 		// Next is an array of the tech IDs that were available when the save was made.
 		CvAssert(m_pTechs == GC.GetGameTechs());	// The hash to indices conversion will convert the hash to the index in the main game techs array, so these better be the same.
@@ -1909,17 +1811,10 @@ void CvTeamTechs::Write(FDataStream& kStream)
 	if(m_pTechs != NULL && m_pTechs->GetNumTechs())
 	{
 		// Write out an array of all the active tech's hash types so we can re-map on loading if need be.
-#ifdef AUI_WARNING_FIXES
-		uint iNumTechs = m_pTechs->GetNumTechs();
-		kStream << iNumTechs;
-
-		for (uint i = 0; i < iNumTechs; ++i)
-#else
 		int iNumTechs = m_pTechs->GetNumTechs();
 		kStream << (int)iNumTechs;
 
 		for(int i = 0; i < iNumTechs; ++i)
-#endif
 			CvInfosSerializationHelper::WriteHashed(kStream, m_pTechs->GetEntry(i));
 
 		kStream << ArrayWrapper<bool>(iNumTechs, m_pabHasTech);
@@ -1999,11 +1894,7 @@ int CvTeamTechs::GetNumTechsKnown() const
 {
 	int iNumTechs = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		if(HasTech((TechTypes) iTechLoop))
 		{
@@ -2017,14 +1908,9 @@ int CvTeamTechs::GetNumTechsKnown() const
 /// Has this team researched all techs once?
 bool CvTeamTechs::HasResearchedAllTechs() const
 {
-#ifdef AUI_WARNING_FIXES
-	uint iNumTechs = 0;
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	int iNumTechs = 0;
 
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		if(HasTech((TechTypes) iTechLoop) || GetTechCount((TechTypes)iTechLoop) > 0)
 		{
@@ -2093,18 +1979,7 @@ void CvTeamTechs::SetResearchProgressTimes100(TechTypes eIndex, int iNewValue, P
 		}
 
 		int iResearchProgress = GetResearchProgressTimes100(eIndex);
-#ifdef AUI_TECH_FIX_PLAYER_BASED_RESEARCH_COST_ONLY_AESTHETIC
 		int iResearchCost = GET_PLAYER(ePlayer).GetPlayerTechs()->GetResearchCost(eIndex) * 100;
-#else
-		int iResearchCost = GetResearchCost(eIndex) * 100;
-
-		// Player modifiers to cost
-		int iResearchMod = std::max(1, GET_PLAYER(ePlayer).calculateResearchModifier(eIndex));
-		iResearchCost = (iResearchCost * 100) / iResearchMod;
-		int iNumCitiesMod = GC.getMap().getWorldInfo().GetNumCitiesTechCostMod();	// Default is 40, gets smaller on larger maps
-		iNumCitiesMod = iNumCitiesMod * GET_PLAYER(ePlayer).GetMaxEffectiveCities(/*bIncludePuppets*/ true);
-		iResearchCost = iResearchCost * (100 + iNumCitiesMod) / 100;
-#endif
 		
 		int iOverflow = iResearchProgress - iResearchCost;
 
@@ -2206,48 +2081,6 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 	iCost *= std::max(0, ((GC.getTECH_COST_EXTRA_TEAM_MEMBER_MODIFIER() * (m_pTeam->getNumMembers() - 1)) + 100));
 	iCost /= 100;
 
-#ifdef AUI_TECH_FIX_TEAMER_RESEARCH_COSTS
-	// Adjust to the players' research modifier
-	int iResearchMod = MAX(1, m_pTeam->calculateResearchModifier(eTech));
-	iCost = (iCost * 10000) / iResearchMod;
-
-	// Mod for City Count
-	int iCityCountMod = GC.getMap().getWorldInfo().GetNumCitiesTechCostMod();	// Default is 40, gets smaller on larger maps
-
-	// NQMP GJS - new Dictatorship of the Proletariat i.e. Communism BEGIN
-	int iWeightedResearchModDiscount = 0;
-	int iCityCount = 0;
-	int iLoopCityCount = 0;
-	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kLoopPlayer.getTeam() == m_pTeam->GetID())
-		{
-			iLoopCityCount = kLoopPlayer.GetMaxEffectiveCities(/*bIncludePuppets*/ true);
-			iCityCount += iLoopCityCount;
-			iWeightedResearchModDiscount += kLoopPlayer.GetNumCitiesResearchCostDiscount() * iLoopCityCount;
-		}
-	}
-	if (iCityCount > 0)
-	{
-		if (iWeightedResearchModDiscount != 0)
-		{
-			iCityCountMod = iCityCountMod * ((100 * iCityCount) + iWeightedResearchModDiscount) / iCityCount;
-			iCityCountMod /= 100;
-		}
-	}
-	// NQMP GJS - new Dictatorship of the Proletariat i.e. Communism END
-
-	iCityCountMod *= iCityCount;
-	iCost = iCost * (100 + iCityCountMod) / 100;
-
-	// We're going to round up so that the user wont get confused when the research progress seems to be equal to the research cost, but it is not acutally done.
-	// This is because the 'real' calculations use the GameCore's fixed point math where things are multiplied by 100
-	if ((iCost % 100) != 0)
-		iCost = (iCost / 100) + 1;
-	else
-		iCost = (iCost / 100);
-#endif
 
 	return std::max(1, iCost);
 }
@@ -2285,19 +2118,11 @@ int CvTeamTechs::ChangeResearchProgressPercent(TechTypes eIndex, int iPercent, P
 	{
 		if(iPercent > 0)
 		{
-#ifdef AUI_TECH_FIX_PLAYER_BASED_RESEARCH_COST_ONLY_AESTHETIC
 			iBeakers = std::min(GetResearchLeft(eIndex), (GET_PLAYER(ePlayer).GetPlayerTechs()->GetResearchCost(eIndex) * iPercent) / 100);
-#else
-			iBeakers = std::min(GetResearchLeft(eIndex), (GetResearchCost(eIndex) * iPercent) / 100);
-#endif
 		}
 		else
 		{
-#ifdef AUI_TECH_FIX_PLAYER_BASED_RESEARCH_COST_ONLY_AESTHETIC
 			iBeakers = std::max(GetResearchLeft(eIndex) - GET_PLAYER(ePlayer).GetPlayerTechs()->GetResearchCost(eIndex), (GET_PLAYER(ePlayer).GetPlayerTechs()->GetResearchCost(eIndex) * iPercent) / 100);
-#else
-			iBeakers = std::max(GetResearchLeft(eIndex) - GetResearchCost(eIndex), (GetResearchCost(eIndex) * iPercent) / 100);
-#endif
 		}
 
 		ChangeResearchProgress(eIndex, iBeakers, ePlayer);

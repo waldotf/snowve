@@ -55,21 +55,12 @@ struct CvTradedItem
 
 	TradeableItems m_eItemType;		// What type of item is this
 	int m_iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	int m_iTurnsRemaining;
-#else
 	int m_iFinalTurn;
-#endif
 	int m_iData1;					// Any additional data?
 	int m_iData2;
 	int m_iData3;
-#ifdef AUI_WARNING_FIXES
-	PlayerTypes m_eFromPlayer;      // Which player is giving up this item?
-	bool m_bFlag1;
-#else
 	bool m_bFlag1;
 	PlayerTypes m_eFromPlayer;      // Which player is giving up this item?
-#endif
 	bool m_bFromRenewed;		    // Was this trade item used in a renewal?
 	bool m_bToRenewed;				// Was this trade item
 };
@@ -254,21 +245,11 @@ public:
 	virtual ~CvGameDeals();
 	void Init();
 
-#ifdef AUI_WARNING_FIXES
-	void AddProposedDeal(const CvDeal& kDeal);
-#else
 	void AddProposedDeal(CvDeal kDeal);
-#endif
 	bool FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, bool bAccepted);
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	void DoTurn(PlayerTypes eForPlayer);
-
-	void DoUpdateCurrentDealsList(PlayerTypes eForPlayer);
-#else
 	void DoTurn();	
 
 	void DoUpdateCurrentDealsList();
-#endif
 
 	CvDeal* GetTempDeal();
 	void SetTempDeal(CvDeal* pDeal);
@@ -281,10 +262,6 @@ public:
 	CvDeal* GetHistoricDeal(PlayerTypes ePlayer, uint indx);
 	uint GetNumCurrentDeals(PlayerTypes ePlayer);
 	uint GetNumHistoricDeals(PlayerTypes ePlayer);
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	CvDeal* GetCurrentlyEndingDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, uint indx);
-	uint GetNumCurrentlyEndingDeals(PlayerTypes eFromPlayer, PlayerTypes eToPlayer) const;
-#endif
 
 	uint CreateDeal();
 	CvDeal* GetDeal(uint index);
@@ -304,9 +281,6 @@ public:
 	DealList m_ProposedDeals;
 	DealList m_CurrentDeals;
 	DealList m_HistoricalDeals;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	DealList m_CurrentlyEndingDeals;
-#endif
 
 protected:
 	void LogDealComplete(CvDeal* pDeal);

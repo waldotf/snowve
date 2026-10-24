@@ -40,15 +40,9 @@ CvTraitEntry::CvTraitEntry() :
 	m_iCapitalBuildingModifier(0),
 	m_iPlotBuyCostModifier(0),
 	m_iPlotCultureCostModifier(0),
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	m_iSciencePerGreatPersonBorn(0),
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	m_iNumTurnsBeforeMinorAlliesRefuseBribes(0),
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	m_iGoldenAgeTileBonusFaith(0),
-#endif
 	m_iCultureFromKills(0),
 	m_iFaithFromKills(0),
 	m_iCityCultureBonus(0),
@@ -115,9 +109,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_bTechBoostFromCapitalScienceBuildings(false),
 	m_bStaysAliveZeroCities(false),
 	m_bFoodFromForest(false),
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	m_bSeaTradeRoutesArePlunderImmune(false),
-#endif
 
 	// NQMP GJS - New France UA begin
 	m_bEarnsGreatPersonOnSlotOrGuild(false),
@@ -146,56 +138,18 @@ CvTraitEntry::CvTraitEntry() :
 	m_piResourceQuantityModifiers(NULL),
 	m_paiYieldChangePerImportedLuxury(NULL),
 	m_paiYieldChangePerExportedLuxury(NULL),
-#ifdef AUI_WARNING_FIXES
-	m_piMovesChangeUnitCombats(NULL),
-	m_piMaintenanceModifierUnitCombats(NULL),
-	m_iWorkerSpeedModifier(0),
-	m_iAfraidMinorPerTurnInfluence(0),
-	m_iLandTradeRouteRangeBonus(0),
-	m_iTradeReligionModifier(0),
-	m_iTradeBuildingModifier(0),
-	m_eCombatBonusImprovement(NO_IMPROVEMENT),
-	m_bRiverTradeRoad(false),
-	m_bAngerFreeIntrusionOfCityStates(false),
-#endif
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	m_ppiImprovementYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-	m_ppiSpecialistYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-	m_ppiUnimprovedFeatureYieldChanges(std::pair<int**, size_t>(NULL, 0))
-#else
 	m_ppiImprovementYieldChanges(NULL),
 	m_ppiSpecialistYieldChanges(NULL),
 	m_ppiUnimprovedFeatureYieldChanges(NULL)
-#endif
 {
 }
 
 /// Destructor
 CvTraitEntry::~CvTraitEntry()
 {
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges.first, m_ppiImprovementYieldChanges.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiSpecialistYieldChanges.first, m_ppiSpecialistYieldChanges.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiUnimprovedFeatureYieldChanges.first, m_ppiUnimprovedFeatureYieldChanges.second);
-#else
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiSpecialistYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiUnimprovedFeatureYieldChanges);
-#endif
-#ifdef AUI_WARNING_FIXES
-	SAFE_DELETE_ARRAY(m_paiExtraYieldThreshold);
-	SAFE_DELETE_ARRAY(m_paiYieldChange);
-	SAFE_DELETE_ARRAY(m_paiYieldChangeStrategicResources);
-	SAFE_DELETE_ARRAY(m_paiYieldChangeLuxuryResources); // NQMP GJS - New Netherlands UA
-	SAFE_DELETE_ARRAY(m_paiYieldChangeNaturalWonder);
-	SAFE_DELETE_ARRAY(m_paiYieldChangePerTradePartner);
-	SAFE_DELETE_ARRAY(m_paiYieldChangeIncomingTradeRoute);
-	SAFE_DELETE_ARRAY(m_paiYieldModifier);
-	SAFE_DELETE_ARRAY(m_piStrategicResourceQuantityModifier);
-	SAFE_DELETE_ARRAY(m_piResourceQuantityModifiers);
-	SAFE_DELETE_ARRAY(m_piMovesChangeUnitCombats);
-	SAFE_DELETE_ARRAY(m_piMaintenanceModifierUnitCombats);
-#endif
 }
 
 /// Accessor:: Modifier to experience needed for new level
@@ -318,29 +272,23 @@ int CvTraitEntry::GetPlotCultureCostModifier() const
 	return m_iPlotCultureCostModifier;
 }
 
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 /// Accessor:: science from great person spawning
 int CvTraitEntry::GetSciencePerGreatPersonBorn() const
 {
 	return m_iSciencePerGreatPersonBorn;
 }
-#endif
 
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 /// Accessor:: num turns before minor allies refuse bribes
 int CvTraitEntry::GetNumTurnsBeforeMinorAlliesRefuseBribes() const
 {
 	return m_iNumTurnsBeforeMinorAlliesRefuseBribes;
 }
-#endif
 
-#ifdef NQ_GOLDEN_PILGRIMAGE
 /// Accessor:: during golden ages, tiles that get bonus gold also get this much bonus faith
 int CvTraitEntry::GetGoldenAgeTileBonusFaith() const
 {
 	return m_iGoldenAgeTileBonusFaith;
 }
-#endif
 
 
 /// Accessor:: culture for kills
@@ -743,13 +691,11 @@ bool CvTraitEntry::IsFoodFromForest() const
 	return m_bFoodFromForest;
 }
 
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 /// Accessor: does this civ have naval trade units that are immune to plundering?
 bool CvTraitEntry::IsSeaTradeRoutesArePlunderImmune() const
 {
 	return m_bSeaTradeRoutesArePlunderImmune;
 }
-#endif
 
 // NQMP GJS - New France UA begin
 // Accessor: does this civ get free cultural Great People from Guilds and Wonders with Great Works Slots?
@@ -942,11 +888,7 @@ int CvTraitEntry::GetImprovementYieldChanges(ImprovementTypes eIndex1, YieldType
 	CvAssertMsg(eIndex1 > -1, "Index out of bounds");
 	CvAssertMsg(eIndex2 < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(eIndex2 > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiImprovementYieldChanges.first ? m_ppiImprovementYieldChanges.first[eIndex1][eIndex2] : 0;
-#else
 	return m_ppiImprovementYieldChanges ? m_ppiImprovementYieldChanges[eIndex1][eIndex2] : 0;
-#endif
 }
 
 /// Accessor:: Extra yield from an improvement
@@ -956,11 +898,7 @@ int CvTraitEntry::GetSpecialistYieldChanges(SpecialistTypes eIndex1, YieldTypes 
 	CvAssertMsg(eIndex1 > -1, "Index out of bounds");
 	CvAssertMsg(eIndex2 < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(eIndex2 > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiSpecialistYieldChanges.first ? m_ppiSpecialistYieldChanges.first[eIndex1][eIndex2] : 0;
-#else
 	return m_ppiSpecialistYieldChanges ? m_ppiSpecialistYieldChanges[eIndex1][eIndex2] : 0;
-#endif
 }
 
 /// Accessor:: Extra yield from an unimproved feature
@@ -970,11 +908,7 @@ int CvTraitEntry::GetUnimprovedFeatureYieldChanges(FeatureTypes eIndex1, YieldTy
 	CvAssertMsg(eIndex1 > -1, "Index out of bounds");
 	CvAssertMsg(eIndex2 < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(eIndex2 > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiUnimprovedFeatureYieldChanges.first ? m_ppiUnimprovedFeatureYieldChanges.first[eIndex1][eIndex2] : 0;
-#else
 	return m_ppiUnimprovedFeatureYieldChanges ? m_ppiUnimprovedFeatureYieldChanges[eIndex1][eIndex2] : 0;
-#endif
 }
 
 /// Accessor:: Additional moves for a class of combat unit
@@ -1106,15 +1040,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iCapitalBuildingModifier				= kResults.GetInt("CapitalBuildingModifier");
 	m_iPlotBuyCostModifier					= kResults.GetInt("PlotBuyCostModifier");
 	m_iPlotCultureCostModifier              = kResults.GetInt("PlotCultureCostModifier");
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	m_iSciencePerGreatPersonBorn			= kResults.GetInt("SciencePerGreatPersonBorn");
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	m_iNumTurnsBeforeMinorAlliesRefuseBribes = kResults.GetInt("NumTurnsBeforeMinorAlliesRefuseBribes");
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	m_iGoldenAgeTileBonusFaith              = kResults.GetInt("GoldenAgeTileBonusFaith");
-#endif
 	m_iCultureFromKills						= kResults.GetInt("CultureFromKills");
 	m_iFaithFromKills						= kResults.GetInt("FaithFromKills");
 	m_iCityCultureBonus						= kResults.GetInt("CityCultureBonus");
@@ -1242,9 +1170,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_bTechBoostFromCapitalScienceBuildings = kResults.GetBool("TechBoostFromCapitalScienceBuildings");
 	m_bStaysAliveZeroCities = kResults.GetBool("StaysAliveZeroCities");
 	m_bFoodFromForest = kResults.GetBool("FoodFromForest");
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	m_bSeaTradeRoutesArePlunderImmune = kResults.GetBool("SeaTradeRoutesArePlunderImmune");
-#endif
 	m_bEarnsGreatPersonOnSlotOrGuild = kResults.GetBool("EarnsGreatPersonOnSlotOrGuild"); // NQMP GJS - New France UA
 	m_bBonusReligiousBelief = kResults.GetBool("BonusReligiousBelief");
 	m_bAbleToAnnexCityStates = kResults.GetBool("AbleToAnnexCityStates");
@@ -1380,12 +1306,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 	//ImprovementYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiImprovementYieldChanges.first, "Improvements", "Yields");
-		m_ppiImprovementYieldChanges.second = kUtility.MaxRows("Improvements");
-#else
 		kUtility.Initialize2DArray(m_ppiImprovementYieldChanges, "Improvements", "Yields");
-#endif
 
 		std::string strKey("Trait_ImprovementYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1402,22 +1323,13 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiImprovementYieldChanges.first[ImprovementID][YieldID] = yield;
-#else
 			m_ppiImprovementYieldChanges[ImprovementID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//SpecialistYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiSpecialistYieldChanges.first, "Specialists", "Yields");
-		m_ppiSpecialistYieldChanges.second = kUtility.MaxRows("Specialists");
-#else
 		kUtility.Initialize2DArray(m_ppiSpecialistYieldChanges, "Specialists", "Yields");
-#endif
 
 		std::string strKey("Building_SpecialistYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1434,22 +1346,13 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiSpecialistYieldChanges.first[SpecialistID][YieldID] = yield;
-#else
 			m_ppiSpecialistYieldChanges[SpecialistID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//UnimprovedFeatureYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiUnimprovedFeatureYieldChanges.first, "Features", "Yields");
-		m_ppiUnimprovedFeatureYieldChanges.second = kUtility.MaxRows("Features");
-#else
 		kUtility.Initialize2DArray(m_ppiUnimprovedFeatureYieldChanges, "Features", "Yields");
-#endif
 
 		std::string strKey("Trait_UnimprovedFeatureYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1466,22 +1369,14 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiUnimprovedFeatureYieldChanges.first[FeatureID][YieldID] = yield;
-#else
 			m_ppiUnimprovedFeatureYieldChanges[FeatureID][YieldID] = yield;
-#endif
 		}
 	}
 
 	// NoTrain
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iUnitClassLoop = 0; iUnitClassLoop < GC.getNumUnitClassInfos(); iUnitClassLoop++)
-#else
 		int iUnitClassLoop;
 		for (iUnitClassLoop = 0; iUnitClassLoop < GC.getNumUnitClassInfos(); iUnitClassLoop++)
-#endif
 		{
 			m_abNoTrainUnitClass.push_back(false);
 		}
@@ -1505,12 +1400,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	// FreeResourceXCities
 	{
 		// Init vector
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		int iResourceLoop;
 		for(iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			FreeResourceXCities temp;
 			m_aFreeResourceXCities.push_back(temp);
@@ -1638,11 +1529,7 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_vPotentiallyActiveLeaderTraits.push_back( (TraitTypes)iI );
 		}
 	}
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumTraitInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
-#endif
 
 	{
 		if(HasTrait((TraitTypes)iI))
@@ -1668,15 +1555,9 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iCapitalBuildingModifier += trait->GetCapitalBuildingModifier();
 			m_iPlotBuyCostModifier += trait->GetPlotBuyCostModifier();
 			m_iPlotCultureCostModifier += trait->GetPlotCultureCostModifier();
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 			m_iSciencePerGreatPersonBorn += trait->GetSciencePerGreatPersonBorn();
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 			m_iNumTurnsBeforeMinorAlliesRefuseBribes += trait->GetNumTurnsBeforeMinorAlliesRefuseBribes();
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 			m_iGoldenAgeTileBonusFaith += trait->GetGoldenAgeTileBonusFaith();
-#endif
 			m_iCultureFromKills += trait->GetCultureFromKills();
 			m_iFaithFromKills += trait->GetFaithFromKills();
 			m_iCityCultureBonus += trait->GetCityCultureBonus();
@@ -1771,12 +1652,10 @@ void CvPlayerTraits::InitPlayerTraits()
 			{
 				m_bFoodFromForest = true;
 			}
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 			if(trait->IsSeaTradeRoutesArePlunderImmune())
 			{
 				m_bSeaTradeRoutesArePlunderImmune = true;
 			}
-#endif
 			// NQMP GJS - New France UA begin
 			if(trait->IsEarnsGreatPersonOnSlotOrGuild())
 			{
@@ -1836,11 +1715,7 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iYieldChangePerImportedLuxury[iYield] = trait->GetYieldChangePerImportedLuxury(iYield);
 				m_iYieldChangePerExportedLuxury[iYield] = trait->GetYieldChangePerExportedLuxury(iYield);
 
-#ifdef AUI_WARNING_FIXES
-				for (uint iFeatureLoop = 0; iFeatureLoop < GC.getNumFeatureInfos(); iFeatureLoop++)
-#else
 				for(int iFeatureLoop = 0; iFeatureLoop < GC.getNumFeatureInfos(); iFeatureLoop++)
-#endif
 				{
 					int iChange = trait->GetUnimprovedFeatureYieldChanges((FeatureTypes)iFeatureLoop, (YieldTypes)iYield);
 					if(iChange > 0)
@@ -1851,11 +1726,7 @@ void CvPlayerTraits::InitPlayerTraits()
 					}
 				}
 
-#ifdef AUI_WARNING_FIXES
-				for (uint iImprovementLoop = 0; iImprovementLoop < GC.getNumImprovementInfos(); iImprovementLoop++)
-#else
 				for(int iImprovementLoop = 0; iImprovementLoop < GC.getNumImprovementInfos(); iImprovementLoop++)
-#endif
 				{
 					int iChange = trait->GetImprovementYieldChanges((ImprovementTypes)iImprovementLoop, (YieldTypes)iYield);
 					if(iChange > 0)
@@ -1866,11 +1737,7 @@ void CvPlayerTraits::InitPlayerTraits()
 					}
 				}
 
-#ifdef AUI_WARNING_FIXES
-				for (uint iSpecialistLoop = 0; iSpecialistLoop < GC.getNumSpecialistInfos(); iSpecialistLoop++)
-#else
 				for(int iSpecialistLoop = 0; iSpecialistLoop < GC.getNumSpecialistInfos(); iSpecialistLoop++)
-#endif
 				{
 					int iChange = trait->GetSpecialistYieldChanges((SpecialistTypes)iSpecialistLoop, (YieldTypes)iYield);
 					if(iChange > 0)
@@ -1883,39 +1750,23 @@ void CvPlayerTraits::InitPlayerTraits()
 				}
 			}
 			CvAssert(GC.getNumTerrainInfos() <= NUM_TERRAIN_TYPES);
-#ifdef AUI_WARNING_FIXES
-			for (uint iTerrain = 0; iTerrain < GC.getNumTerrainInfos(); iTerrain++)
-#else
 			for(int iTerrain = 0; iTerrain < GC.getNumTerrainInfos(); iTerrain++)
-#endif
 			{
 				m_iStrategicResourceQuantityModifier[iTerrain] = trait->GetStrategicResourceQuantityModifier(iTerrain);
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
-#else
 			for(int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
-#endif
 			{
 				m_aiResourceQuantityModifier[iResource] = trait->GetResourceQuantityModifier(iResource);
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iUnitClass = 0; iUnitClass < GC.getNumUnitClassInfos(); iUnitClass++)
-#else
 			for (int iUnitClass = 0; iUnitClass < GC.getNumUnitClassInfos(); iUnitClass++)
-#endif
 			{
 				m_abNoTrain[iUnitClass] = trait->NoTrain((UnitClassTypes)iUnitClass);
 			}
 
 			FreeTraitUnit traitUnit;
-#ifdef AUI_WARNING_FIXES
-			traitUnit.m_iFreeUnit = (UnitClassTypes)trait->GetFreeUnitClassType();
-#else
 			traitUnit.m_iFreeUnit = (UnitTypes)trait->GetFreeUnitClassType();
-#endif
 			if(traitUnit.m_iFreeUnit != NO_UNITCLASS)
 			{
 				traitUnit.m_ePrereqTech = trait->GetFreeUnitPrereqTech();
@@ -1924,22 +1775,14 @@ void CvPlayerTraits::InitPlayerTraits()
 
 			m_eCombatBonusImprovement = trait->GetCombatBonusImprovement();
 
-#ifdef AUI_WARNING_FIXES
-			for (uint jJ = 0; jJ < GC.getNumUnitCombatClassInfos(); jJ++)
-#else
 			int iNumUnitCombatClassInfos = GC.getNumUnitCombatClassInfos();
 			for(int jJ= 0; jJ < iNumUnitCombatClassInfos; jJ++)
-#endif
 			{
 				m_paiMovesChangeUnitCombat[jJ] += trait->GetMovesChangeUnitCombat(jJ);
 				m_paiMaintenanceModifierUnitCombat[jJ] += trait->GetMaintenanceModifierUnitCombat(jJ);
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 			for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 			{
 				FreeResourceXCities temp = trait->GetFreeResourceXCities((ResourceTypes)iResourceLoop);
 				if(temp.m_iResourceQuantity > 0)
@@ -1993,15 +1836,9 @@ void CvPlayerTraits::Reset()
 	m_iCapitalBuildingModifier = 0;
 	m_iPlotBuyCostModifier = 0;
 	m_iPlotCultureCostModifier = 0;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	m_iSciencePerGreatPersonBorn = 0;
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	m_iNumTurnsBeforeMinorAlliesRefuseBribes = 0;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	m_iGoldenAgeTileBonusFaith = 0;
-#endif
 	m_iCultureFromKills = 0;
 	m_iFaithFromKills = 0;
 	m_iCityCultureBonus = 0;
@@ -2063,9 +1900,7 @@ void CvPlayerTraits::Reset()
 	m_bTechBoostFromCapitalScienceBuildings = false;
 	m_bStaysAliveZeroCities = false;
 	m_bFoodFromForest = false;
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	m_bSeaTradeRoutesArePlunderImmune = false;
-#endif
 	
 	// NQMP GJS - New France UA begin
 	m_bEarnsGreatPersonOnSlotOrGuild = false;
@@ -2113,17 +1948,6 @@ void CvPlayerTraits::Reset()
 		m_iYieldChangePerImportedLuxury[iYield] = 0;
 		m_iYieldChangePerExportedLuxury[iYield] = 0;
 
-#ifdef AUI_WARNING_FIXES
-		for (uint iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); iImprovement++)
-		{
-			m_ppaaiImprovementYieldChange[iImprovement] = yield;
-		}
-		for (uint iSpecialist = 0; iSpecialist < GC.getNumSpecialistInfos(); iSpecialist++)
-		{
-			m_ppaaiSpecialistYieldChange[iSpecialist] = yield;
-		}
-		for (uint iFeature = 0; iFeature < GC.getNumFeatureInfos(); iFeature++)
-#else
 		for(int iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); iImprovement++)
 		{
 			m_ppaaiImprovementYieldChange[iImprovement] = yield;
@@ -2133,17 +1957,12 @@ void CvPlayerTraits::Reset()
 			m_ppaaiSpecialistYieldChange[iSpecialist] = yield;
 		}
 		for(int iFeature = 0; iFeature < GC.getNumFeatureInfos(); iFeature++)
-#endif
 		{
 			m_ppaaiUnimprovedFeatureYieldChange[iFeature] = yield;
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTerrain = 0; iTerrain < GC.getNumTerrainInfos(); iTerrain++)
-#else
 	for(int iTerrain = 0; iTerrain < GC.getNumTerrainInfos(); iTerrain++)
-#endif
 	{
 		m_iStrategicResourceQuantityModifier[iTerrain] = 0;
 	}
@@ -2151,37 +1970,20 @@ void CvPlayerTraits::Reset()
 	m_aiResourceQuantityModifier.clear();
 	m_aiResourceQuantityModifier.resize(GC.getNumResourceInfos());
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
-#else
 	for(int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
-#endif
 	{
 		m_aiResourceQuantityModifier[iResource] = 0;
 	}
 
 	m_abNoTrain.clear();
 	m_abNoTrain.resize(GC.getNumUnitClassInfos());
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitClass = 0; iUnitClass < GC.getNumUnitClassInfos(); iUnitClass++)
-#else
 	for (int iUnitClass = 0; iUnitClass < GC.getNumUnitClassInfos(); iUnitClass++)
-#endif
 	{
 		m_abNoTrain[iUnitClass] = false;
 	}
 
 	m_aFreeTraitUnits.clear();
 
-#ifdef AUI_WARNING_FIXES
-	uint iNumUnitCombatClassInfos = GC.getNumUnitCombatClassInfos();
-	CvAssertMsg((0 < iNumUnitCombatClassInfos), "GC.getNumUnitCombatClassInfos() is not greater than zero but an array is being allocated in CvPlayerTraits::Reset");
-	m_paiMovesChangeUnitCombat.clear();
-	m_paiMaintenanceModifierUnitCombat.clear();
-	m_paiMovesChangeUnitCombat.resize(iNumUnitCombatClassInfos);
-	m_paiMaintenanceModifierUnitCombat.resize(iNumUnitCombatClassInfos);
-	for (uint iI = 0; iI < iNumUnitCombatClassInfos; iI++)
-#else
 	int iNumUnitCombatClassInfos = GC.getNumUnitCombatClassInfos();
 	CvAssertMsg((0 < iNumUnitCombatClassInfos),  "GC.getNumUnitCombatClassInfos() is not greater than zero but an array is being allocated in CvPlayerTraits::Reset");
 	m_paiMovesChangeUnitCombat.clear();
@@ -2189,18 +1991,13 @@ void CvPlayerTraits::Reset()
 	m_paiMovesChangeUnitCombat.resize(iNumUnitCombatClassInfos);
 	m_paiMaintenanceModifierUnitCombat.resize(iNumUnitCombatClassInfos);
 	for(int iI = 0; iI < iNumUnitCombatClassInfos; iI++)
-#endif
 	{
 		m_paiMovesChangeUnitCombat[iI] = 0;
 		m_paiMaintenanceModifierUnitCombat[iI] = 0;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	int iResourceLoop;
 	for(iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		FreeResourceXCities temp;
 		m_aFreeResourceXCities.push_back(temp);
@@ -2242,13 +2039,6 @@ bool CvPlayerTraits::WillGetUniqueLuxury(CvArea *pArea) const
 		// If we have to be in a new area, check to see if this area is okay
 		if (m_bUniqueLuxuryRequiresNewArea)
 		{
-			/* NQMP GJS - Spice Islanders changed it so this ability will NEVER trigger in the capital, even if it's not requiring a new area
-			// Can't be the capital itself
-			if (m_pPlayer->GetNumCitiesFounded() == 0)
-			{
-				return false;
-			}
-			*/
 
 			CvPlot *pOriginalCapitalPlot = GC.getMap().plot(m_pPlayer->GetOriginalCapitalX(), m_pPlayer->GetOriginalCapitalY());
 			if (pOriginalCapitalPlot)
@@ -2270,11 +2060,7 @@ bool CvPlayerTraits::WillGetUniqueLuxury(CvArea *pArea) const
 
 		// Loop through all resources and see if we can find one more
 		int iNumUniquesFound = 0;
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			ResourceTypes eResource = (ResourceTypes) iResourceLoop;
 			CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
@@ -2364,11 +2150,7 @@ int CvPlayerTraits::GetUnimprovedFeatureYieldChange(FeatureTypes eFeature, Yield
 bool CvPlayerTraits::HasFreePromotionUnitCombat(const int promotionID, const int unitCombatID) const
 {
 	CvAssertMsg((promotionID >= 0), "promotionID is less than zero");
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumTraitInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
-#endif
 	{
 		const TraitTypes eTrait = static_cast<TraitTypes>(iI);
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(eTrait);
@@ -2467,13 +2249,6 @@ void CvPlayerTraits::AddUniqueLuxuries(CvCity *pCity)
 		// If we have to be in a new area, check to see if this area is okay
 		if (m_bUniqueLuxuryRequiresNewArea)
 		{
-			/* NQMP GJS - Spice Islanders changed it so this ability will NEVER trigger in the capital, even if it's not requiring a new area
-			// Can't be the capital itself of the area where the capital was founded
-			if (m_pPlayer->GetNumCitiesFounded() == 1)
-			{
-				return;
-			}
-			*/
 
 			CvPlot *pOriginalCapitalPlot = GC.getMap().plot(m_pPlayer->GetOriginalCapitalX(), m_pPlayer->GetOriginalCapitalY());
 			if (pOriginalCapitalPlot)
@@ -2498,11 +2273,7 @@ void CvPlayerTraits::AddUniqueLuxuries(CvCity *pCity)
 		// Loop through all resources and see if we can find this many unique ones
 		ResourceTypes eResourceToGive = NO_RESOURCE;
 		int iNumUniquesFound = 0;
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			ResourceTypes eResource = (ResourceTypes) iResourceLoop;
 			CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
@@ -2955,11 +2726,7 @@ int CvPlayerTraits::GetUnitBaktun(UnitTypes eUnit) const
 	std::vector<MayaBonusChoice>::const_iterator it;
 
 	// Loop through all units available to tactical AI this turn
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_aMayaBonusChoices.begin(); it != m_aMayaBonusChoices.end(); ++it)
-#else
 	for(it = m_aMayaBonusChoices.begin(); it != m_aMayaBonusChoices.end(); it++)
-#endif
 	{
 		if(it->m_eUnitType == eUnit)
 		{
@@ -2987,11 +2754,7 @@ bool CvPlayerTraits::IsFreeMayaGreatPersonChoice() const
 	SpecialUnitTypes eSpecialUnitGreatPerson = (SpecialUnitTypes) GC.getInfoTypeForString("SPECIALUNIT_PEOPLE");
 
 	// Loop through adding the available units
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-#endif
 	{
 		const UnitClassTypes eUnitClass = static_cast<UnitClassTypes>(iI);
 		CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo(eUnitClass);
@@ -3060,15 +2823,9 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	kStream >> m_iCapitalBuildingModifier;
 	kStream >> m_iPlotBuyCostModifier;
 	kStream >> m_iPlotCultureCostModifier;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	kStream >> m_iSciencePerGreatPersonBorn;
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	kStream >> m_iNumTurnsBeforeMinorAlliesRefuseBribes;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	kStream >> m_iGoldenAgeTileBonusFaith;
-#endif
 	kStream >> m_iCultureFromKills;
 	if (uiVersion >= 19)
 	{
@@ -3266,9 +3023,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	kStream >> m_bStaysAliveZeroCities;
 
 	kStream >> m_bFoodFromForest;
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	kStream >> m_bSeaTradeRoutesArePlunderImmune;
-#endif
 
 	// NQMP GJS - New France UA begin
 	kStream >> m_bEarnsGreatPersonOnSlotOrGuild;
@@ -3480,15 +3235,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iCapitalBuildingModifier;
 	kStream << m_iPlotBuyCostModifier;
 	kStream << m_iPlotCultureCostModifier;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	kStream << m_iSciencePerGreatPersonBorn;
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	kStream << m_iNumTurnsBeforeMinorAlliesRefuseBribes;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	kStream << m_iGoldenAgeTileBonusFaith;
-#endif
 	kStream << m_iCultureFromKills;
 	kStream << m_iFaithFromKills;
 	kStream << m_iCityCultureBonus;
@@ -3551,9 +3300,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_bTechBoostFromCapitalScienceBuildings;
 	kStream << m_bStaysAliveZeroCities;
 	kStream << m_bFoodFromForest;
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	kStream << m_bSeaTradeRoutesArePlunderImmune;
-#endif
 
 	// NQMP GJS - New France UA begin
 	kStream << m_bEarnsGreatPersonOnSlotOrGuild;
@@ -3571,11 +3318,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 
 	std::vector<MayaBonusChoice>::const_iterator it;
 	kStream << m_aMayaBonusChoices.size();
-#ifdef AUI_ITERATOR_POSTFIX_INCREMENT_OPTIMIZATIONS
-	for (it = m_aMayaBonusChoices.begin(); it != m_aMayaBonusChoices.end(); ++it)
-#else
 	for(it = m_aMayaBonusChoices.begin(); it != m_aMayaBonusChoices.end(); it++)
-#endif
 	{
 		kStream << it->m_eUnitType;
 		kStream << it->m_iBaktunJustFinished;
@@ -3728,11 +3471,7 @@ bool CvPlayerTraits::ConvertBarbarianNavalUnit(UnitHandle pUnit)
 		m_pPlayer->GetTreasury()->ChangeGold(iNumGold);
 
 		// Convert the barbarian into our unit
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-		pGiftUnit = m_pPlayer->initUnit(pUnit->getUnitType(), pUnit->getX(), pUnit->getY(), pUnit->AI_getUnitAIType(), NO_DIRECTION, true /*bNoMove*/, false, DEFAULT_UNIT_MAP_LAYER, 0, true);
-#else
 		pGiftUnit = m_pPlayer->initUnit(pUnit->getUnitType(), pUnit->getX(), pUnit->getY(), pUnit->AI_getUnitAIType(), NO_DIRECTION, true /*bNoMove*/, false);
-#endif
 		CvAssertMsg(pGiftUnit, "GiftUnit is not assigned a valid value");
 		pGiftUnit->convert(pUnit.pointer(), false);
 		pGiftUnit->setupGraphical();

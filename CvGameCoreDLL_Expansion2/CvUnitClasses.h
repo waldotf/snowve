@@ -29,9 +29,7 @@ public:
 
 	// Accessor Functions (Non-Arrays)
 	int GetProductionCost() const;
-#ifdef NQ_UNIT_FINAL_PRODUCTION_COST_MODIFIER
 	int GetFinalProductionCostModifier() const;
-#endif
 
 	int GetFaithCost() const;
 	bool IsRequiresFaithPurchaseEnabled() const;
@@ -171,9 +169,7 @@ public:
 private:
 
 	int m_iProductionCost;
-#ifdef NQ_UNIT_FINAL_PRODUCTION_COST_MODIFIER
 	int m_iFinalProductionCostModifier;
-#endif
 	int m_iFaithCost;
 	bool m_bRequiresFaithPurchaseEnabled;
 	bool m_bPurchaseOnly;
@@ -323,13 +319,8 @@ public:
 
 	// Accessor functions
 	std::vector<CvUnitEntry*>& GetUnitEntries();
-#ifdef AUI_WARNING_FIXES
-	uint GetNumUnits() const;
-	_Ret_maybenull_ CvUnitEntry* GetEntry(uint index);
-#else
 	int GetNumUnits();
 	_Ret_maybenull_ CvUnitEntry* GetEntry(int index);
-#endif
 
 	void DeleteArray();
 

@@ -24,7 +24,6 @@
 #pragma warning( disable: 4251 )		// needs to have dll-interface to be used by clients of class
 #pragma warning( disable: 4127 )
 
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 struct ProductionCostModifiers
 {
 	ProductionCostModifiers() :
@@ -37,7 +36,6 @@ struct ProductionCostModifiers
 	int m_iObsoleteEra;
 	int m_iCostModifier;
 };
-#endif
 
 class CvDatabaseUtility;
 
@@ -127,9 +125,7 @@ public:
 
 	virtual bool CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility);
 
-#ifdef INGAME_HOTKEY_MANAGER
 	void UpdateHotkey(const char* szHK, bool bAlt, bool bShift, bool bCtrl);
-#endif
 	int getActionInfoIndex() const;
 	void setActionInfoIndex(int i);
 
@@ -352,9 +348,7 @@ class CvActionInfo
 public:
 	CvActionInfo();
 
-#ifdef INGAME_HOTKEY_MANAGER
 	void UpdateHotkey(const char* szHK, bool bAlt, bool bShift, bool bCtrl) const;
-#endif
 	int getMissionData() const;
 	int getCommandData() const;
 
@@ -1122,9 +1116,7 @@ public:
 	int getFeatureTech(int i) const;
 	int getFeatureTime(int i) const;
 	int getFeatureProduction(int i) const;
-#ifdef NQ_FOOD_FROM_CHOPS
 	int getFeatureFood(int i) const;
-#endif
 	int getFeatureCost(int i) const;
 	int getTechTimeChange(int i) const;
 
@@ -1152,9 +1144,7 @@ protected:
 	int* m_paiFeatureTech;
 	int* m_paiFeatureTime;
 	int* m_paiFeatureProduction;
-#ifdef NQ_FOOD_FROM_CHOPS
 	int* m_paiFeatureFood;
-#endif
 	int* m_paiFeatureCost;
 	int* m_paiTechTimeChange;
 	bool* m_pabFeatureRemove;
@@ -1169,13 +1159,8 @@ private:
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 namespace BuildArrayHelpers
 {
-#ifdef AUI_WARNING_FIXES
-	void Read(FDataStream& kStream, int* paiBuildArray);
-	void Write(FDataStream& kStream, int* paiBuildArray, int iArraySize);
-#else
 void Read(FDataStream& kStream, short* paiBuildArray);
 void Write(FDataStream& kStream, short* paiBuildArray, int iArraySize);
-#endif
 }
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -1377,7 +1362,6 @@ public:
 	int* getYieldChangeArray();
 	int getImprovementChange(int i) const;
 
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 	bool isHasUnitCombatProductionCostModifiersLocal() const;
 	int getUnitCombatProductionCostModifiersLocal(UnitCombatTypes eUnitCombat, EraTypes eUnitEra) const;
 	std::vector<ProductionCostModifiers> getUnitCombatProductionCostModifiersLocal(UnitCombatTypes eUnitCombat) const;
@@ -1385,7 +1369,6 @@ public:
 	bool isHasBuildingProductionCostModifiersLocal() const;
 	int getBuildingProductionCostModifiersLocal(EraTypes eBuildingEra) const;
 	std::vector<ProductionCostModifiers> getBuildingProductionCostModifiersLocal() const;
-#endif
 
 	int getResourceQuantityType(int i) const;
 
@@ -1446,10 +1429,8 @@ protected:
 
 	// Arrays
 	int* m_piYieldChange;
-#if defined(MOD_RESOURCES_PRODUCTION_COST_MODIFIERS)
 	std::map<int, std::vector<ProductionCostModifiers>> m_piiiUnitCombatProductionCostModifiersLocal;
 	std::vector<ProductionCostModifiers> m_aiiiBuildingProductionCostModifiersLocal;
-#endif
 	int* m_piResourceQuantityTypes;
 	int* m_piImprovementChange;
 	int* m_piFlavor;
@@ -1599,9 +1580,7 @@ public:
 	int getPopulationChangeOffset() const;
 	int getPopulationChangeDivisor() const;
 	int getMinCity() const;
-#ifdef NQM_YIELD_MIN_CITY_ON_HILLS_ADJUST
 	int getMinCityOnHillsAdjust() const;
-#endif
 	int getGoldenAgeYield() const;
 	int getGoldenAgeYieldThreshold() const;
 	int getGoldenAgeYieldMod() const;
@@ -1617,9 +1596,7 @@ protected:
 	int m_iPopulationChangeOffset;
 	int m_iPopulationChangeDivisor;
 	int m_iMinCity;
-#ifdef NQM_YIELD_MIN_CITY_ON_HILLS_ADJUST
 	int m_iMinCityOnHillsAdjust;
-#endif
 	int m_iGoldenAgeYield;
 	int m_iGoldenAgeYieldThreshold;
 	int m_iGoldenAgeYieldMod;

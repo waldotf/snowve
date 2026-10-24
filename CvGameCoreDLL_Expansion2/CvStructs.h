@@ -173,104 +173,19 @@ struct BuildingGreatWork
 {
 	BuildingGreatWork()
 		: eBuildingClass(NO_BUILDINGCLASS)
-#ifdef AUI_WARNING_FIXES
-		, iSlot(MAX_UNSIGNED_INT)
-#else
 		, iSlot(-1)
-#endif
 		, iGreatWorkIndex(-1)
 	{
 	}
 
 	BuildingClassTypes eBuildingClass;
-#ifdef AUI_WARNING_FIXES
-	uint iSlot;
-#else
 	int iSlot;
-#endif
 	int iGreatWorkIndex;
 };
 
 FDataStream& operator<<(FDataStream&, const BuildingGreatWork&);
 FDataStream& operator>>(FDataStream&, BuildingGreatWork&);
 
-// PITBOSS related structures
-//struct PBGameSetupData
-//{
-//	PBGameSetupData();
-//
-//	int iSize;
-//	int iClimate;
-//	int iSeaLevel;
-//	int iSpeed;
-//	int iEra;
-//
-//	int iMaxTurns;
-//	int iCityElimination;
-//	int iAdvancedStartPoints;
-//	int iTurnTime;
-//
-//	int iNumCustomMapOptions;
-//	int * aiCustomMapOptions;
-//	int getCustomMapOption(int iOption) {return aiCustomMapOptions[iOption];}
-//
-//	int iNumVictories;
-//	bool * abVictories;
-//	bool getVictory(int iVictory) {return abVictories[iVictory];}
-//
-//	std::string szMapName;
-//	std::string getMapName() {return szMapName;}
-//
-//	std::vector<bool> abOptions;
-//	bool getOptionAt(int iOption) {return abOptions[iOption];}
-//
-//	std::vector<bool> abMPOptions;
-//	bool getMPOptionAt(int iOption) {return abMPOptions[iOption];}
-//};
-//
-//struct PBPlayerSetupData
-//{
-//	PBPlayerSetupData() :
-//	iWho(0)
-//	, iCiv(0)
-//	, iLeader(0)
-//	, iTeam(0)
-//	, iDifficulty(0)
-//	{
-//	}
-//
-//	int iWho;
-//	int iCiv;
-//	int iLeader;
-//	int iTeam;
-//	int iDifficulty;
-//
-//	std::string szStatusText;
-//	std::string getStatusText() {return szStatusText;}
-//};
-//
-//struct PBPlayerAdminData
-//{
-//	PBPlayerAdminData() :
-//	szName("")
-//	, szPing("")
-//	, szScore("")
-//	, bHuman(false)
-//	, bClaimed(false)
-//	, bTurnActive(false)
-//	{
-//	}
-//
-//	std::string szName;
-//	std::string getName() {return szName;}
-//	std::string szPing;
-//	std::string getPing() {return szPing;}
-//	std::string szScore;
-//	std::string getScore() {return szScore;}
-//	bool bHuman;
-//	bool bClaimed;
-//	bool bTurnActive;
-//};
 
 class CvUnit;
 class CvPlot;

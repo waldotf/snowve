@@ -26,9 +26,6 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iLevel(0),
 	m_iPolicyCostModifier(0),
 	m_iCulturePerCity(0),
-#ifdef FRUITY_TRADITION_ARISTOCRACY
-	m_iCapitalCulturePerUniqueLuxury(0),
-#endif
 	m_iCulturePerWonder(0),
 	m_iCultureWonderMultiplier(0),
 	m_iCulturePerTechResearched(0),
@@ -46,9 +43,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iNumFreeTechs(0),
 	m_iNumFreePolicies(0),
 	m_iNumFreeGreatPeople(0),
-#ifdef NQ_EXTRA_SPIES_FROM_POLICIES
 	m_iNumExtraSpies(0),
-#endif
 	m_iMedianTechPercentChange(0),
 	m_iStrategicResourceMod(0),
 	m_iWonderProductionModifier(0),
@@ -83,9 +78,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iHappinessPerGarrisonedUnit(0),
 	m_iCulturePerGarrisonedUnit(0),
 	m_iHappinessPerTradeRoute(0),
-#ifdef NQ_RAIL_CONNECTION_HAPPINESS_FROM_POLICIES
 	m_iHappinessPerRailConnection(0),
-#endif
 	m_iHappinessPerXPopulation(0),
 	m_iExtraHappinessPerLuxury(0),
 	m_iUnhappinessFromUnitsMod(0),
@@ -144,42 +137,17 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iMinorBullyScoreModifier(0),
 	m_iThemingBonusMultiplier(0),
 	m_iInternalTradeRouteYieldModifier(0),
-#ifdef FRUITY_TRADITION_LANDED_ELITE 
-	m_iInternalTradeRouteFoodYieldChange(0),
-#endif
-#ifdef NQ_INTERNAL_TRADE_ROUTE_PRODUCTION_YIELD_CHANGE_FROM_POLICIES
 	m_iInternalTradeRouteProductionYieldChange(0),
-#endif
-#ifdef NQ_RAIL_CONNECTION_PRODUCTION_MODIFIER_FROM_POLICIES
 	m_iRailConnectionProductionModifier(0),
-#endif
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 	m_iCombatBonusVsSmallerCiv(0),
-#endif
-#ifdef NQ_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER_FROM_POLICIES
 	m_iProductionToGreatMusiciansModifier(0),
-#endif
-#ifdef NQ_TRADE_MISSION_INFLUENCE_MODIFIER_FROM_POLICIES
 	m_iTradeMissionInfluenceModifier(0),
-#endif
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES
 	m_iSciencePerGreatPersonBorn(0),
-#endif
-#ifdef NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES
 	m_iInfluenceBoostPerGreatPersonBorn(0),
-#endif
-#ifdef NQ_TOURISM_FROM_TRADE_MISSIONS_FROM_POLICIES
 	m_iTourismFromTradeMissions(0),
-#endif
-#ifdef NQ_HAPPINESS_FROM_GREAT_IMPROVEMENTS_FROM_POLICIES
 	m_iHappinessFromGreatImprovements(0),
-#endif
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	m_iMinorFriendshipGainBullyGoldSuccess(0),
-#endif
-#ifdef NQ_COUP_CHANCE_MODIFIER_FROM_POLICIES
 	m_iCoupChanceModifier(0),
-#endif
 	m_iSharedReligionTourismModifier(0),
 	m_iTradeRouteTourismModifier(0),
 	m_iOpenBordersTourismModifier(0),
@@ -192,44 +160,25 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iExtraTerritoryClaim(0), // NQMP GJS - Colonialism
 	m_iExtraTourismPerGreatWork(0), // NQMP GJS - Cultural Exchange
 	m_iTourismPerWonder(0), // NQMP GJS - Flourishing of the Arts
-#ifdef NQ_TOURISM_PER_CITY
 	m_iTourismPerCity(0),
-#endif
-#ifdef NQ_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER_FROM_POLICIES
 	m_iIdeologyPressureUnhappinessModifier(0),
-#endif
 
 	m_iProductionFromGarrison(0), // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled(false),
 	m_bSecondReligionPantheon(false),
 	m_bAddReformationBelief(false),
 	m_bEnablesSSPartHurry(false),
-#ifdef NQ_DIABLE_RESISTANCE_TIME_VIA_POLICIES
 	m_bDisablesResistanceTime(false),
-#endif
-#ifdef NQ_PATRIOTIC_WAR
 	m_bDoubleTrainedMilitaryLandUnit(false),
-#endif
-#ifdef NQ_WAR_HERO
 	m_bWarHero(false),
-#endif
-#ifdef NQ_IGNORE_PUPPETS_FOR_RESEARCH_COSTS_FROM_POLICIES
-	m_bIgnorePuppetsForResearchCosts(false),
-#endif
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 	m_bNoMinorDOWIfFriends(false),
-#endif
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 	m_bAllowPuppetPurchasing(false),
-#endif
 	m_bEnablesSSPartPurchase(false),
 	m_iPolicyBranchType(NO_POLICY_BRANCH_TYPE),
 	m_iNumExtraBranches(0),
 	m_iHappinessToCulture(0),
 	m_iHappinessToScience(0),
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	m_iGoldToScience(0),
-#endif
 	m_iNumCitiesFreeAestheticsSchools(0), // NQMP GJS - add support for NumCitiesFreeAestheticsSchools
 	m_iNumCitiesFreePietyGardens(0),
 	m_iNumCitiesFreeWalls(0), // NQMP GJS - New Oligarchy add support for NumCitiesFreeWalls
@@ -270,24 +219,9 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_paiTourismOnUnitCreation(NULL),
 	m_paiHurryModifier(NULL),
 	m_pabSpecialistValid(NULL),
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	m_ppiImprovementYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-	m_ppiBuildingClassYieldModifiers(std::pair<int**, size_t>(NULL, 0)),
-	m_ppiBuildingClassYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-#ifdef AUI_POLICY_BUILDING_CLASS_FLAVOR_MODIFIERS
-	m_ppiBuildingClassFlavorChanges(std::pair<int**, size_t>(NULL, 0)),
-#endif
-#else
 	m_ppiImprovementYieldChanges(NULL),
 	m_ppiBuildingClassYieldModifiers(NULL),
 	m_ppiBuildingClassYieldChanges(NULL),
-#ifdef AUI_POLICY_BUILDING_CLASS_FLAVOR_MODIFIERS
-	m_ppiBuildingClassFlavorChanges(NULL),
-#endif
-#endif
-#ifdef AUI_WARNING_FIXES
-	m_piImprovementCultureChange(NULL),
-#endif
 	m_piFlavorValue(NULL),
 	m_eFreeBuildingOnConquest(NO_BUILDING)
 {
@@ -321,26 +255,10 @@ CvPolicyEntry::~CvPolicyEntry(void)
 	SAFE_DELETE_ARRAY(m_paiHurryModifier);
 	SAFE_DELETE_ARRAY(m_pabSpecialistValid);
 
-#ifdef AUI_WARNING_FIXES
-	SAFE_DELETE_ARRAY(m_piFlavorValue);
-	SAFE_DELETE_ARRAY(m_piImprovementCultureChange);
-#endif
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges.first, m_ppiImprovementYieldChanges.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldModifiers.first, m_ppiBuildingClassYieldModifiers.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges.first, m_ppiBuildingClassYieldChanges.second);
-#ifdef AUI_POLICY_BUILDING_CLASS_FLAVOR_MODIFIERS
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassFlavorChanges.first, m_ppiBuildingClassFlavorChanges.second);
-#endif
-#else
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldModifiers);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
-#ifdef AUI_POLICY_BUILDING_CLASS_FLAVOR_MODIFIERS
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassFlavorChanges);
-#endif
-#endif
 }
 
 /// Read from XML file (pass 1)
@@ -356,9 +274,6 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iLevel = kResults.GetInt("Level");
 	m_iPolicyCostModifier = kResults.GetInt("PolicyCostModifier");
 	m_iCulturePerCity = kResults.GetInt("CulturePerCity");
-#ifdef FRUITY_TRADITION_ARISTOCRACY
-	m_iCapitalCulturePerUniqueLuxury = kResults.GetInt("CapitalCulturePerUniqueLuxury");
-#endif
 	m_iCulturePerWonder = kResults.GetInt("CulturePerWonder");
 	m_iCultureWonderMultiplier = kResults.GetInt("CultureWonderMultiplier");
 	m_iCulturePerTechResearched = kResults.GetInt("CulturePerTechResearched");
@@ -376,9 +291,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iNumFreeTechs = kResults.GetInt("NumFreeTechs");
 	m_iNumFreePolicies = kResults.GetInt("NumFreePolicies");
 	m_iNumFreeGreatPeople = kResults.GetInt("NumFreeGreatPeople");
-#ifdef NQ_EXTRA_SPIES_FROM_POLICIES
 	m_iNumExtraSpies = kResults.GetInt("NumExtraSpies");
-#endif
 	m_iMedianTechPercentChange = kResults.GetInt("MedianTechPercentChange");
 	m_iStrategicResourceMod = kResults.GetInt("StrategicResourceMod");
 	m_iWonderProductionModifier = kResults.GetInt("WonderProductionModifier");
@@ -413,9 +326,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iHappinessPerGarrisonedUnit = kResults.GetInt("HappinessPerGarrisonedUnit");
 	m_iCulturePerGarrisonedUnit = kResults.GetInt("CulturePerGarrisonedUnit");
 	m_iHappinessPerTradeRoute = kResults.GetInt("HappinessPerTradeRoute");
-#ifdef NQ_RAIL_CONNECTION_HAPPINESS_FROM_POLICIES
 	m_iHappinessPerRailConnection = kResults.GetInt("HappinessPerRailConnection");
-#endif
 	m_iHappinessPerXPopulation = kResults.GetInt("HappinessPerXPopulation");
 	m_iExtraHappinessPerLuxury = kResults.GetInt("ExtraHappinessPerLuxury");
 	m_iUnhappinessFromUnitsMod = kResults.GetInt("UnhappinessFromUnitsMod");
@@ -451,9 +362,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iHappyPerMilitaryUnit = kResults.GetInt("HappyPerMilitaryUnit");
 	m_iHappinessToCulture = kResults.GetInt("HappinessToCulture");
 	m_iHappinessToScience = kResults.GetInt("HappinessToScience");
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	m_iGoldToScience = kResults.GetInt("GoldToScience");
-#endif
 	m_iNumCitiesFreeAestheticsSchools = kResults.GetInt("NumCitiesFreeAestheticsSchools"); // NQMP GJS - add support for NumCitiesFreeAestheticsSchools
 	m_iNumCitiesFreePietyGardens = kResults.GetInt("NumCitiesFreePietyGardens");
 	m_iNumCitiesFreeWalls = kResults.GetInt("NumCitiesFreeWalls"); // NQMP GJS - New Oligarchy add support for NumCitiesFreeWalls
@@ -494,42 +403,17 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iMinorBullyScoreModifier = kResults.GetInt("MinorBullyScoreModifier");
 	m_iThemingBonusMultiplier = kResults.GetInt("ThemingBonusMultiplier");
 	m_iInternalTradeRouteYieldModifier = kResults.GetInt("InternalTradeRouteYieldModifier");
-#ifdef FRUITY_TRADITION_LANDED_ELITE
-	m_iInternalTradeRouteFoodYieldChange = kResults.GetInt("InternalTradeRouteFoodYieldChange");
-#endif
-#ifdef NQ_INTERNAL_TRADE_ROUTE_PRODUCTION_YIELD_CHANGE_FROM_POLICIES
 	m_iInternalTradeRouteProductionYieldChange = kResults.GetInt("InternalTradeRouteProductionYieldChange");
-#endif
-#ifdef NQ_RAIL_CONNECTION_PRODUCTION_MODIFIER_FROM_POLICIES
 	m_iRailConnectionProductionModifier = kResults.GetInt("RailConnectionProductionModifier");
-#endif
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 	m_iCombatBonusVsSmallerCiv = kResults.GetInt("CombatBonusVsSmallerCiv");
-#endif
-#ifdef NQ_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER_FROM_POLICIES
 	m_iProductionToGreatMusiciansModifier = kResults.GetInt("ProductionToGreatMusiciansModifier");
-#endif
-#ifdef NQ_TRADE_MISSION_INFLUENCE_MODIFIER_FROM_POLICIES
 	m_iTradeMissionInfluenceModifier = kResults.GetInt("TradeMissionInfluenceModifier");
-#endif
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES
 	m_iSciencePerGreatPersonBorn = kResults.GetInt("SciencePerGreatPersonBorn");
-#endif
-#ifdef NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES
 	m_iInfluenceBoostPerGreatPersonBorn = kResults.GetInt("InfluenceBoostPerGreatPersonBorn");
-#endif
-#ifdef NQ_TOURISM_FROM_TRADE_MISSIONS_FROM_POLICIES
 	m_iTourismFromTradeMissions = kResults.GetInt("TourismFromTradeMissions");
-#endif
-#ifdef NQ_HAPPINESS_FROM_GREAT_IMPROVEMENTS_FROM_POLICIES
 	m_iHappinessFromGreatImprovements = kResults.GetInt("HappinessFromGreatImprovements");
-#endif
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	m_iMinorFriendshipGainBullyGoldSuccess = kResults.GetInt("MinorFriendshipGainBullyGoldSuccess");
-#endif
-#ifdef NQ_COUP_CHANCE_MODIFIER_FROM_POLICIES
 	m_iCoupChanceModifier = kResults.GetInt("CoupChanceModifier");
-#endif
 	m_iSharedReligionTourismModifier = kResults.GetInt("SharedReligionTourismModifier");
 	m_iTradeRouteTourismModifier = kResults.GetInt("TradeRouteTourismModifier");
 	m_iOpenBordersTourismModifier = kResults.GetInt("OpenBordersTourismModifier");
@@ -542,36 +426,19 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iExtraTerritoryClaim = kResults.GetInt("ExtraTerritoryClaim"); // NQMP GJS - Colonialism
 	m_iExtraTourismPerGreatWork = kResults.GetInt("ExtraTourismPerGreatWork"); // NQMP GJS - Cultural Exchange
 	m_iTourismPerWonder = kResults.GetInt("TourismPerWonder"); // NQMP GJS - Flourishing of the Arts
-#ifdef NQ_TOURISM_PER_CITY
 	m_iTourismPerCity = kResults.GetInt("TourismPerCity");
-#endif
-#ifdef NQ_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER_FROM_POLICIES
 	m_iIdeologyPressureUnhappinessModifier = kResults.GetInt("IdeologyPressureUnhappinessModifier");
-#endif
 
 	m_iProductionFromGarrison = kResults.GetInt("ProductionFromGarrison"); // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled = kResults.GetBool("GoldenAgeCultureBonusDisabled");
 	m_bSecondReligionPantheon = kResults.GetBool("SecondReligionPantheon");
 	m_bAddReformationBelief = kResults.GetBool("AddReformationBelief");
 	m_bEnablesSSPartHurry = kResults.GetBool("EnablesSSPartHurry");
-#ifdef NQ_DIABLE_RESISTANCE_TIME_VIA_POLICIES
 	m_bDisablesResistanceTime = kResults.GetBool("DisablesResistanceTime");
-#endif
-#ifdef NQ_PATRIOTIC_WAR
 	m_bDoubleTrainedMilitaryLandUnit = kResults.GetBool("IsDoubleTrainedMilitaryLandUnits");
-#endif
-#ifdef NQ_WAR_HERO
 	m_bWarHero = kResults.GetBool("IsWarHero");
-#endif
-#ifdef NQ_IGNORE_PUPPETS_FOR_RESEARCH_COSTS_FROM_POLICIES
-	m_bIgnorePuppetsForResearchCosts = kResults.GetBool("IgnorePuppetsForResearchCosts");
-#endif
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 	m_bNoMinorDOWIfFriends = kResults.GetBool("NoMinorDOWIfFriends");
-#endif
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 	m_bAllowPuppetPurchasing = kResults.GetBool("AllowPuppetPurchasing");
-#endif
 
 	m_bEnablesSSPartPurchase = kResults.GetBool("EnablesSSPartPurchase");
 	m_bAbleToAnnexCityStates = kResults.GetBool("AbleToAnnexCityStates");
@@ -627,12 +494,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 	//BuildingYieldModifiers
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiBuildingClassYieldModifiers.first, "BuildingClasses", "Yields");
-		m_ppiBuildingClassYieldModifiers.second = kUtility.MaxRows("BuildingClasses");
-#else
 		kUtility.Initialize2DArray(m_ppiBuildingClassYieldModifiers, "BuildingClasses", "Yields");
-#endif
 
 		std::string strKey("Policy_BuildingClassYieldModifiers");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -649,22 +511,13 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldMod = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiBuildingClassYieldModifiers.first[BuildingClassID][iYieldID] = iYieldMod;
-#else
 			m_ppiBuildingClassYieldModifiers[BuildingClassID][iYieldID] = iYieldMod;
-#endif
 		}
 	}
 
 	//BuildingYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiBuildingClassYieldChanges.first, "BuildingClasses", "Yields");
-		m_ppiBuildingClassYieldChanges.second = kUtility.MaxRows("BuildingClasses");
-#else
 		kUtility.Initialize2DArray(m_ppiBuildingClassYieldChanges, "BuildingClasses", "Yields");
-#endif
 
 		std::string strKey("Policy_BuildingClassYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -681,56 +534,14 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiBuildingClassYieldChanges.first[BuildingClassID][iYieldID] = iYieldChange;
-#else
 			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
-#endif
 		}
 	}
 
-#ifdef AUI_POLICY_BUILDING_CLASS_FLAVOR_MODIFIERS
-	//BuildingClassFlavorChanges
-	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiBuildingClassFlavorChanges.first, "BuildingClasses", "Flavors");
-		m_ppiBuildingClassFlavorChanges.second = kUtility.MaxRows("BuildingClasses");
-#else
-		kUtility.Initialize2DArray(m_ppiBuildingClassFlavorChanges, "BuildingClasses", "Flavors");
-#endif
-
-		std::string strKey("Policy_BuildingClassFlavorChanges");
-		Database::Results* pResults = kUtility.GetResults(strKey);
-		if (pResults == NULL)
-		{
-			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID as BuildingClassID, Flavors.ID as FlavorID, FlavorChange from Policy_BuildingClassFlavorChanges inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner join Flavors on Flavors.Type = FlavorType where PolicyType = ?");
-		}
-
-		pResults->Bind(1, szPolicyType);
-
-		while (pResults->Step())
-		{
-			const int BuildingClassID = pResults->GetInt(0);
-			const int iFlavorID = pResults->GetInt(1);
-			const int iFlavorChange = pResults->GetInt(2);
-
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiBuildingClassFlavorChanges.first[BuildingClassID][iFlavorID] = iFlavorChange;
-#else
-			m_ppiBuildingClassFlavorChanges[BuildingClassID][iFlavorID] = iFlavorChange;
-#endif
-		}
-	}
-#endif
 
 	//ImprovementYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiImprovementYieldChanges.first, "Improvements", "Yields");
-		m_ppiImprovementYieldChanges.second = kUtility.MaxRows("Improvements");
-#else
 		kUtility.Initialize2DArray(m_ppiImprovementYieldChanges, "Improvements", "Yields");
-#endif
 
 		std::string strKey("Policy_ImprovementYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -747,11 +558,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiImprovementYieldChanges.first[ImprovementID][YieldID] = yield;
-#else
 			m_ppiImprovementYieldChanges[ImprovementID][YieldID] = yield;
-#endif
 		}
 	}
 
@@ -893,13 +700,6 @@ int CvPolicyEntry::GetCulturePerCity() const
 	return m_iCulturePerCity;
 }
 
-#ifdef FRUITY_TRADITION_ARISTOCRACY
-/// Culture in capital for each unique luxury in capital
-int CvPolicyEntry::GetCapitalCulturePerUniqueLuxury() const
-{
-	return m_iCapitalCulturePerUniqueLuxury;
-}
-#endif
 
 
 /// Amount of extra Culture each Wonder gets
@@ -1006,13 +806,11 @@ int CvPolicyEntry::GetNumFreeGreatPeople() const
 	return m_iNumFreeGreatPeople;
 }
 
-#ifdef NQ_EXTRA_SPIES_FROM_POLICIES
 /// Number of free Spies
 int CvPolicyEntry::GetNumExtraSpies() const
 {
 	return m_iNumExtraSpies;
 }
-#endif
 
 /// Boost to percentage of median tech awarded for research agreement
 int CvPolicyEntry::GetMedianTechPercentChange() const
@@ -1218,13 +1016,11 @@ int CvPolicyEntry::GetHappinessPerTradeRoute() const
 	return m_iHappinessPerTradeRoute;
 }
 
-#ifdef NQ_RAIL_CONNECTION_HAPPINESS_FROM_POLICIES
 /// Happiness from each City with a railroad connection to the capital
 int CvPolicyEntry::GetHappinessPerRailConnection() const
 {
 	return m_iHappinessPerRailConnection;
 }
-#endif
 
 /// Happiness from large cities
 int CvPolicyEntry::GetHappinessPerXPopulation() const
@@ -1576,102 +1372,73 @@ int CvPolicyEntry::GetInternalTradeRouteYieldModifier() const
 	return m_iInternalTradeRouteYieldModifier;
 }
 
-#ifdef FRUITY_TRADITION_LANDED_ELITE
-/// Flat food increase for internal trade routes
-int CvPolicyEntry::GetInternalTradeRouteFoodYieldChange() const
-{
-	return m_iInternalTradeRouteFoodYieldChange;
-}
-#endif
 
-#ifdef NQ_INTERNAL_TRADE_ROUTE_PRODUCTION_YIELD_CHANGE_FROM_POLICIES
 /// Flat production increase for internal trade routes
 int CvPolicyEntry::GetInternalTradeRouteProductionYieldChange() const
 {
 	return m_iInternalTradeRouteProductionYieldChange;
 }
-#endif
 
-#ifdef NQ_RAIL_CONNECTION_PRODUCTION_MODIFIER_FROM_POLICIES
 /// bonus production modifier from railway connections
 int CvPolicyEntry::GetRailConnectionProductionModifier() const
 {
 	return m_iRailConnectionProductionModifier;
 }
-#endif
 
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 /// combat modifier vs smaller civs
 int CvPolicyEntry::GetCombatBonusVsSmallerCiv() const
 {
 	return m_iCombatBonusVsSmallerCiv;
 }
-#endif
 
-#ifdef NQ_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER_FROM_POLICIES
 /// % of empire production converted into a +X% bonus to Great Musician points
 int CvPolicyEntry::GetProductionToGreatMusiciansModifier() const
 {
 	return m_iProductionToGreatMusiciansModifier;
 }
-#endif
 
 
-#ifdef NQ_TRADE_MISSION_INFLUENCE_MODIFIER_FROM_POLICIES
 /// trade mission influence modifier
 int CvPolicyEntry::GetTradeMissionInfluenceModifier() const
 {
 	return m_iTradeMissionInfluenceModifier;
 }
-#endif
 
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES
 /// science per great person born
 int CvPolicyEntry::GetSciencePerGreatPersonBorn() const
 {
 	return m_iSciencePerGreatPersonBorn;
 }
-#endif
 
-#ifdef NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES
 /// influence boost per great person born
 int CvPolicyEntry::GetInfluenceBoostPerGreatPersonBorn() const
 {
 	return m_iInfluenceBoostPerGreatPersonBorn;
 }
-#endif
 
-#ifdef NQ_TOURISM_FROM_TRADE_MISSIONS_FROM_POLICIES
 /// tourism from trade missions, percentage of gold converted into tourism with all known civs
 int CvPolicyEntry::GetTourismFromTradeMissions() const
 {
 	return m_iTourismFromTradeMissions;
 }
-#endif
 
-#ifdef NQ_HAPPINESS_FROM_GREAT_IMPROVEMENTS_FROM_POLICIES
 /// happiness from great person tile improvements
 int CvPolicyEntry::GetHappinessFromGreatImprovements() const
 {
 	return m_iHappinessFromGreatImprovements;
 }
-#endif
 
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 /// influence gained when tributing (instead of losing influence)
 int CvPolicyEntry::GetMinorFriendshipGainBullyGoldSuccess() const
 {
 	return m_iMinorFriendshipGainBullyGoldSuccess;
 }
-#endif
 
-#ifdef NQ_COUP_CHANCE_MODIFIER_FROM_POLICIES
 /// flat boost to % chance for all coups
 int CvPolicyEntry::GetCoupChanceModifier() const
 {
 	return m_iCoupChanceModifier;
 }
-#endif
 
 /// Boost to tourism bonus for shared religion
 int CvPolicyEntry::GetSharedReligionTourismModifier() const
@@ -1750,21 +1517,17 @@ int CvPolicyEntry::GetTourismPerWonder() const
 	return m_iTourismPerWonder;
 }
 
-#ifdef NQ_TOURISM_PER_CITY
 /// Get extra tourism per city?
 int CvPolicyEntry::GetTourismPerCity() const
 {
 	return m_iTourismPerCity;
 }
-#endif
 
-#ifdef NQ_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER_FROM_POLICIES
 /// Get ideology pressure unhappiness modifier?
 int CvPolicyEntry::GetIdeologyPressureUnhappinessModifier() const
 {
 	return m_iIdeologyPressureUnhappinessModifier;
 }
-#endif
 
 // NQMP GJS - Military Caste
 /// Get production from garrison?
@@ -1797,13 +1560,11 @@ int CvPolicyEntry::GetHappinessToScience() const
 	return m_iHappinessToScience;
 }
 
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 /// Gold converted into Science
 int CvPolicyEntry::GetGoldToScience() const
 {
 	return m_iGoldToScience;
 }
-#endif
 
 // NQMP GJS - add support for NumCitiesFreeAestheticsSchools
 /// Cities that receive free Aesthetics Schools from Fine Arts social policy
@@ -1915,47 +1676,31 @@ bool CvPolicyEntry::IsEnablesSSPartHurry() const
 	return m_bEnablesSSPartHurry;
 }
 
-#ifdef NQ_DIABLE_RESISTANCE_TIME_VIA_POLICIES
 bool CvPolicyEntry::IsDisablesResistanceTime() const
 {
 	return m_bDisablesResistanceTime;
 }
-#endif
 
-#ifdef NQ_PATRIOTIC_WAR
 bool CvPolicyEntry::IsDoubleTrainedMilitaryLandUnit() const
 {
 	return m_bDoubleTrainedMilitaryLandUnit;
 }
-#endif
 
-#ifdef NQ_WAR_HERO
 bool CvPolicyEntry::IsWarHero() const
 {
 	return m_bWarHero;
 }
-#endif
 
-#ifdef NQ_IGNORE_PUPPETS_FOR_RESEARCH_COSTS_FROM_POLICIES
-bool CvPolicyEntry::IsIgnorePuppetsForResearchCosts() const
-{
-	return m_bIgnorePuppetsForResearchCosts;
-}
-#endif
 
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 bool CvPolicyEntry::IsNoMinorDOWIfFriends() const
 {
 	return m_bNoMinorDOWIfFriends;
 }
-#endif
 
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 bool CvPolicyEntry::IsAllowPuppetPurchasing() const
 {
 	return m_bAllowPuppetPurchasing;
 }
-#endif
 
 bool CvPolicyEntry::IsEnablesSSPartPurchase() const
 {
@@ -2200,12 +1945,6 @@ int CvPolicyEntry::GetTourismByUnitClassCreated(int i) const
 }
 
 /// Is this hurry type now enabled?
-//bool CvPolicyEntry::IsHurry(int i) const
-//{
-//	FAssertMsg(i < GC.getNumHurryInfos(), "Index out of bounds");
-//	FAssertMsg(i > -1, "Index out of bounds");
-//	return m_pabHurry ? m_pabHurry[i] : false;
-//}
 
 /// Modifier to Hurry cost
 int CvPolicyEntry::GetHurryModifier(int i) const
@@ -2230,11 +1969,7 @@ int CvPolicyEntry::GetImprovementYieldChanges(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiImprovementYieldChanges.first ? m_ppiImprovementYieldChanges.first[i][j] : 0;
-#else
 	return m_ppiImprovementYieldChanges[i][j];
-#endif
 }
 
 /// Yield modifier for a specific BuildingClass by yield type
@@ -2244,11 +1979,7 @@ int CvPolicyEntry::GetBuildingClassYieldModifiers(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiBuildingClassYieldModifiers.first ? m_ppiBuildingClassYieldModifiers.first[i][j] : 0;
-#else
 	return m_ppiBuildingClassYieldModifiers[i][j];
-#endif
 }
 
 /// Yield change for a specific BuildingClass by yield type
@@ -2258,23 +1989,9 @@ int CvPolicyEntry::GetBuildingClassYieldChanges(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiBuildingClassYieldChanges.first ? m_ppiBuildingClassYieldChanges.first[i][j] : 0;
-#else
 	return m_ppiBuildingClassYieldChanges[i][j];
-#endif
 }
 
-#ifdef AUI_POLICY_BUILDING_CLASS_FLAVOR_MODIFIERS
-int CvPolicyEntry::GetBuildingClassFlavorChanges(int i, int j) const
-{
-	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
-	CvAssertMsg(i > -1, "Index out of bounds");
-	CvAssertMsg(j < GC.getNumFlavorTypes(), "Index out of bounds");
-	CvAssertMsg(j > -1, "Index out of bounds");
-	return m_ppiBuildingClassFlavorChanges[i][j];
-}
-#endif
 
 /// Production modifier for a specific BuildingClass
 int CvPolicyEntry::GetBuildingClassProductionModifier(int i) const
@@ -2493,11 +2210,7 @@ std::vector<CvPolicyEntry*>& CvPolicyXMLEntries::GetPolicyEntries()
 }
 
 /// Number of defined policies
-#ifdef AUI_WARNING_FIXES
-uint CvPolicyXMLEntries::GetNumPolicies() const
-#else
 int CvPolicyXMLEntries::GetNumPolicies()
-#endif
 {
 	return m_paPolicyEntries.size();
 }
@@ -2514,11 +2227,7 @@ void CvPolicyXMLEntries::DeletePoliciesArray()
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-CvPolicyEntry* CvPolicyXMLEntries::GetPolicyEntry(uint index)
-#else
 CvPolicyEntry* CvPolicyXMLEntries::GetPolicyEntry(int index)
-#endif
 {
 	return m_paPolicyEntries[index];
 }
@@ -2530,11 +2239,7 @@ std::vector<CvPolicyBranchEntry*>& CvPolicyXMLEntries::GetPolicyBranchEntries()
 }
 
 /// Number of defined PolicyBranches
-#ifdef AUI_WARNING_FIXES
-uint CvPolicyXMLEntries::GetNumPolicyBranches() const
-#else
 int CvPolicyXMLEntries::GetNumPolicyBranches()
-#endif
 {
 	return m_paPolicyBranchEntries.size();
 }
@@ -2551,11 +2256,7 @@ void CvPolicyXMLEntries::DeletePolicyBranchesArray()
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-_Ret_maybenull_ CvPolicyBranchEntry* CvPolicyXMLEntries::GetPolicyBranchEntry(uint index)
-#else
 CvPolicyBranchEntry* CvPolicyXMLEntries::GetPolicyBranchEntry(int index)
-#endif
 {
 	return m_paPolicyBranchEntries[index];
 }
@@ -2575,14 +2276,6 @@ CvPlayerPolicies::CvPlayerPolicies():
 	m_paePolicyBlockedBranchCheck(NULL),
 	m_pPolicyAI(NULL),
 	m_pPolicies(NULL),
-#ifdef AUI_WARNING_FIXES
-	m_paiPolicyBlockedCount(NULL),
-	m_paiPolicyBranchBlockedCount(NULL),
-	m_iNumExtraBranches(0),
-	m_eBranchPicked1(NO_POLICY_BRANCH_TYPE),
-	m_eBranchPicked2(NO_POLICY_BRANCH_TYPE),
-	m_eBranchPicked3(NO_POLICY_BRANCH_TYPE),
-#endif
 	m_pPlayer(NULL)
 {
 }
@@ -2655,11 +2348,7 @@ void CvPlayerPolicies::Uninit()
 /// Reset policy status array to all false
 void CvPlayerPolicies::Reset()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	for(iI = 0; iI < m_pPolicies->GetNumPolicies(); iI++)
 	{
@@ -2878,11 +2567,7 @@ void CvPlayerPolicies::SetPolicy(PolicyTypes eIndex, bool bNewValue)
 				bBranchFinished = true;
 
 				// Is the branch this policy is in finished?
-#ifdef AUI_WARNING_FIXES
-				for (uint iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 				for(int iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 				{
 					const PolicyTypes eLoopPolicy = static_cast<PolicyTypes>(iPolicyLoop);
 
@@ -2960,11 +2645,7 @@ int CvPlayerPolicies::GetNumPoliciesOwned() const
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i])
@@ -2981,11 +2662,7 @@ int CvPlayerPolicies::GetNumPoliciesOwnedInBranch(PolicyBranchTypes eBranch) con
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if (m_pabHasPolicy[i] && m_pPolicies->GetPolicyEntry(i)->GetPolicyBranchType() == eBranch)
@@ -3111,16 +2788,12 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetTourismPerWonder();
 				break;
 			// NQMP GJS - Flourishing of the Arts end
-#ifdef NQ_TOURISM_PER_CITY
 			case POLICYMOD_TOURISM_PER_CITY:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetTourismPerCity();
 				break;
-#endif
-#ifdef NQ_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER_FROM_POLICIES
 			case POLICYMOD_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetIdeologyPressureUnhappinessModifier();
 				break;
-#endif
 			// NQMP GJS - Military Caste begin
 			case POLICYMOD_PRODUCTION_FROM_GARRISON:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetProductionFromGarrison();
@@ -3194,66 +2867,39 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 			case POLICYMOD_INTERNAL_TRADE_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetInternalTradeRouteYieldModifier();
 				break;
-#ifdef FRUITY_TRADITION_LANDED_ELITE
-			case POLICYMOD_INTERNAL_TRADE_FOOD_YIELD_CHANGE:
-				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetInternalTradeRouteFoodYieldChange();
-				break;
-#endif
-#ifdef NQ_INTERNAL_TRADE_ROUTE_PRODUCTION_YIELD_CHANGE_FROM_POLICIES
 			case POLICYMOD_INTERNAL_TRADE_PRODUCTION_YIELD_CHANGE:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetInternalTradeRouteProductionYieldChange();
 				break;
-#endif
-#ifdef NQ_RAIL_CONNECTION_PRODUCTION_MODIFIER_FROM_POLICIES
 			case POLICYMOD_RAIL_CONNECTION_PRODUCTION_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetRailConnectionProductionModifier();
 				break;
-#endif
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 			case POLICYMOD_COMBAT_BONUS_VS_SMALLER_CIV:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetCombatBonusVsSmallerCiv();
 				break;
-#endif
-#ifdef NQ_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER_FROM_POLICIES
 			case POLICYMOD_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetProductionToGreatMusiciansModifier();
 				break;
-#endif
-#ifdef NQ_TRADE_MISSION_INFLUENCE_MODIFIER_FROM_POLICIES
 			case POLICYMOD_TRADE_MISSION_INFLUENCE_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetTradeMissionInfluenceModifier();
 				break;
-#endif
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN_FROM_POLICIES
 			case POLICYMOD_SCIENCE_PER_GREAT_PERSON_BORN:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetSciencePerGreatPersonBorn();
 				break;
-#endif
-#ifdef NQ_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN_FROM_POLICIES
 			case POLICYMOD_INFLUENCE_BOOST_PER_GREAT_PERSON_BORN:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetInfluenceBoostPerGreatPersonBorn();
 				break;
-#endif
-#ifdef NQ_TOURISM_FROM_TRADE_MISSIONS_FROM_POLICIES
 			case POLICYMOD_TOURISM_FROM_TRADE_MISSIONS:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetTourismFromTradeMissions();
 				break;
-#endif
-#ifdef NQ_HAPPINESS_FROM_GREAT_IMPROVEMENTS_FROM_POLICIES
 			case POLICYMOD_HAPPINESS_FROM_GREAT_IMPROVEMENTS:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetHappinessFromGreatImprovements();
 				break;
-#endif
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 			case POLICYMOD_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetMinorFriendshipGainBullyGoldSuccess();
 				break;
-#endif
-#ifdef NQ_COUP_CHANCE_MODIFIER_FROM_POLICIES
 			case POLICYMOD_COUP_CHANCE_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetCoupChanceModifier();
 				break;
-#endif
 			case POLICYMOD_SHARED_RELIGION_TOURISM_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetSharedReligionTourismModifier();
 				break;
@@ -3275,11 +2921,7 @@ int CvPlayerPolicies::GetYieldModifier(YieldTypes eYieldType)
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3296,11 +2938,7 @@ int CvPlayerPolicies::GetBuildingClassYieldModifier(BuildingClassTypes eBuilding
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3317,11 +2955,7 @@ int CvPlayerPolicies::GetBuildingClassYieldChange(BuildingClassTypes eBuildingCl
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3338,11 +2972,7 @@ int CvPlayerPolicies::GetImprovementCultureChange(ImprovementTypes eImprovement)
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3359,11 +2989,7 @@ int CvPlayerPolicies::GetBuildingClassProductionModifier(BuildingClassTypes eBui
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3380,11 +3006,7 @@ int CvPlayerPolicies::GetBuildingClassTourismModifier(BuildingClassTypes eBuildi
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3399,11 +3021,7 @@ int CvPlayerPolicies::GetBuildingClassTourismModifier(BuildingClassTypes eBuildi
 /// Does any policy owned give benefit for garrisons?
 bool CvPlayerPolicies::HasPolicyEncouragingGarrisons() const
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for(int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if(m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3434,11 +3052,7 @@ bool CvPlayerPolicies::HasPolicyEncouragingGarrisons() const
 /// Does any policy owned give a Reformation belief?
 bool CvPlayerPolicies::HasPolicyGrantingReformationBelief() const
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if (m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3461,15 +3075,6 @@ CvString CvPlayerPolicies::GetWeLoveTheKingString()
 
 	// Policies are arranged from least to most advanced in XML
 	//   So loop from back to front until we find a string
-#ifdef AUI_WARNING_FIXES
-	for (uint i = m_pPolicies->GetNumPolicies(); i > 0; i--)
-	{
-		// Do we have this policy?
-		if (m_pabHasPolicy[i - 1] && !IsPolicyBlocked((PolicyTypes)(i - 1)))
-		{
-			// Does it have a string for us?
-			CvString str = m_pPolicies->GetPolicyEntry(i - 1)->GetWeLoveTheKing();
-#else
 	for(int i = m_pPolicies->GetNumPolicies() - 1; i >= 0; i--)
 	{
 		// Do we have this policy?
@@ -3477,7 +3082,6 @@ CvString CvPlayerPolicies::GetWeLoveTheKingString()
 		{
 			// Does it have a string for us?
 			CvString str = m_pPolicies->GetPolicyEntry(i)->GetWeLoveTheKing();
-#endif
 			if(str.length() > 0)
 			{
 				rtnValue = str;
@@ -3495,11 +3099,7 @@ std::vector<BuildingTypes> CvPlayerPolicies::GetFreeBuildingsOnConquest()
 	std::vector<BuildingTypes> freeBuildings;
 	freeBuildings.reserve(m_pPolicies->GetNumPolicies());
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if (m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3520,11 +3120,7 @@ int CvPlayerPolicies::GetTourismFromUnitCreation(UnitClassTypes eUnitClass) cons
 {
 	int iTourism = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#else
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
-#endif
 	{
 		// Do we have this policy?
 		if (m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
@@ -3548,11 +3144,6 @@ int CvPlayerPolicies::GetNextPolicyCost()
 	// Reduce count by however many free Policies we've had in this game
 	iNumPolicies -= (m_pPlayer->GetNumFreePoliciesEver() - m_pPlayer->GetNumFreePolicies() - m_pPlayer->GetNumFreeTenets());
 
-	// Each branch we unlock (after the first) costs us a buy, so add that in; JON: not any more
-	//if (GetNumPolicyBranchesUnlocked() > 0)
-	//{
-	//	iNumPolicies += (GetNumPolicyBranchesUnlocked() - 1);
-	//}
 
 	int iCost = 0;
 	iCost += (iNumPolicies* /*7*/ GC.getPOLICY_COST_INCREASE_TO_BE_EXPONENTED());
@@ -3710,11 +3301,7 @@ bool CvPlayerPolicies::CanAdoptPolicy(PolicyTypes eIndex, bool bIgnoreCost) cons
 	}
 
 	// Disabled by another Policy?
-#ifdef AUI_WARNING_FIXES
-	for (uint iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 	for(int iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 	{
 		const PolicyTypes eDisablePolicy =static_cast<PolicyTypes>(iPolicyLoop);
 
@@ -3976,11 +3563,7 @@ int CvPlayerPolicies::GetNumPolicyBranchesUnlocked() const
 {
 	int iCount = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#else
 	for(int iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#endif
 	{
 		if(IsPolicyBranchUnlocked((PolicyBranchTypes) iBranchLoop))
 		{
@@ -4012,11 +3595,7 @@ void CvPlayerPolicies::DoSwitchToPolicyBranch(PolicyBranchTypes eBranchType)
 	}
 
 	// Does THIS Branch block any other branch?
-#ifdef AUI_WARNING_FIXES
-	uint iBranchLoop;
-#else
 	int iBranchLoop;
-#endif
 	for(iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
 	{
 		const PolicyBranchTypes eDisableBranch = static_cast<PolicyBranchTypes>(iBranchLoop);
@@ -4057,11 +3636,7 @@ void CvPlayerPolicies::DoSwitchToPolicyBranch(PolicyBranchTypes eBranchType)
 			bUnlockBranch = true;
 
 			// Loop through all Policies we have and make sure they don't interfere with us
-#ifdef AUI_WARNING_FIXES
-			for (uint iOtherBranchLoop = 0; iOtherBranchLoop < m_pPolicies->GetNumPolicyBranches(); iOtherBranchLoop++)
-#else
 			for(int iOtherBranchLoop = 0; iOtherBranchLoop < m_pPolicies->GetNumPolicyBranches(); iOtherBranchLoop++)
-#endif
 			{
 				const PolicyBranchTypes eOtherBranch = static_cast<PolicyBranchTypes>(iOtherBranchLoop);
 				CvPolicyBranchEntry* pkOtherPolicyBranchInfo = GC.getPolicyBranchInfo(eOtherBranch);
@@ -4130,11 +3705,7 @@ void CvPlayerPolicies::SetPolicyBranchBlocked(PolicyBranchTypes eBranchType, boo
 			if(iPolicyEffectChange != 0)
 			{
 				// Set Policies in this branch as blocked
-#ifdef AUI_WARNING_FIXES
-				for (uint iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 				for(int iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 				{
 					const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
 					CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
@@ -4209,11 +3780,7 @@ void CvPlayerPolicies::DoSwitchIdeologies(PolicyBranchTypes eNewBranchType)
 void CvPlayerPolicies::ClearPolicyBranch(PolicyBranchTypes eBranchType)
 {
 	// count the policies within the branch
-#ifdef AUI_WARNING_FIXES
-	for (uint iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 	for(int iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 	{
 		const PolicyTypes eLoopPolicy = static_cast<PolicyTypes>(iPolicyLoop);
 		CvPolicyEntry* pkLoopPolicyInfo = GC.getPolicyInfo(eLoopPolicy);
@@ -4234,11 +3801,7 @@ int CvPlayerPolicies::GetNumPolicyBranchesFinished() const
 	int iNumBranchesFinished = 0;
 
 	PolicyBranchTypes eLoopBranch;
-#ifdef AUI_WARNING_FIXES
-	for (uint iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#else
 	for(int iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#endif
 	{
 		eLoopBranch = (PolicyBranchTypes) iBranchLoop;
 
@@ -4270,11 +3833,7 @@ void CvPlayerPolicies::SetPolicyBranchFinished(PolicyBranchTypes eBranchType, bo
 			//Must not be playing smokey skies scenario.
 			if(m_pPlayer->GetID() == GC.getGame().getActivePlayer() && !bUsingXP1Scenario3)
 			{
-#ifdef AUI_WARNING_FIXES
-				switch (static_cast<int>(eBranchType))
-#else
-				switch(eBranchType)
-#endif
+				switch((int)eBranchType)
 				{
 				case 0:
 					gDLL->UnlockAchievement(ACHIEVEMENT_POLICY_TRADITION);
@@ -4331,11 +3890,7 @@ bool CvPlayerPolicies::WillFinishBranchIfAdopted(PolicyTypes eType) const
 	if(eBranchType != NO_POLICY_BRANCH_TYPE)
 	{
 		// Is the branch this policy is in finished?
-#ifdef AUI_WARNING_FIXES
-		for (uint iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 		for(int iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 		{
 			const PolicyTypes eLoopPolicy = static_cast<PolicyTypes>(iPolicyLoop);
 
@@ -4419,11 +3974,7 @@ int CvPlayerPolicies::GetNumPoliciesCanBeAdopted()
 	int iNumPoliciesToAcquire = 0;
 
 	// count the branch openers
-#ifdef AUI_WARNING_FIXES
-	for (uint iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#else
 	for(int iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#endif
 	{
 		PolicyBranchTypes eBranchType = (PolicyBranchTypes)iBranchLoop;
 		if (IsPolicyBranchUnlocked(eBranchType) || CanUnlockPolicyBranch(eBranchType))
@@ -4441,11 +3992,7 @@ int CvPlayerPolicies::GetNumPoliciesCanBeAdopted()
 	}
 
 	// count the policies within the branch
-#ifdef AUI_WARNING_FIXES
-	for (uint iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#else
 	for(int iPolicyLoop = 0; iPolicyLoop < GetPolicies()->GetNumPolicies(); iPolicyLoop++)
-#endif
 	{
 		const PolicyTypes eLoopPolicy = static_cast<PolicyTypes>(iPolicyLoop);
 		CvPolicyEntry* pkLoopPolicyInfo = GC.getPolicyInfo(eLoopPolicy);
@@ -4477,11 +4024,7 @@ void CvPlayerPolicies::DoNewPolicyPickedForHistory(PolicyTypes ePolicy)
 	// Are we a free branch policy?
 	if(eNewBranch == NO_POLICY_BRANCH_TYPE)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#else
 		for(int iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#endif
 		{
 			const PolicyBranchTypes eLoopBranch = static_cast<PolicyBranchTypes>(iBranchLoop);
 			CvPolicyBranchEntry* pkPolicyBranchInfo = GC.getPolicyBranchInfo(eLoopBranch);
@@ -4538,22 +4081,14 @@ PolicyBranchTypes CvPlayerPolicies::GetDominantPolicyBranchForTitle() const
 	std::vector<int> viPolicyBranchCounts;
 
 	// Init vector
-#ifdef AUI_WARNING_FIXES
-	uint iBranchLoop;
-#else
 	int iBranchLoop;
-#endif
 	for(iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
 	{
 		viPolicyBranchCounts.push_back(0);
 	}
 
 	// Get count of each branch
-#ifdef AUI_WARNING_FIXES
-	for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 	{
 		const PolicyTypes eLoopPolicy = static_cast<PolicyTypes>(iPolicyLoop);
 		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(eLoopPolicy);
@@ -4650,11 +4185,7 @@ PolicyBranchTypes CvPlayerPolicies::GetLateGamePolicyTree() const
 	PolicyBranchTypes eOurChoice = NO_POLICY_BRANCH_TYPE;
 
 	PolicyBranchTypes eLoopBranch;
-#ifdef AUI_WARNING_FIXES
-	for (uint iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#else
 	for(int iBranchLoop = 0; iBranchLoop < m_pPolicies->GetNumPolicyBranches(); iBranchLoop++)
-#endif
 	{
 		eLoopBranch = (PolicyBranchTypes) iBranchLoop;
 
@@ -4697,11 +4228,7 @@ bool CvPlayerPolicies::IsTimeToChooseIdeology() const
 		{
 			// Find a building that triggers an ideology
 			// Loop through all building classes
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 			for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 			{
 				const BuildingTypes eBuilding = static_cast<BuildingTypes>(pkInfo->getCivilizationBuildings(iI));
 				CvBuildingEntry* pkBuildingInfo = NULL;
@@ -4733,17 +4260,10 @@ std::vector<PolicyTypes> CvPlayerPolicies::GetAvailableTenets(PolicyBranchTypes 
 	std::vector<PolicyTypes> availableTenets;
 
 	CvPolicyXMLEntries* pkPolicies = GC.GetGamePolicies();
-#ifdef AUI_WARNING_FIXES
-	const uint iNumPolicies = pkPolicies->GetNumPolicies();
-
-	availableTenets.reserve(iNumPolicies);
-	for (uint iI = 0; iI < iNumPolicies; iI++)
-#else
 	const int iNumPolicies = pkPolicies->GetNumPolicies();
 
 	availableTenets.reserve(iNumPolicies);
 	for(int iI = 0; iI < iNumPolicies; iI++)
-#endif
 	{
 		const PolicyTypes eTenet(static_cast<PolicyTypes>(iI));
 		CvPolicyEntry* pEntry = pkPolicies->GetPolicyEntry(eTenet);
@@ -4762,13 +4282,9 @@ PolicyTypes CvPlayerPolicies::GetTenet(PolicyBranchTypes eBranch, int iLevel, in
 	int iNumFound = 0;
 
 	CvPolicyXMLEntries* pkPolicies = GC.GetGamePolicies();
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < pkPolicies->GetNumPolicies(); iI++)
-#else
 	const int iNumPolicies = pkPolicies->GetNumPolicies();
 
 	for(int iI = 0; iI < iNumPolicies; iI++)
-#endif
 	{
 		const PolicyTypes eTenet(static_cast<PolicyTypes>(iI));
 		CvPolicyEntry* pEntry = pkPolicies->GetPolicyEntry(eTenet);
@@ -4791,13 +4307,9 @@ int CvPlayerPolicies::GetNumTenetsOfLevel(PolicyBranchTypes eBranch, int iLevel)
 	int iNumFound = 0;
 
 	CvPolicyXMLEntries* pkPolicies = GC.GetGamePolicies();
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < pkPolicies->GetNumPolicies(); iI++)
-#else
 	const int iNumPolicies = pkPolicies->GetNumPolicies();
 
 	for(int iI = 0; iI < iNumPolicies; iI++)
-#endif
 	{
 		const PolicyTypes eTenet(static_cast<PolicyTypes>(iI));
 		CvPolicyEntry* pEntry = pkPolicies->GetPolicyEntry(eTenet);
@@ -4820,11 +4332,7 @@ bool CvPlayerPolicies::CanGetAdvancedTenet() const
 	}
 		
 	CvPolicyXMLEntries* pkPolicies = GC.GetGamePolicies();
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumPolicyInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumPolicyInfos(); iI++)
-#endif
 	{
 		const PolicyTypes eTenet(static_cast<PolicyTypes>(iI));
 		CvPolicyEntry* pEntry = pkPolicies->GetPolicyEntry(eTenet);
@@ -4853,13 +4361,8 @@ void CvPlayerPolicies::DoPolicyAI()
 		while(m_pPlayer->getJONSCulture() >= m_pPlayer->getNextPolicyCost() || m_pPlayer->GetNumFreePolicies() > 0 || m_pPlayer->GetNumFreeTenets() > 0)
 		{
 			// Choose the policy we want next (or a branch)
-#ifdef AUI_WARNING_FIXES
-			uint iNextPolicy = m_pPolicyAI->ChooseNextPolicy(m_pPlayer);
-			if (iNextPolicy == (uint)NO_POLICY)
-#else
 			int iNextPolicy = m_pPolicyAI->ChooseNextPolicy(m_pPlayer);
 			if (iNextPolicy == NO_POLICY)
-#endif
 				break;
 
 			// These actions should spend our number of free policies or our culture, otherwise we'll loop forever

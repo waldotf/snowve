@@ -35,11 +35,7 @@ const char* CvLuaGame::GetInstanceName()
 	return "Game";
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-CvGame* CvLuaGame::GetInstance(lua_State*, int)
-#else
-CvGame* CvLuaGame::GetInstance(lua_State* L, int idx)
-#endif
+CvGame* CvLuaGame::GetInstance(lua_State* /*L*/, int /*idx*/)
 {
 	return &GC.getGame();
 }
@@ -189,9 +185,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(GetPausePlayer);
 	Method(SetPausePlayer);
 	Method(IsPaused);
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	Method(IsTurnTimerPaused);
-#endif
 	Method(GetBestLandUnit);
 	Method(GetBestLandUnitCombat);
 
@@ -386,9 +380,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetNumArchaeologySites);
 	Method(GetNumHiddenArchaeologySites);
-#ifdef INGAME_HOTKEY_MANAGER
 	Method(UpdateActions);
-#endif
 }
 //------------------------------------------------------------------------------
 
@@ -1043,11 +1035,7 @@ int CvLuaGame::lGetNumWorldWonders(lua_State* L)
 		CvPlayerAI& kLoopPlayer = GET_PLAYER(eLoopPlayer);
 
 		// Loop through all buildings, see if they're a world wonder
-#ifdef AUI_WARNING_FIXES
-		for (uint iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#else
 		for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#endif
 		{
 			const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
 			CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -1164,11 +1152,7 @@ int CvLuaGame::lIsPitboss(lua_State* L)
 //bool isSimultaneousTeamTurns();
 int CvLuaGame::lIsSimultaneousTeamTurns(lua_State* L)
 {
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	return BasicLuaMethod(L, &CvGame::isAnySimultaneousTurns);
-#else
 	return BasicLuaMethod(L, &CvGame::isSimultaneousTeamTurns);
-#endif
 }
 //------------------------------------------------------------------------------
 //bool isFinalInitialized();
@@ -1212,7 +1196,6 @@ int CvLuaGame::lIsPaused(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvGame::isPaused);
 }
-#ifdef TURN_TIMER_PAUSE_BUTTON
 //------------------------------------------------------------------------------
 //bool isTurnTimerPaused();
 int CvLuaGame::lIsTurnTimerPaused(lua_State* L)
@@ -1220,7 +1203,6 @@ int CvLuaGame::lIsTurnTimerPaused(lua_State* L)
 	lua_pushboolean(L, GC.getGame().m_bIsPaused);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //UnitTypes getBestLandUnit();
 int CvLuaGame::lGetBestLandUnit(lua_State* L)
@@ -1476,11 +1458,7 @@ int CvLuaGame::lSetVictoryValid(lua_State* L)
 	bool bValid = lua_toboolean(L, 2);
 	game.setVictoryValid(eVictoryType, bValid);
 
-#ifdef AUI_WARNING_FIXES
-	return 0;
-#else
 	return true;
-#endif
 }
 //------------------------------------------------------------------------------
 //bool isSpecialUnitValid(SpecialUnitTypes eSpecialUnitType);
@@ -1531,7 +1509,7 @@ int CvLuaGame::lRand(lua_State* L)
 {
 	const int max_num = luaL_checkinteger(L, 1);
 	const char* strLog = luaL_checkstring(L, 2);
-	const int rand_val = GetInstance()->getJonRand().get(max_num, strLog);
+	const int rand_val = GetInstance()->getJonRand().get((unsigned short)max_num, strLog);
 
 	lua_pushinteger(L, rand_val);
 	return 1;
@@ -2119,11 +2097,7 @@ int CvLuaGame::lGetUnitUpgradesTo(lua_State* L)
 		return 0;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitClassLoop = 0; iUnitClassLoop < GC.getNumUnitClassInfos(); iUnitClassLoop++)
-#else
 	for(int iUnitClassLoop = 0; iUnitClassLoop < GC.getNumUnitClassInfos(); iUnitClassLoop++)
-#endif
 	{
 		CvUnitClassInfo* pkUnitClassInfo = GC.getUnitClassInfo((UnitClassTypes) iUnitClassLoop);
 		if(pkUnitClassInfo != NULL)
@@ -2181,14 +2155,9 @@ int CvLuaGame::lGetAvailablePantheonBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailablePantheonBeliefs();
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailablePantheonBeliefs();
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		lua_pushinteger(L, eBelief);
@@ -2204,14 +2173,9 @@ int CvLuaGame::lGetAvailableFounderBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFounderBeliefs();
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFounderBeliefs();
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		lua_pushinteger(L, eBelief);
@@ -2227,14 +2191,9 @@ int CvLuaGame::lGetAvailableFollowerBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFollowerBeliefs();
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFollowerBeliefs();
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		lua_pushinteger(L, eBelief);
@@ -2250,14 +2209,9 @@ int CvLuaGame::lGetAvailableEnhancerBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableEnhancerBeliefs();
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableEnhancerBeliefs();
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		lua_pushinteger(L, eBelief);
@@ -2273,14 +2227,9 @@ int CvLuaGame::lGetAvailableBonusBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableBonusBeliefs();
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableBonusBeliefs();
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		lua_pushinteger(L, eBelief);
@@ -2296,14 +2245,9 @@ int CvLuaGame::lGetAvailableReformationBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableReformationBeliefs();
-	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
-#else
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableReformationBeliefs();
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
-#endif
 	{
 		const BeliefTypes eBelief = (*it);
 		lua_pushinteger(L, eBelief);
@@ -2342,11 +2286,7 @@ int CvLuaGame::lGetBeliefsInReligion(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-#ifdef AUI_WARNING_FIXES
-	const CvReligionBeliefs& beliefs = GC.getGame().GetGameReligions()->GetReligion(eReligion, NO_PLAYER)->m_Beliefs;
-#else
 	CvReligionBeliefs beliefs = GC.getGame().GetGameReligions()->GetReligion(eReligion, NO_PLAYER)->m_Beliefs;
-#endif
 	for(int iI = 0; iI < beliefs.GetNumBeliefs(); iI++)
 	{
 		const BeliefTypes eBelief = beliefs.GetBelief(iI);
@@ -2405,11 +2345,7 @@ int CvLuaGame::lGetReligionName(lua_State* L)
 {
 	const ReligionTypes eReligion = static_cast<ReligionTypes>(luaL_checkint(L, 1));
 	const CvReligion* pkReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, NO_PLAYER);
-#ifdef AUI_WARNING_FIXES
-	if (pkReligion && pkReligion->m_szCustomName[0] != '\0')
-#else
 	if(pkReligion && strlen(pkReligion->m_szCustomName) > 0)
-#endif
 	{
 		lua_pushstring(L, pkReligion->m_szCustomName);
 		return 1;
@@ -2438,27 +2374,7 @@ int CvLuaGame::lFoundPantheon(lua_State* L)
 	const PlayerTypes ePlayer = static_cast<PlayerTypes>(luaL_checkint(L, 1));
 	const BeliefTypes eBelief = static_cast<BeliefTypes>(luaL_checkint(L, 2));
 
-#ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
-	CvGameReligions* pkGameReligions(GC.getGame().GetGameReligions());
-	CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanCreatePantheon(ePlayer, true);
-	if (eResult == CvGameReligions::FOUNDING_OK)
-	{
-		if (pkGameReligions->IsPantheonBeliefAvailable(eBelief))
-		{
-			pkGameReligions->FoundPantheon(ePlayer, eBelief);
-		}
-		else
-		{
-			CvGameReligions::NotifyPlayer(ePlayer, CvGameReligions::FOUNDING_BELIEF_IN_USE);
-		}
-	}
-	else
-	{
-		CvGameReligions::NotifyPlayer(ePlayer, eResult);
-	}
-#else
 	GC.getGame().GetGameReligions()->FoundPantheon(ePlayer, eBelief);
-#endif
 
 	return 0;
 }
@@ -2474,44 +2390,7 @@ int CvLuaGame::lFoundReligion(lua_State* L)
 	const BeliefTypes eBelief4 = static_cast<BeliefTypes>(luaL_checkint(L, 7));
 	CvCity* pkHolyCity	= CvLuaCity::GetInstance(L, 8);
 
-#ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
-	if (pkHolyCity && ePlayer != NO_PLAYER)
-	{
-		CvGameReligions* pkGameReligions(GC.getGame().GetGameReligions());
-		CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanFoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkHolyCity);
-		if (eResult == CvGameReligions::FOUNDING_OK)
-			pkGameReligions->FoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkHolyCity);
-		else
-		{
-			CvGameReligions::NotifyPlayer(ePlayer, eResult);
-			// We don't want them to lose the opportunity to found the religion, and the Great Prophet is already gone so just repost the notification
-			CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-			if (kPlayer.isHuman() && eResult != CvGameReligions::FOUNDING_NO_RELIGIONS_AVAILABLE && eResult != CvGameReligions::FOUNDING_NO_BELIEFS_AVAILABLE)
-			{
-				CvNotifications* pNotifications = kPlayer.GetNotifications();
-				if (pNotifications)
-				{
-					CvString strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_FOUND_RELIGION");
-					CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_FOUND_RELIGION");
-					pNotifications->Add(NOTIFICATION_FOUND_RELIGION, strBuffer, strSummary, pkHolyCity->getX(), pkHolyCity->getY(), -1, pkHolyCity->GetID());
-				}
-				kPlayer.GetReligions()->SetFoundingReligion(true);
-			}
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-			else if (kPlayer.getCapitalCity())
-			{
-				UnitTypes eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_PROPHET", true);
-				if (eUnit != NO_UNIT)
-				{
-					kPlayer.getCapitalCity()->GetCityCitizens()->DoSpawnGreatPerson(eUnit, false /*bIncrementCount*/, false, true);
-				}
-			}
-#endif
-		}
-	}
-#else
 	GC.getGame().GetGameReligions()->FoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkHolyCity);
-#endif
 
 	return 0;
 }
@@ -2523,43 +2402,7 @@ int CvLuaGame::lEnhanceReligion(lua_State* L)
 	const BeliefTypes eBelief1 = static_cast<BeliefTypes>(luaL_checkint(L, 3));
 	const BeliefTypes eBelief2 = static_cast<BeliefTypes>(luaL_checkint(L, 4));
 
-#ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
-	CvGameReligions* pkGameReligions(GC.getGame().GetGameReligions());
-
-	CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanEnhanceReligion(ePlayer, eReligion, eBelief1, eBelief2);
-	if (eResult == CvGameReligions::FOUNDING_OK)
-		pkGameReligions->EnhanceReligion(ePlayer, eReligion, eBelief1, eBelief2);
-	else
-	{
-		CvGameReligions::NotifyPlayer(ePlayer, eResult);
-		// We don't want them to lose the opportunity to enhance the religion, and the Great Prophet is already gone so just repost the notification
-		CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-		CvCity* pkCity = kPlayer.getCapitalCity();
-		if (kPlayer.isHuman() && pkCity && eResult != CvGameReligions::FOUNDING_NO_BELIEFS_AVAILABLE)
-		{
-			CvNotifications* pNotifications = kPlayer.GetNotifications();
-			if (pNotifications)
-			{
-				CvString strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_ENHANCE_RELIGION");
-				CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ENHANCE_RELIGION");
-				pNotifications->Add(NOTIFICATION_ENHANCE_RELIGION, strBuffer, strSummary, pkCity->getX(), pkCity->getY(), -1, pkCity->GetID());
-			}
-			kPlayer.GetReligions()->SetFoundingReligion(true);
-		}
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		else if (kPlayer.getCapitalCity())
-		{
-			UnitTypes eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_PROPHET", true);
-			if (eUnit != NO_UNIT)
-			{
-				kPlayer.getCapitalCity()->GetCityCitizens()->DoSpawnGreatPerson(eUnit, false /*bIncrementCount*/, false, true);
-			}
-	}
-#endif
-	}
-#else
 	GC.getGame().GetGameReligions()->EnhanceReligion(ePlayer, eReligion, eBelief1, eBelief2);
-#endif
 
 	return 0;
 }
@@ -2615,23 +2458,15 @@ int CvLuaGame::lGetNumActiveLeagues(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetNumLeaguesEverFounded(lua_State* L)
 {
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-	lua_pushinteger(L, GC.getGame().GetGameLeagues()->GetNumActiveLeagues());
-#else
 	lua_pushinteger(L, GC.getGame().GetGameLeagues()->GetNumLeaguesEverFounded());
-#endif
 	return 1;
 }
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetLeague(lua_State* L)
 {
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-#else
 	const LeagueTypes eLeague = (LeagueTypes) lua_tointeger(L, 1);
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	if (pLeague != NULL)
 	{
 		CvLuaLeague::Push(L, pLeague);
@@ -2665,11 +2500,7 @@ int CvLuaGame::lIsProcessingMessages(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkTooltip(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	PlayerTypes eOwner = (PlayerTypes)lua_tointeger(L, 2);
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
@@ -2682,11 +2513,7 @@ int CvLuaGame::lGetGreatWorkTooltip(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkName(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		CvString szTooltip = GC.getGame().GetGameCulture()->GetGreatWorkName(iIndex);
@@ -2698,11 +2525,7 @@ int CvLuaGame::lGetGreatWorkName(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkType(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		GreatWorkType eGreatWork = GC.getGame().GetGameCulture()->GetGreatWorkType(iIndex);
@@ -2715,11 +2538,7 @@ int CvLuaGame::lGetGreatWorkType(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkClass(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		GreatWorkClass eGreatWork = GC.getGame().GetGameCulture()->GetGreatWorkClass(iIndex);
@@ -2732,11 +2551,7 @@ int CvLuaGame::lGetGreatWorkClass(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkArtist(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		CvString szTooltip = GC.getGame().GetGameCulture()->GetGreatWorkArtist(iIndex);
@@ -2748,11 +2563,7 @@ int CvLuaGame::lGetGreatWorkArtist(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkEra(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		CvString szTooltip = GC.getGame().GetGameCulture()->GetGreatWorkEra(iIndex);
@@ -2764,11 +2575,7 @@ int CvLuaGame::lGetGreatWorkEra(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkEraAbbreviation(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		CvString szTooltip = GC.getGame().GetGameCulture()->GetGreatWorkEraAbbreviation(iIndex);
@@ -2781,11 +2588,7 @@ int CvLuaGame::lGetGreatWorkEraAbbreviation(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkEraShort(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		CvString szTooltip = GC.getGame().GetGameCulture()->GetGreatWorkEraShort(iIndex);
@@ -2798,11 +2601,7 @@ int CvLuaGame::lGetGreatWorkEraShort(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkCreator(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		PlayerTypes ePlayer = GC.getGame().GetGameCulture()->GetGreatWorkCreator(iIndex);
@@ -2815,11 +2614,7 @@ int CvLuaGame::lGetGreatWorkCreator(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkController(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		PlayerTypes ePlayer = GC.getGame().GetGameCulture()->GetGreatWorkController(iIndex);
@@ -2832,11 +2627,7 @@ int CvLuaGame::lGetGreatWorkController(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetGreatWorkCurrentThemingBonus(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const uint iIndex = lua_tointeger(L, 1);
-#else
 	const int iIndex = lua_tointeger(L, 1);
-#endif
 	if (iIndex < GC.getGame().GetGameCulture()->GetNumGreatWorks())
 	{
 		int iBonus = GC.getGame().GetGameCulture()->GetGreatWorkCurrentThemingBonus(iIndex);
@@ -3002,7 +2793,6 @@ int CvLuaGame::lGetNumHiddenArchaeologySites(lua_State* L)
 	lua_pushinteger(L, GC.getGame().GetNumHiddenArchaeologySites());
 	return 1;
 }
-#ifdef INGAME_HOTKEY_MANAGER
 //------------------------------------------------------------------------------
 // void UpdateActions()
 // Rebuilds this Lua state's GameInfoActions from the live action infos, so hotkeys changed through the hotkey manager show up.
@@ -3067,4 +2857,3 @@ int CvLuaGame::lUpdateActions(lua_State* L)
 
 	return 0;
 }
-#endif

@@ -66,13 +66,8 @@ public:
 
 	// Accessor functions
 	std::vector<CvEmphasisEntry*>& GetEmphasisEntries();
-#ifdef AUI_WARNING_FIXES
-	uint GetNumEmphases() const;
-	_Ret_maybenull_ CvEmphasisEntry* GetEntry(uint index);
-#else
 	int GetNumEmphases();
 	_Ret_maybenull_ CvEmphasisEntry* GetEntry(int index);
-#endif
 
 	void DeleteArray();
 
@@ -91,11 +86,7 @@ private:
 class CvCityEmphases
 {
 public:
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-	CvCityEmphases(CvCity* pCity);
-#else
 	CvCityEmphases(void);
-#endif
 	~CvCityEmphases(void);
 	void Init(CvEmphasisXMLEntries* pEmphases, CvCity* pCity);
 	void Uninit();

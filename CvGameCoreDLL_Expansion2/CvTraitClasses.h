@@ -73,15 +73,9 @@ public:
 	int GetCapitalBuildingModifier() const;
 	int GetPlotBuyCostModifier() const;
 	int GetPlotCultureCostModifier() const;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	int GetSciencePerGreatPersonBorn() const;
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	int GetNumTurnsBeforeMinorAlliesRefuseBribes() const;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	int GetGoldenAgeTileBonusFaith() const;
-#endif
 	int GetCultureFromKills() const;
 	int GetFaithFromKills() const;
 	int GetCityCultureBonus() const;
@@ -155,9 +149,7 @@ public:
 	bool IsTechBoostFromCapitalScienceBuildings() const;
 	bool IsStaysAliveZeroCities() const;
 	bool IsFoodFromForest() const;
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool IsSeaTradeRoutesArePlunderImmune() const;
-#endif
 	// NQMP GJS - New France UA begin
 	bool IsEarnsGreatPersonOnSlotOrGuild() const;
 	bool IsHasBuiltWritersGuild() const;
@@ -232,15 +224,9 @@ protected:
 	int m_iCapitalBuildingModifier;
 	int m_iPlotBuyCostModifier;
 	int m_iPlotCultureCostModifier;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	int m_iSciencePerGreatPersonBorn;
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	int m_iNumTurnsBeforeMinorAlliesRefuseBribes;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	int m_iGoldenAgeTileBonusFaith;
-#endif
 
 	int m_iCultureFromKills;
 	int m_iFaithFromKills;
@@ -314,9 +300,7 @@ protected:
 	bool m_bTechBoostFromCapitalScienceBuildings;
 	bool m_bStaysAliveZeroCities;
 	bool m_bFoodFromForest;
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool m_bSeaTradeRoutesArePlunderImmune;
-#endif
 
 	// NQMP GJS - New France UA begin
 	bool m_bEarnsGreatPersonOnSlotOrGuild;
@@ -352,15 +336,9 @@ protected:
 	int* m_piMaintenanceModifierUnitCombats;
 	int* m_paiYieldChangePerImportedLuxury;
 	int* m_paiYieldChangePerExportedLuxury;
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	std::pair<int**, size_t> m_ppiImprovementYieldChanges;
-	std::pair<int**, size_t> m_ppiSpecialistYieldChanges;
-	std::pair<int**, size_t> m_ppiUnimprovedFeatureYieldChanges;
-#else
 	int** m_ppiImprovementYieldChanges;
 	int** m_ppiSpecialistYieldChanges;
 	int** m_ppiUnimprovedFeatureYieldChanges;
-#endif
 
 	std::multimap<int, int> m_FreePromotionUnitCombats;
 	std::vector<FreeResourceXCities> m_aFreeResourceXCities;
@@ -402,11 +380,7 @@ private:
 
 struct FreeTraitUnit
 {
-#ifdef AUI_WARNING_FIXES
-	UnitClassTypes m_iFreeUnit;
-#else
 	UnitTypes m_iFreeUnit;
-#endif
 	TechTypes m_ePrereqTech;
 };
 
@@ -510,24 +484,18 @@ public:
 	{
 		return m_iPlotCultureCostModifier;
 	};
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	int GetSciencePerGreatPersonBorn() const
 	{
 		return m_iSciencePerGreatPersonBorn;
 	}
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	int GetNumTurnsBeforeMinorAlliesRefuseBribes() const
 	{
 		return m_iNumTurnsBeforeMinorAlliesRefuseBribes;
 	}
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	int GetGoldenAgeTileBonusFaith() const
 	{
 		return m_iGoldenAgeTileBonusFaith;
 	}
-#endif
 	int GetCultureFromKills() const
 	{
 		return m_iCultureFromKills;
@@ -809,12 +777,10 @@ public:
 	{
 		return m_bFoodFromForest;
 	};
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool IsSeaTradeRoutesArePlunderImmune() const
 	{
 		return m_bSeaTradeRoutesArePlunderImmune;
 	};
-#endif
 	bool IsBonusReligiousBelief() const
 	{
 		return m_bBonusReligiousBelief;
@@ -999,15 +965,9 @@ private:
 	int m_iCapitalBuildingModifier;
 	int m_iPlotBuyCostModifier;
 	int m_iPlotCultureCostModifier;
-#ifdef NQ_SCIENCE_PER_GREAT_PERSON_BORN
 	int m_iSciencePerGreatPersonBorn;
-#endif
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	int m_iNumTurnsBeforeMinorAlliesRefuseBribes;
-#endif
-#ifdef NQ_GOLDEN_PILGRIMAGE
 	int m_iGoldenAgeTileBonusFaith;
-#endif
 	int m_iCultureFromKills;
 	int m_iFaithFromKills;
 	int m_iCityCultureBonus;
@@ -1071,9 +1031,7 @@ private:
 	bool m_bTechBoostFromCapitalScienceBuildings;
 	bool m_bStaysAliveZeroCities;
 	bool m_bFoodFromForest;
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool m_bSeaTradeRoutesArePlunderImmune;
-#endif
 
 	// NQMP GJS - New France UA begin
 	bool m_bEarnsGreatPersonOnSlotOrGuild;

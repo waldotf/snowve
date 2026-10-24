@@ -39,6 +39,9 @@
 //Similar to UNUSED_VARIABLE, but implies that the variable IS used in debug builds.
 #define DEBUG_VARIABLE(x) (void)(sizeof(x))
 
+// Firaxis SDK headers (WEEVEE-main) have level-4 warnings we can't fix in place
+#pragma warning(push)
+#pragma warning(disable: 4100 4244 4245 4702)
 #include "CvGameCoreDLLUtil_Win32Headers.h"
 #include <MMSystem.h>
 
@@ -49,7 +52,6 @@
 #include <algorithm>
 
 #include "_Defines.h"
-#include "_FruityDefines.h"
 
 #include <vector>
 #include <list>
@@ -72,17 +74,8 @@ typedef wchar_t          wchar;
 #define fM_PI		3.141592654f		//!< Pi (float)
 
 #define STDEXT stdext
-#ifdef NQM_FAST_COMP
-// Avoids Visual Studio's compiler from generating inefficient code
-// FastMax() and FastMin() taken from https://randomascii.wordpress.com/2013/11/24/stdmin-causing-three-times-slowdown-on-vc/
-template<class T> inline T FastMax(const T& _Left, const T& _Right) { return (_DEBUG_LT(_Left, _Right) ? _Right : _Left); }
-template<class T> inline T FastMin(const T& _Left, const T& _Right) { return (_DEBUG_LT(_Right, _Left) ? _Right : _Left); }
-#define MAX(a, b) FastMax(a, b)
-#define MIN(a, b) FastMin(a, b)
-#else
 #define MAX(a, b) std::max(a, b)
 #define MIN(a, b) std::min(a, b)
-#endif
 
 #if !defined(FINAL_RELEASE)
 #define AI_PERF_LOGGING
@@ -106,6 +99,20 @@ template<class T> inline T FastMin(const T& _Left, const T& _Right) { return (_D
 #include <FireWorks/FAStarNode.h>
 #include <Fireworks/Win32/FKBInputDevice.h>
 #include <Fireworks/FFastList.h>
+// Pull in the other SDK headers our files include directly, so their warnings fall inside the disabled block
+#include <set>
+#include <deque>
+#include <string>
+#include <FireWorks/FStlContainerSerialization.h>
+#include <FireWorks/FRemark.h>
+#include <FireWorks/FCallStack.h>
+#include <FireWorks/FObjectHandle.h>
+#include <FireWorks/FAutoVariable.h>
+#include <FireWorks/FAutoVector.h>
+#include <FireWorks/FTempHeap.h>
+#include <FireWorks/FBatchAllocate.h>
+#include <FireWorks/FMemoryStream.h>
+#include <FireWorks/EventSystem/FastDelegate.h>
 
 #include "CvGameDatabase.h"
 #include "CvGameCoreDLLUtil.h"
@@ -116,6 +123,7 @@ template<class T> inline T FastMin(const T& _Left, const T& _Right) { return (_D
 #include "ICvDLLUtility.h"
 #include "ICvDllUserInterface.h"
 #include "Lua/CvLuaSupport.h"
+#pragma warning(pop)
 
 #include "CvPlayerAI.h"
 #include "CvTreasury.h"

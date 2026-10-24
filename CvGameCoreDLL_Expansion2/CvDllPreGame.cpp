@@ -672,11 +672,7 @@ void CvDllPreGame::setDLCAllowed(const GUID& kDLCID, bool bState)
 	CvPreGame::setDLCAllowed(kDLCID, bState);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvDllPreGame::setEarthMap(bool)
-#else
-void CvDllPreGame::setEarthMap(bool bIsEarthMap)
-#endif
+void CvDllPreGame::setEarthMap(bool /*bIsEarthMap*/)
 {
 	//This function is no longer used, it only exists for interface compatibility.
 }
@@ -835,11 +831,6 @@ bool CvDllPreGame::SetMapOption(const char* szOptionName, int iValue)
 {
 	return CvPreGame::SetMapOption(szOptionName, iValue);
 }
-//------------------------------------------------------------------------------
-//bool CvDllPreGame::SetMapOptions(const std::vector<CustomOption>& mapOptions)
-//{
-//	CvPreGame::SetMapOptions();
-//}
 //------------------------------------------------------------------------------
 void CvDllPreGame::setMaxCityElimination(int m)
 {
@@ -1088,11 +1079,7 @@ StorageLocation CvDllPreGame::LoadFileStorage()
 	return CvPreGame::loadFileStorage();
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvDllPreGame::SetLoadFileName(_In_z_ const char* szFileName, StorageLocation eStorage)
-#else
 void CvDllPreGame::SetLoadFileName(const char* szFileName, StorageLocation eStorage)
-#endif
 {
 	CvString strFileName = szFileName;
 	CvPreGame::setLoadFileName(strFileName, eStorage);

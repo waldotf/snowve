@@ -24,9 +24,6 @@
 //======================================================================================================
 CvDealAI::CvDealAI()
 {
-#ifdef AUI_WARNING_FIXES
-	Init(NULL);
-#endif
 }
 
 //------------------------------------------------------------------------------
@@ -385,11 +382,7 @@ DemandResponseTypes CvDealAI::DoHumanDemand(CvDeal* pDeal)
 	}
 
 	// Possibility exists that the AI will accept
-#ifdef AUI_WARNING_FIXES
-	if (eResponse == NO_DEMAND_RESPONSE_TYPE)
-#else
 	if(eResponse == NO_DEAL_RESPONSE_TYPE)
-#endif
 	{
 		int iValueDemanded = 0;
 
@@ -462,11 +455,7 @@ DemandResponseTypes CvDealAI::DoHumanDemand(CvDeal* pDeal)
 		}
 
 		// No illegal items in the demand
-#ifdef AUI_WARNING_FIXES
-		if (eResponse == NO_DEMAND_RESPONSE_TYPE)
-#else
 		if(eResponse == NO_DEAL_RESPONSE_TYPE)
-#endif
 		{
 			if(iValueDemanded <= iValueWillingToGiveUp)
 				eResponse = DEMAND_RESPONSE_ACCEPT;
@@ -558,14 +547,10 @@ bool CvDealAI::IsDealWithHumanAcceptable(CvDeal* pDeal, PlayerTypes eOtherPlayer
 	// Peace deal where we're not surrendering, value must equal cached value
 	else if (pDeal->IsPeaceTreatyTrade(eOtherPlayer))
 	{
-#ifdef NQM_AI_GIMP_ALWAYS_WHITE_PEACE
 		int iPeaceValueRequired = GetCachedValueOfPeaceWithHuman();
 		if (GC.getGame().isOption("GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE") && iPeaceValueRequired > 0 && GET_PLAYER(eOtherPlayer).isHuman())
 			iPeaceValueRequired = 0;
 		if (iTotalValueToMe >= iPeaceValueRequired)
-#else
-		if (iTotalValueToMe >= GetCachedValueOfPeaceWithHuman())
-#endif
 		{
 			return true;
 		}
@@ -1357,13 +1342,8 @@ int CvDealAI::GetCityValue(int iX, int iY, bool bFromMe, PlayerTypes eOtherPlaye
 						// Luxury Resource
 						if(eUsage == RESOURCEUSAGE_LUXURY)
 						{
-#ifdef AUI_WARNING_FIXES
-							int iNumTurns = MIN(1, GC.getGame().getMaxTurns() - GC.getGame().getGameTurn());
-							iNumTurns = MAX(120, iNumTurns); // let's not go hog wild here
-#else
 							int iNumTurns = min(1,GC.getGame().getMaxTurns() - GC.getGame().getGameTurn());
 							iNumTurns = max(120,iNumTurns); // let's not go hog wild here
-#endif
 							int iHappinessFromResource = pkResourceInfo->getHappiness();
 							iGoldValueOfResourcePlots += (iResourceQuantity * iHappinessFromResource * iNumTurns * 2);	// Ex: 1 Silk for 4 Happiness * 30 turns * 2 = 240
 							// If we only have 1 of a Luxury then we value it much more
@@ -1663,33 +1643,19 @@ int CvDealAI::GetOpenBordersValue(bool bFromMe, PlayerTypes eOtherPlayer, bool b
 		// Boost value greatly if we are going for a culture win
 		// If going for culture win always want open borders against civs we need influence on
 		AIGrandStrategyTypes eCultureStrategy = (AIGrandStrategyTypes) GC.getInfoTypeForString("AIGRANDSTRATEGY_CULTURE");
-#ifdef AUI_WARNING_FIXES
-		const CvPlayerCulture* pPlayerCulture = GetPlayer()->GetCulture();
-		if (eCultureStrategy != NO_AIGRANDSTRATEGY && GetPlayer()->GetGrandStrategyAI()->GetActiveGrandStrategy() == eCultureStrategy && pPlayerCulture->GetTourism() > 0)
-		{
-			// The civ we need influence on the most should ALWAYS be included
-			if (pPlayerCulture->GetCivLowestInfluence(false /*bCheckOpenBorders*/) == eOtherPlayer)
-#else
 		if (eCultureStrategy != NO_AIGRANDSTRATEGY && GetPlayer()->GetGrandStrategyAI()->GetActiveGrandStrategy() == eCultureStrategy && GetPlayer()->GetCulture()->GetTourism() > 0 )
 		{
 			// The civ we need influence on the most should ALWAYS be included
 			if (GetPlayer()->GetCulture()->GetCivLowestInfluence(false /*bCheckOpenBorders*/) == eOtherPlayer)
-#endif
 			{
 				iItemValue *= 1000;
 				iItemValue /= 100;
 			}
 
 			// If have influence over half the civs, want OB with the other half
-#ifdef AUI_WARNING_FIXES
-			else if (pPlayerCulture->GetNumCivsToBeInfluentialOn() <= pPlayerCulture->GetNumCivsInfluentialOn())
-			{
-				if (pPlayerCulture->GetInfluenceLevel(eOtherPlayer) < INFLUENCE_LEVEL_INFLUENTIAL)
-#else
 			else if (GetPlayer()->GetCulture()->GetNumCivsToBeInfluentialOn() <= GetPlayer()->GetCulture()->GetNumCivsInfluentialOn())
 			{
 				if (GetPlayer()->GetCulture()->GetInfluenceLevel(eOtherPlayer) < INFLUENCE_LEVEL_INFLUENTIAL)
-#endif
 				{
 					iItemValue *= 500;
 					iItemValue /= 100;
@@ -1730,35 +1696,6 @@ int CvDealAI::GetDefensivePactValue(bool bFromMe, PlayerTypes eOtherPlayer, bool
 	if(!bFromMe)
 	{
 		iItemValue = 100;
-		//	// How strong are they compared to us?
-		//	switch (GetPlayer()->GetDiplomacyAI()->GetPlayerMilitaryStrengthComparedToUs(eOtherPlayer))
-		//	{
-		//	case STRENGTH_PATHETIC:
-		//		iItemValue = 10;
-		//		break;
-		//	case STRENGTH_WEAK:
-		//		iItemValue = 40;
-		//		break;
-		//	case STRENGTH_POOR:
-		//		iItemValue = 70;
-		//		break;
-		//	case STRENGTH_AVERAGE:
-		//		iItemValue = 100;
-		//		break;
-		//	case STRENGTH_STRONG:
-		//		iItemValue = 130;
-		//		break;
-		//	case STRENGTH_POWERFUL:
-		//		iItemValue = 150;
-		//		break;
-		//	case STRENGTH_IMMENSE:
-		//		iItemValue = 200;
-		//		break;
-		//	default:
-		//		CvAssertMsg(false, "DEAL_AI: AI player has no valid MilitaryStrengthComparedToUs for Defensive Pact valuation.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
-		//		iItemValue = 100;
-		//		break;
-		//	}
 	}
 	// How much do we value giving away a Defensive Pact?
 	else
@@ -1793,30 +1730,6 @@ int CvDealAI::GetDefensivePactValue(bool bFromMe, PlayerTypes eOtherPlayer, bool
 			break;
 		}
 
-		// Approach is important
-		//switch (GetPlayer()->GetDiplomacyAI()->GetMajorCivApproach(eOtherPlayer, /*bHideTrueFeelings*/ true))
-		//{
-		//case MAJOR_CIV_APPROACH_HOSTILE:
-		//	iItemValue *= 200;	// Value should already be increased above by Opinion as well
-		//	break;
-		//case MAJOR_CIV_APPROACH_GUARDED:
-		//	iItemValue *= 100;	// If we're guarded against someone, getting a Defensive Pact is kinda nice
-		//	break;
-		//case MAJOR_CIV_APPROACH_AFRAID:
-		//	iItemValue *= 80;		// If we're afraid of eOtherPlayer, we couldn't be happier to sign a Defensive Pact with them!
-		//	break;
-		//case MAJOR_CIV_APPROACH_FRIENDLY:
-		//	iItemValue *= 100;
-		//	break;
-		//case MAJOR_CIV_APPROACH_NEUTRAL:
-		//	iItemValue *= 100;
-		//	break;
-		//default:
-		//	CvAssertMsg(false, "DEAL_AI: AI player has no valid Approach for Defensive Pact valuation.  Please send Jon this with your last 5 autosaves and what changelist # you're playing.")
-		//	iItemValue *= 100;
-		//	break;
-		//}
-		//iItemValue /= 100;
 	}
 
 	// Are we trying to find the middle point between what we think this item is worth and what another player thinks it's worth?
@@ -1948,21 +1861,7 @@ int CvDealAI::GetPeaceTreatyValue(PlayerTypes)
 	//int iItemValue = 500;
 
 	//// What I think me giving up peace is worth to them (if we're winning "our peace" is more valuable)
-	//if (bFromMe)
-	//{
-	//	if (GetPlayer()->GetDiplomacyAI()->IsWantsPeaceWithPlayer(eOtherPlayer))
-	//	{
-	//		iItemValue = 200;
-	//	}
-	//}
 	//// What I think them agreeing to peace with me is worth (if they're winning "their peace" is more valuable)
-	//else
-	//{
-	//	if (GET_PLAYER(eOtherPlayer).GetDiplomacyAI()->IsWantsPeaceWithPlayer(GetPlayer()->GetID()))
-	//	{
-	//		iItemValue = 200;
-	//	}
-	//}
 
 	//// Are we trying to find the middle point between what we think this item is worth and what another player thinks it's worth?
 	//if (bUseEvenValue)
@@ -2350,9 +2249,7 @@ int CvDealAI::GetVoteCommitmentValue(bool bFromMe, PlayerTypes eOtherPlayer, int
 		}
 
 		// Adjust based on their vote total - Having lots of votes left means they could counter these ones and exploit us
-#ifndef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
 		if (GC.getGame().GetGameLeagues()->GetNumActiveLeagues() > 0)
-#endif
 		{
 			CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
 			if (pLeague)
@@ -2489,11 +2386,7 @@ void CvDealAI::DoAddResourceToThem(CvDeal* pDeal, PlayerTypes eThem, bool bDontC
 
 			int iItemValue;
 
-#ifdef AUI_WARNING_FIXES
-			uint iResourceLoop;
-#else
 			int iResourceLoop;
-#endif
 			ResourceTypes eResource;
 			int iResourceQuantity;
 
@@ -2593,11 +2486,7 @@ void CvDealAI::DoAddResourceToUs(CvDeal* pDeal, PlayerTypes eThem, bool bDontCha
 
 			ResourceTypes eResource;
 			int iResourceQuantity;
-#ifdef AUI_WARNING_FIXES
-			for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 			for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 			{
 				eResource = (ResourceTypes) iResourceLoop;
 				iResourceQuantity = GET_PLAYER(eMyPlayer).getNumResourceAvailable(eResource, false);
@@ -2872,12 +2761,6 @@ void CvDealAI::DoAddCitiesToUs(CvDeal* pDeal, PlayerTypes eThem, bool bDontChang
 			}
 		}
 
-		// City is worth less than what is left to be added to the deal, so add it
-		//if (iCityValue < iCityValueToSurrender)
-		//{
-		//	if (pDeal->IsPossibleToTradeItem(eLosingPlayer, eWinningPlayer, TRADE_ITEM_CITIES, pLoopCity->getX(), pLoopCity->getY()))
-		//	{
-		//		pDeal->AddCityTrade(eLosingPlayer, iSortedCityID);
 
 		//		// Remove GPT from this City so we don't give more than we can support
 		//		iGPTToGive -= pLoopCity->getYieldRate(YIELD_GOLD);
@@ -3454,11 +3337,7 @@ void CvDealAI::DoAddItemsToDealForPeaceTreaty(PlayerTypes eOtherPlayer, CvDeal* 
 	ResourceUsageTypes eUsage;
 	ResourceTypes eResource;
 	int iResourceQuantity;
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		eResource = (ResourceTypes) iResourceLoop;
 
@@ -3511,12 +3390,10 @@ void CvDealAI::DoAddItemsToDealForPeaceTreaty(PlayerTypes eOtherPlayer, CvDeal* 
 		// All Cities but the capital
 		for(pLoopCity = pLosingPlayer->firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = pLosingPlayer->nextCity(&iCityLoop))
 		{
-#ifndef AUI_DEAL_ALLOW_CAPITOL_GIFTING
 			if(pLoopCity->isCapital())
 			{
 				continue;
 			}
-#endif
 
 			if(pDeal->IsPossibleToTradeItem(eLosingPlayer, eWinningPlayer, TRADE_ITEM_CITIES, pLoopCity->getX(), pLoopCity->getY()))
 			{
@@ -3526,11 +3403,7 @@ void CvDealAI::DoAddItemsToDealForPeaceTreaty(PlayerTypes eOtherPlayer, CvDeal* 
 	}
 
 	// If the player only has 1 City then we can't get any more from him
-#ifdef AUI_WARNING_FIXES
-	else if (iPercentCitiesGiveUp > 0 || (bGiveOnlyOneCity && pLosingPlayer->getNumCities() > 1))
-#else
 	else if (iPercentCitiesGiveUp > 0 || bGiveOnlyOneCity && pLosingPlayer->getNumCities() > 1)
-#endif
 	{
 		int iCityValue = 0;
 		int iCityDistanceFromWinnersCapital = 0;
@@ -3726,11 +3599,7 @@ bool CvDealAI::IsMakeOfferForLuxuryResource(PlayerTypes eOtherPlayer, CvDeal* pD
 		return false;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	uint iResourceLoop;
-#else
 	int iResourceLoop;
-#endif
 	ResourceTypes eResource;
 
 	// See if the other player has a Resource to trade
@@ -3999,20 +3868,6 @@ void CvDealAI::DoTradeScreenClosed(bool bAIWasMakingOffer)
 	GC.GetEngineUserInterface()->SetAIRequestingConcessions(false);
 	GC.GetEngineUserInterface()->SetHumanMakingDemand(false);
 
-#ifdef AUI_WARNING_FIXES
-	CvDiplomacyAI* pDiplomacyAI = GetPlayer()->GetDiplomacyAI();
-	pDiplomacyAI->ClearDealToRenew();
-
-	if (bAIWasMakingOffer)
-	{
-		// If AI was planning on a mutual Research Agreement, cancel it because the human left :(
-		// May want to do this slightly differently, as we can't be 100% sure this is what the AI was asking about (although if we make it through both of the following if statements there's an awful lot of circumstantial evidence)
-		if (pDiplomacyAI->IsWantsResearchAgreementWithPlayer(eActivePlayer))
-		{
-			if (pDiplomacyAI->IsCanMakeResearchAgreementRightNow(eActivePlayer))
-			{
-				pDiplomacyAI->DoCancelWantsResearchAgreementWithPlayer(eActivePlayer);
-#else
 	GetPlayer()->GetDiplomacyAI()->ClearDealToRenew();
 
 	if(bAIWasMakingOffer)
@@ -4024,7 +3879,6 @@ void CvDealAI::DoTradeScreenClosed(bool bAIWasMakingOffer)
 			if(GetPlayer()->GetDiplomacyAI()->IsCanMakeResearchAgreementRightNow(eActivePlayer))
 			{
 				GetPlayer()->GetDiplomacyAI()->DoCancelWantsResearchAgreementWithPlayer(eActivePlayer);
-#endif
 			}
 		}
 	}

@@ -111,9 +111,7 @@ public:
 	int countCivTeamsEverAlive() const;
 	int countHumanPlayersAlive() const;
 	int countHumanPlayersEverAlive() const;
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	int countSeqHumanTurnsUntilPlayerTurn(PlayerTypes playerID) const;
-#endif
 
 	int countMajorCivsAlive() const;
 	int countMajorCivsEverAlive() const;
@@ -143,18 +141,10 @@ public:
 
 	int getNumHumanPlayers();
 	int GetNumMinorCivsEver();
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	int getCurrentTurnOrderActive() const;
-#else
 	int getNumHumansInHumanWars(PlayerTypes ignorePlayer = NO_PLAYER);
-#endif
 	int getNumSequentialHumans(PlayerTypes ignorePlayer = NO_PLAYER);
 
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-	int getGameTurn() const;
-#else
 	int getGameTurn();
-#endif
 	void setGameTurn(int iNewValue);
 	void incrementGameTurn();
 	int getTurnYear(int iGameTurn);
@@ -193,9 +183,7 @@ public:
 	void changeTurnSlice(int iChange);
 
 	void resetTurnTimer(bool resetGameTurnStart = true);
-#ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	int getMaxTurnLen();
-#endif
 
 	bool IsStaticTutorialActive() const;
 	void SetStaticTutorialActive(bool bStaticTutorialActive);
@@ -209,16 +197,8 @@ public:
 	int getTargetScore() const;
 	void setTargetScore(int iNewValue);
 
-#ifdef AUI_CONSTIFY
-	int getNumGameTurnActive() const;
-	int countNumHumanGameTurnActive() const;
-#else
 	int getNumGameTurnActive();
 	int countNumHumanGameTurnActive();
-#endif
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	bool isNoPlayerActive() const;
-#endif
 	void changeNumGameTurnActive(int iChange, const std::string& why);
 
 	int getNumCities() const;
@@ -248,20 +228,14 @@ public:
 
 	unsigned int getInitialTime();
 	void setInitialTime(unsigned int uiNewValue);
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 	float getPreviousTurnLen();
 	void setPreviousTurnLen(float fNewValue);
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	float getTimeElapsed();
 	void setTimeElapsed(float fNewValue);
-#endif
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	bool isMPOrderedMoveOnTurnLoading() const;
 	void setMPOrderedMoveOnTurnLoading(bool bNewValue);
 	bool getHasReceivedFirstMission();
 	void setHasReceivedFirstMission(bool bNewValue);
-#endif
 
 	bool isScoreDirty() const;
 	void setScoreDirty(bool bNewValue);
@@ -313,12 +287,7 @@ public:
 	bool isHotSeat() const;
 	bool isPbem() const;
 	bool isPitboss() const;
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	bool isAnySimultaneousTurns() const;
-	bool isAllActivePlayersTurnAllComplete() const;
-#else
 	bool isSimultaneousTeamTurns() const;
-#endif
 
 	bool isFinalInitialized() const;
 	void setFinalInitialized(bool bNewValue);
@@ -434,10 +403,8 @@ public:
 	int getProjectCreatedCount(ProjectTypes eIndex);
 	bool isProjectMaxedOut(ProjectTypes eIndex, int iExtra = 0);
 	void incrementProjectCreatedCount(ProjectTypes eIndex, int iExtra = 1);
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	int getBuildingClassCreationTurn(BuildingClassTypes eIndex);
 	void setBuildingClassCreationTurn(BuildingClassTypes eIndex, int iValue);
-#endif
 
 	bool isVictoryValid(VictoryTypes eIndex) const;
 	void setVictoryValid(VictoryTypes eIndex, bool bValid);
@@ -465,9 +432,6 @@ public:
 
 	CvRandom& getJonRand();
 	int getJonRandNum(int iNum, const char* pszLog);
-#ifdef AUI_BINOM_RNG
-	int getJonRandNumBinom(int iNum, const char* pszLog);
-#endif
 	int getJonRandNumVA(int iNum, const char* pszLog, ...);
 	int getAsyncRandNum(int iNum, const char* pszLog);
 
@@ -582,13 +546,8 @@ public:
 	CvAdvisorCounsel* GetAdvisorCounsel();
 	CvAdvisorRecommender* GetAdvisorRecommender();
 
-#if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
-	int GetTurnsBetweenMinorCivElections() const;
-	int GetTurnsUntilMinorCivElection() const;
-#else
 	int GetTurnsBetweenMinorCivElections();
 	int GetTurnsUntilMinorCivElection();
-#endif
 
 	void LogGameState(bool bLogHeaders = false);
 	void unitIsMoving();
@@ -617,16 +576,12 @@ public:
 	int GetNumHiddenArchaeologySites() const;
 	void RevealCapitals();
 	
-#if defined (CAN_PARADROP_HALF_TIMER) || defined (CAN_SET_INTERCEPT_HALF_TIMER)
 	FTimer  m_endTurnTimer;
 	int     m_endTurnTimerSemaphore;
 	FTimer  m_curTurnTimer;
 	FTimer  m_timeSinceGameTurnStart;		//time since game turn started for human players
 	float	m_fCurrentTurnTimerPauseDelta;
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
-#endif
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
 
@@ -678,16 +633,10 @@ protected:
 	int m_iMapScoreMod;
 
 	unsigned int m_uiInitialTime;
-#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 	float m_fPreviousTurnLen;
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	float m_fTimeElapsed;
-#endif
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	bool m_bMPOrderedMoveOnTurnLoading;
 	bool m_bReceivedFirstMission;
-#endif
 
 	bool m_bScoreDirty;
 	bool m_bCircumnavigated;
@@ -741,9 +690,7 @@ protected:
 	int* m_paiUnitCreatedCount;
 	int* m_paiUnitClassCreatedCount;
 	int* m_paiBuildingClassCreatedCount;
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 	int* m_paiBuildingClassCreationTurn;
-#endif
 	int* m_paiProjectCreatedCount;
 	PlayerVoteTypes* m_paiVoteOutcome;
 	int* m_aiSecretaryGeneralTimer;
@@ -800,20 +747,7 @@ protected:
 
 	// CACHE: cache frequently used values
 
-#if !defined (CAN_PARADROP_HALF_TIMER) || !defined (CAN_SET_INTERCEPT_HALF_TIMER)
-	FTimer  m_endTurnTimer;
-	int     m_endTurnTimerSemaphore;
-#endif
 	int     m_lastTurnAICivsProcessed;
-#if !defined (CAN_PARADROP_HALF_TIMER) || !defined (CAN_SET_INTERCEPT_HALF_TIMER)
-	FTimer  m_curTurnTimer;
-#endif
-#if !defined (CAN_PARADROP_HALF_TIMER) || !defined (CAN_SET_INTERCEPT_HALF_TIMER)
-	FTimer  m_timeSinceGameTurnStart;		//time since game turn started for human players
-#endif
-#if !defined (CAN_PARADROP_HALF_TIMER) || !defined (CAN_SET_INTERCEPT_HALF_TIMER)
-	float	m_fCurrentTurnTimerPauseDelta;	//
-#endif
 	bool    m_sentAutoMoves;
 	bool	m_bForceEndingTurn;
 
@@ -838,17 +772,6 @@ protected:
 
 	void doTurn();
 
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-	void constructTurnOrders();
-	int m_iCurrentTurnOrderActive;
-	int m_iLastTurnOrderID;
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-	void calculateMaxTurnLengths();
-#ifndef NQM_GAME_EXTEND_TURN_TIMER_ON_LAST_MINUTE_WAR_DECLARATION_IF_SIMULTANEOUS
-	FFastVector<int, true, c_eCiv5GameplayDLL> m_aiMaxTurnLengths;
-#endif
-#endif
-#endif
 
 	void updateWar();
 	void updateMoves();

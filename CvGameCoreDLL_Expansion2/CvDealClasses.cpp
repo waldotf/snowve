@@ -44,11 +44,7 @@ CvTradedItem::CvTradedItem()
 {
 	m_eItemType = TRADE_ITEM_NONE;
 	m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	m_iTurnsRemaining = -1;
-#else
 	m_iFinalTurn = 0;
-#endif
 	m_iData1 = 0;
 	m_iData2 = 0;
 	m_iData3 = 0;
@@ -68,22 +64,14 @@ bool CvTradedItem::operator==(const CvTradedItem& rhs) const
 			m_bFlag1 == rhs.m_bFlag1 &&
 	        m_eFromPlayer == rhs.m_eFromPlayer &&
 	        m_iDuration == rhs.m_iDuration &&
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-			m_iTurnsRemaining == rhs.m_iTurnsRemaining);
-#else
 	        m_iFinalTurn == rhs.m_iFinalTurn);
-#endif
 }
 
 FDataStream& OldLoad(FDataStream& loadFrom, CvTradedItem& writeTo)
 {
 	loadFrom >> writeTo.m_eItemType;
 	loadFrom >> writeTo.m_iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	loadFrom >> writeTo.m_iTurnsRemaining;
-#else
 	loadFrom >> writeTo.m_iFinalTurn;
-#endif
 	loadFrom >> writeTo.m_iData1;
 	loadFrom >> writeTo.m_iData2;
 	loadFrom >> writeTo.m_eFromPlayer;
@@ -99,11 +87,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvTradedItem& writeTo)
 	loadFrom >> uiVersion;
 	loadFrom >> writeTo.m_eItemType;
 	loadFrom >> writeTo.m_iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	loadFrom >> writeTo.m_iTurnsRemaining;
-#else
 	loadFrom >> writeTo.m_iFinalTurn;
-#endif
 	loadFrom >> writeTo.m_iData1;
 	loadFrom >> writeTo.m_iData2;
 	if (uiVersion >= 2)
@@ -129,11 +113,7 @@ FDataStream& operator<<(FDataStream& saveTo, const CvTradedItem& readFrom)
 	saveTo << uiVersion;
 	saveTo << readFrom.m_eItemType;
 	saveTo << readFrom.m_iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	saveTo << readFrom.m_iTurnsRemaining;
-#else
 	saveTo << readFrom.m_iFinalTurn;
-#endif
 	saveTo << readFrom.m_iData1;
 	saveTo << readFrom.m_iData2;
 	saveTo << readFrom.m_iData3;
@@ -159,10 +139,6 @@ CvDeal::CvDeal()
 	m_eRequestingPlayer = NO_PLAYER;
 	m_TradedItems.clear();
 	m_iStartTurn = 0;
-#ifdef AUI_WARNING_FIXES
-	m_iFinalTurn = 0;
-	m_iDuration = 0;
-#endif
 	m_bConsideringForRenewal = false;
 	m_bCheckedForRenewal = false;
 	m_bDealCancelled = false;
@@ -205,9 +181,6 @@ CvDeal::CvDeal(const CvDeal& source)
 /// Destructor
 CvDeal::~CvDeal()
 {
-#ifdef AUI_EXPLICIT_DESTRUCTION
-	m_TradedItems.clear();
-#endif
 }
 
 /// Overloaded assignment operator
@@ -346,10 +319,6 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 	{
 		pRenewDeal = pToPlayer->GetDiplomacyAI()->GetDealToRenew();
 	}
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	CvGameDeals* pGameDeals = GC.getGame().GetGameDeals();
-	uint uiCurrentlyEndingDeals = pGameDeals->GetNumCurrentlyEndingDeals(ePlayer, eToPlayer);
-#endif
 
 	int iGoldAvailable = GetGoldAvailable(ePlayer, eItem);
 
@@ -382,43 +351,6 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 	{
 		// Can't trade more GPT than you're making
 		int iGoldPerTurn = iData1;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		if (pRenewDeal || uiCurrentlyEndingDeals > 0)
-		{
-			CvDeal* pLoopDeal = NULL;
-			TradedItemList::iterator it;
-			if (pRenewDeal)
-			{
-				for (it = pRenewDeal->m_TradedItems.begin(); it != pRenewDeal->m_TradedItems.end(); ++it)
-				{
-					if (it->m_eItemType == TRADE_ITEM_GOLD_PER_TURN && it->m_eFromPlayer == ePlayer)
-					{
-						// credit the amount
-						iGoldPerTurn += it->m_iData1;
-					}
-				}
-			}
-			for (uint uiI = 0; uiI < uiCurrentlyEndingDeals; uiI++)
-			{
-				pLoopDeal = pGameDeals->GetCurrentlyEndingDeal(ePlayer, eToPlayer, uiI);
-				for (it = pLoopDeal->m_TradedItems.begin(); it != pLoopDeal->m_TradedItems.end(); ++it)
-				{
-					if (it->m_eItemType == TRADE_ITEM_GOLD_PER_TURN && it->m_eFromPlayer == ePlayer)
-					{
-						iGoldPerTurn += it->m_iData1;
-					}
-				}
-			}
-			// remove any that are in this deal
-			for (it = m_TradedItems.begin(); it != m_TradedItems.end(); ++it)
-			{
-				if (it->m_eItemType == TRADE_ITEM_GOLD_PER_TURN && it->m_eFromPlayer == ePlayer)
-				{
-					iGoldPerTurn -= it->m_iData1;
-				}
-			}
-		}
-#endif
 		if(iGoldPerTurn != -1 && pFromPlayer->calculateGoldRate() < iGoldPerTurn)
 			return false;
 
@@ -454,18 +386,10 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 			int iNumInRenewDeal = 0;
 			int iNumInExistingDeal = 0;
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-			if (pRenewDeal || uiCurrentlyEndingDeals > 0)
-#else
 			if (pRenewDeal)
-#endif
 			{
 				// count any that are in the renew deal
 				TradedItemList::iterator it;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				if (pRenewDeal)
-				{
-#endif
 				for(it = pRenewDeal->m_TradedItems.begin(); it != pRenewDeal->m_TradedItems.end(); ++it)
 				{
 					if(it->m_eItemType == TRADE_ITEM_RESOURCES && it->m_eFromPlayer == ePlayer && (ResourceTypes)it->m_iData1 == eResource)
@@ -474,23 +398,6 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 						iNumInRenewDeal += it->m_iData2;
 					}
 				}
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				}
-
-				CvDeal* pLoopDeal = NULL;
-				for (uint uiI = 0; uiI < uiCurrentlyEndingDeals; uiI++)
-				{
-					pLoopDeal = pGameDeals->GetCurrentlyEndingDeal(ePlayer, eToPlayer, uiI);
-					for (it = pLoopDeal->m_TradedItems.begin(); it != pLoopDeal->m_TradedItems.end(); ++it)
-					{
-						if (it->m_eItemType == TRADE_ITEM_RESOURCES && it->m_eFromPlayer == ePlayer && (ResourceTypes)it->m_iData1 == eResource)
-						{
-							// credit the amount
-							iNumInRenewDeal += it->m_iData2;
-						}
-					}
-				}
-#endif
 
 				// remove any that are in this deal
 				for(it = m_TradedItems.begin(); it != m_TradedItems.end(); ++it)
@@ -546,11 +453,7 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 				return false;
 
 			// Can't trade one's capital
-#ifdef AUI_DEAL_ALLOW_CAPITOL_GIFTING
-			if (pCity->isCapital() && !GC.getGame().isOption("GAMEOPTION_ALLOW_CAPITOL_GIFTING"))
-#else
 			if(pCity->isCapital())
-#endif
 				return false;
 
 			// Can't trade a city to a human in an OCC game
@@ -597,56 +500,25 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 			return false;
 		
 		bool bIgnoreExistingOP = true;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		TradedItemList::iterator it;
-#endif
 		if (pRenewDeal)
 		{
 			// count any that are in the renew deal
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 			int iEndingTurn = -1;
 			TradedItemList::iterator it;
-#endif
 			for(it = pRenewDeal->m_TradedItems.begin(); it != pRenewDeal->m_TradedItems.end(); ++it)
 			{
 				if(it->m_eItemType == TRADE_ITEM_OPEN_BORDERS && (it->m_eFromPlayer == ePlayer || it->m_eFromPlayer == eToPlayer == ePlayer))
 				{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-					if (it->m_iTurnsRemaining == 0)
-					{
-						bIgnoreExistingOP = false;
-						goto EndCheckCurrentlyEndingForOP;
-					}
-#else
 					iEndingTurn = it->m_iFinalTurn;
-#endif
 				}
 			}
 
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 			if (iEndingTurn == GC.getGame().getGameTurn())
 			{
 				bIgnoreExistingOP = false;
 			}
-#endif
 		}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		CvDeal* pLoopDeal = NULL;
-		for (uint uiI = 0; uiI < uiCurrentlyEndingDeals; uiI++)
-		{
-			pLoopDeal = pGameDeals->GetCurrentlyEndingDeal(ePlayer, eToPlayer, uiI);
-			for (it = pLoopDeal->m_TradedItems.begin(); it != pLoopDeal->m_TradedItems.end(); ++it)
-			{
-				if (it->m_eItemType == TRADE_ITEM_OPEN_BORDERS && it->m_eFromPlayer == ePlayer)
-				{
-					bIgnoreExistingOP = false;
-					goto EndCheckCurrentlyEndingForOP;
-				}
-			}
-		}
-	EndCheckCurrentlyEndingForOP:;
-#endif
 
 		// Already has OP
 		if(pFromTeam->IsAllowsOpenBordersToTeam(eToTeam) && bIgnoreExistingOP)
@@ -665,42 +537,7 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		if(!pFromTeam->HasEmbassyAtTeam(eToTeam) || !pToTeam->HasEmbassyAtTeam(eFromTeam))
 			return false;
 		// Already has DP
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		bool bConsiderExistingDefensivePact = true;
-		CvDeal* pLoopDeal = NULL;
-		TradedItemList::iterator it;
-		if (pRenewDeal)
-		{
-			// count any that are in the renew deal
-			for (it = pRenewDeal->m_TradedItems.begin(); it != pRenewDeal->m_TradedItems.end(); ++it)
-			{
-				if (it->m_eItemType == TRADE_ITEM_DEFENSIVE_PACT && it->m_eFromPlayer == ePlayer)
-				{
-					if (it->m_iTurnsRemaining == 0)
-					{
-						bConsiderExistingDefensivePact = false;
-						goto EndCheckCurrentlyEndingForDP;
-					}
-				}
-			}
-		}
-		for (uint uiI = 0; uiI < uiCurrentlyEndingDeals; uiI++)
-		{
-			pLoopDeal = pGameDeals->GetCurrentlyEndingDeal(ePlayer, eToPlayer, uiI);
-			for (it = pLoopDeal->m_TradedItems.begin(); it != pLoopDeal->m_TradedItems.end(); ++it)
-			{
-				if (it->m_eItemType == TRADE_ITEM_DEFENSIVE_PACT && it->m_eFromPlayer == ePlayer)
-				{
-					bConsiderExistingDefensivePact = false;
-					goto EndCheckCurrentlyEndingForDP;
-				}
-			}
-		}
-	EndCheckCurrentlyEndingForDP:;
-		if (bConsiderExistingDefensivePact && pFromTeam->IsHasDefensivePact(eToTeam))
-#else
 		if(pFromTeam->IsHasDefensivePact(eToTeam))
-#endif
 			return false;
 		// Same Team
 		if(eFromTeam == eToTeam)
@@ -946,10 +783,8 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		DEBUG_VARIABLE(iNumVotes);
 #endif
 
-#ifndef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
 		if(GC.getGame().GetGameLeagues()->GetNumActiveLeagues() == 0)
 			return false;
-#endif
 
 		CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
 		if(pLeague == NULL)
@@ -983,35 +818,20 @@ int CvDeal::GetNumResource(PlayerTypes ePlayer, ResourceTypes eResource)
 	int iNumInRenewDeal = 0;
 	int iNumInExistingDeal = 0;
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	PlayerTypes eOtherPlayer = GetOtherPlayer(ePlayer);
-	CvGameDeals* pGameDeals = GC.getGame().GetGameDeals();
-	uint uiCurrentlyEndingDeals = pGameDeals->GetNumCurrentlyEndingDeals(ePlayer, eOtherPlayer);
-#endif
 	CvDeal* pRenewDeal = GET_PLAYER(ePlayer).GetDiplomacyAI()->GetDealToRenew();
 	if (!pRenewDeal)
 	{
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 		PlayerTypes eOtherPlayer = GetOtherPlayer(ePlayer);
-#endif
 		if (eOtherPlayer != NO_PLAYER)
 		{
 			pRenewDeal = GET_PLAYER(eOtherPlayer).GetDiplomacyAI()->GetDealToRenew();
 		}
 	}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	if (pRenewDeal || uiCurrentlyEndingDeals > 0)
-#else
 	if (pRenewDeal)
-#endif
 	{
 		// count any that are in the renew deal
 		TradedItemList::iterator it;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		if (pRenewDeal)
-		{
-#endif
 		for(it = pRenewDeal->m_TradedItems.begin(); it != pRenewDeal->m_TradedItems.end(); ++it)
 		{
 			if(it->m_eItemType == TRADE_ITEM_RESOURCES && it->m_eFromPlayer == ePlayer && (ResourceTypes)it->m_iData1 == eResource)
@@ -1020,23 +840,6 @@ int CvDeal::GetNumResource(PlayerTypes ePlayer, ResourceTypes eResource)
 				iNumInRenewDeal += it->m_iData2;
 			}
 		}
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		}
-
-		CvDeal* pLoopDeal = NULL;
-		for (uint uiI = 0; uiI < uiCurrentlyEndingDeals; uiI++)
-		{
-			pLoopDeal = pGameDeals->GetCurrentlyEndingDeal(ePlayer, eOtherPlayer, uiI);
-			for (it = pLoopDeal->m_TradedItems.begin(); it != pLoopDeal->m_TradedItems.end(); ++it)
-			{
-				if (it->m_eItemType == TRADE_ITEM_RESOURCES && it->m_eFromPlayer == ePlayer && (ResourceTypes)it->m_iData1 == eResource)
-				{
-					// credit the amount
-					iNumInRenewDeal += it->m_iData2;
-				}
-			}
-		}
-#endif
 
 		// remove any that are in this deal
 		for(it = m_TradedItems.begin(); it != m_TradedItems.end(); ++it)
@@ -1126,11 +929,7 @@ void CvDeal::AddGoldTrade(PlayerTypes eFrom, int iAmount)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_GOLD;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = iAmount;
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
@@ -1151,11 +950,7 @@ void CvDeal::AddGoldPerTurnTrade(PlayerTypes eFrom, int iAmount, int iDuration)
 		item.m_eItemType = TRADE_ITEM_GOLD_PER_TURN;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = iAmount;
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
@@ -1176,11 +971,7 @@ void CvDeal::AddMapTrade(PlayerTypes eFrom)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_MAPS;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1204,11 +995,7 @@ void CvDeal::AddResourceTrade(PlayerTypes eFrom, ResourceTypes eResource, int iA
 		item.m_eItemType = TRADE_ITEM_RESOURCES;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = (int)eResource;
 		item.m_iData2 = iAmount;
 		item.m_eFromPlayer = eFrom;
@@ -1234,11 +1021,7 @@ void CvDeal::AddCityTrade(PlayerTypes eFrom, int iCityID)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_CITIES;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 
 		item.m_iData1 = x;
 		item.m_iData2 = y;
@@ -1262,11 +1045,7 @@ void CvDeal::AddUnitTrade(PlayerTypes eFrom, int iUnitID)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_UNITS;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = iUnitID;
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
@@ -1308,11 +1087,7 @@ void CvDeal::AddOpenBorders(PlayerTypes eFrom, int iDuration)
 		item.m_eItemType = TRADE_ITEM_OPEN_BORDERS;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1335,11 +1110,7 @@ void CvDeal::AddDefensivePact(PlayerTypes eFrom, int iDuration)
 		item.m_eItemType = TRADE_ITEM_DEFENSIVE_PACT;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1362,11 +1133,7 @@ void CvDeal::AddResearchAgreement(PlayerTypes eFrom, int iDuration)
 		item.m_eItemType = TRADE_ITEM_RESEARCH_AGREEMENT;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1389,11 +1156,7 @@ void CvDeal::AddTradeAgreement(PlayerTypes eFrom, int iDuration)
 		item.m_eItemType = TRADE_ITEM_TRADE_AGREEMENT;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1411,11 +1174,7 @@ void CvDeal::AddPermamentAlliance()
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_PERMANENT_ALLIANCE;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		m_TradedItems.push_back(item);
 	}
 //	else
@@ -1434,11 +1193,7 @@ void CvDeal::AddSurrender(PlayerTypes eFrom)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_SURRENDER;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1456,11 +1211,7 @@ void CvDeal::AddTruce()
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_TRUCE;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		m_TradedItems.push_back(item);
 	}
 //	else
@@ -1479,11 +1230,7 @@ void CvDeal::AddPeaceTreaty(PlayerTypes eFrom, int iDuration)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_PEACE_TREATY;
 		item.m_iDuration = iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
 	}
@@ -1503,11 +1250,7 @@ void CvDeal::AddThirdPartyPeace(PlayerTypes eFrom, TeamTypes eThirdPartyTeam, in
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_THIRD_PARTY_PEACE;
 		item.m_iDuration = iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = eThirdPartyTeam;
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
@@ -1528,11 +1271,7 @@ void CvDeal::AddThirdPartyWar(PlayerTypes eFrom, TeamTypes eThirdPartyTeam)
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_THIRD_PARTY_WAR;
 		item.m_iDuration = 0;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = eThirdPartyTeam;
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
@@ -1556,11 +1295,7 @@ void CvDeal::AddThirdPartyEmbargo(PlayerTypes eFrom, PlayerTypes eThirdParty, in
 		item.m_eItemType = TRADE_ITEM_THIRD_PARTY_EMBARGO;
 		item.m_iDuration = iDuration;
 		//item.m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		item.m_iTurnsRemaining = -1;
-#else
 		item.m_iFinalTurn = -1;
-#endif
 		item.m_iData1 = eThirdParty;
 		item.m_eFromPlayer = eFrom;
 		m_TradedItems.push_back(item);
@@ -1685,11 +1420,7 @@ bool CvDeal::ChangeGoldPerTurnTrade(PlayerTypes eFrom, int iNewAmount, int iDura
 			{
 				it->m_iData1 = iNewAmount;
 				it->m_iDuration = iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				it->m_iTurnsRemaining = iDuration;
-#else
 				it->m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#endif
 				return true;
 			}
 		}
@@ -1729,11 +1460,7 @@ bool CvDeal::ChangeResourceTrade(PlayerTypes eFrom, ResourceTypes eResource, int
 			{
 				it->m_iData2 = iAmount;
 				it->m_iDuration = iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				it->m_iTurnsRemaining = iDuration;
-#else
 				it->m_iFinalTurn = iDuration + GC.getGame().getGameTurn();
-#endif
 				return true;
 			}
 		}
@@ -2022,11 +1749,7 @@ void CvDeal::RemoveThirdPartyWar(PlayerTypes eFrom, TeamTypes eThirdPartyTeam)
 	for(it = m_TradedItems.begin(); it != m_TradedItems.end(); ++it)
 	{
 		if(it->m_eItemType == TRADE_ITEM_THIRD_PARTY_WAR &&
-#ifdef AUI_WARNING_FIXES
-				(TeamTypes)it->m_iData1 == eThirdPartyTeam &&
-#else
 		        (PlayerTypes)it->m_iData1 == eThirdPartyTeam &&
-#endif
 		        (PlayerTypes)it->m_eFromPlayer == eFrom)
 		{
 			m_TradedItems.erase(it);
@@ -2076,11 +1799,7 @@ void CvDeal::ChangeThirdPartyWarDuration(PlayerTypes eFrom, TeamTypes eThirdPart
 	for(it = m_TradedItems.begin(); it != m_TradedItems.end(); ++it)
 	{
 		if(it->m_eItemType == TRADE_ITEM_THIRD_PARTY_WAR &&
-#ifdef AUI_WARNING_FIXES
-				(TeamTypes)it->m_iData1 == eThirdPartyTeam &&
-#else
 		        (PlayerTypes)it->m_iData1 == eThirdPartyTeam &&
-#endif
 		        (PlayerTypes)it->m_eFromPlayer == eFrom)
 		{
 			it->m_iDuration = iNewDuration;
@@ -2263,9 +1982,6 @@ CvGameDeals::~CvGameDeals()
 	}
 
 	m_Deals.clear();
-#ifdef AUI_EXPLICIT_DESTRUCTION
-	Init(); //clears all the deal lists
-#endif
 }
 
 /// Initialize
@@ -2274,17 +1990,10 @@ void CvGameDeals::Init()
 	m_ProposedDeals.clear();
 	m_CurrentDeals.clear();
 	m_HistoricalDeals.clear();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	m_CurrentlyEndingDeals.clear();
-#endif
 }
 
 /// Save off a new deal that has been agreed to
-#ifdef AUI_WARNING_FIXES
-void CvGameDeals::AddProposedDeal(const CvDeal& kDeal)
-#else
 void CvGameDeals::AddProposedDeal(CvDeal kDeal)
-#endif
 {
 	// Store Deal away
 	m_ProposedDeals.push_back(kDeal);
@@ -2377,19 +2086,11 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 				// Calculate duration
 				if(it->m_iDuration > 0)
 				{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-					it->m_iTurnsRemaining = it->m_iDuration;
-#else
 					it->m_iFinalTurn = it->m_iDuration + GC.getGame().getGameTurn();
-#endif
 					if(it->m_iDuration > iLongestDuration)
 					{
 						iLongestDuration = it->m_iDuration;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-						iLatestItemLastTurn = it->m_iDuration + GC.getGame().getGameTurn();
-#else
 						iLatestItemLastTurn = it->m_iFinalTurn;
-#endif
 					}
 				}
 			}
@@ -2469,12 +2170,8 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 								if(((CvString)GET_PLAYER(eAcceptedFromPlayer).getLeaderTypeKey() == "LEADER_HARUN_AL_RASHID"))
 								{
 									//OutputDebugString("\nStep1");
-#ifdef AUI_WARNING_FIXES
-									for (uint iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
-#else
 									int iJ;
 									for(iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
-#endif
 									{
 										CvBuildingEntry* pkBuildingEntry = GC.getBuildingInfo((BuildingTypes)iJ);
 										if(pkBuildingEntry)
@@ -2658,151 +2355,6 @@ void CvGameDeals::SetTempDeal(CvDeal* pDeal)
 }
 
 /// Update deals for the start of a new turn
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvGameDeals::DoTurn(PlayerTypes eForPlayer)
-{
-	if (eForPlayer == NO_PLAYER || eForPlayer == BARBARIAN_PLAYER)
-		return;
-
-	DealList::iterator it;
-	TradedItemList::iterator itemIter;
-	PlayerTypes eFromPlayer = NO_PLAYER;
-	PlayerTypes eToPlayer = NO_PLAYER;
-
-	bool bSomethingChanged = false;
-
-	int iGameTurn = GC.getGame().getGameTurn();
-
-	if (m_CurrentlyEndingDeals.size() > 0)
-	{
-		for (it = m_CurrentlyEndingDeals.begin(); it != m_CurrentlyEndingDeals.end(); ++it)
-		{
-			for (itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
-			{
-				eFromPlayer = itemIter->m_eFromPlayer;
-				eToPlayer = it->GetOtherPlayer(eFromPlayer);
-				if (eToPlayer == eForPlayer && itemIter->m_eItemType != TRADE_ITEM_RESEARCH_AGREEMENT) // Research agreements are the only items processed at the same time for both players
-				{
-					itemIter->m_iTurnsRemaining = 0;
-
-					bSomethingChanged = true;
-
-					DoEndTradedItem(&*itemIter, eToPlayer, it->m_bDealCancelled);
-				}
-			}
-		}
-	}
-
-	if (m_CurrentDeals.size() > 0)
-	{
-		// Check to see if any of our TradeItems in any of our Deals expire this turn
-		for (it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
-		{
-			for (itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
-			{
-				eFromPlayer = itemIter->m_eFromPlayer;
-				eToPlayer = it->GetOtherPlayer(eFromPlayer);
-				if (eToPlayer == eForPlayer || (itemIter->m_eItemType == TRADE_ITEM_RESEARCH_AGREEMENT && eFromPlayer == eForPlayer))
-				{
-					// Process the item's turns remaining count
-					if (itemIter->m_eItemType != TRADE_ITEM_RESEARCH_AGREEMENT || eFromPlayer != eForPlayer || itemIter->m_iTurnsRemaining == 1)
-						itemIter->m_iTurnsRemaining -= 1;
-
-					CvAssertMsg(itemIter->m_iDuration < GC.getGame().getEstimateEndTurn() * 2, "DEAL: Trade item has a crazy long duration (probably invalid).  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-					CvAssertMsg(itemIter->m_eFromPlayer == it->m_eFromPlayer || itemIter->m_eFromPlayer == it->m_eToPlayer, "DEAL: Processing turn for a deal that has an item for a player that's not actually in this deal!  Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-
-					if (itemIter->m_iTurnsRemaining == 0)
-					{
-						bSomethingChanged = true;
-
-						DoEndTradedItem(&*itemIter, eToPlayer, false);
-					}
-				}
-			}
-		}
-
-		// check to see if one of our deals in no longer valid
-		for (it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
-		{
-			bool bInvalidDeal = false;
-			bool bUnbreakable = false;
-			for (itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
-			{
-				eFromPlayer = itemIter->m_eFromPlayer;
-				eToPlayer = it->GetOtherPlayer(eFromPlayer);
-				if (eToPlayer == eForPlayer || (itemIter->m_eItemType == TRADE_ITEM_RESEARCH_AGREEMENT && eFromPlayer == eForPlayer))
-				{
-					if (itemIter->m_iTurnsRemaining != 0)  // if this was the last turn the deal was ending anyways
-					{
-						// check to see if we are negative on resource or gold
-#ifndef AUI_WARNING_FIXES
-						bool bHaveEnoughGold = true;
-#endif
-						bool bHaveEnoughResource = true;
-						//if (itemIter->m_eItemType == TRADE_ITEM_GOLD_PER_TURN)
-						//{
-						//	int iGoldPerTurn = itemIter->m_iData1;
-						//	bHaveEnoughGold = GET_PLAYER(eFromPlayer).GetTreasury()->GetGold() > iGoldPerTurn;
-						//}
-						// Resource
-						/*else */
-						if (itemIter->m_eItemType == TRADE_ITEM_RESOURCES)
-						{
-							ResourceTypes eResource = (ResourceTypes)itemIter->m_iData1;
-							//int iResourceQuantity = itemIter->m_iData2;
-							bHaveEnoughResource = GET_PLAYER(eFromPlayer).getNumResourceTotal(eResource) >= 0;
-						}
-						else if (itemIter->m_eItemType == TRADE_ITEM_PEACE_TREATY)
-						{
-							bUnbreakable = true;
-							break;
-						}
-
-#ifdef AUI_WARNING_FIXES
-						if (/*!bHaveEnoughGold ||*/ !bHaveEnoughResource)
-#else
-						if (!bHaveEnoughGold || !bHaveEnoughResource)
-#endif
-						{
-							bInvalidDeal = true;
-						}
-					}
-				}
-			}
-
-			if (!bUnbreakable && bInvalidDeal)
-			{
-				bSomethingChanged = true;
-				it->m_iFinalTurn = iGameTurn;
-				it->m_bDealCancelled = true;
-
-				for (itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
-				{
-					// Cancel individual items
-					itemIter->m_iTurnsRemaining = 0;
-
-					eFromPlayer = itemIter->m_eFromPlayer;
-					eToPlayer = it->GetOtherPlayer(eFromPlayer);
-
-					DoEndTradedItem(&*itemIter, eToPlayer, true);
-				}
-			}
-		}
-	}
-
-	if (bSomethingChanged)
-	{
-		// Update UI if we were involved in the deal
-		PlayerTypes eActivePlayer = GC.getGame().getActivePlayer();
-		if (eForPlayer == eActivePlayer || eFromPlayer == eActivePlayer)
-		{
-			GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
-		}
-	}
-
-	DoUpdateCurrentDealsList(eForPlayer);
-}
-#else
 void CvGameDeals::DoTurn()
 {
 	DealList::iterator it;
@@ -2860,11 +2412,6 @@ void CvGameDeals::DoTurn()
 					// check to see if we are negative on resource or gold
 					bool bHaveEnoughGold = true;
 					bool bHaveEnoughResource = true;
-					//if (itemIter->m_eItemType == TRADE_ITEM_GOLD_PER_TURN)
-					//{
-					//	int iGoldPerTurn = itemIter->m_iData1;
-					//	bHaveEnoughGold = GET_PLAYER(eFromPlayer).GetTreasury()->GetGold() > iGoldPerTurn;
-					//}
 					// Resource
 					/*else */
 					if(itemIter->m_eItemType == TRADE_ITEM_RESOURCES)
@@ -2918,7 +2465,6 @@ void CvGameDeals::DoTurn()
 		DoUpdateCurrentDealsList();
 	}
 }
-#endif
 
 
 PlayerTypes CvGameDeals::HasMadeProposal(PlayerTypes ePlayer)
@@ -2964,34 +2510,11 @@ CvDeal* CvGameDeals::GetProposedDeal(PlayerTypes eFromPlayer, PlayerTypes eToPla
 
 
 /// If a deal has actually ended, move it from the current list to the historic list
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-void CvGameDeals::DoUpdateCurrentDealsList(PlayerTypes eForPlayer)
-#else
 void CvGameDeals::DoUpdateCurrentDealsList()
-#endif
 {
 	DealList::iterator it;
 
 	DealList tempDeals;
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	for (it = m_CurrentlyEndingDeals.begin(); it != m_CurrentlyEndingDeals.end(); ++it)
-	{
-		tempDeals.push_back(*it);
-	}
-	m_CurrentlyEndingDeals.clear();
-	for (it = tempDeals.begin(); it != tempDeals.end(); ++it)
-	{
-		if (it->m_eFromPlayer == eForPlayer || it->m_eToPlayer == eForPlayer)
-		{
-			m_HistoricalDeals.push_back(*it);
-		}
-		else
-		{
-			m_CurrentlyEndingDeals.push_back(*it);
-		}
-	}
-	tempDeals.clear();
-#endif
 
 	// Copy the deals into a temporary container
 	for(it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
@@ -3004,15 +2527,7 @@ void CvGameDeals::DoUpdateCurrentDealsList()
 	m_CurrentDeals.clear();
 	for(it = tempDeals.begin(); it != tempDeals.end(); ++it)
 	{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		if (it->m_iFinalTurn == GC.getGame().getGameTurn() && (it->m_eFromPlayer == eForPlayer || it->m_eToPlayer == eForPlayer))
-		{
-			m_CurrentlyEndingDeals.push_back(*it);
-		}
-		else if (it->m_iFinalTurn < GC.getGame().getGameTurn())
-#else
 		if(it->m_iFinalTurn <= GC.getGame().getGameTurn())
-#endif
 		{
 			m_HistoricalDeals.push_back(*it);
 		}
@@ -3090,9 +2605,6 @@ void CvGameDeals::DoCancelDealsBetweenPlayers(PlayerTypes eFromPlayer, PlayerTyp
 			{
 				// Change final turn
 				it->m_iFinalTurn = GC.getGame().getGameTurn();
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-				it->m_bDealCancelled = true;
-#endif
 
 				// Cancel individual items
 				TradedItemList::iterator itemIter;
@@ -3100,26 +2612,12 @@ void CvGameDeals::DoCancelDealsBetweenPlayers(PlayerTypes eFromPlayer, PlayerTyp
 				{
 					bSomethingChanged = true;
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-					itemIter->m_iTurnsRemaining = 0;
-#else
 					itemIter->m_iFinalTurn = GC.getGame().getGameTurn();
-#endif
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-					PlayerTypes eItemFromPlayer = itemIter->m_eFromPlayer;
-					PlayerTypes eItemToPlayer = it->GetOtherPlayer(eItemFromPlayer);
-
-					if (eItemToPlayer == eToPlayer || eItemToPlayer == eFromPlayer || itemIter->m_eItemType == TRADE_ITEM_RESEARCH_AGREEMENT)
-					{
-						DoEndTradedItem(&*itemIter, eItemToPlayer, true);
-					}
-#else
 					eFromPlayer = itemIter->m_eFromPlayer;
 					eToPlayer = it->GetOtherPlayer(eFromPlayer);
 
 					DoEndTradedItem(&*itemIter, eToPlayer, true);
-#endif
 				}
 				m_HistoricalDeals.push_back(*it);
 			}
@@ -3314,22 +2812,12 @@ void CvGameDeals::DoEndTradedItem(CvTradedItem* pItem, PlayerTypes eToPlayer, bo
 		if(!GET_TEAM(eFromTeam).isAtWar(eToTeam) && !bCancelled)
 		{
 			// Beaker boost = ((sum of both players' beakers over term of RA) / 2) / 3) * (median tech percentage rate)
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 			CvTeam& kTeam = GET_TEAM(toPlayer.getTeam());
-#endif
 			int iToPlayerBeakers = toPlayer.GetResearchAgreementCounter(eFromPlayer);
 			int iFromPlayerBeakers = fromPlayer.GetResearchAgreementCounter(eToPlayer);
-#ifdef AUI_DEAL_FIX_ACCURATE_EARLYGAME_RESEARCH_AGREEMENT_YIELDS
-			int iBeakersBonus = MIN(iToPlayerBeakers, iFromPlayerBeakers) * toPlayer.GetMedianTechPercentage();
-			iBeakersBonus /= 100 * GC.getRESEARCH_AGREEMENT_BOOST_DIVISOR();
-#else
 			int iBeakersBonus = min(iToPlayerBeakers, iFromPlayerBeakers) / GC.getRESEARCH_AGREEMENT_BOOST_DIVISOR(); //one (third) of minimum contribution
 			iBeakersBonus = (iBeakersBonus * toPlayer.GetMedianTechPercentage()) / 100;
-#endif
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-			toPlayer.changeOverflowResearch(iBeakersBonus);
-#else
 			TechTypes eCurrentTech = toPlayer.GetPlayerTechs()->GetCurrentResearch();
 			if(eCurrentTech == NO_TECH)
 			{
@@ -3339,7 +2827,6 @@ void CvGameDeals::DoEndTradedItem(CvTradedItem* pItem, PlayerTypes eToPlayer, bo
 			{
 				kTeam.GetTeamTechs()->ChangeResearchProgress(eCurrentTech, iBeakersBonus, eToPlayer);
 			}
-#endif
 
 			pNotifications = toPlayer.GetNotifications();
 			if(pNotifications)
@@ -3437,9 +2924,7 @@ void CvGameDeals::DoEndTradedItem(CvTradedItem* pItem, PlayerTypes eToPlayer, bo
 	else if(pItem->m_eItemType == TRADE_ITEM_VOTE_COMMITMENT)
 	{
 		fromPlayer.GetLeagueAI()->CancelVoteCommitmentsToPlayer(eToPlayer);
-#ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 		toPlayer.GetLeagueAI()->CancelVoteCommitmentsToPlayer(eFromPlayer);
-#endif
 	}
 }
 
@@ -3822,38 +3307,6 @@ uint CvGameDeals::GetNumHistoricDeals(PlayerTypes ePlayer)
 
 	return iCount;
 }
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-CvDeal* CvGameDeals::GetCurrentlyEndingDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, uint uiIndex)
-{
-	uint iCount = 0;
-	for (DealList::iterator it = m_CurrentlyEndingDeals.begin(); it != m_CurrentlyEndingDeals.end(); ++it)
-	{
-		if ((it->m_eFromPlayer == eFromPlayer && it->m_eToPlayer == eToPlayer) || (it->m_eFromPlayer == eToPlayer && it->m_eToPlayer == eFromPlayer))
-		{
-			if (iCount == uiIndex)
-				return &(*it);
-			else
-				iCount++;
-		}
-	}
-
-	return NULL;
-}
-
-uint CvGameDeals::GetNumCurrentlyEndingDeals(PlayerTypes eFromPlayer, PlayerTypes eToPlayer) const
-{
-	uint iCount = 0;
-	for (DealList::const_iterator it = m_CurrentlyEndingDeals.begin(); it != m_CurrentlyEndingDeals.end(); ++it)
-	{
-		if ((it->m_eFromPlayer == eFromPlayer && it->m_eToPlayer == eToPlayer) || (it->m_eFromPlayer == eToPlayer && it->m_eToPlayer == eFromPlayer))
-		{
-			iCount++;
-		}
-	}
-
-	return iCount;
-}
-#endif
 
 //------------------------------------------------------------------------------
 uint CvGameDeals::CreateDeal()
@@ -3923,15 +3376,6 @@ FDataStream& OldLoad(FDataStream& loadFrom, CvGameDeals& writeTo)
 		writeTo.m_HistoricalDeals.push_back(tempItem);
 	}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	writeTo.m_CurrentlyEndingDeals.clear();
-	loadFrom >> iEntriesToRead;
-	for (int iI = 0; iI < iEntriesToRead; iI++)
-	{
-		loadFrom = OldLoad(loadFrom, tempItem);
-		writeTo.m_CurrentlyEndingDeals.push_back(tempItem);
-	}
-#endif
 
 	return loadFrom;
 }
@@ -3969,15 +3413,6 @@ FDataStream& operator>>(FDataStream& loadFrom, CvGameDeals& writeTo)
 		writeTo.m_HistoricalDeals.push_back(tempItem);
 	}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	writeTo.m_CurrentlyEndingDeals.clear();
-	loadFrom >> iEntriesToRead;
-	for (int iI = 0; iI < iEntriesToRead; iI++)
-	{
-		loadFrom >> tempItem;
-		writeTo.m_CurrentlyEndingDeals.push_back(tempItem);
-	}
-#endif
 
 	return loadFrom;
 }
@@ -4005,13 +3440,6 @@ FDataStream& operator<<(FDataStream& saveTo, const CvGameDeals& readFrom)
 		saveTo << *it;
 	}
 
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-	saveTo << readFrom.m_CurrentlyEndingDeals.size();
-	for (it = readFrom.m_CurrentlyEndingDeals.begin(); it != readFrom.m_CurrentlyEndingDeals.end(); ++it)
-	{
-		saveTo << *it;
-	}
-#endif
 
 	return saveTo;
 }
