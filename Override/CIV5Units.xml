@@ -24577,61 +24577,6 @@
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<Happiness>3</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_CARAVANSARY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_KOTELMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -24800,7 +24745,7 @@
 			<BeliefType>BELIEF_FEED_WORLD</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
@@ -24842,7 +24787,7 @@
 			<BeliefType>BELIEF_ZAKAT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>10</YieldChange>
+			<YieldChange>12</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_JIZYA</BeliefType>
@@ -25240,7 +25185,13 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZODIAC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -25258,7 +25209,13 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZODIAC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CENSER</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -25276,7 +25233,13 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZODIAC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -25294,7 +25257,13 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZODIAC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_TEXTILE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -25312,7 +25281,13 @@
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZODIAC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
@@ -27412,12 +27387,12 @@
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<ForeignFollowers>5</ForeignFollowers>
+			<ForeignFollowers>3</ForeignFollowers>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<ForeignFollowers>5</ForeignFollowers>
+			<ForeignFollowers>3</ForeignFollowers>
 		</Row>
 	</Belief_YieldChangePerXForeignFollowers>
 
@@ -29452,7 +29427,7 @@
 			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
 			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
 			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
+			<PlayerHappiness>6</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
 			<GoldPerFollowingCity>0</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
@@ -41127,476 +41102,239 @@
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-		
-		
-		
-		
+
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_JADE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_AMBER</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_CORAL</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_LAPIS</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_OLIVE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_PERFUME</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_TEA</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_TOBACCO</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_COFFEE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_JADE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_AMBER</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_LAPIS</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_OLIVE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_TOBACCO</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_COFFEE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_PERFUME</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_CORAL</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_GOLD</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_WHALE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_PEARLS</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_SILVER</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_RUBBER</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_RUBBER</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_COCONUT</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_COCONUT</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_GEMS</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_MARBLE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_IVORY</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_FUR</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_DYE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_SPICES</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_SILK</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_SUGAR</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_COTTON</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_WINE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_INCENSE</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_NUTMEG</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_CLOVES</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_PEPPER</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_COCOA</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_JEWELRY</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_PORCELAIN</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_COPPER</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_SALT</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_CRAB</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_CITRUS</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_GOLD</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
 			<ResourceType>RESOURCE_GLASS</ResourceType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_GLASS</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_WHALE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_PEARLS</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_SILVER</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_GEMS</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_MARBLE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_IVORY</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_FUR</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_DYE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_SPICES</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_SILK</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_SUGAR</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_COTTON</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_WINE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_INCENSE</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_NUTMEG</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_CLOVES</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_PEPPER</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_COCOA</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_JEWELRY</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_PORCELAIN</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_COPPER</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_SALT</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_CRAB</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<ResourceType>RESOURCE_CITRUS</ResourceType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row>
@@ -43308,7 +43046,7 @@
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_STUPAZZ</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>2</Yield>
 		</Row>
 		<Row>
@@ -43623,13 +43361,8 @@
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_MONASTERYY</BuildingType> 
-			<YieldType>YIELD_FAITH</YieldType> 
-			<Yield>1</Yield> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MUD_PYRAMID_MOSQUE</BuildingType> 
@@ -47471,7 +47204,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy> 
 			<Cost>-1</Cost> 
-			<FaithCost>150</FaithCost> 
+			<FaithCost>120</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -49356,7 +49089,7 @@
 			<Help>TXT_KEY_BUILDING_GUG_HELP</Help>
 
 			<Cost>-1</Cost>
-			<FaithCost>105</FaithCost>
+			<FaithCost>120</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -49622,7 +49355,7 @@
 			<Strategy>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Strategy>
 			<Help>TXT_KEY_SHINSENS_HELP</Help> 
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>75</FaithCost>
 			<Happiness>1</Happiness>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
@@ -223095,7 +222828,7 @@
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>
             <BuildingType>BUILDING_YESHIVA</BuildingType>
             <YieldType>YIELD_PRODUCTION</YieldType>
-            <Cost>150</Cost> <!-- Half the Faith cost -->
+            <Cost>200</Cost> <!-- Half the Faith cost -->
         </Row>
 		<Row>
             <TraitType>TRAIT_ECCLESIASTICAL_ARCHITECTURE</TraitType>

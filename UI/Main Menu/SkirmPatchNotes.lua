@@ -50,6 +50,8 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Prussia - Zielstrebigkeit:[ENDCOLOR] Can no longer be combined with Logistics or Blitz. Before, Prussian units could stack these and attack three times per turn.",
 				"[COLOR_YELLOW]Gurdwaras[ENDCOLOR] cost 70 [ICON_PEACE] Faith (was 60). Georgia builds them for 53 [ICON_PRODUCTION] Production (was 45).",
 				"[COLOR_YELLOW]Piety - Mandate of Heaven:[ENDCOLOR] +1 [ICON_FOOD] Food from every Shrine and +2 [ICON_FOOD] Food from every Temple. Before, it gave +1 Food only while a city was building one.",
+				"[COLOR_YELLOW]Monasteries:[ENDCOLOR] +2 [ICON_GOLD] Gold per city and +1 [ICON_GOLD] Gold from each worked Luxury Resource; no Culture or Faith yield.",
+				"[COLOR_YELLOW]Quick-speed religion changes:[ENDCOLOR] Mosque 80 [ICON_PEACE] Faith; Gurdwara 80 [ICON_PEACE] Faith; Shinsen 50 [ICON_PEACE] Faith; Stupa +2 [ICON_FOOD] Food instead of [ICON_PEACE] Faith; Yeshiva 200 [ICON_PRODUCTION] Production; Feed the World +3 [ICON_FOOD] Food from Temples; Zakat +12 [ICON_GOLD]; Zodiac +1 [ICON_PEACE] Faith and +1 [ICON_PRODUCTION] Production from its buildings; World Church per 3 foreign followers; Kotel +6 [ICON_HAPPINESS_1] Happiness.",
 			},
 		},
 		{

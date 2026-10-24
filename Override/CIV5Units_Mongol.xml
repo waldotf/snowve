@@ -6484,12 +6484,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_HELP"> 
 			<Text>
-				Luxury resources worked by this City produce +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
+				+2 [ICON_GOLD] Gold per city and +1 [ICON_GOLD] Gold from each worked Luxury Resource.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_STRATEGY"> 
 			<Text>
-				Monasteries increase a city's [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] output, especially if the city is near to improved Incense and/or Wine resources. Can only be built in cities following a religion with the Monasteries belief. Construct this building by purchasing it with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
+				Monasteries provide +2 [ICON_GOLD] Gold per city and +1 [ICON_GOLD] Gold from each worked Luxury Resource. They can only be purchased in cities following a religion with the Monasteries belief.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONUMENT_DESC"> 
@@ -90361,7 +90361,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_BELIEF_MONASTERIES"> 
 			<Text>
-				Use [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Monasteries[ENDCOLOR] (+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], more with [ICON_RES_WINE] Wine or [ICON_RES_INCENSE] Incense)
+				Unlocks [COLOR_POSITIVE_TEXT]Monasteries[ENDCOLOR] (+2 [ICON_GOLD] Gold per city, +1 [ICON_GOLD] Gold from each worked Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NEWWORLD_SCENARIO_BRIEFING"> 
@@ -130824,7 +130824,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and +2 [ICON_FOOD] Food from Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and +3 [ICON_FOOD] Food from Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT">
@@ -130944,7 +130944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG">
 			<Text>
-				Use 70 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdwaras (+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdwaras (+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG_SHORT">
@@ -131170,7 +131170,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL">
 			<Text>
-				+3 [ICON_HAPPINESS_1] Happiness from the Palace. +1 [ICON_HAPPINESS_1] Happiness from National Wonders.
+				+6 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
@@ -131240,7 +131240,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Mosques[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR])
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Mosques[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES_SHORT">
@@ -131640,7 +131640,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC">
 			<Text>
-				+3 [ICON_PEACE] Faith, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
+				+1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
@@ -131700,7 +131700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
 			<Text>
-				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for every 5 followers of this religion in foreign cities
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for every 3 followers of this religion in foreign cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH_SHORT">
@@ -131720,7 +131720,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Yeshivas cost 200 [ICON_PRODUCTION] Production or 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to build/purchase (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -131730,7 +131730,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT">
 			<Text>
-				+10 [ICON_GOLD] Gold from the Palace.
+				+12 [ICON_GOLD] Gold from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT_SHORT">
@@ -134759,7 +134759,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 
 		<Row Tag="TXT_KEY_BELIEF_MONA">
-			<Text>Use 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Monasteries (+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PEACE] Faith, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PEACE] Faith from each Luxury Resource)</Text>
+			<Text>Unlocks Monasteries (+2 [ICON_GOLD] Gold per city, +1 [ICON_GOLD] Gold from each worked Luxury Resource).</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_MONA_SHORT">
 			<Text>Monasteries</Text>
@@ -134798,7 +134798,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hofs</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSENS">
-			<Text>Use 100 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
+			<Text>Use 50 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_SHINSENS_SHORT">
 			<Text>Shinsens</Text>
@@ -134957,7 +134957,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Stupa</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Stupas[ENDCOLOR] (+2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Stupas[ENDCOLOR] (+2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_FOOD] Food)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
