@@ -13,7 +13,10 @@
 -- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the
 -- hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of its owner's units moves (UnitSetXY), is
 -- created, trained, upgraded or killed (UnitPrekill, the dying unit no longer counts), and at the start of each turn of
--- its owner.
+-- its owner. UnitSetXY fires for every step of every unit, so for players other than the Olmec it and UnitCreated only
+-- update when the unit itself is a Dinosaur or has Pack Hunter (a unit gifted to a City-State, for example).
+-- CvUnit::kill also fires UnitSetXY, after it took the unit off the map (coordinates below 0, no plot). Nothing is changed
+-- then: CvUnit::setMoves reads the unit's plot without checking it, so SetMoves on that unit would crash the game.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iHomeTerritory = GameInfoTypes.PROMOTION_OLMEC_HOME_TERRITORY;
@@ -29,8 +32,10 @@ local function UpdateHomeTerritoryPromotion( pUnit, pPlayer )
 		return;
 	end
 	local pPlot = pUnit:GetPlot();
-	local bWanted = pPlayer:GetCivilizationType() == iOlmec and pPlot ~= nil
-		and pPlot:GetOwner() == pPlayer:GetID() or false;
+	if pPlot == nil then
+		return;
+	end
+	local bWanted = pPlayer:GetCivilizationType() == iOlmec and pPlot:GetOwner() == pPlayer:GetID();
 	if pUnit:IsHasPromotion( iHomeTerritory ) ~= bWanted then
 		local iOldMoves = pUnit:MaxMoves();
 		local bFullMoves = pUnit:GetMoves() >= iOldMoves;
@@ -75,13 +80,30 @@ local function UpdatePlayer( iPlayer, iExcluded )
 	end
 end
 
+local function NeedsUpdate( iPlayer, iUnit )
+	local pPlayer = Players[ iPlayer ];
+	if pPlayer == nil then
+		return false;
+	end
+	if pPlayer:GetCivilizationType() == iOlmec then
+		return true;
+	end
+	local pUnit = pPlayer:GetUnitByID( iUnit );
+	return pUnit ~= nil and ( pUnit:IsHasPromotion( iDinosaur ) or pUnit:IsHasPromotion( iPackHunter ) );
+end
+
 function SkirmOlmecUnitSetXY( iPlayer, iUnit, iX, iY )
+	if iX < 0 or iY < 0 or not NeedsUpdate( iPlayer, iUnit ) then
+		return;
+	end
 	UpdatePlayer( iPlayer, -1 );
 end
 GameEvents.UnitSetXY.Add( SkirmOlmecUnitSetXY );
 
 function SkirmOlmecUnitCreated( iPlayer, iUnit )
-	UpdatePlayer( iPlayer, -1 );
+	if NeedsUpdate( iPlayer, iUnit ) then
+		UpdatePlayer( iPlayer, -1 );
+	end
 end
 GameEvents.UnitCreated.Add( SkirmOlmecUnitCreated );
 
