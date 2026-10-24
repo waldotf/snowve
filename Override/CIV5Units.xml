@@ -316766,9 +316766,9 @@ Fruitstrike
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<ArtStyleSuffix>_ASIA</ArtStyleSuffix>
 			<ArtStylePrefix>ASIAN</ArtStylePrefix>
-			<PortraitIndex>4</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>PRC_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>PRC_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapChina512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV_PRC_DAWN_TEXT</DawnOfManQuote>
 			<DawnOfManImage>DOM_Wu.dds</DawnOfManImage>
@@ -317023,6 +317023,135 @@ Fruitstrike
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors>
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>PRCAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>PRCAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>PRCAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>PRCAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>PRCAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>PRCAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>PRCAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>PRCAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ICON_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>PRCAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>PRCAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>PRCAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>PRCAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>PRCAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>PRCAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>PRCAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>PRCAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>PRCAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>PRCAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
 </GameData>
 
 
