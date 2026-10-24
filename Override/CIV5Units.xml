@@ -289270,8 +289270,8 @@
 			<Strategy>TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN</Help>
 			<Combat>16</Combat>
-			<Cost>110</Cost>
-			<FaithCost>275</FaithCost>
+			<Cost>120</Cost>
+			<FaithCost>300</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>2</Moves>
 			<Class>UNITCLASS_PIKEMAN</Class>
