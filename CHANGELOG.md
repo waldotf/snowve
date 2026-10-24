@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.5.3-B2
+## 8.5.3-B3
 
 Not yet tested in a live game.
 
@@ -85,6 +85,7 @@ Not yet tested in a live game.
 - **Prussia – Zielstrebigkeit:** can no longer be combined with Logistics or Blitz. Before, Prussian units could stack both extra attacks and attack three times per turn.
 - **Gurdwaras cost 10 more Faith:** 70 Faith on Quick speed (was 60). Georgia's Production cost goes up to match, 53 (was 45).
 - **Piety – Mandate of Heaven:** +1 Food from every Shrine and +2 Food from every Temple, for as long as they stand. Before, it gave +1 Food only while a city was building a Shrine or Temple. The Production towards a Worker after building a Shrine stays.
+- **Monasteries:** the building provides +2 Gold per city and +1 Gold from each worked Luxury Resource, with no Culture or Faith yield.
 
 ### Effects that were only in the descriptions
 
@@ -230,3 +231,6 @@ These descriptions promised effects that the game never applied. The game now do
 - R'lyeh, still to check in game: the Blood Shrine's Science as the city grows (also after building or buying it, selling it and losing the city); the Holy Site yields with and without the Temple of the Nameless City; that R'lyeh's Great Prophets show only the R'lyeh Holy Site, how the crypt looks (textures, size, pillaged smoke) and that beliefs such as Piety's finisher show on it; the Arabian city look; the Shoggoth's four build actions, its +25% and the -10% on adjacent enemies in the combat preview, that Cover is missing from its promotion choice and that an upgraded Swordsman with Cover can choose new promotions (also with a promotion still pending), and how the Beholder model looks and moves (size, floating height, attacks, death) and its map flag.
 - Players are matched by name (trimmed, A–Z case-insensitive), so a renamed player shows as unrated.
 - Lobby code: `UI/StagingRoom/SkirmEloLobby.lua` (panel and team suggestion), hooked into `StagingRoom.lua` and `StagingRoom.xml`. Suggest teams only posts a chat line: the earlier Balance teams set other human players' teams from the host with `PreGame.SetTeam`, which vanilla never does (each player sets their own team, the host only AI slots), and is suspected of causing crashes (not confirmed). The panel sits to the right of the main window, mirroring the Lobby Tier and Drafter panels. It was first built on the branch `skirm-elo`. `tools/` is not part of the mod package.
+
+- **Feed the World:** Temples now provide +3 Food (was +2). Cathedral production cost for Georgia remains 90; the Gurdwara costs 53 Production for Georgia.
+- **Quick-speed religion tuning:** Mosques and Gurdwaras cost 80 Faith, Shinsens 50 Faith, Yeshivas 200 Production; Stupas give +2 Food instead of Faith. Feed the World gives Temples +3 Food; Zakat gives +12 Gold; Zodiac buildings give +1 Faith and +1 Production; World Church yields trigger per 3 foreign followers; Kotel gives a flat +6 Happiness.
