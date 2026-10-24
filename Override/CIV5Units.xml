@@ -24577,6 +24577,11 @@
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_KOTELMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<Happiness>6</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -29427,7 +29432,7 @@
 			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
 			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
 			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>6</PlayerHappiness>
+			<PlayerHappiness>0</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
 			<GoldPerFollowingCity>0</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
