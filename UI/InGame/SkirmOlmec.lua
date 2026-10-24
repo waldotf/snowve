@@ -1,6 +1,12 @@
 -- Skirm Olmec. Runs inside the game core's events on every client, so it must stay deterministic.
--- Pack Hunter, the first Dinosaur promotion, can be picked by Dinosaurs only (CanHavePromotion; recon, melee and mounted
--- units of other kinds would see it too). Dinosaurs trained or bought in a city with an Obsidian Altar get it for free in
+-- The Dinosaur promotions Pack Hunter, Thick Hide and Apex Predator can be picked by units with PROMOTION_OLMEC_DINOSAUR
+-- only (CanHavePromotion; recon, melee and mounted units of other kinds would see them too), each after the one before
+-- (also PromotionPrereq in the data). A Dinosaur upgraded to a Lancer or Cavalry loses PROMOTION_OLMEC_DINOSAUR, keeps the
+-- ones it has and can pick no further ones.
+-- Dinosaurs of an Olmec player have the hidden PROMOTION_OLMEC_HOME_TERRITORY (MovesChange 1) while they stand in their
+-- owner's territory, updated together with the Pack Hunter bonus below. A unit that has not moved yet gets its new
+-- maximum moves right away; a unit that already moved keeps its moves until its next turn starts.
+-- Dinosaurs trained or bought in a city with an Obsidian Altar get Pack Hunter for free in
 -- GameEvents.CityTrained (fired for training, Gold and Faith purchases). The building's TrainedFreePromotion cannot be
 -- used: it would reach every unit of the listed combat classes.
 -- Its +10% when attacking while a friendly Dinosaur (PROMOTION_OLMEC_DINOSAUR) stands on an adjacent tile: the DLL only
