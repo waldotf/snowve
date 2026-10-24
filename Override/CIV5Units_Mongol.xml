@@ -130664,7 +130664,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS">
 			<Text>
-				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Cathedrals[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Artist Specialist)
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Cathedrals[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Artist Specialist)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS_SHORT">
@@ -131720,7 +131720,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">

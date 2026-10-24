@@ -48,7 +48,7 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Apostolic Palace[ENDCOLOR] is split into two Reformation beliefs. Both work through the Grand Temple:\n   - Apostolic Palace: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture\n   - Holy See (new): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science\nBefore, Apostolic Palace alone gave +5 Food, +5 Production, +5 Gold, +3 Science and +3 Culture.",
 				"[COLOR_YELLOW]Walayah[ENDCOLOR] (Reformation belief) has been removed.",
 				"[COLOR_YELLOW]Prussia - Zielstrebigkeit:[ENDCOLOR] Can no longer be combined with Logistics or Blitz. Before, Prussian units could stack these and attack three times per turn.",
-				"[COLOR_YELLOW]Religious buildings:[ENDCOLOR] Mosques cost 80 [ICON_PEACE] Faith (was 100), Gurdwaras 80 (was 60), Shinsens 50 (was 100). Georgia pays exactly half the Faith cost in [ICON_PRODUCTION] Production, also for Yeshivas (125, was 100).",
+				"[COLOR_YELLOW]Religious buildings:[ENDCOLOR] Mosques cost 80 [ICON_PEACE] Faith (was 100), Gurdwaras 80 (was 60), Shinsens 50 (was 100), Cathedrals 80 (was 120), Yeshivas 200 (was 250). Georgia pays exactly half the Faith cost in [ICON_PRODUCTION] Production.",
 				"[COLOR_YELLOW]Piety - Mandate of Heaven:[ENDCOLOR] +1 [ICON_FOOD] Food from every Shrine and +2 [ICON_FOOD] Food from every Temple. Before, it gave +1 Food only while a city was building one.",
 				"[COLOR_YELLOW]Monasteries:[ENDCOLOR] +2 [ICON_GOLD] Gold and +1 [ICON_GOLD] Gold from each worked Luxury resource, instead of [ICON_PEACE] Faith and [ICON_CULTURE] Culture.",
 				"[COLOR_YELLOW]Stupas:[ENDCOLOR] +2 [ICON_FOOD] Food instead of +2 [ICON_PEACE] Faith.",
