@@ -146521,5 +146521,24 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Ambrose Dexter</Text>
 		</Replace>
 
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_TT">
+			<Text>City spot planned by {1_Name}.[NEWLINE]Ctrl+K on this tile removes the mark.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT">
+			<Text>You already have {1_Num} city spot marks. Remove one with Ctrl+K to set a new one.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ADD">
+			<Text>marked a city spot</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_REMOVE">
+			<Text>removed a city spot</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_REQUEST">
+			<Text>asks for the city spots</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_SYNC">
+			<Text>city spots</Text>
+		</Replace>
+
 	</Language_en_US>
 </GameData>
