@@ -73,7 +73,6 @@ g_PatchNotes = {
 				"[COLOR_YELLOW]Percival:[ENDCOLOR] Now gets Medic I too. Before, it only had Medic II and III.",
 				"[COLOR_YELLOW]Georgia:[ENDCOLOR] Cities can only build a religious building if their religion has the belief for it, the same rule as buying it with [ICON_PEACE] Faith. Cities without a religion cannot build any of them.",
 				"[COLOR_YELLOW]Defiance maps:[ENDCOLOR] Citrus no longer appears on desert. It now goes on forested or jungle hills, like Coconut and Rubber. Desert tiles no longer get a forest under Deer, Fur, Citrus, Dye, Truffles or Cocoa. Applies to Defiance Skirmish v7, Ball, Donut, Seton's Clutch and North vs South.",
-				"[COLOR_YELLOW]Faith prices in tooltips:[ENDCOLOR] Outside a city (tech tree, lobby) they showed the Standard speed price, for example 120 instead of 80 [ICON_PEACE] for a Mosque. The Civilopedia still shows the Standard speed price.",
 				"[COLOR_YELLOW]Cathedral:[ENDCOLOR] Its description read \"Weed\". It now lists the building's effects.",
 			},
 		},
