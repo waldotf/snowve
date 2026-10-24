@@ -142755,7 +142755,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +10% [ICON_STRENGTH] Combat Strength when defending.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +5 XP for every [ICON_GREAT_WORK] Great Work in their city.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>

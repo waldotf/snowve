@@ -195543,7 +195543,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<TrainedUnitPromotionType>PROMOTION_EPIC_TRAINING</TrainedUnitPromotionType>
+			<GreatWorkBuildingTrainedUnitXP>5</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -268640,10 +268640,6 @@
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_LOGISTICS</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_LOGISTICS</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType> 
 		</Row>
 		<Row> 
@@ -268657,10 +268653,6 @@
 		<Row> 
 			<PromotionType>PROMOTION_RANGE</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType> 
-		</Row>
-		<Row> 
-			<PromotionType>PROMOTION_RANGE</PromotionType> 
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
 		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_RANGE</PromotionType> 
